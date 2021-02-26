@@ -80,7 +80,7 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         PostedWhseShpmtLine_LT.SetCurrentKey("Posted Source No.", "Posting Date");
         PostedWhseShpmtLine_LT.SetRange("Posted Source No.", SalesShipmentLine."Document No.");
         PostedWhseShpmtLine_LT.SetRange("Posted Source Document", PostedWhseShpmtLine_LT."Posted Source Document"::"Posted Shipment");
-        if PostedWhseShpmtLine_LT.FindFirst() then
+        if PostedWhseShpmtLine_LT.FindFirst() then begin
             if not SalesShipmentLineFunctions_LC.PostedWhseShpmtShown_FN(PostedWhseShpmtLine_LT, TempSalesLine) then begin
                 SalesLine.Init();
                 SalesLine."Line No." := NextLineNo;
@@ -94,21 +94,21 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
                 SalesLine.Insert();
                 NextLineNo := NextLineNo + 10000;
             end
-            else begin
-                SalesLine.Init();
-                SalesLine."Line No." := NextLineNo;
-                SalesLine."Document Type" := TempSalesLine."Document Type";
-                SalesLine."Document No." := TempSalesLine."Document No.";
+        end else begin
+            SalesLine.Init();
+            SalesLine."Line No." := NextLineNo;
+            SalesLine."Document Type" := TempSalesLine."Document Type";
+            SalesLine."Document No." := TempSalesLine."Document No.";
 
-                // BEDAV USC 16.02.2017...
-                TranslationHelper.SetGlobalLanguageByCode(SalesInvHeader."Language Code");
-                SalesLine.Description := StrSubstNo(ShipmentNoTxt, SalesShipmentLine."Document No.", SalesShipmentLine."Posting Date");
-                TranslationHelper.RestoreGlobalLanguage();
-                // ...BEDAV USC 16.02.2017
+            // BEDAV USC 16.02.2017...
+            TranslationHelper.SetGlobalLanguageByCode(SalesInvHeader."Language Code");
+            SalesLine.Description := StrSubstNo(ShipmentNoTxt, SalesShipmentLine."Document No.", SalesShipmentLine."Posting Date");
+            TranslationHelper.RestoreGlobalLanguage();
+            // ...BEDAV USC 16.02.2017
 
-                SalesLine.Insert();
-                NextLineNo := NextLineNo + 10000;
-            end;
+            SalesLine.Insert();
+            NextLineNo := NextLineNo + 10000;
+        end;
 
     end;
 

@@ -200,10 +200,10 @@ table 5407678 "BET FN Scan Check Header"
     var
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
     begin
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", "Document No.");
         if not ScanCheckLine_LT.IsEmpty then
-            ScanCheckLine_LT.DeleteAll;
+            ScanCheckLine_LT.DeleteAll();
     end;
 
     trigger OnInsert()
@@ -212,9 +212,9 @@ table 5407678 "BET FN Scan Check Header"
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
     begin
         if "Document No." = '' then begin
-            FashionSetup_LT.Get;
+            FashionSetup_LT.Get();
             FashionSetup_LT.TestField("Scan Check Nos.");
-            "Document No." := NoSeriesManagement_LC.GetNextNo(FashionSetup_LT."Scan Check Nos.", WorkDate, true);
+            "Document No." := NoSeriesManagement_LC.GetNextNo(FashionSetup_LT."Scan Check Nos.", WorkDate(), true);
         end;
 
         "Creation Date" := CurrentDateTime;

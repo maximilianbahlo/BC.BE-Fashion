@@ -10,19 +10,19 @@ codeunit 5079331 "BET FN Create Sales Matrix"
 
     trigger OnRun()
     begin
-        ColoursAssi_GT.SetRange("Item No.", "No.");
-        if GetFilter("BET FN Colour Filter") <> '' then
-            ColoursAssi_GT.SetFilter("Colour Code", GetFilter("BET FN Colour Filter"));
+        ColoursAssi_GT.SetRange("Item No.", Rec."No.");
+        if Rec.GetFilter("BET FN Colour Filter") <> '' then
+            ColoursAssi_GT.SetFilter("Colour Code", Rec.GetFilter("BET FN Colour Filter"));
 
         DeleteLines(Rec);
         lfd_G := 0;
         if ColoursAssi_GT.Find('-') then
             repeat
-                SizeRunsAssi_GT.SetRange(SizeRunsAssi_GT."Item No.", "No.");
+                SizeRunsAssi_GT.SetRange(SizeRunsAssi_GT."Item No.", Rec."No.");
                 if SizeRunsAssi_GT.Find('-') then
                     repeat
                         GetSizes(SizeRunsAssi_GT."Size Run");
-                        CalcQties(Rec, GetFilter("Date Filter"));
+                        CalcQties(Rec, Rec.GetFilter("Date Filter"));
                     until SizeRunsAssi_GT.Next() = 0;
             until ColoursAssi_GT.Next() = 0;
     end;

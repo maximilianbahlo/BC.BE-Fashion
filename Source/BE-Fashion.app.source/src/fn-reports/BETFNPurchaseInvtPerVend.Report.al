@@ -162,6 +162,7 @@ report 5079366 "BET FN Purchase Invt Per Vend"
                     {
                         ApplicationArea = All;
                         Caption = 'Print only Sum';
+                        ToolTip = 'Specifies whether to print only sums.';
                     }
                 }
             }

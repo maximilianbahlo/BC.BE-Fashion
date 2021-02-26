@@ -15,12 +15,12 @@ page 5407545 "BET FN Notif Temp Rcpt Assgd"
         {
             repeater(Group)
             {
-                field("User ID"; "User ID")
+                field("User ID"; Rec."User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the User ID.';
                 }
-                field("Receiver Type"; "Receiver Type")
+                field("Receiver Type"; Rec."Receiver Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver Type.';

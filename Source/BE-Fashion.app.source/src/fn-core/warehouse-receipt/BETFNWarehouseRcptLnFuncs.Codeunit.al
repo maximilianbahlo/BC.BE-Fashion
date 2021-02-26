@@ -1,5 +1,5 @@
 /// <summary>
-/// [cronus-object-functions]
+/// [warehouse-receipt]
 /// Modules: 
 /// </summary>
 codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
@@ -18,7 +18,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     //                                           - BEDAV LT 11.08.15 FillWhseRcptLineFields_FN Größensequenz
     // beterna KWE 27.08.2019 - "OnBeforeValidateVariantCode_FN", "OnBeforeValidateItemNo_FN","OnBeforeValidateQtytoReceive_FN"
     //                          "CalcBaseQty", "OnAfterValidateQtytoReceive_FN" aus TAB7317 ausgelagert
-
 
     trigger OnRun()
     begin

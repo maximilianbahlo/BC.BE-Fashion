@@ -23,27 +23,27 @@ page 5232703 "BET FN Posted Gratification Lt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Calculated Grat. Amount (LCY)"; "Calculated Grat. Amount (LCY)")
+                field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';

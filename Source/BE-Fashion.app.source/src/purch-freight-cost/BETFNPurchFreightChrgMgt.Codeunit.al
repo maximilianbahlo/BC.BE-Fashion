@@ -21,7 +21,6 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         ItemChargeText_L: Text[150];
         NextCounter_L: Integer;
         Sign_L: Decimal;
-        Text001_L: Label 'Zuschlag (Mengenrabatt) alle Pos. ( %1)';
         ReleasePurchHeader_L: Boolean;
     begin
         // Frachtkostenzeile Artikelzuschlag erstellen.
@@ -52,7 +51,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
         PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
-        PurchaseLine_LT.FindLast;
+        PurchaseLine_LT.FindLast();
         NextCounter_L := PurchaseLine_LT."Line No." + 10000;
         // ...beterna CLI 08.11.2018
 
@@ -97,7 +96,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
         PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
-        if PurchaseLine_LT.FindLast then
+        if PurchaseLine_LT.FindLast() then
             NextLineNo_L := PurchaseLine_LT."Line No." + 10000
         else
             NextLineNo_L := 10000;
@@ -152,7 +151,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         else
             if PurchaseHeader_LT."Prices Including VAT" then
                 ItemChargeAssgntLineAmt :=
-                  Round(PurchaseLine_PT.CalcLineAmount / (1 + PurchaseLine_PT."VAT %" / 100), Currency_LT."Amount Rounding Precision")
+                  Round(PurchaseLine_PT.CalcLineAmount() / (1 + PurchaseLine_PT."VAT %" / 100), Currency_LT."Amount Rounding Precision")
             else
                 ItemChargeAssgntLineAmt := PurchaseLine_PT.CalcLineAmount();
 
@@ -161,7 +160,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         ItemChargeAssgntPurch.SetRange("Document No.", PurchaseLine_PT."Document No.");
         ItemChargeAssgntPurch.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
         ItemChargeAssgntPurch.SetRange("Item Charge No.", PurchaseLine_PT."No.");
-        if not ItemChargeAssgntPurch.FindLast then begin
+        if not ItemChargeAssgntPurch.FindLast() then begin
             ItemChargeAssgntPurch."Document Type" := PurchaseLine_PT."Document Type";
             ItemChargeAssgntPurch."Document No." := PurchaseLine_PT."Document No.";
             ItemChargeAssgntPurch."Document Line No." := PurchaseLine_PT."Line No.";
@@ -176,7 +175,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
             ItemChargeAssgntLineAmt * (PurchaseLine_PT."Qty. to Invoice" / PurchaseLine_PT.Quantity),
             Currency_LT."Amount Rounding Precision");
 
-        if PurchaseLine_PT.IsCreditDocType then
+        if PurchaseLine_PT.IsCreditDocType() then
             AssignItemChargePurch.CreateDocChargeAssgnt(ItemChargeAssgntPurch, PurchaseLine_PT."Return Shipment No.")
         else
             AssignItemChargePurch.CreateDocChargeAssgnt(ItemChargeAssgntPurch, PurchaseLine_PT."Receipt No.");

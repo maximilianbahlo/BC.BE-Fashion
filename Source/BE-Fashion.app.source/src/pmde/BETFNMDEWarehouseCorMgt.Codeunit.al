@@ -22,7 +22,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         WarehouseEmployee_LT.SetRange("User ID", UserId);
         //WarehouseEmployee_LT.SETRANGE(Default,TRUE);
         if WarehouseEmployee_LT.Count = 1 then begin
-            if WarehouseEmployee_LT.FindFirst then
+            if WarehouseEmployee_LT.FindFirst() then
                 MDEProcess_PT."Location Code" := WarehouseEmployee_LT."Location Code";
         end;
         FashionSetup_LT.Get();
@@ -35,14 +35,14 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         Location_LT: Record Location;
         WarehouseEmployee_LT: Record "Warehouse Employee";
         NoWhseEmplMsg: Label 'There is no warehouse employee setup for User %1.', Comment = '%1';
-        NoLocationsMsg: Label 'The user %1 assigned locations are not setup to use with an ADCS.';
+        NoLocationsMsg: Label 'The user %1 assigned locations are not setup to use with an ADCS.', Comment = '%1';
         LocationFilter_L: Text;
     begin
         MDEProcess_PT.TestField("Item No.", '');
         MDEProcess_PT.TestField("Bin Code", '');
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
-        if WarehouseEmployee_LT.FindSet then begin
+        if WarehouseEmployee_LT.FindSet() then begin
             repeat
                 if LocationFilter_L = '' then
                     LocationFilter_L := WarehouseEmployee_LT."Location Code"
@@ -84,7 +84,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     procedure BinCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         Bin_LT: Record Bin;
-        BinMissingTxt: Label 'Bin %1 does not exist in location %2.';
+        BinMissingTxt: Label 'Bin %1 does not exist in location %2.', Comment = '%1 %2';
     begin
         MDEProcess_PT.TestField("Location Code");
         if Bin_LT.Get(MDEProcess_PT."Location Code", Value_P) then begin
@@ -126,8 +126,8 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     var
         Location_LT: Record Location;
         WarehouseEmployee_LT: Record "Warehouse Employee";
-        LocMissingTxt: Label 'Location %1 doesn''t exists.';
-        LocNotConfiguredTxt: Label 'Location %1 for %2 %3 not setup.';
+        LocMissingTxt: Label 'Location %1 doesn''t exists.', Comment = '%1';
+        LocNotConfiguredTxt: Label 'Location %1 for %2 %3 not setup.', Comment = '%1 %2 %3';
     begin
         if not Location_LT.Get(Value_P) then begin
             ErrorMessage_P := StrSubstNo(LocMissingTxt, Value_P);
@@ -180,9 +180,9 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess_PT.TestField("Reason Code");
 
         MDEProcess2_PT.SetCurrentKey("Item No.", "Variant Code", "Lot No.", "Serial No.");  // Sortierung
-        if MDEProcess2_PT.FindSet then begin
+        if MDEProcess2_PT.FindSet() then begin
             Clear(NextLineNo_L);
-            LogisticCorrectionMgt_LC.CreateLogisticCorrectionHeader(LogisticCorrectionHeader_LT, MDEProcess_PT."Location Code", EntryType_L, WorkDate, MDEProcess_PT."Reason Code", '', Database::"BET FN MDE Process", 0, '');
+            LogisticCorrectionMgt_LC.CreateLogisticCorrectionHeader(LogisticCorrectionHeader_LT, MDEProcess_PT."Location Code", EntryType_L, WorkDate(), MDEProcess_PT."Reason Code", '', Database::"BET FN MDE Process", 0, '');
             repeat
                 LogisticCorrectionLine_LT.Reset();
                 LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_LT."No.");
@@ -191,7 +191,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
                 LogisticCorrectionLine_LT.SetRange("Location Code", MDEProcess2_PT."Location Code");
                 LogisticCorrectionLine_LT.SetRange("Bin Code", MDEProcess2_PT."Bin Code");
                 LogisticCorrectionLine_LT.SetRange("Entry Type", EntryType_L);
-                if not LogisticCorrectionLine_LT.FindFirst then begin
+                if not LogisticCorrectionLine_LT.FindFirst() then begin
                     LogisticCorrectionLine_LT.Reset();
                     LogisticCorrectionMgt_LC.CreateLogisticCorrectionLine(LogisticCorrectionHeader_LT, LogisticCorrectionLine_LT, NextLineNo_L, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code", EntryType_L,
                                                                           MDEProcess_PT."Reason Code", '', MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", MDEProcess2_PT.Quantity, Database::"BET FN MDE Process", 0, '', 0);
@@ -255,7 +255,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess2_PT.SetRange("Variant Code", VariantCode_P);
         MDEProcess2_PT.SetRange("Serial No.", SerialNo_P);
         MDEProcess2_PT.SetRange("Lot No.", LotNo_P);
-        if MDEProcess2_PT.FindFirst then begin
+        if MDEProcess2_PT.FindFirst() then begin
             if (SerialNo_P <> '') and (MDEProcess2_PT.Quantity > 0) then
                 Error(MissingSerialNoErr);
             if Cancel_P then begin
@@ -274,7 +274,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
 
         Clear(NextLineNo_L);
         MDEProcess2_PT.Reset();
-        if MDEProcess2_PT.FindLast then
+        if MDEProcess2_PT.FindLast() then
             NextLineNo_L := MDEProcess2_PT."Entry No.";
 
         MDEProcess2_PT.Init();

@@ -21,147 +21,147 @@ page 5138633 "BET FN Planning Entries DWH"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field(Division; Division)
+                field(Division; Rec.Division)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Main Waregroup"; "Main Waregroup")
+                field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                 }
-                field("Item Category"; "Item Category")
+                field("Item Category"; Rec."Item Category")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field(Brand; Brand)
+                field(Brand; Rec.Brand)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Planning Document No."; "Planning Document No.")
+                field("Planning Document No."; Rec."Planning Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Document No.';
                 }
-                field("Plan Qty. Closing Inv."; "Plan Qty. Closing Inv.")
+                field("Plan Qty. Closing Inv."; Rec."Plan Qty. Closing Inv.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Closing Inv.';
                 }
-                field("Plan Qty. Purchase"; "Plan Qty. Purchase")
+                field("Plan Qty. Purchase"; Rec."Plan Qty. Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Purchase.';
                 }
-                field("Plan Qty. Sale"; "Plan Qty. Sale")
+                field("Plan Qty. Sale"; Rec."Plan Qty. Sale")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Sale.';
                 }
-                field("Plan Cost Closing Inv."; "Plan Cost Closing Inv.")
+                field("Plan Cost Closing Inv."; Rec."Plan Cost Closing Inv.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Closing Inv.';
                     DecimalPlaces = 0 : 0;
                 }
-                field("Plan Cost Am. Purchase"; "Plan Cost Am. Purchase")
+                field("Plan Cost Am. Purchase"; Rec."Plan Cost Am. Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                 }
-                field("Plan Cost of Sales"; "Plan Cost of Sales")
+                field("Plan Cost of Sales"; Rec."Plan Cost of Sales")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost of Sales.';
                     DecimalPlaces = 0 : 0;
                 }
-                field("Plan Sales Closing Inv."; "Plan Sales Closing Inv.")
+                field("Plan Sales Closing Inv."; Rec."Plan Sales Closing Inv.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Closing Inv.';
                     DecimalPlaces = 0 : 0;
                 }
-                field("Plan Sales Am. Purchase"; "Plan Sales Am. Purchase")
+                field("Plan Sales Am. Purchase"; Rec."Plan Sales Am. Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                 }
-                field("Plan Sales Amount"; "Plan Sales Amount")
+                field("Plan Sales Amount"; Rec."Plan Sales Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Amount.';
                     DecimalPlaces = 0 : 0;
                 }
-                field("Plan Sales Amount Net"; "Plan Sales Amount Net")
+                field("Plan Sales Amount Net"; Rec."Plan Sales Amount Net")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Amount Net.';
                 }
-                field("Plan Sal. Am. Discount"; "Plan Sal. Am. Discount")
+                field("Plan Sal. Am. Discount"; Rec."Plan Sal. Am. Discount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sal. Am. Discount.';
                 }
-                field("Plan Gross Sales Pr. Reduction"; "Plan Gross Sales Pr. Reduction")
+                field("Plan Gross Sales Pr. Reduction"; Rec."Plan Gross Sales Pr. Reduction")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Gross Sales Pr. Reduction.';
                 }
-                field("Customer No."; "Customer No.")
+                field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer No.';
                     Visible = false;
                 }
-                field(Agent; Agent)
+                field(Agent; Rec.Agent)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent.';
                     Visible = false;
                 }
-                field("Location Group"; "Location Group")
+                field("Location Group"; Rec."Location Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group.';
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Price Class"; "Price Class")
+                field("Price Class"; Rec."Price Class")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Class.';

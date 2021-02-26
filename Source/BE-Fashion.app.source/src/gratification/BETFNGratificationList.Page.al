@@ -22,44 +22,44 @@ page 5079247 "BET FN Gratification List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Evaluation Period"; "Evaluation Period")
+                field("Evaluation Period"; Rec."Evaluation Period")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Evaluation Period.';
                     Enabled = false;
                     Visible = false;
                 }
-                field("Calculated Grat. Amount (LCY)"; "Calculated Grat. Amount (LCY)")
+                field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
                 }
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("Ending Date"; "Ending Date")
+                field("Ending Date"; Rec."Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';

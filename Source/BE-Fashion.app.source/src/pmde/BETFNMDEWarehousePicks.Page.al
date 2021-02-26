@@ -21,25 +21,25 @@ page 5407690 "BET FN MDE Warehouse Picks"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the current Whse. Activitiy.';
                 }
-                field("Total Quantity Outstand. Take"; "BET FN Total Qty Outstd Take")
+                field("Total Quantity Outstand. Take"; Rec."BET FN Total Qty Outstd Take")
                 {
                     ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the quanity to take.';
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the earliest Shipment Date.';
                 }
-                field("Created Date"; "BET FN Created Date")
+                field("Created Date"; Rec."BET FN Created Date")
                 {
                     ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
@@ -100,8 +100,8 @@ page 5407690 "BET FN MDE Warehouse Picks"
 
                 trigger OnAction()
                 begin
-                    MDEPickWhseMgt_GC.OpenMDEWarehousePick("Location Code", UserId, "No.");
-                    CurrPage.Close;
+                    MDEPickWhseMgt_GC.OpenMDEWarehousePick(Rec."Location Code", UserId(), Rec."No.");
+                    CurrPage.Close();
                 end;
             }
         }
@@ -109,7 +109,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
 
     trigger OnAfterGetRecord()
     begin
-        SetStyle;
+        SetStyle();
     end;
 
     var
@@ -132,7 +132,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
     local procedure SetStyle()
     begin
         StyleMeAssigned_G := '';
-        if "Assigned User ID" <> '' then
+        if Rec."Assigned User ID" <> '' then
             StyleMeAssigned_G := 'Strong'
     end;
 }

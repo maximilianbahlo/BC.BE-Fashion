@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 page 5079351 "BET FN Stock Depr Item Cat Prd"
 {
@@ -16,36 +17,36 @@ page 5079351 "BET FN Stock Depr Item Cat Prd"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Visible = false;
                 }
-                field("Stocktaking Date"; "Stocktaking Date")
+                field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Stocktaking Date.';
                     Visible = false;
                 }
-                field(Division; Division)
+                field(Division; Rec.Division)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                     Visible = false;
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
-                field("Season Age Group"; "Season Age Group")
+                field("Season Age Group"; Rec."Season Age Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season Age Group.';
                 }
-                field("Depreciation %"; "Depreciation %")
+                field("Depreciation %"; Rec."Depreciation %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Depreciation %.';
@@ -57,25 +58,25 @@ page 5079351 "BET FN Stock Depr Item Cat Prd"
                         Depreciation37OnAfterValidate();
                     end;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                     BlankZero = true;
                 }
-                field("Value before Depreciation"; "Value before Depreciation")
+                field("Value before Depreciation"; Rec."Value before Depreciation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Value before Depreciation.';
                     BlankZero = true;
                 }
-                field("Value after Depreciation"; "Value after Depreciation")
+                field("Value after Depreciation"; Rec."Value after Depreciation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Value after Depreciation.';
                     BlankZero = true;
                 }
-                field("Depreciation Amount"; "Depreciation Amount")
+                field("Depreciation Amount"; Rec."Depreciation Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Depreciation Amount.';

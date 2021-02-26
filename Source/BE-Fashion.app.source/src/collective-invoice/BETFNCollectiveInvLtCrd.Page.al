@@ -19,29 +19,29 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             group(Allgemein)
             {
                 Caption = 'General';
-                Editable = Status = Status::Open;
-                field("No."; "No.")
+                Editable = Rec.Status = Rec.Status::Open;
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
@@ -50,7 +50,7 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 group("Filter")
                 {
                     Caption = 'Filter';
-                    field("Date Filter"; "Date Filter")
+                    field("Date Filter"; Rec."Date Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Date Filter.';
@@ -58,12 +58,12 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                     group(Control5079212)
                     {
                         ShowCaption = false;
-                        field("Association No."; "Association No.")
+                        field("Association No."; Rec."Association No.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Association No.';
                         }
-                        field("Bill-to Customer No."; "Bill-to Customer No.")
+                        field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Bill-to Customer No.';
@@ -75,24 +75,24 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             part(Zeilen; "BET FN Collective Inv Lt Subp")
             {
                 ApplicationArea = All;
-                Editable = Status = Status::Open;
+                Editable = Rec.Status = Rec.Status::Open;
                 SubPageLink = "Document No." = FIELD("No.");
             }
             group(Cancel)
             {
                 Caption = 'Cancel';
                 Editable = false;
-                field(Canceled; Canceled)
+                field(Canceled; Rec.Canceled)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if document is canceled.';
                 }
-                field("Cancel DateTime"; "Cancel DateTime")
+                field("Cancel DateTime"; Rec."Cancel DateTime")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cancel DateTime.';
                 }
-                field("Cancel User ID"; "Cancel User ID")
+                field("Cancel User ID"; Rec."Cancel User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cancel User ID.';

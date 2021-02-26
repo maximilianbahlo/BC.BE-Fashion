@@ -22,19 +22,19 @@ page 5138634 "BET FN OTB Statistic"
                 group(Control1117300015)
                 {
                     ShowCaption = false;
-                    field("Document Type"; "Document Type")
+                    field("Document Type"; Rec."Document Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Document Type.';
                         Editable = false;
                     }
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
                         Editable = false;
                     }
-                    field("Buy-from Vendor No."; "Buy-from Vendor No.")
+                    field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Buy-from Vendor No.';
@@ -53,7 +53,7 @@ page 5138634 "BET FN OTB Statistic"
                             UpdateStatisticLines();
                         end;
                     }
-                    field("Expected Receipt Date"; "Expected Receipt Date")
+                    field("Expected Receipt Date"; Rec."Expected Receipt Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Expected Receipt Date.';
@@ -98,8 +98,9 @@ page 5138634 "BET FN OTB Statistic"
                     }
                     field("FiltertextArray_G[1]"; FiltertextArray_G[1])
                     {
+                        Caption = 'Filter text';
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the FiltertextArray_G[1].';
+                        Tooltip = 'Specifies the Filter text.';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -139,7 +140,8 @@ page 5138634 "BET FN OTB Statistic"
                     field("FiltertextArray_G[2]"; FiltertextArray_G[2])
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the FiltertextArray_G[2].';
+                        Tooltip = 'Specifies the Filter text.';
+                        Caption = 'Filter text';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -179,7 +181,8 @@ page 5138634 "BET FN OTB Statistic"
                     field("FiltertextArray_G[3]"; FiltertextArray_G[3])
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the FiltertextArray_G[3].';
+                        Caption = 'Filter text';
+                        Tooltip = 'Specifies the Filter text.';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -219,7 +222,8 @@ page 5138634 "BET FN OTB Statistic"
                     field("FiltertextArray_G[4]"; FiltertextArray_G[4])
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the FiltertextArray_G[4].';
+                        Tooltip = 'Specifies the Filter text.';
+                        Caption = 'Filter text';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -250,13 +254,13 @@ page 5138634 "BET FN OTB Statistic"
 
     trigger OnAfterGetRecord()
     begin
-        if PrevNo_G = "No." then
+        if PrevNo_G = Rec."No." then
             exit;
-        PrevNo_G := "No.";
-        FilterGroup(2);
-        SetRange("No.", PrevNo_G);
-        FilterGroup(0);
-        Season_GT.Code := "BET FN Order Season";
+        PrevNo_G := Rec."No.";
+        Rec.FilterGroup(2);
+        Rec.SetRange("No.", PrevNo_G);
+        Rec.FilterGroup(0);
+        Season_GT.Code := Rec."BET FN Order Season";
         UpdateStatisticLines();
     end;
 
@@ -317,7 +321,7 @@ page 5138634 "BET FN OTB Statistic"
         PurchLine_LT.Reset();
         PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
-        PurchLine_LT.SetRange("Document No.", "No.");
+        PurchLine_LT.SetRange("Document No.", Rec."No.");
         PurchLine_LT.SetFilter("No.", '<>%1', '');
         if PurchLine_LT.Find('-') then
             repeat

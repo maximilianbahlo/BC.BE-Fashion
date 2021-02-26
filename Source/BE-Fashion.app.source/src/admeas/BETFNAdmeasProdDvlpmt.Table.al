@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5138692 "BET FN Admeas Prod Dvlpmt"
 {
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
@@ -682,6 +681,4 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             until MeasureLine_LT.Next() = 0;
     end;
 }
-
-//#pragma implicitwith restore
 

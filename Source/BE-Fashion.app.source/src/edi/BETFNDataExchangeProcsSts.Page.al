@@ -26,43 +26,43 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                     group(Number)
                     {
                         Caption = 'Number';
-                        field("EDI IN PRICAT"; "EDI IN PRICAT")
+                        field("EDI IN PRICAT"; Rec."EDI IN PRICAT")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of IN PRICAT.';
                             BlankZero = true;
                         }
-                        field("EDI IN ORDERS"; "EDI IN ORDERS")
+                        field("EDI IN ORDERS"; Rec."EDI IN ORDERS")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of IN ORDERS.';
                             BlankZero = true;
                         }
-                        field("EDI IN ORDRSP"; "EDI IN ORDRSP")
+                        field("EDI IN ORDRSP"; Rec."EDI IN ORDRSP")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of IN ORDRSP.';
                             BlankZero = true;
                         }
-                        field("EDI IN DESADV"; "EDI IN DESADV")
+                        field("EDI IN DESADV"; Rec."EDI IN DESADV")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of IN DESADV.';
                             BlankZero = true;
                         }
-                        field("EDI IN INVOIC"; "EDI IN INVOIC")
+                        field("EDI IN INVOIC"; Rec."EDI IN INVOIC")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of IN INVOIC.';
                             BlankZero = true;
                         }
-                        field("EDI IN SLSRPT"; "EDI IN SLSRPT")
+                        field("EDI IN SLSRPT"; Rec."EDI IN SLSRPT")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of IN SLSRPT.';
                             BlankZero = true;
                         }
-                        field("EDI IN INVRPT"; "EDI IN INVRPT")
+                        field("EDI IN INVRPT"; Rec."EDI IN INVRPT")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of IN INVRPT.';
@@ -75,40 +75,41 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                         field(Text000_G; PlaceholderLbl)
                         {
                             ApplicationArea = All;
+                            Caption = 'No. of processed documents';
                             Tooltip = 'Specifies the number of the processed documents.';
                             Visible = false;
                         }
-                        field("EDI IN ORDERS Processed"; "EDI IN ORDERS Processed")
+                        field("EDI IN ORDERS Processed"; Rec."EDI IN ORDERS Processed")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of IN ORDERS Processed.';
                             BlankZero = true;
                         }
-                        field("EDI IN ORDRSP Processed"; "EDI IN ORDRSP Processed")
+                        field("EDI IN ORDRSP Processed"; Rec."EDI IN ORDRSP Processed")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the EDI IN ORDRSP Processed.';
                             BlankZero = true;
                         }
-                        field("EDI IN DESADV Processed"; "EDI IN DESADV Processed")
+                        field("EDI IN DESADV Processed"; Rec."EDI IN DESADV Processed")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the EDI IN DESADV Processed.';
                             BlankZero = true;
                         }
-                        field("EDI IN INVOIC Processed"; "EDI IN INVOIC Processed")
+                        field("EDI IN INVOIC Processed"; Rec."EDI IN INVOIC Processed")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the EDI IN INVOIC Processed.';
                             BlankZero = true;
                         }
-                        field("EDI IN SLSRPT Processed"; "EDI IN SLSRPT Processed")
+                        field("EDI IN SLSRPT Processed"; Rec."EDI IN SLSRPT Processed")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the EDI IN SLSRPT Processed.';
                             BlankZero = true;
                         }
-                        field("EDI IN INVRPT Processed"; "EDI IN INVRPT Processed")
+                        field("EDI IN INVRPT Processed"; Rec."EDI IN INVRPT Processed")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the EDI IN INVRPT Processed.';
@@ -118,7 +119,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                     group("Thereof processed and archived")
                     {
                         Caption = 'Thereof processed and archived';
-                        field("EDI IN PRICAT Line Archiv"; "EDI IN PRICAT Line Archiv")
+                        field("EDI IN PRICAT Line Archiv"; Rec."EDI IN PRICAT Line Archiv")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the EDI IN PRICAT Line Archiv.';
@@ -135,12 +136,12 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies.';
                             Visible = false;
                         }
-                        field("EDI IN DESADV Processed Arch."; "EDI IN DESADV Processed Arch.")
+                        field("EDI IN DESADV Processed Arch."; Rec."EDI IN DESADV Processed Arch.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of archived processed IN DESADV';
                         }
-                        field("EDI IN INVOIC Processed Arch."; "EDI IN INVOIC Processed Arch.")
+                        field("EDI IN INVOIC Processed Arch."; Rec."EDI IN INVOIC Processed Arch.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of archived processed IN INVOIC.';
@@ -168,37 +169,37 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Caption = 'Thereof to Process';
                             Visible = false;
                         }
-                        field("EDI IN ORDERS To Process"; "EDI IN ORDERS To Process")
+                        field("EDI IN ORDERS To Process"; Rec."EDI IN ORDERS To Process")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI IN ORDERS To Process.';
                             BlankZero = true;
                         }
-                        field("EDI IN ORDRSP To Process"; "EDI IN ORDRSP To Process")
+                        field("EDI IN ORDRSP To Process"; Rec."EDI IN ORDRSP To Process")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI IN ORDRSP To Process.';
                             BlankZero = true;
                         }
-                        field("EDI IN DESADV To Process"; "EDI IN DESADV To Process")
+                        field("EDI IN DESADV To Process"; Rec."EDI IN DESADV To Process")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies No. of EDI IN DESADV To Process.';
                             BlankZero = true;
                         }
-                        field("EDI IN INVOIC To Process"; "EDI IN INVOIC To Process")
+                        field("EDI IN INVOIC To Process"; Rec."EDI IN INVOIC To Process")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies No. of EDI IN INVOIC To Process.';
                             BlankZero = true;
                         }
-                        field("EDI IN SLSRPT To Process"; "EDI IN SLSRPT To Process")
+                        field("EDI IN SLSRPT To Process"; Rec."EDI IN SLSRPT To Process")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies No. of EDI IN SLSRPT To Process.';
                             BlankZero = true;
                         }
-                        field("EDI IN INVRPT To Process"; "EDI IN INVRPT To Process")
+                        field("EDI IN INVRPT To Process"; Rec."EDI IN INVRPT To Process")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies No. of EDI IN INVRPT To Process.';
@@ -208,7 +209,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                     group(Error)
                     {
                         Caption = 'Error';
-                        field("EDI IN PRICAT Error"; "EDI IN PRICAT Error")
+                        field("EDI IN PRICAT Error"; Rec."EDI IN PRICAT Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI IN PRICAT with Error.';
@@ -216,7 +217,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI IN ORDERS Error"; "EDI IN ORDERS Error")
+                        field("EDI IN ORDERS Error"; Rec."EDI IN ORDERS Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI IN ORDERS with Error.';
@@ -224,7 +225,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI IN ORDRSP Error"; "EDI IN ORDRSP Error")
+                        field("EDI IN ORDRSP Error"; Rec."EDI IN ORDRSP Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI IN ORDRSP with Error.';
@@ -232,7 +233,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI IN DESADV Error"; "EDI IN DESADV Error")
+                        field("EDI IN DESADV Error"; Rec."EDI IN DESADV Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI IN DESADV with Error.';
@@ -240,7 +241,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI IN INVOIC Error"; "EDI IN INVOIC Error")
+                        field("EDI IN INVOIC Error"; Rec."EDI IN INVOIC Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI IN INVOIC with Error.';
@@ -248,7 +249,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI IN SLSRPT Error"; "EDI IN SLSRPT Error")
+                        field("EDI IN SLSRPT Error"; Rec."EDI IN SLSRPT Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI IN SLSRPT with Error.';
@@ -256,7 +257,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI IN INVRPT Error"; "EDI IN INVRPT Error")
+                        field("EDI IN INVRPT Error"; Rec."EDI IN INVRPT Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI IN INVRPT with Error.';
@@ -276,43 +277,43 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                     group(Control1907940001)
                     {
                         Caption = 'Number';
-                        field("EDI OUT PRICAT"; "EDI OUT PRICAT")
+                        field("EDI OUT PRICAT"; Rec."EDI OUT PRICAT")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT PRICAT.';
                             BlankZero = true;
                         }
-                        field("EDI OUT ORDERS"; "EDI OUT ORDERS")
+                        field("EDI OUT ORDERS"; Rec."EDI OUT ORDERS")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT ORDERS.';
                             BlankZero = true;
                         }
-                        field("EDI OUT ORDRSP"; "EDI OUT ORDRSP")
+                        field("EDI OUT ORDRSP"; Rec."EDI OUT ORDRSP")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT ORDRSP.';
                             BlankZero = true;
                         }
-                        field("EDI OUT DESADV"; "EDI OUT DESADV")
+                        field("EDI OUT DESADV"; Rec."EDI OUT DESADV")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT DESADV.';
                             BlankZero = true;
                         }
-                        field("EDI OUT INVOICE"; "EDI OUT INVOICE")
+                        field("EDI OUT INVOICE"; Rec."EDI OUT INVOICE")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT INVOICE.';
                             BlankZero = true;
                         }
-                        field("EDI OUT SLSRPT"; "EDI OUT SLSRPT")
+                        field("EDI OUT SLSRPT"; Rec."EDI OUT SLSRPT")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT SLSRPT.';
                             BlankZero = true;
                         }
-                        field("EDI OUT INVRPT"; "EDI OUT INVRPT")
+                        field("EDI OUT INVRPT"; Rec."EDI OUT INVRPT")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT INVRPT.';
@@ -322,43 +323,43 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                     group("Thereof Exported")
                     {
                         Caption = 'Thereof Exported';
-                        field("EDI OUT PRICAT Exported"; "EDI OUT PRICAT Exported")
+                        field("EDI OUT PRICAT Exported"; Rec."EDI OUT PRICAT Exported")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT PRICAT Exported.';
                             BlankZero = true;
                         }
-                        field("EDI OUT ORDERS Exported"; "EDI OUT ORDERS Exported")
+                        field("EDI OUT ORDERS Exported"; Rec."EDI OUT ORDERS Exported")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT ORDERS Exported.';
                             BlankZero = true;
                         }
-                        field("EDI OUT ORDRSP Exported"; "EDI OUT ORDRSP Exported")
+                        field("EDI OUT ORDRSP Exported"; Rec."EDI OUT ORDRSP Exported")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT ORDRSP Exported.';
                             BlankZero = true;
                         }
-                        field("EDI OUT DESADV Exported"; "EDI OUT DESADV Exported")
+                        field("EDI OUT DESADV Exported"; Rec."EDI OUT DESADV Exported")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT DESADV Exported.';
                             BlankZero = true;
                         }
-                        field("EDI OUT INVOICE Exported"; "EDI OUT INVOICE Exported")
+                        field("EDI OUT INVOICE Exported"; Rec."EDI OUT INVOICE Exported")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT INVOICE Exported.';
                             BlankZero = true;
                         }
-                        field("EDI OUT SLSRPT Exported"; "EDI OUT SLSRPT Exported")
+                        field("EDI OUT SLSRPT Exported"; Rec."EDI OUT SLSRPT Exported")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT SLSRPT Exported.';
                             BlankZero = true;
                         }
-                        field("EDI OUT INVRPT Exported"; "EDI OUT INVRPT Exported")
+                        field("EDI OUT INVRPT Exported"; Rec."EDI OUT INVRPT Exported")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT INVRPT Exported.';
@@ -368,43 +369,43 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                     group("Thereof to Exported")
                     {
                         Caption = 'Thereof to Exported';
-                        field("EDI OUT PRICAT To Export"; "EDI OUT PRICAT To Export")
+                        field("EDI OUT PRICAT To Export"; Rec."EDI OUT PRICAT To Export")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT PRICAT To Export.';
                             BlankZero = true;
                         }
-                        field("EDI OUT ORDERS To Export"; "EDI OUT ORDERS To Export")
+                        field("EDI OUT ORDERS To Export"; Rec."EDI OUT ORDERS To Export")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT ORDERS To Export.';
                             BlankZero = true;
                         }
-                        field("EDI OUT ORDRSP To Export"; "EDI OUT ORDRSP To Export")
+                        field("EDI OUT ORDRSP To Export"; Rec."EDI OUT ORDRSP To Export")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT ORDRSP To Export.';
                             BlankZero = true;
                         }
-                        field("EDI OUT DESADV To Export"; "EDI OUT DESADV To Export")
+                        field("EDI OUT DESADV To Export"; Rec."EDI OUT DESADV To Export")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT DESADV To Export.';
                             BlankZero = true;
                         }
-                        field("EDI OUT INVOICE To Export"; "EDI OUT INVOICE To Export")
+                        field("EDI OUT INVOICE To Export"; Rec."EDI OUT INVOICE To Export")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT INVOICE To Export.';
                             BlankZero = true;
                         }
-                        field("EDI OUT SLSRPT To Export"; "EDI OUT SLSRPT To Export")
+                        field("EDI OUT SLSRPT To Export"; Rec."EDI OUT SLSRPT To Export")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT SLSRPT To Export.';
                             BlankZero = true;
                         }
-                        field("EDI OUT INVRPT To Export"; "EDI OUT INVRPT To Export")
+                        field("EDI OUT INVRPT To Export"; Rec."EDI OUT INVRPT To Export")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT INVRPT To Export.';
@@ -414,7 +415,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                     group(Control1905136801)
                     {
                         Caption = 'Error';
-                        field("EDI OUT PRICAT Error"; "EDI OUT PRICAT Error")
+                        field("EDI OUT PRICAT Error"; Rec."EDI OUT PRICAT Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT PRICAT with Error.';
@@ -422,7 +423,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI OUT ORDERS Error"; "EDI OUT ORDERS Error")
+                        field("EDI OUT ORDERS Error"; Rec."EDI OUT ORDERS Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT ORDERS with Error.';
@@ -430,7 +431,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI OUT ORDRSP Error"; "EDI OUT ORDRSP Error")
+                        field("EDI OUT ORDRSP Error"; Rec."EDI OUT ORDRSP Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT ORDRSP with Error.';
@@ -438,7 +439,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI OUT DESADV Error"; "EDI OUT DESADV Error")
+                        field("EDI OUT DESADV Error"; Rec."EDI OUT DESADV Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT DESADV with Error.';
@@ -446,7 +447,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI OUT INVOICE Error"; "EDI OUT INVOICE Error")
+                        field("EDI OUT INVOICE Error"; Rec."EDI OUT INVOICE Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT INVOICE with Error.';
@@ -454,7 +455,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI OUT SLSRPT Error"; "EDI OUT SLSRPT Error")
+                        field("EDI OUT SLSRPT Error"; Rec."EDI OUT SLSRPT Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT SLSRPT with Error.';
@@ -462,7 +463,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Style = Attention;
                             StyleExpr = TRUE;
                         }
-                        field("EDI OUT INVRPT Error"; "EDI OUT INVRPT Error")
+                        field("EDI OUT INVRPT Error"; Rec."EDI OUT INVRPT Error")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the number of EDI OUT INVRPT with Error.';
@@ -479,19 +480,19 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                 group("POS Turnover")
                 {
                     Caption = 'POS Turnover';
-                    field("POS New Journal Lines"; "POS New Journal Lines")
+                    field("POS New Journal Lines"; Rec."POS New Journal Lines")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies Unposted POS Lines.';
                         Caption = 'Unposted POS Lines';
                     }
-                    field("Item Journal Template Filter"; "Item Journal Template Filter")
+                    field("Item Journal Template Filter"; Rec."Item Journal Template Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Journal Template Filter.';
                         Caption = 'Journal Template Filter';
                     }
-                    field("Journal Batch Filter"; "Journal Batch Filter")
+                    field("Journal Batch Filter"; Rec."Journal Batch Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Journal Name Filter.';
@@ -529,7 +530,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
             WindowOpen_G := true;
         end;
 
-        Find('-');
+        Rec.Find('-');
         if WindowOpen_G then begin
             Window_G.Close();
             WindowOpen_G := false;
@@ -545,8 +546,8 @@ page 5232555 "BET FN Data Exchange Procs Sts"
 
     trigger OnOpenPage()
     begin
-        if not Get() then
-            Insert();
+        if not Rec.Get() then
+            Rec.Insert();
     end;
 
     var

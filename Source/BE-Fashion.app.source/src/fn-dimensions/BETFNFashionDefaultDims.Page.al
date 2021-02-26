@@ -17,39 +17,39 @@ page 5079361 "BET FN Fashion Default Dims"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Table ID"; "Table ID")
+                field("Table ID"; Rec."Table ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Table ID.';
                     Visible = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Visible = false;
                 }
-                field("Dimension Code"; "Dimension Code")
+                field("Dimension Code"; Rec."Dimension Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Dimension Code.';
                 }
-                field("Dimension Name"; "Dimension Name")
+                field("Dimension Name"; Rec."Dimension Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Dimension Name.';
                 }
-                field("Value Posting"; "Value Posting")
+                field("Value Posting"; Rec."Value Posting")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the type of Value Posting.';
                 }
-                field("Dimension Value Code"; "Dimension Value Code")
+                field("Dimension Value Code"; Rec."Dimension Value Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Dimension Value Code.';
                 }
-                field("Table Name"; "Table Name")
+                field("Table Name"; Rec."Table Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Table Name.';

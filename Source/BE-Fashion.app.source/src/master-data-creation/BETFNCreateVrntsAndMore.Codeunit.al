@@ -18,12 +18,12 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     var
         FashSetup_LT: Record "BET FN Fashion Setup";
     begin
-        case "BET FN Identification Nos Type" of
-            "BET FN Identification Nos Type"::"Single Ident":
+        case Rec."BET FN Identification Nos Type" of
+            Rec."BET FN Identification Nos Type"::"Single Ident":
                 ;
-            "BET FN Identification Nos Type"::"Group Ident":
+            Rec."BET FN Identification Nos Type"::"Group Ident":
                 ;
-            "BET FN Identification Nos Type"::EAN, "BET FN Identification Nos Type"::Default:
+            Rec."BET FN Identification Nos Type"::EAN, Rec."BET FN Identification Nos Type"::Default:
                 begin
                     FashSetup_LT.Get();
                     if FashSetup_LT."Create EAN card automaticly" then

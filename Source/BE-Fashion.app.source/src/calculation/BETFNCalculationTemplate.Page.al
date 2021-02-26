@@ -17,22 +17,22 @@ page 5138722 "BET FN Calculation Template"
             group(General)
             {
                 Caption = 'General';
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Compare Type"; "Compare Type")
+                field("Compare Type"; Rec."Compare Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Compare Type.';
                 }
-                field("Compare Code 1"; "Compare Code 1")
+                field("Compare Code 1"; Rec."Compare Code 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Compare Code 1.';
@@ -42,12 +42,12 @@ page 5138722 "BET FN Calculation Template"
                         CompareCode1OnAfterValidate();
                     end;
                 }
-                field("Description Calculation 1"; "Description Calculation 1")
+                field("Description Calculation 1"; Rec."Description Calculation 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 1.';
                 }
-                field("Compare Code 2"; "Compare Code 2")
+                field("Compare Code 2"; Rec."Compare Code 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Compare Code 2.';
@@ -57,12 +57,12 @@ page 5138722 "BET FN Calculation Template"
                         CompareCode2OnAfterValidate();
                     end;
                 }
-                field("Description Calculation 2"; "Description Calculation 2")
+                field("Description Calculation 2"; Rec."Description Calculation 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 2.';
                 }
-                field("Compare Code 3"; "Compare Code 3")
+                field("Compare Code 3"; Rec."Compare Code 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Compare Code 3.';
@@ -72,12 +72,12 @@ page 5138722 "BET FN Calculation Template"
                         CompareCode3OnAfterValidate();
                     end;
                 }
-                field("Description Calculation 3"; "Description Calculation 3")
+                field("Description Calculation 3"; Rec."Description Calculation 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 3.';
                 }
-                field("Compare Code 4"; "Compare Code 4")
+                field("Compare Code 4"; Rec."Compare Code 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Compare Code 4.';
@@ -87,12 +87,12 @@ page 5138722 "BET FN Calculation Template"
                         CompareCode4OnAfterValidate();
                     end;
                 }
-                field("Description Calculation 4"; "Description Calculation 4")
+                field("Description Calculation 4"; Rec."Description Calculation 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 4.';
                 }
-                field("Compare Code 5"; "Compare Code 5")
+                field("Compare Code 5"; Rec."Compare Code 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Compare Code 5.';
@@ -102,7 +102,7 @@ page 5138722 "BET FN Calculation Template"
                         CompareCode5OnAfterValidate();
                     end;
                 }
-                field("Description Calculation 5"; "Description Calculation 5")
+                field("Description Calculation 5"; Rec."Description Calculation 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 5.';

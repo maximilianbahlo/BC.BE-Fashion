@@ -49,12 +49,6 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
             DataClassification = CustomerContent;
             Caption = 'Payment Approval allowed';
         }
-        field(5407620; "BET FN Use Master Data Setup"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Description = 'FN MDM';
-            Caption = 'Use Master Data Setup';
-        }
         field(5407621; "BET FN Allowance Post Log Cor"; Boolean)
         {
             DataClassification = CustomerContent;

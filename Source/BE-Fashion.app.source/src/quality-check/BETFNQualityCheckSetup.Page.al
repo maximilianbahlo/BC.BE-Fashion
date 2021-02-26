@@ -17,22 +17,22 @@ page 5232673 "BET FN Quality Check Setup"
             group(General)
             {
                 Caption = 'General';
-                field("Create QS Document by Whs.Rece"; "Create QS Document by Whs.Rece")
+                field("Create QS Document by Whs.Rece"; Rec."Create QS Document by Whs.Rece")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Create QS Document by Whs.Rece.';
                 }
-                field("Quality Check Document Nos."; "Quality Check Document Nos.")
+                field("Quality Check Document Nos."; Rec."Quality Check Document Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Document number-series.';
                 }
-                field("Quality Check Doc.PostingGroup"; "Quality Check Doc.PostingGroup")
+                field("Quality Check Doc.PostingGroup"; Rec."Quality Check Doc.PostingGroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Doc.PostingGroup.';
                 }
-                field("Disable Quality CheckDoc.Appr."; "Disable Quality CheckDoc.Appr.")
+                field("Disable Quality CheckDoc.Appr."; Rec."Disable Quality CheckDoc.Appr.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Disable Quality CheckDoc.Appr.';

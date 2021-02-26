@@ -263,6 +263,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
                     {
                         ApplicationArea = All;
                         Caption = 'Target Document:';
+                        ToolTip = 'Specifies the Target Document.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var

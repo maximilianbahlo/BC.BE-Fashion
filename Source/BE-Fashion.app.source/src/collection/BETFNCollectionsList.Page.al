@@ -21,42 +21,42 @@ page 5138724 "BET FN Collections List"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field(Producer; Producer)
+                field(Producer; Rec.Producer)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Producer.';
                 }
-                field("Producer Name"; "Producer Name")
+                field("Producer Name"; Rec."Producer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Producer Name.';
                 }
-                field(Theme; Theme)
+                field(Theme; Rec.Theme)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Theme.';
                 }
-                field("Theme Description"; "Theme Description")
+                field("Theme Description"; Rec."Theme Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Theme Description.';
@@ -108,7 +108,7 @@ page 5138724 "BET FN Collections List"
                     var
                         ModelStatusMatrix_LP: Page "BET FN Model Status Matrix";
                     begin
-                        ModelStatusMatrix_LP.DefCollection("No.");
+                        ModelStatusMatrix_LP.DefCollection(Rec."No.");
                         ModelStatusMatrix_LP.RunModal();
                         Clear(ModelStatusMatrix_LP);
                     end;

@@ -46,12 +46,12 @@ page 5079439 "BET FN Employees To Do List"
             repeater(Control1117300010)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
@@ -71,7 +71,7 @@ page 5079439 "BET FN Employees To Do List"
                         SetDateFilter(1);
                         ModProcLine_LT.Reset();
                         ModProcLine_LT.SetRange(Status, ModProcLine_LT.Status::Open);
-                        ModProcLine_LT.SetRange(Responsibility, Code);
+                        ModProcLine_LT.SetRange(Responsibility, Rec.Code);
                         Page.Run(Page::"BET FN Model Procedure Cal", ModProcLine_LT);
                     end;
                 }
@@ -615,13 +615,13 @@ page 5079439 "BET FN Employees To Do List"
 
         ModProcLine_LT.Reset();
         ModProcLine_LT.SetRange(Status, ModProcLine_LT.Status::Open);
-        ModProcLine_LT.SetRange(Responsibility, Code);
+        ModProcLine_LT.SetRange(Responsibility, Rec.Code);
         TotalNosTasks_G := ModProcLine_LT.Count();
     end;
 
     trigger OnOpenPage()
     begin
-        Reset();
+        Rec.Reset();
         PurchPerson_GT.Reset();
         SetColumns(MATRIX_SetWanted::Initial);
     end;
@@ -692,13 +692,13 @@ page 5079439 "BET FN Employees To Do List"
         ModProcLine_LT: Record "BET FN Model Procedure Line";
     begin
         PurchPerson_GT.Reset();
-        PurchPerson_GT.Get(Code);
+        PurchPerson_GT.Get(Rec.Code);
 
         SetDateFilter(ColumnID_P);
 
         ModProcLine_LT.Reset();
         ModProcLine_LT.SetRange(Status, ModProcLine_LT.Status::Open);
-        ModProcLine_LT.SetRange(Responsibility, Code);
+        ModProcLine_LT.SetRange(Responsibility, Rec.Code);
         ModProcLine_LT.SetFilter("Due Date", PurchPerson_GT.GetFilter("Date Filter"));
         MATRIX_CellData[ColumnID_P] := ModProcLine_LT.Count();
     end;
@@ -711,7 +711,7 @@ page 5079439 "BET FN Employees To Do List"
         ModProcLine_LT.Reset();
         ModProcLine_LT.SetCurrentKey(Status, Responsibility, "Due Date");
         ModProcLine_LT.SetRange(Status, ModProcLine_LT.Status::Open);
-        ModProcLine_LT.SetRange(Responsibility, Code);
+        ModProcLine_LT.SetRange(Responsibility, Rec.Code);
         ModProcLine_LT.SetFilter("Due Date", PurchPerson_GT.GetFilter("Date Filter"));
 
         Page.Run(Page::"BET FN Model Procedure Cal", ModProcLine_LT);

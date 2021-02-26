@@ -18,22 +18,22 @@ page 5079245 "BET FN Label Type"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Process; Process)
+                field(Process; Rec.Process)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Process.';
                 }
-                field("Weighting Base"; "Weighting Base")
+                field("Weighting Base"; Rec."Weighting Base")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weighting Base.';

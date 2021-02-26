@@ -32,7 +32,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
@@ -40,7 +40,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
                     StyleExpr = ExprEmphasize_G;
                     Visible = false;
                 }
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
@@ -48,28 +48,28 @@ page 5407522 "BET FN Item Search Vrnts FactB"
                     StyleExpr = ExprEmphasize_G;
                     Visible = false;
                 }
-                field("Statistic Colour Code"; "BET FN Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -96,7 +96,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
                     StyleExpr = ExprEmphasize_G;
                     Visible = AvailCtrlVisible_G;
                 }
-                field(Inventory; "BET FN Inventory")
+                field(Inventory; Rec."BET FN Inventory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory.';
@@ -123,7 +123,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         Clear(ColourText_G);
         if IsFirstColourVariant() then begin
             ExprEmphasize_G := true;
-            if ColoursAssigned_GT.Get("Item No.", "BET FN Colour") then
+            if ColoursAssigned_GT.Get(Rec."Item No.", Rec."BET FN Colour") then
                 ColourText_G := ColoursAssigned_GT."Colour Description";
             SetCurrIndentation(true);
         end else begin
@@ -160,16 +160,16 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         SeasonColourFilter_L: Text[1024];
         First_L: Boolean;
     begin
-        Reset();
-        SetCurrentKey("Item No.", "BET FN Colour");
+        Rec.Reset();
+        Rec.SetCurrentKey("Item No.", "BET FN Colour");
         if not SearchTable_PT.IsEmpty() then begin
-            SetRange("Item No.", SearchTable_PT."Item No.");
+            Rec.SetRange("Item No.", SearchTable_PT."Item No.");
             if SearchTable_PT.GetFilter("Colour Filter") <> '' then
-                SetFilter("BET FN Colour", SearchTable_PT.GetFilter("Colour Filter"));
+                Rec.SetFilter("BET FN Colour", SearchTable_PT.GetFilter("Colour Filter"));
             if SearchTable_PT.GetFilter("Size Run Filter") <> '' then
-                SetFilter("BET FN Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
+                Rec.SetFilter("BET FN Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
             if SearchTable_PT.GetFilter("Size Filter") <> '' then
-                SetFilter("BET FN Size", SearchTable_PT.GetFilter("Size Filter"));
+                Rec.SetFilter("BET FN Size", SearchTable_PT.GetFilter("Size Filter"));
             if SearchTable_PT.GetFilter("Colour Season Filter") <> '' then begin
                 SeasonColour_LT.Reset();
                 SeasonColour_LT.SetRange("Item No.", SearchTable_PT."Item No.");
@@ -186,10 +186,10 @@ page 5407522 "BET FN Item Search Vrnts FactB"
                         end else
                             SeasonColourFilter_L := SeasonColourFilter_L + '|' + SeasonColour_LT."Colour Code";
                     until SeasonColour_LT.Next() = 0;
-                SetFilter("BET FN Colour", SeasonColourFilter_L);
+                Rec.SetFilter("BET FN Colour", SeasonColourFilter_L);
             end;
         end else
-            SetRange("Item No.", '');
+            Rec.SetRange("Item No.", '');
         CurrPage.Update();
     end;
 
@@ -242,10 +242,10 @@ page 5407522 "BET FN Item Search Vrnts FactB"
     begin
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
-        ItemVariant_LT.SetRange("Item No.", "Item No.");
-        ItemVariant_LT.SetRange("BET FN Colour", "BET FN Colour");
-        ItemVariant_LT.SetRange("BET FN Size Run", "BET FN Size Run");
-        if ItemVariant_LT.FindFirst() and (ItemVariant_LT.Code = Code) then
+        ItemVariant_LT.SetRange("Item No.", Rec."Item No.");
+        ItemVariant_LT.SetRange("BET FN Colour", Rec."BET FN Colour");
+        ItemVariant_LT.SetRange("BET FN Size Run", Rec."BET FN Size Run");
+        if ItemVariant_LT.FindFirst() and (ItemVariant_LT.Code = Rec.Code) then
             exit(true);
         exit(false);
     end;
@@ -254,12 +254,12 @@ page 5407522 "BET FN Item Search Vrnts FactB"
     procedure SetCurrIndentation(CurrIndentation: Boolean)
     begin
         TempItemVariant_GTT.Reset();
-        TempItemVariant_GTT.SetRange("Item No.", "Item No.");
-        TempItemVariant_GTT.SetRange("Variant Code", Code);
+        TempItemVariant_GTT.SetRange("Item No.", Rec."Item No.");
+        TempItemVariant_GTT.SetRange("Variant Code", Rec.Code);
         if not TempItemVariant_GTT.Find('-') then begin
             TempItemVariant_GTT.Init();
-            TempItemVariant_GTT."Item No." := "Item No.";
-            TempItemVariant_GTT."Variant Code" := Code;
+            TempItemVariant_GTT."Item No." := Rec."Item No.";
+            TempItemVariant_GTT."Variant Code" := Rec.Code;
             if CurrIndentation = true then
                 TempItemVariant_GTT.Indentation := 0
             else

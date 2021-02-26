@@ -42,8 +42,8 @@ page 5079307 "BET FN Whole Sale Availability"
                 field(ItemNoFilterCtrl; ItemNoFilter)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
+                    Tooltip = 'Specifies the Item No. Filter.';
                     ShowMandatory = true;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -67,8 +67,8 @@ page 5079307 "BET FN Whole Sale Availability"
                 field(ItemNo2FilterCtrl; ItemNo2Filter)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. 2 Filter.';
                     Caption = 'Item No. 2 Filter';
+                    Tooltip = 'Specifies the Item No. 2 Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -91,8 +91,8 @@ page 5079307 "BET FN Whole Sale Availability"
                 field(ItemColourCtrl; ItemColour_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Colour.';
                     Caption = 'Item Colour';
+                    Tooltip = 'Specifies the Item Colour.';
                     ShowMandatory = true;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -115,8 +115,8 @@ page 5079307 "BET FN Whole Sale Availability"
                 field("Current Season"; CurrentSeason_G)
                 {
                     ApplicationArea = All;
+                    Caption = 'Current Sales Season';
                     Tooltip = 'Specifies the Current Sales Season.';
-                    Caption = 'Sales Season';
                     Importance = Promoted;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -138,8 +138,8 @@ page 5079307 "BET FN Whole Sale Availability"
                 field("Location Filter"; LocationFilter_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
+                    Tooltip = 'Specifies the Location Filter.';
                     Importance = Promoted;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -223,29 +223,34 @@ page 5079307 "BET FN Whole Sale Availability"
                 {
                     Caption = 'Assigned Colours';
                     Editable = false;
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
+                        Caption = 'Item No.';
                         Tooltip = 'Specifies the Item No.';
                     }
-                    field("Item Description"; "Item Description")
+                    field("Item Description"; Rec."Item Description")
                     {
                         ApplicationArea = All;
+                        Caption = 'Item Description';
                         Tooltip = 'Specifies the Item Description.';
                     }
-                    field("Colour Code"; "Colour Code")
+                    field("Colour Code"; Rec."Colour Code")
                     {
                         ApplicationArea = All;
+                        Caption = 'Colour Code';
                         Tooltip = 'Specifies the Colour Code.';
                     }
-                    field("Colour Description"; "Colour Description")
+                    field("Colour Description"; Rec."Colour Description")
                     {
                         ApplicationArea = All;
+                        Caption = 'Colour Description';
                         Tooltip = 'Specifies the Colour Description.';
                     }
-                    field("Statistic Colour Code"; "Statistic Colour Code")
+                    field("Statistic Colour Code"; Rec."Statistic Colour Code")
                     {
                         ApplicationArea = All;
+                        Caption = 'Statistic Colour Code';
                         Tooltip = 'Specifies the Statistic Colour Code.';
                     }
                 }
@@ -340,7 +345,7 @@ page 5079307 "BET FN Whole Sale Availability"
 
     trigger OnAfterGetRecord()
     begin
-        if not Item_GT.Get("Item No.") then
+        if not Item_GT.Get(Rec."Item No.") then
             Item_GT.Init();
     end;
 
@@ -439,9 +444,9 @@ page 5079307 "BET FN Whole Sale Availability"
         if (ItemColour_G = '') or (ItemNoFilter = '') then
             exit;
 
-        SetRange("Item No.", ItemNoFilter);
-        SetRange("Colour Code", ItemColour_G);
-        FindFirst();
+        Rec.SetRange("Item No.", ItemNoFilter);
+        Rec.SetRange("Colour Code", ItemColour_G);
+        Rec.FindFirst();
 
         case AnalysType_G of   // nicht machen
             AnalysType_G::Inventory:
@@ -530,7 +535,7 @@ page 5079307 "BET FN Whole Sale Availability"
         ToDate_G := CalcDate(CalcDateCurrWeekTxt, WorkDate());
         NextWeek_G := ToDate_G + 1;
         LineNo_G := 0;
-        Item2_Gt.Get("Item No.");
+        Item2_Gt.Get(Rec."Item No.");
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
         FullAvailFrom_G := 0D;
@@ -560,8 +565,8 @@ page 5079307 "BET FN Whole Sale Availability"
     begin
         // ist gewählter Größengang dem Artikel zugeordnet
         ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-        ItemVariant_LT.SetRange("Item No.", "Item No.");
-        ItemVariant_LT.SetRange("BET FN Colour", "Colour Code");
+        ItemVariant_LT.SetRange("Item No.", Rec."Item No.");
+        ItemVariant_LT.SetRange("BET FN Colour", Rec."Colour Code");
         ItemVariant_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
         Clear(G_G);
         SizesAssi_GT.SetCurrentKey("Size Run", Sequence, Size);
@@ -589,8 +594,8 @@ page 5079307 "BET FN Whole Sale Availability"
     begin
         FashionSetup_LT.Get();
         FullAvailFrom_G := Planning_LT.FindPlan(
-                         "Item No.",                      // Artikel
-                         "Colour Code",                   // Farbe
+                         Rec."Item No.",                      // Artikel
+                         Rec."Colour Code",                   // Farbe
                          Item2_Gt."Vendor No.",           // Lieferant
                                                           //Item2_Gt."Product Group Code",   // Produktgruppe  // beterna CLI 09.12.2018
                          Item2_Gt."BET FN Division",               // Abteilung
@@ -621,7 +626,7 @@ page 5079307 "BET FN Whole Sale Availability"
         PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", Item2_Gt."No.");
-        PurchLine_LT.SetRange("BET FN Colour", "Colour Code");
+        PurchLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
         PurchLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
         PurchLine_LT.SetFilter("Expected Receipt Date", '>%1', CalcDate(CalcDateCurrWeekTxt, WorkDate()));
         PurchLine_LT.SetFilter("Outstanding Quantity", '<>0');
@@ -653,7 +658,7 @@ page 5079307 "BET FN Whole Sale Availability"
         PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", Item2_Gt."No.");
-        PurchLine_LT.SetRange("BET FN Colour", "Colour Code");
+        PurchLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
         PurchLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
         PurchLine_LT.SetFilter("Expected Receipt Date", '<=%1', CalcDate(CalcDateCurrWeekTxt, WorkDate()));
         PurchLine_LT.SetFilter("Outstanding Quantity", '<>0');
@@ -744,13 +749,13 @@ page 5079307 "BET FN Whole Sale Availability"
             ValueEntry_LT.Reset();
             ValueEntry_LT.SetRange("Item No.", Item2_Gt."No.");
             ValueEntry_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-            ValueEntry_LT.SetRange("BET FN Colour", "Colour Code");
+            ValueEntry_LT.SetRange("BET FN Colour", Rec."Colour Code");
             ValueEntry_LT.SetRange("BET FN Size", G_G[i_L]);
             ValueEntry_LT.SetFilter("Location Code", InventoryLocationFilter_L);
             ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
 
             B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity" -
-            AvailCalcMgt_LC.GetAllocatedQuantity(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+            AvailCalcMgt_LC.GetAllocatedQuantity(Item2_Gt."No.", Rec."Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
                 '', SalesLocationFilter_L, '');
             if B_G[i_L] <> 0 then
                 BStr_G[i_L] := Format(B_G[i_L]);
@@ -762,7 +767,7 @@ page 5079307 "BET FN Whole Sale Availability"
             PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
             PurchaseLine_LT.SetRange("No.", Item2_Gt."No.");
             PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-            PurchaseLine_LT.SetRange("BET FN Colour", "Colour Code");
+            PurchaseLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
             PurchaseLine_LT.SetRange("BET FN Size", G_G[i_L]);
             PurchaseLine_LT.SetFilter("Expected Receipt Date", '<=%1', ToDate_G);
             PurchaseLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
@@ -778,13 +783,13 @@ page 5079307 "BET FN Whole Sale Availability"
                 SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                 SalesLine_LT.SetRange("No.", Item2_Gt."No.");
                 SalesLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-                SalesLine_LT.SetRange("BET FN Colour", "Colour Code");
+                SalesLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
                 SalesLine_LT.SetRange("BET FN Size", G_G[i_L]);
                 SalesLine_LT.SetFilter("Location Code", SalesLocationFilter_L);
                 SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
                 A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)" +
-                AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+                AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", Rec."Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
                     '', '', SalesLocationFilter_L, '');
 
                 AG_G := AG_G + A_G[i_L];
@@ -805,14 +810,14 @@ page 5079307 "BET FN Whole Sale Availability"
                 SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                 SalesLine_LT.SetRange("No.", Item2_Gt."No.");
                 SalesLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-                SalesLine_LT.SetRange("BET FN Colour", "Colour Code");
+                SalesLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
                 SalesLine_LT.SetRange("BET FN Size", G_G[i_L]);
                 SalesLine_LT.SetFilter("Location Code", SalesLocationFilter_L);
                 SalesLine_LT.SetRange("Shipment Date", 0D, TempAvailDateBuffer_GT.Date - 1);
                 SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
                 A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)" +
-                  AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+                  AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", Rec."Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
                     SalesLine_LT.GetFilter("Shipment Date"), '', SalesLocationFilter_L, '');
 
                 AG_G := AG_G + A_G[i_L];
@@ -850,7 +855,7 @@ page 5079307 "BET FN Whole Sale Availability"
                             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                             SalesLine_LT.SetRange("No.", Item2_Gt."No.");
                             SalesLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-                            SalesLine_LT.SetRange("BET FN Colour", "Colour Code");
+                            SalesLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
                             SalesLine_LT.SetRange("BET FN Size", G_G[i_L]);
                             SalesLine_LT.SetRange("Shipment Date", DateFromLoc_L, ToDate_G);
                             SalesLine_LT.SetFilter("Location Code", SalesLocationFilter_L);
@@ -861,14 +866,14 @@ page 5079307 "BET FN Whole Sale Availability"
                             PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                             PurchaseLine_LT.SetRange("No.", Item2_Gt."No.");
                             PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-                            PurchaseLine_LT.SetRange("BET FN Colour", "Colour Code");
+                            PurchaseLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
                             PurchaseLine_LT.SetRange("BET FN Size", G_G[i_L]);
                             PurchaseLine_LT.SetRange("Expected Receipt Date", DateFromLoc_L, ToDate_G);
                             PurchaseLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
                             PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
 
                             A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)" +
-                                        AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+                                        AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", Rec."Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
                                         SalesLine_LT.GetFilter("Shipment Date"), '', SalesLocationFilter_L, '');
 
                             O_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
@@ -908,7 +913,7 @@ page 5079307 "BET FN Whole Sale Availability"
                 SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                 SalesLine_LT.SetRange("No.", Item2_Gt."No.");
                 SalesLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-                SalesLine_LT.SetRange("BET FN Colour", "Colour Code");
+                SalesLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
                 SalesLine_LT.SetRange("BET FN Size", G_G[i_L]);
                 SalesLine_LT.SetFilter("Shipment Date", '>=%1', DateFromLoc_L);
                 SalesLine_LT.SetFilter("Location Code", SalesLocationFilter_L);
@@ -919,14 +924,14 @@ page 5079307 "BET FN Whole Sale Availability"
                 PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                 PurchaseLine_LT.SetRange("No.", Item2_Gt."No.");
                 PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-                PurchaseLine_LT.SetRange("BET FN Colour", "Colour Code");
+                PurchaseLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
                 PurchaseLine_LT.SetRange("BET FN Size", G_G[i_L]);
                 PurchaseLine_LT.SetFilter("Expected Receipt Date", '>=%1', DateFromLoc_L);
                 PurchaseLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
                 PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
 
                 A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)" +
-                  AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+                  AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", Rec."Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
                     SalesLine_LT.GetFilter("Shipment Date"), '', SalesLocationFilter_L, '');
 
                 O_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
@@ -962,7 +967,7 @@ page 5079307 "BET FN Whole Sale Availability"
         QtyLine_GT.Text := Descript_P;
         QtyLine_GT."Item No." := Item2_Gt."No.";
         QtyLine_GT."Size Run" := SizeRunsAssi_GT."Size Run";
-        QtyLine_GT.Colour := "Colour Code";
+        QtyLine_GT.Colour := Rec."Colour Code";
         QtyLine_GT."Line No." := LineNo_G;
         QtyLine_GT."Source Type" := QtyLine_GT."Source Type"::"Master Record";
         QtyLine_GT."User ID" := UserId();
@@ -1075,9 +1080,9 @@ page 5079307 "BET FN Whole Sale Availability"
     begin
         AvailLine_LT.SetRange("User ID", UserId());
         AvailLine_LT.SetRange("Source Type", AvailLine_LT."Source Type"::"Master Record");
-        AvailLine_LT.SetRange("Item No.", "Item No.");
+        AvailLine_LT.SetRange("Item No.", Rec."Item No.");
         AvailLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
-        AvailLine_LT.SetRange(Colour, "Colour Code");
+        AvailLine_LT.SetRange(Colour, Rec."Colour Code");
         AvailLine_LT.SetRange("Line Type", AvailLine_LT."Line Type"::Available);
         PreviousLine_LT.CopyFilters(AvailLine_LT);
         NextLine_LT.CopyFilters(AvailLine_LT);
@@ -1152,9 +1157,9 @@ page 5079307 "BET FN Whole Sale Availability"
         AvailLine_LT.Reset();
         AvailLine_LT.SetRange("Source Type", AvailLine_LT."Source Type"::"Master Record");
         AvailLine_LT.SetRange("User ID", UserId());
-        AvailLine_LT.SetRange("Item No.", "Item No.");
+        AvailLine_LT.SetRange("Item No.", Rec."Item No.");
         AvailLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
-        AvailLine_LT.SetRange(Colour, "Colour Code");
+        AvailLine_LT.SetRange(Colour, Rec."Colour Code");
         AvailLine_LT.SetRange("Line Type", AvailLine_LT."Line Type"::Available);
         if AvailLine_LT.Find('-') then
             repeat
@@ -1171,7 +1176,7 @@ page 5079307 "BET FN Whole Sale Availability"
     begin
         QtyLine_GT.DeleteAll();
         LineNo_G := 0;
-        Item2_Gt.Get("Item No.");
+        Item2_Gt.Get(Rec."Item No.");
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
         if SizeRunsAssi_GT.FindSet() then begin
@@ -1267,9 +1272,9 @@ page 5079307 "BET FN Whole Sale Availability"
                     SalesLine_LT.Reset();
                     SalesLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
                     SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    SalesLine_LT.SetRange("No.", "Item No.");
+                    SalesLine_LT.SetRange("No.", Rec."Item No.");
                     SalesLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-                    SalesLine_LT.SetRange("BET FN Colour", "Colour Code");
+                    SalesLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
                     SalesLine_LT.SetRange("BET FN Size", G_G[i_L]);
                     SalesLine_LT.SetRange("Shipment Date", 0D, TempAvailDateBuffer_GT."Last of week");
                     SalesLine_LT.SetFilter("Location Code", CheckLocationCode_G);
@@ -1278,18 +1283,18 @@ page 5079307 "BET FN Whole Sale Availability"
                     PurchaseLine_LT.Reset();
                     PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
                     PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    PurchaseLine_LT.SetRange("No.", "Item No.");
+                    PurchaseLine_LT.SetRange("No.", Rec."Item No.");
                     PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-                    PurchaseLine_LT.SetRange("BET FN Colour", "Colour Code");
+                    PurchaseLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
                     PurchaseLine_LT.SetRange("BET FN Size", G_G[i_L]);
                     PurchaseLine_LT.SetRange("Expected Receipt Date", 0D, TempAvailDateBuffer_GT."Last of week");
                     PurchaseLine_LT.SetRange("Location Code", CheckLocationCode_G);
                     PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
 
                     ValueEntry_LT.Reset();
-                    ValueEntry_LT.SetRange("Item No.", "Item No.");
+                    ValueEntry_LT.SetRange("Item No.", Rec."Item No.");
                     ValueEntry_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-                    ValueEntry_LT.SetRange("BET FN Colour", "Colour Code");
+                    ValueEntry_LT.SetRange("BET FN Colour", Rec."Colour Code");
                     ValueEntry_LT.SetRange("Location Code", CheckLocationCode_G);
                     ValueEntry_LT.SetRange("BET FN Size", G_G[i_L]);
                     ValueEntry_LT.SetRange("Posting Date", 0D, TempAvailDateBuffer_GT."Last of week");
@@ -1320,7 +1325,7 @@ page 5079307 "BET FN Whole Sale Availability"
         QtyLine_GT.DeleteAll();
 
         LineNo_G := 0;
-        Item2_Gt.Get("Item No.");
+        Item2_Gt.Get(Rec."Item No.");
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
         if SizeRunsAssi_GT.FindSet() then begin
@@ -1370,9 +1375,9 @@ page 5079307 "BET FN Whole Sale Availability"
         Clear(FStr_G);
 
         ValueEntry_LT.Reset();
-        ValueEntry_LT.SetRange("Item No.", "Item No.");
+        ValueEntry_LT.SetRange("Item No.", Rec."Item No.");
         ValueEntry_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-        ValueEntry_LT.SetRange("BET FN Colour", "Colour Code");
+        ValueEntry_LT.SetRange("BET FN Colour", Rec."Colour Code");
         ValueEntry_LT.SetRange("Location Code", CheckLocationCode_G);
 
         for i_L := 1 to NosOfSizes_G do begin
@@ -1388,9 +1393,9 @@ page 5079307 "BET FN Whole Sale Availability"
             PurchaseLine_LT.Reset();
             PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
             PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-            PurchaseLine_LT.SetRange("No.", "Item No.");
+            PurchaseLine_LT.SetRange("No.", Rec."Item No.");
             PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-            PurchaseLine_LT.SetRange("BET FN Colour", "Colour Code");
+            PurchaseLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
             PurchaseLine_LT.SetRange("Location Code", CheckLocationCode_G);
             PurchaseLine_LT.SetRange("BET FN Size", G_G[i_L]);
             PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
@@ -1406,9 +1411,9 @@ page 5079307 "BET FN Whole Sale Availability"
             SalesLine_LT.Reset();
             SalesLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-            SalesLine_LT.SetRange("No.", "Item No.");
+            SalesLine_LT.SetRange("No.", Rec."Item No.");
             SalesLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-            SalesLine_LT.SetRange("BET FN Colour", "Colour Code");
+            SalesLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
             SalesLine_LT.SetRange("BET FN Size", G_G[i_L]);
             SalesLine_LT.SetRange("Location Code", CheckLocationCode_G);
             SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
@@ -1424,7 +1429,7 @@ page 5079307 "BET FN Whole Sale Availability"
             WarehouseShipmentLine_LT.Reset();
             WarehouseShipmentLine_LT.SetRange("Item No.");
             WarehouseShipmentLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-            WarehouseShipmentLine_LT.SetRange("BET FN Colour", "Colour Code");
+            WarehouseShipmentLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
             WarehouseShipmentLine_LT.SetRange("Location Code", CheckLocationCode_G);
             WarehouseShipmentLine_LT.SetRange("BET FN Size", G_G[i_L]);
             WarehouseShipmentLine_LT.CalcSums("Qty. Outstanding");
@@ -1438,7 +1443,7 @@ page 5079307 "BET FN Whole Sale Availability"
             WarehouseShipmentLine_LT.Reset();
             WarehouseShipmentLine_LT.SetRange("Item No.");
             WarehouseShipmentLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-            WarehouseShipmentLine_LT.SetRange("BET FN Colour", "Colour Code");
+            WarehouseShipmentLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
             WarehouseShipmentLine_LT.SetRange("Location Code", CheckLocationCode_G);
             WarehouseShipmentLine_LT.SetRange("BET FN Size", G_G[i_L]);
             WarehouseShipmentLine_LT.SetRange("BET FN Header Status", WarehouseShipmentLine_LT."BET FN Header Status"::Released);
@@ -1452,7 +1457,7 @@ page 5079307 "BET FN Whole Sale Availability"
             WarehouseShipmentLine_LT.Reset();
             WarehouseShipmentLine_LT.SetRange("Item No.");
             WarehouseShipmentLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-            WarehouseShipmentLine_LT.SetRange("BET FN Colour", "Colour Code");
+            WarehouseShipmentLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
             WarehouseShipmentLine_LT.SetRange("Location Code", CheckLocationCode_G);
             WarehouseShipmentLine_LT.SetRange("BET FN Size", G_G[i_L]);
             WarehouseShipmentLine_LT.CalcSums("Qty. to Ship");
@@ -1484,7 +1489,7 @@ page 5079307 "BET FN Whole Sale Availability"
         SetCompany();
         QtyLine_GT.DeleteAll();
         LineNo_G := 0;
-        Item2_Gt.Get("Item No.");
+        Item2_Gt.Get(Rec."Item No.");
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
         if SizeRunsAssi_GT.FindSet() then begin
@@ -1515,8 +1520,8 @@ page 5079307 "BET FN Whole Sale Availability"
                                 "Document No.", "Location Code", "BET FN Size");
         SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        SalesLine_LT.SetRange("No.", "Item No.");
-        SalesLine_LT.SetRange("BET FN Colour", "Colour Code");
+        SalesLine_LT.SetRange("No.", Rec."Item No.");
+        SalesLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
         SalesLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
         SalesLine_LT.SetRange("Location Code", CheckLocationCode_G);
         SalesLine_LT.SetFilter("Outstanding Quantity", '<>0');
@@ -1681,7 +1686,7 @@ page 5079307 "BET FN Whole Sale Availability"
         SetCompany();
         QtyLine_GT.DeleteAll();
         LineNo_G := 0;
-        Item2_Gt.Get("Item No.");
+        Item2_Gt.Get(Rec."Item No.");
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
         if SizeRunsAssi_GT.FindSet() then begin
@@ -1716,8 +1721,8 @@ page 5079307 "BET FN Whole Sale Availability"
                                 "Location Code", "BET FN Size");
         PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
-        PurchLine_LT.SetRange("No.", "Item No.");
-        PurchLine_LT.SetRange("BET FN Colour", "Colour Code");
+        PurchLine_LT.SetRange("No.", Rec."Item No.");
+        PurchLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
         PurchLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
         PurchLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
         PurchLine_LT.SetFilter("Outstanding Quantity", '<>0');

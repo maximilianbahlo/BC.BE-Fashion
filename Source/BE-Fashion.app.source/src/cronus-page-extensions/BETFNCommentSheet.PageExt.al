@@ -8,7 +8,7 @@ pageextension 5407693 "BET FN Comment Sheet" extends "Comment Sheet"
     {
         addlast(Control1)
         {
-            field("Picking Document"; "BET FN Picking Document")
+            field("Picking Document"; Rec."BET FN Picking Document")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Picking Document.';

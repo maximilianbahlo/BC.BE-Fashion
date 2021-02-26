@@ -245,10 +245,10 @@ page 5138666 "BET FN Planning Entry Analysis"
             repeater(Group)
             {
                 Editable = false;
-                IndentationColumn = Indentation;
+                IndentationColumn = Rec.Indentation;
                 IndentationControls = Indentation, "Level 1 Description", "Level 2 Description", "Level 3 Description", "Level 4 Description";
                 ShowAsTree = true;
-                field(Indentation; Indentation)
+                field(Indentation; Rec.Indentation)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Indentation.';
@@ -257,25 +257,25 @@ page 5138666 "BET FN Planning Entry Analysis"
                     Enabled = false;
                     HideValue = true;
                 }
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                     Visible = false;
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Visible = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     StyleExpr = Style_G;
                 }
-                field("Level 1 Description"; "Level 1 Description")
+                field("Level 1 Description"; Rec."Level 1 Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level 1 Description.';
@@ -283,7 +283,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                     StyleExpr = Style_G;
                     Visible = false;
                 }
-                field("Level 2 Description"; "Level 2 Description")
+                field("Level 2 Description"; Rec."Level 2 Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level 2 Description.';
@@ -291,7 +291,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                     StyleExpr = Style_G;
                     Visible = false;
                 }
-                field("Level 3 Description"; "Level 3 Description")
+                field("Level 3 Description"; Rec."Level 3 Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level 3 Description.';
@@ -299,7 +299,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                     StyleExpr = Style_G;
                     Visible = false;
                 }
-                field("Level 4 Description"; "Level 4 Description")
+                field("Level 4 Description"; Rec."Level 4 Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level 4 Description.';
@@ -307,56 +307,56 @@ page 5138666 "BET FN Planning Entry Analysis"
                     StyleExpr = Style_G;
                     Visible = false;
                 }
-                field(Level1; Level1)
+                field(Level1; Rec.Level1)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level1.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
-                field(Level2; Level2)
+                field(Level2; Rec.Level2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level2.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
-                field(Level3; Level3)
+                field(Level3; Rec.Level3)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level3.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
-                field(Level4; Level4)
+                field(Level4; Rec.Level4)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level4.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
-                field("Plan Sales Amount"; "Plan Sales Amount")
+                field("Plan Sales Amount"; Rec."Plan Sales Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
-                field("Purchase Value Sales"; "Purchase Value Sales")
+                field("Purchase Value Sales"; Rec."Purchase Value Sales")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Value Sales.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
-                field("Purchase Value"; "Purchase Value")
+                field("Purchase Value"; Rec."Purchase Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Value.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
-                field("Purchase Quantity"; "Purchase Quantity")
+                field("Purchase Quantity"; Rec."Purchase Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Quantity.';
@@ -402,16 +402,16 @@ page 5138666 "BET FN Planning Entry Analysis"
         end;
         */
 
-        case "Line Type" of
-            "Line Type"::Total:
+        case Rec."Line Type" of
+            Rec."Line Type"::Total:
                 Style_G := 'Favorable';    //### Gesamt
-            "Line Type"::L1:
+            Rec."Line Type"::L1:
                 Style_G := 'StrongAccent';      //### Ebene 1
-            "Line Type"::L2:
+            Rec."Line Type"::L2:
                 Style_G := 'StandardAccent';    //### Ebene 2
-            "Line Type"::L3:
+            Rec."Line Type"::L3:
                 Style_G := 'Strong';      //### Ebene 3
-            "Line Type"::L4:
+            Rec."Line Type"::L4:
                 Style_G := 'None';          //### Ebene 4
         end;
 
@@ -440,7 +440,7 @@ page 5138666 "BET FN Planning Entry Analysis"
         //### BEDAV OL ASH 151221...
         PlanningAnalysisMgt_LC.CreateTempPlanningEntryTable(Rec, FilterArray_G, HideEmptyLines_G, CreateByQuery_G);
 
-        FindSet();
+        Rec.FindSet();
         CurrPage.Update(false);
         //### ...BEDAV OL ASH 151221
     end;

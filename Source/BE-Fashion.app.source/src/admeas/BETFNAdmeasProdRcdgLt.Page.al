@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5407794 "BET FN Admeas Prod Rcdg Lt"
 {
     ApplicationArea = All;
@@ -73,6 +72,3 @@ page 5407794 "BET FN Admeas Prod Rcdg Lt"
     {
     }
 }
-
-//#pragma implicitwith restore
-

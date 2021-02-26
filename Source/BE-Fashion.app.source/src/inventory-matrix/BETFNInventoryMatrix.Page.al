@@ -697,48 +697,48 @@ page 5079316 "BET FN Inventory Matrix"
 
     trigger OnOpenPage()
     begin
-        SetItemNoFilter(GetFilter("Item No. Filter"));
+        SetItemNoFilter(Rec.GetFilter("Item No. Filter"));
 
-        if GetFilter("Colour Filter") <> '' then
-            SetColourFilter(GetFilter("Colour Filter"));
+        if Rec.GetFilter("Colour Filter") <> '' then
+            SetColourFilter(Rec.GetFilter("Colour Filter"));
 
-        if GetFilter("Location Filter") <> '' then
-            SetLocationFilter(GetFilter("Location Filter"));
+        if Rec.GetFilter("Location Filter") <> '' then
+            SetLocationFilter(Rec.GetFilter("Location Filter"));
 
-        if GetFilter("Size Run Filter") <> '' then
-            SetSizeRunFilter(GetFilter("Size Run Filter"));
+        if Rec.GetFilter("Size Run Filter") <> '' then
+            SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
 
         DateFilterInventory_G := '';
-        SetFilter("Date Filter Inventory", DateFilterInventory_G);
+        Rec.SetFilter("Date Filter Inventory", DateFilterInventory_G);
         DateFilterSales_G := '';
-        SetFilter("Date Filter Sales", DateFilterSales_G);
+        Rec.SetFilter("Date Filter Sales", DateFilterSales_G);
         DateFilterPurchase_G := '';
-        SetFilter("Date Filter Purchase", DateFilterPurchase_G);
+        Rec.SetFilter("Date Filter Purchase", DateFilterPurchase_G);
         DateFilterSalesOrder_G := '';
-        SetFilter("Date Filter Sales Order", DateFilterSalesOrder_G);
+        Rec.SetFilter("Date Filter Sales Order", DateFilterSalesOrder_G);
         DateFilterPurchaseOrder_G := '';
-        SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
+        Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
 
         if not SetFilter_G then begin
-            Reset();
+            Rec.Reset();
             ShowInventory_G := true;
             ColourFilter_G := '';
-            SetFilter("Colour Filter", ColourFilter_G);
+            Rec.SetFilter("Colour Filter", ColourFilter_G);
             SizeRunFilter_G := '';
-            SetFilter("Size Run Filter", SizeRunFilter_G);
+            Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
         end else begin
-            SetFilter("Colour Filter", '');
-            SetFilter("Size Run Filter", '');
-            SetFilter("Location Filter", '');
+            Rec.SetFilter("Colour Filter", '');
+            Rec.SetFilter("Size Run Filter", '');
+            Rec.SetFilter("Location Filter", '');
 
-            SetFilter("Item No. Filter", ItemNoFilter_G);
+            Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
 
             if ColourFilter_G <> '' then
-                SetFilter("Colour Filter", ColourFilter_G);
+                Rec.SetFilter("Colour Filter", ColourFilter_G);
             if SizeRunFilter_G <> '' then
-                SetFilter("Size Run Filter", SizeRunFilter_G);
+                Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
             if LocationFilter_G <> '' then
-                SetFilter("Location Filter", LocationFilter_G);
+                Rec.SetFilter("Location Filter", LocationFilter_G);
 
             if not SkipSales_G then
                 ShowSale_G := true;
@@ -844,113 +844,113 @@ page 5079316 "BET FN Inventory Matrix"
     local procedure ItemNoFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Item No. Filter", ItemNoFilter_G);
-        ItemNoFilter_G := GetFilter("Item No. Filter");
+        Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
+        ItemNoFilter_G := Rec.GetFilter("Item No. Filter");
     end;
 
     local procedure ItemNo2FilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
-        ItemNo2Filter_G := GetFilter("Item No. 2 Filter");
+        Rec.SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
+        ItemNo2Filter_G := Rec.GetFilter("Item No. 2 Filter");
     end;
 
     local procedure DivisionFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Division Filter", DivisionFilter_G);
-        DivisionFilter_G := GetFilter("Division Filter");
+        Rec.SetFilter("Division Filter", DivisionFilter_G);
+        DivisionFilter_G := Rec.GetFilter("Division Filter");
     end;
 
     local procedure MainWaregroupFilterGOnAfterVal()
     begin
         ShowOnPush();
-        SetFilter("Main Waregroup Filter", MainWaregroupFilter_G);
-        MainWaregroupFilter_G := GetFilter("Main Waregroup Filter");
+        Rec.SetFilter("Main Waregroup Filter", MainWaregroupFilter_G);
+        MainWaregroupFilter_G := Rec.GetFilter("Main Waregroup Filter");
     end;
 
     local procedure ItemCatFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Item Category Filter", ItemCatFilter_G);
-        ItemCatFilter_G := GetFilter("Item Category Filter");
+        Rec.SetFilter("Item Category Filter", ItemCatFilter_G);
+        ItemCatFilter_G := Rec.GetFilter("Item Category Filter");
     end;
 
     local procedure BrandFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Brand Filter", BrandFilter_G);
-        BrandFilter_G := GetFilter("Brand Filter");
+        Rec.SetFilter("Brand Filter", BrandFilter_G);
+        BrandFilter_G := Rec.GetFilter("Brand Filter");
     end;
 
     local procedure VendorFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Vendor Filter", VendorFilter_G);
-        VendorFilter_G := GetFilter("Vendor Filter");  // BEDAV USC 30.10.13
+        Rec.SetFilter("Vendor Filter", VendorFilter_G);
+        VendorFilter_G := Rec.GetFilter("Vendor Filter");  // BEDAV USC 30.10.13
     end;
 
     local procedure ColourFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Colour Filter", ColourFilter_G);
-        ColourFilter_G := GetFilter("Colour Filter");  // BEDAV USC 30.10.13
+        Rec.SetFilter("Colour Filter", ColourFilter_G);
+        ColourFilter_G := Rec.GetFilter("Colour Filter");  // BEDAV USC 30.10.13
     end;
 
     local procedure SizeRunFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Size Run Filter", SizeRunFilter_G);
-        SizeRunFilter_G := GetFilter("Size Run Filter");  // BEDAV USC 30.10.13
+        Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
+        SizeRunFilter_G := Rec.GetFilter("Size Run Filter");  // BEDAV USC 30.10.13
     end;
 
     local procedure LocationFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Location Filter", LocationFilter_G);
-        LocationFilter_G := GetFilter("Location Filter");  // BEDAV USC 30.10.13
+        Rec.SetFilter("Location Filter", LocationFilter_G);
+        LocationFilter_G := Rec.GetFilter("Location Filter");  // BEDAV USC 30.10.13
     end;
 
     local procedure SeasonFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        SetFilter("Season Filter", SeasonFilter_G);
-        SeasonFilter_G := GetFilter("Season Filter");
+        Rec.SetFilter("Season Filter", SeasonFilter_G);
+        SeasonFilter_G := Rec.GetFilter("Season Filter");
     end;
 
     local procedure DateFilterInventoryGOnAfterVal()
     begin
         MakeDateFilter(DateFilterInventory_G);  // beterna MTH 15.02.17
         ShowOnPush();
-        SetFilter("Date Filter Inventory", DateFilterInventory_G);
+        Rec.SetFilter("Date Filter Inventory", DateFilterInventory_G);
     end;
 
     local procedure DateFilterSalesGOnAfterValidat()
     begin
         MakeDateFilter(DateFilterSales_G);  // beterna MTH 15.02.17
         ShowOnPush();
-        SetFilter("Date Filter Sales", DateFilterSales_G);
+        Rec.SetFilter("Date Filter Sales", DateFilterSales_G);
     end;
 
     local procedure DateFilterPurchaseGOnAfterVali()
     begin
         MakeDateFilter(DateFilterPurchase_G);  // beterna MTH 15.02.17
         ShowOnPush();
-        SetFilter("Date Filter Purchase", DateFilterPurchase_G);
+        Rec.SetFilter("Date Filter Purchase", DateFilterPurchase_G);
     end;
 
     local procedure DateFilterSalesOrderGOnAfterVa()
     begin
         MakeDateFilter(DateFilterSalesOrder_G);  // beterna MTH 15.02.17
         ShowOnPush();
-        SetFilter("Date Filter Sales Order", DateFilterSalesOrder_G);
+        Rec.SetFilter("Date Filter Sales Order", DateFilterSalesOrder_G);
     end;
 
     local procedure DateFilterPurchaseOrderGOnAfte()
     begin
         MakeDateFilter(DateFilterPurchaseOrder_G);  // beterna MTH 15.02.17
         ShowOnPush();
-        SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
+        Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
     end;
 
     [Scope('OnPrem')]
@@ -968,8 +968,8 @@ page 5079316 "BET FN Inventory Matrix"
     begin
         // BEDAV FN BSF 09.07.2015 ...
         ShowOnPush();
-        SetFilter("Company Filter", CompanyFilter_G);
-        CompanyFilter_G := GetFilter("Company Filter");
+        Rec.SetFilter("Company Filter", CompanyFilter_G);
+        CompanyFilter_G := Rec.GetFilter("Company Filter");
         // ... BEDAV FN BSF 09.07.2015
     end;
 
@@ -978,7 +978,7 @@ page 5079316 "BET FN Inventory Matrix"
         MakeDateFilter(DateFilterWhsShipment_G);  // beterna MTH 15.02.17
         //BEDAV SF 22.02.16
         ShowOnPush();
-        SetFilter("Date Filter Whs. Shipment", DateFilterWhsShipment_G);
+        Rec.SetFilter("Date Filter Whs. Shipment", DateFilterWhsShipment_G);
     end;
 
     local procedure MakeDateFilter(var Filter_P: Text)

@@ -8,18 +8,18 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
     {
         addafter("No. Printed")
         {
-            field("Transport Medium"; "BET FN Transport Medium")
+            field("Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium.';
                 Editable = false;
             }
-            field("Transport Medium Description"; "BET FN Transport Medium Desc")
+            field("Transport Medium Description"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium Description.';
             }
-            field("Whse. Status"; "BET FN Warehouse Status")
+            field("Whse. Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whse. Status.';
@@ -28,13 +28,13 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
             group(User)
             {
                 Caption = 'User';
-                field("Registering by User"; "BET FN Registering By User")
+                field("Registering by User"; Rec."BET FN Registering By User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user that has registered the document.';
                     Editable = false;
                 }
-                field("Registering Time"; "BET FN Registering Time")
+                field("Registering Time"; Rec."BET FN Registering Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Registering Time.';
@@ -53,7 +53,7 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
                 Caption = 'Whse. Replenishment';
                 Editable = false;
                 Visible = ShowWhseMovRequests_G;
-                field("Whse. Replenishment from Zone"; "BET FN Whse Rplnsht Frm Zn")
+                field("Whse. Replenishment from Zone"; Rec."BET FN Whse Rplnsht Frm Zn")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Whse. Replenishment from Zone".';
@@ -65,7 +65,7 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
                 Caption = 'Whse. Replenishment';
                 Editable = false;
                 Visible = ShowWhseMovRequests_G;
-                field("Whse. Replenishment from Zone2"; "BET FN Whse Rplnsht Frm Zn")
+                field("Whse. Replenishment from Zone2"; Rec."BET FN Whse Rplnsht Frm Zn")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Whse. Replenishment from Zone".';
@@ -85,8 +85,8 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
 
     trigger OnAfterGetRecord()
     begin
-        ShowWhseMovRequests_G := (Type = Type::Movement) and ("BET FN Process Type" = "BET FN Process Type"::"Whse. Replenishment");
-        ShowWhsePickRequests_G := (Type = Type::Movement) and ("BET FN Process Type" = "BET FN Process Type"::Pick);
+        ShowWhseMovRequests_G := (Rec.Type = Rec.Type::Movement) and (Rec."BET FN Process Type" = Rec."BET FN Process Type"::"Whse. Replenishment");
+        ShowWhsePickRequests_G := (Rec.Type = Rec.Type::Movement) and (Rec."BET FN Process Type" = Rec."BET FN Process Type"::Pick);
     end;
 
     var

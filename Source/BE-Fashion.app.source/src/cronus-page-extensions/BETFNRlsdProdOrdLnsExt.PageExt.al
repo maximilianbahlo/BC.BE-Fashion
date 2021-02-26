@@ -8,17 +8,17 @@ pageextension 5407890 "BET FN Rlsd Prod Ord Lns Ext" extends "Released Prod. Ord
     {
         addafter("Description 2")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';

@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5407796 "BET FN Admeas Prod Rcdg Ln"
 {
     // beterna FD 25.07.17  - FieldEmphasis
@@ -708,6 +707,3 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
     end;
 }
-
-//#pragma implicitwith restore
-

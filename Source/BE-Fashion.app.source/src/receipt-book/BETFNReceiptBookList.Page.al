@@ -21,102 +21,102 @@ page 5079394 "BET FN Receipt Book List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Receipt Date"; "Receipt Date")
+                field("Receipt Date"; Rec."Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receipt Date.';
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Vendor/Customer No."; "Vendor/Customer No.")
+                field("Vendor/Customer No."; Rec."Vendor/Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor/Customer No.';
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                 }
-                field("Source Document"; "Source Document")
+                field("Source Document"; Rec."Source Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document.';
                 }
-                field("Source Document No."; "Source Document No.")
+                field("Source Document No."; Rec."Source Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document No.';
                 }
-                field("Qty. Units Of Measure"; "Qty. Units Of Measure")
+                field("Qty. Units Of Measure"; Rec."Qty. Units Of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Units Of Measure.';
                 }
-                field("Units Of Measure"; "Units Of Measure")
+                field("Units Of Measure"; Rec."Units Of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Units Of Measure.';
                 }
-                field("Receipt Qty."; "Receipt Qty.")
+                field("Receipt Qty."; Rec."Receipt Qty.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receipt Qty.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Hang/Lie Goods"; "Hang/Lie Goods")
+                field("Hang/Lie Goods"; Rec."Hang/Lie Goods")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Hang/Lie Goods.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Purchaser Code"; "Purchaser Code")
+                field("Purchaser Code"; Rec."Purchaser Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchaser Code.';
                 }
-                field(Comment; Comment)
+                field(Comment; Rec.Comment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comment.';
                 }
-                field("Package Nos."; "Package Nos.")
+                field("Package Nos."; Rec."Package Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Package number-series.';
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Date.';
                 }
-                field("Shipping Agent Code"; "Shipping Agent Code")
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Code.';
                 }
-                field(Costs; Costs)
+                field(Costs; Rec.Costs)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Costs.';
                 }
-                field("Vendor/Customer"; "Vendor/Customer")
+                field("Vendor/Customer"; Rec."Vendor/Customer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor/Customer.';
@@ -159,7 +159,7 @@ page 5079394 "BET FN Receipt Book List"
                     trigger OnAction()
                     begin
                         ReceiptBook_GT.Reset();
-                        ReceiptBook_GT.SetRange("Receipt Date", "Receipt Date");
+                        ReceiptBook_GT.SetRange("Receipt Date", Rec."Receipt Date");
                         Report.Run(Report::"BET FN Receipt Book", true, false, ReceiptBook_GT);
                     end;
                 }

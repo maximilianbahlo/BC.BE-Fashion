@@ -21,13 +21,13 @@ page 5079447 "BET FN Calendar"
             group(General)
             {
                 Caption = 'General';
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                     Editable = false;
                 }
-                field(City; City)
+                field(City; Rec.City)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the City.';
@@ -44,14 +44,14 @@ page 5079447 "BET FN Calendar"
                         SalesmanPurchaser_GT.Reset();
                         if Page.RunModal(0, SalesmanPurchaser_GT) = Action::LookupOK then
                             SalesmanPurchaserFilter_G := SalesmanPurchaser_GT.Code;
-                        CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter("Primary Key", SalesmanPurchaserFilter_G);
+                        CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter(Rec."Primary Key", SalesmanPurchaserFilter_G);
                     end;
 
                     trigger OnValidate()
                     begin
                         if SalesmanPurchaserFilter_G <> '' then
                             SalesmanPurchaser_GT.Get(SalesmanPurchaserFilter_G);
-                        CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter("Primary Key", SalesmanPurchaserFilter_G);
+                        CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter(Rec."Primary Key", SalesmanPurchaserFilter_G);
                     end;
                 }
             }
@@ -109,7 +109,7 @@ page 5079447 "BET FN Calendar"
                         CalendarMgt: Codeunit "Calendar Management";
                         WhereUsedList: Page "Where-Used Base Calendar";
                     begin
-                        CalendarMgt.CreateWhereUsedEntries("Primary Key");
+                        CalendarMgt.CreateWhereUsedEntries(Rec."Primary Key");
                         WhereUsedList.RunModal();
                         Clear(WhereUsedList);
                     end;
@@ -136,8 +136,8 @@ page 5079447 "BET FN Calendar"
 
     trigger OnAfterGetRecord()
     begin
-        CurrPage.KalenderSubform.Page.SetCalendarCode("Primary Key");
-        CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter("Primary Key", SalesmanPurchaserFilter_G);
+        CurrPage.KalenderSubform.Page.SetCalendarCode(Rec."Primary Key");
+        CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter(Rec."Primary Key", SalesmanPurchaserFilter_G);
     end;
 
     var

@@ -18,57 +18,57 @@ page 5232701 "BET FN Posted Grat Lns Subp"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Visible = false;
                 }
-                field("Contact No."; "Contact No.")
+                field("Contact No."; Rec."Contact No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact No.';
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                 }
-                field(City; City)
+                field(City; Rec.City)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the City.';
                     Visible = false;
                 }
-                field("No. Entries"; "No. Entries")
+                field("No. Entries"; Rec."No. Entries")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. Entries.';
                     BlankZero = true;
                 }
-                field("Sales (LCY)"; "Sales (LCY)")
+                field("Sales (LCY)"; Rec."Sales (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales (LCY).';
                 }
-                field("Gratification %"; "Gratification %")
+                field("Gratification %"; Rec."Gratification %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gratification %.';
                     BlankZero = true;
                 }
-                field("Gratification Amount (LCY)"; "Gratification Amount (LCY)")
+                field("Gratification Amount (LCY)"; Rec."Gratification Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gratification Amount (LCY).';
                     BlankZero = true;
                 }
-                field("Calculated Gratification %"; "Calculated Gratification %")
+                field("Calculated Gratification %"; Rec."Calculated Gratification %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculated Gratification %.';
                 }
-                field("Calculated Grat. Amount (LCY)"; "Calculated Grat. Amount (LCY)")
+                field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';

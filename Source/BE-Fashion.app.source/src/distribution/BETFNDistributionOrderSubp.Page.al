@@ -21,65 +21,65 @@ page 5079294 "BET FN Distribution Order Subp"
             {
                 FreezeColumn = "Size Run";
                 ShowCaption = false;
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Attached to"; "Attached to")
+                field("Attached to"; Rec."Attached to")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No. where this line is attached to.';
                     Editable = false;
                     Visible = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Order Created"; "Order Created")
+                field("Order Created"; Rec."Order Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Created.';
                     Editable = false;
                 }
-                field("Order No."; "Order No.")
+                field("Order No."; Rec."Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order No.';
                     Editable = OrderNoEditable_G;
                 }
-                field(Lot; Lot)
+                field(Lot; Rec.Lot)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot.';
                     Editable = LotEditable_G;
                     Visible = LotVisible_G;
                 }
-                field("Lot Quantity"; "Lot Quantity")
+                field("Lot Quantity"; Rec."Lot Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Quantity.';
@@ -93,13 +93,13 @@ page 5079294 "BET FN Distribution Order Subp"
                         LotQuantityOnAfterValidate();
                     end;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -110,7 +110,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field1Visible_G;
                     Width = 8;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -121,7 +121,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field2Visible_G;
                     Width = 8;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -132,7 +132,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field3Visible_G;
                     Width = 8;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -143,7 +143,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field4Visible_G;
                     Width = 8;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -154,7 +154,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field5Visible_G;
                     Width = 8;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -165,7 +165,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field6Visible_G;
                     Width = 8;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -176,7 +176,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field7Visible_G;
                     Width = 8;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -187,7 +187,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field8Visible_G;
                     Width = 8;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -198,7 +198,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field9Visible_G;
                     Width = 8;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -209,7 +209,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field10Visible_G;
                     Width = 8;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -220,7 +220,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field11Visible_G;
                     Width = 8;
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -231,7 +231,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field12Visible_G;
                     Width = 8;
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -242,7 +242,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field13Visible_G;
                     Width = 8;
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -253,7 +253,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field14Visible_G;
                     Width = 8;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -264,7 +264,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field15Visible_G;
                     Width = 8;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -275,7 +275,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field16Visible_G;
                     Width = 8;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -286,7 +286,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field17Visible_G;
                     Width = 8;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -297,7 +297,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field18Visible_G;
                     Width = 8;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -308,7 +308,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field19Visible_G;
                     Width = 8;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -319,7 +319,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field20Visible_G;
                     Width = 8;
                 }
-                field("Field 21"; "Field 21")
+                field("Field 21"; Rec."Field 21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 21.';
@@ -330,7 +330,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field21Visible_G;
                     Width = 8;
                 }
-                field("Field 22"; "Field 22")
+                field("Field 22"; Rec."Field 22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 22.';
@@ -341,7 +341,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field22Visible_G;
                     Width = 8;
                 }
-                field("Field 23"; "Field 23")
+                field("Field 23"; Rec."Field 23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 23.';
@@ -352,7 +352,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field23Visible_G;
                     Width = 8;
                 }
-                field("Field 24"; "Field 24")
+                field("Field 24"; Rec."Field 24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 24.';
@@ -363,7 +363,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field24Visible_G;
                     Width = 8;
                 }
-                field("Field 25"; "Field 25")
+                field("Field 25"; Rec."Field 25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 25.';
@@ -374,7 +374,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field25Visible_G;
                     Width = 8;
                 }
-                field("Field 26"; "Field 26")
+                field("Field 26"; Rec."Field 26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 26.';
@@ -385,7 +385,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field26Visible_G;
                     Width = 8;
                 }
-                field("Field 27"; "Field 27")
+                field("Field 27"; Rec."Field 27")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 27.';
@@ -396,7 +396,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field27Visible_G;
                     Width = 8;
                 }
-                field("Field 28"; "Field 28")
+                field("Field 28"; Rec."Field 28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 28.';
@@ -407,7 +407,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field28Visible_G;
                     Width = 8;
                 }
-                field("Field 29"; "Field 29")
+                field("Field 29"; Rec."Field 29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 29.';
@@ -418,7 +418,7 @@ page 5079294 "BET FN Distribution Order Subp"
                     Visible = Field29Visible_G;
                     Width = 8;
                 }
-                field("Field 30"; "Field 30")
+                field("Field 30"; Rec."Field 30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 30.';
@@ -440,9 +440,9 @@ page 5079294 "BET FN Distribution Order Subp"
     trigger OnAfterGetCurrRecord()
     begin
         // BEDAV DAN #790 ..
-        IsQuantityLineType_G := ("Line Type" = "Line Type"::Distribute) or ("Line Type" = "Line Type"::Branch);
+        IsQuantityLineType_G := (Rec."Line Type" = Rec."Line Type"::Distribute) or (Rec."Line Type" = Rec."Line Type"::Branch);
 
-        if xAttachedTo_G <> "Attached to" then
+        if xAttachedTo_G <> Rec."Attached to" then
             UpdateSizeCaption();
         // ..BEDAV DAN #790
     end;
@@ -450,7 +450,7 @@ page 5079294 "BET FN Distribution Order Subp"
     trigger OnAfterGetRecord()
     begin
         // BEDAV DAN #790 ..
-        SetCurrentKey("Distribution No.", "Line No.");  //wg. automatischer Spaltensortierung
+        Rec.SetCurrentKey("Distribution No.", Rec."Line No.");  //wg. automatischer Spaltensortierung
         if not VisibilityProcessed_G then
             DisplaySizes();
         if xAttachedTo_G = 0 then
@@ -458,8 +458,8 @@ page 5079294 "BET FN Distribution Order Subp"
 
         GetDistributionRecRef();
         SetFieldsEditable();
-        FieldEmphasize_G := "Line Type" in ["Line Type"::Inventory, "Line Type"::Rest];
-        IsQuantityLineType_G := ("Line Type" = "Line Type"::Distribute) or ("Line Type" = "Line Type"::Branch);
+        FieldEmphasize_G := Rec."Line Type" in [Rec."Line Type"::Inventory, Rec."Line Type"::Rest];
+        IsQuantityLineType_G := (Rec."Line Type" = Rec."Line Type"::Distribute) or (Rec."Line Type" = Rec."Line Type"::Branch);
         // ..BEDAV DAN #790
     end;
 
@@ -606,42 +606,42 @@ page 5079294 "BET FN Distribution Order Subp"
     var
         Editable_L: Boolean;
     begin
-        if ("Line Type" in ["Line Type"::Distribute, "Line Type"::Branch, "Line Type"::Hold, "Line Type"::Proposal]) and (not "Order Created") then
+        if (Rec."Line Type" in [Rec."Line Type"::Distribute, Rec."Line Type"::Branch, Rec."Line Type"::Hold, Rec."Line Type"::Proposal]) and (not Rec."Order Created") then
             Editable_L := true
         else
             Editable_L := false;
 
         // BEDAV DAN #790 ..
-        Field1Editable_G := CheckFieldEditable(FieldNo("Field 1")) and Editable_L;
-        Field2Editable_G := CheckFieldEditable(FieldNo("Field 2")) and Editable_L;
-        Field3Editable_G := CheckFieldEditable(FieldNo("Field 3")) and Editable_L;
-        Field4Editable_G := CheckFieldEditable(FieldNo("Field 4")) and Editable_L;
-        Field5Editable_G := CheckFieldEditable(FieldNo("Field 5")) and Editable_L;
-        Field6Editable_G := CheckFieldEditable(FieldNo("Field 6")) and Editable_L;
-        Field7Editable_G := CheckFieldEditable(FieldNo("Field 7")) and Editable_L;
-        Field8Editable_G := CheckFieldEditable(FieldNo("Field 8")) and Editable_L;
-        Field9Editable_G := CheckFieldEditable(FieldNo("Field 9")) and Editable_L;
-        Field10Editable_G := CheckFieldEditable(FieldNo("Field 10")) and Editable_L;
-        Field11Editable_G := CheckFieldEditable(FieldNo("Field 11")) and Editable_L;
-        Field12Editable_G := CheckFieldEditable(FieldNo("Field 12")) and Editable_L;
-        Field13Editable_G := CheckFieldEditable(FieldNo("Field 13")) and Editable_L;
-        Field14Editable_G := CheckFieldEditable(FieldNo("Field 14")) and Editable_L;
-        Field15Editable_G := CheckFieldEditable(FieldNo("Field 15")) and Editable_L;
-        Field16Editable_G := CheckFieldEditable(FieldNo("Field 16")) and Editable_L;
-        Field17Editable_G := CheckFieldEditable(FieldNo("Field 17")) and Editable_L;
-        Field18Editable_G := CheckFieldEditable(FieldNo("Field 18")) and Editable_L;
-        Field19Editable_G := CheckFieldEditable(FieldNo("Field 19")) and Editable_L;
-        Field20Editable_G := CheckFieldEditable(FieldNo("Field 20")) and Editable_L;
-        Field21Editable_G := CheckFieldEditable(FieldNo("Field 21")) and Editable_L;
-        Field22Editable_G := CheckFieldEditable(FieldNo("Field 22")) and Editable_L;
-        Field23Editable_G := CheckFieldEditable(FieldNo("Field 23")) and Editable_L;
-        Field24Editable_G := CheckFieldEditable(FieldNo("Field 24")) and Editable_L;
-        Field25Editable_G := CheckFieldEditable(FieldNo("Field 25")) and Editable_L;
-        Field26Editable_G := CheckFieldEditable(FieldNo("Field 26")) and Editable_L;
-        Field27Editable_G := CheckFieldEditable(FieldNo("Field 27")) and Editable_L;
-        Field28Editable_G := CheckFieldEditable(FieldNo("Field 28")) and Editable_L;
-        Field29Editable_G := CheckFieldEditable(FieldNo("Field 29")) and Editable_L;
-        Field30Editable_G := CheckFieldEditable(FieldNo("Field 30")) and Editable_L;
+        Field1Editable_G := CheckFieldEditable(Rec.FieldNo("Field 1")) and Editable_L;
+        Field2Editable_G := CheckFieldEditable(Rec.FieldNo("Field 2")) and Editable_L;
+        Field3Editable_G := CheckFieldEditable(Rec.FieldNo("Field 3")) and Editable_L;
+        Field4Editable_G := CheckFieldEditable(Rec.FieldNo("Field 4")) and Editable_L;
+        Field5Editable_G := CheckFieldEditable(Rec.FieldNo("Field 5")) and Editable_L;
+        Field6Editable_G := CheckFieldEditable(Rec.FieldNo("Field 6")) and Editable_L;
+        Field7Editable_G := CheckFieldEditable(Rec.FieldNo("Field 7")) and Editable_L;
+        Field8Editable_G := CheckFieldEditable(Rec.FieldNo("Field 8")) and Editable_L;
+        Field9Editable_G := CheckFieldEditable(Rec.FieldNo("Field 9")) and Editable_L;
+        Field10Editable_G := CheckFieldEditable(Rec.FieldNo("Field 10")) and Editable_L;
+        Field11Editable_G := CheckFieldEditable(Rec.FieldNo("Field 11")) and Editable_L;
+        Field12Editable_G := CheckFieldEditable(Rec.FieldNo("Field 12")) and Editable_L;
+        Field13Editable_G := CheckFieldEditable(Rec.FieldNo("Field 13")) and Editable_L;
+        Field14Editable_G := CheckFieldEditable(Rec.FieldNo("Field 14")) and Editable_L;
+        Field15Editable_G := CheckFieldEditable(Rec.FieldNo("Field 15")) and Editable_L;
+        Field16Editable_G := CheckFieldEditable(Rec.FieldNo("Field 16")) and Editable_L;
+        Field17Editable_G := CheckFieldEditable(Rec.FieldNo("Field 17")) and Editable_L;
+        Field18Editable_G := CheckFieldEditable(Rec.FieldNo("Field 18")) and Editable_L;
+        Field19Editable_G := CheckFieldEditable(Rec.FieldNo("Field 19")) and Editable_L;
+        Field20Editable_G := CheckFieldEditable(Rec.FieldNo("Field 20")) and Editable_L;
+        Field21Editable_G := CheckFieldEditable(Rec.FieldNo("Field 21")) and Editable_L;
+        Field22Editable_G := CheckFieldEditable(Rec.FieldNo("Field 22")) and Editable_L;
+        Field23Editable_G := CheckFieldEditable(Rec.FieldNo("Field 23")) and Editable_L;
+        Field24Editable_G := CheckFieldEditable(Rec.FieldNo("Field 24")) and Editable_L;
+        Field25Editable_G := CheckFieldEditable(Rec.FieldNo("Field 25")) and Editable_L;
+        Field26Editable_G := CheckFieldEditable(Rec.FieldNo("Field 26")) and Editable_L;
+        Field27Editable_G := CheckFieldEditable(Rec.FieldNo("Field 27")) and Editable_L;
+        Field28Editable_G := CheckFieldEditable(Rec.FieldNo("Field 28")) and Editable_L;
+        Field29Editable_G := CheckFieldEditable(Rec.FieldNo("Field 29")) and Editable_L;
+        Field30Editable_G := CheckFieldEditable(Rec.FieldNo("Field 30")) and Editable_L;
         // ..BEDAV DAN #790
     end;
 
@@ -678,7 +678,7 @@ page 5079294 "BET FN Distribution Order Subp"
         Value_L: Code[10];
         Qty_L: Decimal;
     begin
-        if "Attached to" = 0 then
+        if Rec."Attached to" = 0 then
             exit(false);
 
         Value_L := Format(DistributionLine_GRR.Field(FieldNo_P));
@@ -687,7 +687,7 @@ page 5079294 "BET FN Distribution Order Subp"
         // IF Value_L = '' then begin
         //  exit(false);
         if Value_L = '' then
-            if "Line Type" = "Line Type"::Distribute then
+            if Rec."Line Type" = Rec."Line Type"::Distribute then
                 exit(CheckInventoryRecRef(FieldNo_P))
             else
                 exit(false);
@@ -701,11 +701,11 @@ page 5079294 "BET FN Distribution Order Subp"
     var
         DistributionLineSale_LT: Record "BET FN Distribution Line Sale";
     begin
-        if "Attached to" <> 0 then begin
+        if Rec."Attached to" <> 0 then begin
             DistributionLineSale_LT.Reset();
             DistributionLineSale_LT.SetCurrentKey("Distribution No.", "Line Type", "Item No.", Colour, "Size Run", "Branch No.");
-            DistributionLineSale_LT.SetRange("Distribution No.", "Distribution No.");
-            DistributionLineSale_LT.SetRange("Attached to", "Attached to");
+            DistributionLineSale_LT.SetRange("Distribution No.", Rec."Distribution No.");
+            DistributionLineSale_LT.SetRange("Attached to", Rec."Attached to");
             DistributionLineSale_LT.SetRange("Line Type", DistributionLineSale_LT."Line Type"::Distribute);
             DistributionLineSale_LT.FindFirst();
             DistributionLine_GRR.GetTable(DistributionLineSale_LT);
@@ -762,7 +762,7 @@ page 5079294 "BET FN Distribution Order Subp"
         IntegerBuffer_L: Integer;
     begin
         SizeRunsAssigned_LT.Reset();
-        SizeRunsAssigned_LT.SetRange("Item No.", "Item No.");
+        SizeRunsAssigned_LT.SetRange("Item No.", Rec."Item No.");
         if SizeRunsAssigned_LT.FindSet(false, false) then
             repeat
                 SizesAssigned_LT.Reset();
@@ -781,17 +781,17 @@ page 5079294 "BET FN Distribution Order Subp"
         FieldRef_L: FieldRef;
         i_L: Integer;
     begin
-        xAttachedTo_G := "Attached to";
+        xAttachedTo_G := Rec."Attached to";
         Clear(DistributionLine_LT);
-        DistributionLine_LT.SetRange("Distribution No.", "Distribution No.");
+        DistributionLine_LT.SetRange("Distribution No.", Rec."Distribution No.");
         DistributionLine_LT.SetRange("Line Type", DistributionLine_LT."Line Type"::"Size Run");
-        if "Attached to" <> 0 then
-            DistributionLine_LT.SetRange("Attached to", "Attached to")
+        if Rec."Attached to" <> 0 then
+            DistributionLine_LT.SetRange("Attached to", Rec."Attached to")
         else begin
             Clear(DistributionLine2_LT);
-            DistributionLine2_LT.SetRange("Distribution No.", "Distribution No.");
+            DistributionLine2_LT.SetRange("Distribution No.", Rec."Distribution No.");
             DistributionLine2_LT.SetFilter("Attached to", '<>%1', 0);
-            DistributionLine2_LT.SetFilter("Line No.", '>%1', "Line No.");
+            DistributionLine2_LT.SetFilter("Line No.", '>%1', Rec."Line No.");
             if DistributionLine2_LT.FindFirst() then
                 DistributionLine_LT.SetRange("Attached to", DistributionLine2_LT."Attached to")
         end;
@@ -812,11 +812,11 @@ page 5079294 "BET FN Distribution Order Subp"
         DistributionLine_LRR: RecordRef;
     begin
         // beterna DAN 09.05.17
-        if "Attached to" <> 0 then begin
+        if Rec."Attached to" <> 0 then begin
             DistributionLineSale_LT.Reset();
             DistributionLineSale_LT.SetCurrentKey("Distribution No.", "Line Type", "Item No.", Colour, "Size Run", "Branch No.");
-            DistributionLineSale_LT.SetRange("Distribution No.", "Distribution No.");
-            DistributionLineSale_LT.SetRange("Attached to", "Attached to");
+            DistributionLineSale_LT.SetRange("Distribution No.", Rec."Distribution No.");
+            DistributionLineSale_LT.SetRange("Attached to", Rec."Attached to");
             DistributionLineSale_LT.SetRange("Line Type", DistributionLineSale_LT."Line Type"::Inventory);
             DistributionLineSale_LT.FindFirst();
             DistributionLine_LRR.GetTable(DistributionLineSale_LT);

@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 page 5079359 "BET FN Stocktaking Depr Crd"
 {
@@ -17,69 +18,69 @@ page 5079359 "BET FN Stocktaking Depr Crd"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field("Stocktaking Date"; "Stocktaking Date")
+                field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Stocktaking Date.';
                 }
-                field("Calculation Base"; "Calculation Base")
+                field("Calculation Base"; Rec."Calculation Base")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Base.';
                     Editable = "Calculation BaseEditable";
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Depreciation Type"; "Depreciation Type")
+                field("Depreciation Type"; Rec."Depreciation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Depreciation Type.';
                 }
-                field("Number of Item Categories"; "Number of Item Categories")
+                field("Number of Item Categories"; Rec."Number of Item Categories")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Number of Item Categories.';
                 }
-                field("No. of Divisions"; "No. of Divisions")
+                field("No. of Divisions"; Rec."No. of Divisions")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Divisions.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Value before Depreciation"; "Value before Depreciation")
+                field("Value before Depreciation"; Rec."Value before Depreciation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Value before Depreciation.';
                 }
-                field("Value after Depreciation"; "Value after Depreciation")
+                field("Value after Depreciation"; Rec."Value after Depreciation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Value after Depreciation.';
                 }
-                field("Depreciation Amount"; "Depreciation Amount")
+                field("Depreciation Amount"; Rec."Depreciation Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Depreciation Amount.';
@@ -140,11 +141,11 @@ page 5079359 "BET FN Stocktaking Depr Crd"
 
                     trigger OnAction()
                     begin
-                        TestField("Stocktaking Date");
-                        TestField(Status, Status::Open);
+                        Rec.TestField("Stocktaking Date");
+                        Rec.TestField(Status, Rec.Status::Open);
 
-                        StocktakingAmortise_GT.SetRange("No.", "No.");
-                        StocktakingAmortise_GT.SetRange("Stocktaking Date", "Stocktaking Date");
+                        StocktakingAmortise_GT.SetRange("No.", Rec."No.");
+                        StocktakingAmortise_GT.SetRange("Stocktaking Date", Rec."Stocktaking Date");
                         Report.RunModal(Report::"BET FN Prepare Stock Depr", true, false, StocktakingAmortise_GT);
                     end;
                 }
@@ -158,7 +159,7 @@ page 5079359 "BET FN Stocktaking Depr Crd"
 
                     trigger OnAction()
                     begin
-                        StocktakingAmortise_GT.SetRange("No.", "No.");
+                        StocktakingAmortise_GT.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"BET FN Calculate Stock Depr", true, false, StocktakingAmortise_GT);
                     end;
                 }
@@ -176,7 +177,7 @@ page 5079359 "BET FN Stocktaking Depr Crd"
 
                     trigger OnAction()
                     begin
-                        StocktakingAmortise_GT.SetRange("No.", "No.");
+                        StocktakingAmortise_GT.SetRange("No.", Rec."No.");
                         if StocktakingAmortise_GT.Find('-') then
                             Report.Run(Report::"BET FN Stocktaking By Valn", true, false, StocktakingAmortise_GT);
                     end;
@@ -191,7 +192,7 @@ page 5079359 "BET FN Stocktaking Depr Crd"
 
                     trigger OnAction()
                     begin
-                        StocktakingAmortise_GT.SetRange("No.", "No.");
+                        StocktakingAmortise_GT.SetRange("No.", Rec."No.");
                         if StocktakingAmortise_GT.Find('-') then
                             Report.Run(Report::"BET FN Stock Item Cat Seas", true, false, StocktakingAmortise_GT);
                     end;
@@ -202,7 +203,7 @@ page 5079359 "BET FN Stocktaking Depr Crd"
 
     trigger OnAfterGetRecord()
     begin
-        if Status = Status::Open then
+        if Rec.Status = Rec.Status::Open then
             "Calculation BaseEditable" := true
         else
             "Calculation BaseEditable" := false;

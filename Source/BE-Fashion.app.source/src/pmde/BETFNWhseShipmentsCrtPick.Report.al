@@ -35,7 +35,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                     WhseWkshLine.SetRange("Whse. Document No.", "No.");
 
                     WhseWkshLine.SetRange("Whse. Document Line No.", "Line No.");
-                    if not WhseWkshLine.FindFirst then begin
+                    if not WhseWkshLine.FindFirst() then begin
                         TestField("Qty. per Unit of Measure");
                         CalcFields("Pick Qty. (Base)", "Pick Qty.");
                         QtyToPickBase := "Qty. (Base)" - ("Qty. Picked (Base)" + "Pick Qty. (Base)");
@@ -113,7 +113,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                             WhseEmployee.SetRange("Location Code", Location.Code);
                             LookupWhseEmployee.LookupMode(true);
                             LookupWhseEmployee.SetTableView(WhseEmployee);
-                            if LookupWhseEmployee.RunModal = Action::LookupOK then begin
+                            if LookupWhseEmployee.RunModal() = Action::LookupOK then begin
                                 LookupWhseEmployee.GetRecord(WhseEmployee);
                                 AssignedID := WhseEmployee."User ID";
                             end;
@@ -132,7 +132,6 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                         ApplicationArea = Warehouse;
                         Caption = 'Sorting Method for Activity Lines';
                         MultiLine = true;
-                        OptionCaption = ' ,Item,Document,Shelf or Bin,Due Date,Destination,Bin Ranking,Action Type';
                         ToolTip = 'Specifies the method by which the lines in the instruction will be sorted. The options are by item, document, shelf or bin (if the location uses bins, this functions as the bin code), due date, bin ranking, or action type.';
                     }
                     field(BreakbulkFilter; BreakbulkFilter)
@@ -189,14 +188,14 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         WhseActivHeader.SetRange("No.", FirstActivityNo, LastActivityNo);
         if WhseActivHeader.Find('-') then begin
             repeat
-                if SortActivity > 0 then
-                    WhseActivHeader.SortWhseDoc;
+                if SortActivity <> SortActivity::None then
+                    WhseActivHeader.SortWhseDoc();
             until WhseActivHeader.Next() = 0;
 
             if PrintDoc then begin
                 IsHandled := false;
                 if not IsHandled then
-                    REPORT.Run(REPORT::"Picking List", false, false, WhseActivHeader);
+                    Report.Run(Report::"Picking List", false, false, WhseActivHeader);
             end;
         end else
             if not HideNothingToHandleErr then
@@ -218,7 +217,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         FirstActivityNo: Code[20];
         LastActivityNo: Code[20];
         AssignedID: Code[50];
-        SortActivity: Option " ",Item,Document,"Shelf or Bin","Due Date",Destination,"Bin Ranking","Action Type";
+        SortActivity: Enum "Whse. Activity Sorting Method";
         PrintDoc: Boolean;
         EverythingHandled: Boolean;
         WhseWkshLineFound: Boolean;
@@ -237,7 +236,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         WhseActivHeader: Record "Warehouse Activity Header";
         CannotBeHandledReason: Text;
     begin
-        CannotBeHandledReason := CreatePick.GetCannotBeHandledReason;
+        CannotBeHandledReason := CreatePick.GetCannotBeHandledReason();
         if FirstActivityNo = '' then
             exit(false);
 
@@ -287,7 +286,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         end;
     end;
 
-    procedure Initialize(AssignedID2: Code[50]; SortActivity2: Option " ",Item,Document,"Shelf/Bin No.","Due Date","Ship-To","Bin Ranking","Action Type"; PrintDoc2: Boolean; DoNotFillQtytoHandle2: Boolean; BreakbulkFilter2: Boolean)
+    procedure Initialize(AssignedID2: Code[50]; SortActivity2: Enum "Whse. Activity Sorting Method"; PrintDoc2: Boolean; DoNotFillQtytoHandle2: Boolean; BreakbulkFilter2: Boolean)
     begin
         AssignedID := AssignedID2;
         SortActivity := SortActivity2;
@@ -295,7 +294,6 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         DoNotFillQtytoHandle := DoNotFillQtytoHandle2;
         BreakbulkFilter := BreakbulkFilter2;
     end;
-
 
     procedure OnAfterPostReport(var FirstActivityNo_P: Code[20]; var LastActivityNo_P: Code[20])
     begin

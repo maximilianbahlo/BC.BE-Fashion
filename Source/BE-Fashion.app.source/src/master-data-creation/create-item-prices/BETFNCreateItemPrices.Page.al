@@ -23,10 +23,11 @@ page 5232573 "BET FN Create Item Prices"
             group(ItemFrame)
             {
                 Caption = 'Item';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    ToolTip = 'Specifies the No.';
                 }
                 group(Colour)
                 {
@@ -35,6 +36,7 @@ page 5232573 "BET FN Create Item Prices"
                     {
                         ApplicationArea = All;
                         Caption = 'Code';
+                        ToolTip = 'Specifies the Colour Code.';
                         TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
 
                         trigger OnValidate()
@@ -44,7 +46,7 @@ page 5232573 "BET FN Create Item Prices"
                             ColourDescription_G := '';
 
                             if ColourCode_G <> '' then begin
-                                ColoursAssigned_LT.Get("No.", ColourCode_G);
+                                ColoursAssigned_LT.Get(Rec."No.", ColourCode_G);
                                 ColourDescription_G := ColoursAssigned_LT."Colour Description";
                             end;
                         end;
@@ -53,6 +55,7 @@ page 5232573 "BET FN Create Item Prices"
                     {
                         ApplicationArea = All;
                         Caption = 'Description';
+                        ToolTip = 'Specifies the Colour Description.';
                         Editable = false;
                     }
                 }
@@ -63,11 +66,12 @@ page 5232573 "BET FN Create Item Prices"
                     {
                         ApplicationArea = All;
                         Caption = 'Size Run';
+                        ToolTip = 'Specifies the Size Run.';
                         TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
 
                         trigger OnValidate()
                         begin
-                            SetFilter("BET FN Size Run Filter", '=%1', SizeRunsAssigned_GT."Size Run");
+                            Rec.SetFilter("BET FN Size Run Filter", '=%1', SizeRunsAssigned_GT."Size Run");
                             SizesAssigned_GT.Size := '';
                         end;
                     }
@@ -75,6 +79,7 @@ page 5232573 "BET FN Create Item Prices"
                     {
                         ApplicationArea = All;
                         Caption = 'Size';
+                        ToolTip = 'Specifies the Size.';
                         TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run Filter"));
                     }
                 }
@@ -85,6 +90,7 @@ page 5232573 "BET FN Create Item Prices"
                     {
                         ApplicationArea = All;
                         Caption = 'Starting Date';
+                        ToolTip = 'Specifies the Starting Date.';
                     }
                 }
                 group("Purchase Price")
@@ -95,6 +101,7 @@ page 5232573 "BET FN Create Item Prices"
                         ApplicationArea = All;
                         Caption = 'Vendor';
                         TableRelation = Vendor;
+                        ToolTip = 'Specifies the Vendor.';
 
                         trigger OnValidate()
                         begin
@@ -111,11 +118,13 @@ page 5232573 "BET FN Create Item Prices"
                         ApplicationArea = All;
                         Caption = 'Currency Code';
                         Editable = false;
+                        ToolTip = 'Specifies the Currency Code.';
                     }
                     field("Direct Unit Cost"; PurchasePrice_GT."Direct Unit Cost")
                     {
                         ApplicationArea = All;
                         Caption = 'Purchase Price';
+                        ToolTip = 'Specifies the Purchase Price.';
 
                         trigger OnValidate()
                         var
@@ -124,7 +133,7 @@ page 5232573 "BET FN Create Item Prices"
                             ColourDescription_G := '';
 
                             if ColourCode_G <> '' then begin
-                                ColoursAssigned_LT.Get("No.", ColourCode_G);
+                                ColoursAssigned_LT.Get(Rec."No.", ColourCode_G);
                                 ColourDescription_G := ColoursAssigned_LT."Colour Description";
                             end;
                         end;
@@ -137,6 +146,7 @@ page 5232573 "BET FN Create Item Prices"
                     {
                         ApplicationArea = All;
                         Caption = 'Sales Type';
+                        ToolTip = 'Specifies the Sales Type.';
 
                         trigger OnValidate()
                         begin
@@ -152,6 +162,7 @@ page 5232573 "BET FN Create Item Prices"
                         ApplicationArea = All;
                         Caption = 'Sales Code';
                         Editable = SalesCodeEditable_G;
+                        ToolTip = 'Specifies the Sales Code.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -216,6 +227,7 @@ page 5232573 "BET FN Create Item Prices"
                         Caption = 'Currency Code';
                         Editable = SalesPriceFieldsEditable_G;
                         TableRelation = Currency;
+                        ToolTip = 'Specifies the Currency Code.';
 
                         trigger OnValidate()
                         var
@@ -229,12 +241,14 @@ page 5232573 "BET FN Create Item Prices"
                     {
                         ApplicationArea = All;
                         Caption = 'Prices incl. VAT';
+                        ToolTip = 'Specifies the Prices incl. VAT.';
                         Editable = SalesPriceFieldsEditable_G;
                     }
                     field("Unit Price"; SalesPrice_GT."Unit Price")
                     {
                         ApplicationArea = All;
                         Caption = 'Sales Price';
+                        ToolTip = 'Specifies the Sales Price.';
                     }
                 }
             }
@@ -268,6 +282,7 @@ page 5232573 "BET FN Create Item Prices"
                 PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                ToolTip = 'Create Prices.';
 
                 trigger OnAction()
                 var
@@ -284,7 +299,7 @@ page 5232573 "BET FN Create Item Prices"
                             SalesPrice_GT.TestField("Sales Code");
 
                     Clear(ItemVariant_LT);
-                    ItemVariant_LT."Item No." := "No.";
+                    ItemVariant_LT."Item No." := Rec."No.";
                     ItemVariant_LT."BET FN Colour" := ColourCode_G;
                     ItemVariant_LT."BET FN Size Run" := SizeRunsAssigned_GT."Size Run";
                     ItemVariant_LT."BET FN Size" := SizesAssigned_GT.Size;
@@ -297,7 +312,7 @@ page 5232573 "BET FN Create Item Prices"
 
     trigger OnClosePage()
     begin
-        SetRange("BET FN Size Run Filter");
+        Rec.SetRange("BET FN Size Run Filter");
     end;
 
     trigger OnOpenPage()
@@ -307,7 +322,7 @@ page 5232573 "BET FN Create Item Prices"
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         CustomerPriceGroup_GT: Record "Customer Price Group";
     begin
-        Item_LT.Get("No.");
+        Item_LT.Get(Rec."No.");
         Item_LT.TestField("Vendor No.");
         Vendor_GT.Get(Item_LT."Vendor No.");
 
@@ -320,16 +335,16 @@ page 5232573 "BET FN Create Item Prices"
         PurchasePrice_GT."Currency Code" := Vendor_GT."Currency Code";
 
         SizeRunsAssigned_LT.Reset();
-        SizeRunsAssigned_LT.SetRange("Item No.", "No.");
+        SizeRunsAssigned_LT.SetRange("Item No.", Rec."No.");
         if SizeRunsAssigned_LT.FindFirst() and (SizeRunsAssigned_LT.Next() = 0) then begin
             SizeRunsAssigned_GT."Size Run" := SizeRunsAssigned_LT."Size Run";
             SizesAssigned_GT.SetRange("Size Run", SizeRunsAssigned_GT."Size Run");
         end;
 
-        SetFilter("BET FN Size Run Filter", '=%1', SizeRunsAssigned_GT."Size Run");
+        Rec.SetFilter("BET FN Size Run Filter", '=%1', SizeRunsAssigned_GT."Size Run");
 
         Clear(SalesPrice_GT);
-        SalesPrice_GT."Item No." := "No.";
+        SalesPrice_GT."Item No." := Rec."No.";
         SalesPrice_GT."Sales Type" := SalesPrice_GT."Sales Type"::"Customer Price Group";
         SalesCodeEditable_G := true;
         FashionSetup_LT.Get();

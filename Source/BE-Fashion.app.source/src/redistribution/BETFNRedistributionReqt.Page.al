@@ -19,57 +19,57 @@ page 5079274 "BET FN Redistribution Reqt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Sales (Quantity)"; "Sales (Quantity)")
+                field("Sales (Quantity)"; Rec."Sales (Quantity)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales (Quantity).';
                 }
-                field("Sales (Total)"; "Sales (Total)")
+                field("Sales (Total)"; Rec."Sales (Total)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales (Total).';
                 }
-                field(Requirement; Requirement)
+                field(Requirement; Rec.Requirement)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Requirement.';
                 }
-                field(Inventory; Inventory)
+                field(Inventory; Rec.Inventory)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory.';
                 }
-                field("Quantity to receive"; "Quantity to receive")
+                field("Quantity to receive"; Rec."Quantity to receive")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity to receive.';
                 }
-                field("Quantity to give away"; "Quantity to give away")
+                field("Quantity to give away"; Rec."Quantity to give away")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity to give away.';
@@ -149,7 +149,7 @@ page 5079274 "BET FN Redistribution Reqt"
 
     trigger OnAfterGetRecord()
     begin
-        NewInventory_G := Inventory + "Quantity to receive" - "Quantity to give away";
+        NewInventory_G := Rec.Inventory + Rec."Quantity to receive" - Rec."Quantity to give away";
     end;
 
     var

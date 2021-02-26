@@ -27,31 +27,31 @@ page 5138680 "BET FN Colour Position Matrix"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = ColourEditable_G;
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';
                     Editable = TextEditable_G;
                 }
-                field("No. of Textlines"; "No. of Textlines")
+                field("No. of Textlines"; Rec."No. of Textlines")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Textlines.';
                 }
-                field("1."; "1.")
+                field("1."; Rec."1.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 1.';
@@ -61,16 +61,16 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("1."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("1."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("1."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("1."), false);
                     end;
                 }
-                field("2."; "2.")
+                field("2."; Rec."2.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 2.';
@@ -80,16 +80,16 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("2."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("2."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("2."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("2."), false);
                     end;
                 }
-                field("3."; "3.")
+                field("3."; Rec."3.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 3.';
@@ -99,16 +99,16 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("3."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("3."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("3."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("3."), false);
                     end;
                 }
-                field("4."; "4.")
+                field("4."; Rec."4.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 4.';
@@ -118,16 +118,16 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("4."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("4."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("4."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("4."), false);
                     end;
                 }
-                field("5."; "5.")
+                field("5."; Rec."5.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 5.';
@@ -137,16 +137,16 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("5."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("5."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("5."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("5."), false);
                     end;
                 }
-                field("6."; "6.")
+                field("6."; Rec."6.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 6.';
@@ -156,16 +156,16 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("6."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("6."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("6."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("6."), false);
                     end;
                 }
-                field("7."; "7.")
+                field("7."; Rec."7.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 7.';
@@ -175,16 +175,16 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("7."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("7."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("7."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("7."), false);
                     end;
                 }
-                field("8."; "8.")
+                field("8."; Rec."8.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 8.';
@@ -194,16 +194,16 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("8."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("8."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("8."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("8."), false);
                     end;
                 }
-                field("9."; "9.")
+                field("9."; Rec."9.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 9.';
@@ -213,16 +213,16 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("9."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("9."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("9."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("9."), false);
                     end;
                 }
-                field("10."; "10.")
+                field("10."; Rec."10.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 10.';
@@ -232,13 +232,13 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        FarbpositionLookup(Rec, FieldNo("10."), true);
+                        FarbpositionLookup(Rec, Rec.FieldNo("10."), true);
                     end;
 
                     trigger OnValidate()
                     begin
                         // if IsServiceTier then
-                        FarbpositionLookup(Rec, FieldNo("10."), false);
+                        FarbpositionLookup(Rec, Rec.FieldNo("10."), false);
                     end;
                 }
             }
@@ -302,7 +302,7 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnAction()
                     begin
-                        ErrichteFarbmatrix("Item No.");
+                        Rec.ErrichteFarbmatrix(Rec."Item No.");
                     end;
                 }
             }
@@ -390,11 +390,11 @@ page 5138680 "BET FN Colour Position Matrix"
         MatCode_L: Code[10];
     begin
         // BEDAV USC 04.11.15 OldColour_P Code10=>Code35
-        if FashItem_LT.Get("Item No.") then
+        if FashItem_LT.Get(Rec."Item No.") then
             SeasCode_L := FashItem_LT."BET FN Season";
         MatCode_L := '';
         ColourText_L := '';
-        if ColourPos_LT.Get("Item No.", PosCode_P) then begin
+        if ColourPos_LT.Get(Rec."Item No.", PosCode_P) then begin
             ColourPos_LT.CalcFields(Material);
             if ColourPos_LT.Material <> '' then
                 MatCode_L := ColourPos_LT.Material;
@@ -456,7 +456,7 @@ page 5138680 "BET FN Colour Position Matrix"
                             ColPosMxPosLine_LT.Reset();
                             ColPosMxPosLine_LT.SetRange("Item No.", SourcRec_PT."Item No.");
                             ColPosMxPosLine_LT.SetRange("Line Type", ColPosMxPosLine_LT."Line Type"::Position);
-                            ColPosMxPosLine_LT.SetFilter("Line No.", '>%1', "Line No.");
+                            ColPosMxPosLine_LT.SetFilter("Line No.", '>%1', Rec."Line No.");
                             if not ColPosMxPosLine_LT.FindLast() then begin
                                 ColPosMxPosLine_LT.Init();
                                 ColPosMxPosLine_LT."Item No." := SourcRec_PT."Item No.";
@@ -478,7 +478,7 @@ page 5138680 "BET FN Colour Position Matrix"
     local procedure SetFieldProperties()
     begin
         // if IsServiceTier then
-        if "Line Type" = "Line Type"::Code then begin
+        if Rec."Line Type" = Rec."Line Type"::Code then begin
             Emphasize1_G := true;
             Emphasize2_G := true;
             Emphasize3_G := true;
@@ -502,7 +502,7 @@ page 5138680 "BET FN Colour Position Matrix"
             Emphasize10_G := false;
         end;
 
-        if "Line Type" = "Line Type"::Position then begin
+        if Rec."Line Type" = Rec."Line Type"::Position then begin
             ColourEditable_G := false;
             LineTypeEditable_G := false;
             TextEditable_G := false;

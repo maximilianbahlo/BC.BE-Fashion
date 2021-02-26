@@ -18,37 +18,37 @@ page 5407603 "BET FN WS Category Assigned"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Webshop Category Code"; "Webshop Category Code")
+                field("Webshop Category Code"; Rec."Webshop Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Category Code.';
                 }
-                field("Main Category"; "Main Category")
+                field("Main Category"; Rec."Main Category")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Category.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("Webshop Category Path"; "Webshop Category Path")
+                field("Webshop Category Path"; Rec."Webshop Category Path")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Category Path.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';

@@ -17,14 +17,14 @@ page 5407687 "BET FN MDE Bin Contents"
         {
             repeater(Group)
             {
-                field("Bin Description"; "BET FN Bin Description")
+                field("Bin Description"; Rec."BET FN Bin Description")
                 {
                     ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = TRUE;
                     ToolTip = 'Specifies the Bin Description where the item located.';
                 }
-                field("Zone Code"; "Zone Code")
+                field("Zone Code"; Rec."Zone Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Zone Description where the item located.';
@@ -38,22 +38,22 @@ page 5407687 "BET FN MDE Bin Contents"
                     StyleExpr = TRUE;
                     ToolTip = 'Specifies the current Inventory where the item located.';
                 }
-                field("Colour Description"; "BET FN Colour Description")
+                field("Colour Description"; Rec."BET FN Colour Description")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current colour description.';
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current size run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current size.';
                 }
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current colour code.';
@@ -79,7 +79,7 @@ page 5407687 "BET FN MDE Bin Contents"
 
     trigger OnAfterGetRecord()
     begin
-        CalcValues;
+        CalcValues();
     end;
 
     trigger OnOpenPage()
@@ -99,11 +99,11 @@ page 5407687 "BET FN MDE Bin Contents"
         CalcWHSKeydataMgt_LC: Codeunit "BET FN Calc Whse Keydata Mgt";
     begin
         // Fashion WHS...
-        PhysicalInventory_G := CalcWHSKeydataMgt_LC.CalcPhysicalInventory("Item No.",
-                                                                          "Variant Code",
-                                                                          "Location Code",
-                                                                          "Zone Code",
-                                                                          "Bin Code",
+        PhysicalInventory_G := CalcWHSKeydataMgt_LC.CalcPhysicalInventory(Rec."Item No.",
+                                                                          Rec."Variant Code",
+                                                                          Rec."Location Code",
+                                                                          Rec."Zone Code",
+                                                                          Rec."Bin Code",
                                                                           false);
         // ...Fashion WHS
     end;
@@ -111,20 +111,20 @@ page 5407687 "BET FN MDE Bin Contents"
 
     procedure SetFilterItemVariant(ItemNo_P: Code[20]; Variant_P: Code[10])
     begin
-        SetRange("Item No.", ItemNo_P);
-        SetRange("Variant Code", Variant_P);
+        Rec.SetRange("Item No.", ItemNo_P);
+        Rec.SetRange("Variant Code", Variant_P);
     end;
 
 
     procedure SetFilterLocation(LocationCode_P: Code[10])
     begin
-        SetRange("Location Code", LocationCode_P);
+        Rec.SetRange("Location Code", LocationCode_P);
     end;
 
 
     procedure SetFilterBin(BinCode_P: Code[20])
     begin
-        SetRange("Bin Code", BinCode_P);
+        Rec.SetRange("Bin Code", BinCode_P);
     end;
 }
 

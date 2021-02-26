@@ -1,6 +1,7 @@
 /// <summary>
-/// [washing-labels]
-/// Modules: 
+/// 
+/// 
+/// Modules: [washing-labels]
 /// </summary>
 table 5138713 "BET FN Washing Labels"
 {
@@ -24,12 +25,10 @@ table 5138713 "BET FN Washing Labels"
             DataClassification = CustomerContent;
             Caption = 'Description';
         }
-        field(3; "Washing Type"; Option)
+        field(3; "Washing Type"; Enum "BET FN Washing Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Washing Type';
-            OptionCaption = 'Washing,Drying,Ironing,Dry Cleaning,Bleaching,Misc';
-            OptionMembers = Washing,Drying,Ironing,"Dry Cleaning",Bleaching,Misc;
         }
         field(4; "Long Text"; Text[250])
         {

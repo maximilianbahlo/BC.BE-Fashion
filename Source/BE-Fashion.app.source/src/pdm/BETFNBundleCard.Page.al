@@ -1,12 +1,14 @@
 /// <summary>
-/// [pdm]
-/// Modules: 
+/// 
+/// 
+/// Modules: [pdm]
 /// </summary>
 page 5079217 "BET FN Bundle Card"
 {
     // BEDAV USC 18.09.15 - OptionCaptionML bei Feld "Replenishment System" auf Default zurückgesetzt (Sharepoint Fehler ID 543)
     // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
 
+    UsageCategory = None;
     Caption = 'Bundle';
     DataCaptionFields = "No.", Description;
     PageType = Card;
@@ -20,7 +22,7 @@ page 5079217 "BET FN Bundle Card"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
@@ -31,17 +33,17 @@ page 5079217 "BET FN Bundle Card"
                             CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Division; "BET FN Division")
+                field(Division; Rec."BET FN Division")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
@@ -51,32 +53,32 @@ page 5079217 "BET FN Bundle Card"
                         ItemCategoryCodeOnAfterValidat();
                     end;
                 }
-                field("Ident Numbers Type"; "BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                 }
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Search Description"; "Search Description")
+                field("Search Description"; Rec."Search Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Description.';
                 }
-                field("Base Unit of Measure"; "Base Unit of Measure")
+                field("Base Unit of Measure"; Rec."Base Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Base Unit of Measure.';
                 }
-                field(Blocked; Blocked)
+                field(Blocked; Rec.Blocked)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item is blocked.';
                 }
-                field("Last Date Modified"; "Last Date Modified")
+                field("Last Date Modified"; Rec."Last Date Modified")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the last modification date.';
@@ -85,12 +87,12 @@ page 5079217 "BET FN Bundle Card"
             group(Invoicing)
             {
                 Caption = 'Invoicing';
-                field("Costing Method"; "Costing Method")
+                field("Costing Method"; Rec."Costing Method")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Costing Method.';
                 }
-                field("Cost is Adjusted"; "Cost is Adjusted")
+                field("Cost is Adjusted"; Rec."Cost is Adjusted")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the costs are adjusted.';
@@ -108,87 +110,87 @@ page 5079217 "BET FN Bundle Card"
                         Codeunit.Run(Codeunit::"Show Avg. Calc. - Item", Rec);
                     end;
                 }
-                field("Standard Cost"; "Standard Cost")
+                field("Standard Cost"; Rec."Standard Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Standard Cost.';
                 }
-                field("Unit Cost"; "Unit Cost")
+                field("Unit Cost"; Rec."Unit Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost.';
                 }
-                field("Overhead Rate"; "Overhead Rate")
+                field("Overhead Rate"; Rec."Overhead Rate")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Overhead Rate.';
                 }
-                field("Indirect Cost %"; "Indirect Cost %")
+                field("Indirect Cost %"; Rec."Indirect Cost %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Indirect Cost %.';
                 }
-                field("Last Direct Cost"; "Last Direct Cost")
+                field("Last Direct Cost"; Rec."Last Direct Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Direct Cost.';
                 }
-                field("Price/Profit Calculation"; "Price/Profit Calculation")
+                field("Price/Profit Calculation"; Rec."Price/Profit Calculation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price/Profit Calculation.';
                 }
-                field("Profit %"; "Profit %")
+                field("Profit %"; Rec."Profit %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Profit %.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
                 }
-                field("Label Price (LCY)"; "BET FN Label Price LCY")
+                field("Label Price (LCY)"; Rec."BET FN Label Price LCY")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Label Price (LCY).';
                 }
-                field("Gen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+                field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the General Product Posting Group.';
                 }
-                field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
+                field("VAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the VAT Product Posting Group.';
                 }
-                field("Inventory Posting Group"; "Inventory Posting Group")
+                field("Inventory Posting Group"; Rec."Inventory Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Posting Group.';
                 }
-                field("Net Invoiced Qty."; "Net Invoiced Qty.")
+                field("Net Invoiced Qty."; Rec."Net Invoiced Qty.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Net Invoiced Qty.';
                 }
-                field("Allow Invoice Disc."; "Allow Invoice Disc.")
+                field("Allow Invoice Disc."; Rec."Allow Invoice Disc.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the if invoice discount is allowed.';
                 }
-                field("Item Disc. Group"; "Item Disc. Group")
+                field("Item Disc. Group"; Rec."Item Disc. Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Discount Group.';
                 }
-                field("Sales Unit of Measure"; "Sales Unit of Measure")
+                field("Sales Unit of Measure"; Rec."Sales Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Unit of Measure.';
                 }
-                field("Price Includes VAT"; "Price Includes VAT")
+                field("Price Includes VAT"; Rec."Price Includes VAT")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the price includes VAT.';
@@ -197,7 +199,7 @@ page 5079217 "BET FN Bundle Card"
             group(Replenishment)
             {
                 Caption = 'Replenishment';
-                field("Replenishment System"; "Replenishment System")
+                field("Replenishment System"; Rec."Replenishment System")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Replenishment System.';
@@ -205,32 +207,32 @@ page 5079217 "BET FN Bundle Card"
                 group(Purchase)
                 {
                     Caption = 'Purchase';
-                    field("Vendor No."; "Vendor No.")
+                    field("Vendor No."; Rec."Vendor No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor No.';
                     }
-                    field("Vendor Item No."; "Vendor Item No.")
+                    field("Vendor Item No."; Rec."Vendor Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Item No.';
                     }
-                    field("Purch. Unit of Measure"; "Purch. Unit of Measure")
+                    field("Purch. Unit of Measure"; Rec."Purch. Unit of Measure")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Unit of Measure of purchases.';
                     }
-                    field("Lead Time Calculation"; "Lead Time Calculation")
+                    field("Lead Time Calculation"; Rec."Lead Time Calculation")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Lead Time Calculation.';
                     }
-                    field("Purchase Type"; "BET FN Purchase Type")
+                    field("Purchase Type"; Rec."BET FN Purchase Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Purchase Type.';
                     }
-                    field("Sales Zone"; "BET FN Sales Zone")
+                    field("Sales Zone"; Rec."BET FN Sales Zone")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Sales Zone.';
@@ -239,37 +241,37 @@ page 5079217 "BET FN Bundle Card"
                 group(Control230)
                 {
                     Caption = 'Production';
-                    field("Manufacturing Policy"; "Manufacturing Policy")
+                    field("Manufacturing Policy"; Rec."Manufacturing Policy")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Manufacturing Policy.';
                     }
-                    field("Routing No."; "Routing No.")
+                    field("Routing No."; Rec."Routing No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Routing Number of the item.';
                     }
-                    field("Production BOM No."; "Production BOM No.")
+                    field("Production BOM No."; Rec."Production BOM No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Production BOM No.';
                     }
-                    field("Rounding Precision"; "Rounding Precision")
+                    field("Rounding Precision"; Rec."Rounding Precision")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Rounding Precision.';
                     }
-                    field("Flushing Method"; "Flushing Method")
+                    field("Flushing Method"; Rec."Flushing Method")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Flushing Method.';
                     }
-                    field("Scrap %"; "Scrap %")
+                    field("Scrap %"; Rec."Scrap %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Scrap %.';
                     }
-                    field("Lot Size"; "Lot Size")
+                    field("Lot Size"; Rec."Lot Size")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Lot Size.';
@@ -279,7 +281,7 @@ page 5079217 "BET FN Bundle Card"
             group(Planning)
             {
                 Caption = 'Planning';
-                field("Reordering Policy"; "Reordering Policy")
+                field("Reordering Policy"; Rec."Reordering Policy")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reordering Policy.';
@@ -292,6 +294,7 @@ page 5079217 "BET FN Bundle Card"
                 field("Include Inventory Enable"; IncludeInventoryEnable_G)
                 {
                     ApplicationArea = All;
+                    Caption = 'Include Inventory';
                     Tooltip = 'Specifies if inventory is included.';
                     Enabled = IncludeInventoryEnable_G;
 
@@ -300,69 +303,69 @@ page 5079217 "BET FN Bundle Card"
                         EnablePlanningControls();
                     end;
                 }
-                field(Reserve; Reserve)
+                field(Reserve; Rec.Reserve)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reserve.';
                 }
-                field("Order Tracking Policy"; "Order Tracking Policy")
+                field("Order Tracking Policy"; Rec."Order Tracking Policy")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Tracking Policy.';
                 }
-                field("Stockkeeping Unit Exists"; "Stockkeeping Unit Exists")
+                field("Stockkeeping Unit Exists"; Rec."Stockkeeping Unit Exists")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a Stockkeeping Unit exists.';
                 }
-                field(Critical; Critical)
+                field(Critical; Rec.Critical)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item is included in availability calculations to promise a shipment date for its parent item.';
                 }
-                field("Safety Lead Time"; "Safety Lead Time")
+                field("Safety Lead Time"; Rec."Safety Lead Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Safety Lead Time.';
                     Enabled = SafetyLeadTimeEnable_G;
                 }
-                field("Safety Stock Quantity"; "Safety Stock Quantity")
+                field("Safety Stock Quantity"; Rec."Safety Stock Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Safety Stock Quantity.';
                     Enabled = SafetyStockQtyEnable_G;
                 }
-                field("Reorder Point"; "Reorder Point")
+                field("Reorder Point"; Rec."Reorder Point")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reorder Point.';
                     Enabled = ReorderPointEnable_G;
                 }
-                field("Reorder Quantity"; "Reorder Quantity")
+                field("Reorder Quantity"; Rec."Reorder Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reorder Quantity.';
                     Enabled = ReorderQtyEnable_G;
                 }
-                field("Maximum Inventory"; "Maximum Inventory")
+                field("Maximum Inventory"; Rec."Maximum Inventory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Maximum Inventory.';
                     Enabled = MaximumInventoryEnable_G;
                 }
-                field("Minimum Order Quantity"; "Minimum Order Quantity")
+                field("Minimum Order Quantity"; Rec."Minimum Order Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Minimum Order Quantity.';
                     Enabled = MinimumOrderQtyEnable_G;
                 }
-                field("Maximum Order Quantity"; "Maximum Order Quantity")
+                field("Maximum Order Quantity"; Rec."Maximum Order Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Maximum Order Quantity.';
                     Enabled = MaximumOrderQtyEnable_G;
                 }
-                field("Order Multiple"; "Order Multiple")
+                field("Order Multiple"; Rec."Order Multiple")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Multiple.';
@@ -372,22 +375,22 @@ page 5079217 "BET FN Bundle Card"
             group("Foreign Trade")
             {
                 Caption = 'Foreign Trade';
-                field("Tariff No."; "Tariff No.")
+                field("Tariff No."; Rec."Tariff No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tariff No.';
                 }
-                field("Country/Region of Origin Code"; "Country/Region of Origin Code")
+                field("Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region of Origin Code.';
                 }
-                field("Net Weight"; "Net Weight")
+                field("Net Weight"; Rec."Net Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Net Weight.';
                 }
-                field("Gross Weight"; "Gross Weight")
+                field("Gross Weight"; Rec."Gross Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Weight.';
@@ -396,22 +399,22 @@ page 5079217 "BET FN Bundle Card"
             group("Item Tracking")
             {
                 Caption = 'Item Tracking';
-                field("Item Tracking Code"; "Item Tracking Code")
+                field("Item Tracking Code"; Rec."Item Tracking Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Tracking Code.';
                 }
-                field("Serial Nos."; "Serial Nos.")
+                field("Serial Nos."; Rec."Serial Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Serial number-series.';
                 }
-                field("Lot Nos."; "Lot Nos.")
+                field("Lot Nos."; Rec."Lot Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot number-series.';
                 }
-                field("Expiration Calculation"; "Expiration Calculation")
+                field("Expiration Calculation"; Rec."Expiration Calculation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expiration Calculation.';
@@ -420,42 +423,42 @@ page 5079217 "BET FN Bundle Card"
             group(Warehouse)
             {
                 Caption = 'Warehouse';
-                field("Special Equipment Code"; "Special Equipment Code")
+                field("Special Equipment Code"; Rec."Special Equipment Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Special Equipment Code.';
                 }
-                field("Put-away Template Code"; "Put-away Template Code")
+                field("Put-away Template Code"; Rec."Put-away Template Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Put-away Template Code.';
                 }
-                field("Put-away Unit of Measure Code"; "Put-away Unit of Measure Code")
+                field("Put-away Unit of Measure Code"; Rec."Put-away Unit of Measure Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Put-away Unit of Measure Code.';
                 }
-                field("Phys Invt Counting Period Code"; "Phys Invt Counting Period Code")
+                field("Phys Invt Counting Period Code"; Rec."Phys Invt Counting Period Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Physical Inventory Counting Period Code.';
                 }
-                field("Last Phys. Invt. Date"; "Last Phys. Invt. Date")
+                field("Last Phys. Invt. Date"; Rec."Last Phys. Invt. Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Physical Inventory Date.';
                 }
-                field("Last Counting Period Update"; "Last Counting Period Update")
+                field("Last Counting Period Update"; Rec."Last Counting Period Update")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Counting Period Update.';
                 }
-                field("Identifier Code"; "Identifier Code")
+                field("Identifier Code"; Rec."Identifier Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Identifier Code.';
                 }
-                field("Use Cross-Docking"; "Use Cross-Docking")
+                field("Use Cross-Docking"; Rec."Use Cross-Docking")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if cross-docking is used.';
@@ -464,91 +467,91 @@ page 5079217 "BET FN Bundle Card"
             group(Dimensions)
             {
                 Caption = 'Dimensions';
-                field("Global Dimension 1 Code"; "Global Dimension 1 Code")
+                field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Global Dimension 1 Code.';
                 }
-                field("Global Dimension 2 Code"; "Global Dimension 2 Code")
+                field("Global Dimension 2 Code"; Rec."Global Dimension 2 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Global Dimension 2 Code.';
                 }
-                field("Set Item"; "BET FN Set Item")
+                field("Set Item"; Rec."BET FN Set Item")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item is a set item.';
                 }
-                field(Ingredient; "BET FN Ingredient")
+                field(Ingredient; Rec."BET FN Ingredient")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the items are ingredients.';
                 }
-                field("Item Type"; "BET FN Item Type")
+                field("Item Type"; Rec."BET FN Item Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Type.';
                 }
-                field("Model Status"; "BET FN Model Status")
+                field("Model Status"; Rec."BET FN Model Status")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Model Status.';
                 }
-                field(FDim1; "BET FN FDim1")
+                field(FDim1; Rec."BET FN FDim1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 1.';
                     CaptionClass = DimCaption_G[1];
                 }
-                field(FDim2; "BET FN FDim2")
+                field(FDim2; Rec."BET FN FDim2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 2.';
                     CaptionClass = DimCaption_G[2];
                 }
-                field(FDim3; "BET FN FDim3")
+                field(FDim3; Rec."BET FN FDim3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 3.';
                     CaptionClass = DimCaption_G[3];
                 }
-                field(FDim4; "BET FN FDim4")
+                field(FDim4; Rec."BET FN FDim4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 4.';
                     CaptionClass = DimCaption_G[4];
                 }
-                field(FDim5; "BET FN FDim5")
+                field(FDim5; Rec."BET FN FDim5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 5.';
                     CaptionClass = DimCaption_G[5];
                 }
-                field(FDim6; "BET FN FDim6")
+                field(FDim6; Rec."BET FN FDim6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 6.';
                     CaptionClass = DimCaption_G[6];
                 }
-                field(FDim7; "BET FN FDim7")
+                field(FDim7; Rec."BET FN FDim7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 7.';
                     CaptionClass = DimCaption_G[7];
                 }
-                field(FDim8; "BET FN FDim8")
+                field(FDim8; Rec."BET FN FDim8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 8.';
                     CaptionClass = DimCaption_G[8];
                 }
-                field(FDim9; "BET FN FDim9")
+                field(FDim9; Rec."BET FN FDim9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 9.';
                     CaptionClass = DimCaption_G[9];
                 }
-                field(FDim10; "BET FN FDim10")
+                field(FDim10; Rec."BET FN FDim10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 10.';
@@ -651,7 +654,7 @@ page 5079217 "BET FN Bundle Card"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, Rec."No.", '', '', '');
                         end;
                     }
                     action("&Warehouse Entries")
@@ -791,7 +794,7 @@ page 5079217 "BET FN Bundle Card"
                             InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                         begin
                             Clear(InventoryMatrix_LP);
-                            InventoryMatrix_LP.SetItemNoFilter("No.");
+                            InventoryMatrix_LP.SetItemNoFilter(Rec."No.");
                             InventoryMatrix_LP.RunModal();
                         end;
                     }
@@ -875,7 +878,7 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         begin
-                            ShowTimelineFromItem(Rec);
+                            Rec.ShowTimelineFromItem(Rec);
                         end;
                     }
                     action(Calculated)
@@ -902,7 +905,7 @@ page 5079217 "BET FN Bundle Card"
                             ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
                         begin
                             Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter("No.");
+                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
                             ItemAvailabilityMatrix_LP.RunModal();
                         end;
                     }
@@ -1076,7 +1079,7 @@ page 5079217 "BET FN Bundle Card"
                         trigger OnAction()
                         begin
                             Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem("No.", true);
+                            CalculateStandardCost_GC.CalcItem(Rec."No.", true);
                         end;
                     }
                     action("Calc. Unit Price")
@@ -1089,7 +1092,7 @@ page 5079217 "BET FN Bundle Card"
                         trigger OnAction()
                         begin
                             Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcAssemblyItemPrice("No.")
+                            CalculateStandardCost_GC.CalcAssemblyItemPrice(Rec."No.")
                         end;
                     }
                 }
@@ -1131,7 +1134,7 @@ page 5079217 "BET FN Bundle Card"
                         trigger OnAction()
                         begin
                             Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem("No.", false);
+                            CalculateStandardCost_GC.CalcItem(Rec."No.", false);
                         end;
                     }
                 }
@@ -1358,6 +1361,7 @@ page 5079217 "BET FN Bundle Card"
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
+                        Image = Receipt;
                     }
                     action(Action1117300103)
                     {
@@ -1431,20 +1435,20 @@ page 5079217 "BET FN Bundle Card"
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
-        "BET FN Ingredient" := false;
-        "BET FN Item Type" := "BET FN Item Type"::Bundle;
-        "BET FN Model Status" := "BET FN Model Status"::Sale;
-        "BET FN Identification Nos Type" := 0;
+        Rec."BET FN Ingredient" := false;
+        Rec."BET FN Item Type" := Rec."BET FN Item Type"::Bundle;
+        Rec."BET FN Model Status" := Rec."BET FN Model Status"::Sale;
+        Rec."BET FN Identification Nos Type" := 0;
     end;
 
     trigger OnOpenPage()
     var
         ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
-        FilterGroup(2);
-        SetRange("BET FN Ingredient", false);
-        SetRange("BET FN Item Type", "BET FN Item Type"::Bundle);
-        FilterGroup(0);
+        Rec.FilterGroup(2);
+        Rec.SetRange("BET FN Ingredient", false);
+        Rec.SetRange("BET FN Item Type", Rec."BET FN Item Type"::Bundle);
+        Rec.FilterGroup(0);
         ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
     end;
 
@@ -1511,7 +1515,7 @@ page 5079217 "BET FN Bundle Card"
         DampenerQtyEnabled_L: Boolean;
         OverflowLevelEnabled_L: Boolean;
     begin
-        PlanningGetParam_LC.SetUpPlanningControls("Reordering Policy", "Include Inventory",
+        PlanningGetParam_LC.SetUpPlanningControls(Rec."Reordering Policy".AsInteger(), Rec."Include Inventory",
           TimeBucketEnabled_L, SafetyLeadTimeEnabled_L, SafetyStockQtyEnabled_L,
           ReorderPointEnabled_L, ReorderQtyEnabled_L, MaximumInventoryEnabled_L,
           MinimumOrderQtyEnabled_L, MaximumOrderQtyEnabled_L, OrderMultipleEnabled_L, IncludeInventoryEnabled_L,
@@ -1586,62 +1590,62 @@ page 5079217 "BET FN Bundle Card"
             DimCaption_G[10] := '12,' + 'Dimension 10' + ',10';
 
         // Dim Werte holen...
-        if "BET FN FDim1" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim1, "BET FN FDim1");
+        if Rec."BET FN FDim1" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim1, Rec."BET FN FDim1");
             DimName_G[1] := DimValue_LT.Name;
         end else
             DimName_G[1] := '';
 
-        if "BET FN FDim2" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim2, "BET FN FDim2");
+        if Rec."BET FN FDim2" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim2, Rec."BET FN FDim2");
             DimName_G[2] := DimValue_LT.Name;
         end else
             DimName_G[2] := '';
 
-        if "BET FN FDim3" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim3, "BET FN FDim3");
+        if Rec."BET FN FDim3" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim3, Rec."BET FN FDim3");
             DimName_G[3] := DimValue_LT.Name;
         end else
             DimName_G[3] := '';
 
-        if "BET FN FDim4" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim4, "BET FN FDim4");
+        if Rec."BET FN FDim4" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim4, Rec."BET FN FDim4");
             DimName_G[4] := DimValue_LT.Name;
         end else
             DimName_G[4] := '';
 
-        if "BET FN FDim5" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim5, "BET FN FDim5");
+        if Rec."BET FN FDim5" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim5, Rec."BET FN FDim5");
             DimName_G[5] := DimValue_LT.Name;
         end else
             DimName_G[5] := '';
 
-        if "BET FN FDim6" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim6, "BET FN FDim6");
+        if Rec."BET FN FDim6" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim6, Rec."BET FN FDim6");
             DimName_G[6] := DimValue_LT.Name;
         end else
             DimName_G[6] := '';
 
-        if "BET FN FDim7" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim7, "BET FN FDim7");
+        if Rec."BET FN FDim7" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim7, Rec."BET FN FDim7");
             DimName_G[7] := DimValue_LT.Name;
         end else
             DimName_G[7] := '';
 
-        if "BET FN FDim8" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim8, "BET FN FDim8");
+        if Rec."BET FN FDim8" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim8, Rec."BET FN FDim8");
             DimName_G[8] := DimValue_LT.Name;
         end else
             DimName_G[8] := '';
 
-        if "BET FN FDim9" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim9, "BET FN FDim9");
+        if Rec."BET FN FDim9" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim9, Rec."BET FN FDim9");
             DimName_G[9] := DimValue_LT.Name;
         end else
             DimName_G[9] := '';
 
-        if "BET FN FDim10" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim10, "BET FN FDim10");
+        if Rec."BET FN FDim10" <> '' then begin
+            DimValue_LT.Get(FashionSetup.FDim10, Rec."BET FN FDim10");
             DimName_G[10] := DimValue_LT.Name;
         end else
             DimName_G[10] := '';
@@ -1767,7 +1771,7 @@ page 5079217 "BET FN Bundle Card"
         ItemCat_LT: Record "Item Category";
     begin
         Clear(ItemCatDescription_G);
-        if ItemCat_LT.Get("Item Category Code") then
+        if ItemCat_LT.Get(Rec."Item Category Code") then
             ItemCatDescription_G := ItemCat_LT.Description;
     end;
 
@@ -1779,8 +1783,8 @@ page 5079217 "BET FN Bundle Card"
     begin
         FashionSetup_LT.Get();
         FashionSetup_LT.TestField(Bundle);
-        if NoSeriesMgt.SelectSeries(FashionSetup_LT.Bundle, xRec."No. Series", "No. Series") then begin
-            NoSeriesMgt.SetSeries("No.");
+        if NoSeriesMgt.SelectSeries(FashionSetup_LT.Bundle, xRec."No. Series", Rec."No. Series") then begin
+            NoSeriesMgt.SetSeries(Rec."No.");
             exit(true);
         end;
     end;

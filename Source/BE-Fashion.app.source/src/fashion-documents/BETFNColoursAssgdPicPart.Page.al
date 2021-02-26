@@ -19,7 +19,7 @@ page 5079260 "BET FN Colours Assgd Pic Part"
     {
         area(content)
         {
-            field(Picture; "Picture (Media)")
+            field(Picture; Rec."Picture (Media)")
             {
                 ApplicationArea = All;
                 ShowCaption = false;
@@ -123,8 +123,8 @@ page 5079260 "BET FN Colours Assgd Pic Part"
         // Get no. of pictures for current item
         FashionDocument_LT.Reset();
         FashionDocument_LT.SetRange("Source Table", Database::"BET FN Colours Assigned");
-        FashionDocument_LT.SetRange("Source Field 1", "Item No.");
-        FashionDocument_LT.SetRange("Source Field 2", "Colour Code");
+        FashionDocument_LT.SetRange("Source Field 1", Rec."Item No.");
+        FashionDocument_LT.SetRange("Source Field 2", Rec."Colour Code");
         FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
         exit(StrSubstNo(NoOfPicturesTextLbl, FashionDocument_LT.Count()));
     end;
@@ -164,12 +164,12 @@ page 5079260 "BET FN Colours Assgd Pic Part"
         if IsHandled_L then
             exit;
 
-        FilterGroup(2);
+        Rec.FilterGroup(2);
         FashionDocument_LT.Reset();
         FashionDocument_LT.SetCurrentKey("Output Sequence");
         FashionDocument_LT.SetRange("Source Table", Database::"BET FN Colours Assigned");
-        FashionDocument_LT.SetRange("Source Field 1", "Item No.");
-        FashionDocument_LT.SetRange("Source Field 2", "Colour Code");
+        FashionDocument_LT.SetRange("Source Field 1", Rec."Item No.");
+        FashionDocument_LT.SetRange("Source Field 2", Rec."Colour Code");
         FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
         FashionDocumentsPictures_LP.SetTableView(FashionDocument_LT);
         FashionDocumentsPictures_LP.SetShowColour(true);
@@ -188,11 +188,11 @@ page 5079260 "BET FN Colours Assgd Pic Part"
         if IsHandled_L then
             exit;
 
-        FilterGroup(2);
+        Rec.FilterGroup(2);
         FashionDocument_LT.Reset();
         FashionDocument_LT.SetCurrentKey("Output Sequence");
         FashionDocument_LT.SetRange("Source Table", Database::Item);
-        FashionDocument_LT.SetRange("Source Field 1", "Item No.");
+        FashionDocument_LT.SetRange("Source Field 1", Rec."Item No.");
         FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
         FashionDocumentsPictures_LP.SetTableView(FashionDocument_LT);
         FashionDocumentsPictures_LP.SetShowColour(false);

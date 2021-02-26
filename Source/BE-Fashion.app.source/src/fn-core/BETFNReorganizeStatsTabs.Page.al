@@ -60,12 +60,14 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                         field("Item Cat. Vendor Del"; ItemCatVendorDel_G)
                         {
                             ApplicationArea = All;
+                            Caption = 'Item Category Vendor Deletion.';
                             Tooltip = 'Specifies if Item Category Vendor Deletion.';
                         }
                         field("Item Cat. Size Run Del"; ItemCatSizeRunDel_G)
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies if Item Category Size Run Deletion';
+                            Caption = 'Item Category Size Run Deletion';
 
                             trigger OnValidate()
                             begin

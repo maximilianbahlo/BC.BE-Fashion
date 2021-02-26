@@ -25,25 +25,25 @@ page 5079211 "BET FN Lot Card"
                 group(Control1117300002)
                 {
                     ShowCaption = false;
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Editable = false;
                     }
-                    field("Lot Code"; "Lot Code")
+                    field("Lot Code"; Rec."Lot Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Lot Code.';
                         Editable = false;
                     }
-                    field("Lot Description"; "Lot Description")
+                    field("Lot Description"; Rec."Lot Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Lot Description.';
                         Editable = false;
                     }
-                    field("Size Run Group"; "Size Run Group")
+                    field("Size Run Group"; Rec."Size Run Group")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size Run Group.';
@@ -51,12 +51,12 @@ page 5079211 "BET FN Lot Card"
                         trigger OnValidate()
                         begin
                             // BEDAV THK 14.04.16...
-                            if ("Size Run Group" <> '') and ("Size Run Group" <> xRec."Size Run Group") then
-                                CheckSizeRun("Item No.", "Size Run Group", "Size Run");
+                            if (Rec."Size Run Group" <> '') and (Rec."Size Run Group" <> xRec."Size Run Group") then
+                                CheckSizeRun(Rec."Item No.", Rec."Size Run Group", Rec."Size Run");
                             // ...BEDAV THK 14.04.16
                         end;
                     }
-                    field("Size Run"; "Size Run")
+                    field("Size Run"; Rec."Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size Run.';
@@ -64,8 +64,8 @@ page 5079211 "BET FN Lot Card"
                         trigger OnValidate()
                         begin
                             // BEDAV THK 14.04.16...
-                            if ("Size Run" <> '') and ("Size Run" <> xRec."Size Run") then
-                                CheckSizeRun("Item No.", "Size Run Group", "Size Run");
+                            if (Rec."Size Run" <> '') and (Rec."Size Run" <> xRec."Size Run") then
+                                CheckSizeRun(Rec."Item No.", Rec."Size Run Group", Rec."Size Run");
                             // ...BEDAV THK 14.04.16
                         end;
                     }
@@ -73,41 +73,41 @@ page 5079211 "BET FN Lot Card"
                 group(Control1117300004)
                 {
                     ShowCaption = false;
-                    field("Lot Type"; "Lot Type")
+                    field("Lot Type"; Rec."Lot Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Lot Type.';
                         Editable = false;
                     }
-                    field("No. of Colours"; "No. of Colours")
+                    field("No. of Colours"; Rec."No. of Colours")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number of Colours.';
                     }
-                    field("Total Quantity (Base)"; "Total Quantity (Base)")
+                    field("Total Quantity (Base)"; Rec."Total Quantity (Base)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Total Quantity (Base).';
                     }
-                    field("Total Amount"; "Total Amount")
+                    field("Total Amount"; Rec."Total Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Total Amount.';
                         Enabled = false;
                         Visible = false;
                     }
-                    field("EAN-Code"; "EAN-Code")
+                    field("EAN-Code"; Rec."EAN-Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the EAN-Code.';
                         Editable = false;
                     }
-                    field("Shop Class Code"; "Shop Class Code")
+                    field("Shop Class Code"; Rec."Shop Class Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shop Class Code.';
                     }
-                    field("No. of Lots"; "No. of Lots")
+                    field("No. of Lots"; Rec."No. of Lots")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number of Lots.';
@@ -158,10 +158,10 @@ page 5079211 "BET FN Lot Card"
                     var
                         CreateEanCardQst: Label 'Create EAN Card now?';
                     begin
-                        if "EAN-Code" = '' then begin
+                        if Rec."EAN-Code" = '' then begin
                             if not Confirm(CreateEanCardQst, false) then
                                 exit;
-                            CreateEANCard(Rec);
+                            Rec.CreateEANCard(Rec);
                         end;
                     end;
                 }
@@ -176,8 +176,8 @@ page 5079211 "BET FN Lot Card"
 
                     trigger OnAction()
                     begin
-                        LotHead_GT.SetRange("Item No.", "Item No.");
-                        LotHead_GT.SetRange("Lot Code", "Lot Code");
+                        LotHead_GT.SetRange("Item No.", Rec."Item No.");
+                        LotHead_GT.SetRange("Lot Code", Rec."Lot Code");
                         Report.RunModal(Report::"BET FN Transfer Receipt FN", true, false, LotHead_GT);
                     end;
                 }
@@ -204,9 +204,9 @@ page 5079211 "BET FN Lot Card"
     trigger OnAfterGetCurrRecord()
     begin
         // BEDAV THK 14.04.16...
-        if ("Item No." <> ItemNo_G) or ("Lot Code" <> LotCode_G) then begin
-            ItemNo_G := "Item No.";
-            LotCode_G := "Lot Code";
+        if (Rec."Item No." <> ItemNo_G) or (Rec."Lot Code" <> LotCode_G) then begin
+            ItemNo_G := Rec."Item No.";
+            LotCode_G := Rec."Lot Code";
             AllColours_G := false;  //BEDAV DAN 21.10.16
             CurrPage.SubForm.Page.CallTempLotMatrix(Rec, false);
         end;

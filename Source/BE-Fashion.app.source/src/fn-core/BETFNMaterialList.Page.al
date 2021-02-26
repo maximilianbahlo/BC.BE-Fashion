@@ -19,28 +19,28 @@ page 5138712 "BET FN Material List"
             repeater(Control5079208)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Nos. Description Lines"; "Nos. Description Lines")
+                field("Nos. Description Lines"; Rec."Nos. Description Lines")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No of Description Lines.';
                     DrillDown = false;
                 }
-                field("Class of Material"; "Class of Material")
+                field("Class of Material"; Rec."Class of Material")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Class of Material.';
                 }
-                field("Ingredient Content"; "Ingredient Content")
+                field("Ingredient Content"; Rec."Ingredient Content")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ingredient Content.';

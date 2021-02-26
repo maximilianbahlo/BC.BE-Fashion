@@ -21,84 +21,84 @@ page 5407573 "BET FN WS Change Queue"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field(Processed; Processed)
+                field(Processed; Rec.Processed)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the entry is processed.';
                 }
-                field(Skip; Skip)
+                field(Skip; Rec.Skip)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the entry will be skipped.';
                 }
-                field("Latest Request Successful"; "Latest Request Successful")
+                field("Latest Request Successful"; Rec."Latest Request Successful")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the latest request was successful.';
                 }
-                field(SystemCreatedAt; SystemCreatedAt)
+                field(SystemCreatedAt; Rec.SystemCreatedAt)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creation date.';
                     Editable = false;
                 }
-                field("Table ID"; "Table ID")
+                field("Table ID"; Rec."Table ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Table ID.';
                     Visible = false;
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                 }
-                field(Request; Request)
+                field(Request; Rec.Request)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Request.';
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Code 2"; "Code 2")
+                field("Code 2"; Rec."Code 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code 2.';
                 }
-                field("Code 3"; "Code 3")
+                field("Code 3"; Rec."Code 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code 3.';
                 }
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Sent Count"; "No. of HTTP Requests")
+                field("Sent Count"; Rec."No. of HTTP Requests")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of times the entry was send.';
                 }
-                field("Last Send Date"; "Last Send Date")
+                field("Last Send Date"; Rec."Last Send Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Date the entry was Sent.';
                 }
-                field("Last Send Time"; "Last Send Time")
+                field("Last Send Time"; Rec."Last Send Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Time the entry was sent.';
                 }
-                field("Latest Endpoint Response"; "Latest Endpoint Response")
+                field("Latest Endpoint Response"; Rec."Latest Endpoint Response")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the latest response.';
@@ -134,7 +134,7 @@ page 5407573 "BET FN WS Change Queue"
                     WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
                     SendRequestAgainQst: Label 'The request has already been sent. Send again?';
                 begin
-                    if Processed then
+                    if Rec.Processed then
                         if not Confirm(SendRequestAgainQst) then
                             exit;
 
@@ -193,7 +193,7 @@ page 5407573 "BET FN WS Change Queue"
                     WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
                     IgnoreRequestQst: Label 'The request has already been sent. Skip anyway?';
                 begin
-                    if ("No. of HTTP Requests" > 0) then
+                    if (Rec."No. of HTTP Requests" > 0) then
                         if not Confirm(IgnoreRequestQst) then
                             exit;
                     Rec.LockTable();

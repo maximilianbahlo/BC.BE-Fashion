@@ -8,12 +8,12 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
     {
         modify(Cancelled)
         {
-            Visible = not Cancelled;
+            Visible = not Rec.Cancelled;
         }
 
         addafter(Closed)
         {
-            field(NoCommission; "BET FN No Commission")
+            field(NoCommission; Rec."BET FN No Commission")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the document has no commission.';
@@ -23,7 +23,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -32,7 +32,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; "BET FN Payment Method Desc")
+            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -41,7 +41,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -72,7 +72,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
                         // BEDAV BL 17.05.2016 ...
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Invoice Header", 0, "No.",
+                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Invoice Header", 0, Rec."No.",
                                         EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
 
                         // ... BEDAV BL 17.05.2016
@@ -96,7 +96,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 begin
                     // Fashion BEDAV SF 23.03.16
                     Clear(EMailDocumentMgt_LC);
-                    EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(Database::"Sales Invoice Header", 0, "No.");
+                    EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(Database::"Sales Invoice Header", 0, Rec."No.");
                 end;
             }
         }
@@ -141,7 +141,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         modify(ShowCreditMemo)
         {
-            Enabled = Cancelled or Corrective;
+            Enabled = Rec.Cancelled or Rec.Corrective;
         }
 
         addafter(ShowCreditMemo)
@@ -159,7 +159,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 var
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
-                    AvailabilityCalcMgt_LC.ShowSalesOrdersFromInvoice("No.");
+                    AvailabilityCalcMgt_LC.ShowSalesOrdersFromInvoice(Rec."No.");
                 end;
             }
             action("BET FN A&rchived Sales Orders")
@@ -175,7 +175,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 var
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
-                    AvailabilityCalcMgt_LC.ShowArchSalesOrdersFromInvoice("No.");
+                    AvailabilityCalcMgt_LC.ShowArchSalesOrdersFromInvoice(Rec."No.");
                 end;
             }
             action("BET FN Mailing Entries")

@@ -19,52 +19,52 @@ page 5232658 "BET FN Item Journal Bat Invt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("No. Series"; "No. Series")
+                field("No. Series"; Rec."No. Series")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. Series.';
                 }
-                field("Posting No. Series"; "Posting No. Series")
+                field("Posting No. Series"; Rec."Posting No. Series")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the posting number series.';
                 }
-                field("Reason Code"; "Reason Code")
+                field("Reason Code"; Rec."Reason Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reason Code.';
                 }
-                field("Stockout Warning"; "BET FN Stockout Warning")
+                field("Stockout Warning"; Rec."BET FN Stockout Warning")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Stockout Warning.';
                 }
-                field("Location Code"; "BET FN Location Code")
+                field("Location Code"; Rec."BET FN Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Posting Date"; "BET FN Posting Date")
+                field("Posting Date"; Rec."BET FN Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Inventory To Date"; "BET FN Inventory To Date")
+                field("Inventory To Date"; Rec."BET FN Inventory To Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory To Date.';
                 }
-                field("Document No."; "BET FN Document No")
+                field("Document No."; Rec."BET FN Document No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
@@ -154,12 +154,12 @@ page 5232658 "BET FN Item Journal Bat Invt"
 
     trigger OnInit()
     begin
-        SetRange("Journal Template Name");
+        Rec.SetRange("Journal Template Name");
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        SetupNewBatch();
+        Rec.SetupNewBatch();
     end;
 
     trigger OnOpenPage()
@@ -176,9 +176,9 @@ page 5232658 "BET FN Item Journal Bat Invt"
         ItemJnlTemplate: Record "Item Journal Template";
     begin
         if not CurrPage.LookupMode() then
-            if GetFilter("Journal Template Name") <> '' then
-                if GetRangeMin("Journal Template Name") = GetRangeMax("Journal Template Name") then
-                    if ItemJnlTemplate.Get(GetRangeMin("Journal Template Name")) then
+            if Rec.GetFilter("Journal Template Name") <> '' then
+                if Rec.GetRangeMin("Journal Template Name") = Rec.GetRangeMax("Journal Template Name") then
+                    if ItemJnlTemplate.Get(Rec.GetRangeMin("Journal Template Name")) then
                         exit(ItemJnlTemplate.Name + ' ' + ItemJnlTemplate.Description);
     end;
 }

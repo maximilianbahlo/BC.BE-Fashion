@@ -21,37 +21,37 @@ page 5232702 "BET FN Gratification Entries"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Contact No."; "Contact No.")
+                field("Contact No."; Rec."Contact No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact No.';
                 }
-                field("Item Ledger Entry No."; "Item Ledger Entry No.")
+                field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
-                field("Sales (LCY)"; "Sales (LCY)")
+                field("Sales (LCY)"; Rec."Sales (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales (LCY).';
                 }
-                field("Item Ledger Entry Posting Date"; "Item Ledger Entry Posting Date")
+                field("Item Ledger Entry Posting Date"; Rec."Item Ledger Entry Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Ledger Entry Posting Date.';
                 }
-                field("Gratification Amount (Exp.)"; "Gratification Amount (Exp.)")
+                field("Gratification Amount (Exp.)"; Rec."Gratification Amount (Exp.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gratification Amount (Exp.).';
                 }
-                field("Gratification Amount (Actual)"; "Gratification Amount (Actual)")
+                field("Gratification Amount (Actual)"; Rec."Gratification Amount (Actual)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gratification Amount (Actual).';

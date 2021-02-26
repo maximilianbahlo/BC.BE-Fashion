@@ -2,10 +2,8 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5138704 "BET FN Copy Values"
 {
-
     Caption = 'Coyp Values';
     PageType = Card;
     UsageCategory = None;
@@ -21,7 +19,7 @@ page 5138704 "BET FN Copy Values"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the From Column.';
-                    Caption = 'Copy from Column:';
+                    Caption = 'From Column';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -41,7 +39,7 @@ page 5138704 "BET FN Copy Values"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the To Column.';
-                    Caption = 'Copy to Column:';
+                    Caption = 'To Column';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -83,6 +81,3 @@ page 5138704 "BET FN Copy Values"
         ToColumn_P := ToColumn;
     end;
 }
-
-//#pragma implicitwith restore
-

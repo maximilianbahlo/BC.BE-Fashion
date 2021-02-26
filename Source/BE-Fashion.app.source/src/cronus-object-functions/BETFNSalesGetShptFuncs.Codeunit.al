@@ -21,7 +21,7 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         // beterna SKe 09.04.2019
         // FN Filter & Key auf zu holenden Lieferzeilen setzen
         SalesShptLine_PT.SetRange("BET FN Complete In Invoice", false);
-        SalesShptLine_PT.SetCurrentKey("Bill-to Customer No.", "Sell-to Customer No.", "Document No.", "Line No.", "BET FN Complete In Invoice", "Qty. Shipped Not Invoiced", "Authorized for Credit Card");
+        SalesShptLine_PT.SetCurrentKey("Bill-to Customer No.", "Sell-to Customer No.", "Document No.", "Line No.", "Qty. Shipped Not Invoiced", "Authorized for Credit Card");
     end;
 
     [Scope('OnPrem')]

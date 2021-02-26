@@ -16,22 +16,22 @@ page 5232565 "BET FN Report PDF Path Stgs"
         {
             repeater(Group)
             {
-                field("Report ID"; "Report ID")
+                field("Report ID"; Rec."Report ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Report ID.';
                 }
-                field("Report Name"; "Report Name")
+                field("Report Name"; Rec."Report Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Report Name.';
                 }
-                field("Storage Mask"; "Storage Mask")
+                field("Storage Mask"; Rec."Storage Mask")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Storage Mask.';
                 }
-                field("Filename Mask"; "Filename Mask")
+                field("Filename Mask"; Rec."Filename Mask")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Filename Mask.';

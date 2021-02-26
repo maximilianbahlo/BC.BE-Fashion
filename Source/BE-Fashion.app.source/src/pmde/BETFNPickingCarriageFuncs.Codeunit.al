@@ -75,7 +75,7 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
     procedure CheckBarcodeOnPickingCarriageLine(var PickingCarriageLine_PT: Record "BET FN Picking Carriage Line")
     var
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
-        BarcodeInUseErr: Label 'Barcode %1 is already used in Picking Carriage %2 KLT %3.';
+        BarcodeInUseErr: Label 'Barcode %1 is already used in Picking Carriage %2 KLT %3.', Comment = '%1 %2 %3';
     begin
         if PickingCarriageLine_PT.Barcode = '' then
             exit;
@@ -84,14 +84,14 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         PickingCarriageLine_LT.SetFilter("Document No.", '<>%1', PickingCarriageLine_PT."Document No.");
         PickingCarriageLine_LT.SetFilter("Container No.", '<>%1', PickingCarriageLine_PT."Container No.");
         PickingCarriageLine_LT.SetRange(Barcode, PickingCarriageLine_PT.Barcode);
-        if PickingCarriageLine_LT.FindSet then
+        if PickingCarriageLine_LT.FindSet() then
             Error(BarcodeInUseErr, PickingCarriageLine_PT.Barcode, PickingCarriageLine_LT."Document No.", PickingCarriageLine_LT."Container No.");
     end;
 
     procedure CheckContainerNoOnPickingCarriageLine(var PickingCarriageLine_PT: Record "BET FN Picking Carriage Line")
     var
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
-        ContInUseErr: Label 'Container Nr. %1  is already used in Picking Carriage %2.';
+        ContInUseErr: Label 'Container Nr. %1  is already used in Picking Carriage %2.', Comment = '%1 %2';
     begin
         if PickingCarriageLine_PT."Container No." = '' then
             exit;
@@ -100,7 +100,7 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         PickingCarriageLine_LT.SetCurrentKey("Container No.");
         PickingCarriageLine_LT.SetFilter("Document No.", '<>%1', PickingCarriageLine_PT."Document No.");
         PickingCarriageLine_LT.SetRange("Container No.", PickingCarriageLine_PT."Container No.");
-        if PickingCarriageLine_LT.FindSet then
+        if PickingCarriageLine_LT.FindSet() then
             Error(ContInUseErr, PickingCarriageLine_PT."Container No.", PickingCarriageLine_LT."Document No.");
 
         CheckNoOfLinePerType(PickingCarriageLine_PT);
@@ -109,7 +109,7 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
     procedure CheckNoOfLinePerType(PickingCarriageLine_PT: Record "BET FN Picking Carriage Line")
     var
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
-        SetOnlyOneContErr: Label 'For %1 %2 only set one container.';
+        SetOnlyOneContErr: Label 'For %1 %2 only set one container.', Comment = '%1 %2';
     begin
         PickingCarriageHeader_LT.Get(PickingCarriageLine_PT."Document No.");
         case PickingCarriageHeader_LT.Type of
@@ -143,7 +143,7 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
     begin
         Clear(PickingCarriageLine_LT);
         PickingCarriageLine_LT.SetRange("Document No.", PickingCarriageHeader_PT."No.");
-        if PickingCarriageLine_LT.FindSet then begin
+        if PickingCarriageLine_LT.FindSet() then begin
             repeat
                 if PackageHeader_LT.Get(PickingCarriageLine_LT.Barcode) then
                     exit(false);
@@ -157,7 +157,7 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         PickingCarriageHeader_PT.TestField(Status, PickingCarriageHeader_PT.Status::"Picking Complete");
         PickingCarriageHeader_PT.Status := PickingCarriageHeader_PT.Status::Pack;
         PickingCarriageHeader_PT."Handover Pack User ID" := UserId;
-        PickingCarriageHeader_PT."Handover Pack Date" := WorkDate;
+        PickingCarriageHeader_PT."Handover Pack Date" := WorkDate();
         PickingCarriageHeader_PT."Handover Pack Time" := Time;
         PickingCarriageHeader_PT.Modify();
     end;

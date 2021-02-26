@@ -21,9 +21,9 @@ page 5407572 "BET FN WS Item Selections"
         {
             repeater(Group)
             {
-                IndentationColumn = Indentation;
+                IndentationColumn = Rec.Indentation;
                 ShowAsTree = true;
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
@@ -31,14 +31,14 @@ page 5407572 "BET FN WS Item Selections"
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Source Code 1"; "Source Code 1")
+                field("Source Code 1"; Rec."Source Code 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Code 1.';
@@ -47,7 +47,7 @@ page 5407572 "BET FN WS Item Selections"
                     StyleExpr = Emphasize_G;
                     Visible = false;
                 }
-                field("Source Code 2"; "Source Code 2")
+                field("Source Code 2"; Rec."Source Code 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Code 2.';
@@ -56,7 +56,7 @@ page 5407572 "BET FN WS Item Selections"
                     StyleExpr = Emphasize_G;
                     Visible = false;
                 }
-                field("Source Code 3"; "Source Code 3")
+                field("Source Code 3"; Rec."Source Code 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Code 3.';
@@ -65,7 +65,7 @@ page 5407572 "BET FN WS Item Selections"
                     StyleExpr = Emphasize_G;
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
@@ -73,13 +73,13 @@ page 5407572 "BET FN WS Item Selections"
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -87,7 +87,7 @@ page 5407572 "BET FN WS Item Selections"
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
@@ -95,7 +95,7 @@ page 5407572 "BET FN WS Item Selections"
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
@@ -103,61 +103,61 @@ page 5407572 "BET FN WS Item Selections"
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Editable = false;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                     Editable = false;
                 }
-                field("Webshop Item"; "Webshop Item")
+                field("Webshop Item"; Rec."Webshop Item")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Item.';
                     Editable = true;
                 }
-                field("Release as from date"; "Release as from date")
+                field("Release as from date"; Rec."Release as from date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Release as from date.';
                     Editable = true;
                 }
-                field(Released; Released)
+                field(Released; Rec.Released)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item is released.';
                     Editable = false;
                 }
-                field("First Released Date"; "First Released Date")
+                field("First Released Date"; Rec."First Released Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the First Release Date.';
                     Editable = false;
                 }
-                field("Manually Reset Released"; "Manually Reset Released")
+                field("Manually Reset Released"; Rec."Manually Reset Released")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the release was manually reseted.';
                     Editable = true;
                 }
-                field("Manually Reset Released by"; "Manually Reset Released by")
+                field("Manually Reset Released by"; Rec."Manually Reset Released by")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user of the manual reset.';
                     Editable = false;
                 }
-                field("Manually Reset Released at"; "Manually Reset Released at")
+                field("Manually Reset Released at"; Rec."Manually Reset Released at")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the timestamp of the manual reset.';
@@ -205,9 +205,9 @@ page 5407572 "BET FN WS Item Selections"
                     ItemVariant_LT: Record "Item Variant";
                     WebshopMgt_LC: Codeunit "BET FN WS Mgt";
                 begin
-                    if "Source Type" = Database::"Item Variant" then begin
-                        ItemVariant_LT.Get("Item No.", "Variant Code");
-                        Message(Format(WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT, '', "Webshop Channel Code", false)));
+                    if Rec."Source Type" = Database::"Item Variant" then begin
+                        ItemVariant_LT.Get(Rec."Item No.", Rec."Variant Code");
+                        Message(Format(WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT, '', Rec."Webshop Channel Code", false)));
                     end;
                 end;
             }
@@ -229,7 +229,7 @@ page 5407572 "BET FN WS Item Selections"
                     ReleaseWebshopMgt_LC: Codeunit "BET FN WS Release Mgt";
                 begin
                     Clear(ReleaseWebshopMgt_LC);
-                    Item_LT.Get("Item No.");
+                    Item_LT.Get(Rec."Item No.");
                     ReleaseWebshopMgt_LC.CheckSingleItem(Item_LT, true);
                 end;
             }
@@ -260,21 +260,21 @@ page 5407572 "BET FN WS Item Selections"
         WebshopSetup_LT: Record "BET FN WS Setup";
         WebshopItemSelectionMgt_LC: Codeunit "BET FN WS Item Selection Mgt";
     begin
-        if Item_LT.Get(GetFilter("Source Code 1")) then begin
+        if Item_LT.Get(Rec.GetFilter("Source Code 1")) then begin
             Clear(WebshopItemSelectionMgt_LC);
             WebshopItemSelectionMgt_LC.StartCalculateWebshopItem(Item_LT, true);
         end;
 
-        FilterGroup(2);
+        Rec.FilterGroup(2);
         WebshopSetup_LT.Get();
         case WebshopSetup_LT."Level Item Webshop Release" of
             // Alle darunter liegenden Ebeneden anzeigen!! Aber nicht von da aus Ändern! WebshopSetup_LT."Level Item Webshop Release" :: Item : SETRANGE("Source Type",Database::Item);
             WebshopSetup_LT."Level Item Webshop Release"::Colour:
-                SetFilter("Source Type", '<>%1', Database::Item);
+                Rec.SetFilter("Source Type", '<>%1', Database::Item);
             WebshopSetup_LT."Level Item Webshop Release"::"Item Variant":
-                SetFilter("Source Type", '<>%1', Database::"BET FN Colours Assigned");
+                Rec.SetFilter("Source Type", '<>%1', Database::"BET FN Colours Assigned");
         end;
-        FilterGroup(0);
+        Rec.FilterGroup(0);
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -284,7 +284,7 @@ page 5407572 "BET FN WS Item Selections"
         ItemNoFilter_L: Code[20];
     begin
         // beterna CLI 09.07.2019 #1316 Variable ItemNoFilter_L erweitert (Code 10 > Code20)
-        ItemNoFilter_L := GetFilter("Source Code 1");
+        ItemNoFilter_L := Rec.GetFilter("Source Code 1");
         if ItemNoFilter_L <> '' then begin
             Item_LT.Get(ItemNoFilter_L);
             ReleaseWebshopMgt_LC.CheckSingleItem(Item_LT, false);
@@ -296,7 +296,7 @@ page 5407572 "BET FN WS Item Selections"
 
     local procedure FormatLine()
     begin
-        Emphasize_G := "Source Type" <> Database::"Item Variant";
+        Emphasize_G := Rec."Source Type" <> Database::"Item Variant";
     end;
 }
 

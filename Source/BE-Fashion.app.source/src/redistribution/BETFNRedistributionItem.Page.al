@@ -17,47 +17,47 @@ page 5079272 "BET FN Redistribution Item"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                 }
-                field(Inventory; Inventory)
+                field(Inventory; Rec.Inventory)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory.';
                 }
-                field("Sales (Quantity)"; "Sales (Quantity)")
+                field("Sales (Quantity)"; Rec."Sales (Quantity)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales (Quantity).';
                 }
-                field("Redistribution (Quantity)"; "Redistribution (Quantity)")
+                field("Redistribution (Quantity)"; Rec."Redistribution (Quantity)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Redistribution (Quantity).';
                 }
-                field("Redistribution Date"; "Redistribution Date")
+                field("Redistribution Date"; Rec."Redistribution Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Redistribution Date.';
@@ -125,7 +125,7 @@ page 5079272 "BET FN Redistribution Item"
     [Scope('OnPrem')]
     procedure ShowAllRedistributions()
     begin
-        RedistrFromTo_GT.SetRange("Document No.", "Document No.");
+        RedistrFromTo_GT.SetRange("Document No.", Rec."Document No.");
         Page.RunModal(Page::"BET FN Redistribution From To", RedistrFromTo_GT);
     end;
 
@@ -133,16 +133,16 @@ page 5079272 "BET FN Redistribution Item"
     procedure ShowRanking()
     begin
         RedistrRank_GT.SetCurrentKey("Document No.", "Item No.", Ranking, Sequence);
-        RedistrRank_GT.SetRange("Document No.", "Document No.");
-        RedistrRank_GT.SetRange("Item No.", "Item No.");
+        RedistrRank_GT.SetRange("Document No.", Rec."Document No.");
+        RedistrRank_GT.SetRange("Item No.", Rec."Item No.");
         Page.RunModal(Page::"BET FN Redistribution Rank", RedistrRank_GT);
     end;
 
     [Scope('OnPrem')]
     procedure ShowVariant()
     begin
-        RedistrVariant_GT.SetRange("Document No.", "Document No.");
-        RedistrVariant_GT.SetRange("Item No.", "Item No.");
+        RedistrVariant_GT.SetRange("Document No.", Rec."Document No.");
+        RedistrVariant_GT.SetRange("Item No.", Rec."Item No.");
         Page.RunModal(Page::"BET FN Redistribution Variant", RedistrVariant_GT);
     end;
 }

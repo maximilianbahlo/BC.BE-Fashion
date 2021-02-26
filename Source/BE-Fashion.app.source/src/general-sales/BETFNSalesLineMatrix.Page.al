@@ -1,6 +1,7 @@
 /// <summary>
-/// [general-sales]
-/// Modules: 
+/// 
+/// 
+/// Modules: [general-sales]
 /// </summary>
 page 5079331 "BET FN Sales Line Matrix"
 {
@@ -11,6 +12,8 @@ page 5079331 "BET FN Sales Line Matrix"
     //                             - "Lot QuantityVisible" -> LotQuantityVisible_G
     //                             - "Lot QuantityEditable" -> LotQuantityEditable_G
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sales Line Matrix';
     DataCaptionFields = "Document Type", "Document No.";
     PageType = Worksheet;
@@ -37,41 +40,41 @@ page 5079331 "BET FN Sales Line Matrix"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                     Visible = false;
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Visible = false;
                 }
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Lot Code"; "Lot Code")
+                field("Lot Code"; Rec."Lot Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Code.';
                     Visible = LotCodeVisible_G;
                 }
-                field("Lot Quantity"; "Lot Quantity")
+                field("Lot Quantity"; Rec."Lot Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Quantity.';
@@ -84,29 +87,29 @@ page 5079331 "BET FN Sales Line Matrix"
                         LotQuantityOnAfterValidate();
                     end;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field("Assigned Order Line No."; "Assigned Order Line No.")
+                field("Assigned Order Line No."; Rec."Assigned Order Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Assigned Order Line No.';
                     Visible = false;
                 }
-                field("Size Line Line No."; "Size Line Line No.")
+                field("Size Line Line No."; Rec."Size Line Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Line Line No.';
                     Visible = false;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -121,7 +124,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field1_OnAfterValidate();
                     end;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -136,7 +139,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field2_OnAfterValidate();
                     end;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -151,7 +154,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field3_OnAfterValidate();
                     end;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -166,7 +169,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field4_OnAfterValidate();
                     end;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -181,7 +184,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field5_OnAfterValidate();
                     end;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -196,7 +199,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field6_OnAfterValidate();
                     end;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -211,7 +214,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field7_OnAfterValidate();
                     end;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -226,7 +229,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field8_OnAfterValidate();
                     end;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -241,7 +244,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field9_OnAfterValidate();
                     end;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -256,7 +259,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field10_OnAfterValidate();
                     end;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -271,7 +274,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field11_OnAfterValidate();
                     end;
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -286,7 +289,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field12_OnAfterValidate();
                     end;
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -301,7 +304,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field13_OnAfterValidate();
                     end;
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -316,7 +319,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field14_OnAfterValidate();
                     end;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -331,7 +334,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field15_OnAfterValidate();
                     end;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -346,7 +349,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field16_OnAfterValidate();
                     end;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -361,7 +364,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field17_OnAfterValidate();
                     end;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -376,7 +379,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field18_OnAfterValidate();
                     end;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -391,7 +394,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field19_OnAfterValidate();
                     end;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -406,7 +409,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field20_OnAfterValidate();
                     end;
                 }
-                field("Field 21"; "Field 21")
+                field("Field 21"; Rec."Field 21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 21.';
@@ -421,7 +424,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field21_OnAfterValidate();
                     end;
                 }
-                field("Field 22"; "Field 22")
+                field("Field 22"; Rec."Field 22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 22.';
@@ -436,7 +439,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field22_OnAfterValidate();
                     end;
                 }
-                field("Field 23"; "Field 23")
+                field("Field 23"; Rec."Field 23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 23.';
@@ -451,7 +454,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field23_OnAfterValidate();
                     end;
                 }
-                field("Field 24"; "Field 24")
+                field("Field 24"; Rec."Field 24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 24.';
@@ -466,7 +469,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field24_OnAfterValidate();
                     end;
                 }
-                field("Field 25"; "Field 25")
+                field("Field 25"; Rec."Field 25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 25.';
@@ -481,7 +484,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field25_OnAfterValidate();
                     end;
                 }
-                field("Field 26"; "Field 26")
+                field("Field 26"; Rec."Field 26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 26.';
@@ -496,7 +499,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field26_OnAfterValidate();
                     end;
                 }
-                field("Field 27"; "Field 27")
+                field("Field 27"; Rec."Field 27")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 27.';
@@ -511,7 +514,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field27_OnAfterValidate();
                     end;
                 }
-                field("Field 28"; "Field 28")
+                field("Field 28"; Rec."Field 28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 28.';
@@ -526,7 +529,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field28_OnAfterValidate();
                     end;
                 }
-                field("Field 29"; "Field 29")
+                field("Field 29"; Rec."Field 29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 29.';
@@ -541,7 +544,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field29_OnAfterValidate();
                     end;
                 }
-                field("Field 30"; "Field 30")
+                field("Field 30"; Rec."Field 30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 30.';
@@ -556,7 +559,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field30_OnAfterValidate();
                     end;
                 }
-                field("Field 31"; "Field 31")
+                field("Field 31"; Rec."Field 31")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 31.';
@@ -571,7 +574,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field31_OnAfterValidate();
                     end;
                 }
-                field("Field 32"; "Field 32")
+                field("Field 32"; Rec."Field 32")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 32.';
@@ -586,7 +589,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field32_OnAfterValidate();
                     end;
                 }
-                field("Field 33"; "Field 33")
+                field("Field 33"; Rec."Field 33")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 33.';
@@ -601,7 +604,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field33_OnAfterValidate();
                     end;
                 }
-                field("Field 34"; "Field 34")
+                field("Field 34"; Rec."Field 34")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 34.';
@@ -616,7 +619,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field34_OnAfterValidate();
                     end;
                 }
-                field("Field 35"; "Field 35")
+                field("Field 35"; Rec."Field 35")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 35.';
@@ -631,7 +634,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field35_OnAfterValidate();
                     end;
                 }
-                field("Field 36"; "Field 36")
+                field("Field 36"; Rec."Field 36")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 36.';
@@ -646,7 +649,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field36_OnAfterValidate();
                     end;
                 }
-                field("Field 37"; "Field 37")
+                field("Field 37"; Rec."Field 37")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 37.';
@@ -661,7 +664,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field37_OnAfterValidate();
                     end;
                 }
-                field("Field 38"; "Field 38")
+                field("Field 38"; Rec."Field 38")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 38.';
@@ -676,7 +679,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field38_OnAfterValidate();
                     end;
                 }
-                field("Field 39"; "Field 39")
+                field("Field 39"; Rec."Field 39")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 39.';
@@ -691,7 +694,7 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field39_OnAfterValidate();
                     end;
                 }
-                field("Field 40"; "Field 40")
+                field("Field 40"; Rec."Field 40")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 40.';
@@ -706,12 +709,12 @@ page 5079331 "BET FN Sales Line Matrix"
                         Field40_OnAfterValidate();
                     end;
                 }
-                field(Total; Total)
+                field(Total; Rec.Total)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total.';
                 }
-                field(Amount; Amount)
+                field(Amount; Rec.Amount)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount.';
@@ -762,16 +765,16 @@ page 5079331 "BET FN Sales Line Matrix"
                     trigger OnAction()
                     begin
                         if not ShowPriceLine_G then begin
-                            SetFilter("Line Type", '<>%1', "Line Type"::Size);
+                            Rec.SetFilter("Line Type", '<>%1', Rec."Line Type"::Size);
                             ShowPriceLine_G := true;
                         end else begin
-                            SetFilter("Line Type", '<>%1&<>%2&<>%3&<>%4&<>%5&<>%6',
-                            "Line Type"::Size,
-                            "Line Type"::"Size Run",
-                            "Line Type"::"Unit Cost",
-                            "Line Type"::"Gross S. Price",
-                            "Line Type"::"Label Price",
-                            "Line Type"::"Print Size");
+                            Rec.SetFilter("Line Type", '<>%1&<>%2&<>%3&<>%4&<>%5&<>%6',
+                            Rec."Line Type"::Size,
+                            Rec."Line Type"::"Size Run",
+                            Rec."Line Type"::"Unit Cost",
+                            Rec."Line Type"::"Gross S. Price",
+                            Rec."Line Type"::"Label Price",
+                            Rec."Line Type"::"Print Size");
                             ShowPriceLine_G := false;
                         end;
                     end;
@@ -791,7 +794,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
                     trigger OnAction()
                     begin
-                        DisbandMatrixlineSale(Rec);
+                        Rec.DisbandMatrixlineSale(Rec);
                         CurrPage.Close();
                     end;
                 }
@@ -802,14 +805,14 @@ page 5079331 "BET FN Sales Line Matrix"
     trigger OnAfterGetCurrRecord()
     begin
         Clear(SizeCaption_G);
-        if ("Size Run" <> '') and ShowSizesInHeader_G then begin
+        if (Rec."Size Run" <> '') and ShowSizesInHeader_G then begin
             Matrix_GT.Reset();
-            Matrix_GT.SetRange("Document Class", "Document Class"::Sale);
-            Matrix_GT.SetRange("Document Type", "Document Type");
-            Matrix_GT.SetRange("Document No.", "Document No.");
-            Matrix_GT.SetRange("Item No.", "Item No.");
-            Matrix_GT.SetRange("Size Run", "Size Run");
-            Matrix_GT.SetRange("Line Type", "Line Type"::Size);
+            Matrix_GT.SetRange("Document Class", Rec."Document Class"::Sale);
+            Matrix_GT.SetRange("Document Type", Rec."Document Type");
+            Matrix_GT.SetRange("Document No.", Rec."Document No.");
+            Matrix_GT.SetRange("Item No.", Rec."Item No.");
+            Matrix_GT.SetRange("Size Run", Rec."Size Run");
+            Matrix_GT.SetRange("Line Type", Rec."Line Type"::Size);
             if Matrix_GT.Find('-') then
                 ShowSize(Matrix_GT);
         end;
@@ -818,7 +821,7 @@ page 5079331 "BET FN Sales Line Matrix"
     trigger OnAfterGetRecord()
     begin
         Clear(ItemDescr_G);
-        if Item_GT.Get("Item No.") then begin
+        if Item_GT.Get(Rec."Item No.") then begin
             ItemDescr_G[1] := Item_GT."No.";
             ItemDescr_G[2] := Item_GT.Description;
             ItemDescr_G[3] := Item_GT."Description 2";
@@ -871,9 +874,9 @@ page 5079331 "BET FN Sales Line Matrix"
 
     trigger OnClosePage()
     begin
-        MatrixLine_GT.SetRange("Document Class", "Document Class");
-        MatrixLine_GT.SetRange("Document Type", "Document Type");
-        MatrixLine_GT.SetRange("Document No.", "Document No.");
+        MatrixLine_GT.SetRange("Document Class", Rec."Document Class");
+        MatrixLine_GT.SetRange("Document Type", Rec."Document Type");
+        MatrixLine_GT.SetRange("Document No.", Rec."Document No.");
         MatrixLine_GT.DeleteAll();
     end;
 
@@ -931,19 +934,19 @@ page 5079331 "BET FN Sales Line Matrix"
     trigger OnOpenPage()
     begin
         if SalesLine_GT."Document No." <> '' then begin
-            SetRange("Document Class", "Document Class"::Sale);
-            SetRange("Document Type", SalesLine_GT."Document Type");
-            SetRange("Document No.", SalesLine_GT."Document No.");
-            Find('-');
+            Rec.SetRange("Document Class", Rec."Document Class"::Sale);
+            Rec.SetRange("Document Type", SalesLine_GT."Document Type");
+            Rec.SetRange("Document No.", SalesLine_GT."Document No.");
+            Rec.Find('-');
         end;
 
         ShowPriceLine_G := false;
-        SetFilter("Line Type", '<>%1&<>%2&<>%3&<>%4&<>%5',
-        "Line Type"::"Size Run",
-        "Line Type"::"Unit Cost",
-        "Line Type"::"Gross S. Price",
-        "Line Type"::"Label Price",
-        "Line Type"::"Print Size");
+        Rec.SetFilter("Line Type", '<>%1&<>%2&<>%3&<>%4&<>%5',
+        Rec."Line Type"::"Size Run",
+        Rec."Line Type"::"Unit Cost",
+        Rec."Line Type"::"Gross S. Price",
+        Rec."Line Type"::"Label Price",
+        Rec."Line Type"::"Print Size");
 
         if SalesLine_GT."BET FN Lot Code" = '' then begin
             LotCodeVisible_G := false;
@@ -1211,7 +1214,7 @@ page 5079331 "BET FN Sales Line Matrix"
     [Scope('OnPrem')]
     procedure DefPrefacing(SalesLine_PT: Record "Sales Line"; Prefacing_P: Boolean)
     begin
-        Prefacing := Prefacing_P;
+        Rec.Prefacing := Prefacing_P;
         SalesLine_GT := SalesLine_PT;
     end;
 
@@ -1219,12 +1222,12 @@ page 5079331 "BET FN Sales Line Matrix"
     var
         Editable_L: Boolean;
     begin
-        Editable_L := ("Line Type" = "Line Type"::"Qty.") and ("Lot Code" <> '');
+        Editable_L := (Rec."Line Type" = Rec."Line Type"::"Qty.") and (Rec."Lot Code" <> '');
         LotQuantityEditable_G := Editable_L;
 
-        if "Line Type" in
-          ["Line Type"::Size, "Line Type"::"Size Run", "Line Type"::"Print Size", "Line Type"::Total, "Line Type"::Amount,
-           "Line Type"::"Unit Cost"]
+        if Rec."Line Type" in
+          [Rec."Line Type"::Size, Rec."Line Type"::"Size Run", Rec."Line Type"::"Print Size", Rec."Line Type"::Total, Rec."Line Type"::Amount,
+           Rec."Line Type"::"Unit Cost"]
         then begin
             Editable_L := false;
             FieldEditable1_G := Editable_L;
@@ -1271,68 +1274,68 @@ page 5079331 "BET FN Sales Line Matrix"
             FieldEditable40_G := Editable_L;
             // ...FN ROP 13.06.18
         end else begin
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 1"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 1"));
             FieldEditable1_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 2"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 2"));
             FieldEditable2_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 3"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 3"));
             FieldEditable3_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 4"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 4"));
             FieldEditable4_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 5"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 5"));
             FieldEditable5_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 6"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 6"));
             FieldEditable6_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 7"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 7"));
             FieldEditable7_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 8"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 8"));
             FieldEditable8_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 9"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 9"));
             FieldEditable9_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 10"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 10"));
             FieldEditable10_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 11"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 11"));
             FieldEditable11_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 12"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 12"));
             FieldEditable12_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 13"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 13"));
             FieldEditable13_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 14"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 14"));
             FieldEditable14_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 15"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 15"));
             FieldEditable15_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 16"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 16"));
             FieldEditable16_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 17"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 17"));
             FieldEditable17_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 18"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 18"));
             FieldEditable18_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 19"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 19"));
             FieldEditable19_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, FieldNo("Field 20"));
+            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 20"));
             FieldEditable20_G := Editable_L;
 
             //FN ROP 13.06.18...
-            FieldEditable21_G := CheckVariantExists(Rec, FieldNo("Field 21"));
-            FieldEditable22_G := CheckVariantExists(Rec, FieldNo("Field 22"));
-            FieldEditable23_G := CheckVariantExists(Rec, FieldNo("Field 23"));
-            FieldEditable24_G := CheckVariantExists(Rec, FieldNo("Field 24"));
-            FieldEditable25_G := CheckVariantExists(Rec, FieldNo("Field 25"));
-            FieldEditable26_G := CheckVariantExists(Rec, FieldNo("Field 26"));
-            FieldEditable27_G := CheckVariantExists(Rec, FieldNo("Field 27"));
-            FieldEditable28_G := CheckVariantExists(Rec, FieldNo("Field 28"));
-            FieldEditable29_G := CheckVariantExists(Rec, FieldNo("Field 29"));
-            FieldEditable30_G := CheckVariantExists(Rec, FieldNo("Field 30"));
-            FieldEditable31_G := CheckVariantExists(Rec, FieldNo("Field 31"));
-            FieldEditable32_G := CheckVariantExists(Rec, FieldNo("Field 32"));
-            FieldEditable33_G := CheckVariantExists(Rec, FieldNo("Field 33"));
-            FieldEditable34_G := CheckVariantExists(Rec, FieldNo("Field 34"));
-            FieldEditable35_G := CheckVariantExists(Rec, FieldNo("Field 35"));
-            FieldEditable36_G := CheckVariantExists(Rec, FieldNo("Field 36"));
-            FieldEditable37_G := CheckVariantExists(Rec, FieldNo("Field 37"));
-            FieldEditable38_G := CheckVariantExists(Rec, FieldNo("Field 38"));
-            FieldEditable39_G := CheckVariantExists(Rec, FieldNo("Field 39"));
-            FieldEditable40_G := CheckVariantExists(Rec, FieldNo("Field 40"));
+            FieldEditable21_G := CheckVariantExists(Rec, Rec.FieldNo("Field 21"));
+            FieldEditable22_G := CheckVariantExists(Rec, Rec.FieldNo("Field 22"));
+            FieldEditable23_G := CheckVariantExists(Rec, Rec.FieldNo("Field 23"));
+            FieldEditable24_G := CheckVariantExists(Rec, Rec.FieldNo("Field 24"));
+            FieldEditable25_G := CheckVariantExists(Rec, Rec.FieldNo("Field 25"));
+            FieldEditable26_G := CheckVariantExists(Rec, Rec.FieldNo("Field 26"));
+            FieldEditable27_G := CheckVariantExists(Rec, Rec.FieldNo("Field 27"));
+            FieldEditable28_G := CheckVariantExists(Rec, Rec.FieldNo("Field 28"));
+            FieldEditable29_G := CheckVariantExists(Rec, Rec.FieldNo("Field 29"));
+            FieldEditable30_G := CheckVariantExists(Rec, Rec.FieldNo("Field 30"));
+            FieldEditable31_G := CheckVariantExists(Rec, Rec.FieldNo("Field 31"));
+            FieldEditable32_G := CheckVariantExists(Rec, Rec.FieldNo("Field 32"));
+            FieldEditable33_G := CheckVariantExists(Rec, Rec.FieldNo("Field 33"));
+            FieldEditable34_G := CheckVariantExists(Rec, Rec.FieldNo("Field 34"));
+            FieldEditable35_G := CheckVariantExists(Rec, Rec.FieldNo("Field 35"));
+            FieldEditable36_G := CheckVariantExists(Rec, Rec.FieldNo("Field 36"));
+            FieldEditable37_G := CheckVariantExists(Rec, Rec.FieldNo("Field 37"));
+            FieldEditable38_G := CheckVariantExists(Rec, Rec.FieldNo("Field 38"));
+            FieldEditable39_G := CheckVariantExists(Rec, Rec.FieldNo("Field 39"));
+            FieldEditable40_G := CheckVariantExists(Rec, Rec.FieldNo("Field 40"));
             // ...FN ROP 13.06.18
 
         end;
@@ -1340,8 +1343,8 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure LotQuantityOnAfterValidate()
     begin
-        UpdateLotQuantity(Rec);
-        AddUp(Rec);
+        Rec.UpdateLotQuantity(Rec);
+        Rec.AddUp(Rec);
         CurrPage.Update(false);
     end;
 
@@ -1361,287 +1364,287 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field1_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 1" := FormatCell(Rec, 401);
+        Rec.AddUp(Rec);
+        Rec."Field 1" := Rec.FormatCell(Rec, 401);
         CurrPage.Update(false);
     end;
 
     local procedure Field2_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 2" := FormatCell(Rec, 402);
+        Rec.AddUp(Rec);
+        Rec."Field 2" := Rec.FormatCell(Rec, 402);
         CurrPage.Update(false);
     end;
 
     local procedure Field3_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 3" := FormatCell(Rec, 403);
+        Rec.AddUp(Rec);
+        Rec."Field 3" := Rec.FormatCell(Rec, 403);
         CurrPage.Update(false);
     end;
 
     local procedure Field4_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 4" := FormatCell(Rec, 404);
+        Rec.AddUp(Rec);
+        Rec."Field 4" := Rec.FormatCell(Rec, 404);
         CurrPage.Update(false);
     end;
 
     local procedure Field5_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 5" := FormatCell(Rec, 405);
+        Rec.AddUp(Rec);
+        Rec."Field 5" := Rec.FormatCell(Rec, 405);
         CurrPage.Update(false);
     end;
 
     local procedure Field6_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 6" := FormatCell(Rec, 406);
+        Rec.AddUp(Rec);
+        Rec."Field 6" := Rec.FormatCell(Rec, 406);
         CurrPage.Update(false);
     end;
 
     local procedure Field7_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 7" := FormatCell(Rec, 407);
+        Rec.AddUp(Rec);
+        Rec."Field 7" := Rec.FormatCell(Rec, 407);
         CurrPage.Update(false);
     end;
 
     local procedure Field8_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 8" := FormatCell(Rec, 408);
+        Rec.AddUp(Rec);
+        Rec."Field 8" := Rec.FormatCell(Rec, 408);
         CurrPage.Update(false);
     end;
 
     local procedure Field9_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 9" := FormatCell(Rec, 409);
+        Rec.AddUp(Rec);
+        Rec."Field 9" := Rec.FormatCell(Rec, 409);
         CurrPage.Update(false);
     end;
 
     local procedure Field10_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 10" := FormatCell(Rec, 410);
+        Rec.AddUp(Rec);
+        Rec."Field 10" := Rec.FormatCell(Rec, 410);
         CurrPage.Update(false);
     end;
 
     local procedure Field11_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 11" := FormatCell(Rec, 411);
+        Rec.AddUp(Rec);
+        Rec."Field 11" := Rec.FormatCell(Rec, 411);
         CurrPage.Update(false);
     end;
 
     local procedure Field12_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 12" := FormatCell(Rec, 412);
+        Rec.AddUp(Rec);
+        Rec."Field 12" := Rec.FormatCell(Rec, 412);
         CurrPage.Update(false);
     end;
 
     local procedure Field13_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 13" := FormatCell(Rec, 413);
+        Rec.AddUp(Rec);
+        Rec."Field 13" := Rec.FormatCell(Rec, 413);
         CurrPage.Update(false);
     end;
 
     local procedure Field14_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 14" := FormatCell(Rec, 414);
+        Rec.AddUp(Rec);
+        Rec."Field 14" := Rec.FormatCell(Rec, 414);
         CurrPage.Update(false);
     end;
 
     local procedure Field15_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 15" := FormatCell(Rec, 415);
+        Rec.AddUp(Rec);
+        Rec."Field 15" := Rec.FormatCell(Rec, 415);
         CurrPage.Update(false);
     end;
 
     local procedure Field16_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 16" := FormatCell(Rec, 416);
+        Rec.AddUp(Rec);
+        Rec."Field 16" := Rec.FormatCell(Rec, 416);
         CurrPage.Update(false);
     end;
 
     local procedure Field17_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 17" := FormatCell(Rec, 417);
+        Rec.AddUp(Rec);
+        Rec."Field 17" := Rec.FormatCell(Rec, 417);
         CurrPage.Update(false);
     end;
 
     local procedure Field18_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 18" := FormatCell(Rec, 418);
+        Rec.AddUp(Rec);
+        Rec."Field 18" := Rec.FormatCell(Rec, 418);
         CurrPage.Update(false);
     end;
 
     local procedure Field19_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 19" := FormatCell(Rec, 419);
+        Rec.AddUp(Rec);
+        Rec."Field 19" := Rec.FormatCell(Rec, 419);
         CurrPage.Update(false);
     end;
 
     local procedure Field20_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 20" := FormatCell(Rec, 420);
+        Rec.AddUp(Rec);
+        Rec."Field 20" := Rec.FormatCell(Rec, 420);
         CurrPage.Update(false);
     end;
 
     local procedure Field21_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 21" := FormatCell(Rec, Rec.FieldNo("Field 21"));
+        Rec.AddUp(Rec);
+        Rec."Field 21" := Rec.FormatCell(Rec, Rec.FieldNo("Field 21"));
         CurrPage.Update(false);
     end;
 
     local procedure Field22_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 22" := FormatCell(Rec, Rec.FieldNo("Field 22"));
+        Rec.AddUp(Rec);
+        Rec."Field 22" := Rec.FormatCell(Rec, Rec.FieldNo("Field 22"));
         CurrPage.Update(false);
     end;
 
     local procedure Field23_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 23" := FormatCell(Rec, Rec.FieldNo("Field 23"));
+        Rec.AddUp(Rec);
+        Rec."Field 23" := Rec.FormatCell(Rec, Rec.FieldNo("Field 23"));
         CurrPage.Update(false);
     end;
 
     local procedure Field24_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 24" := FormatCell(Rec, Rec.FieldNo("Field 24"));
+        Rec.AddUp(Rec);
+        Rec."Field 24" := Rec.FormatCell(Rec, Rec.FieldNo("Field 24"));
         CurrPage.Update(false);
     end;
 
     local procedure Field25_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 25" := FormatCell(Rec, Rec.FieldNo("Field 25"));
+        Rec.AddUp(Rec);
+        Rec."Field 25" := Rec.FormatCell(Rec, Rec.FieldNo("Field 25"));
         CurrPage.Update(false);
     end;
 
     local procedure Field26_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 26" := FormatCell(Rec, Rec.FieldNo("Field 26"));
+        Rec.AddUp(Rec);
+        Rec."Field 26" := Rec.FormatCell(Rec, Rec.FieldNo("Field 26"));
         CurrPage.Update(false);
     end;
 
     local procedure Field27_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 27" := FormatCell(Rec, Rec.FieldNo("Field 27"));
+        Rec.AddUp(Rec);
+        Rec."Field 27" := Rec.FormatCell(Rec, Rec.FieldNo("Field 27"));
         CurrPage.Update(false);
     end;
 
     local procedure Field28_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 28" := FormatCell(Rec, Rec.FieldNo("Field 28"));
+        Rec.AddUp(Rec);
+        Rec."Field 28" := Rec.FormatCell(Rec, Rec.FieldNo("Field 28"));
         CurrPage.Update(false);
     end;
 
     local procedure Field29_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 29" := FormatCell(Rec, Rec.FieldNo("Field 29"));
+        Rec.AddUp(Rec);
+        Rec."Field 29" := Rec.FormatCell(Rec, Rec.FieldNo("Field 29"));
         CurrPage.Update(false);
     end;
 
     local procedure Field30_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 30" := FormatCell(Rec, Rec.FieldNo("Field 30"));
+        Rec.AddUp(Rec);
+        Rec."Field 30" := Rec.FormatCell(Rec, Rec.FieldNo("Field 30"));
         CurrPage.Update(false);
     end;
 
     local procedure Field31_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 31" := FormatCell(Rec, Rec.FieldNo("Field 31"));
+        Rec.AddUp(Rec);
+        Rec."Field 31" := Rec.FormatCell(Rec, Rec.FieldNo("Field 31"));
         CurrPage.Update(false);
     end;
 
     local procedure Field32_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 32" := FormatCell(Rec, Rec.FieldNo("Field 32"));
+        Rec.AddUp(Rec);
+        Rec."Field 32" := Rec.FormatCell(Rec, Rec.FieldNo("Field 32"));
         CurrPage.Update(false);
     end;
 
     local procedure Field33_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 33" := FormatCell(Rec, Rec.FieldNo("Field 33"));
+        Rec.AddUp(Rec);
+        Rec."Field 33" := Rec.FormatCell(Rec, Rec.FieldNo("Field 33"));
         CurrPage.Update(false);
     end;
 
     local procedure Field34_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 34" := FormatCell(Rec, Rec.FieldNo("Field 34"));
+        Rec.AddUp(Rec);
+        Rec."Field 34" := Rec.FormatCell(Rec, Rec.FieldNo("Field 34"));
         CurrPage.Update(false);
     end;
 
     local procedure Field35_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 35" := FormatCell(Rec, Rec.FieldNo("Field 35"));
+        Rec.AddUp(Rec);
+        Rec."Field 35" := Rec.FormatCell(Rec, Rec.FieldNo("Field 35"));
         CurrPage.Update(false);
     end;
 
     local procedure Field36_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 36" := FormatCell(Rec, Rec.FieldNo("Field 36"));
+        Rec.AddUp(Rec);
+        Rec."Field 36" := Rec.FormatCell(Rec, Rec.FieldNo("Field 36"));
         CurrPage.Update(false);
     end;
 
     local procedure Field37_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 37" := FormatCell(Rec, Rec.FieldNo("Field 37"));
+        Rec.AddUp(Rec);
+        Rec."Field 37" := Rec.FormatCell(Rec, Rec.FieldNo("Field 37"));
         CurrPage.Update(false);
     end;
 
     local procedure Field38_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 38" := FormatCell(Rec, Rec.FieldNo("Field 38"));
+        Rec.AddUp(Rec);
+        Rec."Field 38" := Rec.FormatCell(Rec, Rec.FieldNo("Field 38"));
         CurrPage.Update(false);
     end;
 
     local procedure Field39_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 39" := FormatCell(Rec, Rec.FieldNo("Field 39"));
+        Rec.AddUp(Rec);
+        Rec."Field 39" := Rec.FormatCell(Rec, Rec.FieldNo("Field 39"));
         CurrPage.Update(false);
     end;
 
     local procedure Field40_OnAfterValidate()
     begin
-        AddUp(Rec);
-        "Field 40" := FormatCell(Rec, Rec.FieldNo("Field 40"));
+        Rec.AddUp(Rec);
+        Rec."Field 40" := Rec.FormatCell(Rec, Rec.FieldNo("Field 40"));
         CurrPage.Update(false);
     end;
 
     local procedure Field1_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize1_G := true
         else
             FieldEmphasize1_G := false;
@@ -1649,7 +1652,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field2_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize2_G := true
         else
             FieldEmphasize2_G := false;
@@ -1657,7 +1660,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field3_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize3_G := true
         else
             FieldEmphasize3_G := false;
@@ -1665,7 +1668,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field4_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize4_G := true
         else
             FieldEmphasize4_G := false;
@@ -1673,7 +1676,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field5_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize5_G := true
         else
             FieldEmphasize5_G := false;
@@ -1681,7 +1684,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field6_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize6_G := true
         else
             FieldEmphasize6_G := false;
@@ -1689,7 +1692,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field7_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize7_G := true
         else
             FieldEmphasize7_G := false;
@@ -1697,7 +1700,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field8_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize8_G := true
         else
             FieldEmphasize8_G := false;
@@ -1705,7 +1708,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field9_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize9_G := true
         else
             FieldEmphasize9_G := false;
@@ -1713,7 +1716,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field10_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize10_G := true
         else
             FieldEmphasize10_G := false;
@@ -1721,7 +1724,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field11_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize11_G := true
         else
             FieldEmphasize11_G := false;
@@ -1729,7 +1732,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field12_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize12_G := true
         else
             FieldEmphasize12_G := false;
@@ -1737,7 +1740,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field13_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize13_G := true
         else
             FieldEmphasize13_G := false;
@@ -1745,7 +1748,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field14_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize14_G := true
         else
             FieldEmphasize14_G := false;
@@ -1753,7 +1756,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field15_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize15_G := true
         else
             FieldEmphasize15_G := false;
@@ -1761,7 +1764,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field16_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize16_G := true
         else
             FieldEmphasize16_G := false;
@@ -1769,7 +1772,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field17_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize17_G := true
         else
             FieldEmphasize17_G := false;
@@ -1777,7 +1780,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field18_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize18_G := true
         else
             FieldEmphasize18_G := false;
@@ -1785,7 +1788,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field19_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize19_G := true
         else
             FieldEmphasize19_G := false;
@@ -1793,7 +1796,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field20_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize20_G := true
         else
             FieldEmphasize20_G := false;
@@ -1801,7 +1804,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field21_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize21_G := true
         else
             FieldEmphasize21_G := false;
@@ -1809,7 +1812,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field22_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize22_G := true
         else
             FieldEmphasize22_G := false;
@@ -1817,7 +1820,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field23_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize23_G := true
         else
             FieldEmphasize23_G := false;
@@ -1825,7 +1828,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field24_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize24_G := true
         else
             FieldEmphasize24_G := false;
@@ -1833,7 +1836,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field25_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize25_G := true
         else
             FieldEmphasize25_G := false;
@@ -1841,7 +1844,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field26_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize26_G := true
         else
             FieldEmphasize26_G := false;
@@ -1849,7 +1852,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field27_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize27_G := true
         else
             FieldEmphasize27_G := false;
@@ -1857,7 +1860,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field28_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize28_G := true
         else
             FieldEmphasize28_G := false;
@@ -1865,7 +1868,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field29_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize29_G := true
         else
             FieldEmphasize29_G := false;
@@ -1873,7 +1876,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field30_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize30_G := true
         else
             FieldEmphasize30_G := false;
@@ -1881,7 +1884,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field31_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize31_G := true
         else
             FieldEmphasize31_G := false;
@@ -1889,7 +1892,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field32_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize32_G := true
         else
             FieldEmphasize32_G := false;
@@ -1897,7 +1900,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field33_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize33_G := true
         else
             FieldEmphasize33_G := false;
@@ -1905,7 +1908,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field34_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize34_G := true
         else
             FieldEmphasize34_G := false;
@@ -1913,7 +1916,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field35_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize35_G := true
         else
             FieldEmphasize35_G := false;
@@ -1921,7 +1924,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field36_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize36_G := true
         else
             FieldEmphasize36_G := false;
@@ -1929,7 +1932,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field37_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize37_G := true
         else
             FieldEmphasize37_G := false;
@@ -1937,7 +1940,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field38_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize38_G := true
         else
             FieldEmphasize38_G := false;
@@ -1945,7 +1948,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field39_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize39_G := true
         else
             FieldEmphasize39_G := false;
@@ -1953,7 +1956,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     local procedure Field40_OnFormat()
     begin
-        if "Line Type" in ["Line Type"::Size, "Line Type"::Total] then
+        if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
             FieldEmphasize40_G := true
         else
             FieldEmphasize40_G := false;

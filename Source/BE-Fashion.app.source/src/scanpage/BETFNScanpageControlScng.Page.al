@@ -1391,7 +1391,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     var
         PackageHeader_LT: Record "BET FN Package Header";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt FN";
+        WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WhsShipmentAdInform_LP: Page "BET FN Warehouse Shpt Add Info";
         PackWithNoWeight_L: Integer;
         PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
@@ -1422,7 +1422,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             WhseShptLine_LT.FindSet();
 
             Clear(WhsePostShipmentFN_LC);
-            WhsePostShipmentFN_LC.SetCreateInvoice_FN(true);
+            WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
             WhsePostShipmentFN_LC.SetPostingSettings(true);
             WhsePostShipmentFN_LC.SetPrint(false);
             WhsePostShipmentFN_LC.Run(WhseShptLine_LT);

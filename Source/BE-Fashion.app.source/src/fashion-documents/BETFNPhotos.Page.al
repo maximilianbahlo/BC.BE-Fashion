@@ -34,13 +34,13 @@ page 5079338 "BET FN Photos"
             {
                 Editable = false;
                 ShowCaption = false;
-                field(Path; Path)
+                field(Path; Rec.Path)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Path.';
                     Visible = false;
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
@@ -106,21 +106,21 @@ page 5079338 "BET FN Photos"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        SetRange(Path, 'c:\');
-        if Find('-') then;
+        Rec.Reset();
+        Rec.SetRange(Path, 'c:\');
+        if Rec.Find('-') then;
 
-        Reset();
+        Rec.Reset();
         if AssignFromUserPath_G then begin
             UserSetup_GT.Get(UserId());
             UserSetup_GT.TestField(UserSetup_GT."BET FN Photo Camera Path");
             if FileMgt_LC.ClientDirectoryExists(UserSetup_GT."BET FN Photo Camera Path") then begin
-                FilterGroup(2);
-                SetRange(Path, UserSetup_GT."BET FN Photo Camera Path");
-                SetRange("Is a file", true);
+                Rec.FilterGroup(2);
+                Rec.SetRange(Path, UserSetup_GT."BET FN Photo Camera Path");
+                Rec.SetRange("Is a file", true);
                 //SetFilter(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
-                if Find('-') then;
-                FilterGroup(0);
+                if Rec.Find('-') then;
+                Rec.FilterGroup(0);
             end else begin
                 CurrPage.Close();
                 Message(PhotoFolderDoesNotExistErr, UserSetup_GT."BET FN Photo Camera Path");
@@ -129,12 +129,12 @@ page 5079338 "BET FN Photos"
             PDMSetup_GT.Get();
             PDMSetup_GT.TestField("Photo Path");
             if FileMgt_LC.ClientDirectoryExists(PDMSetup_GT."Photo Path") then begin
-                FilterGroup(2);
-                SetRange(Path, PDMSetup_GT."Photo Path");
-                SetRange("Is a file", true);
+                Rec.FilterGroup(2);
+                Rec.SetRange(Path, PDMSetup_GT."Photo Path");
+                Rec.SetRange("Is a file", true);
                 //SetFilter(Name,'%1|%2','@' + ItemNo_G + '*.jpg','@' + ItemNo_G + '*.jpeg');
-                if Find('-') then;
-                FilterGroup(0);
+                if Rec.Find('-') then;
+                Rec.FilterGroup(0);
             end else begin
                 CurrPage.Close();
                 Message(PhotoFolderDoesNotExistErr, PDMSetup_GT."Photo Path")
@@ -219,27 +219,27 @@ page 5079338 "BET FN Photos"
         CurrC_L: Integer;
         MaxC_L: Integer;
     begin
-        MarkedOnly(true);
-        if Find('-') then begin
-            MaxC_L := Count();
+        Rec.MarkedOnly(true);
+        if Rec.Find('-') then begin
+            MaxC_L := Rec.Count();
             CurrC_L := 0;
             Window_L.Open(PleaseWaitLbl);
             repeat
                 CurrC_L += 1;
                 Window_L.Update(1, Round(10000 / MaxC_L * CurrC_L, 1));
                 CntGlobGlob_G += 1;
-                Erase(Path + Name);
-            until Next() = 0;
+                Erase(Rec.Path + Rec.Name);
+            until Rec.Next() = 0;
             Window_L.Close();
         end else
             Message(MarkPhotosToAssignMsg);
-        MarkedOnly(false);
+        Rec.MarkedOnly(false);
 
-        Reset();
-        SetRange(Path, 'c:\');
-        if Find('-') then;
+        Rec.Reset();
+        Rec.SetRange(Path, 'c:\');
+        if Rec.Find('-') then;
 
-        Reset();
+        Rec.Reset();
         if AssignFromUserPath_G then
             UserSetup_GT.Get(UserId())
         /* USC...
@@ -363,7 +363,7 @@ page 5079338 "BET FN Photos"
             exit;
 
         File_LT.FindSet();
-        MaxC_L := Count();
+        MaxC_L := Rec.Count();
         CurrC_L := 0;
         Window_L.Open(PleaseWaitLbl);
         SetCounter();
@@ -397,7 +397,7 @@ page 5079338 "BET FN Photos"
                 exit;
 
         File_LT.FindSet();
-        MaxC_L := Count();
+        MaxC_L := Rec.Count();
         CurrC_L := 0;
         Window_L.Open(PleaseWaitLbl);
         SetCounter();

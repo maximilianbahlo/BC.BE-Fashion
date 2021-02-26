@@ -17,12 +17,12 @@ page 5232536 "BET FN Shipment Dates"
             repeater(Control1119402000)
             {
                 ShowCaption = false;
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                 }
-                field("Latest Shipment Date"; "Latest Shipment Date")
+                field("Latest Shipment Date"; Rec."Latest Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Latest Shipment Date.';

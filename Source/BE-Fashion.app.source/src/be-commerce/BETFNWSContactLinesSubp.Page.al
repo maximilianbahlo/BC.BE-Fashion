@@ -16,167 +16,167 @@ page 5407609 "BET FN WS Contact Lines Subp"
         {
             repeater(Group)
             {
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Editable = false;
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                     Editable = false;
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field(Success; Success)
+                field(Success; Rec.Success)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Success.';
                     Editable = false;
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                     Editable = false;
                 }
-                field("Contact No."; "Contact No.")
+                field("Contact No."; Rec."Contact No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact No.';
                     Editable = false;
                 }
-                field("Address 1"; "Address 1")
+                field("Address 1"; Rec."Address 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Address 1.';
                     Editable = false;
                 }
-                field("Ship to Code"; "Ship to Code")
+                field("Ship to Code"; Rec."Ship to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship to Code.';
                     Editable = false;
                 }
-                field("Country/Region Code"; "Country/Region Code")
+                field("Country/Region Code"; Rec."Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region Code.';
                     Editable = false;
                 }
-                field("Post Code"; "Post Code")
+                field("Post Code"; Rec."Post Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Post Code.';
                     Editable = false;
                 }
-                field("Saluation Code"; "Saluation Code")
+                field("Saluation Code"; Rec."Saluation Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Saluation Code.';
                     Editable = false;
                 }
-                field(importtype; importtype)
+                field(importtype; Rec.importtype)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the importtype.';
                 }
-                field(contactNo; contactNo)
+                field(contactNo; Rec.contactNo)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactNo.';
                 }
-                field(contactname; contactname)
+                field(contactname; Rec.contactname)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactname.';
                 }
-                field(contactName2; contactName2)
+                field(contactName2; Rec.contactName2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactName2.';
                 }
-                field(contactAddress; contactAddress)
+                field(contactAddress; Rec.contactAddress)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactAddress.';
                 }
-                field(contactAddress2; contactAddress2)
+                field(contactAddress2; Rec.contactAddress2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactAddress2.';
                 }
-                field(contactCity; contactCity)
+                field(contactCity; Rec.contactCity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactCity.';
                 }
-                field(shiptoCode; shiptoCode)
+                field(shiptoCode; Rec.shiptoCode)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the shiptoCode.';
                 }
-                field(phoneNo; phoneNo)
+                field(phoneNo; Rec.phoneNo)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the phone no.';
                 }
-                field(iso_contactCountry; iso_contactCountry)
+                field(iso_contactCountry; Rec.iso_contactCountry)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the iso_contactCountry.';
                 }
-                field(postCode; postCode)
+                field(postCode; Rec.postCode)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the postCode.';
                 }
-                field(contactCounty; contactCounty)
+                field(contactCounty; Rec.contactCounty)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactCounty.';
                 }
-                field(contactEmail; contactEmail)
+                field(contactEmail; Rec.contactEmail)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactEmail.';
                 }
-                field(firstName; firstName)
+                field(firstName; Rec.firstName)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the firstName.';
                 }
-                field(contactSurname; contactSurname)
+                field(contactSurname; Rec.contactSurname)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactSurname.';
                 }
-                field(contactSalutation; contactSalutation)
+                field(contactSalutation; Rec.contactSalutation)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactSalutation.';
                 }
-                field(contactHouseNo; contactHouseNo)
+                field(contactHouseNo; Rec.contactHouseNo)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactHouseNo.';

@@ -19,13 +19,13 @@ page 5232612 "BET FN Controlling Activities"
             cuegroup(Purchase)
             {
                 Caption = 'Purchase';
-                field("Open Purchase Orders"; "Open Purchase Orders")
+                field("Open Purchase Orders"; Rec."Open Purchase Orders")
                 {
                     Tooltip = 'Specifies the value of the Open Purchase Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
-                field("Released Purchase Orders"; "Released Purchase Orders")
+                field("Released Purchase Orders"; Rec."Released Purchase Orders")
                 {
                     Tooltip = 'Specifies the value of the Released Purchase Orders field.';
                     ApplicationArea = All;
@@ -96,10 +96,10 @@ page 5232612 "BET FN Controlling Activities"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }

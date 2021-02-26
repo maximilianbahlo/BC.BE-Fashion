@@ -21,14 +21,14 @@ page 5079206 "BET FN Assigned Size Runs"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
@@ -45,12 +45,12 @@ page 5079206 "BET FN Assigned Size Runs"
                     Caption = 'Sizes';
                     Editable = false;
                 }
-                field("Size Run Group"; "Size Run Group")
+                field("Size Run Group"; Rec."Size Run Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run Group.';
                 }
-                field("Size Run Group Sequence"; "Size Run Group Sequence")
+                field("Size Run Group Sequence"; Rec."Size Run Group Sequence")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run Group Sequence.';
@@ -83,7 +83,7 @@ page 5079206 "BET FN Assigned Size Runs"
         AllSizesText_G := '';
         SizesAssigned_GT.Reset();
         SizesAssigned_GT.SetCurrentKey("Size Run", Sequence);
-        SizesAssigned_GT.SetRange("Size Run", "Size Run");
+        SizesAssigned_GT.SetRange("Size Run", Rec."Size Run");
         if SizesAssigned_GT.Find('-') then
             repeat
                 Delimiter_L := '  ';

@@ -19,7 +19,7 @@ page 5407692 "BET FN MDE Warehouse Statistic"
             group(Control5079208)
             {
                 ShowCaption = false;
-                field("WarehouseShipmentHeader_GT.""No."""; WarehouseShipmentHeader_GT."No.")
+                field(WarehouseShipmentNo; WarehouseShipmentHeader_GT."No.")
                 {
                     ApplicationArea = All;
                     Caption = 'Whse. Ship. No.';
@@ -108,7 +108,7 @@ page 5407692 "BET FN MDE Warehouse Statistic"
                     ScanformStatisticDetails_LF: Page "BET FN Scnp Whse Shpt StatsDtl";
                 begin
                     ScanformStatisticDetails_LF.SetWhseShipmentHeader(WarehouseShipmentHeader_GT);
-                    ScanformStatisticDetails_LF.RunModal;
+                    ScanformStatisticDetails_LF.RunModal();
                 end;
             }
         }
@@ -166,7 +166,7 @@ page 5407692 "BET FN MDE Warehouse Statistic"
         TotalWeight_G := 0;
         TotalPQuantity_G := 0;
 
-        if PackageHeader_GT.FindSet then begin
+        if PackageHeader_GT.FindSet() then begin
             repeat
                 NumberOfPackage_G := NumberOfPackage_G + 1;
                 TotalWeight_G := TotalWeight_G + PackageHeader_GT.Weight;

@@ -19,58 +19,58 @@ page 5079428 "BET FN Prod BOM Variant"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     Tooltip = 'Specifies the value of the No. field.';
                     ApplicationArea = All;
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field("Model No."; "BET FN Model No")
+                field("Model No."; Rec."BET FN Model No")
                 {
                     Tooltip = 'Specifies the value of the Model No. field.';
                     ApplicationArea = All;
                 }
-                field("Model No. 2"; "BET FN Model No 2")
+                field("Model No. 2"; Rec."BET FN Model No 2")
                 {
                     Tooltip = 'Specifies the value of the Model No. 2 field.';
                     ApplicationArea = All;
                 }
-                field("Vendor No."; "BET FN Vendor No")
+                field("Vendor No."; Rec."BET FN Vendor No")
                 {
                     Tooltip = 'Specifies the value of the Vendor No. field.';
                     ApplicationArea = All;
                 }
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     Tooltip = 'Specifies the value of the Season field.';
                     ApplicationArea = All;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     Tooltip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
                 }
-                field("Unit of Measure Code"; "Unit of Measure Code")
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
                     Tooltip = 'Specifies the value of the Unit of Measure Code field.';
                     ApplicationArea = All;
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     Tooltip = 'Specifies the value of the Status field.';
                     ApplicationArea = All;
                 }
-                field("Nos. of Production BOM"; "BET FN Nos Of Prod BOM")
+                field("Nos. of Production BOM"; Rec."BET FN Nos Of Prod BOM")
                 {
                     Tooltip = 'Specifies the value of the Nos. of Production BOM field.';
                     ApplicationArea = All;
                 }
-                field("Search Name"; "Search Name")
+                field("Search Name"; Rec."Search Name")
                 {
                     Tooltip = 'Specifies the value of the Search Name field.';
                     ApplicationArea = All;
@@ -94,7 +94,7 @@ page 5079428 "BET FN Prod BOM Variant"
 
                     trigger OnValidate()
                     begin
-                        SetFilter("BET FN Model Variant Filter", ModelVariantFilter);
+                        Rec.SetFilter("BET FN Model Variant Filter", ModelVariantFilter);
                         CurrPage.ProdBOMLine.Page.UpdateSubPage();
                     end;
                 }
@@ -106,7 +106,7 @@ page 5079428 "BET FN Prod BOM Variant"
 
                     trigger OnValidate()
                     begin
-                        SetFilter("BET FN Model Size Run Filter", ModelSizeRunFilter);
+                        Rec.SetFilter("BET FN Model Size Run Filter", ModelSizeRunFilter);
                         CurrPage.ProdBOMLine.Page.UpdateSubPage();
                     end;
                 }
@@ -118,7 +118,7 @@ page 5079428 "BET FN Prod BOM Variant"
 
                     trigger OnValidate()
                     begin
-                        SetFilter("BET FN Model Size Filter", ModelSizeFilter);
+                        Rec.SetFilter("BET FN Model Size Filter", ModelSizeFilter);
                         CurrPage.ProdBOMLine.Page.UpdateSubPage();
                     end;
                 }
@@ -130,7 +130,7 @@ page 5079428 "BET FN Prod BOM Variant"
 
                     trigger OnValidate()
                     begin
-                        SetFilter("BET FN Model Colour Filter", ModelColourFilter);
+                        Rec.SetFilter("BET FN Model Colour Filter", ModelColourFilter);
                         CurrPage.ProdBOMLine.Page.UpdateSubPage();
                     end;
                 }
@@ -189,11 +189,11 @@ page 5079428 "BET FN Prod BOM Variant"
 
     trigger OnAfterGetRecord()
     begin
-        ActiveVersionCode := VersionMgt.GetBOMVersion("No.", WorkDate(), true);
-        ModelColourFilter := GetFilter("BET FN Model Colour Filter");
-        ModelSizeFilter := GetFilter("BET FN Model Size Filter");
-        ModelSizeRunFilter := GetFilter("BET FN Model Size Run Filter");
-        ModelVariantFilter := GetFilter("BET FN Model Variant Filter");
+        ActiveVersionCode := VersionMgt.GetBOMVersion(Rec."No.", WorkDate(), true);
+        ModelColourFilter := Rec.GetFilter("BET FN Model Colour Filter");
+        ModelSizeFilter := Rec.GetFilter("BET FN Model Size Filter");
+        ModelSizeRunFilter := Rec.GetFilter("BET FN Model Size Run Filter");
+        ModelVariantFilter := Rec.GetFilter("BET FN Model Variant Filter");
         CurrPage.ProdBOMLine.Page.UpdateSubPage();
     end;
 

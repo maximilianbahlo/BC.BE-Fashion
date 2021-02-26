@@ -20,57 +20,57 @@ page 5079279 "BET FN ID Crd Stats"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Editable = false;
                     Importance = Promoted;
                 }
-                field("Ident Numbers Type"; "Ident Numbers Type")
+                field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                     Editable = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                     Importance = Promoted;
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                     Editable = false;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                     Editable = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Editable = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
@@ -114,39 +114,39 @@ page 5079279 "BET FN ID Crd Stats"
                 {
                     Caption = 'Lot (total):';
                     Visible = LotFrameVisible;
-                    field("Sum Inventory"; "Sum Inventory")
+                    field("Sum Inventory"; Rec."Sum Inventory")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Inventory.';
                         Caption = 'Inventory';
                     }
-                    field("Sum Purchases (Qty.)"; "Sum Purchases (Qty.)")
+                    field("Sum Purchases (Qty.)"; Rec."Sum Purchases (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of purchases.';
                         Caption = 'Purchase (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
-                    field("Sum Sales (Qty.)"; "Sum Sales (Qty.)")
+                    field("Sum Sales (Qty.)"; Rec."Sum Sales (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of sales.';
                         Caption = 'Sale (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
-                    field("Sum Pos Adjmt. (Qty.)"; "Sum Pos Adjmt. (Qty.)")
+                    field("Sum Pos Adjmt. (Qty.)"; Rec."Sum Pos Adjmt. (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of positive adjustments.';
                         Caption = 'Pos. Adjmt. (Qty)';
                     }
-                    field("Sum Neg Adjmt. (Qty.)"; "Sum Neg Adjmt. (Qty.)")
+                    field("Sum Neg Adjmt. (Qty.)"; Rec."Sum Neg Adjmt. (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of negative adjustments.';
                         Caption = 'Neg. Adjmt. (Qty)';
                     }
-                    field("Sum Transfer (Qty.)"; "Sum Transfer (Qty.)")
+                    field("Sum Transfer (Qty.)"; Rec."Sum Transfer (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of transfers.';
@@ -157,39 +157,39 @@ page 5079279 "BET FN ID Crd Stats"
                 {
                     Caption = 'Single Ident:';
                     Visible = SerialFrameVisible;
-                    field(SerialInv; "Serial No. Inventory")
+                    field(SerialInv; Rec."Serial No. Inventory")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Inventory.';
                         Caption = 'Inventory';
                     }
-                    field(SerialPurch; "Serial No. Purchases (Qty.)")
+                    field(SerialPurch; Rec."Serial No. Purchases (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of purchases.';
                         Caption = 'Purchase (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
-                    field(SerialSale; "Serial No. Sales (Qty.)")
+                    field(SerialSale; Rec."Serial No. Sales (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of sales.';
                         Caption = 'Sale (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
-                    field(SerZug; "Serial No. Pos Adjmt. (Qty)")
+                    field(SerZug; Rec."Serial No. Pos Adjmt. (Qty)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of positive adjustments.';
                         Caption = 'Pos. Adjmt. (Qty)';
                     }
-                    field(SerAbg; "Serial No. Neg Adjmt. (Qty)")
+                    field(SerAbg; Rec."Serial No. Neg Adjmt. (Qty)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of negative adjustments.';
                         Caption = 'Neg. Adjmt. (Qty)';
                     }
-                    field(SerialTransfer; "Serial No. Transfer (Qty.)")
+                    field(SerialTransfer; Rec."Serial No. Transfer (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of transfers.';
@@ -414,18 +414,18 @@ page 5079279 "BET FN ID Crd Stats"
         Location_LT: Record Location;
         i_L: Integer;
     begin
-        CalcInventoryPerLocation("No.", '', Location_G, InvQty_G);
+        Rec.CalcInventoryPerLocation(Rec."No.", '', Location_G, InvQty_G);
 
         for i_L := 1 to 20 do
             if Location_LT.Get(Location_G[i_L]) then
                 LocationName_G[i_L] := ' ' + Location_LT.Name;
 
-        if "Ident Numbers Type" <> "Ident Numbers Type"::"Single Ident" then begin
+        if Rec."Ident Numbers Type" <> Rec."Ident Numbers Type"::"Single Ident" then begin
             SerialFrameVisible := false;
             LotFrameVisible := true;
         end else begin
             SerialFrameVisible := true;
-            LotFrameVisible := "Main Ident No." <> '';
+            LotFrameVisible := Rec."Main Ident No." <> '';
         end;
     end;
 
@@ -447,7 +447,7 @@ page 5079279 "BET FN ID Crd Stats"
 
     local procedure LocationFilterGOnAfterValidate()
     begin
-        SetFilter("Location Filter", LocationFilter_G);
+        Rec.SetFilter("Location Filter", LocationFilter_G);
         CurrPage.Update();
     end;
 }

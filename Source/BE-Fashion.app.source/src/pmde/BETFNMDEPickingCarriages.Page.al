@@ -16,54 +16,54 @@ page 5407719 "BET FN MDE Picking Carriages"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     Tooltip = 'Specifies the value of the No. field.';
                     ApplicationArea = All;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     Tooltip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     Tooltip = 'Specifies the value of the Status field.';
                     ApplicationArea = All;
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     Tooltip = 'Specifies the value of the Type field.';
                     ApplicationArea = All;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     Tooltip = 'Specifies the value of the Location Code field.';
                     ApplicationArea = All;
                 }
-                field("User-ID Picking"; "User-ID Picking")
+                field("User-ID Picking"; Rec."User-ID Picking")
                 {
                     Tooltip = 'Specifies the value of the User-ID Picking field.';
                     ApplicationArea = All;
                 }
-                field("No. Of Container"; "No. Of Container")
+                field("No. Of Container"; Rec."No. Of Container")
                 {
                     Tooltip = 'Specifies the value of the No. Of Container field.';
                     ApplicationArea = All;
                 }
-                field("No. Of Container in Used"; "No. Of Container in Used")
+                field("No. Of Container in Used"; Rec."No. Of Container in Used")
                 {
                     Tooltip = 'Specifies the value of the No. Of Container in Used field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
-                field("Warehouse Activity Header Type"; "Warehouse Activity Header Type")
+                field("Warehouse Activity Header Type"; Rec."Warehouse Activity Header Type")
                 {
                     Tooltip = 'Specifies the value of the Warehouse Activity Header Type field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
-                field("Warehouse Activity Header No."; "Warehouse Activity Header No.")
+                field("Warehouse Activity Header No."; Rec."Warehouse Activity Header No.")
                 {
                     Tooltip = 'Specifies the value of the Warehouse Activity Header No. field.';
                     ApplicationArea = All;

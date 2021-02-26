@@ -1,5 +1,6 @@
 /// <summary>
 /// Defines the available colors for control add-ins.
+/// 
 /// Modules: [controladdin]
 /// </summary>
 enum 5079206 "BET FN Controladdin Color"

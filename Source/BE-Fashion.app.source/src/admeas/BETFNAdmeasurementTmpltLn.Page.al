@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5138703 "BET FN Admeasurement Tmplt Ln"
 {
     // beterna FD 26.06.17  - ShowCaption nicht mehr Abhängig von Size Runs Assigned
@@ -329,6 +328,3 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
         "Gradin Size 7Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 7"));
     end;
 }
-
-//#pragma implicitwith restore
-

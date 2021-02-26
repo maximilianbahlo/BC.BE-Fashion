@@ -21,94 +21,94 @@ page 5407660 "BET FN Posted Logistic Cors"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date.';
                 }
-                field("Entry Type"; "Entry Type")
+                field("Entry Type"; Rec."Entry Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry Type.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Creation Time"; "Creation Time")
+                field("Creation Time"; Rec."Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Time.';
                     Visible = false;
                 }
-                field("Created by User"; "Created by User")
+                field("Created by User"; Rec."Created by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';
                 }
-                field("Reason Code"; "Reason Code")
+                field("Reason Code"; Rec."Reason Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reason Code.';
                 }
-                field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
+                field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the General Business Posting Group.';
                 }
-                field("Source Document No."; "Source Document No.")
+                field("Source Document No."; Rec."Source Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document No.';
                 }
-                field("Source No. Series"; "Source No. Series")
+                field("Source No. Series"; Rec."Source No. Series")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. Series.';
                 }
-                field("Posted Date"; "Posted Date")
+                field("Posted Date"; Rec."Posted Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Posted Time"; "Posted Time")
+                field("Posted Time"; Rec."Posted Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Time.';
                     Visible = false;
                 }
-                field("Posted by User"; "Posted by User")
+                field("Posted by User"; Rec."Posted by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the posting user.';
                 }
-                field("Qty. Positive Adjustment"; "Qty. Positive Adjustment")
+                field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the positive adjustment quantity.';
                 }
-                field("Qty. Negative Adjustment"; "Qty. Negative Adjustment")
+                field("Qty. Negative Adjustment"; Rec."Qty. Negative Adjustment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the negative adjustment quantity .';
@@ -145,7 +145,7 @@ page 5407660 "BET FN Posted Logistic Cors"
 
                 trigger OnAction()
                 begin
-                    ShowDimensions();
+                    Rec.ShowDimensions();
                 end;
             }
         }
@@ -163,7 +163,7 @@ page 5407660 "BET FN Posted Logistic Cors"
 
                 trigger OnAction()
                 begin
-                    Navigate();
+                    Rec.Navigate();
                 end;
             }
         }

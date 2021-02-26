@@ -24,10 +24,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         RecordRef_LRR: RecordRef;
         DocumentNo_L: Code[20];
-        TableNotValidErr: Label 'Table %1 has to be implemented.';
+        TableNotValidErr: Label 'Table %1 has to be implemented.', Comment = '%1';
         InputNoTValidErr: Label 'You can only use tables for input.';
     begin
-        if not Variant_PV.IsRecord then
+        if not Variant_PV.IsRecord() then
             Error(InputNoTValidErr);
 
         RecordRef_LRR.GetTable(Variant_PV);
@@ -80,7 +80,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure CreateDocumentFromTransferOrder(TransferHeader_PT: Record "Transfer Header"): Code[20]
     var
-        ItemLedgerEntry_LTT: Record "Item Ledger Entry" temporary;
+        TempItemLedgerEntry_LTT: Record "Item Ledger Entry" temporary;
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
         ScanCheckLineColour_LT: Record "BET FN Scan Check Line";
@@ -93,9 +93,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         ScanCheckSourceTable_LT.Get(Database::"Transfer Header");
 
-        TransferLine_LT.Reset;
+        TransferLine_LT.Reset();
         TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
-        if TransferLine_LT.IsEmpty then
+        if TransferLine_LT.IsEmpty() then
             if not ScanCheckSourceTable_LT."Create also for empty document" then
                 exit('');
 
@@ -105,9 +105,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."New Document Location Code" := TransferHeader_PT."Transfer-to Code";
         ScanCheckHeader_LT."Store Location Code" := TransferHeader_PT."Transfer-from Code";
         ScanCheckHeader_LT."Only Qty. Recorded avail." := TransferLine_LT.IsEmpty;
-        ScanCheckHeader_LT.Modify;
+        ScanCheckHeader_LT.Modify();
 
-        if TransferLine_LT.FindSet then begin
+        if TransferLine_LT.FindSet() then begin
             repeat
                 //Summenzeilen
                 if ScanCheckSourceTable_LT."Scan Check Sum Item" then
@@ -137,10 +137,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                               '', TransferLine_LT.Quantity, TransferLine_LT."Line No.", LineNo_L) then begin
                     AddFieldsFromTransOrderLine(ScanCheckLine_LT, TransferLine_LT);
                     AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
-                    ScanCheckLine_LT.Modify;
+                    ScanCheckLine_LT.Modify();
                 end;
             //END;
-            until TransferLine_LT.Next = 0;
+            until TransferLine_LT.Next() = 0;
         end;
         exit(ScanCheckHeader_LT."Document No.");
 
@@ -148,7 +148,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure CreateDocumentFromTransferReceipt(TransferReceiptHeader_PT: Record "Transfer Receipt Header"): Code[20]
     var
-        ItemLedgerEntry_LTT: Record "Item Ledger Entry" temporary;
+        TempItemLedgerEntry_LTT: Record "Item Ledger Entry" temporary;
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
         ScanCheckLineColour_LT: Record "BET FN Scan Check Line";
@@ -161,9 +161,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         ScanCheckSourceTable_LT.Get(Database::"Transfer Receipt Header");
 
-        TransferReceiptLine_LT.Reset;
+        TransferReceiptLine_LT.Reset();
         TransferReceiptLine_LT.SetRange("Document No.", TransferReceiptHeader_PT."No.");
-        if TransferReceiptLine_LT.IsEmpty then
+        if TransferReceiptLine_LT.IsEmpty() then
             if not ScanCheckSourceTable_LT."Create also for empty document" then
                 exit('');
 
@@ -173,9 +173,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."New Document Location Code" := TransferReceiptHeader_PT."Transfer-to Code";
         ScanCheckHeader_LT."Store Location Code" := TransferReceiptHeader_PT."Transfer-to Code";
         ScanCheckHeader_LT."Only Qty. Recorded avail." := TransferReceiptLine_LT.IsEmpty;
-        ScanCheckHeader_LT.Modify;
+        ScanCheckHeader_LT.Modify();
 
-        if TransferReceiptLine_LT.FindSet then begin
+        if TransferReceiptLine_LT.FindSet() then begin
             repeat
                 //Summenzeilen
                 if ScanCheckSourceTable_LT."Scan Check Sum Item" then
@@ -187,26 +187,26 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 //Prüfe Identnummern
                 if TransferReceiptLine_LT."BET FN Identification Nos Type" in [TransferReceiptLine_LT."BET FN Identification Nos Type"::"Single Ident", TransferReceiptLine_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
-                    RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT, Database::"Transfer Receipt Line", 0, TransferReceiptLine_LT."Document No.", '', 0, TransferReceiptLine_LT."Line No.");
-                    if ItemLedgerEntry_LTT.FindSet then begin
+                    RetrieveEntriesFromShptRcpt(TempItemLedgerEntry_LTT, Database::"Transfer Receipt Line", 0, TransferReceiptLine_LT."Document No.", '', 0, TransferReceiptLine_LT."Line No.");
+                    if TempItemLedgerEntry_LTT.FindSet() then begin
                         repeat
-                            if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferReceiptLine_LT."Item No.", TransferReceiptLine_LT."Variant Code", ItemLedgerEntry_LTT."Serial No.",
-                                          ItemLedgerEntry_LTT."Lot No.", ItemLedgerEntry_LTT.Quantity, TransferReceiptLine_LT."Line No.", LineNo_L) then begin
-                                AddFieldsFromItemLedgerEntry(ScanCheckLine_LT, ItemLedgerEntry_LTT, 1);
+                            if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferReceiptLine_LT."Item No.", TransferReceiptLine_LT."Variant Code", TempItemLedgerEntry_LTT."Serial No.",
+                                          TempItemLedgerEntry_LTT."Lot No.", TempItemLedgerEntry_LTT.Quantity, TransferReceiptLine_LT."Line No.", LineNo_L) then begin
+                                AddFieldsFromItemLedgerEntry(ScanCheckLine_LT, TempItemLedgerEntry_LTT, 1);
                                 AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
-                                ScanCheckLine_LT.Modify;
+                                ScanCheckLine_LT.Modify();
                             end;
-                        until ItemLedgerEntry_LTT.Next = 0;
+                        until TempItemLedgerEntry_LTT.Next() = 0;
                     end;
                 end else begin
                     if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferReceiptLine_LT."Item No.", TransferReceiptLine_LT."Variant Code", '',
                                   '', TransferReceiptLine_LT.Quantity, TransferReceiptLine_LT."Line No.", LineNo_L) then begin
                         AddFieldsFromTransReceiptLine(ScanCheckLine_LT, TransferReceiptLine_LT);
                         AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
-                        ScanCheckLine_LT.Modify;
+                        ScanCheckLine_LT.Modify();
                     end;
                 end;
-            until TransferReceiptLine_LT.Next = 0;
+            until TransferReceiptLine_LT.Next() = 0;
         end;
         exit(ScanCheckHeader_LT."Document No.");
     end;
@@ -214,7 +214,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     local procedure CreateDocumentFromWarehouseReceipt(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"): Code[20]
     var
         Item_LT: Record Item;
-        ItemLedgerEntry_LTT: Record "Item Ledger Entry" temporary;
+        TempItemLedgerEntry_LTT: Record "Item Ledger Entry" temporary;
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
         ScanCheckLineColour_LT: Record "BET FN Scan Check Line";
@@ -227,9 +227,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         ScanCheckSourceTable_LT.Get(Database::"Warehouse Receipt Header");
 
-        WarehouseReceiptLine_LT.Reset;
+        WarehouseReceiptLine_LT.Reset();
         WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_PT."No.");
-        if WarehouseReceiptLine_LT.IsEmpty then
+        if WarehouseReceiptLine_LT.IsEmpty() then
             if not ScanCheckSourceTable_LT."Create also for empty document" then
                 exit('');
 
@@ -238,9 +238,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."Document Location Code" := WarehouseReceiptHeader_PT."Location Code";
         ScanCheckHeader_LT."Store Location Code" := WarehouseReceiptHeader_PT."Location Code";
         ScanCheckHeader_LT."Only Qty. Recorded avail." := WarehouseReceiptLine_LT.IsEmpty;
-        ScanCheckHeader_LT.Modify;
+        ScanCheckHeader_LT.Modify();
 
-        if WarehouseReceiptLine_LT.FindSet then begin
+        if WarehouseReceiptLine_LT.FindSet() then begin
             repeat
                 //Summenzeilen
                 if ScanCheckSourceTable_LT."Scan Check Sum Item" then
@@ -270,10 +270,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                   '', WarehouseReceiptLine_LT.Quantity, WarehouseReceiptLine_LT."Line No.", LineNo_L) then begin
                         AddFieldsFromWhseReceiptLine(ScanCheckLine_LT, WarehouseReceiptLine_LT);
                         AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
-                        ScanCheckLine_LT.Modify;
+                        ScanCheckLine_LT.Modify();
                     end;
                 end;
-            until WarehouseReceiptLine_LT.Next = 0;
+            until WarehouseReceiptLine_LT.Next() = 0;
         end;
         exit(ScanCheckHeader_LT."Document No.");
 
@@ -298,7 +298,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         ScanCheckHeader_LT."Store Location Code" := Printjob_PT."Location Code";
         ScanCheckHeader_LT."Only Qty. Recorded avail." := true;
-        ScanCheckHeader_LT.Modify;
+        ScanCheckHeader_LT.Modify();
 
         exit(ScanCheckHeader_LT."Document No.");
     end;
@@ -316,10 +316,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         ScanCheckSourceTable_LT.Get(Database::"Phys. Invt. Record Header");
 
-        PhysInvtRecordingLine_LT.Reset;
+        PhysInvtRecordingLine_LT.Reset();
         PhysInvtRecordingLine_LT.SetRange("Order No.", PhysInvtRecordingHeader_PT."Order No.");
         PhysInvtRecordingLine_LT.SetRange("Recording No.", PhysInvtRecordingHeader_PT."Recording No.");
-        if PhysInvtRecordingLine_LT.IsEmpty then
+        if PhysInvtRecordingLine_LT.IsEmpty() then
             if not ScanCheckSourceTable_LT."Create also for empty document" then
                 exit('');
 
@@ -328,9 +328,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."Document Location Code" := PhysInvtRecordingHeader_PT."Location Code";
         ScanCheckHeader_LT."Store Location Code" := PhysInvtRecordingHeader_PT."Location Code";
         ScanCheckHeader_LT."Only Qty. Recorded avail." := PhysInvtRecordingLine_LT.IsEmpty;
-        ScanCheckHeader_LT.Modify;
+        ScanCheckHeader_LT.Modify();
 
-        if PhysInvtRecordingLine_LT.FindSet then begin
+        if PhysInvtRecordingLine_LT.FindSet() then begin
             repeat
                 //Summenzeilen
                 if ScanCheckSourceTable_LT."Scan Check Sum Item" then
@@ -360,10 +360,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, PhysInvtRecordingLine_LT."Item No.", PhysInvtRecordingLine_LT."Variant Code", '',
                               '', PhysInvtRecordingLine_LT.Quantity, PhysInvtRecordingLine_LT."Line No.", LineNo_L) then begin
                     AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
-                    ScanCheckLine_LT.Modify;
+                    ScanCheckLine_LT.Modify();
                 end;
             //END;
-            until PhysInvtRecordingLine_LT.Next = 0;
+            until PhysInvtRecordingLine_LT.Next() = 0;
         end;
         exit(ScanCheckHeader_LT."Document No.");
 
@@ -373,13 +373,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
     begin
-        ScanCheckHeader_LT.Reset;
+        ScanCheckHeader_LT.Reset();
         ScanCheckHeader_LT.SetCurrentKey("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
         ScanCheckHeader_LT.SetRange("Source Type", SourceType_P);
         ScanCheckHeader_LT.SetRange("Source Subtype", SourceSubtype_P);
         ScanCheckHeader_LT.SetRange("Source No.", SourceID_P);
         ScanCheckHeader_LT.SetRange("Source Batch Name", SourceBatchName_P);
-        if ScanCheckHeader_LT.FindFirst then
+        if ScanCheckHeader_LT.FindFirst() then
             exit(ScanCheckHeader_LT."Document No.")
         else
             exit('');
@@ -389,7 +389,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
     begin
-        ScanCheckHeader_PT.Init;
+        ScanCheckHeader_PT.Init();
         ScanCheckHeader_PT."Document No." := '';
         ScanCheckHeader_PT.Insert(true);
         ScanCheckHeader_PT."Source Type" := SourceType_P;
@@ -399,21 +399,21 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if ScanCheckSourceTable_LT.Get(ScanCheckHeader_PT."Source Type") then begin
             ScanCheckHeader_PT."Add new Lines allowed" := ScanCheckSourceTable_LT."Allow unknown SKU" in [ScanCheckSourceTable_LT."Allow unknown SKU"::Yes, ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalYes];
         end;
-        ScanCheckHeader_PT.Modify;
+        ScanCheckHeader_PT.Modify();
     end;
 
     local procedure CreateItemLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; ScanCheckHeader_PT: Record "BET FN Scan Check Header"; ItemNo_P: Code[20]; Qty_P: Decimal; var LineNo_P: Integer): Boolean
     begin
-        ScanCheckLine_PT.Reset;
+        ScanCheckLine_PT.Reset();
         ScanCheckLine_PT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_PT.SetRange("Item No.", ItemNo_P);
         ScanCheckLine_PT.SetRange("Line Type", ScanCheckLine_PT."Line Type"::Item);
         if ScanCheckLine_PT.Find('-') then begin
             ScanCheckLine_PT.Validate("Qty. Expected", ScanCheckLine_PT."Qty. Expected" + Qty_P);
-            ScanCheckLine_PT.Modify;
+            ScanCheckLine_PT.Modify();
             exit(false);
         end else begin
-            ScanCheckLine_PT.Init;
+            ScanCheckLine_PT.Init();
             ScanCheckLine_PT."Document No." := ScanCheckHeader_PT."Document No.";
             LineNo_P += 10000;
             ScanCheckLine_PT."Line No." := LineNo_P;
@@ -422,24 +422,24 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ScanCheckLine_PT.Validate("Item No.", ItemNo_P);
             ScanCheckLine_PT.Validate("Qty. Expected", Qty_P);
             ScanCheckLine_PT.Validate("Line Type", ScanCheckLine_PT."Line Type"::Item);
-            ScanCheckLine_PT.Insert;
+            ScanCheckLine_PT.Insert();
             exit(true);
         end;
     end;
 
     local procedure CreateItemColourLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; ScanCheckHeader_PT: Record "BET FN Scan Check Header"; ItemNo_P: Code[20]; ColourCode_P: Code[10]; Qty_P: Decimal; var LineNo_P: Integer): Boolean
     begin
-        ScanCheckLine_PT.Reset;
+        ScanCheckLine_PT.Reset();
         ScanCheckLine_PT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_PT.SetRange("Item No.", ItemNo_P);
         ScanCheckLine_PT.SetRange(Colour, ColourCode_P);
         ScanCheckLine_PT.SetRange("Line Type", ScanCheckLine_PT."Line Type"::Colour);
         if ScanCheckLine_PT.Find('-') then begin
             ScanCheckLine_PT.Validate("Qty. Expected", ScanCheckLine_PT."Qty. Expected" + Qty_P);
-            ScanCheckLine_PT.Modify;
+            ScanCheckLine_PT.Modify();
             exit(false);
         end else begin
-            ScanCheckLine_PT.Init;
+            ScanCheckLine_PT.Init();
             ScanCheckLine_PT."Document No." := ScanCheckHeader_PT."Document No.";
             LineNo_P += 10000;
             ScanCheckLine_PT."Line No." := LineNo_P;
@@ -450,24 +450,24 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ScanCheckLine_PT.Validate("Qty. Expected", Qty_P);
             ScanCheckLine_PT.Validate("Line Type", ScanCheckLine_PT."Line Type"::Colour);
             AddFNFields(ScanCheckLine_PT);
-            ScanCheckLine_PT.Insert;
+            ScanCheckLine_PT.Insert();
             exit(true);
         end;
     end;
 
     local procedure CreateItemVariantLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; ScanCheckHeader_PT: Record "BET FN Scan Check Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Qty_P: Decimal; var LineNo_P: Integer): Boolean
     begin
-        ScanCheckLine_PT.Reset;
+        ScanCheckLine_PT.Reset();
         ScanCheckLine_PT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_PT.SetRange("Item No.", ItemNo_P);
         ScanCheckLine_PT.SetRange("Variant Code", VariantCode_P);
         ScanCheckLine_PT.SetRange("Line Type", ScanCheckLine_PT."Line Type"::Variant);
         if ScanCheckLine_PT.Find('-') then begin
             ScanCheckLine_PT.Validate("Qty. Expected", ScanCheckLine_PT."Qty. Expected" + Qty_P);
-            ScanCheckLine_PT.Modify;
+            ScanCheckLine_PT.Modify();
             exit(false);
         end else begin
-            ScanCheckLine_PT.Init;
+            ScanCheckLine_PT.Init();
             ScanCheckLine_PT."Document No." := ScanCheckHeader_PT."Document No.";
             LineNo_P += 10000;
             ScanCheckLine_PT."Line No." := LineNo_P;
@@ -478,14 +478,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ScanCheckLine_PT.Validate("Qty. Expected", Qty_P);
             ScanCheckLine_PT.Validate("Line Type", ScanCheckLine_PT."Line Type"::Variant);
             AddFNFields(ScanCheckLine_PT);
-            ScanCheckLine_PT.Insert;
+            ScanCheckLine_PT.Insert();
             exit(true);
         end;
     end;
 
     local procedure CreateSKULine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; ScanCheckHeader_PT: Record "BET FN Scan Check Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SerialNo_P: Code[20]; LotNo_P: Code[20]; Qty_P: Decimal; SourceLineNo_P: Integer; var LineNo_P: Integer): Boolean
     begin
-        ScanCheckLine_PT.Reset;
+        ScanCheckLine_PT.Reset();
         ScanCheckLine_PT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_PT.SetRange("Item No.", ItemNo_P);
         ScanCheckLine_PT.SetRange("Variant Code", VariantCode_P);
@@ -494,10 +494,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine_PT.SetRange("Line Type", ScanCheckLine_PT."Line Type"::SKU);
         if ScanCheckLine_PT.Find('-') then begin
             ScanCheckLine_PT.Validate("Qty. Expected", ScanCheckLine_PT."Qty. Expected" + Qty_P);
-            ScanCheckLine_PT.Modify;
+            ScanCheckLine_PT.Modify();
             exit(false);
         end else begin
-            ScanCheckLine_PT.Init;
+            ScanCheckLine_PT.Init();
             ScanCheckLine_PT."Document No." := ScanCheckHeader_PT."Document No.";
             LineNo_P += 10000;
             ScanCheckLine_PT."Line No." := LineNo_P;
@@ -507,7 +507,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ScanCheckLine_PT.Validate("Variant Code", VariantCode_P);
             AddFNFields(ScanCheckLine_PT);
             ScanCheckLine_PT.Validate("Line Type", ScanCheckLine_PT."Line Type"::SKU);
-            ScanCheckLine_PT.Insert;
+            ScanCheckLine_PT.Insert();
             exit(true);
         end;
     end;
@@ -601,16 +601,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         VarCode_L: Code[10];
         ItemNo_L: Code[20];
         TableID_L: Integer;
-        NoLineFoundErr: Label 'Keine Zeile für Artikel "%1" (Farbe: "%2", Größe: "%3 - %4") gefunden.';
+        NoLineFoundErr: Label 'Keine Zeile für Artikel "%1" (Farbe: "%2", Größe: "%3 - %4") gefunden.', Comment = '%1 %2 %3 %4';
         QtyNotValidErr: Label 'Quantity must be 1 for single ident items.';
-        UnkownBarcodeErr: Label 'Unbekannter Barcode "%1"';
+        UnkownBarcodeErr: Label 'Unbekannter Barcode "%1"', Comment = '%1';
     begin
         ScanCheckHeader_PT.TestField("Scan Finished", false);
 
         if Qty_P = 0 then
             Qty_P := 1;
 
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
 
         Clear(BarcodeScanMgt_LC);
@@ -644,7 +644,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 Error(UnkownBarcodeErr, Barcode_P);
         end;
 
-        if not ScanCheckLine_LT.FindFirst then begin
+        if not ScanCheckLine_LT.FindFirst() then begin
             if ScanCheckHeader_PT."Add new Lines allowed" and not Cancel_P then
                 AddNewLineFromControlScan(ScanCheckLine_LT, ScanCheckHeader_PT, TableID_L, ItemNo_L, VarCode_L, Barcode_P, Qty_P)
             else
@@ -657,7 +657,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             end else begin
                 ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + Qty_P);
             end;
-            ScanCheckLine_LT.Modify;
+            ScanCheckLine_LT.Modify();
         end;
         exit(ScanCheckLine_LT."Line No.");
     end;
@@ -675,9 +675,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         LotNo_L: Code[20];
         EAN_L: Code[20];
     begin
-        ScanCheckLine_PT.Reset;
+        ScanCheckLine_PT.Reset();
         ScanCheckLine_PT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
-        if ScanCheckLine_PT.FindLast then
+        if ScanCheckLine_PT.FindLast() then
             LineNo_L := ScanCheckLine_PT."Line No.";
 
         //Behandle Summen
@@ -727,28 +727,28 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         ScanCheckLine_PT."Qty. Expected" := 0;
         ScanCheckLine_PT.Validate("Qty. Recorded", Qty_P);
-        ScanCheckLine_PT.Modify;
+        ScanCheckLine_PT.Modify();
     end;
 
 
     procedure StartCompleteConfirmation(ScanCheckHeader_PT: Record "BET FN Scan Check Header"; WithConfirm_P: Boolean)
     var
-        QtyCompleteQst: Label 'Confirm complete quantity in document?';
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
+        QtyCompleteQst: Label 'Confirm complete quantity in document?';
     begin
         if WithConfirm_P then begin
             if not Confirm(QtyCompleteQst, false) then
                 exit;
         end;
 
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         if ScanCheckLine_LT.FindSet(true, false) then begin
             repeat
                 ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Expected");
-                ScanCheckLine_LT.Modify;
-            until ScanCheckLine_LT.Next = 0;
+                ScanCheckLine_LT.Modify();
+            until ScanCheckLine_LT.Next() = 0;
         end;
     end;
 
@@ -758,7 +758,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     procedure FinishScanCheck(var ScanCheckHeader_PT: Record "BET FN Scan Check Header"; ShowDialog_P: Boolean)
     var
-        FinishQst: Label 'Do You really want to finish %1 "%2"?';
+        FinishQst: Label 'Do You really want to finish %1 "%2"?', Comment = '%1 %2';
         ScanAlreadyFinishedErr: Label 'Scan wurde bereits abgeschlossen.';
     begin
         //Abschluss der Scans und Prüfen, ob Genehmigung notwendig
@@ -787,7 +787,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
 
         ScanCheckHeader_PT.Validate("Scan Finished", true);
-        ScanCheckHeader_PT.Modify;
+        ScanCheckHeader_PT.Modify();
 
         if not ScanCheckHeader_PT."Approval needed" then
             PostScanCheck(ScanCheckHeader_PT, false);
@@ -800,47 +800,47 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_LT.SetRange("Manually created", true);
-        if not ScanCheckLine_LT.IsEmpty then
+        if not ScanCheckLine_LT.IsEmpty() then
             SetApprovalReason(ScanCheckHeader_PT, UnknownSKUTxt);
     end;
 
     local procedure CheckApprovalWarehouseReceipt(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     var
+        ScanCheckLine_LT: Record "BET FN Scan Check Line";
         UnknownSKUTxt: Label 'Unknown SKU';
         OvershipmentTxt: Label 'Overshipment';
-        ScanCheckLine_LT: Record "BET FN Scan Check Line";
     begin
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         ScanCheckLine_LT.SetRange("Manually created", true);
-        if not ScanCheckLine_LT.IsEmpty then
+        if not ScanCheckLine_LT.IsEmpty() then
             SetApprovalReason(ScanCheckHeader_PT, UnknownSKUTxt);
 
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         ScanCheckLine_LT.SetFilter("Qty. Difference", '>%1', 0);
-        if not ScanCheckLine_LT.IsEmpty then
+        if not ScanCheckLine_LT.IsEmpty() then
             SetApprovalReason(ScanCheckHeader_PT, OvershipmentTxt);
     end;
 
     local procedure CheckApprovalPrintjob(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     var
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
-        NoVariantErr: Label 'No variant chosen for item %1 %2.';
+        NoVariantErr: Label 'No variant chosen for item %1 %2.', Comment = '%1 %2';
         NoLineFoundErr: Label 'No line found.';
     begin
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
-        if ScanCheckLine_LT.IsEmpty then
+        if ScanCheckLine_LT.IsEmpty() then
             Error(NoLineFoundErr);
 
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         ScanCheckLine_LT.SetRange("Variant Code", '');
-        if ScanCheckLine_LT.FindFirst then begin
+        if ScanCheckLine_LT.FindFirst() then begin
             ScanCheckLine_LT.CalcFields("Item Description");
             Error(NoVariantErr, ScanCheckLine_LT."Item No.", ScanCheckLine_LT."Item Description");
         end;
@@ -851,9 +851,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
         NoLineFoundErr: Label 'No line found.';
     begin
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
-        if ScanCheckLine_LT.IsEmpty then
+        if ScanCheckLine_LT.IsEmpty() then
             Error(NoLineFoundErr);
     end;
 
@@ -892,9 +892,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 exit;
 
         ScanCheckHeader_PT."Document is approved" := true;
-        ScanCheckHeader_PT."Approval Date" := CurrentDateTime;
-        ScanCheckHeader_PT."Approval User" := UserId;
-        ScanCheckHeader_PT.Modify;
+        ScanCheckHeader_PT."Approval Date" := CurrentDateTime();
+        ScanCheckHeader_PT."Approval User" := UserId();
+        ScanCheckHeader_PT.Modify();
     end;
 
 
@@ -902,7 +902,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         DocPostedErr: Label 'Document already posted.';
         DocNotApprErr: Label 'Document not approved.';
-        FinishQst: Label 'Do You really want to finish %1 "%2"?';
+        FinishQst: Label 'Do You really want to finish %1 "%2"?', Comment = '%1 %2';
         ScanFinishedErr: Label 'Scan must be finished.';
     begin
         if not ScanCheckHeader_PT."Scan Finished" then begin
@@ -945,7 +945,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
 
         ScanCheckHeader_PT.Validate("Document Posted", true);
-        ScanCheckHeader_PT.Modify;
+        ScanCheckHeader_PT.Modify();
     end;
 
     local procedure PostScanDocTransferReceipt(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
@@ -964,25 +964,25 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckSourceTable_LT.TestField("Correction Journal Template");
         ScanCheckSourceTable_LT.TestField("Correction Journal Batch");
 
-        ItemJournalLine_LT.Reset;
+        ItemJournalLine_LT.Reset();
         ItemJournalLine_LT.SetRange("Journal Template Name", ScanCheckSourceTable_LT."Correction Journal Template");
         ItemJournalLine_LT.SetRange("Journal Batch Name", ScanCheckSourceTable_LT."Correction Journal Batch");
-        if ItemJournalLine_LT.FindLast then
+        if ItemJournalLine_LT.FindLast() then
             LineNo_L := ItemJournalLine_LT."Line No.";
 
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         ScanCheckLine_LT.SetRange("Has Difference", true);
         ScanCheckLine_LT.SetRange("Line processed", false);
         if ScanCheckLine_LT.FindSet(true, false) then begin
             Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count, ProcessLineTxt);
+            DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count(), ProcessLineTxt);
             repeat
                 LineNo_L += 10000;
 
                 Clear(ItemJournalLine_LT);
-                ItemJournalLine_LT.Init;
+                ItemJournalLine_LT.Init();
                 ItemJournalLine_LT.Validate("Journal Template Name", ScanCheckSourceTable_LT."Correction Journal Template");
                 ItemJournalLine_LT.Validate("Journal Batch Name", ScanCheckSourceTable_LT."Correction Journal Batch");
                 ItemJournalLine_LT."Line No." := LineNo_L;
@@ -1005,7 +1005,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 ItemJournalLine_LT."BET FN Source Document No" := ScanCheckHeader_PT."Source No.";
                 //ItemJournalLine_LT.VALIDATE("Gen. Bus. Posting Group",FashionSetup_LT."Gen. Bus. Posting Group Tr. Di");
                 ItemJournalLine_LT."BET FN EAN Code" := ScanCheckLine_LT."EAN-Code";
-                ItemJournalLine_LT.Modify;
+                ItemJournalLine_LT.Modify();
 
                 Clear(IdentCard_LT);
                 if ItemJournalLine_LT."BET FN Identification Nos Type" = ItemJournalLine_LT."BET FN Identification Nos Type"::"Single Ident" then
@@ -1019,13 +1019,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 ScanCheckLine2_LT.Get(ScanCheckLine_LT."Document No.", ScanCheckLine_LT."Line No.");
                 ScanCheckLine2_LT."Line processed" := true;
-                ScanCheckLine2_LT.Modify;
+                ScanCheckLine2_LT.Modify();
 
                 DialogMgt_LC.UpdateDialog(0);
 
-            until ScanCheckLine_LT.Next = 0;
+            until ScanCheckLine_LT.Next() = 0;
         end;
-        DialogMgt_LC.CloseDialog;
+        DialogMgt_LC.CloseDialog();
     end;
 
     local procedure PostScanDocWarehouseReceipt(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
@@ -1037,23 +1037,23 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         IdentNoMgmt_LC: Codeunit "BET FN Identification No Mgt";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt";
         Assignable_L: Decimal;
         QtyToAssign_L: Decimal;
         LineNo_L: Integer;
-        NoLineFoundErr: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.';
+        NoLineFoundErr: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.', Comment = '%1 %2';
         ProcessLineTxt: Label 'Verarbeite Zeilen';
     begin
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         ScanCheckLine_LT.SetFilter("Qty. Recorded", '<>%1', 0);
         ScanCheckLine_LT.SetRange("Line processed", false);
         if ScanCheckLine_LT.FindSet(true, false) then begin
             Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count, ProcessLineTxt);
+            DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count(), ProcessLineTxt);
 
-            WarehouseReceiptLine_LT.Reset;
+            WarehouseReceiptLine_LT.Reset();
             WarehouseReceiptLine_LT.SetRange("No.", ScanCheckLine_LT."Source ID");
             WarehouseReceiptLine_LT.DeleteQtyToReceive(WarehouseReceiptLine_LT);
             repeat
@@ -1061,7 +1061,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 QtyToAssign_L := ScanCheckLine_LT."Qty. Recorded";
                 Clear(WarehouseReceiptLine_LT);
-                WarehouseReceiptLine_LT.Reset;
+                WarehouseReceiptLine_LT.Reset();
                 WarehouseReceiptLine_LT.SetRange("No.", ScanCheckLine_LT."Source ID");
                 WarehouseReceiptLine_LT.SetRange("Item No.", ScanCheckLine_LT."Item No.");
                 WarehouseReceiptLine_LT.SetRange("Variant Code", ScanCheckLine_LT."Variant Code");
@@ -1077,16 +1077,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                 WarehouseReceiptLine_LT.Validate("Qty. to Receive", WarehouseReceiptLine_LT.Quantity);
                                 QtyToAssign_L := QtyToAssign_L - Assignable_L;
                             end;
-                            WarehouseReceiptLine_LT.Modify;
+                            WarehouseReceiptLine_LT.Modify();
                         end;
                     until (WarehouseReceiptLine_LT.Next = 0) or (QtyToAssign_L <= 0);
                     //Erhöhe Menge auf der letzen Zeile
                     if QtyToAssign_L > 0 then begin
                         WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_LT."No.");
                         WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
-                        WarehouseReceiptHeader_LT.Modify;
+                        WarehouseReceiptHeader_LT.Modify();
                         WarehouseReceiptLine_LT.Validate("Qty. to Receive", WarehouseReceiptLine_LT."Qty. to Receive" + QtyToAssign_L);
-                        WarehouseReceiptLine_LT.Modify;
+                        WarehouseReceiptLine_LT.Modify();
                         QtyToAssign_L := 0;
                     end;
                 end;
@@ -1098,26 +1098,26 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 ScanCheckLine2_LT.Get(ScanCheckLine_LT."Document No.", ScanCheckLine_LT."Line No.");
                 ScanCheckLine2_LT."Line processed" := true;
-                ScanCheckLine2_LT.Modify;
+                ScanCheckLine2_LT.Modify();
 
                 DialogMgt_LC.UpdateDialog(0);
 
-            until ScanCheckLine_LT.Next = 0;
-            WarehouseReceiptLine_LT.Reset;
+            until ScanCheckLine_LT.Next() = 0;
+            WarehouseReceiptLine_LT.Reset();
             WarehouseReceiptLine_LT.SetRange("No.", ScanCheckLine_LT."Source ID");
             WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_LT);
         end;
 
-        DialogMgt_LC.CloseDialog;
+        DialogMgt_LC.CloseDialog();
     end;
 
     local procedure PostScanDocPrintjob(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
-    var
-        Printjob_LT: Record "BET FN Label Print Job Header";
-        ScanCheckLine_LT: Record "BET FN Scan Check Line";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        Text003_L: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.';
-        Text002_L: Label 'Verarbeite Zeilen';
+    // var
+    //     Printjob_LT: Record "BET FN Label Print Job Header";
+    //     ScanCheckLine_LT: Record "BET FN Scan Check Line";
+    //     DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+    //     Text003_L: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.';
+    //     Text002_L: Label 'Verarbeite Zeilen';
     begin
         //wird gerade umgestellt
         // Printjob_LT.Get(ScanCheckHeader_PT."Source ID");
@@ -1152,18 +1152,18 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         Barcode_L: Code[20];
         QtyToAssign_L: Decimal;
         LineNo_L: Integer;
-        BarcodeNotFoundErr: Label 'No Barcode found in line %1';
+        BarcodeNotFoundErr: Label 'No Barcode found in line %1', Comment = '%1';
         ProcessLineTxt: Label 'Verarbeite Zeilen';
     begin
         PhysInvtRecordingHeader_LT.Get(ScanCheckHeader_PT."Source No.", ScanCheckHeader_PT."Source Subtype");
-        ScanCheckLine_LT.Reset;
+        ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         ScanCheckLine_LT.SetFilter("Qty. Recorded", '<>%1', 0);
         ScanCheckLine_LT.SetRange("Line processed", false);
         if ScanCheckLine_LT.FindSet(true, false) then begin
             Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count, ProcessLineTxt);
+            DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count(), ProcessLineTxt);
 
             repeat
                 QtyToAssign_L := ScanCheckLine_LT."Qty. Recorded";
@@ -1171,7 +1171,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 if ScanCheckLine_LT."Source Ref. No." <> 0 then begin
                     if PhysInvtRecordingLine_LT.Get(ScanCheckLine_LT."Source ID", ScanCheckLine_LT."Source Subtype", ScanCheckLine_LT."Source Ref. No.") then begin
                         PhysInvtRecordingLine_LT.Validate(Quantity, QtyToAssign_L);
-                        PhysInvtRecordingLine_LT.Modify;
+                        PhysInvtRecordingLine_LT.Modify();
                         QtyToAssign_L := 0;
                     end;
                 end;
@@ -1186,15 +1186,15 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 ScanCheckLine2_LT.Get(ScanCheckLine_LT."Document No.", ScanCheckLine_LT."Line No.");
                 ScanCheckLine2_LT."Line processed" := true;
-                ScanCheckLine2_LT.Modify;
+                ScanCheckLine2_LT.Modify();
 
                 DialogMgt_LC.UpdateDialog(0);
 
-            until ScanCheckLine_LT.Next = 0;
+            until ScanCheckLine_LT.Next() = 0;
             //TODO ??PhysInvtRecFinish_LC.RUN(PhysInvtRecordingHeader_LT);
         end;
 
-        DialogMgt_LC.CloseDialog;
+        DialogMgt_LC.CloseDialog();
     end;
 
     #endregion Abschließen
@@ -1209,7 +1209,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT.Get(DocumentNo_P);
 
         ScanCheckBrick_LP.SetHeader(ScanCheckHeader_LT);
-        ScanCheckBrick_LP.Run;
+        ScanCheckBrick_LP.Run();
     end;
 
 
@@ -1236,11 +1236,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         // retrieves a data set of Item Ledger Entries (Posted Shipments/Receipts) - ohne Setfunktion
 
-        if not TempItemLedgEntry.IsTemporary then
+        if not TempItemLedgEntry.IsTemporary() then
             exit;
 
-        TempItemLedgEntry.Reset;
-        TempItemLedgEntry.DeleteAll;
+        TempItemLedgEntry.Reset();
+        TempItemLedgEntry.DeleteAll();
 
         ItemEntryRelation.SetCurrentKey("Source ID", "Source Type");
         ItemEntryRelation.SetRange("Source Type", Type);
@@ -1249,12 +1249,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemEntryRelation.SetRange("Source Batch Name", BatchName);
         ItemEntryRelation.SetRange("Source Prod. Order Line", ProdOrderLine);
         ItemEntryRelation.SetRange("Source Ref. No.", RefNo);
-        if ItemEntryRelation.FindSet then begin
+        if ItemEntryRelation.FindSet() then begin
             repeat
                 ItemLedgEntry.Get(ItemEntryRelation."Item Entry No.");
                 TempItemLedgEntry := ItemLedgEntry;
-                TempItemLedgEntry.Insert;
-            until ItemEntryRelation.Next = 0;
+                TempItemLedgEntry.Insert();
+            until ItemEntryRelation.Next() = 0;
         end;
     end;
 
@@ -1271,7 +1271,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             exit('');
 
         RecRef_LRR.Open(TableNo_P);
-        exit(RecRef_LRR.Caption);
+        exit(RecRef_LRR.Caption());
     end;
 
     local procedure GetBarcodeFromScanCheckLine(ScanCheckLine_PT: Record "BET FN Scan Check Line"): Code[20]
@@ -1295,10 +1295,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         DocExistingErr: Label 'Es existiert ein Scan Beleg. Bitte über diese den Beleg buchen.';
     begin
         //wenn Zeile existieren, dann sollte über Scannbeleg gebucht werden
-        ScanCheckHeader_LT.Reset;
+        ScanCheckHeader_LT.Reset();
         ScanCheckHeader_LT.SetCurrentKey("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
         ScanCheckHeader_LT.SetRange("Source No.", DocumentNo_P);
-        if ScanCheckHeader_LT.IsEmpty then
+        if ScanCheckHeader_LT.IsEmpty() then
             exit(false);
 
         if ShowError_P then begin

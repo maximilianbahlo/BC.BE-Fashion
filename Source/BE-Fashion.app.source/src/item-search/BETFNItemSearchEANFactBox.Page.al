@@ -18,39 +18,39 @@ page 5407521 "BET FN Item Search EAN FactBox"
             repeater(Control5079210)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
-                field("Lot Code"; "Lot Code")
+                field("Lot Code"; Rec."Lot Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Code.';
                     Visible = false;
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
@@ -139,17 +139,17 @@ page 5407521 "BET FN Item Search EAN FactBox"
     [Scope('OnPrem')]
     procedure UpdateFilters(var SearchTable_PT: Record "BET FN Item Search")
     begin
-        Reset();
+        Rec.Reset();
         if not SearchTable_PT.IsEmpty() then begin
-            SetRange("Item No.", SearchTable_PT."Item No.");
+            Rec.SetRange("Item No.", SearchTable_PT."Item No.");
             if SearchTable_PT.GetFilter("Colour Filter") <> '' then
-                SetFilter("Colour Code", SearchTable_PT.GetFilter("Colour Filter"));  // BEDAV USC 16.10.15
+                Rec.SetFilter("Colour Code", SearchTable_PT.GetFilter("Colour Filter"));  // BEDAV USC 16.10.15
             if SearchTable_PT.GetFilter("Size Run Filter") <> '' then
-                SetFilter("Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
+                Rec.SetFilter("Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
             if SearchTable_PT.GetFilter("Size Filter") <> '' then
-                SetFilter(Size, SearchTable_PT.GetFilter("Size Filter"));
+                Rec.SetFilter(Size, SearchTable_PT.GetFilter("Size Filter"));
         end else
-            SetRange("Item No.", '');
+            Rec.SetRange("Item No.", '');
         CurrPage.Update();
     end;
 

@@ -20,68 +20,68 @@ page 5079264 "BET FN Order Correction Entrs"
             repeater(Control5079216)
             {
                 ShowCaption = false;
-                field("Source Document No."; "Source Document No.")
+                field("Source Document No."; Rec."Source Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document No.';
                 }
-                field("Source Document Line No."; "Source Document Line No.")
+                field("Source Document Line No."; Rec."Source Document Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document Line No.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                     DecimalPlaces = 0 : 3;
                 }
-                field("Substitute Item No."; "Substitute Item No.")
+                field("Substitute Item No."; Rec."Substitute Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Item No.';
                 }
-                field("Substitute Colour"; "Substitute Colour")
+                field("Substitute Colour"; Rec."Substitute Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Colour.';
                 }
-                field("Substitute Size Run"; "Substitute Size Run")
+                field("Substitute Size Run"; Rec."Substitute Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Size Run.';
                 }
-                field("Substitute Size"; "Substitute Size")
+                field("Substitute Size"; Rec."Substitute Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Size.';

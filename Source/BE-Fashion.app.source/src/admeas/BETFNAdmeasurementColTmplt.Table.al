@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5138695 "BET FN Admeasurement Col Tmplt"
 {
     Caption = 'Admeas. Column Template';
@@ -52,6 +51,3 @@ table 5138695 "BET FN Admeasurement Col Tmplt"
         Error(RenameNotAllowedErr);
     end;
 }
-
-//#pragma implicitwith restore
-

@@ -22,32 +22,32 @@ page 5138700 "BET FN Admeasurement Scale Lt"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Version No."; "Version No.")
+                field("Version No."; Rec."Version No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Version No.';
                 }
-                field("Active Version"; "Active Version")
+                field("Active Version"; Rec."Active Version")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Active Version.';

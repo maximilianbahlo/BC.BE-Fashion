@@ -232,12 +232,12 @@ report 5079462 "BET FN Package Archive Label"
         CurrentPackageNo_G: Integer;
         PackageCount_G: Integer;
         Kunde_CaptionLbl: Label 'Customer:';
-        Text004_G: Label 'Customer Order No.:  "';
+        CustomOrderNoLbl: Label 'Customer Order No.:  "';
         Lieferdatum_CaptionLbl: Label 'Deliv. Date.:';
         Lieferung_an_CaptionLbl: Label 'Delivery adress:';
         Paketnr__CaptionLbl: Label 'Package No.:';
         Absender_CaptionLbl: Label 'Sender:';
-        Text003_G: Label 'Shipping No.:  ';
+        ShippingNoLbl: Label 'Shipping No.:  ';
         WA_Nr_CaptionLbl: Label 'Whs.No.';
         PackageNoText_G: Text[30];
         TargetShipTo_G: Text[30];

@@ -20,80 +20,80 @@ page 5407841 "BET FN Collective Inv Lt Subp"
         {
             repeater(Group)
             {
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Source Document Type"; "Source Document Type")
+                field("Source Document Type"; Rec."Source Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document Type.';
                     Editable = false;
                 }
-                field("Source Document No."; "Source Document No.")
+                field("Source Document No."; Rec."Source Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document No.';
                     Editable = false;
                 }
-                field("Source Document Date"; "Source Document Date")
+                field("Source Document Date"; Rec."Source Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document Date.';
                     Editable = false;
                 }
-                field("Head Establishment No."; "Head Establishment No.")
+                field("Head Establishment No."; Rec."Head Establishment No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Head Establishment No.';
                     Editable = false;
                 }
-                field("Association No."; "Association No.")
+                field("Association No."; Rec."Association No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Association No.';
                     Editable = false;
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
                     Editable = false;
                 }
-                field("Bill-to Customer No."; "Bill-to Customer No.")
+                field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                 }
-                field("Amount Including VAT"; "Amount Including VAT")
+                field("Amount Including VAT"; Rec."Amount Including VAT")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount Including VAT.';
                     Editable = false;
                 }
-                field(Amount; Amount)
+                field(Amount; Rec.Amount)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount.';
                     Editable = false;
                 }
-                field("Tax Amount"; "Tax Amount")
+                field("Tax Amount"; Rec."Tax Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tax Amount.';
                     Editable = false;
                 }
-                field("OUT INVOIC Created"; "OUT INVOIC Created")
+                field("OUT INVOIC Created"; Rec."OUT INVOIC Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if OUT INVOIC is created.';
                     Editable = false;
                 }
-                field("EDI Export Entry No."; "EDI Export Entry No.")
+                field("EDI Export Entry No."; Rec."EDI Export Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Export Entry No.';
@@ -119,15 +119,15 @@ page 5407841 "BET FN Collective Inv Lt Subp"
                     SalesInvoiceHeader_LT: Record "Sales Invoice Header";
                     SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
                 begin
-                    case "Source Document Type" of
-                        "Source Document Type"::Invoice:
+                    case Rec."Source Document Type" of
+                        Rec."Source Document Type"::Invoice:
                             begin
-                                SalesInvoiceHeader_LT.SetRange("No.", "Source Document No.");
+                                SalesInvoiceHeader_LT.SetRange("No.", Rec."Source Document No.");
                                 Page.Run(Page::"Posted Sales Invoice", SalesInvoiceHeader_LT);
                             end;
-                        "Source Document Type"::"Credit Memo":
+                        Rec."Source Document Type"::"Credit Memo":
                             begin
-                                SalesCrMemoHeader_LT.SetRange("No.", "Source Document No.");
+                                SalesCrMemoHeader_LT.SetRange("No.", Rec."Source Document No.");
                                 Page.Run(Page::"Posted Sales Credit Memo", SalesCrMemoHeader_LT);
                             end;
                     end;

@@ -18,22 +18,22 @@ page 5079277 "BET FN Branch Ranking"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Purchaser Code"; "Purchaser Code")
+                field("Purchaser Code"; Rec."Purchaser Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchaser Code.';
                 }
-                field("No. of Branches"; "No. of Branches")
+                field("No. of Branches"; Rec."No. of Branches")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Branches.';
@@ -98,12 +98,12 @@ page 5079277 "BET FN Branch Ranking"
                     var
                         "InitRankingFor PurchaserQst": Label 'Initialize ranking %1 for purchaser %2 now?', Comment = '%1 %2';
                     begin
-                        TestField("Purchaser Code");
+                        Rec.TestField("Purchaser Code");
                         Clear(Counter_G);
-                        if not Confirm("InitRankingFor PurchaserQst", false, Code, "Purchaser Code") then
+                        if not Confirm("InitRankingFor PurchaserQst", false, Rec.Code, Rec."Purchaser Code") then
                             exit;
 
-                        BranchRankLines_GT.SetRange(BranchRankLines_GT.Code, Code);
+                        BranchRankLines_GT.SetRange(BranchRankLines_GT.Code, Rec.Code);
                         BranchRankLines_GT.DeleteAll();
                         Location_GT.Reset();
                         Location_GT.SetCurrentKey("BET FN Ranking", "BET FN Sequence");
@@ -114,7 +114,7 @@ page 5079277 "BET FN Branch Ranking"
                             repeat
                                 Counter_G += 1;
                                 BranchRankLines_GT.Init();
-                                BranchRankLines_GT.Code := Code;
+                                BranchRankLines_GT.Code := Rec.Code;
                                 BranchRankLines_GT."Location Code" := Location_GT.Code;
                                 BranchRankLines_GT.Validate(Ranking, Location_GT."BET FN Ranking");
                                 BranchRankLines_GT."Creation Date" := WorkDate();

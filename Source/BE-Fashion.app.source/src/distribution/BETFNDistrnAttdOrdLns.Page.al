@@ -21,136 +21,136 @@ page 5079298 "BET FN Distrn Attd Ord Lns"
             {
                 Editable = false;
                 ShowCaption = false;
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Lot Code"; "BET FN Lot Code")
+                field("Lot Code"; Rec."BET FN Lot Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Code.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Unit of Measure"; "Unit of Measure")
+                field("Unit of Measure"; Rec."Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity")
+                field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity.';
                 }
-                field("Qty. to Invoice"; "Qty. to Invoice")
+                field("Qty. to Invoice"; Rec."Qty. to Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity to Invoice.';
                 }
-                field("Qty. to Ship"; "Qty. to Ship")
+                field("Qty. to Ship"; Rec."Qty. to Ship")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity to Ship.';
                 }
-                field("Unit Cost (LCY)"; "Unit Cost (LCY)")
+                field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost (LCY).';
                 }
-                field("Line Discount %"; "Line Discount %")
+                field("Line Discount %"; Rec."Line Discount %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Discount %.';
                 }
-                field("Line Discount Amount"; "Line Discount Amount")
+                field("Line Discount Amount"; Rec."Line Discount Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Discount Amount.';
                 }
-                field(Amount; Amount)
+                field(Amount; Rec.Amount)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount.';
                 }
-                field("Amount Including VAT"; "Amount Including VAT")
+                field("Amount Including VAT"; Rec."Amount Including VAT")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount Including VAT.';
                 }
-                field("Qty. Shipped Not Invoiced"; "Qty. Shipped Not Invoiced")
+                field("Qty. Shipped Not Invoiced"; Rec."Qty. Shipped Not Invoiced")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the quantity that is shipped but not invoiced.';
                 }
-                field("Shipped Not Invoiced"; "Shipped Not Invoiced")
+                field("Shipped Not Invoiced"; Rec."Shipped Not Invoiced")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the line is shipped but not invoiced.';
                 }
-                field("Quantity Shipped"; "Quantity Shipped")
+                field("Quantity Shipped"; Rec."Quantity Shipped")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the shipped quantity.';
                 }
-                field("Quantity Invoiced"; "Quantity Invoiced")
+                field("Quantity Invoiced"; Rec."Quantity Invoiced")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the invoiced quantity.';

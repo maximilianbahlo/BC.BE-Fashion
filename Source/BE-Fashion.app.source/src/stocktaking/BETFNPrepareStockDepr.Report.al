@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 report 5079350 "BET FN Prepare Stock Depr"
 {

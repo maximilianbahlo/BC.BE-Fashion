@@ -1,5 +1,5 @@
 /// <summary>
-/// [cronus-object-functions]
+/// [warehouse-receipt]
 /// Modules: 
 /// </summary>
 codeunit 5138716 "BET FN Warehouse Rcpt Hdr Func"

@@ -44,7 +44,7 @@ page 5079242 "BET FN Item Category Tree List"
             }
             repeater(Control5079206)
             {
-                IndentationColumn = Indentation;
+                IndentationColumn = Rec.Indentation;
                 ShowAsTree = true;
                 ShowCaption = false;
                 field(Description; Description_G)
@@ -56,13 +56,13 @@ page 5079242 "BET FN Item Category Tree List"
                     StyleExpr = StyleTxt;
                     ToolTip = 'Specifies a description of the item category.';
                 }
-                field("Def. VAT Bus. PostingGr.(Pr.)"; "BET FN Def VAT Bus Post Gr Pr")
+                field("Def. VAT Bus. PostingGr.(Pr.)"; Rec."BET FN Def VAT Bus Post Gr Pr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default VAT Business Posting Group (Price).';
                     Visible = false;
                 }
-                field("Retail Con. Def. Gen. P. P. G"; "BET FN Rtl Con Def Gen Prod PG")
+                field("Retail Con. Def. Gen. P. P. G"; Rec."BET FN Rtl Con Def Gen Prod PG")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Retail Consignment Default Gen. Prod. Posting Group.';
@@ -70,7 +70,7 @@ page 5079242 "BET FN Item Category Tree List"
                     StyleExpr = TRUE;
                     Visible = false;
                 }
-                field("Retail Con. Def. Inv. Post. G."; "BET FN Rtl Con Def Inv Prod PG")
+                field("Retail Con. Def. Inv. Post. G."; Rec."BET FN Rtl Con Def Inv Prod PG")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Retail Consignment Def. Inventory Posting Group.';
@@ -252,22 +252,22 @@ page 5079242 "BET FN Item Category Tree List"
 
     trigger OnAfterGetCurrRecord()
     begin
-        Description_G := "Parent Category" + ' - ' + Description;
+        Description_G := Rec."Parent Category" + ' - ' + Rec.Description;
         StyleTxt := GetStyleText_FN();
-        IsItemCatetory := Indentation = 2;
+        IsItemCatetory := Rec.Indentation = 2;
 
         if IsItemCatetory then
-            CurrPage.ItemAttributesFactbox.Page.LoadCategoryAttributesData("Parent Category")
+            CurrPage.ItemAttributesFactbox.Page.LoadCategoryAttributesData(Rec."Parent Category")
         else
             CurrPage.ItemAttributesFactbox.Page.LoadCategoryAttributesData('');
     end;
 
     trigger OnAfterGetRecord()
     begin
-        Description_G := "Parent Category" + ' - ' + Description;
+        Description_G := Rec."Parent Category" + ' - ' + Rec.Description;
 
         StyleTxt := GetStyleText_FN();
-        IsItemCatetory := Indentation = 2;
+        IsItemCatetory := Rec.Indentation = 2;
     end;
 
     trigger OnOpenPage()
@@ -292,8 +292,8 @@ page 5079242 "BET FN Item Category Tree List"
         Sort_L: Code[20];
         JumpToCode_L: Code[20];
     begin
-        if not IsEmpty() then
-            DeleteAll();
+        if not Rec.IsEmpty() then
+            Rec.DeleteAll();
 
         Division_LT.Reset();
         Division_LT.FindSet();
@@ -317,19 +317,19 @@ page 5079242 "BET FN Item Category Tree List"
         until Division_LT.Next() = 0;
 
         if CalledFromCode_G <> '' then begin
-            Reset();
-            SetRange(Indentation, CalledFromIndent_G);
-            SetRange("Parent Category", CalledFromCode_G);
-            if FindFirst() then
-                JumpToCode_L := Code;
+            Rec.Reset();
+            Rec.SetRange(Indentation, CalledFromIndent_G);
+            Rec.SetRange("Parent Category", CalledFromCode_G);
+            if Rec.FindFirst() then
+                JumpToCode_L := Rec.Code;
         end;
 
-        Reset();
-        SetCurrentKey("Presentation Order");
+        Rec.Reset();
+        Rec.SetCurrentKey("Presentation Order");
         if JumpToCode_L <> '' then
-            Get(JumpToCode_L)
+            Rec.Get(JumpToCode_L)
         else
-            if FindFirst() then;
+            if Rec.FindFirst() then;
     end;
 
     local procedure InsertNode(Code_P: Code[10]; Desc_P: Text; Parent_P: Code[10]; Indentation_P: Integer; var Sort_P: Code[10])
@@ -339,27 +339,27 @@ page 5079242 "BET FN Item Category Tree List"
         else
             Sort_P := IncStr(Sort_P);
 
-        Init();
-        Code := Sort_P;
-        "Parent Category" := Code_P;
+        Rec.Init();
+        Rec.Code := Sort_P;
+        Rec."Parent Category" := Code_P;
         //"Parent Category" := Parent_P;
-        Description := Desc_P;
-        Indentation := Indentation_P;
-        Evaluate("Presentation Order", Sort_P);
-        Insert();
+        Rec.Description := Desc_P;
+        Rec.Indentation := Indentation_P;
+        Evaluate(Rec."Presentation Order", Sort_P);
+        Rec.Insert();
     end;
 
     local procedure GetStyleText_FN(): Text
     begin
         if CalledFromCode_G <> '' then
-            if (Indentation = CalledFromIndent_G) and ("Parent Category" = CalledFromCode_G) then
+            if (Rec.Indentation = CalledFromIndent_G) and (Rec."Parent Category" = CalledFromCode_G) then
                 exit('Attention');
 
         if Search_G <> '' then
             if CompareSearchString() then
                 exit('Favorable');
 
-        case Indentation of
+        case Rec.Indentation of
             0:
                 exit('StrongAccent');
             1:
@@ -376,15 +376,15 @@ page 5079242 "BET FN Item Category Tree List"
         ItemCategory_LT: Record "Item Category";
         PageManagement: Codeunit "Page Management";
     begin
-        case Indentation of
+        case Rec.Indentation of
             0:
-                if Division_LT.Get("Parent Category") then
+                if Division_LT.Get(Rec."Parent Category") then
                     PageManagement.PageRun(Division_LT);
             1:
-                if MainWaregroup_LT.Get("Parent Category") then
+                if MainWaregroup_LT.Get(Rec."Parent Category") then
                     PageManagement.PageRun(MainWaregroup_LT);
             2:
-                if ItemCategory_LT.Get("Parent Category") then
+                if ItemCategory_LT.Get(Rec."Parent Category") then
                     PageManagement.PageRun(ItemCategory_LT);
         end;
     end;
@@ -414,12 +414,12 @@ page 5079242 "BET FN Item Category Tree List"
         Curr_L: Code[20];
         Found_L: Boolean;
     begin
-        Curr_L := Code;
+        Curr_L := Rec.Code;
         repeat
-            if Next() = 0 then
-                FindFirst();
+            if Rec.Next() = 0 then
+                Rec.FindFirst();
             Found_L := CompareSearchString();
-        until (Curr_L = Code) or Found_L;
+        until (Curr_L = Rec.Code) or Found_L;
     end;
 
     local procedure SearchPrev()
@@ -427,23 +427,23 @@ page 5079242 "BET FN Item Category Tree List"
         Curr_L: Code[20];
         Found_L: Boolean;
     begin
-        Curr_L := Code;
+        Curr_L := Rec.Code;
         repeat
-            if Next(-1) = 0 then
-                FindLast();
+            if Rec.Next(-1) = 0 then
+                Rec.FindLast();
             Found_L := CompareSearchString();
-        until (Curr_L = Code) or Found_L;
+        until (Curr_L = Rec.Code) or Found_L;
         if Found_L then begin
-            Curr_L := Code;
-            FindFirst();
-            while Code <> Curr_L do
-                Next();
+            Curr_L := Rec.Code;
+            Rec.FindFirst();
+            while Rec.Code <> Curr_L do
+                Rec.Next();
         end;
     end;
 
     local procedure CompareSearchString(): Boolean
     begin
-        exit(StrPos(UpperCase(Description), UpperCase(Search_G)) <> 0);
+        exit(StrPos(UpperCase(Rec.Description), UpperCase(Search_G)) <> 0);
     end;
 }
 

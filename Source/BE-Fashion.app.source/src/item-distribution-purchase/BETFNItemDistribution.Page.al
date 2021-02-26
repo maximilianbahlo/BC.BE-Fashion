@@ -23,23 +23,23 @@ page 5079310 "BET FN Item Distribution"
                 group(Control5079222)
                 {
                     ShowCaption = false;
-                    field("Allocation Type"; "Allocation Type")
+                    field("Allocation Type"; Rec."Allocation Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Allocation Type.';
                     }
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
-                            if AssistEdit(xRec) then
+                            if Rec.AssistEdit(xRec) then
                                 CurrPage.Update();
                         end;
                     }
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
@@ -50,12 +50,12 @@ page 5079310 "BET FN Item Distribution"
                             CurrPage.Update();
                         end;
                     }
-                    field("Item Description"; "Item Description")
+                    field("Item Description"; Rec."Item Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Description.';
                     }
-                    field(Colour; Colour)
+                    field(Colour; Rec.Colour)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Colour.';
@@ -66,34 +66,34 @@ page 5079310 "BET FN Item Distribution"
                             CurrPage.Update();
                         end;
                     }
-                    field("Colour Description"; "Colour Description")
+                    field("Colour Description"; Rec."Colour Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Colour Description.';
                     }
-                    field("Size Run"; "Size Run")
+                    field("Size Run"; Rec."Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size Run.';
                         Editable = Editable_G;
                     }
-                    field("Distribute from Location Code"; "Distribute from Location Code")
+                    field("Distribute from Location Code"; Rec."Distribute from Location Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the location code from which will be distributed.';
                         Editable = Editable_G;
                     }
-                    field(Stored; Stored)
+                    field(Stored; Rec.Stored)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if Stored.';
-                        Editable = Stored;
+                        Editable = Rec.Stored;
                     }
                 }
                 group(Control5079213)
                 {
                     ShowCaption = false;
-                    field("Distribute %"; "Distribute %")
+                    field("Distribute %"; Rec."Distribute %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Distribute %.';
@@ -103,7 +103,7 @@ page 5079310 "BET FN Item Distribution"
                             CurrPage.Update(true);
                         end;
                     }
-                    field("Distribution Option"; "Distribution Option")
+                    field("Distribution Option"; Rec."Distribution Option")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Distribution Option.';
@@ -113,27 +113,27 @@ page 5079310 "BET FN Item Distribution"
                             CurrPage.Update();
                         end;
                     }
-                    field("Purchaser Code"; "Purchaser Code")
+                    field("Purchaser Code"; Rec."Purchaser Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Purchaser Code.';
                     }
-                    field("Purchasers Distribution Ranki."; "Purchasers Distribution Ranki.")
+                    field("Purchasers Distribution Ranki."; Rec."Purchasers Distribution Ranki.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Purchasers Distribution Ranking.';
                     }
-                    field("Distribution Key"; "Distribution Key")
+                    field("Distribution Key"; Rec."Distribution Key")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Distribution Key.';
                     }
-                    field("Qty. of Proposal Lines"; "Qty. of Proposal Lines")
+                    field("Qty. of Proposal Lines"; Rec."Qty. of Proposal Lines")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Quantity of Proposal Lines.';
                     }
-                    field("Distribute Rests"; "Distribute Rests")
+                    field("Distribute Rests"; Rec."Distribute Rests")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Distribute Rests.';
@@ -221,14 +221,14 @@ page 5079310 "BET FN Item Distribution"
                     begin
                         Clear(ItemDistributionMgt_GC);
 
-                        case "Distribution Option" of
-                            "Distribution Option"::Ranking:
+                        case Rec."Distribution Option" of
+                            Rec."Distribution Option"::Ranking:
                                 ItemDistributionMgt_GC.DistributeQty(Rec);
-                            "Distribution Option"::"Packing Unit":
+                            Rec."Distribution Option"::"Packing Unit":
                                 ItemDistributionMgt_GC.DistributeLots(Rec);
                         end;
 
-                        if "Distribute Rests" then
+                        if Rec."Distribute Rests" then
                             ItemDistributionMgt_GC.DistributeRest(Rec);
                     end;
                 }
@@ -245,7 +245,7 @@ page 5079310 "BET FN Item Distribution"
 
                     trigger OnAction()
                     begin
-                        TestField("Distribute Rests", false); // Manuelle Verteilung nicht erlaubt
+                        Rec.TestField("Distribute Rests", false); // Manuelle Verteilung nicht erlaubt
 
                         Clear(ItemDistributionMgt_GC);
                         ItemDistributionMgt_GC.DistributeRest(Rec);
@@ -392,8 +392,8 @@ page 5079310 "BET FN Item Distribution"
                         DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
                     begin
                         DistributionHeader_LT.Reset();
-                        DistributionHeader_LT.SetRange("Allocation Type", "Allocation Type");
-                        DistributionHeader_LT.SetRange("No.", "No.");
+                        DistributionHeader_LT.SetRange("Allocation Type", Rec."Allocation Type");
+                        DistributionHeader_LT.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"BET FN Distribution List", true, true, DistributionHeader_LT);
                     end;
                 }
@@ -420,20 +420,20 @@ page 5079310 "BET FN Item Distribution"
         DistribLinePurch_LT: Record "BET FN Distribution Line Purch";
     begin
         DistribLinePurch_LT.Reset();
-        DistribLinePurch_LT.SetRange("Allocation Type", "Allocation Type");
-        DistribLinePurch_LT.SetRange("Distribution No.", "No.");
+        DistribLinePurch_LT.SetRange("Allocation Type", Rec."Allocation Type");
+        DistribLinePurch_LT.SetRange("Distribution No.", Rec."No.");
         DistribLinePurch_LT.SetRange("Line Type", DistribLinePurch_LT."Line Type"::Size);
-        DistribLinePurch_LT.SetRange("Item No.", "Item No.");
-        DistribLinePurch_LT.SetRange(Colour, Colour);
+        DistribLinePurch_LT.SetRange("Item No.", Rec."Item No.");
+        DistribLinePurch_LT.SetRange(Colour, Rec.Colour);
         if DistribLinePurch_LT.Find('-') then
             CurrPage.DistribSubform.Page.ShowSize(DistribLinePurch_LT);
 
-        CurrPage.DistribSubform.Page.SetColumnVisible("Distribution Option");
+        CurrPage.DistribSubform.Page.SetColumnVisible(Rec."Distribution Option");
 
-        Editable_G := "Allocation Type" = "Allocation Type"::Inventory;
-        DistrEnabled_G := not ("Distribution Option" in ["Distribution Option"::"Shop Class", "Distribution Option"::Proposal]);
-        RestEnabled_G := (not "Distribute Rests") and ("Distribution Option" in ["Distribution Option"::Ranking, "Distribution Option"::"Shop Class", "Distribution Option"::"Packing Unit"]);
-        CreateTransfOrderVisible_G := "Allocation Type" <> "Allocation Type"::Purchase;
+        Editable_G := Rec."Allocation Type" = Rec."Allocation Type"::Inventory;
+        DistrEnabled_G := not (Rec."Distribution Option" in [Rec."Distribution Option"::"Shop Class", Rec."Distribution Option"::Proposal]);
+        RestEnabled_G := (not Rec."Distribute Rests") and (Rec."Distribution Option" in [Rec."Distribution Option"::Ranking, Rec."Distribution Option"::"Shop Class", Rec."Distribution Option"::"Packing Unit"]);
+        CreateTransfOrderVisible_G := Rec."Allocation Type" <> Rec."Allocation Type"::Purchase;
     end;
 
     trigger OnOpenPage()
@@ -454,11 +454,11 @@ page 5079310 "BET FN Item Distribution"
     var
         DistributionLine_LT: Record "BET FN Distribution Line Purch";
     begin
-        TestField(Stored, false);
+        Rec.TestField(Stored, false);
 
         DistributionLine_LT.Reset();
-        DistributionLine_LT.SetRange("Allocation Type", "Allocation Type");
-        DistributionLine_LT.SetRange("Distribution No.", "No.");
+        DistributionLine_LT.SetRange("Allocation Type", Rec."Allocation Type");
+        DistributionLine_LT.SetRange("Distribution No.", Rec."No.");
         DistributionLine_LT.DeleteAll();
     end;
 }

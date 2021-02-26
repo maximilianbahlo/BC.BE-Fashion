@@ -139,12 +139,12 @@ page 5407534 "BET FN Physical Inventory Devs"
                             else
                                 TempTempPhysInventoryDeviance_GTT."Item Category Filter" := ItemCategory_LT.Code;
 
-                        SetFlowFilters(FieldNo("Item Category Filter"), TempTempPhysInventoryDeviance_GTT."Item Category Filter");
+                        SetFlowFilters(Rec.FieldNo("Item Category Filter"), TempTempPhysInventoryDeviance_GTT."Item Category Filter");
                     end;
 
                     trigger OnValidate()
                     begin
-                        SetFlowFilters(FieldNo("Item Category Filter"), TempTempPhysInventoryDeviance_GTT."Item Category Filter");
+                        SetFlowFilters(Rec.FieldNo("Item Category Filter"), TempTempPhysInventoryDeviance_GTT."Item Category Filter");
                     end;
                 }
                 field("Item No. Filter"; TempTempPhysInventoryDeviance_GTT."Item No. Filter")
@@ -164,12 +164,12 @@ page 5407534 "BET FN Physical Inventory Devs"
                             else
                                 TempTempPhysInventoryDeviance_GTT."Item No. Filter" := Item_LT."No.";
 
-                        SetFlowFilters(FieldNo("Item No. Filter"), TempTempPhysInventoryDeviance_GTT."Item No. Filter");
+                        SetFlowFilters(Rec.FieldNo("Item No. Filter"), TempTempPhysInventoryDeviance_GTT."Item No. Filter");
                     end;
 
                     trigger OnValidate()
                     begin
-                        SetFlowFilters(FieldNo("Item No. Filter"), TempTempPhysInventoryDeviance_GTT."Item No. Filter");
+                        SetFlowFilters(Rec.FieldNo("Item No. Filter"), TempTempPhysInventoryDeviance_GTT."Item No. Filter");
                     end;
                 }
                 field("Item No.2 Filter"; TempTempPhysInventoryDeviance_GTT."Item No.2 Filter")
@@ -189,12 +189,12 @@ page 5407534 "BET FN Physical Inventory Devs"
                             else
                                 TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" := Item_LT."No. 2";
 
-                        SetFlowFilters(FieldNo("Item No.2 Filter"), TempTempPhysInventoryDeviance_GTT."Item No.2 Filter");
+                        SetFlowFilters(Rec.FieldNo("Item No.2 Filter"), TempTempPhysInventoryDeviance_GTT."Item No.2 Filter");
                     end;
 
                     trigger OnValidate()
                     begin
-                        SetFlowFilters(FieldNo("Item No.2 Filter"), TempTempPhysInventoryDeviance_GTT."Item No.2 Filter");
+                        SetFlowFilters(Rec.FieldNo("Item No.2 Filter"), TempTempPhysInventoryDeviance_GTT."Item No.2 Filter");
                     end;
                 }
                 field("Date Filter"; DateFilter_G)
@@ -259,84 +259,84 @@ page 5407534 "BET FN Physical Inventory Devs"
             repeater(Control5079214)
             {
                 Editable = false;
-                IndentationColumn = Indentation;
+                IndentationColumn = Rec.Indentation;
                 ShowAsTree = true;
                 ShowCaption = false;
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
-                field(Level; Level)
+                field(Level; Rec.Level)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source Doc. No"; "Source Doc. No")
+                field("Source Doc. No"; Rec."Source Doc. No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Doc. No.';
                 }
-                field("Qty. Expected (Base)"; "Qty. Expected (Base)")
+                field("Qty. Expected (Base)"; Rec."Qty. Expected (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Expected (Base).';
                     BlankZero = true;
                 }
-                field("Qty. Recorded (Base)"; "Qty. Recorded (Base)")
+                field("Qty. Recorded (Base)"; Rec."Qty. Recorded (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Recorded (Base).';
                     BlankZero = true;
                 }
-                field(Deviance; Deviance)
+                field(Deviance; Rec.Deviance)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Deviance.';
                     BlankZero = true;
                 }
-                field("Pos. Qty. (Base)"; "Pos. Qty. (Base)")
+                field("Pos. Qty. (Base)"; Rec."Pos. Qty. (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Pos. Qty. (Base).';
                     BlankZero = true;
                 }
-                field("Neg. Qty. (Base)"; "Neg. Qty. (Base)")
+                field("Neg. Qty. (Base)"; Rec."Neg. Qty. (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Neg. Qty. (Base).';
                     BlankZero = true;
                 }
-                field("Sales Quantity"; "Sales Quantity")
+                field("Sales Quantity"; Rec."Sales Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Quantity.';
                     BlankZero = true;
                 }
-                field("Purchase Amount"; "Purchase Amount")
+                field("Purchase Amount"; Rec."Purchase Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Amount.';
                     BlankZero = true;
                     Caption = 'Purchase Amount';
                 }
-                field(HasDifferenceCol; "Has Difference")
+                field(HasDifferenceCol; Rec."Has Difference")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the HasDifferenceCol.';
@@ -535,9 +535,9 @@ page 5407534 "BET FN Physical Inventory Devs"
     procedure SetShowDifference()
     begin
         if HasDifference_G then
-            SetRange("Has Difference", true)
+            Rec.SetRange("Has Difference", true)
         else
-            SetRange("Has Difference");
+            Rec.SetRange("Has Difference");
 
         CurrPage.Update(false);
     end;
@@ -547,9 +547,9 @@ page 5407534 "BET FN Physical Inventory Devs"
     begin
         case SortOrder_G of
             SortOrder_G::"0":
-                SetCurrentKey("Source Type", "Source Doc. No", "Entry No.");
+                Rec.SetCurrentKey("Source Type", "Source Doc. No", "Entry No.");
             SortOrder_G::"1":
-                SetCurrentKey("Location Code");
+                Rec.SetCurrentKey("Location Code");
         end;
         CurrPage.Update(false);
     end;
@@ -558,25 +558,25 @@ page 5407534 "BET FN Physical Inventory Devs"
     procedure SetDifferenceFilter()
     begin
         if LevelFilter_G <> LevelFilter_G::"0" then begin
-            SetRange(Level, LevelFilter_G);
+            Rec.SetRange(Level, LevelFilter_G);
             if DifferenceValue_G <> '' then
-                SetFilter("Purchase Amount", DifferenceValue_G);
+                Rec.SetFilter("Purchase Amount", DifferenceValue_G);
             // SetFilter("Purchase Amount",'>%1|<%2',ABS(DifferenceValue_G),-ABS(DifferenceValue_G));
             if DifferenceQuantity_G <> '' then
-                SetFilter(Deviance, DifferenceQuantity_G);
+                Rec.SetFilter(Deviance, DifferenceQuantity_G);
             // SetFilter(Deviance,'>%1|<%2',ABS(DifferenceQuantity_G),-ABS(DifferenceQuantity_G));
         end else begin
-            SetRange(Level);
-            SetRange("Purchase Amount");
-            SetRange(Deviance);
+            Rec.SetRange(Level);
+            Rec.SetRange("Purchase Amount");
+            Rec.SetRange(Deviance);
         end;
     end;
 
     [Scope('OnPrem')]
     procedure ShowShipmentsEnabled(): Boolean
     begin
-        exit((Level in [Level::Item, Level::"Item Colour", Level::"Item Variant"]) and
-             ("Source Type" = "Source Type"::"Phys. Invt. Order"));
+        exit((Rec.Level in [Rec.Level::Item, Rec.Level::"Item Colour", Rec.Level::"Item Variant"]) and
+             (Rec."Source Type" = Rec."Source Type"::"Phys. Invt. Order"));
     end;
 }
 

@@ -925,6 +925,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -939,6 +940,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                         ApplicationArea = All;
                         Caption = 'Print All Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to print all sizes.';
 
                         trigger OnValidate()
                         begin
@@ -953,6 +955,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to compress sizes.';
 
                         trigger OnValidate()
                         begin
@@ -966,6 +969,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Reference Size';
+                        ToolTip = 'Specifies whether to print the reference size.';
                     }
                     field(PrintLogo; PrintLogo_G)
                     {
@@ -973,21 +977,25 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                         Caption = 'Print Logo';
                         Enabled = ShowPrintLogo_G;
                         Visible = ShowPrintLogo_G;
+                        ToolTip = 'Specifies whether to print the logo.';
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Specifies whether to print the item picture.';
                     }
                     field(PrintPrices; PrintPrices_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Prices';
+                        ToolTip = 'Specifies whether to print prices.';
                     }
                     field(PrintEpostLayout; UseEpostLayout_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
+                        ToolTip = 'Specifies whether to use epost layout.';
                     }
                 }
             }

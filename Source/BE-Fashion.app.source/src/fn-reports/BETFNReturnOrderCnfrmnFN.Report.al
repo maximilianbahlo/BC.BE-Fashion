@@ -1480,22 +1480,26 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
+                        ToolTip = 'Specifies the number of copies.';
                     }
                     field("Show Internal Info"; ShowInternalInfo)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Internal Information';
+                        ToolTip = 'Specifies whether to show internal information.';
                     }
                     field("Log Interaction"; LogInteraction)
                     {
                         ApplicationArea = All;
                         Caption = 'Log Interaction';
+                        ToolTip = 'Specifies the Log Interaction.';
                         Enabled = LogInteractionEnable;
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -1509,6 +1513,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print all sizes';
+                        ToolTip = 'Specifies whether to print all sizes.';
                         Enabled = PrintMatrix_G;
 
                         trigger OnValidate()
@@ -1523,6 +1528,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
+                        ToolTip = 'Specifies whether to compress sizes.';
                         Enabled = PrintMatrix_G;
 
                         trigger OnValidate()
@@ -1537,12 +1543,14 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Logo';
+                        ToolTip = 'Specifies whether to print the logo.';
                         Visible = ShowPrintLogo_G;
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Specifies whether to print the item picture.';
                     }
                 }
             }

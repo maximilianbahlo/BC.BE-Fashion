@@ -132,23 +132,23 @@ page 5079412 "BET FN Sales Per Loc And Prd"
                 repeater(Control1117300010)
                 {
                     ShowCaption = false;
-                    field("Code"; Code)
+                    field("Code"; Rec.Code)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Code.';
                     }
-                    field(Name; Name)
+                    field(Name; Rec.Name)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Name.';
                     }
-                    field(Address; Address)
+                    field(Address; Rec.Address)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Address.';
                         Visible = false;
                     }
-                    field(City; City)
+                    field(City; Rec.City)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the City.';
@@ -423,7 +423,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     trigger OnOpenPage()
     begin
         SetColumns(SetWanted_G::First);
-        SetFilter(Code, BranchFilter_G);
+        Rec.SetFilter(Code, BranchFilter_G);
     end;
 
     var
@@ -507,7 +507,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     begin
         ValueEntry_LT.Reset();
         ValueEntry_LT.SetCurrentKey("Location Code", "Item Ledger Entry Type", "Posting Date", "Item No.", "BET FN Item Category Code");
-        ValueEntry_LT.SetRange("Location Code", Code);
+        ValueEntry_LT.SetRange("Location Code", Rec.Code);
         ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);
         SetDateFilter(ColumnID_P, ValueEntry_LT);
         ValueEntry_LT.SetFilter("Item No.", ItemNoFilter_G);
@@ -521,7 +521,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     begin
         ValueEntry_LT.Reset();
         ValueEntry_LT.SetCurrentKey("Location Code", "Item Ledger Entry Type", "Posting Date", "Item No.", "BET FN Item Category Code");
-        ValueEntry_LT.SetRange("Location Code", Code);
+        ValueEntry_LT.SetRange("Location Code", Rec.Code);
         ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);
         SetDateFilter(ColumnOrdinal_P, ValueEntry_LT);
         ValueEntry_LT.SetFilter("Item No.", ItemNoFilter_G);
@@ -586,7 +586,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     [Scope('OnPrem')]
     procedure SetBranchFilter()
     begin
-        SetFilter(Code, BranchFilter_G);
+        Rec.SetFilter(Code, BranchFilter_G);
     end;
 }
 

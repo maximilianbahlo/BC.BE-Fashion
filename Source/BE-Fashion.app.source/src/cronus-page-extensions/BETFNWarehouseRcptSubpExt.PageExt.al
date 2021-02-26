@@ -8,13 +8,13 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
     {
         addafter("Source No.")
         {
-            field("Order No."; "BET FN Order No")
+            field("Order No."; Rec."BET FN Order No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order No.';
                 Editable = false;
             }
-            field("Order Line No."; "BET FN Order Line No")
+            field("Order Line No."; Rec."BET FN Order Line No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Line No.';
@@ -24,12 +24,12 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter("Item No.")
         {
-            field("Item No. 2"; "BET FN Item No 2")
+            field("Item No. 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
             }
-            field("Vendor Item No."; "BET FN Vendor Item No")
+            field("Vendor Item No."; Rec."BET FN Vendor Item No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Item No.';
@@ -38,17 +38,17 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
@@ -57,17 +57,17 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter(Description)
         {
-            field("Vendor Colour Code"; "BET FN Vendor Colour Code")
+            field("Vendor Colour Code"; Rec."BET FN Vendor Colour Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Code.';
             }
-            field("Vendor Colour Description"; "BET FN Vendor Colour Desc")
+            field("Vendor Colour Description"; Rec."BET FN Vendor Colour Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Description.';
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -76,7 +76,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter("Qty. to Receive")
         {
-            field("Change Outstanding Qty"; "BET FN Change Outstanding Qty")
+            field("Change Outstanding Qty"; Rec."BET FN Change Outstanding Qty")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if outstanding quantity should be changed.';
@@ -85,7 +85,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter("Qty. per Unit of Measure")
         {
-            field("Qty. to Receive Part QM"; "BET FN Quantity To Rc Part QM")
+            field("Qty. to Receive Part QM"; Rec."BET FN Quantity To Rc Part QM")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Qty. to Receive Part QM".';
@@ -132,7 +132,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
                         WarehouseReceiptFunctions_LC.GetOrderLinesFromReceiptLine_FN(Rec);
 
                         CurrPage.SaveRecord();
-                        if FindLast() then;
+                        if Rec.FindLast() then;
                         CurrPage.Update(false);
                     end;
                 }

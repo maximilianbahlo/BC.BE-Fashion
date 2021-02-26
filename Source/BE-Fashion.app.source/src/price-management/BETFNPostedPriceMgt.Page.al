@@ -25,38 +25,38 @@ page 5232622 "BET FN Posted Price Mgt"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Reduction Date"; "Reduction Date")
+                field("Reduction Date"; Rec."Reduction Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Date.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
-                field("Expected Inventory Sales Value"; "Expected Inventory Sales Value")
+                field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Inventory Sales Value.';
                 }
-                field("Expected Reduction Amount"; "Expected Reduction Amount")
+                field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Reduction Amount.';
                 }
-                field("Inventory Sales Value"; "Inventory Sales Value")
+                field("Inventory Sales Value"; Rec."Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the sales value of the inventory.';
                 }
-                field("Reduction Amount"; "Reduction Amount")
+                field("Reduction Amount"; Rec."Reduction Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Amount.';

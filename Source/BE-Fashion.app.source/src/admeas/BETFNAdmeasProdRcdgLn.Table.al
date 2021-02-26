@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5407730 "BET FN Admeas Prod Rcdg Ln"
 {
     // beterna FD 25.07.17  - Toleranz
@@ -851,6 +850,3 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         PDMSetupRead_G := true;
     end;
 }
-
-//#pragma implicitwith restore
-

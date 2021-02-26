@@ -1,5 +1,6 @@
 /// <summary>
 /// Example page how to use the SignatureField controladdin.
+/// 
 /// Modules: [controladdin]
 /// </summary>
 page 5079400 "BET FN SignatureField Demo"
@@ -35,10 +36,12 @@ page 5079400 "BET FN SignatureField Demo"
     {
         area(Processing)
         {
-            action(ActionName)
+            action("Save Signature")
             {
                 ApplicationArea = All;
                 Caption = 'Save Signature';
+                ToolTip = 'Saves the Signature.';
+                Image = Save;
 
                 trigger OnAction()
                 begin

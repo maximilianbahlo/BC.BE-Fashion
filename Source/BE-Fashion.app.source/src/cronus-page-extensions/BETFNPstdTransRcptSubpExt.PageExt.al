@@ -8,7 +8,7 @@ pageextension 5407821 "BET FN Pstd TransRcpt Subp Ext" extends "Posted Transfer 
     {
         addafter("Item No.")
         {
-            field("Item No. 2"; "BET FN Item No 2")
+            field("Item No. 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';

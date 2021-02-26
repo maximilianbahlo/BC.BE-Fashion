@@ -18,32 +18,32 @@ page 5079259 "BET FN Retail Actions"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Action"; Action)
+                field("Action"; Rec.Action)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Action.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Page"; Page)
+                field("Page"; Rec.Page)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Page.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("Current Inventory"; "Current Inventory")
+                field("Current Inventory"; Rec."Current Inventory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Current Inventory.';
@@ -56,12 +56,12 @@ page 5079259 "BET FN Retail Actions"
                 //    Tooltip = 'Specifies the Date Filter.';
                 // }
                 // ... beterna KWE 18.02.2020
-                field("Quantity in Order"; "Quantity in Order")
+                field("Quantity in Order"; Rec."Quantity in Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Order.';
                 }
-                field("Quantity Saled"; "Quantity Saled")
+                field("Quantity Saled"; Rec."Quantity Saled")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Saled.';

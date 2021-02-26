@@ -1045,22 +1045,26 @@ report 5079405 "BET FN Purchase Invoice FN"
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
+                        ToolTip = 'Specifies the number of copies.';
                     }
                     field("Show Internal Info"; ShowInternalInfo_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Internal Information';
+                        ToolTip = 'Specifies whether to show internal information.';
                     }
                     field(LogInteraction; LogInteraction_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable_G;
+                        ToolTip = 'Specifies whether to log interaction.';
                     }
                     field(PrintReferenceSize; PrintReferenceSize_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Reference Size';
+                        ToolTip = 'Specifies whether to print the reference size.';
                     }
                 }
             }

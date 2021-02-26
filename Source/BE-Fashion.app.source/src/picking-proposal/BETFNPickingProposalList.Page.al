@@ -23,51 +23,51 @@ page 5232715 "BET FN Picking Proposal List"
             repeater(Control5079211)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("No. fixed shipment date"; "No. fixed shipment date")
+                field("No. fixed shipment date"; Rec."No. fixed shipment date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of fixed warehouse shipment dates.';
                     BlankZero = true;
                     Visible = false;
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Created by User"; "Created by User")
+                field("Created by User"; Rec."Created by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                     Style = Attention;
                     StyleExpr = StatusAttention;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Qty. not allocated"; "Qty. not allocated")
+                field("Qty. not allocated"; Rec."Qty. not allocated")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the quantity that is not allocated.';
                 }
-                field("Pick. Prop. Template Code"; "Pick. Prop. Template Code")
+                field("Pick. Prop. Template Code"; Rec."Pick. Prop. Template Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picking Proposal Template Code.';
@@ -105,7 +105,7 @@ page 5232715 "BET FN Picking Proposal List"
 
     local procedure StatusOnFormat()
     begin
-        if Status <> Status::Finished then
+        if Rec.Status <> Rec.Status::Finished then
             StatusAttention := true
         else
             StatusAttention := false;

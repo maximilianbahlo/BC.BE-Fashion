@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 table 5079354 "BET FN Stock Depr Div Prd"
 {
@@ -66,27 +67,26 @@ table 5079354 "BET FN Stock Depr Div Prd"
                 StocktakingInventory_GT.SetRange("No.", "No.");
                 StocktakingInventory_GT.SetRange("Stocktaking Date", "Stocktaking Date");
 
-                "Stocktaking%ItemCat/Season_GT".SetRange("No.", "No.");
-                "Stocktaking%ItemCat/Season_GT".SetRange("Stocktaking Date", "Stocktaking Date");
-                "Stocktaking%ItemCat/Season_GT".SetRange(Division, Division);
-                "Stocktaking%ItemCat/Season_GT".SetRange("Season Age Group", "Season Age Group");
-                if "Stocktaking%ItemCat/Season_GT".Find('-') then
+                BETFNStockDeprItemCatPrd.SetRange("No.", "No.");
+                BETFNStockDeprItemCatPrd.SetRange("Stocktaking Date", "Stocktaking Date");
+                BETFNStockDeprItemCatPrd.SetRange(Division, Division);
+                BETFNStockDeprItemCatPrd.SetRange("Season Age Group", "Season Age Group");
+                if BETFNStockDeprItemCatPrd.Find('-') then
                     repeat
-                        "Stocktaking%ItemCat/Season_GT".Validate("Depreciation %", "Depreciation %");
-                        "Stocktaking%ItemCat/Season_GT".Modify();
-                        StocktakingInventory_GT.SetRange("Item Category Code", "Stocktaking%ItemCat/Season_GT"."Item Category Code");
-                        StocktakingInventory_GT.SetRange("Season Age Group", "Stocktaking%ItemCat/Season_GT"."Season Age Group");
+                        BETFNStockDeprItemCatPrd.Validate("Depreciation %", "Depreciation %");
+                        BETFNStockDeprItemCatPrd.Modify();
+                        StocktakingInventory_GT.SetRange("Item Category Code", BETFNStockDeprItemCatPrd."Item Category Code");
+                        StocktakingInventory_GT.SetRange("Season Age Group", BETFNStockDeprItemCatPrd."Season Age Group");
                         if StocktakingInventory_GT.Find('-') then
                             repeat
-                                StocktakingInventory_GT.Validate("Item Category Depreciation %", "Stocktaking%ItemCat/Season_GT"."Depreciation %");
+                                StocktakingInventory_GT.Validate("Item Category Depreciation %", BETFNStockDeprItemCatPrd."Depreciation %");
                                 StocktakingInventory_GT.Modify();
                             until StocktakingInventory_GT.Next() = 0;
-                    until "Stocktaking%ItemCat/Season_GT".Next() = 0;
+                    until BETFNStockDeprItemCatPrd.Next() = 0;
             end;
         }
         field(7; Quantity; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("No."),
                                                                         Division = FIELD(Division),
                                                                         "Season Age Group" = FIELD("Season Age Group")));
@@ -97,7 +97,6 @@ table 5079354 "BET FN Stock Depr Div Prd"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" WHERE("No." = FIELD("No."),
                                                                                            Division = FIELD(Division),
                                                                                            "Season Age Group" = FIELD("Season Age Group")));
@@ -107,7 +106,6 @@ table 5079354 "BET FN Stock Depr Div Prd"
         }
         field(9; "Value after Depreciation"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("No."),
                                                                                           Division = FIELD(Division),
                                                                                           "Season Age Group" = FIELD("Season Age Group")));
@@ -117,7 +115,6 @@ table 5079354 "BET FN Stock Depr Div Prd"
         }
         field(10; "Depreciation Amount"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" WHERE("No." = FIELD("No."),
                                                                                      Division = FIELD(Division),
                                                                                      "Season Age Group" = FIELD("Season Age Group")));
@@ -127,7 +124,6 @@ table 5079354 "BET FN Stock Depr Div Prd"
         }
         field(11; Description; Text[30])
         {
-
             CalcFormula = Lookup("BET FN Division".Description WHERE(Code = FIELD(Division)));
             Caption = 'Description';
             Editable = false;
@@ -146,12 +142,10 @@ table 5079354 "BET FN Stock Depr Div Prd"
             Caption = 'Description Season';
             Editable = false;
         }
-        field(16; "Depreciation Type"; Option)
+        field(16; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
-            OptionCaption = 'Season,Age Group';
-            OptionMembers = Season,"Age Group";
         }
     }
 
@@ -177,7 +171,7 @@ table 5079354 "BET FN Stock Depr Div Prd"
     end;
 
     var
-        "Stocktaking%ItemCat/Season_GT": Record "BET FN Stock Depr Item Cat Prd";
+        BETFNStockDeprItemCatPrd: Record "BET FN Stock Depr Item Cat Prd";
         StocktakingAmortise_GT: Record "BET FN Stocktaking Depr";
         StocktakingInventory_GT: Record "BET FN Stocktaking Depr Invt";
 }

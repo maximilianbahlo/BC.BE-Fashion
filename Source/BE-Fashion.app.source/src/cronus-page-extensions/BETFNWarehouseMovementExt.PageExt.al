@@ -8,7 +8,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
     {
         addafter("No.")
         {
-            field("Location Code"; "Location Code")
+            field("Location Code"; Rec."Location Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Location Code.';
@@ -23,29 +23,29 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
 
         addafter("Sorting Method")
         {
-            field("Process Type"; "BET FN Process Type")
+            field("Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Process Type.';
                 Editable = false;
             }
-            field("Whse. Replenishment No."; "BET FN Warehouse Rplnsht No")
+            field("Whse. Replenishment No."; Rec."BET FN Warehouse Rplnsht No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whse. Replenishment No.';
                 Editable = false;
             }
-            field("Transport Medium"; "BET FN Transport Medium")
+            field("Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium.';
             }
-            field("Transport Medium Description"; "BET FN Transport Medium Desc")
+            field("Transport Medium Description"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium Description.';
             }
-            field("Whse. Status"; "BET FN Warehouse Status")
+            field("Whse. Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whse. Status.';
@@ -54,19 +54,19 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             {
                 Caption = 'User';
             }
-            field("Created Date"; "BET FN Created Date")
+            field("Created Date"; Rec."BET FN Created Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creation date.';
                 Importance = Additional;
             }
-            field("Created Time"; "BET FN Created Time")
+            field("Created Time"; Rec."BET FN Created Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Creation Time.';
                 Importance = Additional;
             }
-            field("Created by user"; "BET FN Created By User")
+            field("Created by user"; Rec."BET FN Created By User")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creating user.';
@@ -85,9 +85,9 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
 
     trigger OnAfterGetRecord()
     begin
-        ShowWhseMovRequests_G := (Type = Type::Movement) and ("BET FN Process Type" = "BET FN Process Type"::"Whse. Replenishment");
-        EditWhseMovRequests_G := ShowWhseMovRequests_G and ("BET FN Warehouse Rplnsht No" = '');
-        ShowWhsePickRequests_G := (Type = Type::Movement) and ("BET FN Process Type" = "BET FN Process Type"::Pick);
+        ShowWhseMovRequests_G := (Rec.Type = Rec.Type::Movement) and (Rec."BET FN Process Type" = Rec."BET FN Process Type"::"Whse. Replenishment");
+        EditWhseMovRequests_G := ShowWhseMovRequests_G and (Rec."BET FN Warehouse Rplnsht No" = '');
+        ShowWhsePickRequests_G := (Rec.Type = Rec.Type::Movement) and (Rec."BET FN Process Type" = Rec."BET FN Process Type"::Pick);
         CurrPage.Update(false);
     end;
 

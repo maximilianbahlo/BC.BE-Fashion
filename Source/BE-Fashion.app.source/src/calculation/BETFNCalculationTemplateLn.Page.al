@@ -18,28 +18,28 @@ page 5138677 "BET FN Calculation Template Ln"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Row No."; "Row No.")
+                field("Row No."; Rec."Row No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Row No.';
                     Style = Strong;
                     StyleExpr = "Row No.Emphasize";
                 }
-                field("Row Description"; "Row Description")
+                field("Row Description"; Rec."Row Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Row Description.';
                     Style = Strong;
                     StyleExpr = "Row DescriptionEmphasize";
                 }
-                field(Totaling; Totaling)
+                field(Totaling; Rec.Totaling)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Totaling.';
                     Style = Strong;
                     StyleExpr = TotalingEmphasize;
                 }
-                field("Template Amount 1"; "Template Amount 1")
+                field("Template Amount 1"; Rec."Template Amount 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Template Amount 1.';
@@ -49,7 +49,7 @@ page 5138677 "BET FN Calculation Template Ln"
                     Style = Attention;
                     StyleExpr = "Template Amount 1Attention";
                 }
-                field("Template Amount 2"; "Template Amount 2")
+                field("Template Amount 2"; Rec."Template Amount 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Template Amount 2.';
@@ -59,7 +59,7 @@ page 5138677 "BET FN Calculation Template Ln"
                     Style = Attention;
                     StyleExpr = "Template Amount 2Attention";
                 }
-                field("Template Amount 3"; "Template Amount 3")
+                field("Template Amount 3"; Rec."Template Amount 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Template Amount 3.';
@@ -69,7 +69,7 @@ page 5138677 "BET FN Calculation Template Ln"
                     Style = Attention;
                     StyleExpr = "Template Amount 3Attention";
                 }
-                field("Template Amount 4"; "Template Amount 4")
+                field("Template Amount 4"; Rec."Template Amount 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Template Amount 4.';
@@ -78,7 +78,7 @@ page 5138677 "BET FN Calculation Template Ln"
                     StyleExpr = "Template Amount 4Attention";
                     Visible = false;
                 }
-                field("Template Amount 5"; "Template Amount 5")
+                field("Template Amount 5"; Rec."Template Amount 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Template Amount 5.';
@@ -87,14 +87,14 @@ page 5138677 "BET FN Calculation Template Ln"
                     StyleExpr = "Template Amount 5Attention";
                     Visible = false;
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Style = Strong;
                     StyleExpr = "Line TypeEmphasize";
                 }
-                field("Amount / %"; "Amount / %")
+                field("Amount / %"; Rec."Amount / %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount / %.';
@@ -103,56 +103,56 @@ page 5138677 "BET FN Calculation Template Ln"
                     Style = Strong;
                     StyleExpr = "Amount / %Emphasize";
                 }
-                field(Currency; Currency)
+                field(Currency; Rec.Currency)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency.';
                     Editable = CurrencyEditable;
                 }
-                field("Currency Factor"; "Currency Factor")
+                field("Currency Factor"; Rec."Currency Factor")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Factor.';
                     BlankZero = true;
                     Editable = "Currency FactorEditable";
                 }
-                field("Target Value"; "Target Value")
+                field("Target Value"; Rec."Target Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Target Value.';
                 }
-                field(Comment; Comment)
+                field(Comment; Rec.Comment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comment.';
                     MultiLine = true;
                 }
-                field("Sales Type"; "Sales Type")
+                field("Sales Type"; Rec."Sales Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Type.';
                 }
-                field("Sales Code"; "Sales Code")
+                field("Sales Code"; Rec."Sales Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Code.';
                 }
-                field("For Calc.List is Purch Price"; "For Calc.List is Purch Price")
+                field("For Calc.List is Purch Price"; Rec."For Calc.List is Purch Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the For Calc.List is Purch Price.';
                 }
-                field("For Calc.List is Sales Price"; "For Calc.List is Sales Price")
+                field("For Calc.List is Sales Price"; Rec."For Calc.List is Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the For Calc.List is Sales Price.';
                 }
-                field("For Calc.List is GrSales Price"; "For Calc.List is GrSales Price")
+                field("For Calc.List is GrSales Price"; Rec."For Calc.List is GrSales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the For Calc.List is GrSales Price.';
                 }
-                field("For Calc.List is Margin"; "For Calc.List is Margin")
+                field("For Calc.List is Margin"; Rec."For Calc.List is Margin")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the For Calc.List is Margin.';
@@ -167,8 +167,8 @@ page 5138677 "BET FN Calculation Template Ln"
 
     trigger OnAfterGetRecord()
     begin
-        if "Line Type" in ["Line Type"::"Manual Amount",
-          "Line Type"::"Manual %"] then begin
+        if Rec."Line Type" in [Rec."Line Type"::"Manual Amount",
+          Rec."Line Type"::"Manual %"] then begin
             "Template Amount 1Editable" := true;
             "Template Amount 2Editable" := true;
             "Template Amount 3Editable" := true;
@@ -182,13 +182,13 @@ page 5138677 "BET FN Calculation Template Ln"
             "Template Amount 5Editable" := false;
         end;
 
-        if ("Line Type" = "Line Type"::"Surcharge Amount") or
-          ("Line Type" = "Line Type"::"Surcharge %") then
+        if (Rec."Line Type" = Rec."Line Type"::"Surcharge Amount") or
+          (Rec."Line Type" = Rec."Line Type"::"Surcharge %") then
             "Amount / %Editable" := true
         else
             "Amount / %Editable" := false;
 
-        if "Line Type" <> "Line Type"::"Surcharge Amount" then begin
+        if Rec."Line Type" <> Rec."Line Type"::"Surcharge Amount" then begin
             CurrencyEditable := false;
             "Currency FactorEditable" := false;
         end else begin
@@ -275,7 +275,7 @@ page 5138677 "BET FN Calculation Template Ln"
     var
         CalcTemplateHeader_LT: Record "BET FN Calculation Tmplt Hdr";
     begin
-        if CalcTemplateHeader_LT.Get(Code) then begin
+        if CalcTemplateHeader_LT.Get(Rec.Code) then begin
             if CalcTemplateHeader_LT."Description Calculation 1" = '' then
                 CalculationCaption[1] := '12,1. ' + CompareOptionLbl
             else
@@ -305,17 +305,17 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure RowNoOnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Result Amount", "Line Type"::"Result %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Result Amount", Rec."Line Type"::"Result %"] then
             "Row No.Emphasize" := true
         else
             "Row No.Emphasize" := false;
 
-        case "Line Type" of
-            "Line Type"::"Manual Amount":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manual Amount":
                 "Row No.Attention" := true;
-            "Line Type"::"Manual %":
+            Rec."Line Type"::"Manual %":
                 "Row No.Attention" := true;
-            "Line Type"::"Base Value":
+            Rec."Line Type"::"Base Value":
                 ;
             else
                 "Row No.Attention" := false;
@@ -324,17 +324,17 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure RowDescriptionOnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Result Amount", "Line Type"::"Result %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Result Amount", Rec."Line Type"::"Result %"] then
             "Row DescriptionEmphasize" := true
         else
             "Row DescriptionEmphasize" := false;
 
-        case "Line Type" of
-            "Line Type"::"Manual Amount":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manual Amount":
                 "Row DescriptionAttention" := true;
-            "Line Type"::"Manual %":
+            Rec."Line Type"::"Manual %":
                 "Row DescriptionAttention" := true;
-            "Line Type"::"Base Value":
+            Rec."Line Type"::"Base Value":
                 ;
             else
                 "Row DescriptionAttention" := false;
@@ -343,13 +343,13 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure TotalingOnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Result Amount", "Line Type"::"Result %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Result Amount", Rec."Line Type"::"Result %"] then
             TotalingEmphasize := true
         else
             TotalingEmphasize := false;
 
-        if "Line Type" in ["Line Type"::"Manual Amount",
-          "Line Type"::"Manual %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Manual Amount",
+          Rec."Line Type"::"Manual %"] then
             TotalingAttention := true
         else
             TotalingAttention := false;
@@ -357,12 +357,12 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure TemplateAmount1OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manual Amount":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manual Amount":
                 "Template Amount 1Attention" := true;
-            "Line Type"::"Manual %":
+            Rec."Line Type"::"Manual %":
                 "Template Amount 1Attention" := true;
-            "Line Type"::"Base Value":
+            Rec."Line Type"::"Base Value":
                 ;
             else
                 "Template Amount 1Attention" := false;
@@ -371,12 +371,12 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure TemplateAmount2OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manual Amount":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manual Amount":
                 "Template Amount 2Attention" := true;
-            "Line Type"::"Manual %":
+            Rec."Line Type"::"Manual %":
                 "Template Amount 2Attention" := true;
-            "Line Type"::"Base Value":
+            Rec."Line Type"::"Base Value":
                 ;
             else
                 "Template Amount 2Attention" := false;
@@ -385,12 +385,12 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure TemplateAmount3OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manual Amount":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manual Amount":
                 "Template Amount 3Attention" := true;
-            "Line Type"::"Manual %":
+            Rec."Line Type"::"Manual %":
                 "Template Amount 3Attention" := true;
-            "Line Type"::"Base Value":
+            Rec."Line Type"::"Base Value":
                 ;
             else
                 "Template Amount 3Attention" := false;
@@ -399,12 +399,12 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure TemplateAmount4OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manual Amount":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manual Amount":
                 "Template Amount 4Attention" := true;
-            "Line Type"::"Manual %":
+            Rec."Line Type"::"Manual %":
                 "Template Amount 4Attention" := true;
-            "Line Type"::"Base Value":
+            Rec."Line Type"::"Base Value":
                 ;
             else
                 "Template Amount 4Attention" := false;
@@ -413,12 +413,12 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure TemplateAmount5OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manual Amount":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manual Amount":
                 "Template Amount 5Attention" := true;
-            "Line Type"::"Manual %":
+            Rec."Line Type"::"Manual %":
                 "Template Amount 5Attention" := true;
-            "Line Type"::"Base Value":
+            Rec."Line Type"::"Base Value":
                 ;
             else
                 "Template Amount 5Attention" := false;
@@ -427,17 +427,17 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure LineTypeOnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Result Amount", "Line Type"::"Result %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Result Amount", Rec."Line Type"::"Result %"] then
             "Line TypeEmphasize" := true
         else
             "Line TypeEmphasize" := false;
 
-        case "Line Type" of
-            "Line Type"::"Manual Amount":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manual Amount":
                 "Line TypeAttention" := true;
-            "Line Type"::"Manual %":
+            Rec."Line Type"::"Manual %":
                 "Line TypeAttention" := true;
-            "Line Type"::"Base Value":
+            Rec."Line Type"::"Base Value":
                 ;
             else
                 "Line TypeAttention" := false;
@@ -446,17 +446,17 @@ page 5138677 "BET FN Calculation Template Ln"
 
     local procedure Amount37OnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Result Amount", "Line Type"::"Result %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Result Amount", Rec."Line Type"::"Result %"] then
             "Amount / %Emphasize" := true
         else
             "Amount / %Emphasize" := false;
 
-        case "Line Type" of
-            "Line Type"::"Manual Amount":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manual Amount":
                 "Amount / %Attention" := true;
-            "Line Type"::"Manual %":
+            Rec."Line Type"::"Manual %":
                 "Amount / %Attention" := true;
-            "Line Type"::"Base Value":
+            Rec."Line Type"::"Base Value":
                 ;
             else
                 "Amount / %Attention" := false;

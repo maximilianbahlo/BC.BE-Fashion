@@ -19,102 +19,102 @@ page 5079396 "BET FN Calculation Rgltn Lt"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Calculation Code"; "Calculation Code")
+                field("Calculation Code"; Rec."Calculation Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Calculation Type"; "Calculation Type")
+                field("Calculation Type"; Rec."Calculation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Type.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                 }
-                field("Creating Date"; "Creating Date")
+                field("Creating Date"; Rec."Creating Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creating Date.';
                 }
-                field("Currency Exchange Rate"; "Currency Exchange Rate")
+                field("Currency Exchange Rate"; Rec."Currency Exchange Rate")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Exchange Rate.';
                 }
-                field("Trader %"; "Trader %")
+                field("Trader %"; Rec."Trader %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Trader %.';
                 }
-                field("Insurance %"; "Insurance %")
+                field("Insurance %"; Rec."Insurance %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Insurance %.';
                 }
-                field("Foreign Transport %"; "Foreign Transport %")
+                field("Foreign Transport %"; Rec."Foreign Transport %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Foreign Transport %.';
                 }
-                field("Duty %"; "Duty %")
+                field("Duty %"; Rec."Duty %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Duty %.';
                 }
-                field("Quota (LCY)"; "Quota (LCY)")
+                field("Quota (LCY)"; Rec."Quota (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quota (LCY).';
                 }
-                field("National Transport %"; "National Transport %")
+                field("National Transport %"; Rec."National Transport %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the National Transport %.';
                 }
-                field("Finishing (LCY)"; "Finishing (LCY)")
+                field("Finishing (LCY)"; Rec."Finishing (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Finishing (LCY).';
                 }
-                field("Other Costs %"; "Other Costs %")
+                field("Other Costs %"; Rec."Other Costs %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Other Costs %.';
                 }
-                field("Other Costs Description"; "Other Costs Description")
+                field("Other Costs Description"; Rec."Other Costs Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Other Costs Description.';
                 }
-                field("Plan Profit Wholesalel %"; "Plan Profit Wholesalel %")
+                field("Plan Profit Wholesalel %"; Rec."Plan Profit Wholesalel %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Profit Wholesalel %.';
                 }
-                field("Plan Surcharge Retail %"; "Plan Surcharge Retail %")
+                field("Plan Surcharge Retail %"; Rec."Plan Surcharge Retail %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Surcharge Retail %.';
                 }
-                field("Plan Profit Tetail DIS %>"; "Plan Profit Tetail DIS %>")
+                field("Plan Profit Tetail DIS %>"; Rec."Plan Profit Tetail DIS %>")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Profit Tetail DIS %>.';
                 }
-                field("Plan Surcharge Retail DIS %"; "Plan Surcharge Retail DIS %")
+                field("Plan Surcharge Retail DIS %"; Rec."Plan Surcharge Retail DIS %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Surcharge Retail DIS %.';
                 }
-                field("Control Profit DIS %"; "Control Profit DIS %")
+                field("Control Profit DIS %"; Rec."Control Profit DIS %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Control Profit DIS %.';

@@ -21,6 +21,28 @@ function AddEvents(eventArray) {
 }
 
 /**
+ * Adds a new eventSource to the calendar.
+ * 
+ * https://fullcalendar.io/docs/event-source-object
+ * @param {object} eventSource The eventSource to add to the calendar.
+ */
+function AddEventSource(eventSource) {
+    calendar.addEventSource(eventSource);
+}
+
+/**
+ * Adds new eventSources to the calendar.
+ * 
+ * https://fullcalendar.io/docs/event-source-object
+ * @param {array} eventSources The eventSources to add to the calendar.
+ */
+function AddEventSources(eventSources) {
+    for (let i = 0; i < eventSources.length; i++) {
+        calendar.addEventSource(eventSources[i]);
+    }
+}
+
+/**
  * Allows programmatic rendering of a new resource on the calendar after the initial set of resources has already been displayed.
  * 
  * https://fullcalendar.io/docs/addResource
@@ -115,6 +137,7 @@ function Create() {
 
     let calendarEl = document.createElement("div");
     calendarEl.id = "calendar";
+    calendarEl.setAttribute("style", "height:100%;");
     controlAddIn.appendChild(calendarEl);
 
     calendar = new FullCalendar.Calendar(calendarEl, {
@@ -205,6 +228,22 @@ function Create() {
         initialView: "dayGridMonth",
         locale: "de",
         navLinks: true,
+        resourceAdd: function(info) {
+            console.log("resourceAdd", info);
+            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnResourceAdd", [info]);
+        },
+        resourceChange: function(info) {
+            console.log("resourceChange", info);
+            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnResourceChange", [info]);
+        },
+        resourceRemove: function(info) {
+            console.log("resourceRemove", info);
+            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnResourceRemove", [info]);
+        },
+        resourcesSet: function(info) {
+            console.log("resourcesSet", info);
+            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnResourcesSet", [info]);
+        },
         schedulerLicenseKey: '0004669178-fcs-1611742981',
         windowResize: function(info) {
             console.log('The calendar has adjusted to a window resize. Current view: ' + info.view.type);

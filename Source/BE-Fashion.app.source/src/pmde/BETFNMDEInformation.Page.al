@@ -24,6 +24,7 @@ page 5407680 "BET FN MDE Information"
                         Caption = 'SKU';
                         Tooltip = 'SKU';
                         RunObject = Page "BET FN MDE SKU Information";
+                        Image = TileCyan;
                     }
                     action(Bin)
                     {
@@ -31,6 +32,7 @@ page 5407680 "BET FN MDE Information"
                         Caption = 'Bin';
                         Tooltip = 'Bin';
                         RunObject = Page "BET FN MDE Bin Information";
+                        Image = TileTeal;
                     }
                     action("Pickung Carriages")
                     {
@@ -38,6 +40,7 @@ page 5407680 "BET FN MDE Information"
                         Caption = 'Pickung Carriages';
                         Tooltip = 'Pickung Carriages';
                         RunObject = Page "BET FN MDE Picking Carrg Info";
+                        Image = TileRed;
                     }
                     action("Whs.Ship / Pick Statitic")
                     {
@@ -45,6 +48,7 @@ page 5407680 "BET FN MDE Information"
                         Caption = 'Whs.Ship / Pick Statitic';
                         Tooltip = 'Whs.Ship / Pick Statitic';
                         RunObject = Page "BET FN MDE Picking Stats Info";
+                        Image = TileOrange;
                     }
                     action("Paket Info")
                     {
@@ -52,18 +56,20 @@ page 5407680 "BET FN MDE Information"
                         Caption = 'Paket Info';
                         Tooltip = 'Paket Info';
                         RunObject = Page "BET FN MDE Package Information";
+                        Image = TileGreen;
                     }
                     action(Anmeldung)
                     {
                         ApplicationArea = All;
                         Caption = 'Anmeldung';
                         Tooltip = 'Anmeldung';
+                        Image = TileLemon;
 
                         trigger OnAction()
                         var
                             MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
                         begin
-                            MDEGeneralMgt_LC.ShowSessionInformation;
+                            MDEGeneralMgt_LC.ShowSessionInformation();
                         end;
                     }
                 }
@@ -77,9 +83,9 @@ page 5407680 "BET FN MDE Information"
 
     trigger OnOpenPage()
     var
-        Text001_L: Label 'Information';
+        InformationLbl: Label 'Information';
     begin
-        DataCaptionExpr_G := Text001_L;
+        DataCaptionExpr_G := InformationLbl;
     end;
 
     var

@@ -8,32 +8,32 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
     {
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("Statistic Colour Code"; "BET FN Statistic Colour Code")
+            field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Statistic Colour Code.';
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -42,17 +42,17 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
 
         addafter("Reason Code")
         {
-            field("Gross Sales Price (LCY)"; "BET FN Gross Sales Price LCY")
+            field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Gross Sales Price (LCY).';
             }
-            field("Realized Gross Sales Price (L."; "BET FN Real Gs Sales Pr LCY")
+            field("Realized Gross Sales Price (L."; Rec."BET FN Real Gs Sales Pr LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Realized Gross Sales Price (LCY).';
             }
-            field("Valuation Price"; "BET FN Valuation Price")
+            field("Valuation Price"; Rec."BET FN Valuation Price")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Valuation Price.';
@@ -163,8 +163,8 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                         LastScanColourText_G := ColoursAssigned_LT."Colour Description";
 
                         ItemJournalLine_LT.Reset();
-                        ItemJournalLine_LT.SetRange("Journal Template Name", "Journal Template Name");
-                        ItemJournalLine_LT.SetRange("Journal Batch Name", "Journal Batch Name");
+                        ItemJournalLine_LT.SetRange("Journal Template Name", Rec."Journal Template Name");
+                        ItemJournalLine_LT.SetRange("Journal Batch Name", Rec."Journal Batch Name");
                         ItemJournalLine_LT.SetRange("Document No.", DocumentNo_G);
                         ItemJournalLine_LT.SetRange("Location Code", LocationCode_G);
                         ItemJournalLine_LT.SetRange("Posting Date", PostingDate_G);

@@ -15,31 +15,31 @@ page 5138655 "BET FN Scenario Dimension"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Scenario Code"; "Scenario Code")
+                field("Scenario Code"; Rec."Scenario Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Scenario Code.';
                     Visible = false;
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                     Editable = CodeEditable;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
-                field("Table No."; "Table No.")
+                field("Table No."; Rec."Table No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Table No.';
                     Editable = false;
                 }
-                field(Lines; Lines)
+                field(Lines; Rec.Lines)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lines.';
@@ -72,7 +72,7 @@ page 5138655 "BET FN Scenario Dimension"
     local procedure DoOnAfterGetCurrRecord()
     begin
         xRec := Rec;
-        CodeEditable := not Dateline;
+        CodeEditable := not Rec.Dateline;
     end;
 
     var

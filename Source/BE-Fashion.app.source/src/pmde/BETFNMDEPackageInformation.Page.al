@@ -18,35 +18,46 @@ page 5407723 "BET FN MDE Package Information"
             {
                 ApplicationArea = All;
             }
-            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
-            // {
+            usercontrol(Button; "BET FN Button")
+            {
+                ApplicationArea = All;
 
-            //     trigger ControlAddInReady()
-            //     begin
-            //         InitXpansionMDE;
-            //     end;
+                trigger OnReady()
+                begin
+                    InitializeButton();
+                end;
 
-            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-            //     begin
-            //         HandleXpansionMDE(nodeID, eventName, value);
-            //     end;
+                trigger OnValidate()
+                begin
+                    ValidateButton();
+                end;
+            }
+            usercontrol(ScanField; "BET FN ScanField")
+            {
+                ApplicationArea = All;
 
-            //     trigger CloseRequested()
-            //     begin
-            //     end;
-            // }
+                trigger OnReady()
+                begin
+                    InitializeScanField();
+                end;
+
+                trigger OnValidate(Value: Text)
+                begin
+                    ValidateScanField(Value);
+                end;
+            }
             group(Control5079201)
             {
                 ShowCaption = false;
             }
-            field("PackageHeader_GT.""No."""; PackageHeader_GT."No.")
+            field(PackageNo; PackageHeader_GT."No.")
             {
                 Tooltip = 'Specifies the value of the Package No. field.';
                 ApplicationArea = All;
                 Caption = 'Package No.';
                 Editable = false;
             }
-            field("WarehouseShipmentHeader_GT.""No."""; WarehouseShipmentHeader_GT."No.")
+            field(WhseShipmentNo; WarehouseShipmentHeader_GT."No.")
             {
                 Tooltip = 'Specifies the value of the Warehouse Shipment No. field.';
                 ApplicationArea = All;
@@ -79,14 +90,14 @@ page 5407723 "BET FN MDE Package Information"
                 Caption = 'Package Count';
                 Editable = false;
             }
-            field("WarehouseShipmentHeader_GT.""Shipping Agent Code"" + '  ' + WarehouseShipmentHeader_GT.""Shipping Agent Name"""; WarehouseShipmentHeader_GT."Shipping Agent Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipping Agent Name")
+            field(ShipmentAgent; WarehouseShipmentHeader_GT."Shipping Agent Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipping Agent Name")
             {
                 Tooltip = 'Specifies the value of the Shipping Agent field.';
                 ApplicationArea = All;
                 Caption = 'Shipment Agent';
                 Editable = false;
             }
-            field(GetTextQtyRemOfTotal2; GetTextQtyRemOfTotal)
+            field(GetTextQtyRemOfTotal2; GetTextQtyRemOfTotal())
             {
                 Tooltip = 'Specifies the value of the Qty. packed / Total Qty field.';
                 ApplicationArea = All;
@@ -112,8 +123,8 @@ page 5407723 "BET FN MDE Package Information"
 
                 trigger OnAction()
                 var
-                    MDEPackages_LP: Page "BET FN MDE Packages";
                     PackageHeader_LT: Record "BET FN Package Header";
+                    MDEPackages_LP: Page "BET FN MDE Packages";
                 begin
                     MDEPickWhseMgt_GC.ShowPackages(WarehouseShipmentHeader_GT."No.", '');
                 end;
@@ -145,72 +156,56 @@ page 5407723 "BET FN MDE Package Information"
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
-        XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox;
-        NodeID_G: Option GuidingButtonID,ResetButtonID,PutBoxID;
         DeactivateScan_G: Boolean;
         LocationCode_G: Code[10];
-        ValueIsNotValidErr: Label '%1 %2 is not valid.';
-        BinContentLbl: Label 'Bin';
         PackageCount_G: Integer;
         QtyTotalPacked_G: Decimal;
         QtyTotal_G: Decimal;
-        TwoPlaceHolderLbl: Label '%1 / %2';
+        ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1 %2';
+        BinContentLbl: Label 'Bin';
+        TwoPlaceHolderLbl: Label '%1 / %2', Comment = '%1 %2';
 
-    local procedure CheckWhseEmployee()
-    var
-        Text001_L: Label 'One default location have to be assigned to user %1.';
-        Text002_L: Label 'Location %1, User %2 are no employees assigned.';
+    local procedure InitializeButton()
     begin
+        CurrPage.Button.Create();
+        CurrPage.Button.Text('Paket');
+        CurrPage.Button.Width('100%');
+        // Format(NodeID_G::GuidingButtonID)
     end;
 
-    local procedure InitXpansionMDE()
+    local procedure ValidateButton()
     begin
-        // CurrPage.Xpansion.AddElement(
-        //   Format(XpansionElements_G::PushButton),
-        //   Format(NodeID_G::GuidingButtonID),
-        //   '', // Parent
-        //   'value:' + 'Paket' + ',width:100%');
+        MDEGeneralMgt_GC.LookUpPackage(PackageHeader_GT, '');
 
-        // CurrPage.Xpansion.AddElement(
-        //   Format(XpansionElements_G::PutBox),
-        //   Format(NodeID_G::PutBoxID),
-        //   '', // Parent
-        //   'value:,title:' + MDEInformationMgt_GC.GetMDEScanTitle + ',icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true0');
+        UpdateValues();
+        ClearPutBox();
     end;
 
-    local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
-    var
-        HasError_L: Boolean;
+    local procedure InitializeScanField()
     begin
-        //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
-        if EventName_P = 'init' then
-            exit;
+        CurrPage.ScanField.Create();
+        CurrPage.ScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
+        // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true
+    end;
 
-        case NodeID_P of
-            Format(NodeID_G::GuidingButtonID):
-                NodeID_G := NodeID_G::GuidingButtonID;
-            Format(NodeID_G::ResetButtonID):
-                NodeID_G := NodeID_G::ResetButtonID;
-            Format(NodeID_G::PutBoxID):
-                NodeID_G := NodeID_G::PutBoxID;
+    local procedure ValidateScanField(Value: Text)
+    begin
+        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+            if Value <> '' then begin
+                if not MDEGeneralMgt_GC.LookUpPackage(PackageHeader_GT, Value) then
+                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value));
+            end;
+        end else begin
+            PlaySound(Enum::"BET FN BET FN AudioType"::Error, '');
         end;
 
-        case NodeID_G of
-            NodeID_G::GuidingButtonID:
-                StartNodeGuidingButtonID(Value_P);
-            NodeID_G::PutBoxID:
-                StartNodePutBoxID(EventName_P, Value_P, HasError_L);
-        end;
-        UpdateValues;
+        UpdateValues();
         ClearPutBox();
     end;
 
     local procedure ClearPutBox()
     begin
-        // CurrPage.Xpansion.UpdateElement(
-        //      Format(NodeID_G::PutBoxID),
-        //      'init',
-        //      'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
@@ -241,38 +236,6 @@ page 5407723 "BET FN MDE Package Information"
         // end;
     end;
 
-    local procedure "###Node###"()
-    begin
-    end;
-
-    local procedure StartNodeGuidingButtonID(Value_P: Text)
-    begin
-        Clear(Value_P);
-        MDEGeneralMgt_GC.LookUpPackage(PackageHeader_GT, Value_P);
-    end;
-
-    local procedure StartNodePutBoxID(EventName_P: Text; Value_P: Text; var HasError_P: Boolean)
-    begin
-        if (not DeactivateScan_G) and (EventName_P in ['change', 'keypress']) then begin
-            if Value_P <> '' then begin
-                if not MDEGeneralMgt_GC.LookUpPackage(PackageHeader_GT, Value_P) then
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value_P));
-            end;
-        end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, '');
-        end;
-    end;
-
-    local procedure StartNodeToggleSwitch(Value_P: Text)
-    begin
-    end;
-
-    local procedure StartNodeQuantityField(Value_P: Text)
-    var
-        DecimalBuffer_L: Decimal;
-    begin
-    end;
-
     local procedure UpdateValues()
     begin
         if PackageHeader_GT."No." = '' then begin
@@ -289,7 +252,7 @@ page 5407723 "BET FN MDE Package Information"
             Customer_GT.Get(WarehouseShipmentHeader_GT."BET FN Destination No");
 
         PackageHeader_GT.CalcFields(Quantity);
-        CalcValues;
+        CalcValues();
     end;
 
     local procedure GetTextQtyRemOfTotal(): Text

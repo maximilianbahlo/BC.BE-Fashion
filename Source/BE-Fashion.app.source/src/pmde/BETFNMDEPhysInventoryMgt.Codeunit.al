@@ -42,7 +42,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     var
         Bin_LT: Record Bin;
         WarehouseEntry_LT: Record "Warehouse Entry";
-        BinNotExistingTxt: Label 'Bin %1 does not exist in location %2.', Comment = '%1';
+        BinNotExistingTxt: Label 'Bin %1 does not exist in location %2.', Comment = '%1 %2';
     begin
         MDEProcess_PT.TestField("Location Code");
         if Bin_LT.Get(MDEProcess_PT."Location Code", Value_P) then begin
@@ -68,7 +68,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Location_LT: Record Location;
         WarehouseEmployee_LT: Record "Warehouse Employee";
         LocNotExistingTxt: Label 'Location %1 doesn''t exists.', Comment = '%1';
-        LocNotConfiguredTxt: Label 'Location %1 for %2 %3 not setup.', Comment = '%1';
+        LocNotConfiguredTxt: Label 'Location %1 for %2 %3 not setup.', Comment = '%1 %2 %3';
     begin
         if not Location_LT.Get(Value_P) then begin
             ErrorMessage_P := StrSubstNo(LocNotExistingTxt, Value_P);
@@ -89,7 +89,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     procedure PhysInvOrderCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
-        PhysInvNotFoundTxt: Label '%1 (%2) was not found.', Comment = '%1';
+        PhysInvNotFoundTxt: Label '%1 (%2) was not found.', Comment = '%1 %2';
     begin
         if not PhysInvtOrderHeader_LT.Get(Value_P) then begin
             ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtOrderHeader_LT.TableCaption, Value_P);
@@ -105,7 +105,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     procedure PhysInvRecordingCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         PhysInvtRecordHeader_LT: Record "Phys. Invt. Record Header";
-        PhysInvNotFoundTxt: Label '%1 (%2) was not found.', Comment = '%1';
+        PhysInvNotFoundTxt: Label '%1 (%2) was not found.', Comment = '%1 %2';
     begin
         if not PhysInvtRecordHeader_LT.Get(MDEProcess_PT."Phys. Inventory Order No.", Value_P) then begin
             ErrorMessage_P := StrSubstNo(PhysInvNotFoundTxt, PhysInvtRecordHeader_LT.TableCaption, Value_P);
@@ -129,7 +129,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
         //WarehouseEmployee_LT.SETRANGE(Default,TRUE);
-        if WarehouseEmployee_LT.FindFirst then begin
+        if WarehouseEmployee_LT.FindFirst() then begin
             if WarehouseEmployee_LT.Count = 1 then begin
                 if Location_LT.Get(WarehouseEmployee_LT."Location Code") then
                     if (Location_LT."Bin Mandatory" and BinMandantory_P) or ((not Location_LT."Bin Mandatory") and (not BinMandantory_P)) then
@@ -143,7 +143,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     var
         Bin_LT: Record Bin;
         BinContent_LT: Record "Bin Content";
-        InventoryBuffer_LTT: Record "Inventory Buffer" temporary;
+        TempInventoryBuffer_LTT: Record "Inventory Buffer" temporary;
         Item_LT: Record Item;
         Location_LT: Record Location;
         GetBinContentsForPhysInventory_LQ: Query "BET FN GetBinCtntForPhysInvt";
@@ -156,25 +156,25 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess_PT.TestField("Location Code");
         MDEProcess_PT.TestField("Bin Code");
 
-        InventoryBuffer_LTT.Reset();
-        InventoryBuffer_LTT.DeleteAll();
+        TempInventoryBuffer_LTT.Reset();
+        TempInventoryBuffer_LTT.DeleteAll();
         MDEProcess2_PT.Reset();
-        if MDEProcess2_PT.FindSet then begin
+        if MDEProcess2_PT.FindSet() then begin
             repeat
-                if not InventoryBuffer_LTT.Get(MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", 0, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code", MDEProcess2_PT."Lot No.", MDEProcess2_PT."Serial No.")
+                if not TempInventoryBuffer_LTT.Get(MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", 0, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code", MDEProcess2_PT."Lot No.", MDEProcess2_PT."Serial No.")
                 then begin
-                    InventoryBuffer_LTT.Init();
-                    InventoryBuffer_LTT."Item No." := MDEProcess2_PT."Item No.";
-                    InventoryBuffer_LTT."Variant Code" := MDEProcess2_PT."Variant Code";
-                    InventoryBuffer_LTT."Location Code" := MDEProcess_PT."Location Code";
-                    InventoryBuffer_LTT."Bin Code" := MDEProcess_PT."Bin Code";
-                    InventoryBuffer_LTT."Lot No." := MDEProcess2_PT."Lot No.";
-                    InventoryBuffer_LTT."Serial No." := MDEProcess2_PT."Serial No.";
-                    InventoryBuffer_LTT.Insert();
+                    TempInventoryBuffer_LTT.Init();
+                    TempInventoryBuffer_LTT."Item No." := MDEProcess2_PT."Item No.";
+                    TempInventoryBuffer_LTT."Variant Code" := MDEProcess2_PT."Variant Code";
+                    TempInventoryBuffer_LTT."Location Code" := MDEProcess_PT."Location Code";
+                    TempInventoryBuffer_LTT."Bin Code" := MDEProcess_PT."Bin Code";
+                    TempInventoryBuffer_LTT."Lot No." := MDEProcess2_PT."Lot No.";
+                    TempInventoryBuffer_LTT."Serial No." := MDEProcess2_PT."Serial No.";
+                    TempInventoryBuffer_LTT.Insert();
                 end;
 
-                InventoryBuffer_LTT.Quantity += MDEProcess2_PT.Quantity;
-                InventoryBuffer_LTT.Modify();
+                TempInventoryBuffer_LTT.Quantity += MDEProcess2_PT.Quantity;
+                TempInventoryBuffer_LTT.Modify();
             until MDEProcess2_PT.Next() = 0;
         end;
 
@@ -184,23 +184,23 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         GetBinContentsForPhysInventory_LQ.SetRange(Bin_Code, MDEProcess_PT."Bin Code");
         GetBinContentsForPhysInventory_LQ.SetRange(Open_Filter, true);
         GetBinContentsForPhysInventory_LQ.Open();
-        while GetBinContentsForPhysInventory_LQ.Read do begin
-            if not InventoryBuffer_LTT.Get(GetBinContentsForPhysInventory_LQ.Item_No, GetBinContentsForPhysInventory_LQ.Variant_Code, 0, GetBinContentsForPhysInventory_LQ.Location_Code, GetBinContentsForPhysInventory_LQ.Bin_Code,
+        while GetBinContentsForPhysInventory_LQ.Read() do begin
+            if not TempInventoryBuffer_LTT.Get(GetBinContentsForPhysInventory_LQ.Item_No, GetBinContentsForPhysInventory_LQ.Variant_Code, 0, GetBinContentsForPhysInventory_LQ.Location_Code, GetBinContentsForPhysInventory_LQ.Bin_Code,
                                            GetBinContentsForPhysInventory_LQ.Lot_No, GetBinContentsForPhysInventory_LQ.Serial_No)
             then begin
-                InventoryBuffer_LTT.Init();
-                InventoryBuffer_LTT."Item No." := GetBinContentsForPhysInventory_LQ.Item_No;
-                InventoryBuffer_LTT."Variant Code" := GetBinContentsForPhysInventory_LQ.Variant_Code;
-                InventoryBuffer_LTT."Location Code" := GetBinContentsForPhysInventory_LQ.Location_Code;
-                InventoryBuffer_LTT."Bin Code" := GetBinContentsForPhysInventory_LQ.Bin_Code;
-                InventoryBuffer_LTT."Lot No." := GetBinContentsForPhysInventory_LQ.Lot_No;
-                InventoryBuffer_LTT."Serial No." := GetBinContentsForPhysInventory_LQ.Serial_No;
-                InventoryBuffer_LTT.Quantity := 0;
-                InventoryBuffer_LTT.Insert();
+                TempInventoryBuffer_LTT.Init();
+                TempInventoryBuffer_LTT."Item No." := GetBinContentsForPhysInventory_LQ.Item_No;
+                TempInventoryBuffer_LTT."Variant Code" := GetBinContentsForPhysInventory_LQ.Variant_Code;
+                TempInventoryBuffer_LTT."Location Code" := GetBinContentsForPhysInventory_LQ.Location_Code;
+                TempInventoryBuffer_LTT."Bin Code" := GetBinContentsForPhysInventory_LQ.Bin_Code;
+                TempInventoryBuffer_LTT."Lot No." := GetBinContentsForPhysInventory_LQ.Lot_No;
+                TempInventoryBuffer_LTT."Serial No." := GetBinContentsForPhysInventory_LQ.Serial_No;
+                TempInventoryBuffer_LTT.Quantity := 0;
+                TempInventoryBuffer_LTT.Insert();
                 ItemMissed_L := true;
             end;
         end;
-        GetBinContentsForPhysInventory_LQ.Close;
+        GetBinContentsForPhysInventory_LQ.Close();
 
         // Wenn keine einzige Variante eines erwarteten Artikels gescannt wurde, dann nachfragen
         if ItemMissed_L then
@@ -208,18 +208,18 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
                 exit(false);
 
         // Registrieren
-        InventoryBuffer_LTT.Reset();
-        if InventoryBuffer_LTT.FindSet then begin
+        TempInventoryBuffer_LTT.Reset();
+        if TempInventoryBuffer_LTT.FindSet() then begin
             repeat
-                CreateAndRegPhysInvtMDE(InventoryBuffer_LTT, WorkDate, InventoryBuffer_LTT.Quantity, Quantity_L, '', Database::"BET FN MDE Process", MDEProcess_PT.Type, '', 0, true);
-            until InventoryBuffer_LTT.Next() = 0;
+                CreateAndRegPhysInvtMDE(TempInventoryBuffer_LTT, WorkDate(), TempInventoryBuffer_LTT.Quantity, Quantity_L, '', Database::"BET FN MDE Process", MDEProcess_PT.Type, '', 0, true);
+            until TempInventoryBuffer_LTT.Next() = 0;
         end;
 
         // Inventurkennzeichnung setzen
         Bin_LT.Reset();
-        Bin_LT.LockTable;
+        Bin_LT.LockTable();
         Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
-        Bin_LT."BET FN Last Physical Invt Date" := WorkDate;
+        Bin_LT."BET FN Last Physical Invt Date" := WorkDate();
         Bin_LT."BET FN Last Physical Invt Time" := Time;
         Bin_LT."BET FN Last Physical Invt User" := UserId;
         Bin_LT.Modify();
@@ -263,7 +263,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess_PT.TestField("Phys. Inventory Recording No.", 0);
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
-        if WarehouseEmployee_LT.FindSet then begin
+        if WarehouseEmployee_LT.FindSet() then begin
             repeat
                 if LocationFilter_L = '' then
                     LocationFilter_L := WarehouseEmployee_LT."Location Code"
@@ -335,7 +335,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             PhysInvtRecordLine_LT.SetRange("Variant Code", MDEProcess_PT."Variant Code");
             PhysInvtRecordLine_LT.SetRange("Serial No.", MDEProcess_PT."Serial No.");
             PhysInvtRecordLine_LT.SetRange("Lot No.", MDEProcess_PT."Lot No.");
-            PhysInvtRecordLine_LT.FindFirst;
+            PhysInvtRecordLine_LT.FindFirst();
             PhysInvtRecordLine_LT.Validate(Quantity, MDEProcess_PT.Quantity);
             PhysInvtRecordLine_LT.Modify();
         end;
@@ -390,7 +390,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordHeader_LT."Order No." := MDEProcess_PT."Phys. Inventory Order No.";
         PhysInvtRecordHeader_LT."Recording No." := 0;
         PhysInvtRecordHeader_LT."BET FN User Recorded" := UserId;
-        PhysInvtRecordHeader_LT."Date Recorded" := WorkDate;
+        PhysInvtRecordHeader_LT."Date Recorded" := WorkDate();
         PhysInvtRecordHeader_LT."Time Recorded" := Time;
         PhysInvtRecordHeader_LT."Allow Recording Without Order" := true;
         PhysInvtRecordHeader_LT.Insert(true);
@@ -413,13 +413,13 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         NextLineNo_L: Integer;
         MissingLotNoErr: Label 'Lot No. must be inserted.';
         MissingQtyErr: Label 'Quantity must be 0 or 1 for serial no. tracking.';
-        MissingSerialNo: Label 'Serial No. must be inserted.';
+        MissingSerialNoErr: Label 'Serial No. must be inserted.';
         CantCancelErr: Label 'There is nothing to cancel.';
     begin
         Item_LT.Get(ItemNo_P);
         if ItemTrackingCode_LT.Get(Item_LT."Item Tracking Code") then begin
             if ItemTrackingCode_LT."SN Warehouse Tracking" and (SerialNo_P = '') then
-                Error(MissingSerialNo);
+                Error(MissingSerialNoErr);
             if ItemTrackingCode_LT."Lot Warehouse Tracking" and (LotNo_P = '') then
                 Error(MissingLotNoErr);
         end;
@@ -434,7 +434,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess2_PT.SetRange("Variant Code", VariantCode_P);
         MDEProcess2_PT.SetRange("Serial No.", SerialNo_P);
         MDEProcess2_PT.SetRange("Lot No.", LotNo_P);
-        if MDEProcess2_PT.FindFirst then begin
+        if MDEProcess2_PT.FindFirst() then begin
             if (SerialNo_P <> '') and (MDEProcess2_PT.Quantity > 0) then
                 Error(MissingQtyErr);
             if Cancel_P then begin
@@ -453,7 +453,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 
         Clear(NextLineNo_L);
         MDEProcess2_PT.Reset();
-        if MDEProcess2_PT.FindLast then
+        if MDEProcess2_PT.FindLast() then
             NextLineNo_L := MDEProcess2_PT."Entry No.";
 
         MDEProcess2_PT.Init();
@@ -616,14 +616,14 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordLine_LT.Reset();
         PhysInvtRecordLine_LT.SetRange("Order No.", MDEProcess_PT."Phys. Inventory Order No.");
         PhysInvtRecordLine_LT.SetRange("Recording No.", MDEProcess_PT."Phys. Inventory Recording No.");
-        if PhysInvtRecordLine_LT.FindLast then
+        if PhysInvtRecordLine_LT.FindLast() then
             NextLineNo_L := PhysInvtRecordLine_LT."Line No.";
 
         PhysInvtRecordLine_LT.SetRange("Item No.", ItemNo_P);
         PhysInvtRecordLine_LT.SetRange("Variant Code", VariantCode_P);
         PhysInvtRecordLine_LT.SetRange("Serial No.", SerialNo_P);
         PhysInvtRecordLine_LT.SetRange("Lot No.", LotNo_P);
-        if PhysInvtRecordLine_LT.FindFirst then begin
+        if PhysInvtRecordLine_LT.FindFirst() then begin
             if (SerialNo_P <> '') and (PhysInvtRecordLine_LT.Quantity > 0) then
                 Error(MissingQtyErr);
 

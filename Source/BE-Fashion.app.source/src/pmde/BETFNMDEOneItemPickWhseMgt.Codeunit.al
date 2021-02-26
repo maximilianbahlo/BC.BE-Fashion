@@ -12,11 +12,11 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
 
     procedure InitMDEProcessFromOneItemPicking(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
-        WarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
-        WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1';
-        PickCarrStatusErr: Label 'Picking Carriage %1 is in Status %2 and can not used.', Comment = '%1';
+        WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
+        PickCarrStatusErr: Label 'Picking Carriage %1 is in Status %2 and can not used.', Comment = '%1 %2';
     begin
         //Steuerung TEMP extern
 
@@ -74,7 +74,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         MDEMultiPickWhseMgt_LC.CheckAllPickLinesHasAContainerNo(WarehouseActivityHeader_PT, PickingCarriageHeader_PT, false, true); //only Check, ShowError
         //nächste Komm Zeile
         MDEPickWhseMgt_LC.WriteNextItemToPickOnMDEProcessContainer(MDEProcess_PT);
-        Commit;
+        Commit();
     end;
 
     #region Calc One Order

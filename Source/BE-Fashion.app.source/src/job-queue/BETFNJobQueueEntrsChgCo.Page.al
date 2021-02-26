@@ -38,13 +38,13 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
             }
             repeater(Group)
             {
-                field(ID; ID)
+                field(ID; Rec.ID)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the ID.';
                     Visible = false;
                 }
-                field("User ID"; "User ID")
+                field("User ID"; Rec."User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the User ID.';
@@ -52,7 +52,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field(XML; XML)
+                field(XML; Rec.XML)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the XML.';
@@ -60,7 +60,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Last Ready State"; "Last Ready State")
+                field("Last Ready State"; Rec."Last Ready State")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Ready State.';
@@ -68,7 +68,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Expiration Date/Time"; "Expiration Date/Time")
+                field("Expiration Date/Time"; Rec."Expiration Date/Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expiration Date/Time.';
@@ -76,7 +76,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Earliest Start Date/Time"; "Earliest Start Date/Time")
+                field("Earliest Start Date/Time"; Rec."Earliest Start Date/Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Earliest Start Date/Time.';
@@ -84,7 +84,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Object Type to Run"; "Object Type to Run")
+                field("Object Type to Run"; Rec."Object Type to Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Object Type to Run.';
@@ -92,7 +92,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Object ID to Run"; "Object ID to Run")
+                field("Object ID to Run"; Rec."Object ID to Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Object ID to Run.';
@@ -100,7 +100,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Object Caption to Run"; "Object Caption to Run")
+                field("Object Caption to Run"; Rec."Object Caption to Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Object Caption to Run.';
@@ -108,7 +108,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Maximum No. of Attempts to Run"; "Maximum No. of Attempts to Run")
+                field("Maximum No. of Attempts to Run"; Rec."Maximum No. of Attempts to Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Maximum No. of Attempts to Run.';
@@ -116,7 +116,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
@@ -124,7 +124,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Record ID to Process"; "Record ID to Process")
+                field("Record ID to Process"; Rec."Record ID to Process")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record ID to Process.';
@@ -132,7 +132,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Parameter String"; "Parameter String")
+                field("Parameter String"; Rec."Parameter String")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Parameter String.';
@@ -140,7 +140,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Recurring Job"; "Recurring Job")
+                field("Recurring Job"; Rec."Recurring Job")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the job queue is an recurring job.';
@@ -148,7 +148,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("No. of Minutes between Runs"; "No. of Minutes between Runs")
+                field("No. of Minutes between Runs"; Rec."No. of Minutes between Runs")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Minutes between Runs.';
@@ -156,7 +156,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Run on Mondays"; "Run on Mondays")
+                field("Run on Mondays"; Rec."Run on Mondays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the job queue will run on Mondays.';
@@ -164,7 +164,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Run on Tuesdays"; "Run on Tuesdays")
+                field("Run on Tuesdays"; Rec."Run on Tuesdays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the job queue will run on Tuesdays.';
@@ -172,7 +172,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Run on Wednesdays"; "Run on Wednesdays")
+                field("Run on Wednesdays"; Rec."Run on Wednesdays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the job queue will run on Wednesdays.';
@@ -180,7 +180,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Run on Thursdays"; "Run on Thursdays")
+                field("Run on Thursdays"; Rec."Run on Thursdays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the job queue will run on Thursdays.';
@@ -188,7 +188,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Run on Fridays"; "Run on Fridays")
+                field("Run on Fridays"; Rec."Run on Fridays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the job queue will run on Fridays.';
@@ -196,7 +196,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Run on Saturdays"; "Run on Saturdays")
+                field("Run on Saturdays"; Rec."Run on Saturdays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the job queue will run on Saturdays.';
@@ -204,7 +204,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Run on Sundays"; "Run on Sundays")
+                field("Run on Sundays"; Rec."Run on Sundays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the job queue will run on Sundays.';
@@ -212,7 +212,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Starting Time"; "Starting Time")
+                field("Starting Time"; Rec."Starting Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Time.';
@@ -220,7 +220,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Ending Time"; "Ending Time")
+                field("Ending Time"; Rec."Ending Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Time.';
@@ -228,7 +228,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -236,7 +236,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Run in User Session"; "Run in User Session")
+                field("Run in User Session"; Rec."Run in User Session")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the job queue runs in a user session.';
@@ -244,7 +244,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("User Session ID"; "User Session ID")
+                field("User Session ID"; Rec."User Session ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the User Session ID.';
@@ -252,7 +252,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Job Queue Category Code"; "Job Queue Category Code")
+                field("Job Queue Category Code"; Rec."Job Queue Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Job Queue Category Code.';
@@ -260,7 +260,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Error Message"; "Error Message")
+                field("Error Message"; Rec."Error Message")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Message.';
@@ -268,7 +268,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("User Service Instance ID"; "User Service Instance ID")
+                field("User Service Instance ID"; Rec."User Service Instance ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the User Service Instance ID.';
@@ -276,7 +276,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("User Session Started"; "User Session Started")
+                field("User Session Started"; Rec."User Session Started")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies when the user session was started.';
@@ -284,7 +284,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Notify On Success"; "Notify On Success")
+                field("Notify On Success"; Rec."Notify On Success")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a notification will be created on success.';
@@ -292,7 +292,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Error Notification"; "Error Notification")
+                field("Error Notification"; Rec."Error Notification")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Notification Code.';
@@ -300,7 +300,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Success Notification"; "Success Notification")
+                field("Success Notification"; Rec."Success Notification")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Success Notification Code.';
@@ -308,7 +308,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Next Start Calculation"; "Next Start Calculation")
+                field("Next Start Calculation"; Rec."Next Start Calculation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the date formula that defines the start of the next calculation.';
@@ -336,12 +336,12 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
     [Scope('OnPrem')]
     procedure SetRec(var JobQueueEntry_PT: Record "Job Queue Entry")
     begin
-        DeleteAll();
+        Rec.DeleteAll();
         if JobQueueEntry_PT.FindSet() then
             repeat
-                Init();
+                Rec.Init();
                 Rec := JobQueueEntry_PT;
-                Insert();
+                Rec.Insert();
             until JobQueueEntry_PT.Next() = 0;
     end;
 }

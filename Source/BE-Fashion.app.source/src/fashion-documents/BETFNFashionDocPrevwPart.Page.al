@@ -19,7 +19,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     {
         area(content)
         {
-            field(Media; "Media")
+            field(Media; Rec."Media")
             {
                 ApplicationArea = All;
                 ShowCaption = false;
@@ -93,14 +93,14 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
         // Get no. of pictures for current Rec
         FashionDocument_LT.Reset();
         FashionDocument_LT.SetCurrentKey("Output Sequence");
-        FashionDocument_LT.SetRange("Source Table", "Source Table");
-        FashionDocument_LT.SetRange("Source Field 1", "Source Field 1");
-        if "Source Field 2" <> '' then
-            FashionDocument_LT.SetRange("Source Field 2", "Source Field 2");
-        if "Source Field 3" <> '' then
-            FashionDocument_LT.SetRange("Source Field 3", "Source Field 3");
-        if "Source Field 4" <> '' then
-            FashionDocument_LT.SetRange("Source Field 4", "Source Field 4");
+        FashionDocument_LT.SetRange("Source Table", Rec."Source Table");
+        FashionDocument_LT.SetRange("Source Field 1", Rec."Source Field 1");
+        if Rec."Source Field 2" <> '' then
+            FashionDocument_LT.SetRange("Source Field 2", Rec."Source Field 2");
+        if Rec."Source Field 3" <> '' then
+            FashionDocument_LT.SetRange("Source Field 3", Rec."Source Field 3");
+        if Rec."Source Field 4" <> '' then
+            FashionDocument_LT.SetRange("Source Field 4", Rec."Source Field 4");
         FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
         exit(StrSubstNo(NoOfPicturesTextLbl, FashionDocument_LT.Count()));
     end;
@@ -118,20 +118,20 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
         if IsHandled_L then
             exit;
 
-        if ("Source Table" = 0) or ("Source Field 1" = '') then
+        if (Rec."Source Table" = 0) or (Rec."Source Field 1" = '') then
             exit;
 
-        FilterGroup(2);
+        Rec.FilterGroup(2);
         FashionDocument_LT.Reset();
         FashionDocument_LT.SetCurrentKey("Output Sequence");
-        FashionDocument_LT.SetRange("Source Table", "Source Table");
-        FashionDocument_LT.SetRange("Source Field 1", "Source Field 1");
-        if "Source Field 2" <> '' then
-            FashionDocument_LT.SetRange("Source Field 2", "Source Field 2");
-        if "Source Field 3" <> '' then
-            FashionDocument_LT.SetRange("Source Field 3", "Source Field 3");
-        if "Source Field 4" <> '' then
-            FashionDocument_LT.SetRange("Source Field 4", "Source Field 4");
+        FashionDocument_LT.SetRange("Source Table", Rec."Source Table");
+        FashionDocument_LT.SetRange("Source Field 1", Rec."Source Field 1");
+        if Rec."Source Field 2" <> '' then
+            FashionDocument_LT.SetRange("Source Field 2", Rec."Source Field 2");
+        if Rec."Source Field 3" <> '' then
+            FashionDocument_LT.SetRange("Source Field 3", Rec."Source Field 3");
+        if Rec."Source Field 4" <> '' then
+            FashionDocument_LT.SetRange("Source Field 4", Rec."Source Field 4");
         FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
         FashionDocumentsPictures_LP.SetTableView(FashionDocument_LT);
         FashionDocumentsPictures_LP.SetShowColour(true);

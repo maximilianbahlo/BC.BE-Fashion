@@ -20,7 +20,7 @@ page 5407558 "BET FN WS Item Card"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
@@ -28,72 +28,72 @@ page 5407558 "BET FN WS Item Card"
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit() then
+                        if Rec.AssistEdit() then
                             CurrPage.Update();
                     end;
                 }
-                field("No. 2"; "No. 2")
+                field("No. 2"; Rec."No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. 2.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Name"; "BET FN Vendor Name")
+                field("Vendor Name"; Rec."BET FN Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Main Waregroup"; "BET FN Main Waregroup")
+                field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                 }
-                field(Division; "BET FN Division")
+                field(Division; Rec."BET FN Division")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field(Brand; "BET FN Brand")
+                field(Brand; Rec."BET FN Brand")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                 }
-                field("Search Description"; "Search Description")
+                field("Search Description"; Rec."Search Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Description.';
                 }
-                field("Base Unit of Measure"; "Base Unit of Measure")
+                field("Base Unit of Measure"; Rec."Base Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Base Unit of Measure.';
                 }
-                field("Webshop Item"; "BET FN WS Item")
+                field("Webshop Item"; Rec."BET FN WS Item")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Item.';
@@ -152,7 +152,7 @@ page 5407558 "BET FN WS Item Card"
                             Clear(TableTranslation_LT);
                             TableTranslation_LT.SetRange("Table ID", Database::Item);
                             TableTranslation_LT.SetRange(Code, WebshopChannel1_G);
-                            TableTranslation_LT.SetRange("Code 2", "No.");
+                            TableTranslation_LT.SetRange("Code 2", Rec."No.");
                             TableTranslation_LT.SetRange("Language Code", LanguageCode1_G);
                             TableTranslation_LT.SetRange("Line Type", TableTranslation_LT."Line Type"::"Meta Title");
                             Page.RunModal(0, TableTranslation_LT);
@@ -243,7 +243,7 @@ page 5407558 "BET FN WS Item Card"
                             Clear(TableTranslation_LT);
                             TableTranslation_LT.SetRange("Table ID", Database::Item);
                             TableTranslation_LT.SetRange(Code, WebshopChannel2_G);
-                            TableTranslation_LT.SetRange("Code 2", "No.");
+                            TableTranslation_LT.SetRange("Code 2", Rec."No.");
                             TableTranslation_LT.SetRange("Language Code", LanguageCode2_G);
                             TableTranslation_LT.SetRange("Line Type", TableTranslation_LT."Line Type"::"Meta Title");
                             Page.RunModal(0, TableTranslation_LT);
@@ -472,7 +472,7 @@ page 5407558 "BET FN WS Item Card"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, Rec."No.", '', '', '');
                         end;
                     }
                     action("&Warehouse Entries")
@@ -623,7 +623,7 @@ page 5407558 "BET FN WS Item Card"
                             InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                         begin
                             Clear(InventoryMatrix_LP);
-                            InventoryMatrix_LP.SetItemNoFilter("No.");
+                            InventoryMatrix_LP.SetItemNoFilter(Rec."No.");
                             InventoryMatrix_LP.SetSkipSales(true);
                             InventoryMatrix_LP.SetSkipPurchases(true);
                             InventoryMatrix_LP.SetOnlyItemWithInv(true);
@@ -924,7 +924,7 @@ page 5407558 "BET FN WS Item Card"
                             ResourceSkill: Record "Resource Skill";
                         begin
                             Clear(SkilledResourceList_GP);
-                            SkilledResourceList_GP.Initialize(ResourceSkill.Type::Item, "No.", Description);
+                            SkilledResourceList_GP.Initialize(ResourceSkill.Type::Item, Rec."No.", Rec.Description);
                             SkilledResourceList_GP.RunModal();
                         end;
                     }
@@ -1009,7 +1009,7 @@ page 5407558 "BET FN WS Item Card"
                         trigger OnAction()
                         begin
                             Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem("No.", true);
+                            CalculateStandardCost_GC.CalcItem(Rec."No.", true);
                         end;
                     }
                     action("Calc. Unit Price")
@@ -1022,7 +1022,7 @@ page 5407558 "BET FN WS Item Card"
                         trigger OnAction()
                         begin
                             Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcAssemblyItemPrice("No.")
+                            CalculateStandardCost_GC.CalcAssemblyItemPrice(Rec."No.")
                         end;
                     }
                 }
@@ -1064,7 +1064,7 @@ page 5407558 "BET FN WS Item Card"
                         trigger OnAction()
                         begin
                             Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem("No.", false);
+                            CalculateStandardCost_GC.CalcItem(Rec."No.", false);
                         end;
                     }
                 }
@@ -1445,7 +1445,7 @@ page 5407558 "BET FN WS Item Card"
                     var
                         Item: Record Item;
                     begin
-                        Item.SetRange("No.", "No.");
+                        Item.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"Create Stockkeeping Unit", true, false, Item);
                     end;
                 }
@@ -1507,14 +1507,14 @@ page 5407558 "BET FN WS Item Card"
                         ItemVar_LT: Record "Item Variant";
                         CreateVariantsView_LP: Page "BET FN Create Variants View";
                     begin
-                        if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then begin
+                        if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
                             ItemVar_LT.Reset();
-                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", "No.");
+                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
                             ItemVar_LT.FilterGroup(2);
                             Page.RunModal(Page::"Item Variants", ItemVar_LT);
                         end else begin
                             Clear(CreateVariantsView_LP);
-                            CreateVariantsView_LP.DefItem("No.");
+                            CreateVariantsView_LP.DefItem(Rec."No.");
                             CreateVariantsView_LP.RunModal();
                         end;
                     end;
@@ -1565,7 +1565,7 @@ page 5407558 "BET FN WS Item Card"
                         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
                     begin
                         Clear(CorrectionMgtItem_LC);
-                        CorrectionMgtItem_LC.StartItemCorrection("No.", true);
+                        CorrectionMgtItem_LC.StartItemCorrection(Rec."No.", true);
                     end;
                 }
             }
@@ -1585,7 +1585,7 @@ page 5407558 "BET FN WS Item Card"
                     begin
                         Clear(WebshopItemSelection_LT);
                         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        WebshopItemSelection_LT.SetRange("Source Code 1", Rec."No.");
                         ItemExport_LX.SetTableView(WebshopItemSelection_LT);
                         ItemExport_LX.Run();
                     end;
@@ -1604,7 +1604,7 @@ page 5407558 "BET FN WS Item Card"
                     begin
                         Clear(WebshopItemSelection_LT);
                         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        WebshopItemSelection_LT.SetRange("Source Code 1", Rec."No.");
                         ItemListExport_LX.SetTableView(WebshopItemSelection_LT);
                         ItemListExport_LX.Run();
                     end;
@@ -1623,7 +1623,7 @@ page 5407558 "BET FN WS Item Card"
                     begin
                         Clear(WebshopItemSelection_LT);
                         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        WebshopItemSelection_LT.SetRange("Source Code 1", Rec."No.");
                         InventoryExport_LX.SetTableView(WebshopItemSelection_LT);
                         InventoryExport_LX.Run();
                     end;
@@ -1642,7 +1642,7 @@ page 5407558 "BET FN WS Item Card"
                     begin
                         Clear(WebshopItemSelection_LT);
                         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        WebshopItemSelection_LT.SetRange("Source Code 1", Rec."No.");
                         PriceExport_LX.SetTableView(WebshopItemSelection_LT);
                         PriceExport_LX.Run();
                     end;
@@ -1740,7 +1740,7 @@ page 5407558 "BET FN WS Item Card"
     begin
         EnablePlanningControls();
         EnableCostingControls();
-        "BET FN Ingredient" := false;
+        Rec."BET FN Ingredient" := false;
     end;
 
     trigger OnOpenPage()
@@ -1857,7 +1857,7 @@ page 5407558 "BET FN WS Item Card"
         DampenerQtyEnabled_L: Boolean;
         OverflowLevelEnabled_L: Boolean;
     begin
-        PlanningGetParam_LC.SetUpPlanningControls("Reordering Policy", "Include Inventory",
+        PlanningGetParam_LC.SetUpPlanningControls(Rec."Reordering Policy".AsInteger(), Rec."Include Inventory",
           TimeBucketEnabled_L, SafetyLeadTimeEnabled_L, SafetyStockQtyEnabled_L,
           ReorderPointEnabled_L, ReorderQtyEnabled_L, MaximumInventoryEnabled_L,
           MinimumOrderQtyEnabled_L, MaximumOrderQtyEnabled_L, OrderMultipleEnabled_L, IncludeInventoryEnabled_L,
@@ -1884,8 +1884,8 @@ page 5407558 "BET FN WS Item Card"
     [Scope('OnPrem')]
     procedure EnableCostingControls()
     begin
-        StandardCostEnable_G := "Costing Method" = "Costing Method"::Standard;
-        UnitCostEnable_G := "Costing Method" <> "Costing Method"::Standard;
+        StandardCostEnable_G := Rec."Costing Method" = "Costing Method"::Standard;
+        UnitCostEnable_G := Rec."Costing Method" <> "Costing Method"::Standard;
     end;
 
     [Scope('OnPrem')]
@@ -1895,7 +1895,7 @@ page 5407558 "BET FN WS Item Card"
         DimEdit_L: array[10] of Boolean;
     begin
         FashionDefDim_LT.FashDimCaptions(DimCaption_G);
-        FashionDefDim_LT.FashDimNeedInput(Database::"Item Category", "Item Category Code", DimEdit_L);
+        FashionDefDim_LT.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit_L);
 
         FDim1Editable_G := DimEdit_L[1];
         FDim2Editable_G := DimEdit_L[2];

@@ -20,22 +20,22 @@ page 5407773 "BET FN EDI Ptnr ItemHrchy Conv"
             repeater(Control5079201)
             {
                 ShowCaption = false;
-                field("EDI Partner Code"; "EDI Partner Code")
+                field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Code.';
                 }
-                field("Allocation Type"; "Allocation Type")
+                field("Allocation Type"; Rec."Allocation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation Type.';
                 }
-                field("Allocation No."; "Allocation No.")
+                field("Allocation No."; Rec."Allocation No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation No.';
                 }
-                field("EDI Partner Waregroup"; "EDI Partner Waregroup")
+                field("EDI Partner Waregroup"; Rec."EDI Partner Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Waregroup.';

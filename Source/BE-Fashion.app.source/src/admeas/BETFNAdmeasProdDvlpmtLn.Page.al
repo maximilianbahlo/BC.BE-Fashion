@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
 {
     // beterna FD 22.06.17  - #859 Primärschlüssel
@@ -36,7 +35,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 field(Hinweis; Rec.Hinweis)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Hinweis.';
+                    Tooltip = 'Specifies the Notice.';
                     Width = 10;
                 }
                 field("Default Value"; Rec."Default Value")
@@ -407,6 +406,3 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
         end;
     end;
 }
-
-//#pragma implicitwith restore
-

@@ -20,47 +20,47 @@ page 5232628 "BET FN Price Mgt Locs"
         {
             repeater(Group)
             {
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Location Name"; "Location Name")
+                field("Location Name"; Rec."Location Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Name.';
                 }
-                field(Inventory; Inventory)
+                field(Inventory; Rec.Inventory)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory.';
                 }
-                field("Transfer Inventory"; "Transfer Inventory")
+                field("Transfer Inventory"; Rec."Transfer Inventory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer Inventory.';
                 }
-                field("Current Gross Sales Price"; "Current Gross Sales Price")
+                field("Current Gross Sales Price"; Rec."Current Gross Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Current Gross Sales Price.';
                 }
-                field("New Gross Sales Price"; "New Gross Sales Price")
+                field("New Gross Sales Price"; Rec."New Gross Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Gross Sales Price.';

@@ -21,76 +21,88 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                 group(Control5079217)
                 {
                     ShowCaption = false;
-                    field("Admeas. Prod. Dev. Doc. No."; "Admeas. Prod. Dev. Doc. No.")
+                    field("Admeas. Prod. Dev. Doc. No."; Rec."Admeas. Prod. Dev. Doc. No.")
                     {
                         ApplicationArea = All;
+                        Caption = 'Admeasurement Production Development Document No.';
                         Tooltip = 'Specifies the Admeas. Prod. Dev. Doc. No.';
                         Editable = false;
                     }
-                    field("Recording No."; "Recording No.")
+                    field("Recording No."; Rec."Recording No.")
                     {
                         ApplicationArea = All;
+                        Caption = 'Recoding No.';
                         Tooltip = 'Specifies the Recording No.';
                         Editable = false;
                     }
-                    field("Sample Type"; "Sample Type")
+                    field("Sample Type"; Rec."Sample Type")
                     {
                         ApplicationArea = All;
+                        Caption = 'Sample Type';
                         Tooltip = 'Specifies the Sample Type.';
                         ShowMandatory = true;
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
+                        Caption = 'Description';
                         Tooltip = 'Specifies the Description.';
                     }
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
+                        Caption = 'Item No.';
                         Tooltip = 'Specifies the Item No.';
                         Editable = false;
                     }
-                    field("Size Run"; "Size Run")
+                    field("Size Run"; Rec."Size Run")
                     {
                         ApplicationArea = All;
+                        Caption = 'Size Run';
                         Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                     }
-                    field("Admeasurement Scale No."; "Admeasurement Scale No.")
+                    field("Admeasurement Scale No."; Rec."Admeasurement Scale No.")
                     {
                         ApplicationArea = All;
+                        Caption = 'Admeasurement Scale No.';
                         Tooltip = 'Specifies the Admeasurement Scale No.';
                     }
                 }
                 group(Control5079218)
                 {
                     ShowCaption = false;
-                    field(Status; Status)
+                    field(Status; Rec.Status)
                     {
                         ApplicationArea = All;
+                        Caption = 'Status';
                         Tooltip = 'Specifies the Status.';
                     }
-                    field("Last Date/Time Modified"; "Last Date/Time Modified")
+                    field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
                         ApplicationArea = All;
+                        Caption = 'Last Date/Time Modified';
                         Tooltip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                     }
-                    field("Last Modified by User"; "Last Modified by User")
+                    field("Last Modified by User"; Rec."Last Modified by User")
                     {
                         ApplicationArea = All;
+                        Caption = 'Last Modified by User';
                         Tooltip = 'Specifies the modifying user.';
                         Editable = false;
                     }
-                    field("Creation Date/Time"; "Creation Date/Time")
+                    field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
                         ApplicationArea = All;
+                        Caption = 'Creation Date/Time';
                         Tooltip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                     }
-                    field("Created by User"; "Created by User")
+                    field("Created by User"; Rec."Created by User")
                     {
                         ApplicationArea = All;
+                        Caption = 'Created by User';
                         Tooltip = 'Specifies the creating user.';
                         Editable = false;
                     }
@@ -135,7 +147,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                 action("Admeasurement Scale (Model)")
                 {
                     ApplicationArea = All;
-                    Caption = 'Admeasurement Scale (Model)';
                     Tooltip = 'Admeasurement Scale (Model)';
                     Image = ViewPage;
                     RunObject = Page "BET FN Admeasurement Scale";
@@ -144,7 +155,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                 action(Text)
                 {
                     ApplicationArea = All;
-                    Caption = 'Text';
                     Tooltip = 'Text';
                     Image = Text;
                     RunObject = Page "BET FN Admeas Prod Rec Txt";
@@ -186,13 +196,13 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                         AdmeasProdDevelopment_LT: Record "BET FN Admeas Prod Dvlpmt";
                         CreateNewRecordingQst: Label 'Do you really want to create a new recording for %1 %2?', Comment = '%1, %2';
                     begin
-                        TestField("Admeas. Prod. Dev. Doc. No.");
-                        AdmeasProdDevelopment_LT.Get("Admeas. Prod. Dev. Doc. No.");
+                        Rec.TestField(Rec."Admeas. Prod. Dev. Doc. No.");
+                        AdmeasProdDevelopment_LT.Get(Rec."Admeas. Prod. Dev. Doc. No.");
 
                         if not Confirm(CreateNewRecordingQst, false, AdmeasProdDevelopment_LT.TableCaption(), AdmeasProdDevelopment_LT."No.") then
                             exit;
 
-                        CreateNewRecording(AdmeasProdDevelopment_LT, Rec, false);
+                        Rec.CreateNewRecording(AdmeasProdDevelopment_LT, Rec, false);
                         CurrPage.Update(false);
                     end;
                 }
@@ -209,7 +219,7 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
 
                     trigger OnAction()
                     begin
-                        SetStatus(Rec, Status::Finished);
+                        Rec.SetStatus(Rec, Rec.Status::Finished);
                         CurrPage.Update();
                     end;
                 }
@@ -225,7 +235,7 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     trigger OnAction()
                     begin
                         CurrPage.Editable(true);
-                        SetStatus(Rec, Status::Open);
+                        Rec.SetStatus(Rec, Rec.Status::Open);
                         CurrPage.Update();
                     end;
                 }
@@ -235,7 +245,7 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.Editable(Status = Status::Open);
+        CurrPage.Editable(Rec.Status = Rec.Status::Open);
     end;
 
 

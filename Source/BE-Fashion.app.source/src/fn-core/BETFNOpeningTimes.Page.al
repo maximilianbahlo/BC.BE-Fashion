@@ -18,45 +18,45 @@ page 5079265 "BET FN Opening Times"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field(Weekday; Weekday)
+                field(Weekday; Rec.Weekday)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weekday.';
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                     Visible = false;
                 }
-                field("Open from"; "Open from")
+                field("Open from"; Rec."Open from")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the opening time.';
                 }
-                field("Open till"; "Open till")
+                field("Open till"; Rec."Open till")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the closing time.';
                 }
-                field("Open from (2)"; "Open from (2)")
+                field("Open from (2)"; Rec."Open from (2)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the opening time (2).';
                     Visible = false;
                 }
-                field("Open till (2)"; "Open till (2)")
+                field("Open till (2)"; Rec."Open till (2)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the closing time (2).';
                     Visible = false;
                 }
-                field(Hours; Hours)
+                field(Hours; Rec.Hours)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the opening hours.';

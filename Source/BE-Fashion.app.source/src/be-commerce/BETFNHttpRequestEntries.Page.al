@@ -17,42 +17,42 @@ page 5407602 "BET FN HTTP Request Entries"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field("WS Change Queue Entry No."; "WS Change Queue Entry No.")
+                field("WS Change Queue Entry No."; Rec."WS Change Queue Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the webshop change queue entry no.';
                 }
-                field("URL"; "URL")
+                field("URL"; Rec."URL")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the requested URL.';
                 }
-                field("HTTP Status Code"; "HTTP Status Code")
+                field("HTTP Status Code"; Rec."HTTP Status Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the received HTTP status code.';
                 }
-                field("HTTP Status Successful"; "HTTP Status Successful")
+                field("HTTP Status Successful"; Rec."HTTP Status Successful")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the HTTP status code is succesfull.';
                 }
-                field("Response"; "Endpoint Response")
+                field("Response"; Rec."Endpoint Response")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the received response.';
                 }
-                field(SystemCreatedAt; SystemCreatedAt)
+                field(SystemCreatedAt; Rec.SystemCreatedAt)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creation timestamp.';
                 }
-                field(SystemCreatedBy; SystemCreatedBy)
+                field(SystemCreatedBy; Rec.SystemCreatedBy)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';

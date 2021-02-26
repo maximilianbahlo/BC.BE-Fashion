@@ -20,72 +20,72 @@ page 5138686 "BET FN Model Procedure Line"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Task Code"; "Task Code")
+                field("Task Code"; Rec."Task Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Task Code.';
                     Style = Strong;
                     StyleExpr = "Task CodeEmphasize";
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Visible = false;
                 }
-                field(Dependency; Dependency)
+                field(Dependency; Rec.Dependency)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Dependency.';
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                     Style = Strong;
                     StyleExpr = "Start DateEmphasize";
                 }
-                field(Duration; Duration)
+                field(Duration; Rec.Duration)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Duration.';
                 }
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Due Date.';
                     Style = Strong;
                     StyleExpr = "Due DateEmphasize";
                 }
-                field(Responsibility; Responsibility)
+                field(Responsibility; Rec.Responsibility)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Responsibility.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Sample Type"; "Sample Type")
+                field("Sample Type"; Rec."Sample Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sample Type.';
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                     Visible = false;
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
@@ -93,21 +93,21 @@ page 5138686 "BET FN Model Procedure Line"
 
                     trigger OnAssistEdit()
                     begin
-                        if "Document No." <> '' then
-                            OpenDocument(Rec);
+                        if Rec."Document No." <> '' then
+                            Rec.OpenDocument(Rec);
                     end;
                 }
-                field("Kind of receiver"; "Kind of receiver")
+                field("Kind of receiver"; Rec."Kind of receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Kind of receiver.';
                 }
-                field(Receiver; Receiver)
+                field(Receiver; Rec.Receiver)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver.';
                 }
-                field("Receiver Name"; "Receiver Name")
+                field("Receiver Name"; Rec."Receiver Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver Name.';
@@ -167,9 +167,9 @@ page 5138686 "BET FN Model Procedure Line"
                     begin
                         ModProcTempl_LT.Reset();
                         if Page.RunModal(Page::"BET FN Model Procedure Tmplt", ModProcTempl_LT) = Action::LookupOK then begin
-                            if not Confirm(GettemplateForItemQst, false, ModProcTempl_LT.Code, GetFilter("Item No.")) then
+                            if not Confirm(GettemplateForItemQst, false, ModProcTempl_LT.Code, Rec.GetFilter("Item No.")) then
                                 exit;
-                            GetTemplate(ModProcTempl_LT, GetFilter("Item No."));
+                            Rec.GetTemplate(ModProcTempl_LT, Rec.GetFilter("Item No."));
                         end;
                     end;
                 }
@@ -186,7 +186,7 @@ page 5138686 "BET FN Model Procedure Line"
 
                         trigger OnAction()
                         begin
-                            CLearDates(Rec);
+                            Rec.CLearDates(Rec);
                         end;
                     }
                     action("Calc &forward from Start Date")
@@ -201,7 +201,7 @@ page 5138686 "BET FN Model Procedure Line"
                             CalcForwardFromStartDateQst: Label 'Calc forward from Start Date ("previous task" controls sequence)';
                         begin
                             if Confirm(CalcForwardFromStartDateQst) then
-                                CalcDueDate(Rec, 0);
+                                Rec.CalcDueDate(Rec, 0);
                         end;
                     }
                     action("Calc backward from Due Date")
@@ -216,7 +216,7 @@ page 5138686 "BET FN Model Procedure Line"
                             CalcBackwardFromDueDateQst: Label 'Calc backward from Due Date ("previous task" controls sequence)';
                         begin
                             if Confirm(CalcBackwardFromDueDateQst) then
-                                CalcDueDate(Rec, 1);
+                                Rec.CalcDueDate(Rec, 1);
                         end;
                     }
                 }
@@ -263,12 +263,12 @@ page 5138686 "BET FN Model Procedure Line"
 
     local procedure TaskCodeOnFormat()
     begin
-        if "Manual Start Date" or "Manual Due Date" then
+        if Rec."Manual Start Date" or Rec."Manual Due Date" then
             "Task CodeEmphasize" := true
         else
             "Task CodeEmphasize" := false;
 
-        if SuccessorExists(Rec) then
+        if Rec.SuccessorExists(Rec) then
             "Task CodeAttention" := false
         else
             ;
@@ -276,12 +276,12 @@ page 5138686 "BET FN Model Procedure Line"
 
     local procedure DescriptionOnFormat()
     begin
-        if "Manual Start Date" or "Manual Due Date" then
+        if Rec."Manual Start Date" or Rec."Manual Due Date" then
             DescriptionEmphasize := true
         else
             DescriptionEmphasize := false;
 
-        if SuccessorExists(Rec) then
+        if Rec.SuccessorExists(Rec) then
             DescriptionAttention := false
         else
             ;
@@ -289,12 +289,12 @@ page 5138686 "BET FN Model Procedure Line"
 
     local procedure StartDateOnFormat()
     begin
-        if ("Start Date" < WorkDate()) and (Status = Status::Open) then
+        if (Rec."Start Date" < WorkDate()) and (Rec.Status = Rec.Status::Open) then
             "Start DateAttention" := true
         else
             "Start DateAttention" := false;
 
-        if "Manual Start Date" then
+        if Rec."Manual Start Date" then
             "Start DateEmphasize" := true
         else
             "Start DateEmphasize" := false;
@@ -302,12 +302,12 @@ page 5138686 "BET FN Model Procedure Line"
 
     local procedure DueDateOnFormat()
     begin
-        if ("Due Date" < WorkDate()) and (Status = Status::Open) then
+        if (Rec."Due Date" < WorkDate()) and (Rec.Status = Rec.Status::Open) then
             "Due DateAttention" := true
         else
             "Due DateAttention" := false;
 
-        if "Manual Due Date" then
+        if Rec."Manual Due Date" then
             "Due DateEmphasize" := true
         else
             "Due DateEmphasize" := false;

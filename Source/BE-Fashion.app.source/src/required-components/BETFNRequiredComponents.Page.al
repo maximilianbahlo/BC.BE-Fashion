@@ -1,11 +1,13 @@
 /// <summary>
-/// [required-components]
-/// Modules: 
+/// 
+/// 
+/// Modules: [required-components]
 /// </summary>
 page 5079485 "BET FN Required Components"
 {
     // beterna CLI 09.12.2018 Feld "ProduktgruppenFilter" im zuge Upgrade auf BC 130 CU1 gelöscht
 
+    ApplicationArea = All;
     Caption = 'Required Components for Manufactoring';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -24,31 +26,31 @@ page 5079485 "BET FN Required Components"
                 group(Control1117300247)
                 {
                     ShowCaption = false;
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Editable = false;
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                         Editable = false;
                     }
-                    field("Description 2"; "Description 2")
+                    field("Description 2"; Rec."Description 2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description 2.';
                         Editable = false;
                     }
-                    field("Vendor No."; "Vendor No.")
+                    field("Vendor No."; Rec."Vendor No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor No.';
                         Editable = false;
                     }
-                    field("Vendor Item No."; "Vendor Item No.")
+                    field("Vendor Item No."; Rec."Vendor Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Item No.';
@@ -58,19 +60,19 @@ page 5079485 "BET FN Required Components"
                 group(Control1117300246)
                 {
                     ShowCaption = false;
-                    field("Unit Cost"; "Unit Cost")
+                    field("Unit Cost"; Rec."Unit Cost")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Unit Cost.';
                         Editable = false;
                     }
-                    field("Unit Price"; "Unit Price")
+                    field("Unit Price"; Rec."Unit Price")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Unit Price.';
                         Editable = false;
                     }
-                    field("Last Direct Cost"; "Last Direct Cost")
+                    field("Last Direct Cost"; Rec."Last Direct Cost")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Last Direct Cost.';
@@ -102,35 +104,35 @@ page 5079485 "BET FN Required Components"
             {
                 Editable = false;
                 ShowCaption = false;
-                field("<Item No._2>"; "Item No.")
+                field("<Item No._2>"; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("<Description_2>"; Description)
+                field("<Description_2>"; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                     Editable = false;
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Negative Total"; "Negative Total")
+                field("Negative Total"; Rec."Negative Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Negative Total.';
                 }
-                field("1"; "1.")
+                field("1"; Rec."1.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 1.';
@@ -138,7 +140,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "1Attention";
                 }
-                field("2"; "2.")
+                field("2"; Rec."2.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 2.';
@@ -146,7 +148,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "2Attention";
                 }
-                field("3"; "3.")
+                field("3"; Rec."3.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 3.';
@@ -154,7 +156,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "3Attention";
                 }
-                field("4"; "4.")
+                field("4"; Rec."4.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 4.';
@@ -162,7 +164,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "4Attention";
                 }
-                field("5"; "5.")
+                field("5"; Rec."5.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 5.';
@@ -170,7 +172,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "5Attention";
                 }
-                field("6"; "6.")
+                field("6"; Rec."6.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 6.';
@@ -178,7 +180,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "6Attention";
                 }
-                field("7"; "7.")
+                field("7"; Rec."7.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 7.';
@@ -186,7 +188,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "7Attention";
                 }
-                field("8"; "8.")
+                field("8"; Rec."8.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 8.';
@@ -194,7 +196,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "8Attention";
                 }
-                field("9"; "9.")
+                field("9"; Rec."9.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 9.';
@@ -202,7 +204,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "9Attention";
                 }
-                field("10"; "10.")
+                field("10"; Rec."10.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 10.';
@@ -210,7 +212,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "10Attention";
                 }
-                field("11"; "11.")
+                field("11"; Rec."11.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 11.';
@@ -218,7 +220,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "11Attention";
                 }
-                field("12"; "12.")
+                field("12"; Rec."12.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 12.';
@@ -226,7 +228,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "12Attention";
                 }
-                field("13"; "13.")
+                field("13"; Rec."13.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 13.';
@@ -234,7 +236,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "13Attention";
                 }
-                field("14"; "14.")
+                field("14"; Rec."14.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 14.';
@@ -242,7 +244,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "14Attention";
                 }
-                field("15"; "15.")
+                field("15"; Rec."15.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 15.';
@@ -250,7 +252,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "15Attention";
                 }
-                field("16"; "16.")
+                field("16"; Rec."16.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 16.';
@@ -258,7 +260,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "16Attention";
                 }
-                field("17"; "17.")
+                field("17"; Rec."17.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 17.';
@@ -266,7 +268,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "17Attention";
                 }
-                field("18"; "18.")
+                field("18"; Rec."18.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 18.';
@@ -274,7 +276,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "18Attention";
                 }
-                field("19"; "19.")
+                field("19"; Rec."19.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 19.';
@@ -282,7 +284,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "19Attention";
                 }
-                field("20"; "20.")
+                field("20"; Rec."20.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 20.';
@@ -290,7 +292,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "20Attention";
                 }
-                field("21"; "21.")
+                field("21"; Rec."21.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 21.';
@@ -298,7 +300,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "21Attention";
                 }
-                field("22"; "22.")
+                field("22"; Rec."22.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 22.';
@@ -306,7 +308,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "22Attention";
                 }
-                field("23"; "23.")
+                field("23"; Rec."23.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 23.';
@@ -314,7 +316,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "23Attention";
                 }
-                field("24"; "24.")
+                field("24"; Rec."24.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 24.';
@@ -322,7 +324,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "24Attention";
                 }
-                field("25"; "25.")
+                field("25"; Rec."25.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 25.';
@@ -330,7 +332,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "25Attention";
                 }
-                field("26"; "26.")
+                field("26"; Rec."26.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 26.';
@@ -338,7 +340,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "26Attention";
                 }
-                field("27"; "27.")
+                field("27"; Rec."27.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 27.';
@@ -346,7 +348,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "27Attention";
                 }
-                field("28"; "28.")
+                field("28"; Rec."28.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 28.';
@@ -354,7 +356,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "28Attention";
                 }
-                field("29"; "29.")
+                field("29"; Rec."29.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 29.';
@@ -362,7 +364,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "29Attention";
                 }
-                field("30"; "30.")
+                field("30"; Rec."30.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 30.';
@@ -370,7 +372,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "30Attention";
                 }
-                field("31"; "31.")
+                field("31"; Rec."31.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 31.';
@@ -378,7 +380,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "31Attention";
                 }
-                field("32"; "32.")
+                field("32"; Rec."32.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 32.';
@@ -386,7 +388,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "32Attention";
                 }
-                field("33"; "33.")
+                field("33"; Rec."33.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 33.';
@@ -394,7 +396,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "33Attention";
                 }
-                field("34"; "34.")
+                field("34"; Rec."34.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 34.';
@@ -402,7 +404,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "34Attention";
                 }
-                field("35"; "35.")
+                field("35"; Rec."35.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 35.';
@@ -410,7 +412,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "35Attention";
                 }
-                field("36"; "36.")
+                field("36"; Rec."36.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 36.';
@@ -418,7 +420,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "36Attention";
                 }
-                field("37"; "37.")
+                field("37"; Rec."37.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 37.';
@@ -426,7 +428,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "37Attention";
                 }
-                field("38"; "38.")
+                field("38"; Rec."38.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 38.';
@@ -434,7 +436,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "38Attention";
                 }
-                field("39"; "39.")
+                field("39"; Rec."39.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 39.';
@@ -442,7 +444,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "39Attention";
                 }
-                field("40"; "40.")
+                field("40"; Rec."40.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 40.';
@@ -450,7 +452,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "40Attention";
                 }
-                field("41"; "41.")
+                field("41"; Rec."41.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 41.';
@@ -458,7 +460,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "41Attention";
                 }
-                field("42"; "42.")
+                field("42"; Rec."42.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 42.';
@@ -466,7 +468,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "42Attention";
                 }
-                field("43"; "43.")
+                field("43"; Rec."43.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 43.';
@@ -474,7 +476,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "43Attention";
                 }
-                field("44"; "44.")
+                field("44"; Rec."44.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 44.';
@@ -482,7 +484,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "44Attention";
                 }
-                field("45"; "45.")
+                field("45"; Rec."45.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 45.';
@@ -490,7 +492,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "45Attention";
                 }
-                field("46"; "46.")
+                field("46"; Rec."46.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 46.';
@@ -498,7 +500,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "46Attention";
                 }
-                field("47"; "47.")
+                field("47"; Rec."47.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 47.';
@@ -506,7 +508,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "47Attention";
                 }
-                field("48"; "48.")
+                field("48"; Rec."48.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 48.';
@@ -514,7 +516,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "48Attention";
                 }
-                field("49"; "49.")
+                field("49"; Rec."49.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 49.';
@@ -522,7 +524,7 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "49Attention";
                 }
-                field("50"; "50.")
+                field("50"; Rec."50.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 50.';
@@ -530,325 +532,325 @@ page 5079485 "BET FN Required Components"
                     Style = Attention;
                     StyleExpr = "50Attention";
                 }
-                field("51."; "51.")
+                field("51."; Rec."51.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 51.';
                     CaptionClass = Name[51];
                 }
-                field("52."; "52.")
+                field("52."; Rec."52.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 52.';
                     CaptionClass = Name[52];
                 }
-                field("53."; "53.")
+                field("53."; Rec."53.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 53.';
                     CaptionClass = Name[53];
                 }
-                field("54."; "54.")
+                field("54."; Rec."54.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 54.';
                     CaptionClass = Name[54];
                 }
-                field("55."; "55.")
+                field("55."; Rec."55.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 55.';
                     CaptionClass = Name[55];
                 }
-                field("56."; "56.")
+                field("56."; Rec."56.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 56.';
                     CaptionClass = Name[56];
                 }
-                field("57."; "57.")
+                field("57."; Rec."57.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 57.';
                     CaptionClass = Name[57];
                 }
-                field("58."; "58.")
+                field("58."; Rec."58.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 58.';
                     CaptionClass = Name[58];
                 }
-                field("59."; "59.")
+                field("59."; Rec."59.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 59.';
                     CaptionClass = Name[59];
                 }
-                field("60."; "60.")
+                field("60."; Rec."60.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 60.';
                     CaptionClass = Name[60];
                 }
-                field("61."; "61.")
+                field("61."; Rec."61.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 61.';
                     CaptionClass = Name[61];
                 }
-                field("62."; "62.")
+                field("62."; Rec."62.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 62.';
                     CaptionClass = Name[62];
                 }
-                field("63."; "63.")
+                field("63."; Rec."63.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 63.';
                     CaptionClass = Name[63];
                 }
-                field("64."; "64.")
+                field("64."; Rec."64.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 64.';
                     CaptionClass = Name[64];
                 }
-                field("65."; "65.")
+                field("65."; Rec."65.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 65.';
                     CaptionClass = Name[65];
                 }
-                field("66."; "66.")
+                field("66."; Rec."66.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 66.';
                     CaptionClass = Name[66];
                 }
-                field("67."; "67.")
+                field("67."; Rec."67.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 67.';
                     CaptionClass = Name[67];
                 }
-                field("68."; "68.")
+                field("68."; Rec."68.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 68.';
                     CaptionClass = Name[68];
                 }
-                field("69."; "69.")
+                field("69."; Rec."69.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 69.';
                     CaptionClass = Name[69];
                 }
-                field("70."; "70.")
+                field("70."; Rec."70.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 70.';
                     CaptionClass = Name[70];
                 }
-                field("71."; "71.")
+                field("71."; Rec."71.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 71.';
                     CaptionClass = Name[71];
                 }
-                field("72."; "72.")
+                field("72."; Rec."72.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 72.';
                     CaptionClass = Name[72];
                 }
-                field("73."; "73.")
+                field("73."; Rec."73.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 73.';
                     CaptionClass = Name[73];
                 }
-                field("74."; "74.")
+                field("74."; Rec."74.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 74.';
                     CaptionClass = Name[74];
                 }
-                field("75."; "75.")
+                field("75."; Rec."75.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 75.';
                     CaptionClass = Name[75];
                 }
-                field("76."; "76.")
+                field("76."; Rec."76.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 76.';
                     CaptionClass = Name[76];
                 }
-                field("77."; "77.")
+                field("77."; Rec."77.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 77.';
                     CaptionClass = Name[77];
                 }
-                field("78."; "78.")
+                field("78."; Rec."78.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 78.';
                     CaptionClass = Name[78];
                 }
-                field("79."; "79.")
+                field("79."; Rec."79.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 79.';
                     CaptionClass = Name[79];
                 }
-                field("80."; "80.")
+                field("80."; Rec."80.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 80.';
                     CaptionClass = Name[80];
                 }
-                field("81."; "81.")
+                field("81."; Rec."81.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 81.';
                     CaptionClass = Name[81];
                 }
-                field("82."; "82.")
+                field("82."; Rec."82.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 82.';
                     CaptionClass = Name[82];
                 }
-                field("83."; "83.")
+                field("83."; Rec."83.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 83.';
                     CaptionClass = Name[83];
                 }
-                field("84."; "84.")
+                field("84."; Rec."84.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 84.';
                     CaptionClass = Name[84];
                 }
-                field("85."; "85.")
+                field("85."; Rec."85.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 85.';
                     CaptionClass = Name[85];
                 }
-                field("86."; "86.")
+                field("86."; Rec."86.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 86.';
                     CaptionClass = Name[86];
                 }
-                field("87."; "87.")
+                field("87."; Rec."87.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 87.';
                     CaptionClass = Name[87];
                 }
-                field("88."; "88.")
+                field("88."; Rec."88.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 88.';
                     CaptionClass = Name[88];
                 }
-                field("89."; "89.")
+                field("89."; Rec."89.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 89.';
                     CaptionClass = Name[89];
                 }
-                field("90."; "90.")
+                field("90."; Rec."90.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 90.';
                     CaptionClass = Name[90];
                 }
-                field("91."; "91.")
+                field("91."; Rec."91.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 91.';
                     CaptionClass = Name[91];
                 }
-                field("92."; "92.")
+                field("92."; Rec."92.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 92.';
                     CaptionClass = Name[92];
                 }
-                field("93."; "93.")
+                field("93."; Rec."93.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 93.';
                     CaptionClass = Name[93];
                 }
-                field("94."; "94.")
+                field("94."; Rec."94.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 94.';
                     CaptionClass = Name[94];
                 }
-                field("95."; "95.")
+                field("95."; Rec."95.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 95.';
                     CaptionClass = Name[95];
                 }
-                field("96."; "96.")
+                field("96."; Rec."96.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 96.';
                     CaptionClass = Name[96];
                 }
-                field("97."; "97.")
+                field("97."; Rec."97.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 97.';
                     CaptionClass = Name[97];
                 }
-                field("98."; "98.")
+                field("98."; Rec."98.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 98.';
                     CaptionClass = Name[98];
                 }
-                field("99."; "99.")
+                field("99."; Rec."99.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 99.';
                     CaptionClass = Name[99];
                 }
-                field("100."; "100.")
+                field("100."; Rec."100.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 100.';
                     CaptionClass = Name[100];
                 }
-                field("101."; "101.")
+                field("101."; Rec."101.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 101.';
                     CaptionClass = Name[101];
                 }
-                field("102."; "102.")
+                field("102."; Rec."102.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 102.';
                     CaptionClass = Name[102];
                 }
-                field("103."; "103.")
+                field("103."; Rec."103.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 103.';
                     CaptionClass = Name[103];
                 }
-                field("104."; "104.")
+                field("104."; Rec."104.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 104.';
@@ -894,8 +896,8 @@ page 5079485 "BET FN Required Components"
                         TempRequiredComponents: Record "BET FN Required Components" temporary;
                     begin
                         Clear(TempRequiredComponents);
-                        WerteÜbergabe(VendorFilterTxt, ItemCatFilterTxt, ProductGroupFilterTxt, ShowOnlyItemsFromFA);
-                        BestandsübersichtFüllen(TempRequiredComponents);
+                        Rec.WerteÜbergabe(VendorFilterTxt, ItemCatFilterTxt, ProductGroupFilterTxt, ShowOnlyItemsFromFA);
+                        Rec.BestandsübersichtFüllen(TempRequiredComponents);
 
                         ÜbergebeKopf(TempRequiredComponents);
                         if TempRequiredComponents.Find('-') then
@@ -1159,7 +1161,7 @@ page 5079485 "BET FN Required Components"
     var
         L_Wert: Integer;
     begin
-        if "Negative Total" then
+        if Rec."Negative Total" then
             L_Wert := 255
         else
             L_Wert := 0;
@@ -1274,7 +1276,7 @@ page 5079485 "BET FN Required Components"
         // if not IsServiceTier then
         //     exit;
 
-        if "Negative Total" then begin
+        if Rec."Negative Total" then begin
             "1Attention" := true;
             "2Attention" := true;
             "3Attention" := true;

@@ -18,227 +18,227 @@ page 5079377 "BET FN NOS Proposal Line List"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field("Pos."; "Pos.")
+                field("Pos."; Rec."Pos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies "Pos.".';
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                 }
-                field("Lot Code"; "Lot Code")
+                field("Lot Code"; Rec."Lot Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Code.';
                 }
-                field("Price Group"; "Price Group")
+                field("Price Group"; Rec."Price Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Price Group.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
                 }
-                field("Total Quantity"; "Total Quantity")
+                field("Total Quantity"; Rec."Total Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Quantity.';
                 }
-                field("Unit Cost"; "Unit Cost")
+                field("Unit Cost"; Rec."Unit Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
                 }
-                field("Gross Sales Price"; "Gross Sales Price")
+                field("Gross Sales Price"; Rec."Gross Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Sales Price.';
                 }
-                field("Unit Cost Amount"; "Unit Cost Amount")
+                field("Unit Cost Amount"; Rec."Unit Cost Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost Amount.';
                 }
-                field("Whole Sales Amount"; "Whole Sales Amount")
+                field("Whole Sales Amount"; Rec."Whole Sales Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Whole Sales Amount.';
                 }
-                field("Gross Sales Amount"; "Gross Sales Amount")
+                field("Gross Sales Amount"; Rec."Gross Sales Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Sales Amount.';
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                 }
-                field("Lead Time"; "Lead Time")
+                field("Lead Time"; Rec."Lead Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lead Time.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';

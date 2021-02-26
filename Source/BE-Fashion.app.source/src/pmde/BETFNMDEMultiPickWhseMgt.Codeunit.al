@@ -12,10 +12,10 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     procedure InitMDEProcessFromMultiOrder(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
-        WarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
-        WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1';
-        PickCarrStatusErr: Label 'Picking Carriage %1 is in Status %2 and can not used.', Comment = '%1';
+        WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
+        PickCarrStatusErr: Label 'Picking Carriage %1 is in Status %2 and can not used.', Comment = '%1 %2';
     begin
         //Steuerung TEMP extern
 
@@ -70,7 +70,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         CheckAllPickLinesHasAContainerNo(WarehouseActivityHeader_PT, PickingCarriageHeader_PT, false, true); //only Check, ShowError
         //nächste Komm Zeile
         MDEPickWhseMgt_LC.WriteNextItemToPickOnMDEProcessContainer(MDEProcess_PT);
-        Commit;
+        Commit();
     end;
 
     #region Lookup
@@ -94,7 +94,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 PickingCarriageHeader_PT.SetFilter("User-ID Picking", '%1|%2', UserId, '');
             end;
 
-            if not PickingCarriageHeader_PT.FindSet then begin
+            if not PickingCarriageHeader_PT.FindSet() then begin
                 exit(false);
             end;
         end else begin
@@ -157,7 +157,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             Clear(PickingCarriageLine_PT);
             PickingCarriageLine_PT.SetCurrentKey(Barcode);
             PickingCarriageLine_PT.SetRange(Barcode, InputBarcode_P);
-            if not PickingCarriageLine_PT.FindSet then begin
+            if not PickingCarriageLine_PT.FindSet() then begin
                 exit(false);
             end;
         end else begin
@@ -176,7 +176,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     procedure FindWhseActivitityPerPickingCarriage(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"): Code[20]
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
-        PickCarrInUseErr: Label 'Picking Carriage is already used by User %1 for Picking %2.', Comment = '%1';
+        PickCarrInUseErr: Label 'Picking Carriage is already used by User %1 for Picking %2.', Comment = '%1 %2';
     begin
         Clear(WarehouseActivityHeader_LT);
         if WarehouseActivityHeader_PT."No." <> '' then
@@ -204,7 +204,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         Clear(PickingCarriageLine_PT);
         PickingCarriageLine_PT.SetCurrentKey(Barcode);
         PickingCarriageLine_PT.SetRange(Barcode, InputBarcode_P);
-        if not PickingCarriageLine_PT.FindSet then begin
+        if not PickingCarriageLine_PT.FindSet() then begin
             Clear(PickingCarriageLine_PT);
             exit(false);
         end;
@@ -227,7 +227,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         Clear(PickingCarriageLine_LT);
         PickingCarriageLine_LT.SetCurrentKey(Barcode);
         PickingCarriageLine_LT.SetRange(Barcode, InputBarcode_P);
-        if not PickingCarriageLine_LT.FindSet then begin
+        if not PickingCarriageLine_LT.FindSet() then begin
             Clear(PickingCarriageHeader_PT);
             exit(false);
         end;
@@ -242,15 +242,15 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     procedure CheckAllPickLinesHasAContainerNo(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; OnlyCheck_P: Boolean; ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
-        PickingCarriageHeader_LTT: Record "BET FN Picking Carriage Header" temporary;
+        TempPickingCarriageHeader_LTT: Record "BET FN Picking Carriage Header" temporary;
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         UpdateWarehouseActivityLine_LT: Record "Warehouse Activity Line";
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        WarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
+        TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
         FindFreeContainer_L: Boolean;
         CurrContainerNo_L: Code[10];
         FreeContNotFoundErr: Label 'Es wasn''t found a %1.', Comment = '%1';
-        PickCarrNoErr: Label 'For Picking No. %1 was assigned a picking carriage %2.', Comment = '%1';
+        PickCarrNoErr: Label 'For Picking No. %1 was assigned a picking carriage %2.', Comment = '%1 %2';
         InternalErr: Label 'internal Error!';
         MultipleContAssignedErr: Label 'One Whse.Shipment was assigned more than one %1.', Comment = '%1';
     begin
@@ -268,7 +268,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
         WarehouseActivityLine_LT.SetFilter("BET FN Picking Carriage No", '<>%1&<>%2', PickingCarriageHeader_PT."No.", '');
-        if WarehouseActivityLine_LT.FindFirst then begin
+        if WarehouseActivityLine_LT.FindFirst() then begin
             if ShowError_P then
                 Error(PickCarrNoErr, WarehouseActivityHeader_PT."No.", WarehouseActivityLine_LT."BET FN Picking Carriage No");
             exit(false);
@@ -286,11 +286,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             exit(false);
 
         //4. Container den WA Zeilen zuweisen!
-        WarehouseShipmentHeader_LTT.Reset();
-        WarehouseShipmentHeader_LTT.DeleteAll();
+        TempWarehouseShipmentHeader_LTT.Reset();
+        TempWarehouseShipmentHeader_LTT.DeleteAll();
 
-        PickingCarriageHeader_LTT.Reset();
-        PickingCarriageHeader_LTT.DeleteAll();
+        TempPickingCarriageHeader_LTT.Reset();
+        TempPickingCarriageHeader_LTT.DeleteAll();
 
         //über alle Zeilen gehen und prüfen, wer welche Container Zuordnung bekommen hat
         WarehouseActivityLine_LT.SetRange("BET FN Picking Carriage No");
@@ -314,18 +314,18 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         repeat
             //je WA einen Container zuweisen!
             //diesen COntainer dann auf die Whs. Act. Line zuordnen, damit dem Kommissionier der Container + Farbe angezeigt werden kann!
-            if not WarehouseShipmentHeader_LTT.Get(WarehouseActivityLine_LT."Whse. Document No.") then begin
+            if not TempWarehouseShipmentHeader_LTT.Get(WarehouseActivityLine_LT."Whse. Document No.") then begin
 
                 //nur ein BEhälter für die Kommissionierung, am Ende wird in einzelne Pakete geschoben
                 //Für diesen Wagen existiert nur ein Behälter, der auf alle WAs zugeordnet wird
                 if PickingCarriageHeader_PT.Type = PickingCarriageHeader_PT.Type::"One Item Order" then begin
-                    PickingCarriageHeader_LTT.Reset();
-                    PickingCarriageHeader_LTT.DeleteAll();
+                    TempPickingCarriageHeader_LTT.Reset();
+                    TempPickingCarriageHeader_LTT.DeleteAll();
                 end;
 
-                WarehouseShipmentHeader_LTT.Init();
-                WarehouseShipmentHeader_LTT."No." := WarehouseActivityLine_LT."Whse. Document No.";
-                WarehouseShipmentHeader_LTT.Insert();
+                TempWarehouseShipmentHeader_LTT.Init();
+                TempWarehouseShipmentHeader_LTT."No." := WarehouseActivityLine_LT."Whse. Document No.";
+                TempWarehouseShipmentHeader_LTT.Insert();
 
                 UpdateWarehouseActivityLine_LT.Reset();
                 UpdateWarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityLine_LT."Activity Type");
@@ -334,7 +334,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 UpdateWarehouseActivityLine_LT.SetRange("Whse. Document No.", WarehouseActivityLine_LT."Whse. Document No.");
                 UpdateWarehouseActivityLine_LT.SetFilter("Picking Container No.", '<>%1', '');
                 //wenn bereits ein Container zugewiesen wurde
-                if UpdateWarehouseActivityLine_LT.FindFirst then begin
+                if UpdateWarehouseActivityLine_LT.FindFirst() then begin
                     //sollte hier eigentlich nie rein kommen!
                     UpdateWarehouseActivityLine_LT.TestField("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
 
@@ -348,11 +348,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                     IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT, CurrContainerNo_L);//harter Fehler, sollte nicht sein!
 
                     UpdateWarehouseActivityLine_LT.SetRange("Picking Container No.", '');
-                    if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, PickingCarriageHeader_LTT) then begin
+                    if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, TempPickingCarriageHeader_LTT) then begin
                         UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
                         UpdateWarehouseActivityLine_LT.ModifyAll("Picking Container No.", CurrContainerNo_L);
                         //Paket erstellen
-                        FindOrCreatePackageForContainer(PackageHeader_LT, WarehouseShipmentHeader_LTT."No.", WarehouseActivityHeader_PT."No.", PickingCarriageHeader_PT."No.", CurrContainerNo_L);
+                        FindOrCreatePackageForContainer(PackageHeader_LT, TempWarehouseShipmentHeader_LTT."No.", WarehouseActivityHeader_PT."No.", PickingCarriageHeader_PT."No.", CurrContainerNo_L);
                     end else
                         Error(InternalErr);
                 end else begin
@@ -365,14 +365,14 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                         CurrContainerNo_L := PickingCarriageLine_LT.Barcode;
                         IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT, CurrContainerNo_L);//harter Fehler, sollte nicht sein!
                         UpdateWarehouseActivityLine_LT.SetRange("Picking Container No.", '');
-                        if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, PickingCarriageHeader_LTT) then begin
+                        if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, TempPickingCarriageHeader_LTT) then begin
                             UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
                             UpdateWarehouseActivityLine_LT.ModifyAll("Picking Container No.", CurrContainerNo_L);
                             FindFreeContainer_L := true;
                             //Paket erstellen
-                            FindOrCreatePackageForContainer(PackageHeader_LT, WarehouseShipmentHeader_LTT."No.", WarehouseActivityHeader_PT."No.", PickingCarriageHeader_PT."No.", CurrContainerNo_L);
+                            FindOrCreatePackageForContainer(PackageHeader_LT, TempWarehouseShipmentHeader_LTT."No.", WarehouseActivityHeader_PT."No.", PickingCarriageHeader_PT."No.", CurrContainerNo_L);
                         end;
-                    until (PickingCarriageLine_LT.Next = 0) or FindFreeContainer_L;
+                    until (PickingCarriageLine_LT.Next() = 0) or FindFreeContainer_L;
                     if not FindFreeContainer_L then
                         Error(FreeContNotFoundErr, WarehouseActivityLine_LT.FieldCaption("Picking Container No."));
                 end;
@@ -397,7 +397,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     local procedure IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; CurrContainerNo_P: Code[10]): Boolean
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        PickContAlreadyUsedErr: Label '%1 %2 used in an other picking document.', Comment = '%1';
+        PickContAlreadyUsedErr: Label '%1 %2 used in an other picking document.', Comment = '%1 %2';
     begin
         //Darf nichtt sein, aber als Prüfung für den Anfang nicht verkehrt
         //Kann vorkommen, wenn beim Kommissionierung leer gemeldet wird, und die Zeile nicht mehr kommissioniert wird.
@@ -427,9 +427,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     begin
         Clear(PickingCarriageLine_LT);
         PickingCarriageLine_LT.SetRange("Document No.", PickingCarriageHeader_PT."No.");
-        if PickingCarriageLine_LT.FindSet then begin
+        if PickingCarriageLine_LT.FindSet() then begin
             repeat
-                PackageHeader_LT.LockTable;
+                PackageHeader_LT.LockTable();
                 if PackageHeader_LT.Get(PickingCarriageLine_LT.Barcode) then begin
                     //Wenn jemand die Kommissionierung löscht und die Komm Waagen und deren Pakete auch, ist die Ware weg
                     //Wie geht man mit so einem Fall um
@@ -462,7 +462,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             PickingCarriageLine_LT.Reset();
             PickingCarriageLine_LT.SetRange("Document No.", PickingCarriageNo_P);
             PickingCarriageLine_LT.SetRange(Barcode, PickingContainerNo_P);
-            PickingCarriageLine_LT.FindFirst;
+            PickingCarriageLine_LT.FindFirst();
             PickingCarriageLine_LT.CalcFields(Picture);
             Clear(PackageHeader_PT."Picking Container Picture");
             PackageHeader_PT."Is Picking Container" := true;
@@ -482,7 +482,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
+        TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
         NoOfKLTs_L: Integer;
         NoOfWhseShipmentsToCollect_L: Integer;
     begin
@@ -509,8 +509,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
         // 1. Finden aller MOP-fähigen, nocht nicht verwendeten WAs,
         Clear(WarehouseShipmentHeader_LT);
-        WarehouseShipmentHeader_LTT.Reset();
-        WarehouseShipmentHeader_LTT.DeleteAll();
+        TempWarehouseShipmentHeader_LTT.Reset();
+        TempWarehouseShipmentHeader_LTT.DeleteAll();
 
         WarehouseShipmentHeader_LT.Reset();
         //TODO SchlüsseL?
@@ -524,17 +524,17 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         end;
         WarehouseShipmentHeader_LT.SetFilter("Document Status", '<>%1&<>%2', WarehouseShipmentHeader_LT."Document Status"::"Completely Picked", WarehouseShipmentHeader_LT."Document Status"::"Completely Shipped");
         WarehouseShipmentHeader_LT.SetRange("BET FN No Printed", 0);
-        if WarehouseShipmentHeader_LT.FindSet then begin
+        if WarehouseShipmentHeader_LT.FindSet() then begin
             repeat
                 if not WhseShipmentAlreadyInMultiPicking(WarehouseShipmentHeader_LT) then begin
-                    AddWhseShptHeader(WarehouseShipmentHeader_LTT, WarehouseShipmentHeader_LT);
+                    AddWhseShptHeader(TempWarehouseShipmentHeader_LTT, WarehouseShipmentHeader_LT);
                     NoOfWhseShipmentsToCollect_L -= 1;
                 end;
-            until (WarehouseShipmentHeader_LT.Next = 0) or (NoOfWhseShipmentsToCollect_L = 0);
+            until (WarehouseShipmentHeader_LT.Next() = 0) or (NoOfWhseShipmentsToCollect_L = 0);
         end;
 
-        if WarehouseShipmentHeader_LTT.Count > 0 then
-            exit(CreateWhsePickFromWhseWorksheetLine(WarehouseShipmentHeader_LTT, LocationCode_P));
+        if TempWarehouseShipmentHeader_LTT.Count() > 0 then
+            exit(CreateWhsePickFromWhseWorksheetLine(TempWarehouseShipmentHeader_LTT, LocationCode_P));
 
         exit('');
     end;
@@ -596,7 +596,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         Clear(WhseShipmentsCreatePick_LR);
         WhseShipmentsCreatePick_LR.SetTableView(WarehouseShipmentHeader_LT);
         WhseShipmentsCreatePick_LR.UseRequestPage(false);
-        WhseShipmentsCreatePick_LR.RunModal;
+        WhseShipmentsCreatePick_LR.RunModal();
         WhseShipmentsCreatePick_LR.OnAfterPostReport(FirstActivityNo_L, LastActivityNo_L);
         if FirstActivityNo_L = '' then
             Error(PickDocNotCreatedErr);
@@ -732,14 +732,14 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 WhseShipPackageLine_LT."Create at Time" := Time;
                 WhseShipPackageLine_LT.Insert();
 
-                ContainerPackageLine_LT.Delete;
+                ContainerPackageLine_LT.Delete();
             until ContainerPackageLine_LT.Next() = 0;
         end;
 
         ContainerPackageLine_LT.Reset();
         ContainerPackageLine_LT.SetRange("Document No.", ContainerPackageHeader_LT."No.");
         if ContainerPackageLine_LT.IsEmpty() then
-            ContainerPackageHeader_LT.Delete;
+            ContainerPackageHeader_LT.Delete();
 
         FindPickingCarriageFromContainerNo(PickingCarriageHeader_LT, ContainerNo_P);
         if PickingCarriageFunctions_LC.CheckReOpenPickingCarriage(PickingCarriageHeader_LT) then

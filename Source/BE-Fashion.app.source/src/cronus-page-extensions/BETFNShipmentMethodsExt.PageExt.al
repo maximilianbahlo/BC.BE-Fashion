@@ -8,7 +8,7 @@ pageextension 5079212 "BET FN Shipment Methods Ext" extends "Shipment Methods"
     {
         addafter(Description)
         {
-            field("Calculate Freight"; "BET FN Calculate Freight")
+            field("Calculate Freight"; Rec."BET FN Calculate Freight")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the freight will be calculated.';

@@ -22,49 +22,49 @@ page 5079252 "BET FN Price Mgt"
         {
             group(Allgemein)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
-                        AssistEdit(Rec);
+                        Rec.AssistEdit(Rec);
                     end;
                 }
-                field("Reduction Date"; "Reduction Date")
+                field("Reduction Date"; Rec."Reduction Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Date.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                     Editable = false;
                 }
-                field("Customer Price Group"; "Customer Price Group")
+                field("Customer Price Group"; Rec."Customer Price Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Price Group.';
                 }
-                field("Expected Reduction Amount"; "Expected Reduction Amount")
+                field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Reduction Amount.';
                 }
-                field("Expected Inventory Sales Value"; "Expected Inventory Sales Value")
+                field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Inventory Sales Value.';
                 }
-                field("Created by User"; "Created by User")
+                field("Created by User"; Rec."Created by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';
                     Visible = false;
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
@@ -81,7 +81,7 @@ page 5079252 "BET FN Price Mgt"
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                     begin
                         //BETERNA TK 25.04.2018 #1121 ...
-                        Modify();
+                        Rec.Modify();
                         Commit();
                         //Ende
 
@@ -92,15 +92,17 @@ page 5079252 "BET FN Price Mgt"
                         CurrPage.Update();
                     end;
                 }
-                field("Use Rounded Prices"; "Use Rounded Prices")
+                field("Use Rounded Prices"; Rec."Use Rounded Prices")
                 {
+                    ToolTip = 'Specifies if rounded prices should be used.';
                 }
-                field("Rounded Price Code"; "Rounded Price Code")
+                field("Rounded Price Code"; Rec."Rounded Price Code")
                 {
+                    ToolTip = 'Specifies the Rounded Price Code.';
 
                     trigger OnValidate()
                     begin
-                        CurrPage.SaveRecord;
+                        CurrPage.SaveRecord();
                     end;
                 }
             }
@@ -151,7 +153,7 @@ page 5079252 "BET FN Price Mgt"
                     trigger OnAction()
                     begin
                         PriceManagement_GT.Reset();
-                        PriceManagement_GT.Get("No.");
+                        PriceManagement_GT.Get(Rec."No.");
                         PriceManagement_GT.SetRecFilter();
                         if PriceManagement_GT.Find('-') then
                             Report.RunModal(Report::"BET FN Create Price Mgt Lns", true, false, PriceManagement_GT);
@@ -212,7 +214,7 @@ page 5079252 "BET FN Price Mgt"
                     var
                         PriceManagement_LT: Record "BET FN Price Mgt Header";
                     begin
-                        PriceManagement_LT.SetRange("No.", "No.");
+                        PriceManagement_LT.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"BET FN Gross Sales Price Mods", true, false, PriceManagement_LT);
                     end;
                 }
@@ -252,7 +254,7 @@ page 5079252 "BET FN Price Mgt"
                         PostDocQst: Label 'Post price management %1?', Comment = '%1';
                     begin
                         Clear(PostPriceManagment_GC);
-                        if not Confirm(PostDocQst, true, "No.") then
+                        if not Confirm(PostDocQst, true, Rec."No.") then
                             exit;
                         PostPriceManagment_GC.Run(Rec);
                     end;

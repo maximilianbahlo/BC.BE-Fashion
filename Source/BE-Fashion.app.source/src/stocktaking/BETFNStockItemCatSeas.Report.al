@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 report 5079353 "BET FN Stock Item Cat Seas"
 {

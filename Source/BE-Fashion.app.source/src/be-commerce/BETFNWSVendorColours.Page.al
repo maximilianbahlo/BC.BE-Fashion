@@ -20,22 +20,22 @@ page 5407576 "BET FN WS Vendor Colours"
             repeater(Control5079208)
             {
                 ShowCaption = false;
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Colour Code"; "Vendor Colour Code")
+                field("Vendor Colour Code"; Rec."Vendor Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour Code.';
                 }
-                field("Vendor Colour Description"; "Vendor Colour Description")
+                field("Vendor Colour Description"; Rec."Vendor Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour Description.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
@@ -110,7 +110,7 @@ page 5407576 "BET FN WS Vendor Colours"
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
     begin
         Clear(WebshopTextMgt_LC);
-        WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(Database::"BET FN Vendor Colour", "Vendor No.", "Vendor Colour Code", '', '', FieldNo("Vendor Colour Description"));
+        WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(Database::"BET FN Vendor Colour", Rec."Vendor No.", Rec."Vendor Colour Code", '', '', Rec.FieldNo("Vendor Colour Description"));
     end;
 
     [Scope('OnPrem')]
@@ -119,7 +119,7 @@ page 5407576 "BET FN WS Vendor Colours"
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
     begin
         Clear(WebshopTextMgt_LC);
-        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Vendor Colour", "Vendor No.", "Vendor Colour Code", '', '', false, true, FieldNo("Vendor Colour Description"));
+        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Vendor Colour", Rec."Vendor No.", Rec."Vendor Colour Code", '', '', false, true, Rec.FieldNo("Vendor Colour Description"));
         CurrPage.Update(false);
     end;
 }

@@ -21,67 +21,67 @@ page 5079306 "BET FN Product Planning List"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Plan Type"; "Plan Type")
+                field("Plan Type"; Rec."Plan Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Type.';
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field(Division; Division)
+                field(Division; Rec.Division)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Delivery Type"; "Delivery Type")
+                field("Delivery Type"; Rec."Delivery Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Delivery Type.';
                 }
-                field("1. Delivery Date"; "1. Delivery Date")
+                field("1. Delivery Date"; Rec."1. Delivery Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the first Delivery Date.';
                 }
-                field("Delivery Rhythm"; "Delivery Rhythm")
+                field("Delivery Rhythm"; Rec."Delivery Rhythm")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Delivery Rhythm.';
                 }
-                field("Not activ"; "Not activ")
+                field("Not activ"; Rec."Not activ")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Product Planning is not active.';

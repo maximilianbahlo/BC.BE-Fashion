@@ -1,6 +1,7 @@
 /// <summary>
-/// [item-avail-matrix]
-/// Modules: 
+/// 
+/// 
+/// Modules: [item-avail-matrix]
 /// </summary>
 page 5232545 "BET FN Item Availability Mtx"
 {
@@ -15,6 +16,7 @@ page 5232545 "BET FN Item Availability Mtx"
     PageType = Worksheet;
     SourceTable = "BET FN Whole Sale Availability";
     SourceTableView = SORTING("Line No.");
+    UsageCategory = None;
 
     layout
     {
@@ -80,7 +82,7 @@ page 5232545 "BET FN Item Availability Mtx"
                         ColoursAssigned_LT: Record "BET FN Colours Assigned";
                     begin
                         ColoursAssigned_LT.Reset();
-                        ColoursAssigned_LT.SetFilter("Item No.", GetFilter("Item No. Filter"));
+                        ColoursAssigned_LT.SetFilter("Item No.", Rec.GetFilter("Item No. Filter"));
                         if Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK then begin
                             if ColourFilter_G = '' then
                                 ColourFilter_G := ColoursAssigned_LT."Colour Code"
@@ -113,7 +115,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     begin
                         SizeRunsAssigned_LT.Reset();
                         SizeRunsAssigned_LT.SetCurrentKey("Item No.");
-                        SizeRunsAssigned_LT.SetFilter("Item No.", GetFilter("Item No. Filter"));
+                        SizeRunsAssigned_LT.SetFilter("Item No.", Rec.GetFilter("Item No. Filter"));
                         if Page.RunModal(0, SizeRunsAssigned_LT) = Action::LookupOK then begin
                             if SizeRunFilter_G = '' then
                                 SizeRunFilter_G := SizeRunsAssigned_LT."Size Run"
@@ -175,43 +177,43 @@ page 5232545 "BET FN Item Availability Mtx"
             {
                 Editable = false;
                 ShowCaption = false;
-                field("Loc. Code"; "Location Code")
+                field("Loc. Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Caption = 'Location Code';
                     ToolTip = 'Specifies the Location Code.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Caption = 'Item No.';
                     ToolTip = 'Specifies the Item No.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Item Description';
                     ToolTip = 'Specifies the Item Description.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Caption = 'Colour';
                     ToolTip = 'Specifies the Colour.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Colour Description';
                     ToolTip = 'Specifies the Colour Description.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Caption = 'Size Run';
                     ToolTip = 'Specifies the Size Run.';
                 }
-                field(DateCol; Date)
+                field(DateCol; Rec.Date)
                 {
                     ApplicationArea = All;
                     Editable = false;
@@ -225,14 +227,14 @@ page 5232545 "BET FN Item Availability Mtx"
                     ToolTip = 'Specifies the Week.';
 
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Caption = 'Text';
                     Editable = false;
                     ToolTip = 'Specifies the Text.';
                 }
-                field("Total Quantity"; "Total Quantity")
+                field("Total Quantity"; Rec."Total Quantity")
                 {
                     ApplicationArea = All;
                     BlankZero = true;
@@ -241,7 +243,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = TotalQuantityAttention_G;
                     ToolTip = 'Specifies the Total Quantity.';
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[1];
@@ -249,7 +251,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention1_G;
                     ToolTip = 'Specifies the Field 1.';
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[2];
@@ -257,7 +259,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention2_G;
                     ToolTip = 'Specifies the Field 2.';
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[3];
@@ -265,7 +267,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention3_G;
                     ToolTip = 'Specifies the Field 3.';
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[4];
@@ -273,7 +275,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention4_G;
                     ToolTip = 'Specifies the Field 4.';
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[5];
@@ -281,7 +283,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention5_G;
                     ToolTip = 'Specifies the Field 5.';
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[6];
@@ -289,7 +291,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention6_G;
                     ToolTip = 'Specifies the Field 6.';
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[7];
@@ -297,7 +299,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention7_G;
                     ToolTip = 'Specifies the Field 7.';
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[8];
@@ -305,7 +307,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention8_G;
                     ToolTip = 'Specifies the Field 8.';
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[9];
@@ -313,7 +315,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention9_G;
                     ToolTip = 'Specifies the Field 9.';
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[10];
@@ -321,7 +323,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention10_G;
                     ToolTip = 'Specifies the Field 10.';
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[11];
@@ -329,7 +331,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention11_G;
                     ToolTip = 'Specifies the Field 11.';
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[12];
@@ -337,7 +339,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention12_G;
                     ToolTip = 'Specifies the Field 12.';
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[13];
@@ -345,7 +347,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention13_G;
                     ToolTip = 'Specifies the Field 13.';
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[14];
@@ -353,7 +355,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention14_G;
                     ToolTip = 'Specifies the Field 14.';
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[15];
@@ -361,7 +363,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention15_G;
                     ToolTip = 'Specifies the Field 15.';
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[16];
@@ -369,7 +371,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention16_G;
                     ToolTip = 'Specifies the Field 16.';
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[17];
@@ -377,7 +379,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention17_G;
                     ToolTip = 'Specifies the Field 17.';
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[18];
@@ -385,7 +387,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention18_G;
                     ToolTip = 'Specifies the Field 18.';
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[19];
@@ -393,7 +395,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention19_G;
                     ToolTip = 'Specifies the Field 19.';
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[20];
@@ -401,7 +403,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention20_G;
                     ToolTip = 'Specifies the Field 20.';
                 }
-                field("Field 21"; "Field 21")
+                field("Field 21"; Rec."Field 21")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[21];
@@ -409,7 +411,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention21_G;
                     ToolTip = 'Specifies the Field 21.';
                 }
-                field("Field 22"; "Field 22")
+                field("Field 22"; Rec."Field 22")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[22];
@@ -417,7 +419,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention22_G;
                     ToolTip = 'Specifies the Field 22.';
                 }
-                field("Field 23"; "Field 23")
+                field("Field 23"; Rec."Field 23")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[23];
@@ -425,7 +427,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention23_G;
                     ToolTip = 'Specifies the Field 23.';
                 }
-                field("Field 24"; "Field 24")
+                field("Field 24"; Rec."Field 24")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[24];
@@ -433,7 +435,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention24_G;
                     ToolTip = 'Specifies the Field 24.';
                 }
-                field("Field 25"; "Field 25")
+                field("Field 25"; Rec."Field 25")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[25];
@@ -441,7 +443,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention25_G;
                     ToolTip = 'Specifies the Field 25.';
                 }
-                field("Field 26"; "Field 26")
+                field("Field 26"; Rec."Field 26")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[26];
@@ -449,7 +451,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention26_G;
                     ToolTip = 'Specifies the Field 26.';
                 }
-                field("Field 27"; "Field 27")
+                field("Field 27"; Rec."Field 27")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[27];
@@ -457,7 +459,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention27_G;
                     ToolTip = 'Specifies the Field 27.';
                 }
-                field("Field 28"; "Field 28")
+                field("Field 28"; Rec."Field 28")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[28];
@@ -465,7 +467,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention28_G;
                     ToolTip = 'Specifies the Field 28.';
                 }
-                field("Field 29"; "Field 29")
+                field("Field 29"; Rec."Field 29")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[29];
@@ -473,7 +475,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention29_G;
                     ToolTip = 'Specifies the Field 29.';
                 }
-                field("Field 30"; "Field 30")
+                field("Field 30"; Rec."Field 30")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[30];
@@ -481,7 +483,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention30_G;
                     ToolTip = 'Specifies the Field 30.';
                 }
-                field("Field 31"; "Field 31")
+                field("Field 31"; Rec."Field 31")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[31];
@@ -489,7 +491,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention31_G;
                     ToolTip = 'Specifies the Field 31.';
                 }
-                field("Field 32"; "Field 32")
+                field("Field 32"; Rec."Field 32")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[32];
@@ -497,7 +499,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention32_G;
                     ToolTip = 'Specifies the Field 32.';
                 }
-                field("Field 33"; "Field 33")
+                field("Field 33"; Rec."Field 33")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[33];
@@ -505,7 +507,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention33_G;
                     ToolTip = 'Specifies the Field 33.';
                 }
-                field("Field 34"; "Field 34")
+                field("Field 34"; Rec."Field 34")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[34];
@@ -513,7 +515,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention34_G;
                     ToolTip = 'Specifies the Field 34.';
                 }
-                field("Field 35"; "Field 35")
+                field("Field 35"; Rec."Field 35")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[35];
@@ -521,7 +523,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention35_G;
                     ToolTip = 'Specifies the Field 35.';
                 }
-                field("Field 36"; "Field 36")
+                field("Field 36"; Rec."Field 36")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[36];
@@ -529,7 +531,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention36_G;
                     ToolTip = 'Specifies the Field 36.';
                 }
-                field("Field 37"; "Field 37")
+                field("Field 37"; Rec."Field 37")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[37];
@@ -537,7 +539,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention37_G;
                     ToolTip = 'Specifies the Field 37.';
                 }
-                field("Field 38"; "Field 38")
+                field("Field 38"; Rec."Field 38")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[38];
@@ -545,7 +547,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention38_G;
                     ToolTip = 'Specifies the Field 38.';
                 }
-                field("Field 39"; "Field 39")
+                field("Field 39"; Rec."Field 39")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[39];
@@ -553,7 +555,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     StyleExpr = FieldAttention39_G;
                     ToolTip = 'Specifies the Field 39.';
                 }
-                field("Field 40"; "Field 40")
+                field("Field 40"; Rec."Field 40")
                 {
                     ApplicationArea = All;
                     CaptionClass = SizeCaption_G[40];
@@ -628,10 +630,10 @@ page 5232545 "BET FN Item Availability Mtx"
                         InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                     begin
                         Clear(InventoryMatrix_LP);
-                        InventoryMatrix_LP.SetItemNoFilter("Item No.");
-                        InventoryMatrix_LP.SetColourFilter(Colour);
-                        InventoryMatrix_LP.SetLocationFilter("Location Code");
-                        InventoryMatrix_LP.SetSizeRunFilter("Size Run");
+                        InventoryMatrix_LP.SetItemNoFilter(Rec."Item No.");
+                        InventoryMatrix_LP.SetColourFilter(Rec.Colour);
+                        InventoryMatrix_LP.SetLocationFilter(Rec."Location Code");
+                        InventoryMatrix_LP.SetSizeRunFilter(Rec."Size Run");
                         // if IsServiceTier then
                         //     InventoryMatrix_LP.Run
                         // else
@@ -644,17 +646,17 @@ page 5232545 "BET FN Item Availability Mtx"
 
     trigger OnAfterGetCurrRecord()
     begin
-        WholeSaleAvailabilityTemp_GTT.Reset();
+        TempWholeSaleAvailability_GTT.Reset();
 
-        if not "Date horizontal" then begin
-            WholeSaleAvailabilityTemp_GTT.SetRange("Item No.", "Item No.");
-            WholeSaleAvailabilityTemp_GTT.SetRange(Colour, Colour);
-            WholeSaleAvailabilityTemp_GTT.SetRange("Size Run", "Size Run");
+        if not Rec."Date horizontal" then begin
+            TempWholeSaleAvailability_GTT.SetRange("Item No.", Rec."Item No.");
+            TempWholeSaleAvailability_GTT.SetRange(Colour, Rec.Colour);
+            TempWholeSaleAvailability_GTT.SetRange("Size Run", Rec."Size Run");
         end;
 
-        WholeSaleAvailabilityTemp_GTT.SetRange("Line Type", "Line Type"::Size);
-        if WholeSaleAvailabilityTemp_GTT.Find('-') then
-            ShowSize(WholeSaleAvailabilityTemp_GTT)
+        TempWholeSaleAvailability_GTT.SetRange("Line Type", Rec."Line Type"::Size);
+        if TempWholeSaleAvailability_GTT.Find('-') then
+            ShowSize(TempWholeSaleAvailability_GTT)
         else
             Clear(SizeCaption_G);
     end;
@@ -663,54 +665,54 @@ page 5232545 "BET FN Item Availability Mtx"
     var
         CWLbl: Label 'CW';
     begin
-        if Date = 0D then
+        if Rec.Date = 0D then
             Week_G := ''
         else
-            Week_G := CWLbl + ' ' + Format(Date2DWY(Date, 2));
+            Week_G := CWLbl + ' ' + Format(Date2DWY(Rec.Date, 2));
 
-        TotalQuantityOnFormat(Format("Total Quantity"));
-        Field1_OnFormat(Format("Field 1"));
-        Field2_OnFormat(Format("Field 2"));
-        Field3_OnFormat(Format("Field 3"));
-        Field4_OnFormat(Format("Field 4"));
-        Field5_OnFormat(Format("Field 5"));
-        Field6_OnFormat(Format("Field 6"));
-        Field7_OnFormat(Format("Field 7"));
-        Field8_OnFormat(Format("Field 8"));
-        Field9_OnFormat(Format("Field 9"));
-        Field10_OnFormat(Format("Field 10"));
-        Field11_OnFormat(Format("Field 11"));
-        Field12_OnFormat(Format("Field 12"));
-        Field13_OnFormat(Format("Field 13"));
-        Field14_OnFormat(Format("Field 14"));
-        Field15_OnFormat(Format("Field 15"));
-        Field16_OnFormat(Format("Field 16"));
-        Field17_OnFormat(Format("Field 17"));
-        Field18_OnFormat(Format("Field 18"));
-        Field19_OnFormat(Format("Field 19"));
-        Field20_OnFormat(Format("Field 20"));
+        TotalQuantityOnFormat(Format(Rec."Total Quantity"));
+        Field1_OnFormat(Format(Rec."Field 1"));
+        Field2_OnFormat(Format(Rec."Field 2"));
+        Field3_OnFormat(Format(Rec."Field 3"));
+        Field4_OnFormat(Format(Rec."Field 4"));
+        Field5_OnFormat(Format(Rec."Field 5"));
+        Field6_OnFormat(Format(Rec."Field 6"));
+        Field7_OnFormat(Format(Rec."Field 7"));
+        Field8_OnFormat(Format(Rec."Field 8"));
+        Field9_OnFormat(Format(Rec."Field 9"));
+        Field10_OnFormat(Format(Rec."Field 10"));
+        Field11_OnFormat(Format(Rec."Field 11"));
+        Field12_OnFormat(Format(Rec."Field 12"));
+        Field13_OnFormat(Format(Rec."Field 13"));
+        Field14_OnFormat(Format(Rec."Field 14"));
+        Field15_OnFormat(Format(Rec."Field 15"));
+        Field16_OnFormat(Format(Rec."Field 16"));
+        Field17_OnFormat(Format(Rec."Field 17"));
+        Field18_OnFormat(Format(Rec."Field 18"));
+        Field19_OnFormat(Format(Rec."Field 19"));
+        Field20_OnFormat(Format(Rec."Field 20"));
 
         //FN ROP 12.06.18...
-        Field21_OnFormat(Format("Field 21"));
-        Field22_OnFormat(Format("Field 22"));
-        Field23_OnFormat(Format("Field 23"));
-        Field24_OnFormat(Format("Field 24"));
-        Field25_OnFormat(Format("Field 25"));
-        Field26_OnFormat(Format("Field 26"));
-        Field27_OnFormat(Format("Field 27"));
-        Field28_OnFormat(Format("Field 28"));
-        Field29_OnFormat(Format("Field 29"));
-        Field30_OnFormat(Format("Field 30"));
-        Field31_OnFormat(Format("Field 31"));
-        Field32_OnFormat(Format("Field 32"));
-        Field33_OnFormat(Format("Field 33"));
-        Field34_OnFormat(Format("Field 34"));
-        Field35_OnFormat(Format("Field 35"));
-        Field36_OnFormat(Format("Field 36"));
-        Field37_OnFormat(Format("Field 37"));
-        Field38_OnFormat(Format("Field 38"));
-        Field39_OnFormat(Format("Field 39"));
-        Field40_OnFormat(Format("Field 40"));
+        Field21_OnFormat(Format(Rec."Field 21"));
+        Field22_OnFormat(Format(Rec."Field 22"));
+        Field23_OnFormat(Format(Rec."Field 23"));
+        Field24_OnFormat(Format(Rec."Field 24"));
+        Field25_OnFormat(Format(Rec."Field 25"));
+        Field26_OnFormat(Format(Rec."Field 26"));
+        Field27_OnFormat(Format(Rec."Field 27"));
+        Field28_OnFormat(Format(Rec."Field 28"));
+        Field29_OnFormat(Format(Rec."Field 29"));
+        Field30_OnFormat(Format(Rec."Field 30"));
+        Field31_OnFormat(Format(Rec."Field 31"));
+        Field32_OnFormat(Format(Rec."Field 32"));
+        Field33_OnFormat(Format(Rec."Field 33"));
+        Field34_OnFormat(Format(Rec."Field 34"));
+        Field35_OnFormat(Format(Rec."Field 35"));
+        Field36_OnFormat(Format(Rec."Field 36"));
+        Field37_OnFormat(Format(Rec."Field 37"));
+        Field38_OnFormat(Format(Rec."Field 38"));
+        Field39_OnFormat(Format(Rec."Field 39"));
+        Field40_OnFormat(Format(Rec."Field 40"));
         // ...FN ROP 12.06.18
     end;
 
@@ -718,9 +720,9 @@ page 5232545 "BET FN Item Availability Mtx"
     var
         Found_L: Boolean;
     begin
-        WholeSaleAvailabilityTemp_GTT.Copy(Rec);
-        Found_L := WholeSaleAvailabilityTemp_GTT.Find(Which);
-        Rec := WholeSaleAvailabilityTemp_GTT;
+        TempWholeSaleAvailability_GTT.Copy(Rec);
+        Found_L := TempWholeSaleAvailability_GTT.Find(Which);
+        Rec := TempWholeSaleAvailability_GTT;
         exit(Found_L);
     end;
 
@@ -728,9 +730,9 @@ page 5232545 "BET FN Item Availability Mtx"
     var
         ResultSteps_L: Integer;
     begin
-        WholeSaleAvailabilityTemp_GTT.Copy(Rec);
-        ResultSteps_L := WholeSaleAvailabilityTemp_GTT.Next(Steps);
-        Rec := WholeSaleAvailabilityTemp_GTT;
+        TempWholeSaleAvailability_GTT.Copy(Rec);
+        ResultSteps_L := TempWholeSaleAvailability_GTT.Next(Steps);
+        Rec := TempWholeSaleAvailability_GTT;
         exit(ResultSteps_L);
     end;
 
@@ -745,19 +747,19 @@ page 5232545 "BET FN Item Availability Mtx"
 
         if SetFilter_G then begin
             if ItemNoFilter_G <> '' then
-                SetFilter("Item No. Filter", ItemNoFilter_G);
+                Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
             if ColourFilter_G <> '' then
-                SetFilter("Colour Filter", ColourFilter_G);
+                Rec.SetFilter("Colour Filter", ColourFilter_G);
             if LocationFilter_G <> '' then
                 LocationCode_G := LocationFilter_G;
             if SizeRunFilter_G <> '' then
-                SetFilter("Size Run", SizeRunFilter_G);
+                Rec.SetFilter("Size Run", SizeRunFilter_G);
             CallCalculation();
         end;
     end;
 
     var
-        WholeSaleAvailabilityTemp_GTT: Record "BET FN Whole Sale Availability" temporary;
+        TempWholeSaleAvailability_GTT: Record "BET FN Whole Sale Availability" temporary;
         AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
         SizeCaption_G: array[40] of Code[30];
         LocationCode_G: Code[10];
@@ -904,8 +906,8 @@ page 5232545 "BET FN Item Availability Mtx"
     [Scope('OnPrem')]
     procedure DeleteTempRecord()
     begin
-        WholeSaleAvailabilityTemp_GTT.Reset();
-        WholeSaleAvailabilityTemp_GTT.DeleteAll();
+        TempWholeSaleAvailability_GTT.Reset();
+        TempWholeSaleAvailability_GTT.DeleteAll();
 
         CurrPage.Update();
     end;
@@ -926,9 +928,9 @@ page 5232545 "BET FN Item Availability Mtx"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        FilterGroup(2);
-        SetFilter("Line Type", '<>%1', "Line Type"::Size);
-        FilterGroup(0);
+        Rec.FilterGroup(2);
+        Rec.SetFilter("Line Type", '<>%1', Rec."Line Type"::Size);
+        Rec.FilterGroup(0);
 
         FashionSetup_LT.Get();
         LocationCode_G := FashionSetup_LT."Central Warehouse Whole Sale";
@@ -941,14 +943,14 @@ page 5232545 "BET FN Item Availability Mtx"
     var
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
     begin
-        "Location Code" := LocationCode_G;
-        AvailabilityCalcMgt_LC.CreatePrecalculation(ShowAllColours_G, true, Rec, WholeSaleAvailabilityTemp_GTT);
+        Rec."Location Code" := LocationCode_G;
+        AvailabilityCalcMgt_LC.CreatePrecalculation(ShowAllColours_G, true, Rec, TempWholeSaleAvailability_GTT);
     end;
 
     [Scope('OnPrem')]
     procedure SetItemNoFilter(ItemNo_P: Code[20])
     begin
-        Reset();
+        Rec.Reset();
         ClearAll();
         ItemNoFilter_G := ItemNo_P;
         SetFilter_G := true;
@@ -984,13 +986,13 @@ page 5232545 "BET FN Item Availability Mtx"
     local procedure ColourFilterGOnAfterValidate()
     begin
         DeleteTempRecord();
-        SetFilter("Colour Filter", ColourFilter_G);
+        Rec.SetFilter("Colour Filter", ColourFilter_G);
     end;
 
     local procedure SizeRunFilterGOnAfterValidate()
     begin
         DeleteTempRecord();
-        SetFilter("Size Run Filter", SizeRunFilter_G);
+        Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
     end;
 
     local procedure ShowAllColoursGOnAfterValidate()
@@ -1000,472 +1002,472 @@ page 5232545 "BET FN Item Availability Mtx"
 
     local procedure ItemNoFilterGOnAfterValidate()
     begin
-        SetFilter("Item No. Filter", ItemNoFilter_G);
+        Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
         ColourFilter_G := '';
-        SetFilter("Colour Filter", ColourFilter_G);
+        Rec.SetFilter("Colour Filter", ColourFilter_G);
         SizeRunFilter_G := '';
-        SetFilter("Size Run Filter", SizeRunFilter_G);
+        Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
         DeleteTempRecord();
     end;
 
     local procedure ItemNo2FilterGOnAfterValidate()
     begin
-        SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
+        Rec.SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
         ColourFilter_G := '';
-        SetFilter("Colour Filter", ColourFilter_G);
+        Rec.SetFilter("Colour Filter", ColourFilter_G);
         SizeRunFilter_G := '';
-        SetFilter("Size Run Filter", SizeRunFilter_G);
+        Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
         DeleteTempRecord();
     end;
 
     local procedure TotalQuantityOnFormat(Text: Text[1024])
     begin
-        if IsRed(Format("Total Quantity")) then
+        if IsRed(Format(Rec."Total Quantity")) then
             TotalQuantityAttention_G := true
         else
             TotalQuantityAttention_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field1_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 1") then
+        if IsRed(Rec."Field 1") then
             FieldAttention1_G := true
         else
             FieldAttention1_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field2_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 2") then
+        if IsRed(Rec."Field 2") then
             FieldAttention2_G := true
         else
             FieldAttention2_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field3_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 3") then
+        if IsRed(Rec."Field 3") then
             FieldAttention3_G := true
         else
             FieldAttention3_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field4_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 4") then
+        if IsRed(Rec."Field 4") then
             FieldAttention4_G := true
         else
             FieldAttention4_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field5_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 5") then
+        if IsRed(Rec."Field 5") then
             FieldAttention5_G := true
         else
             FieldAttention5_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field6_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 6") then
+        if IsRed(Rec."Field 6") then
             FieldAttention6_G := true
         else
             FieldAttention6_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field7_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 7") then
+        if IsRed(Rec."Field 7") then
             FieldAttention7_G := true
         else
             FieldAttention7_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field8_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 8") then
+        if IsRed(Rec."Field 8") then
             FieldAttention8_G := true
         else
             FieldAttention8_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field9_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 9") then
+        if IsRed(Rec."Field 9") then
             FieldAttention9_G := true
         else
             FieldAttention9_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field10_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 10") then
+        if IsRed(Rec."Field 10") then
             FieldAttention10_G := true
         else
             FieldAttention10_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field11_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 11") then
+        if IsRed(Rec."Field 11") then
             FieldAttention11_G := true
         else
             FieldAttention11_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field12_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 12") then
+        if IsRed(Rec."Field 12") then
             FieldAttention12_G := true
         else
             FieldAttention12_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field13_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 13") then
+        if IsRed(Rec."Field 13") then
             FieldAttention13_G := true
         else
             FieldAttention13_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field14_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 14") then
+        if IsRed(Rec."Field 14") then
             FieldAttention14_G := true
         else
             FieldAttention14_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field15_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 15") then
+        if IsRed(Rec."Field 15") then
             FieldAttention15_G := true
         else
             FieldAttention15_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field16_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 16") then
+        if IsRed(Rec."Field 16") then
             FieldAttention16_G := true
         else
             FieldAttention16_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field17_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 17") then
+        if IsRed(Rec."Field 17") then
             FieldAttention17_G := true
         else
             FieldAttention17_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field18_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 18") then
+        if IsRed(Rec."Field 18") then
             FieldAttention18_G := true
         else
             FieldAttention18_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field19_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 19") then
+        if IsRed(Rec."Field 19") then
             FieldAttention19_G := true
         else
             FieldAttention19_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field20_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 20") then
+        if IsRed(Rec."Field 20") then
             FieldAttention20_G := true
         else
             FieldAttention20_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field21_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 21") then
+        if IsRed(Rec."Field 21") then
             FieldAttention21_G := true
         else
             FieldAttention21_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field22_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 22") then
+        if IsRed(Rec."Field 22") then
             FieldAttention22_G := true
         else
             FieldAttention22_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field23_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 23") then
+        if IsRed(Rec."Field 23") then
             FieldAttention23_G := true
         else
             FieldAttention23_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field24_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 24") then
+        if IsRed(Rec."Field 24") then
             FieldAttention24_G := true
         else
             FieldAttention24_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field25_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 25") then
+        if IsRed(Rec."Field 25") then
             FieldAttention25_G := true
         else
             FieldAttention25_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field26_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 26") then
+        if IsRed(Rec."Field 26") then
             FieldAttention26_G := true
         else
             FieldAttention26_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field27_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 27") then
+        if IsRed(Rec."Field 27") then
             FieldAttention27_G := true
         else
             FieldAttention27_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field28_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 28") then
+        if IsRed(Rec."Field 28") then
             FieldAttention28_G := true
         else
             FieldAttention28_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field29_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 29") then
+        if IsRed(Rec."Field 29") then
             FieldAttention29_G := true
         else
             FieldAttention29_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field30_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 30") then
+        if IsRed(Rec."Field 30") then
             FieldAttention30_G := true
         else
             FieldAttention30_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field31_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 31") then
+        if IsRed(Rec."Field 31") then
             FieldAttention31_G := true
         else
             FieldAttention31_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field32_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 32") then
+        if IsRed(Rec."Field 32") then
             FieldAttention32_G := true
         else
             FieldAttention32_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field33_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 33") then
+        if IsRed(Rec."Field 33") then
             FieldAttention33_G := true
         else
             FieldAttention33_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field34_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 34") then
+        if IsRed(Rec."Field 34") then
             FieldAttention34_G := true
         else
             FieldAttention34_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field35_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 35") then
+        if IsRed(Rec."Field 35") then
             FieldAttention35_G := true
         else
             FieldAttention35_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field36_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 36") then
+        if IsRed(Rec."Field 36") then
             FieldAttention36_G := true
         else
             FieldAttention36_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field37_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 37") then
+        if IsRed(Rec."Field 37") then
             FieldAttention37_G := true
         else
             FieldAttention37_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field38_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 38") then
+        if IsRed(Rec."Field 38") then
             FieldAttention38_G := true
         else
             FieldAttention38_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field39_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 39") then
+        if IsRed(Rec."Field 39") then
             FieldAttention39_G := true
         else
             FieldAttention39_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field40_OnFormat(Text: Text[1024])
     begin
-        if IsRed("Field 40") then
+        if IsRed(Rec."Field 40") then
             FieldAttention40_G := true
         else
             FieldAttention40_G := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 }

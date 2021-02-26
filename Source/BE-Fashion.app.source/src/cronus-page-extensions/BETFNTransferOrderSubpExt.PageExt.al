@@ -8,7 +8,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
     {
         addafter("Item No.")
         {
-            field("Item No. 2"; "BET FN Item No 2")
+            field("Item No. 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
@@ -18,28 +18,28 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
 
         addafter(Description)
         {
-            field("Ident Numbers Type"; "BET FN Identification Nos Type")
+            field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ident Numbers Type.';
                 Visible = false;
             }
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -68,13 +68,13 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
 
         addafter("Receipt Date")
         {
-            field("New Gross Sales Price (LCY)"; "BET FN New Gross Sales Pr LCY")
+            field("New Gross Sales Price (LCY)"; Rec."BET FN New Gross Sales Pr LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the New Gross Sales Price (LCY).';
                 Editable = false;
             }
-            field("Tran. Gross Sales Price (LCY)"; "BET FN Transit Gs Sales Pr LCY")
+            field("Tran. Gross Sales Price (LCY)"; Rec."BET FN Transit Gs Sales Pr LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transfer Gross Sales Price (LCY).';
@@ -84,7 +84,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
 
         addafter("Shortcut Dimension 2 Code")
         {
-            field("Is Innercompany Posting"; "BET FN Is Innercompany Posting")
+            field("Is Innercompany Posting"; Rec."BET FN Is Innercompany Posting")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the transfer order will be posted using the "innercompany"-process.';
@@ -131,7 +131,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
                 trigger OnAction()
                 begin
                     //ShowReclasDimensions_FN;
-                    ShowDimensions();
+                    Rec.ShowDimensions();
                 end;
             }
         }
@@ -150,8 +150,8 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
                     ReservationEntry_LT: Record "Reservation Entry";
                 begin
                     ReservationEntry_LT.SetFilter("Source Type", '= %1', Database::"Transfer Line");
-                    ReservationEntry_LT.SetFilter("Source ID", "Document No.");
-                    ReservationEntry_LT.SetRange("Source Ref. No.", "Line No.");
+                    ReservationEntry_LT.SetFilter("Source ID", Rec."Document No.");
+                    ReservationEntry_LT.SetRange("Source Ref. No.", Rec."Line No.");
                     ReservationEntry_LT.SetRange("Reservation Status", ReservationEntry_LT."Reservation Status"::Surplus);
                     Page.RunModal(Page::"BET FN ID No Reserv Entrs", ReservationEntry_LT);
                 end;
@@ -163,7 +163,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
     procedure FindLastRecord_FN()
     begin
         CurrPage.SaveRecord();
-        if FindLast() then;
+        if Rec.FindLast() then;
         CurrPage.Update(false);
     end;
 }

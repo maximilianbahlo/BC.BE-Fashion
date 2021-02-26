@@ -21,47 +21,47 @@ page 5079366 "BET FN Keep In Stock Qty Lt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Colour Desription"; "Colour Desription")
+                field("Colour Desription"; Rec."Colour Desription")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Keep in Stock Quantity"; "Keep in Stock Quantity")
+                field("Keep in Stock Quantity"; Rec."Keep in Stock Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Keep in Stock Quantity.';

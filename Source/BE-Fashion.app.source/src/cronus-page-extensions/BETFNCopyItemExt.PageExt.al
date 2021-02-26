@@ -10,12 +10,12 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
     {
         addafter(ItemVariants)
         {
-            field("Copy selected variants"; "BET FN Copy Selected Variants")
+            field("Copy selected variants"; Rec."BET FN Copy Selected Variants")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the selected variants will be copied.';
             }
-            field("Copy only colours"; "BET FN Copy Only Colours")
+            field("Copy only colours"; Rec."BET FN Copy Only Colours")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if only colours will be copied.';
@@ -23,7 +23,7 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
         }
         addlast(General)
         {
-            field("Copy fashion docs"; "BET FN Copy Fashion Documents")
+            field("Copy fashion docs"; Rec."BET FN Copy Fashion Documents")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the fashion documents will be copied.';

@@ -19,17 +19,17 @@ page 5407563 "BET FN WS Categories"
         {
             repeater(Group)
             {
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -39,74 +39,74 @@ page 5407563 "BET FN WS Categories"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN WS Category",
-                                                                   "Webshop Channel Code",
-                                                                   Code,
+                                                                   Rec."Webshop Channel Code",
+                                                                   Rec.Code,
                                                                    '',
                                                                    '',
                                                                    false,
                                                                    true,
-                                                                   FieldNo(Description));
-                        CalcFields(Description);
+                                                                   Rec.FieldNo(Description));
+                        Rec.CalcFields(Description);
                     end;
                 }
-                field("Parent Category Code"; "Parent Category Code")
+                field("Parent Category Code"; Rec."Parent Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Parent Category Code.';
                 }
-                field(Active; Active)
+                field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Active.';
                 }
-                field(Path; Path)
+                field(Path; Rec.Path)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Path.';
                     Visible = false;
                 }
-                field("GetCategoryDescriptionPath(Rec)"; GetCategoryDescriptionPath(Rec))
+                field("GetCategoryDescriptionPath(Rec)"; Rec.GetCategoryDescriptionPath(Rec))
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GetCategoryDescriptionPath(Rec).';
-                    CaptionClass = '3,' + FieldCaption(Path);
+                    CaptionClass = '3,' + Rec.FieldCaption(Path);
                 }
-                field(Level; Level)
+                field(Level; Rec.Level)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level.';
                 }
-                field("Lowest Level"; "Lowest Level")
+                field("Lowest Level"; Rec."Lowest Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lowest Level.';
                 }
-                field(Hidden; Hidden)
+                field(Hidden; Rec.Hidden)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Hidden.';
                 }
-                field("Show Code"; "Show Code")
+                field("Show Code"; Rec."Show Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Show Code.';
                 }
-                field("Assignment Count"; "Assignment Count")
+                field("Assignment Count"; Rec."Assignment Count")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Assignment Count.';
                 }
-                field("Meta Title"; "Meta Title")
+                field("Meta Title"; Rec."Meta Title")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Meta Title.';
                 }
-                field("Meta Description"; "Meta Description")
+                field("Meta Description"; Rec."Meta Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Meta Description.';
                 }
-                field("Meta Tags"; "Meta Tags")
+                field("Meta Tags"; Rec."Meta Tags")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Meta Tags.';
@@ -151,14 +151,14 @@ page 5407563 "BET FN WS Categories"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN WS Category",
-                                                                   "Webshop Channel Code",
-                                                                   Code,
+                                                                   Rec."Webshop Channel Code",
+                                                                   Rec.Code,
                                                                    '',
                                                                    '',
                                                                    false,
                                                                    true,
-                                                                   FieldNo(Description));
-                        CalcFields(Description);
+                                                                   Rec.FieldNo(Description));
+                        Rec.CalcFields(Description);
                     end;
                 }
             }
@@ -201,7 +201,7 @@ page 5407563 "BET FN WS Categories"
     var
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
     begin
-        "Webshop Channel Code" := WebshopMgt_LC.GetDefaulltWebshopChannel();
+        Rec."Webshop Channel Code" := WebshopMgt_LC.GetDefaulltWebshopChannel();
     end;
 }
 

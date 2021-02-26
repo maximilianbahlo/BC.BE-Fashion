@@ -15,7 +15,7 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
     {
         area(content)
         {
-            field("Line Criteria"; "Item No." + ' / ' + Colour + ' / ' + "Size Run" + ' / ' + Size)
+            field("Line Criteria"; Rec."Item No." + ' / ' + Rec.Colour + ' / ' + Rec."Size Run" + ' / ' + Rec.Size)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Line Criteria.';
@@ -25,14 +25,14 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
             }
             repeater(Group)
             {
-                field("Quality Check Criteria Descr."; "Quality Check Criteria Descr.")
+                field("Quality Check Criteria Descr."; Rec."Quality Check Criteria Descr.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Criteria Description.';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Check o.k."; "Check o.k.")
+                field("Check o.k."; Rec."Check o.k.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Check o.k.';
@@ -42,12 +42,12 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
                         CurrPage.Update();
                     end;
                 }
-                field(Comment; Comment)
+                field(Comment; Rec.Comment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comment.';
                 }
-                field("Check o.k. (minor defects)"; "Check o.k. (minor defects)")
+                field("Check o.k. (minor defects)"; Rec."Check o.k. (minor defects)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Check o.k. (minor defects).';
@@ -57,12 +57,12 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
                         CurrPage.Update();
                     end;
                 }
-                field("Post Processing Needed"; "Post Processing Needed")
+                field("Post Processing Needed"; Rec."Post Processing Needed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Post Processing Needed.';
                 }
-                field("Check not o.k."; "Check not o.k.")
+                field("Check not o.k."; Rec."Check not o.k.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the check is not ok.';
@@ -72,31 +72,31 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
                         CurrPage.Update();
                     end;
                 }
-                field(Checked; Checked)
+                field(Checked; Rec.Checked)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the line has been checked.';
                     Editable = false;
                 }
-                field("Check Date"; "Check Date")
+                field("Check Date"; Rec."Check Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Check Date.';
                     Editable = false;
                 }
-                field("Check Time"; "Check Time")
+                field("Check Time"; Rec."Check Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Check Time.';
                     Editable = false;
                 }
-                field("Checked by User"; "Checked by User")
+                field("Checked by User"; Rec."Checked by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the checking user.';
                     Editable = false;
                 }
-                field("Measured By Code"; "Measured By Code")
+                field("Measured By Code"; Rec."Measured By Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Measured By Code.';
@@ -106,12 +106,12 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
                         CurrPage.Update();
                     end;
                 }
-                field("Measured by Name"; "Measured by Name")
+                field("Measured by Name"; Rec."Measured by Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Measured by Name.';
                 }
-                field("Approved By Code"; "Approved By Code")
+                field("Approved By Code"; Rec."Approved By Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Approved By Code.';
@@ -121,7 +121,7 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
                         CurrPage.Update();
                     end;
                 }
-                field("Approved By Name"; "Approved By Name")
+                field("Approved By Name"; Rec."Approved By Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Approved By Name.';

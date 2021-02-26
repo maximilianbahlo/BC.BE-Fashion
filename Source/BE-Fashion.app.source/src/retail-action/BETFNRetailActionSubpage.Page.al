@@ -18,57 +18,57 @@ page 5079258 "BET FN Retail Action Subpage"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field("Page"; Page)
+                field("Page"; Rec.Page)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Page.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
                     Editable = false;
                 }
-                field("Gross Sales Profit %"; "Gross Sales Profit %")
+                field("Gross Sales Profit %"; Rec."Gross Sales Profit %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Sales Profit %.';
                     Enabled = false;
                     Visible = false;
                 }
-                field("Action Reduction %"; "Action Reduction %")
+                field("Action Reduction %"; Rec."Action Reduction %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Action Reduction %.';
                 }
-                field("Campaign Unit Price"; "Campaign Unit Price")
+                field("Campaign Unit Price"; Rec."Campaign Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Campaign Unit Price.';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Action Profit %"; "Action Profit %")
+                field("Action Profit %"; Rec."Action Profit %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Action Profit %.';
@@ -76,42 +76,42 @@ page 5079258 "BET FN Retail Action Subpage"
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Price Includes VAT"; "Price Includes VAT")
+                field("Price Includes VAT"; Rec."Price Includes VAT")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the price includes VAT.';
                     Visible = false;
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                     Visible = false;
                 }
-                field("Default Price"; "Default Price")
+                field("Default Price"; Rec."Default Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Price.';
                     Visible = false;
                 }
-                field("Current Inventory"; "Current Inventory")
+                field("Current Inventory"; Rec."Current Inventory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Current Inventory.';
                     DecimalPlaces = 0 : 3;
                 }
-                field("Quantity in Order"; "Quantity in Order")
+                field("Quantity in Order"; Rec."Quantity in Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Order.';
                     DecimalPlaces = 0 : 3;
                 }
-                field("Quantity Saled"; "Quantity Saled")
+                field("Quantity Saled"; Rec."Quantity Saled")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Saled Quantity.';
                 }
-                field("Expected Receipt Date"; "Expected Receipt Date")
+                field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date.';

@@ -9,7 +9,7 @@ codeunit 5407828 "BET FN T5079216ColoursAssgdEH"
     var
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
     begin
-        if not rec.IsTemporary then
+        if not rec.IsTemporary() then
             // [be-commerce] Ping update to webshop.
             WebshopMgt_LC.CallUpdateItemFromColour(Rec, xRec, '');
     end;

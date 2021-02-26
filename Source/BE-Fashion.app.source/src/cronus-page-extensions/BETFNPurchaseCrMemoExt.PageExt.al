@@ -8,7 +8,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
     {
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -32,7 +32,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                     begin
                         Clear(PurchLine_LT);
-                        Modify(true);
+                        Rec.Modify(true);
                         BarcodeScanMgt_LC.InsertPurchLineFromScanfield(Barcode_G, Rec, Cancel_G, '');
 
                         Clear(Barcode_G);
@@ -113,7 +113,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
 
     trigger OnAfterGetRecord()
     begin
-        if "No." <> xRec."No." then
+        if Rec."No." <> xRec."No." then
             Cancel_G := false;
     end;
 

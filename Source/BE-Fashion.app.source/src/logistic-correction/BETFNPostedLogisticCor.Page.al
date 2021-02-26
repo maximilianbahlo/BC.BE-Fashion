@@ -20,59 +20,59 @@ page 5407661 "BET FN Posted Logistic Cor"
         {
             group(Allgemein)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Importance = Promoted;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Importance = Promoted;
                 }
-                field("Entry Type"; "Entry Type")
+                field("Entry Type"; Rec."Entry Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry Type.';
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date.';
                     Importance = Additional;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                     Importance = Promoted;
                 }
-                field("Reason Code"; "Reason Code")
+                field("Reason Code"; Rec."Reason Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reason Code.';
                 }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shortcut Dimension 1 Code.';
                     Importance = Additional;
                 }
-                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shortcut Dimension 2 Code.';
                     Importance = Additional;
                 }
-                field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
+                field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the General Business Posting Group.';
@@ -91,13 +91,13 @@ page 5407661 "BET FN Posted Logistic Cor"
                 group(Values)
                 {
                     Caption = 'Values';
-                    field("Qty. Positive Adjustment"; "Qty. Positive Adjustment")
+                    field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the positive adjustment quantity.';
                         Importance = Promoted;
                     }
-                    field("Qty. Negative Adjustment"; "Qty. Negative Adjustment")
+                    field("Qty. Negative Adjustment"; Rec."Qty. Negative Adjustment")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the negative adjustment quantity .';
@@ -107,19 +107,19 @@ page 5407661 "BET FN Posted Logistic Cor"
                 group(Created)
                 {
                     Caption = 'Created';
-                    field("Created by User"; "Created by User")
+                    field("Created by User"; Rec."Created by User")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the creating User.';
                         Editable = false;
                     }
-                    field("Creation Date"; "Creation Date")
+                    field("Creation Date"; Rec."Creation Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Creation Date.';
                         Editable = false;
                     }
-                    field("Creation Time"; "Creation Time")
+                    field("Creation Time"; Rec."Creation Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Creation Time.';
@@ -129,17 +129,17 @@ page 5407661 "BET FN Posted Logistic Cor"
                 group(Posted)
                 {
                     Caption = 'Posted';
-                    field("Posted by User"; "Posted by User")
+                    field("Posted by User"; Rec."Posted by User")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the posting user.';
                     }
-                    field("Posted Date"; "Posted Date")
+                    field("Posted Date"; Rec."Posted Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Posting Date.';
                     }
-                    field("Posted Time"; "Posted Time")
+                    field("Posted Time"; Rec."Posted Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Posting Time.';
@@ -183,7 +183,7 @@ page 5407661 "BET FN Posted Logistic Cor"
 
                 trigger OnAction()
                 begin
-                    ShowDimensions();
+                    Rec.ShowDimensions();
                 end;
             }
         }
@@ -201,7 +201,7 @@ page 5407661 "BET FN Posted Logistic Cor"
 
                 trigger OnAction()
                 begin
-                    Navigate();
+                    Rec.Navigate();
                 end;
             }
         }

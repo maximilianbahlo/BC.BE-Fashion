@@ -17,54 +17,54 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Visible = false;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
@@ -76,39 +76,39 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
                     Caption = 'Source Type Description';
                     Editable = false;
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                     Visible = false;
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subtype.';
                     Visible = false;
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Source Line No."; "Source Line No.")
+                field("Source Line No."; Rec."Source Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Line No.';
                 }
-                field("Created from User"; "Created from User")
+                field("Created from User"; Rec."Created from User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';
                 }
-                field("Created Date"; "Created Date")
+                field("Created Date"; Rec."Created Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creation date.';
                 }
-                field("Created Time"; "Created Time")
+                field("Created Time"; Rec."Created Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Time.';
@@ -147,7 +147,7 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
     var
         Object_LT: Record "Object";
     begin
-        if Object_LT.Get(Object_LT.Type::Table, '', "Source Type") then
+        if Object_LT.Get(Object_LT.Type::Table, '', Rec."Source Type") then
             Object_LT.CalcFields(Caption)
         else
             Clear(Object_LT);

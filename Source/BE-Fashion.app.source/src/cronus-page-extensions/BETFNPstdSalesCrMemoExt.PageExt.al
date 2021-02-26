@@ -8,7 +8,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
     {
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; "BET FN Payment Method Desc")
+            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -39,7 +39,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
                         // BEDAV BL 17.05.2016
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Cr.Memo Header", 0, "No.",
+                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Cr.Memo Header", 0, Rec."No.",
                                         EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
                         // ... BEDAV BL 17.05.2016
                     end;
@@ -93,7 +93,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                 begin
                     // Fashion BEDAV SF 23.03.16..
                     Clear(EMailDocumentMgt_LC);
-                    EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(Database::"Sales Cr.Memo Header", 0, "No.");
+                    EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(Database::"Sales Cr.Memo Header", 0, Rec."No.");
                 end;
             }
         }

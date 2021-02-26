@@ -17,7 +17,7 @@ page 5232614 "BET FN Brand Picture Part"
     {
         area(content)
         {
-            field(Picture2; Picture2)
+            field(Picture2; Rec.Picture2)
             {
                 ApplicationArea = All;
                 ShowCaption = false;

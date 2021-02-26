@@ -20,19 +20,19 @@ page 5138710 "BET FN Property Text Line"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Text Code"; "Text Code")
+                field("Text Code"; Rec."Text Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text Code.';
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';

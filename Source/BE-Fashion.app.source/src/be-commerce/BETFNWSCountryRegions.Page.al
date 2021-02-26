@@ -20,25 +20,25 @@ page 5407597 "BET FN WS Country Regions"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                     Editable = false;
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                     Editable = false;
                 }
-                field("EU Country/Region Code"; "EU Country/Region Code")
+                field("EU Country/Region Code"; Rec."EU Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EU Country/Region Code.';
                     Editable = false;
                 }
-                field("ISO Code"; "ISO Code")
+                field("ISO Code"; Rec."ISO Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the ISO Code.';

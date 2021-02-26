@@ -8,7 +8,7 @@ pageextension 5079211 "BET FN Sales Shipment Lns Ext" extends "Sales Shipment Li
     {
         addafter("Quantity Invoiced")
         {
-            field("Posting Date"; "Posting Date")
+            field("Posting Date"; Rec."Posting Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Posting Date.';

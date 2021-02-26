@@ -18,32 +18,32 @@ page 5079390 "BET FN Consignment Invoice Ent"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Document Line No."; "Document Line No.")
+                field("Document Line No."; Rec."Document Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Line No.';
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                 }
-                field("Item Ledger Entry No."; "Item Ledger Entry No.")
+                field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
-                field("Consigm. Invoice Qty."; "Consigm. Invoice Qty.")
+                field("Consigm. Invoice Qty."; Rec."Consigm. Invoice Qty.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Consigment Invoice Qty.';

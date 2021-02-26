@@ -20,72 +20,72 @@ page 5079255 "BET FN Supplier Conditions"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Payment Terms Code"; "Payment Terms Code")
+                field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Terms Code.';
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Reducing Type"; "Reducing Type")
+                field("Reducing Type"; Rec."Reducing Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reducing Type.';
                 }
-                field("1. Reduce %"; "1. Reduce %")
+                field("1. Reduce %"; Rec."1. Reduce %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 1st percentage reduction.';
                 }
-                field("2. Reduce %"; "2. Reduce %")
+                field("2. Reduce %"; Rec."2. Reduce %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 2nd percentage reduction.';
                 }
-                field("3. Reduce %"; "3. Reduce %")
+                field("3. Reduce %"; Rec."3. Reduce %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 3rd percentage reduction.';
                 }
-                field("4. Reduce %"; "4. Reduce %")
+                field("4. Reduce %"; Rec."4. Reduce %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 4th percentage reduction.';
                 }
-                field("5. Reduce %"; "5. Reduce %")
+                field("5. Reduce %"; Rec."5. Reduce %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 5th percentage reduction.';
                 }
-                field("Valuta Days"; "Valuta Days")
+                field("Valuta Days"; Rec."Valuta Days")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Valuta Days.';
                 }
-                field("Fixed Due Date"; "Fixed Due Date")
+                field("Fixed Due Date"; Rec."Fixed Due Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fixed Due Date.';
                 }
-                field("Whole Reduce %"; "Whole Reduce %")
+                field("Whole Reduce %"; Rec."Whole Reduce %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the total percentage reduction.';
                 }
-                field("Vendor Labelling"; "Vendor Labelling")
+                field("Vendor Labelling"; Rec."Vendor Labelling")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Labelling.';

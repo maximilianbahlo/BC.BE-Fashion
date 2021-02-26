@@ -1,6 +1,7 @@
 /// <summary>
-/// [washing-labels]
-/// Modules: 
+/// 
+/// 
+/// Modules: [washing-labels]
 /// </summary>
 page 5079345 "BET FN Assigned Washing Labels"
 {
@@ -21,35 +22,33 @@ page 5079345 "BET FN Assigned Washing Labels"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Washing Label Code"; "Washing Label Code")
+                field("Washing Label Code"; Rec."Washing Label Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Washing Label Code.';
-                    Caption = 'Code';
 
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
                     end;
                 }
-                field("Washing Label Type"; "Washing Label Type")
+                field("Washing Label Type"; Rec."Washing Label Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Washing Label Type.';
                 }
-                field("Washing Label Description"; "Washing Label Description")
+                field("Washing Label Description"; Rec."Washing Label Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Washing Label Description.';
-                    Caption = 'Description';
                 }
-                field(Picture; Picture)
+                field(Picture; Rec.Picture)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture.';

@@ -17,37 +17,37 @@ page 5138718 "BET FN Material Producer"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                 }
-                field("Search Name"; "Search Name")
+                field("Search Name"; Rec."Search Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Name.';
                 }
-                field("Buy-From Vendor No."; "Buy-From Vendor No.")
+                field("Buy-From Vendor No."; Rec."Buy-From Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-From Vendor No.';
                 }
-                field("Buy-From Vendor Name"; "Buy-From Vendor Name")
+                field("Buy-From Vendor Name"; Rec."Buy-From Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-From Vendor Name.';
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field(Comment; Comment)
+                field(Comment; Rec.Comment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comment.';

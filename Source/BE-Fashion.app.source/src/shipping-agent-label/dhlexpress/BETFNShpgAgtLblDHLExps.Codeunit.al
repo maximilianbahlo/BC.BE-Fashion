@@ -146,7 +146,8 @@ codeunit 5232722 "BET FN Shpg Agt Lbl DHL Exps"
                       'application/soap+xml;charset=UTF-8;action="urn:' + MsgType_P + '"',
                       false,                 // Show Error
                       false, // Convert CodePage
-                      '') then begin
+                      '',
+                      Enum::"BET FN Shipping Agent"::"DHL Express") then begin
                     if ResponseText_L.Length() = 0 then
                         Error(NoResponseErr, MsgType_P);
                     ResponseFileName_L := SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P + Retoure_L, ResponseText_L, MsgType_P);
@@ -806,7 +807,7 @@ codeunit 5232722 "BET FN Shpg Agt Lbl DHL Exps"
 
         xPath_L := '//ShipmentIdentificationNumber';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-            TempSalLine_GTT."Response - Shipment Number" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30)
+            TempSalLine_GTT."Response - Shipment Number" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'ShipmentIdentificationNumber');
             xPath_L := '//Notification/Message';
@@ -818,13 +819,13 @@ codeunit 5232722 "BET FN Shpg Agt Lbl DHL Exps"
 
         xPath_L := '//PackagesResult/PackageResult[@number=''' + Format(TempSalLine_GTT."Line No.") + ''']/TrackingNumber';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30)
+            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'TrackingNumber');
             xPath_L := '//Notification/Message';
             if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                if XmlNode_L.AsXmlText().Value() <> '' then
-                    ErrorMsg_P := XmlNode_L.AsXmlText().Value();
+                if XmlNode_L.AsXmlElement().InnerText() <> '' then
+                    ErrorMsg_P := XmlNode_L.AsXmlElement().InnerText();
             exit(ErrorMsg_P = '');
         end;
 
@@ -836,14 +837,8 @@ codeunit 5232722 "BET FN Shpg Agt Lbl DHL Exps"
             //SalMgt_LC.DownloadFile(TempSalLine_GTT."Label Url",TempSalLine_GTT."Label Path"); wir fragen jetzt auch für DHL Base64 ab
 
             Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlText().Value());
+            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
             SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
-
-            if TempSalHeader_GTT."Print Label" then
-                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
-                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                    SalSetup_PT."DHL Express Label File Type",
-                                    SalSetup_PT."Interface Type"::"DHL Express", false);
 
         end else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'GraphicImage');
@@ -978,12 +973,6 @@ codeunit 5232722 "BET FN Shpg Agt Lbl DHL Exps"
     local procedure GetFileExt(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"): Text
     begin
         exit('xml');
-        /*
-        CASE "DHL File Extension" OF
-         "DHL File Extension"::XML : exit('xml');
-         "DHL File Extension"::TXT : exit('txt');
-        end;
-        */
     end;
 
     local procedure GetDate(Date_P: Date): Text[250]

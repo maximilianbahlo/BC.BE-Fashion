@@ -18,22 +18,22 @@ page 5232643 "BET FN Replenishment Locations"
         {
             repeater(Group)
             {
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("Ending Date"; "Ending Date")
+                field("Ending Date"; Rec."Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("Location Name"; "Location Name")
+                field("Location Name"; Rec."Location Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Name.';

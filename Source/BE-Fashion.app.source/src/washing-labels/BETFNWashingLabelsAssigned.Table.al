@@ -1,6 +1,7 @@
 /// <summary>
-/// [washing-labels]
-/// Modules: 
+/// 
+/// 
+/// Modules: [washing-labels]
 /// </summary>
 table 5138714 "BET FN Washing Labels Assigned"
 {
@@ -37,19 +38,15 @@ table 5138714 "BET FN Washing Labels Assigned"
                 //...beterna FD 09.03.17
             end;
         }
-        field(5; "Washing Label Type"; Option)
+        field(5; "Washing Label Type"; Enum "BET FN Washing Type")
         {
-
             CalcFormula = Lookup("BET FN Washing Labels"."Washing Type" WHERE(Code = FIELD("Washing Label Code")));
             Caption = 'Type';
             Editable = false;
             FieldClass = FlowField;
-            OptionCaption = 'Washing,Drying,Ironing,Dry Cleaning,Bleaching,Misc';
-            OptionMembers = Washing,Drying,Ironing,"Dry Cleaning",Bleaching,Misc;
         }
         field(6; "Washing Label Description"; Text[30])
         {
-
             CalcFormula = Lookup("BET FN Washing Labels".Description WHERE(Code = FIELD("Washing Label Code")));
             Caption = 'Washing Label Description';
             Editable = false;

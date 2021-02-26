@@ -584,7 +584,7 @@ page 5079360 "BET FN Order Fashion Dimension"
     trigger OnOpenPage()
     begin
         Rec := PurchLine_GT;
-        if "No." <> '' then
+        if Rec."No." <> '' then
             CurrPage.Editable(false);
         FashionSetup_GT.Get();
     end;
@@ -889,16 +889,16 @@ page 5079360 "BET FN Order Fashion Dimension"
 
     procedure ValidFashDim()
     begin
-        "BET FN FDim1" := FashDimValue_G[1];
-        "BET FN FDim2" := FashDimValue_G[2];
-        "BET FN FDim3" := FashDimValue_G[3];
-        "BET FN FDim4" := FashDimValue_G[4];
-        "BET FN FDim5" := FashDimValue_G[5];
-        "BET FN FDim6" := FashDimValue_G[6];
-        "BET FN FDim7" := FashDimValue_G[7];
-        "BET FN FDim8" := FashDimValue_G[8];
-        "BET FN FDim9" := FashDimValue_G[9];
-        "BET FN FDim10" := FashDimValue_G[10];
+        Rec."BET FN FDim1" := FashDimValue_G[1];
+        Rec."BET FN FDim2" := FashDimValue_G[2];
+        Rec."BET FN FDim3" := FashDimValue_G[3];
+        Rec."BET FN FDim4" := FashDimValue_G[4];
+        Rec."BET FN FDim5" := FashDimValue_G[5];
+        Rec."BET FN FDim6" := FashDimValue_G[6];
+        Rec."BET FN FDim7" := FashDimValue_G[7];
+        Rec."BET FN FDim8" := FashDimValue_G[8];
+        Rec."BET FN FDim9" := FashDimValue_G[9];
+        Rec."BET FN FDim10" := FashDimValue_G[10];
     end;
 
     local procedure FashDimValueG1OnAfterValidate()

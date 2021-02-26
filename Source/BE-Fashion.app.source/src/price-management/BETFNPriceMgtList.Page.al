@@ -22,38 +22,38 @@ page 5079251 "BET FN Price Mgt List"
             repeater(Control5079210)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Reduction Date"; "Reduction Date")
+                field("Reduction Date"; Rec."Reduction Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Date.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                     Editable = false;
                 }
-                field("Created by User"; "Created by User")
+                field("Created by User"; Rec."Created by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Expected Reduction Amount"; "Expected Reduction Amount")
+                field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Reduction Amount.';
                 }
-                field("Expected Inventory Sales Value"; "Expected Inventory Sales Value")
+                field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Inventory Sales Value.';

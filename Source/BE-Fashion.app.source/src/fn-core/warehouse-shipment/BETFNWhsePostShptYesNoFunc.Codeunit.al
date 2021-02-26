@@ -1,5 +1,5 @@
 /// <summary>
-/// [fn-core]
+/// [warehouse-shipment]
 /// Modules: 
 /// </summary>
 codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
@@ -12,7 +12,7 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
     [Scope('OnPrem')]
     procedure WhsePostShipmentYesNo_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; var HideDialog_P: Boolean; var Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
-        WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt FN";
+        WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         Selection_L: Integer;
         CreateInvoice_L: Boolean;
         Invoice_L: Boolean;
@@ -43,7 +43,7 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
                 Invoice_L := (Selection_L = 2);
             end;
         // FN Warenausgangsbuchung
-        WhsePostShipmentFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
+        WhsePostShipmentFN_LC.BETFNSetCreateInvoice(CreateInvoice_L);
         WhsePostShipmentFN_LC.SetPostingSettings(Invoice_L);
         WhsePostShipmentFN_LC.SetPrint(false);
         WhsePostShipmentFN_LC.Run(WhseShptLine_PT);

@@ -18,70 +18,70 @@ page 5407800 "BET FN File Transfer Subpage"
         {
             repeater(Group)
             {
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("Local Folder"; "Local Folder")
+                field("Local Folder"; Rec."Local Folder")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Local Folder.';
                 }
-                field("Remote Folder"; "Remote Folder")
+                field("Remote Folder"; Rec."Remote Folder")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Remote Folder.';
                 }
-                field("File Filter"; "File Filter")
+                field("File Filter"; Rec."File Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Filter.';
                 }
-                field("Overwrite Allowed"; "Overwrite Allowed")
+                field("Overwrite Allowed"; Rec."Overwrite Allowed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Overwriting of files is allowed.';
                 }
-                field("Move Files"; "Move Files")
+                field("Move Files"; Rec."Move Files")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Files are moved.';
                 }
-                field("Transfer Type"; "Transfer Type")
+                field("Transfer Type"; Rec."Transfer Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Last Modification User ID"; "Last Modification User ID")
+                field("Last Modification User ID"; Rec."Last Modification User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Modification User ID.';
                     Visible = false;
                 }
-                field("Last Modification Date"; "Last Modification Date")
+                field("Last Modification Date"; Rec."Last Modification Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Modification Date.';
                     Visible = false;
                 }
-                field("Last Modification Time"; "Last Modification Time")
+                field("Last Modification Time"; Rec."Last Modification Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Modification Time.';

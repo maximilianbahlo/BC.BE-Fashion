@@ -8,12 +8,12 @@ pageextension 5407885 "BET FN Purchase Rcpt Lns Ext" extends "Purch. Receipt Lin
     {
         addafter("Unit of Measure Code")
         {
-            field("Vendor Shipment No."; "BET FN Vendor Shipment No")
+            field("Vendor Shipment No."; Rec."BET FN Vendor Shipment No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Shipment No.';
             }
-            field("Posting Date"; "Posting Date")
+            field("Posting Date"; Rec."Posting Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Posting Date.';

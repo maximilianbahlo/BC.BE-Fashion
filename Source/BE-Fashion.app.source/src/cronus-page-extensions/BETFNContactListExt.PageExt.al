@@ -9,7 +9,7 @@ pageextension 5407694 "BET FN Contact List Ext" extends "Contact List"
     {
         addafter("Post Code")
         {
-            field(City; City)
+            field(City; Rec.City)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the City.';

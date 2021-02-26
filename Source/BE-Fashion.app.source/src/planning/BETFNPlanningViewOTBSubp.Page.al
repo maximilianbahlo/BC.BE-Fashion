@@ -19,26 +19,26 @@ page 5138663 "BET FN Planning View OTB Subp"
         {
             repeater(Group)
             {
-                field("View Entry No."; "View Entry No.")
+                field("View Entry No."; Rec."View Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the View Entry No.';
                     Visible = false;
                 }
-                field("Planning Document No."; "Planning Document No.")
+                field("Planning Document No."; Rec."Planning Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Document No.';
                     Visible = false;
                 }
-                field(Description; "Description 1")
+                field(Description; Rec."Description 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Caption = 'Description';
                     StyleExpr = ColourStyle_G;
                 }
-                field("Plan Sales Amount"; "Plan Sales Amount")
+                field("Plan Sales Amount"; Rec."Plan Sales Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Amount.';
@@ -47,7 +47,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = GrossSalesAmountVisible_G;
                 }
-                field("Plan Calc. Sales %"; "Plan Calc. Sales %")
+                field("Plan Calc. Sales %"; Rec."Plan Calc. Sales %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Calc. Sales %.';
@@ -56,7 +56,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = false;
                 }
-                field("Plan Sales Discount %"; "Plan Sales Discount %")
+                field("Plan Sales Discount %"; Rec."Plan Sales Discount %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Discount %.';
@@ -65,7 +65,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = false;
                 }
-                field("Plan Sales Discount"; "Plan Sales Discount")
+                field("Plan Sales Discount"; Rec."Plan Sales Discount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Discount.';
@@ -74,7 +74,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = DiscountVisible_G;
                 }
-                field("Plan Sal. Am. incl. Discount"; "Plan Sal. Am. incl. Discount")
+                field("Plan Sal. Am. incl. Discount"; Rec."Plan Sal. Am. incl. Discount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sal. Am. incl. Discount.';
@@ -83,7 +83,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = SalesInclDiscountVisible_G;
                 }
-                field("Plan Sales Init. Inv."; "Plan Sales Init. Inv.")
+                field("Plan Sales Init. Inv."; Rec."Plan Sales Init. Inv.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Init. Inv.';
@@ -92,7 +92,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = SalesInitInvVisible_G;
                 }
-                field("Plan Sales Closing Inv."; "Plan Sales Closing Inv.")
+                field("Plan Sales Closing Inv."; Rec."Plan Sales Closing Inv.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Closing Inv.';
@@ -101,7 +101,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = SalesInitClosingVisible_G;
                 }
-                field("Plan Gross Sales Pr. Reduction"; "Plan Gross Sales Pr. Reduction")
+                field("Plan Gross Sales Pr. Reduction"; Rec."Plan Gross Sales Pr. Reduction")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Gross Sales Pr. Reduction.';
@@ -110,7 +110,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = ReductionVisible_G;
                 }
-                field("Plan Sales Am. Purchase"; "Plan Sales Am. Purchase")
+                field("Plan Sales Am. Purchase"; Rec."Plan Sales Am. Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Am. Purchase.';
@@ -119,7 +119,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = SalesAmtPurchVisible_G;
                 }
-                field("Plan Cost of Sales"; "Plan Cost of Sales")
+                field("Plan Cost of Sales"; Rec."Plan Cost of Sales")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost of Sales.';
@@ -128,7 +128,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = CostOfSalesVisible_G;
                 }
-                field("Plan Cost Init. Inv."; "Plan Cost Init. Inv.")
+                field("Plan Cost Init. Inv."; Rec."Plan Cost Init. Inv.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Init. Inv.';
@@ -137,7 +137,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = CostInitInvVisible_G;
                 }
-                field("Plan Cost Closing Inv."; "Plan Cost Closing Inv.")
+                field("Plan Cost Closing Inv."; Rec."Plan Cost Closing Inv.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Closing Inv.';
@@ -146,7 +146,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = CostClosingInvVisible_G;
                 }
-                field("Plan Cost Am. Purchase"; "Plan Cost Am. Purchase")
+                field("Plan Cost Am. Purchase"; Rec."Plan Cost Am. Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Am. Purchase.';
@@ -155,7 +155,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = CostAmtPurchVisible_G;
                 }
-                field("Plan Qty. Sale"; "Plan Qty. Sale")
+                field("Plan Qty. Sale"; Rec."Plan Qty. Sale")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Sale.';
@@ -164,7 +164,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = QtySalesVisible_G;
                 }
-                field("Plan Qty. Init. Inv."; "Plan Qty. Init. Inv.")
+                field("Plan Qty. Init. Inv."; Rec."Plan Qty. Init. Inv.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Init. Inv.';
@@ -173,7 +173,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = QtyInitInvVisible_G;
                 }
-                field("Plan Qty. Closing Inv."; "Plan Qty. Closing Inv.")
+                field("Plan Qty. Closing Inv."; Rec."Plan Qty. Closing Inv.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Closing Inv.';
@@ -182,7 +182,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = QtyClosingInvVisible_G;
                 }
-                field("Plan Qty. Purchase"; "Plan Qty. Purchase")
+                field("Plan Qty. Purchase"; Rec."Plan Qty. Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Purchase.';
@@ -191,7 +191,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = QtyPurchVisible_G;
                 }
-                field("Plan Calc. Purchase %"; "Plan Calc. Purchase %")
+                field("Plan Calc. Purchase %"; Rec."Plan Calc. Purchase %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Calc. Purchase %.';
@@ -200,7 +200,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = false;
                 }
-                field("Plan Sales Inv. Change"; "Plan Sales Inv. Change")
+                field("Plan Sales Inv. Change"; Rec."Plan Sales Inv. Change")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Inv. Change.';
@@ -209,7 +209,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = false;
                 }
-                field("Plan Cost Inv. Change"; "Plan Cost Inv. Change")
+                field("Plan Cost Inv. Change"; Rec."Plan Cost Inv. Change")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Inv. Change.';
@@ -218,7 +218,7 @@ page 5138663 "BET FN Planning View OTB Subp"
                     StyleExpr = ColourStyle_G;
                     Visible = false;
                 }
-                field("Plan Qty. Inv. Change"; "Plan Qty. Inv. Change")
+                field("Plan Qty. Inv. Change"; Rec."Plan Qty. Inv. Change")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Inv. Change.';
@@ -237,7 +237,7 @@ page 5138663 "BET FN Planning View OTB Subp"
 
     trigger OnAfterGetRecord()
     begin
-        case "View Entry No." of
+        case Rec."View Entry No." of
             1:
                 ColourStyle_G := 'Subordinate';     //### VJ-Werte = grau
             2:
@@ -268,14 +268,14 @@ page 5138663 "BET FN Planning View OTB Subp"
     [Scope('OnPrem')]
     procedure SetTempTable(var PlanView_PTT: Record "BET FN Planning View" temporary)
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
 
         if PlanView_PTT.Find('-') then
             repeat
-                Init();
-                TransferFields(PlanView_PTT);
-                Insert();
+                Rec.Init();
+                Rec.TransferFields(PlanView_PTT);
+                Rec.Insert();
             until PlanView_PTT.Next() = 0;
 
         CurrPage.Update(false);

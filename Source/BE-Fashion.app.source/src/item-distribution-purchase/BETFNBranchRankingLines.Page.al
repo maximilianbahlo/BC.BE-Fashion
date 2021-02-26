@@ -18,12 +18,12 @@ page 5079278 "BET FN Branch Ranking Lines"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field(Ranking; Ranking)
+                field(Ranking; Rec.Ranking)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ranking.';
@@ -33,43 +33,43 @@ page 5079278 "BET FN Branch Ranking Lines"
                         RankingOnAfterValidate();
                     end;
                 }
-                field("Share %"; "Share %")
+                field("Share %"; Rec."Share %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Share %.';
                     DecimalPlaces = 3 : 3;
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field(Category; Category)
+                field(Category; Rec.Category)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Category.';
                 }
-                field("Direct Shipment"; "Direct Shipment")
+                field("Direct Shipment"; Rec."Direct Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Direct Shipment is used.';
                 }
-                field("Last Document No."; "Last Document No.")
+                field("Last Document No."; Rec."Last Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Document No.';
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
                 }
-                field("Location Active"; "Location Active")
+                field("Location Active"; Rec."Location Active")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the location is active.';
@@ -115,7 +115,7 @@ page 5079278 "BET FN Branch Ranking Lines"
                         if not Confirm(SetSequenceQst, false) then
                             exit;
                         RankingLine_GT.Reset();
-                        RankingLine_GT.SetRange(RankingLine_GT.Code, Code);
+                        RankingLine_GT.SetRange(RankingLine_GT.Code, Rec.Code);
                         if RankingLine_GT.Find('-') then
                             repeat
                                 RankingLine_GT.Sequence := RankingLine_GT.Ranking;
@@ -143,7 +143,7 @@ page 5079278 "BET FN Branch Ranking Lines"
                         if not Confirm(ResetSequenceQst, false) then
                             exit;
                         RankingLine_GT.Reset();
-                        RankingLine_GT.SetRange(RankingLine_GT.Code, Code);
+                        RankingLine_GT.SetRange(RankingLine_GT.Code, Rec.Code);
                         if RankingLine_GT.Find('-') then
                             repeat
                                 Location_GT.Get(RankingLine_GT."Location Code");

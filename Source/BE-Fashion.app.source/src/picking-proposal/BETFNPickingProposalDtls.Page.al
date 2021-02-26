@@ -12,42 +12,42 @@ page 5232721 "BET FN Picking Proposal Dtls"
     {
         area(content)
         {
-            field("Allocable Amount (LCY)"; "Allocable Amount (LCY)")
+            field("Allocable Amount (LCY)"; Rec."Allocable Amount (LCY)")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Allocable Amount (LCY).';
                 BlankZero = true;
                 DecimalPlaces = 0 : 2;
             }
-            field("Allocable Quantity"; "Allocable Quantity")
+            field("Allocable Quantity"; Rec."Allocable Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Allocable Quantity.';
                 BlankZero = true;
                 DecimalPlaces = 0 : 2;
             }
-            field("Not Allocable Amount (LCY)"; "Not Allocable Amount (LCY)")
+            field("Not Allocable Amount (LCY)"; Rec."Not Allocable Amount (LCY)")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Not Allocable Amount (LCY).';
                 BlankZero = true;
                 DecimalPlaces = 0 : 2;
             }
-            field("Not Allocable Quantity"; "Not Allocable Quantity")
+            field("Not Allocable Quantity"; Rec."Not Allocable Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Not Allocable Quantity.';
                 BlankZero = true;
                 DecimalPlaces = 0 : 2;
             }
-            field("Whs.Ship.Created Amount (LCY)"; "Whs.Ship.Created Amount (LCY)")
+            field("Whs.Ship.Created Amount (LCY)"; Rec."Whs.Ship.Created Amount (LCY)")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whs.Ship.Created Amount (LCY).';
                 BlankZero = true;
                 DecimalPlaces = 0 : 2;
             }
-            field("Whs.Ship.Created Quantity"; "Whs.Ship.Created Quantity")
+            field("Whs.Ship.Created Quantity"; Rec."Whs.Ship.Created Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whs.Ship.Created Quantity.';

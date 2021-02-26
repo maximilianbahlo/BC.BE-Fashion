@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 5079403 "BET FN BE-Code Picture Preview"
 {
     ApplicationArea = All;
@@ -109,6 +108,3 @@ page 5079403 "BET FN BE-Code Picture Preview"
         Rec.Modify(true);
     end;
 }
-
-#pragma implicitwith restore
-

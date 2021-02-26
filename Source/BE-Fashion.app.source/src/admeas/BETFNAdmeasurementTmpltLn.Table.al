@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5138698 "BET FN Admeasurement Tmplt Ln"
 {
     // beterna FD 21.06.17  - Feldlängen für bessere Beschreibung
@@ -340,6 +339,3 @@ table 5138698 "BET FN Admeasurement Tmplt Ln"
         RecRef_LRR.SetTable(Rec);
     end;
 }
-
-//#pragma implicitwith restore
-

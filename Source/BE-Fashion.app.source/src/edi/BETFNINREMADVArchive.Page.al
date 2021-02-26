@@ -25,82 +25,82 @@ page 5232596 "BET FN IN REMADV Archive"
             {
                 Caption = 'General';
                 Editable = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field("Document created"; "Document created")
+                field("Document created"; Rec."Document created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Document has been created.';
                 }
-                field("Document Creation Date"; "Document Creation Date")
+                field("Document Creation Date"; Rec."Document Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Creation Date.';
                 }
-                field("Document Creation Time"; "Document Creation Time")
+                field("Document Creation Time"; Rec."Document Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Creation Time.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Record Key"; "Record Key")
+                field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key.';
                 }
-                field("Message Name"; "Message Name")
+                field("Message Name"; Rec."Message Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Name.';
                 }
-                field("ID Receiver"; "ID Receiver")
+                field("ID Receiver"; Rec."ID Receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver ID.';
                 }
-                field("ID Sender"; "ID Sender")
+                field("ID Sender"; Rec."ID Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender ID.';
@@ -116,62 +116,62 @@ page 5232596 "BET FN IN REMADV Archive"
             {
                 Caption = 'Header Data';
                 Editable = false;
-                field("Record Key 2"; "Record Key 2")
+                field("Record Key 2"; Rec."Record Key 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key 2.';
                 }
-                field("Payment Advice No."; "Payment Advice No.")
+                field("Payment Advice No."; Rec."Payment Advice No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Advice Number.';
                 }
-                field("Payment Advice Date"; "Payment Advice Date")
+                field("Payment Advice Date"; Rec."Payment Advice Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Advice Date.';
                 }
-                field("Payment Period"; "Payment Period")
+                field("Payment Period"; Rec."Payment Period")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Period.';
                 }
-                field("ILN Payee"; "ILN Payee")
+                field("ILN Payee"; Rec."ILN Payee")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the ILN Payee.';
                 }
-                field("ILN Payer"; "ILN Payer")
+                field("ILN Payer"; Rec."ILN Payer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the ILN Payer.';
                 }
-                field("Vendor No. Association"; "Vendor No. Association")
+                field("Vendor No. Association"; Rec."Vendor No. Association")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No. Association.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                 }
-                field("Record Key 3"; "Record Key 3")
+                field("Record Key 3"; Rec."Record Key 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key 3.';
                 }
-                field("Amount Remitted"; "Amount Remitted")
+                field("Amount Remitted"; Rec."Amount Remitted")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount Remitted.';
                 }
-                field("Total Discount Amount"; "Total Discount Amount")
+                field("Total Discount Amount"; Rec."Total Discount Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Discount Amount.';
                 }
-                field("Total Commission Amount"; "Total Commission Amount")
+                field("Total Commission Amount"; Rec."Total Commission Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Commission Amount.';
@@ -181,22 +181,22 @@ page 5232596 "BET FN IN REMADV Archive"
             {
                 Caption = 'Information';
                 Editable = false;
-                field("Date Archived"; "Date Archived")
+                field("Date Archived"; Rec."Date Archived")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Archive Date.';
                 }
-                field("Time Archived"; "Time Archived")
+                field("Time Archived"; Rec."Time Archived")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Archive Time.';
                 }
-                field("Archived By"; "Archived By")
+                field("Archived By"; Rec."Archived By")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user that has archived the document.';
                 }
-                field("Version No."; "Version No.")
+                field("Version No."; Rec."Version No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Version No.';

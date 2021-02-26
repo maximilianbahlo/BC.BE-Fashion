@@ -24,7 +24,7 @@ page 5079253 "BET FN Price Mgt Subpage"
         {
             repeater(Group)
             {
-                field("Perform Reduction"; "Perform Reduction")
+                field("Perform Reduction"; Rec."Perform Reduction")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Perform Reduction.';
@@ -34,7 +34,7 @@ page 5079253 "BET FN Price Mgt Subpage"
                         CurrPage.Update();
                     end;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
@@ -44,51 +44,51 @@ page 5079253 "BET FN Price Mgt Subpage"
                         CurrPage.Update();
                     end;
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field(Brand; Brand)
+                field(Brand; Rec.Brand)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                     Editable = false;
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                     Editable = false;
                     Visible = true;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field("Reduction Method"; "Reduction Method")
+                field("Reduction Method"; Rec."Reduction Method")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Method.';
                 }
-                field(Value; Value)
+                field(Value; Rec.Value)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Value.';
@@ -98,104 +98,104 @@ page 5079253 "BET FN Price Mgt Subpage"
                         ValueOnAfterValidate();
                     end;
                 }
-                field("Variant Prices Exist"; "Variant Prices Exist")
+                field("Variant Prices Exist"; Rec."Variant Prices Exist")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Prices Exist.';
                     Editable = false;
                 }
-                field("Curr. Gross Sales Price (LCY)"; "Curr. Gross Sales Price (LCY)")
+                field("Curr. Gross Sales Price (LCY)"; Rec."Curr. Gross Sales Price (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the current Gross Sales Price (LCY).';
                     Editable = false;
                 }
-                field("Last Reduction Date"; "Last Reduction Date")
+                field("Last Reduction Date"; Rec."Last Reduction Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Reduction Date.';
                 }
-                field("Exp. Reduction Amount"; "Exp. Reduction Amount")
+                field("Exp. Reduction Amount"; Rec."Exp. Reduction Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the expected reduction amount.';
                 }
-                field("Use Rounded Prices Table"; "Use Rounded Prices Table")
+                field("Use Rounded Prices Table"; Rec."Use Rounded Prices Table")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the prices will be rounded according to the defined rounded prices.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Expected Quantity"; "Expected Quantity")
+                field("Expected Quantity"; Rec."Expected Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Quantity.';
                 }
-                field("Exp. Inventory Sales Value"; "Exp. Inventory Sales Value")
+                field("Exp. Inventory Sales Value"; Rec."Exp. Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the sales value for the expected inventory.';
                 }
-                field("Exp. New Inventory Sales Value"; "Exp. New Inventory Sales Value")
+                field("Exp. New Inventory Sales Value"; Rec."Exp. New Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the sales value for the expected new inventory .';
                     Visible = false;
                 }
-                field("Change Gross Sales Prices"; "Change Gross Sales Prices")
+                field("Change Gross Sales Prices"; Rec."Change Gross Sales Prices")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Gross Sales Prices will be changed.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Change Sales Price Table"; "Change Sales Price Table")
+                field("Change Sales Price Table"; Rec."Change Sales Price Table")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the sales price in the sales price table will be changed.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Change Item Cards"; "Change Item Cards")
+                field("Change Item Cards"; Rec."Change Item Cards")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the sales price on the item will be changed.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Change Label Prices"; "Change Label Prices")
+                field("Change Label Prices"; Rec."Change Label Prices")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the label prices will be changed.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Inventory Sales Value"; "Inventory Sales Value")
+                field("Inventory Sales Value"; Rec."Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the sales value of the inventory.';
                     Visible = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                     Visible = false;
                 }
-                field("New Inventory Sales Value"; "New Inventory Sales Value")
+                field("New Inventory Sales Value"; Rec."New Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the sales value of the new inventory.';
                     Visible = false;
                 }
-                field("Reduction Amount"; "Reduction Amount")
+                field("Reduction Amount"; Rec."Reduction Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Amount.';
                     Visible = false;
                 }
-                field("Customer Price Group"; "Customer Price Group")
+                field("Customer Price Group"; Rec."Customer Price Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Price Group.';
@@ -256,7 +256,7 @@ page 5079253 "BET FN Price Mgt Subpage"
 
     local procedure ReductionMethodOnAfterValidate()
     begin
-        if Value <> 0 then
+        if Rec.Value <> 0 then
             CurrPage.Update();
     end;
 
@@ -271,10 +271,10 @@ page 5079253 "BET FN Price Mgt Subpage"
         PriceMgtLocation_LT: Record "BET FN Price Mgt Location";
     begin
         PriceMgtLocation_LT.Reset();
-        PriceMgtLocation_LT.SetRange("Document No.", "Document No.");
-        PriceMgtLocation_LT.SetRange("Item No.", "Item No.");
-        if "Colour Code" <> '' then
-            PriceMgtLocation_LT.SetRange("Colour Code", "Colour Code");
+        PriceMgtLocation_LT.SetRange("Document No.", Rec."Document No.");
+        PriceMgtLocation_LT.SetRange("Item No.", Rec."Item No.");
+        if Rec."Colour Code" <> '' then
+            PriceMgtLocation_LT.SetRange("Colour Code", Rec."Colour Code");
         Page.RunModal(Page::"BET FN Price Mgt Locs", PriceMgtLocation_LT);
     end;
 

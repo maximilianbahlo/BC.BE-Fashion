@@ -15,32 +15,32 @@ page 5407760 "BET FN EDI Participant FactBox"
         {
             group(Allgemein)
             {
-                field(GLN; GLN)
+                field(GLN; Rec.GLN)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source No. 2"; "Source No. 2")
+                field("Source No. 2"; Rec."Source No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. 2.';
                 }
-                field("Source Name"; "Source Name")
+                field("Source Name"; Rec."Source Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Name.';
                 }
-                field("Source Name 2"; "Source Name 2")
+                field("Source Name 2"; Rec."Source Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Name 2.';
@@ -110,7 +110,7 @@ page 5407760 "BET FN EDI Participant FactBox"
         Clear(UnmappedBrands_G);
         Clear(UnmappedColours_G);
 
-        if "Source Type" = "Source Type"::Vendor then
+        if Rec."Source Type" = Rec."Source Type"::Vendor then
             CalcValues();
     end;
 
@@ -131,31 +131,31 @@ page 5407760 "BET FN EDI Participant FactBox"
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
     begin
         EDIItemCategoryConversion_LT.Reset();
-        EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDIItemCategoryConversion_LT.SetFilter("Item Category Code", '%1', '');
         if not EDIItemCategoryConversion_LT.IsEmpty() then
             UnmappedItemCategory_G := EDIItemCategoryConversion_LT.Count();
 
         EDISizeConversion_LT.Reset();
-        EDISizeConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDISizeConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDISizeConversion_LT.SetFilter("Size (internal)", '%1', '');
         if not EDISizeConversion_LT.IsEmpty() then
             UnmappedSizes_G := EDISizeConversion_LT.Count();
 
         EDISeasonConversion_LT.Reset();
-        EDISeasonConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDISeasonConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDISeasonConversion_LT.SetFilter("Season (internal)", '%1', '');
         if not EDISeasonConversion_LT.IsEmpty() then
             UnmappedSeasons_G := EDISeasonConversion_LT.Count();
 
         EDIBrandConversion_LT.Reset();
-        EDIBrandConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDIBrandConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDIBrandConversion_LT.SetFilter("Brand (internal)", '%1', '');
         if not EDIBrandConversion_LT.IsEmpty() then
             UnmappedBrands_G := EDIBrandConversion_LT.Count();
 
         EDIColourConversion_LT.Reset();
-        EDIColourConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDIColourConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDIColourConversion_LT.SetFilter("Colour (internal)", '%1', '');
         if not EDIColourConversion_LT.IsEmpty() then
             UnmappedColours_G := EDIColourConversion_LT.Count();

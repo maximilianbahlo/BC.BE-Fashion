@@ -20,14 +20,14 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
             repeater(Control5079230)
             {
                 ShowCaption = false;
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
@@ -35,7 +35,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Style = Strong;
                     StyleExpr = "No.Emphasize";
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
@@ -43,13 +43,13 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Style = Strong;
                     StyleExpr = "Sell-to Customer No.Emphasize";
                 }
-                field("Sell-to Name"; "Sell-to Name")
+                field("Sell-to Name"; Rec."Sell-to Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Name.';
                     Visible = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -57,54 +57,54 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Code.';
                     Editable = false;
                 }
-                field("Logistic Special Handling"; "Logistic Special Handling")
+                field("Logistic Special Handling"; Rec."Logistic Special Handling")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Logistic Special Handling.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Allocation Comment"; "Allocation Comment")
+                field("Allocation Comment"; Rec."Allocation Comment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation Comment.';
                     Visible = false;
                 }
-                field("Shipping Agent"; "Shipping Agent")
+                field("Shipping Agent"; Rec."Shipping Agent")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Shipping Agent Name"; "Shipping Agent Name")
+                field("Shipping Agent Name"; Rec."Shipping Agent Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Name.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Shipping Advice"; "Shipping Advice")
+                field("Shipping Advice"; Rec."Shipping Advice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Advice.';
                     Editable = false;
                     Visible = false;
                 }
-                field(Priority; Priority)
+                field(Priority; Rec.Priority)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Priority.';
                     BlankZero = true;
                     Editable = false;
                 }
-                field("Block Allocation"; "Block Allocation")
+                field("Block Allocation"; Rec."Block Allocation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Block Allocation.';
@@ -114,36 +114,36 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                         BlockAllocationOnAfterValidate();
                     end;
                 }
-                field("Blocking Code"; "Blocking Code")
+                field("Blocking Code"; Rec."Blocking Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Blocking Code.';
                 }
-                field("Blocking Code Description"; "Blocking Code Description")
+                field("Blocking Code Description"; Rec."Blocking Code Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Blocking Code Description.';
                 }
-                field("Order Date"; "Order Date")
+                field("Order Date"; Rec."Order Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Date.';
                     Editable = false;
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                     Editable = false;
                 }
-                field("Fixed Shipment Date"; "Fixed Shipment Date")
+                field("Fixed Shipment Date"; Rec."Fixed Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fixed Shipment Date.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity")
+                field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity.';
@@ -151,7 +151,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
-                field("Outstanding Amount (LCY)"; "Outstanding Amount (LCY)")
+                field("Outstanding Amount (LCY)"; Rec."Outstanding Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Amount (LCY).';
@@ -161,7 +161,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Style = Strong;
                     StyleExpr = OutstandingAmountLCYEmphasize;
                 }
-                field("Max. Shipment Quantity"; "Max. Shipment Quantity")
+                field("Max. Shipment Quantity"; Rec."Max. Shipment Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Max. Shipment Quantity.';
@@ -169,7 +169,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
-                field("Max. Shipment Amount (LCY)"; "Max. Shipment Amount (LCY)")
+                field("Max. Shipment Amount (LCY)"; Rec."Max. Shipment Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Max. Shipment Amount (LCY).';
@@ -179,13 +179,13 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Style = Strong;
                     StyleExpr = MaxShipmentAmountLCYEmphasize;
                 }
-                field(Allocated; Allocated)
+                field(Allocated; Rec.Allocated)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocated.';
                     Editable = false;
                 }
-                field("Allocable Quantity"; "Allocable Quantity")
+                field("Allocable Quantity"; Rec."Allocable Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocable Quantity.';
@@ -193,7 +193,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
-                field("Allocable Amount (LCY)"; "Allocable Amount (LCY)")
+                field("Allocable Amount (LCY)"; Rec."Allocable Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocable Amount (LCY).';
@@ -208,13 +208,13 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Caption = 'Allocatable Amount (LCY) %';
                     ExtendedDatatype = Ratio;
                 }
-                field("Not complete Allocated"; "Not complete Allocated")
+                field("Not complete Allocated"; Rec."Not complete Allocated")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Not complete Allocated.';
                     Editable = false;
                 }
-                field("Not Allocable Quantity"; "Not Allocable Quantity")
+                field("Not Allocable Quantity"; Rec."Not Allocable Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Not Allocable Quantity.';
@@ -222,7 +222,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
-                field("Not Allocable Amount (LCY)"; "Not Allocable Amount (LCY)")
+                field("Not Allocable Amount (LCY)"; Rec."Not Allocable Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Not Allocable Amount (LCY).';
@@ -230,7 +230,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
-                field("Whs. Shipment created"; "Whs. Shipment created")
+                field("Whs. Shipment created"; Rec."Whs. Shipment created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Whs. Shipment created.';
@@ -334,7 +334,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.Editable("Line Type" = "Line Type"::"Sales Order");
+        CurrPage.Editable(Rec."Line Type" = Rec."Line Type"::"Sales Order");
     end;
 
     trigger OnAfterGetRecord()
@@ -342,7 +342,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
     begin
         Allocable_G := 0;
-        if PickingProposalHeader_LT.Get("Document No.") then
+        if PickingProposalHeader_LT.Get(Rec."Document No.") then
             // beterna CLI 07.05.2020 #1363...
             // statt:
             // if PickingProposalHeader_LT."Allocation sequence" =
@@ -354,8 +354,8 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
             //   if "Outstanding Amount (LCY)" <> 0 then
             //     Allocable_G := Round("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)",1);
             // end;
-            IF "Outstanding Amount (LCY)" <> 0 THEN
-                Allocable_G := Round("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)", 1);
+            IF Rec."Outstanding Amount (LCY)" <> 0 THEN
+                Allocable_G := Round(Rec."Allocable Amount (LCY)" * 10000 / Rec."Outstanding Amount (LCY)", 1);
         // ...beterna CLI 07.05.2020
 
         NoOnFormat();
@@ -487,7 +487,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
 
     local procedure NoOnFormat()
     begin
-        if "Line Type" = "Line Type"::Customer then
+        if Rec."Line Type" = Rec."Line Type"::Customer then
             "No.Emphasize" := true
         else
             "No.Emphasize" := false;
@@ -495,7 +495,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
 
     local procedure SelltoCustomerNoOnFormat()
     begin
-        if "Line Type" = "Line Type"::Customer then
+        if Rec."Line Type" = Rec."Line Type"::Customer then
             "Sell-to Customer No.Emphasize" := true
         else
             "Sell-to Customer No.Emphasize" := false;
@@ -503,7 +503,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
 
     local procedure DescriptionOnFormat()
     begin
-        if "Line Type" = "Line Type"::Customer then
+        if Rec."Line Type" = Rec."Line Type"::Customer then
             DescriptionEmphasize := true
         else
             DescriptionEmphasize := false;
@@ -511,13 +511,13 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
 
     local procedure OutstandingAmountLCYOnFormat()
     begin
-        if "Line Type" = "Line Type"::Customer then
+        if Rec."Line Type" = Rec."Line Type"::Customer then
             OutstandingAmountLCYEmphasize := true;
     end;
 
     local procedure MaxShipmentAmountLCYOnFormat()
     begin
-        if "Line Type" = "Line Type"::Customer then
+        if Rec."Line Type" = Rec."Line Type"::Customer then
             MaxShipmentAmountLCYEmphasize := true
         else
             MaxShipmentAmountLCYEmphasize := false;

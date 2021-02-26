@@ -17,27 +17,27 @@ page 5407670 "BET FN Sanction Task"
             repeater(Control5079208)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                 }
-                field("Base Quantity"; "Base Quantity")
+                field("Base Quantity"; Rec."Base Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Base Quantity.';
                 }
-                field("Price (LCY)"; "Price (LCY)")
+                field("Price (LCY)"; Rec."Price (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price (LCY).';

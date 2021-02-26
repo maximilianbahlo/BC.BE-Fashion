@@ -22,31 +22,31 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 group(Control5079202)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
                         Editable = false;
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                         Editable = false;
                     }
-                    field("Item Category Code"; "Item Category Code")
+                    field("Item Category Code"; Rec."Item Category Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Category Code.';
                         Editable = false;
                     }
-                    field("Vendor No."; "Vendor No.")
+                    field("Vendor No."; Rec."Vendor No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor No.';
                         Editable = false;
                     }
-                    field("Vendor Item No."; "Vendor Item No.")
+                    field("Vendor Item No."; Rec."Vendor Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Item No.';
@@ -85,7 +85,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                             ColoursAssigned_LT: Record "BET FN Colours Assigned";
                         begin
                             ColoursAssigned_LT.Reset();
-                            ColoursAssigned_LT.SetRange("Item No.", "No.");
+                            ColoursAssigned_LT.SetRange("Item No.", Rec."No.");
                             if not (Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK) then
                                 exit(false)
                             else
@@ -98,8 +98,8 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
 
                         trigger OnValidate()
                         begin
-                            SetFilter("BET FN Colour Filter", ColourFilterText_G);
-                            ColourFilterText_G := GetFilter("BET FN Colour Filter");
+                            Rec.SetFilter("BET FN Colour Filter", ColourFilterText_G);
+                            ColourFilterText_G := Rec.GetFilter("BET FN Colour Filter");
                             UpdateMatrix();
                         end;
                     }
@@ -115,7 +115,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                         begin
                             SizeRunsAssigned_LT.Reset();
                             SizeRunsAssigned_LT.SetCurrentKey("Item No.");
-                            SizeRunsAssigned_LT.SetRange("Item No.", "No.");
+                            SizeRunsAssigned_LT.SetRange("Item No.", Rec."No.");
                             if not (Page.RunModal(0, SizeRunsAssigned_LT) = Action::LookupOK) then
                                 exit(false)
                             else
@@ -128,8 +128,8 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
 
                         trigger OnValidate()
                         begin
-                            SetFilter("BET FN Size Run Filter", SizeRunFilterText_G);
-                            SizeRunFilterText_G := GetFilter("BET FN Size Run Filter");
+                            Rec.SetFilter("BET FN Size Run Filter", SizeRunFilterText_G);
+                            SizeRunFilterText_G := Rec.GetFilter("BET FN Size Run Filter");
                             UpdateMatrix();
                         end;
                     }
@@ -141,8 +141,8 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
 
                         trigger OnValidate()
                         begin
-                            SetFilter("Date Filter", DateFilterText_G);
-                            DateFilterText_G := GetFilter("Date Filter");
+                            Rec.SetFilter("Date Filter", DateFilterText_G);
+                            DateFilterText_G := Rec.GetFilter("Date Filter");
                             if ShowPurchase_G then
                                 UpdateMatrix();
                         end;
@@ -153,7 +153,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                         Tooltip = 'Specifies if the inventory will be shown.';
                         Caption = 'Inventory';
                     }
-                    field(Inventory; Inventory)
+                    field(Inventory; Rec.Inventory)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Inventory.';
@@ -169,7 +169,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                             UpdateMatrix();
                         end;
                     }
-                    field("Sales (Qty.)"; "Sales (Qty.)")
+                    field("Sales (Qty.)"; Rec."Sales (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of sales.';
@@ -185,7 +185,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                             UpdateMatrix();
                         end;
                     }
-                    field("Qty. on Purch. Order"; "Qty. on Purch. Order")
+                    field("Qty. on Purch. Order"; Rec."Qty. on Purch. Order")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity in purchase orders.';
@@ -344,7 +344,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     var
                         RegistrationNo_L: Code[20];
                     begin
-                        if CurrPage.MatrixSub.Page.RegRestacking("No.", RegistrationNo_L) then begin
+                        if CurrPage.MatrixSub.Page.RegRestacking(Rec."No.", RegistrationNo_L) then begin
                             Commit();
                             CurrPage.MatrixSub.Page.PrintRegInventoryMatrix(false, RegistrationNo_L);
                         end;
@@ -365,7 +365,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     var
                         RegistrationNo_L: Code[20];
                     begin
-                        if CurrPage.MatrixSub.Page.RegRestacking("No.", RegistrationNo_L) then begin
+                        if CurrPage.MatrixSub.Page.RegRestacking(Rec."No.", RegistrationNo_L) then begin
                             Commit();
                             CurrPage.MatrixSub.Page.PrintRegInventoryMatrix(true, RegistrationNo_L);
                         end;
@@ -422,12 +422,12 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
 
     trigger OnAfterGetRecord()
     begin
-        if ("No." <> xRec."No.") or ("No. 2" <> xRec."No. 2") then begin
-            SetRange("BET FN Size Run Filter");
-            SetRange("BET FN Colour Filter");
+        if (Rec."No." <> xRec."No.") or (Rec."No. 2" <> xRec."No. 2") then begin
+            Rec.SetRange("BET FN Size Run Filter");
+            Rec.SetRange("BET FN Colour Filter");
         end;
 
-        if ("No." <> xRec."No.") or UpdateMatrix_G then begin
+        if (Rec."No." <> xRec."No.") or UpdateMatrix_G then begin
             CurrPage.MatrixSub.Page.CallInventoryMatrixCreation(Rec, ShowSale_G, ShowPurchaseOrder_G);
             UpdateMatrix_G := false;
         end;
@@ -440,7 +440,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
 
         FashionEntry.Reset();
         FashionEntry.SetCurrentKey("Item No.", "Entry Type", "Posting Date");
-        FashionEntry.SetRange("Item No.", "No.");
+        FashionEntry.SetRange("Item No.", Rec."No.");
         FashionEntry.SetRange("Entry Type", FashionEntry."Entry Type"::Purchase);
         if not FashionEntry.IsEmpty() then begin
             FashionEntry.FindFirst();
@@ -469,14 +469,14 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
 
         PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
         PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
-        PurchaseLine.SetRange("No.", "No.");
+        PurchaseLine.SetRange("No.", Rec."No.");
 
         PurchaseLine.SetFilter("Outstanding Quantity", '>0');
 
-        if GetFilter("BET FN Size Run Filter") <> '' then
-            PurchaseLine.SetFilter("BET FN Size Run", GetFilter("BET FN Size Run Filter"));
-        if GetFilter("BET FN Sizes Filter") <> '' then
-            PurchaseLine.SetFilter("BET FN Size", GetFilter("BET FN Sizes Filter"));
+        if Rec.GetFilter("BET FN Size Run Filter") <> '' then
+            PurchaseLine.SetFilter("BET FN Size Run", Rec.GetFilter("BET FN Size Run Filter"));
+        if Rec.GetFilter("BET FN Sizes Filter") <> '' then
+            PurchaseLine.SetFilter("BET FN Size", Rec.GetFilter("BET FN Sizes Filter"));
         if PurchaseLine.FindFirst() then //BEDAV LOS 07.01.11 statt Find('-')
             NextShipment := PurchaseLine."Expected Receipt Date"
         else

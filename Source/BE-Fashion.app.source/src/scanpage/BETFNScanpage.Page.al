@@ -89,7 +89,7 @@ page 5407507 "BET FN Scanpage"
                 group(Control5079202)
                 {
                     ShowCaption = false;
-                    field(Picture; Picture)
+                    field(Picture; Rec.Picture)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Picture.';
@@ -188,6 +188,7 @@ page 5407507 "BET FN Scanpage"
             action("Repack &Container to Package")
             {
                 Caption = 'Repack &Container to Package';
+                ToolTip = 'Specifies Repack Container to Package.';
                 Image = PickLines;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -196,12 +197,13 @@ page 5407507 "BET FN Scanpage"
                 trigger OnAction()
                 begin
                     Clear(ScanPageRepackMultiOrder_GP);
-                    ScanPageRepackMultiOrder_GP.Run;
+                    ScanPageRepackMultiOrder_GP.Run();
                 end;
             }
             action("Repack &One Item Orders")
             {
                 Caption = 'Repack &One Item Orders';
+                ToolTip = 'Specifies Repack One Item Orders.';
                 Image = PickWorksheet;
                 Promoted = true;
                 PromotedCategory = Category4;

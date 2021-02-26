@@ -237,6 +237,7 @@ report 5079261 "BET FN Correction Document"
                         ApplicationArea = All;
                         Caption = 'Language';
                         TableRelation = Language;
+                        ToolTip = 'Specifies the Language.';
                     }
                 }
             }

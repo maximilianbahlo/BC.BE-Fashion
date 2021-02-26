@@ -23,7 +23,7 @@ page 5232671 "BET FN Quality Check"
                 group(Control5079253)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
@@ -31,37 +31,37 @@ page 5232671 "BET FN Quality Check"
 
                         trigger OnAssistEdit()
                         begin
-                            if AssistEdit() then
+                            if Rec.AssistEdit() then
                                 CurrPage.Update();
                         end;
                     }
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Editable = false;
                     }
-                    field("Item Description"; "Item Description")
+                    field("Item Description"; Rec."Item Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Description.';
                         Importance = Promoted;
                     }
-                    field("First Shipment Date"; "First Shipment Date")
+                    field("First Shipment Date"; Rec."First Shipment Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the First Shipment Date.';
                         Editable = false;
                         Importance = Additional;
                     }
-                    field("Pre Measured"; "Pre Measured")
+                    field("Pre Measured"; Rec."Pre Measured")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if Pre Measured.';
                         Importance = Additional;
                         Visible = false;
                     }
-                    field("Pre Measured by Code"; "Pre Measured by Code")
+                    field("Pre Measured by Code"; Rec."Pre Measured by Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Pre Measured by Code.';
@@ -72,28 +72,28 @@ page 5232671 "BET FN Quality Check"
                 group(Control5079243)
                 {
                     ShowCaption = false;
-                    field("Creation Date"; "Creation Date")
+                    field("Creation Date"; Rec."Creation Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Creation Date.';
                         Editable = false;
                         Importance = Additional;
                     }
-                    field("Creation Time"; "Creation Time")
+                    field("Creation Time"; Rec."Creation Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Creation Time.';
                         Editable = false;
                         Importance = Additional;
                     }
-                    field("Created By User"; "Created By User")
+                    field("Created By User"; Rec."Created By User")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the creating User.';
                         Editable = false;
                         Importance = Additional;
                     }
-                    field("QM Released (Yes/No)2"; "QM Released (Yes/No)")
+                    field("QM Released (Yes/No)2"; Rec."QM Released (Yes/No)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if QM Released (Yes/No).';
@@ -101,34 +101,34 @@ page 5232671 "BET FN Quality Check"
                         Importance = Promoted;
                         Visible = false;
                     }
-                    field("Transfer Order QM Qty. Created"; "Transfer Order QM Qty. Created")
+                    field("Transfer Order QM Qty. Created"; Rec."Transfer Order QM Qty. Created")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Transfer Order for the QM-Quantity was created.';
                         Editable = false;
                     }
-                    field(Finished; Finished)
+                    field(Finished; Rec.Finished)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the process is finished.';
                         Editable = false;
                     }
-                    field("Tech. Status Comment"; "Tech. Status Comment")
+                    field("Tech. Status Comment"; Rec."Tech. Status Comment")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Comment.';
                     }
-                    field("Quality Check Rating"; "Quality Check Rating")
+                    field("Quality Check Rating"; Rec."Quality Check Rating")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Quality Check Rating.';
                     }
-                    field("Quality Check Rating Descr."; "Quality Check Rating Descr.")
+                    field("Quality Check Rating Descr."; Rec."Quality Check Rating Descr.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Quality Check Rating Description.';
                     }
-                    field("Comments Exists"; "Comments Exists")
+                    field("Comments Exists"; Rec."Comments Exists")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if comments exist.';
@@ -156,27 +156,27 @@ page 5232671 "BET FN Quality Check"
                 group(Control5079229)
                 {
                     ShowCaption = false;
-                    field("Order No."; "Order No.")
+                    field("Order No."; Rec."Order No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Purchase Order No.';
                         Editable = false;
                         Importance = Promoted;
                     }
-                    field("Whse. Receipt No."; "Whse. Receipt No.")
+                    field("Whse. Receipt No."; Rec."Whse. Receipt No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Whse. Receipt No.';
                         Editable = false;
                     }
-                    field("QM Location Code"; "QM Location Code")
+                    field("QM Location Code"; Rec."QM Location Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the QM Location Code.';
                         Editable = false;
                         Importance = Additional;
                     }
-                    field("Target Location"; "Target Location")
+                    field("Target Location"; Rec."Target Location")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Target Location.';
@@ -186,38 +186,38 @@ page 5232671 "BET FN Quality Check"
                 group(Control5079222)
                 {
                     ShowCaption = false;
-                    field("Buy-from Vendor No."; "Buy-from Vendor No.")
+                    field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Buy-from Vendor No.';
                         Editable = false;
                         Importance = Additional;
                     }
-                    field("Vendor Name"; "Vendor Name")
+                    field("Vendor Name"; Rec."Vendor Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Name.';
                         Importance = Promoted;
                     }
-                    field("Agency No."; "Agency No.")
+                    field("Agency No."; Rec."Agency No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency No.';
                         Editable = false;
                     }
-                    field("Agency Name"; "Agency Name")
+                    field("Agency Name"; Rec."Agency Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency Name.';
                     }
-                    field("Factory No."; "Factory No.")
+                    field("Factory No."; Rec."Factory No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Factory No.';
                         Editable = false;
                         Importance = Additional;
                     }
-                    field("Factory Name"; "Factory Name")
+                    field("Factory Name"; Rec."Factory Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Factory Name.';
@@ -228,61 +228,61 @@ page 5232671 "BET FN Quality Check"
             group(Status)
             {
                 Caption = 'Status';
-                field("At least one piece is blocked"; "At least one piece is blocked")
+                field("At least one piece is blocked"; Rec."At least one piece is blocked")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if at least one item is blocked.';
                     Visible = false;
                 }
-                field("QM Released (Yes/No)"; "QM Released (Yes/No)")
+                field("QM Released (Yes/No)"; Rec."QM Released (Yes/No)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if QM Released (Yes/No).';
                     Editable = false;
                     Importance = Promoted;
                 }
-                field("QM Released Date"; "QM Released Date")
+                field("QM Released Date"; Rec."QM Released Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the QM Released Date.';
                     Editable = false;
                 }
-                field("QM Released User"; "QM Released User")
+                field("QM Released User"; Rec."QM Released User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the QM Released User.';
                     Editable = false;
                 }
-                field("Finishing Date"; "Finishing Date")
+                field("Finishing Date"; Rec."Finishing Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Finishing Date.';
                     Editable = false;
                 }
-                field("Finishing Time"; "Finishing Time")
+                field("Finishing Time"; Rec."Finishing Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Finishing Time.';
                     Editable = false;
                 }
-                field("Finished by User"; "Finished by User")
+                field("Finished by User"; Rec."Finished by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Finished by User.';
                     Editable = false;
                 }
-                field(Finished2; Finished)
+                field(Finished2; Rec.Finished)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Finished2.';
                     Editable = false;
                 }
-                field("Total Qty. Received"; "Total Qty. Received")
+                field("Total Qty. Received"; Rec."Total Qty. Received")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Qty. Received.';
                 }
-                field("Quality Check Qty."; "Quality Check Qty.")
+                field("Quality Check Qty."; Rec."Quality Check Qty.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Qty.';
@@ -351,7 +351,7 @@ page 5232671 "BET FN Quality Check"
                     ReleaseQualityCheckQst: Label 'Do you really want to release quality check %1?', Comment = '%1';
                 begin
                     Clear(WhseReceiptQualityMgt_LC);
-                    if Confirm(ReleaseQualityCheckQst, false, "No.") then
+                    if Confirm(ReleaseQualityCheckQst, false, Rec."No.") then
                         WhseReceiptQualityMgt_LC.ReleaseQualityCheckDocument(Rec);
                 end;
             }
@@ -371,7 +371,7 @@ page 5232671 "BET FN Quality Check"
                     FinishQualityControlQst: Label 'Do you really want to finish Quality Control %1?', Comment = '%1';
                 begin
                     Clear(WhseReceiptQualityMgt_LC);
-                    if Confirm(FinishQualityControlQst, false, "No.") then
+                    if Confirm(FinishQualityControlQst, false, Rec."No.") then
                         WhseReceiptQualityMgt_LC.FinishQualityCheckDocument(Rec);
                 end;
             }
@@ -386,8 +386,8 @@ page 5232671 "BET FN Quality Check"
                 var
                     WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
                 begin
-                    Validate(Finished, false);
-                    Modify();
+                    Rec.Validate(Finished, false);
+                    Rec.Modify();
 
                     Clear(WhseReceiptQualityMgt_LC);
                     WhseReceiptQualityMgt_LC.ResetQualityCheckDocument(Rec);
@@ -515,7 +515,7 @@ page 5232671 "BET FN Quality Check"
                     QualityCheckReport_LR: Report "BET FN Quality Check Report";
                 begin
                     QualityCheckLine_LT.Reset();
-                    QualityCheckLine_LT.SetRange("Document No.", "No.");
+                    QualityCheckLine_LT.SetRange("Document No.", Rec."No.");
                     Clear(QualityCheckReport_LR);
                     QualityCheckReport_LR.SetTableView(QualityCheckLine_LT);
                     QualityCheckReport_LR.RunModal();

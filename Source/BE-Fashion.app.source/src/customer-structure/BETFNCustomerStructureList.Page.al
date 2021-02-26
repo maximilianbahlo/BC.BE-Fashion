@@ -129,9 +129,9 @@ page 5407529 "BET FN Customer Structure List"
             repeater(Group)
             {
                 Editable = false;
-                IndentationColumn = "Indentation Level";
+                IndentationColumn = Rec."Indentation Level";
                 ShowAsTree = true;
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
@@ -139,7 +139,7 @@ page 5407529 "BET FN Customer Structure List"
                     Enabled = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Customer No."; "Customer No.")
+                field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer No.';
@@ -147,109 +147,109 @@ page 5407529 "BET FN Customer Structure List"
                     StyleExpr = StyleExpression_G;
                     Visible = true;
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Name 2"; "Name 2")
+                field("Name 2"; Rec."Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name 2.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Search Name"; "Search Name")
+                field("Search Name"; Rec."Search Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Name.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field(Address; Address)
+                field(Address; Rec.Address)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Address.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Address 2"; "Address 2")
+                field("Address 2"; Rec."Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Address 2.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field(City; City)
+                field(City; Rec.City)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the City.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Post Code"; "Post Code")
+                field("Post Code"; Rec."Post Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Post Code.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Country/Region Code"; "Country/Region Code")
+                field("Country/Region Code"; Rec."Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region Code.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
-                field("Phone No."; "Phone No.")
+                field("Phone No."; Rec."Phone No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Phone No.';
                     StyleExpr = StyleExpression_G;
                 }
-                field(Contact; Contact)
+                field(Contact; Rec.Contact)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact No.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
-                field("Branch No."; "Branch No.")
+                field("Branch No."; Rec."Branch No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Branch No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Division No."; "Division No.")
+                field("Division No."; Rec."Division No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("EDI Partner Code"; "EDI Partner Code")
+                field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Bill-to Customer No."; "Bill-to Customer No.")
+                field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Ship-to Adress Code"; "Ship-to Adress Code")
+                field("Ship-to Adress Code"; Rec."Ship-to Adress Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Adress Code.';
@@ -257,103 +257,103 @@ page 5407529 "BET FN Customer Structure List"
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
-                field("Distribution Center"; "Distribution Center")
+                field("Distribution Center"; Rec."Distribution Center")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Distribution Center.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Source Ship-to-Addr. Cust. No."; "Source Ship-to-Addr. Cust. No.")
+                field("Source Ship-to-Addr. Cust. No."; Rec."Source Ship-to-Addr. Cust. No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Ship-to-Addr. Cust. No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Source Ship-to Code"; "Source Ship-to Code")
+                field("Source Ship-to Code"; Rec."Source Ship-to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Ship-to Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
-                field("Payment Method Code"; "Payment Method Code")
+                field("Payment Method Code"; Rec."Payment Method Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Method Code.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Payment Terms Code"; "Payment Terms Code")
+                field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Terms Code.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Planning Dimension Value 1"; "Planning Dimension Value 1")
+                field("Planning Dimension Value 1"; Rec."Planning Dimension Value 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Dimension Value 1.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Planning Dimension Value 2"; "Planning Dimension Value 2")
+                field("Planning Dimension Value 2"; Rec."Planning Dimension Value 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Dimension Value 2.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Agent No."; "Agent No.")
+                field("Agent No."; Rec."Agent No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Agent Name"; "Agent Name")
+                field("Agent Name"; Rec."Agent Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent Name.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Basic Gen. Bus. Posting Group"; "Basic Gen. Bus. Posting Group")
+                field("Basic Gen. Bus. Posting Group"; Rec."Basic Gen. Bus. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Basic Gen. Bus. Posting Group.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
-                field("VAT Registration No."; "VAT Registration No.")
+                field("VAT Registration No."; Rec."VAT Registration No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the VAT Registration No.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
-                field("Responsibility Center"; "Responsibility Center")
+                field("Responsibility Center"; Rec."Responsibility Center")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Responsibility Center.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
-                field("Customer Price Group"; "Customer Price Group")
+                field("Customer Price Group"; Rec."Customer Price Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Price Group.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Salesperson Code"; "Salesperson Code")
+                field("Salesperson Code"; Rec."Salesperson Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Salesperson Code.';
                     StyleExpr = StyleExpression_G;
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
@@ -430,8 +430,8 @@ page 5407529 "BET FN Customer Structure List"
                     RefreshQst: Label 'Refresh?';
                 begin
                     if Confirm(RefreshQst) then begin
-                        Reset();
-                        DeleteAll();
+                        Rec.Reset();
+                        Rec.DeleteAll();
                         CustomerStructureMgt_LC.SetFilters(CustNoFilter_G,
                                                            CustNameFilter_G,
                                                            CustSearchNameFilter_G,
@@ -489,8 +489,8 @@ page 5407529 "BET FN Customer Structure List"
                     Customer_LT: Record Customer;
                     CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
                 begin
-                    Customer_LT.Get("Customer No.");
-                    CustomerStructureMgt_LC.InsertNewCustomer(Customer_LT, "Line Type");
+                    Customer_LT.Get(Rec."Customer No.");
+                    CustomerStructureMgt_LC.InsertNewCustomer(Customer_LT, Rec."Line Type");
                 end;
             }
             action("Update inherited distribution center")
@@ -508,13 +508,13 @@ page 5407529 "BET FN Customer Structure List"
                 begin
                     //Customer Structure Buffer
                     //CurrPage.SetSelectionFilter()
-                    if FindSet() then begin
+                    if Rec.FindSet() then begin
                         DialogMgt_LC.OpenDialog(Rec.Count(), Rec.TableCaption());
                         repeat
                             DialogMgt_LC.UpdateDialog(0);
-                            Customer_LT.Get("Customer No.");
+                            Customer_LT.Get(Rec."Customer No.");
                             CustStructListMgt_LC.UpdateDCAdressInStructure(Customer_LT);
-                        until Next() = 0;
+                        until Rec.Next() = 0;
                         DialogMgt_LC.CloseDialog();
 
                     end;
@@ -549,7 +549,7 @@ page 5407529 "BET FN Customer Structure List"
                 var
                     Customer_LT: Record Customer;
                 begin
-                    if Customer_LT.Get("Customer No.") then
+                    if Customer_LT.Get(Rec."Customer No.") then
                         Page.Run(Page::"Customer Card", Customer_LT);
                 end;
             }
@@ -565,7 +565,7 @@ page 5407529 "BET FN Customer Structure List"
                     ShipToAdress_LT: Record "Ship-to Address";
                     Customer_LT: Record Customer;
                 begin
-                    if Customer_LT.Get("Customer No.") then begin
+                    if Customer_LT.Get(Rec."Customer No.") then begin
                         ShipToAdress_LT.Reset();
                         ShipToAdress_LT.SetRange("Customer No.", Customer_LT."No.");
                         if ShipToAdress_LT.FindSet() then
@@ -583,8 +583,8 @@ page 5407529 "BET FN Customer Structure List"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
         InactiveFilter_G := InactiveFilter_G::Active;
         ShowShipToAdresses_G := true;
         ShowCompleteStructure_G := true;

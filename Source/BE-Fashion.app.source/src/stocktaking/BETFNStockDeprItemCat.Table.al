@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 table 5079352 "BET FN Stock Depr Item Cat"
 {
@@ -32,7 +33,6 @@ table 5079352 "BET FN Stock Depr Item Cat"
         }
         field(4; Description; Text[100])
         {
-
             CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Description';
             Editable = false;
@@ -46,7 +46,6 @@ table 5079352 "BET FN Stock Depr Item Cat"
         }
         field(7; Quantity; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("No."),
                                                                         "Item Category Code" = FIELD("Item Category Code")));
             Caption = 'Quantity';
@@ -56,7 +55,6 @@ table 5079352 "BET FN Stock Depr Item Cat"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" WHERE("No." = FIELD("No."),
                                                                                            "Item Category Code" = FIELD("Item Category Code")));
             Caption = 'Value before Stocktaking';
@@ -65,7 +63,6 @@ table 5079352 "BET FN Stock Depr Item Cat"
         }
         field(9; "Value after Depreciation"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("No."),
                                                                                           "Item Category Code" = FIELD("Item Category Code")));
             Caption = 'Value after Stocktaking';
@@ -74,7 +71,6 @@ table 5079352 "BET FN Stock Depr Item Cat"
         }
         field(10; "Depreciation Amount"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" WHERE("No." = FIELD("No."),
                                                                                      "Item Category Code" = FIELD("Item Category Code")));
             Caption = 'Depreciation Amount';
@@ -88,12 +84,10 @@ table 5079352 "BET FN Stock Depr Item Cat"
             Editable = false;
             TableRelation = "BET FN Stocktaking Depr";
         }
-        field(16; "Depreciation Type"; Option)
+        field(16; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
-            OptionCaption = 'Season,Age Group';
-            OptionMembers = Season,"Age Group";
         }
     }
 
@@ -110,13 +104,12 @@ table 5079352 "BET FN Stock Depr Item Cat"
     }
 
     trigger OnDelete()
-    begin
-        "Stocktaking%ItemCat/Season_GT".SetRange("No.", "No.");
-        "Stocktaking%ItemCat/Season_GT".SetRange("Item Category Code", "Item Category Code");
-        "Stocktaking%ItemCat/Season_GT".DeleteAll();
-    end;
-
     var
-        "Stocktaking%ItemCat/Season_GT": Record "BET FN Stock Depr Item Cat Prd";
+        BETFNStockDeprItemCatPrd: Record "BET FN Stock Depr Item Cat Prd";
+    begin
+        BETFNStockDeprItemCatPrd.SetRange("No.", "No.");
+        BETFNStockDeprItemCatPrd.SetRange("Item Category Code", "Item Category Code");
+        BETFNStockDeprItemCatPrd.DeleteAll();
+    end;
 }
 

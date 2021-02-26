@@ -222,6 +222,7 @@ report 5407613 "BET FN Short Term Profit"
                     {
                         ApplicationArea = All;
                         Caption = 'From';
+                        ToolTip = 'Specifies the Start Date.';
 
                         trigger OnValidate()
                         begin
@@ -233,6 +234,7 @@ report 5407613 "BET FN Short Term Profit"
                     {
                         ApplicationArea = All;
                         Caption = 'To';
+                        ToolTip = 'Specifies the End Date.';
 
                         trigger OnValidate()
                         begin
@@ -248,6 +250,7 @@ report 5407613 "BET FN Short Term Profit"
                     {
                         ApplicationArea = All;
                         Caption = 'Item';
+                        ToolTip = 'Specifies the Item Filter.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -270,6 +273,7 @@ report 5407613 "BET FN Short Term Profit"
                     {
                         ApplicationArea = All;
                         Caption = 'Location';
+                        ToolTip = 'Specifies the Location.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var

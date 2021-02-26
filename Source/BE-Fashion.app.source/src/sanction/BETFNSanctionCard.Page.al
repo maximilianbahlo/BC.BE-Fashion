@@ -17,7 +17,7 @@ page 5407665 "BET FN Sanction Card"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
@@ -25,45 +25,45 @@ page 5407665 "BET FN Sanction Card"
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit() then
+                        if Rec.AssistEdit() then
                             CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
-                field("Sanction Template No."; "Sanction Template No.")
+                field("Sanction Template No."; Rec."Sanction Template No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sanction Template No.';
                     Caption = 'Vorlagennr.';
                 }
-                field(Comment; Comment)
+                field(Comment; Rec.Comment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comment.';
                 }
-                field("Credit Memo created"; "Credit Memo created")
+                field("Credit Memo created"; Rec."Credit Memo created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a Purchase Credit Memo was created.';
                 }
-                field("Credit Memo posted"; "Credit Memo posted")
+                field("Credit Memo posted"; Rec."Credit Memo posted")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a Purchase Credit Memo was posted.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                     Editable = false;
                     Importance = Promoted;
                 }
-                field("Total Amount"; "Total Amount")
+                field("Total Amount"; Rec."Total Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Amount.';
@@ -78,31 +78,31 @@ page 5407665 "BET FN Sanction Card"
             group(Information)
             {
                 Caption = 'Information';
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                     Importance = Promoted;
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                     Importance = Promoted;
                 }
-                field("Order No."; "Order No.")
+                field("Order No."; Rec."Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Order No.';
                     Importance = Promoted;
                 }
-                field("Purchaser Code"; "Purchaser Code")
+                field("Purchaser Code"; Rec."Purchaser Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchaser Code.';
                     Importance = Promoted;
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
@@ -220,7 +220,7 @@ page 5407665 "BET FN Sanction Card"
 
     trigger OnAfterGetRecord()
     begin
-        CurrPage.Editable(Status <> Status::Finished);
+        CurrPage.Editable(Rec.Status <> Rec.Status::Finished);
     end;
 
     var

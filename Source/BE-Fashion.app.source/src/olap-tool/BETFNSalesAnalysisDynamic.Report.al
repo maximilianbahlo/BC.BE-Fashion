@@ -193,6 +193,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
                     {
                         ApplicationArea = All;
                         Caption = 'From';
+                        ToolTip = 'Specifies From.';
                         NotBlank = true;
 
                         trigger OnValidate()
@@ -205,6 +206,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
                     {
                         ApplicationArea = All;
                         Caption = 'To';
+                        ToolTip = 'Specifies To.';
                         NotBlank = true;
 
                         trigger OnValidate()
@@ -217,12 +219,14 @@ report 5407611 "BET FN Sales Analysis Dynamic"
                     {
                         ApplicationArea = All;
                         Caption = 'Details';
+                        ToolTip = 'Specifies the Details.';
                         OptionCaption = ',Item,Item Category,Main Waregroup,Vendor,Location,Brand,Customer,Agent';
                     }
                     field("Detail Filter"; DetailFilter_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Detail Filter';
+                        ToolTip = 'Specifies the Detail Filter.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
@@ -244,12 +248,14 @@ report 5407611 "BET FN Sales Analysis Dynamic"
                     {
                         ApplicationArea = All;
                         Caption = 'Filter 1';
+                        ToolTip = 'Specifies the Filter 1.';
                         OptionCaption = '(no),Item,Item Category,Main Waregroup,Vendor,Location,Brand,Customer,Agent';
                     }
                     field("Filter Selection 1"; FilterSelection1_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Filter Selection 1';
+                        ToolTip = 'Specifies the Filter Selection 1.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
@@ -267,12 +273,14 @@ report 5407611 "BET FN Sales Analysis Dynamic"
                     {
                         ApplicationArea = All;
                         Caption = 'Filter 2';
+                        ToolTip = 'Specifies the Filter 2.';
                         OptionCaption = '(no),Item,Item Category,Main Waregroup,Vendor,Location,Brand,Customer,Agent';
                     }
                     field("Filter Selection 2"; FilterSelection2_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Filter Selection 2';
+                        ToolTip = 'Specifies the Filter Selection 2.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
@@ -294,17 +302,20 @@ report 5407611 "BET FN Sales Analysis Dynamic"
                     {
                         ApplicationArea = All;
                         Caption = 'Top';
+                        ToolTip = 'Specifies the Top.';
                     }
                     field("Sort Key"; SortKey_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Sort Key';
+                        ToolTip = 'Specifies the Sort Key.';
                         OptionCaption = 'Code,Description,Sales Quantity,Sales Value,Inventory Qty.,Inventory,Value,Sales Quote %,Margin %,Inventory Turnover';
                     }
                     field("Sort Order"; SortOrder_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Sort Order';
+                        ToolTip = 'Specifies the Sort Order.';
                         OptionCaption = 'ascending,descending';
                     }
                 }

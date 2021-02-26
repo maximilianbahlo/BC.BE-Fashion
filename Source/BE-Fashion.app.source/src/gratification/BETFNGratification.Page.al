@@ -20,38 +20,38 @@ page 5079246 "BET FN Gratification"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                     Visible = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("From Date"; "From Date")
+                field("From Date"; Rec."From Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("To Date"; "To Date")
+                field("To Date"; Rec."To Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("Sales from (LCY)"; "Sales from (LCY)")
+                field("Sales from (LCY)"; Rec."Sales from (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales (LCY) Starting Value.';
                 }
-                field("Sales to (LCY)"; "Sales to (LCY)")
+                field("Sales to (LCY)"; Rec."Sales to (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales (LCY) Ending Value.';
                 }
-                field("Gratification %"; "Gratification %")
+                field("Gratification %"; Rec."Gratification %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gratification %.';

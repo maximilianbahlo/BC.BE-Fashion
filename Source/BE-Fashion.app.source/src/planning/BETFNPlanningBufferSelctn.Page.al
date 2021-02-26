@@ -20,29 +20,29 @@ page 5138651 "BET FN Planning Buffer Selctn"
         {
             repeater(Group)
             {
-                field("Planning Document No."; "Planning Document No.")
+                field("Planning Document No."; Rec."Planning Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Document No.';
                     Visible = false;
                 }
-                field("Planning Document Level"; "Planning Document Level")
+                field("Planning Document Level"; Rec."Planning Document Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Document Level.';
                     Visible = false;
                 }
-                field("Index Code"; "Index Code")
+                field("Index Code"; Rec."Index Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Index Code.';
                 }
-                field("Index Description"; "Index Description")
+                field("Index Description"; Rec."Index Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Index Description.';
                 }
-                field(Active; Active)
+                field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Active.';

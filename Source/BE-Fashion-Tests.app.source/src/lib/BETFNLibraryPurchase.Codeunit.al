@@ -195,7 +195,7 @@ codeunit 92006 "BET FN Library - Purchase"
     procedure ReceiveWarehouseDocument_FN(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt";
     begin
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("Source No.", DocumentNo);

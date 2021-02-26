@@ -149,7 +149,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
         ItemCrossReference_LT.SetRange("Cross-Reference No.", Barcode_P);
         if ItemCrossReference_LT.Count = 1 then begin //gescannter Barcode muss eindeutig sein
-            ItemCrossReference_LT.FindFirst;
+            ItemCrossReference_LT.FindFirst();
             //beterna DS MG 06.04.18... #277
             ItemVariant_PT.Get(ItemCrossReference_LT."Item No.", ItemCrossReference_LT."Variant Code");
             exit(true);
@@ -161,7 +161,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
             ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
             ItemCrossReference_LT.SetFilter("Cross-Reference No.", '%1', CopyStr(Barcode_P, 1, StrLen(Barcode_P) - 1) + '*');
             if ItemCrossReference_LT.Count = 1 then begin //gescannter Barcode muss eindeutig sein
-                ItemCrossReference_LT.FindFirst;
+                ItemCrossReference_LT.FindFirst();
                 ItemVariant_PT.Get(ItemCrossReference_LT."Item No.", ItemCrossReference_LT."Variant Code");
                 exit(true);
             end;
@@ -201,7 +201,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         EAN_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
         EAN_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
         EAN_LT.SetRange("Variant Code", ItemVariant_PT.Code);
-        if EAN_LT.FindLast then begin
+        if EAN_LT.FindLast() then begin
             BarCode_P := EAN_LT.Code;
             BarcodeType_P := BarcodeType_P::EAN;
             exit;
@@ -212,7 +212,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
             ItemCrossReference_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
             ItemCrossReference_LT.SetRange("Variant Code", ItemVariant_PT.Code);
             ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
-            if ItemCrossReference_LT.FindLast then begin
+            if ItemCrossReference_LT.FindLast() then begin
                 BarCode_P := ItemCrossReference_LT."Cross-Reference No.";
                 BarcodeType_P := BarcodeType_P::"Barcode Cross Reference";
                 exit;
@@ -233,7 +233,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         EAN_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
         EAN_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
         EAN_LT.SetRange("Variant Code", ItemVariant_PT.Code);
-        if EAN_LT.FindLast then begin
+        if EAN_LT.FindLast() then begin
             BarCode_P := EAN_LT.Code;
             BarcodeType_P := BarcodeType_P::EAN;
             exit;
@@ -278,14 +278,14 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure LookUpActivityHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; MDEProcess_PT: Record "BET FN MDE Process"; InputBarcode_P: Text; PickingType_P: Option "Single Order","Multi Order","One Item Order"): Boolean
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        WarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         DiffPickDocuments_L: Integer;
-        CurrentLocMsg: Label 'Current Location is %1. Whse. Shipment %2 assigned to Location %3.';
         NoOfDocumentsAllow_L: Integer;
         DocsCounter_L: Integer;
         EnoughDocs_L: Boolean;
+        CurrentLocMsg: Label 'Current Location is %1. Whse. Shipment %2 assigned to Location %3.', Comment = '%1 %2 %3';
     begin
         BEWarehouseSetup_LT.Get();
         NoOfDocumentsAllow_L := 0;
@@ -321,11 +321,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
                 //prüfen, ob für einen WA vielleicht mehrer KommBelege existieren, dann auswählen!
                 DiffPickDocuments_L := 0;
                 repeat
-                    if not WarehouseActivityHeader_LTT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.") then begin
-                        WarehouseActivityHeader_LTT.Init();
-                        WarehouseActivityHeader_LTT.Type := WarehouseActivityLine_LT."Activity Type";
-                        WarehouseActivityHeader_LTT."No." := WarehouseActivityLine_LT."No.";
-                        WarehouseActivityHeader_LTT.Insert();
+                    if not TempWarehouseActivityHeader_LTT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.") then begin
+                        TempWarehouseActivityHeader_LTT.Init();
+                        TempWarehouseActivityHeader_LTT.Type := WarehouseActivityLine_LT."Activity Type";
+                        TempWarehouseActivityHeader_LTT."No." := WarehouseActivityLine_LT."No.";
+                        TempWarehouseActivityHeader_LTT.Insert();
                         WarehouseActivityHeader_PT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.");
                         WarehouseActivityHeader_PT.Mark := true;
                         DiffPickDocuments_L += 1;
@@ -370,23 +370,23 @@ codeunit 5407666 "BET FN MDE General Mgt"
             end;
             // beterna SFI 06.05.20...
             //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören
-            WarehouseActivityHeader_LTT.Reset();
-            WarehouseActivityHeader_LTT.DeleteAll();
+            TempWarehouseActivityHeader_LTT.Reset();
+            TempWarehouseActivityHeader_LTT.DeleteAll();
             Clear(DocsCounter_L);
             Clear(EnoughDocs_L);
-            WarehouseActivityHeader_LTT.SetCurrentKey("BET FN MDE Sorting Sequence");
+            TempWarehouseActivityHeader_LTT.SetCurrentKey("BET FN MDE Sorting Sequence");
             //1. mir zugwiesen
             WarehouseActivityHeader_PT.SetRange("Assigned User ID", UserId);
-            CollectWhseActivityHeaders(WarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
+            CollectWhseActivityHeaders(TempWarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
             //2. Leer
             WarehouseActivityHeader_PT.SetRange("Assigned User ID", '');
-            CollectWhseActivityHeaders(WarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
+            CollectWhseActivityHeaders(TempWarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
 
-            if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader_LTT) = Action::LookupOK) then begin
+            if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", TempWarehouseActivityHeader_LTT) = Action::LookupOK) then begin
                 Clear(WarehouseActivityHeader_PT);
                 exit(false);
             end;
-            WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_LTT.Type, WarehouseActivityHeader_LTT."No.");
+            WarehouseActivityHeader_PT.Get(TempWarehouseActivityHeader_LTT.Type, TempWarehouseActivityHeader_LTT."No.");
         end;
 
         if WarehouseActivityHeader_PT."Assigned User ID" <> UserId then begin
@@ -489,7 +489,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
                 WarehouseActivityHeader_PTT.Insert();
 
                 EnoughDocs_P := DocsCounter_P = NoOfDocumentsAllow_P;
-            until (WarehouseActivityHeader_PT.Next = 0) or EnoughDocs_P;
+            until (WarehouseActivityHeader_PT.Next() = 0) or EnoughDocs_P;
         end;
         // ... beterna SFI 06.05.20
     end;
@@ -566,7 +566,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         MDENumpad_LP.SetRecord(Integer_LT);
         MDENumpad_LP.Editable(false);
         MDENumpad_LP.LookupMode(true);
-        if MDENumpad_LP.RunModal = Action::LookupOK then begin
+        if MDENumpad_LP.RunModal() = Action::LookupOK then begin
             exit(MDENumpad_LP.GetValue());
         end else
             exit(Value_P);

@@ -19,26 +19,26 @@ page 5232619 "BET FN PDM Activities"
             cuegroup("Master Datas")
             {
                 Caption = 'Master Datas';
-                field("Models - All"; "Models - All")
+                field("Models - All"; Rec."Models - All")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Model List";
                     LookupPageID = "BET FN Model List";
                     ToolTip = 'Specifies the value of the All Models field';
                 }
-                field("Ingredients - All"; "Ingredients - All")
+                field("Ingredients - All"; Rec."Ingredients - All")
                 {
                     ApplicationArea = All;
                     LookupPageId = "BET FN Ingredient List";
                     DrillDownPageId = "BET FN Ingredient List";
                     ToolTip = 'Specifies the value of the All Ingredients field';
                 }
-                field("Production BOM - All"; "Production BOM - All")
+                field("Production BOM - All"; Rec."Production BOM - All")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the All Production BOM field';
                 }
-                field("Calculations - All"; "Calculations - All")
+                field("Calculations - All"; Rec."Calculations - All")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Calculations - All field';
@@ -47,7 +47,7 @@ page 5232619 "BET FN PDM Activities"
             cuegroup(Tasks)
             {
                 Caption = 'Tasks';
-                field("Modell Procedure Tasks open"; "Modell Procedure Tasks open")
+                field("Modell Procedure Tasks open"; Rec."Modell Procedure Tasks open")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Modellvorgangsaufgaben offen field';
@@ -56,14 +56,14 @@ page 5232619 "BET FN PDM Activities"
             cuegroup(Documents)
             {
                 Caption = 'Documents';
-                field("Sample Orders"; "Sample Orders")
+                field("Sample Orders"; Rec."Sample Orders")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                     LookupPageID = "Purchase Order List";
                     ToolTip = 'Specifies the value of the Sample Orders field';
                 }
-                field("QS Documents"; "QS Documents")
+                field("QS Documents"; Rec."QS Documents")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Quality Checksum";
@@ -144,13 +144,13 @@ page 5232619 "BET FN PDM Activities"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
 
-        SetFilter("Overdue Date Filter", '<%1', WorkDate());
+        Rec.SetFilter("Overdue Date Filter", '<%1', WorkDate());
     end;
 }
 

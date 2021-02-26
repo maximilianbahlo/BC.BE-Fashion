@@ -9,23 +9,41 @@ pageextension 5079255 "BET FN Regd Pick Subp Ext" extends "Registered Pick Subfo
         addlast(Control1)
         {
             #region [pmde]
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
+                ApplicationArea = All;
+                Caption = 'EAN-Code';
+                ToolTip = 'Specifies the EAN-Code.';
             }
-            field("Whse. Document Type"; "Whse. Document Type")
+            field("Whse. Document Type"; Rec."Whse. Document Type")
             {
+                ApplicationArea = All;
+                Caption = 'Warehouse Document Type';
+                ToolTip = 'Specifies the Warehouse Document Type.';
             }
-            field("Whse. Document No."; "Whse. Document No.")
+            field("Whse. Document No."; Rec."Whse. Document No.")
             {
+                ApplicationArea = All;
+                Caption = 'Warehouse Document No.';
+                ToolTip = 'Specifies the Warehouse Document No.';
             }
-            field("Whse. Document Line No."; "Whse. Document Line No.")
+            field("Whse. Document Line No."; Rec."Whse. Document Line No.")
             {
+                ApplicationArea = All;
+                Caption = 'Warehouse Document Line No.';
+                ToolTip = 'Specifies the Warehouse Document Line No.';
             }
-            field("Picking Carriage No."; "BET FN Picking Carriage No")
+            field("Picking Carriage No."; Rec."BET FN Picking Carriage No")
             {
+                ApplicationArea = All;
+                Caption = 'Picking Carriage No.';
+                ToolTip = 'Specifies the Picking Carriage No.';
             }
-            field("Picking Container No."; "BET FN Picking Container No")
+            field("Picking Container No."; Rec."BET FN Picking Container No")
             {
+                ApplicationArea = All;
+                Caption = 'Picking Container No.';
+                ToolTip = 'Specifies the Picking Container No.';
             }
             #endregion [pmde]
         }

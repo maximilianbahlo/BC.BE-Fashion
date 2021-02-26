@@ -25,416 +25,416 @@ page 5407586 "BET FN WS Documents Archive"
             repeater(Group)
             {
                 Editable = false;
-                field(Checked; Checked)
+                field(Checked; Rec.Checked)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Checked.';
                     Visible = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                 }
-                field("Order Change"; "Order Change")
+                field("Order Change"; Rec."Order Change")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Change.';
                     Visible = false;
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field(Skip; Skip)
+                field(Skip; Rec.Skip)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Skip.';
                 }
-                field("Document created"; "Document created")
+                field("Document created"; Rec."Document created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Document has been created.';
                 }
-                field("Document Creation Date"; "Document Creation Date")
+                field("Document Creation Date"; Rec."Document Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Creation Date.';
                 }
-                field("Document Creation Time"; "Document Creation Time")
+                field("Document Creation Time"; Rec."Document Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Creation Time.';
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field(orderId; orderId)
+                field(orderId; Rec.orderId)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the orderId.';
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field(Warning; Warning)
+                field(Warning; Rec.Warning)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Warning.';
                     Visible = false;
                 }
-                field("Order Type"; "Order Type")
+                field("Order Type"; Rec."Order Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type.';
                 }
-                field("Order Date"; "Order Date")
+                field("Order Date"; Rec."Order Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Date.';
                 }
-                field("Order Time"; "Order Time")
+                field("Order Time"; Rec."Order Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Time.';
                 }
-                field("Sub Total"; "Sub Total")
+                field("Sub Total"; Rec."Sub Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sub Total.';
                 }
-                field("VAT Amount"; "VAT Amount")
+                field("VAT Amount"; Rec."VAT Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the VAT Amount.';
                 }
-                field("Shipping Cost"; "Shipping Cost")
+                field("Shipping Cost"; Rec."Shipping Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Cost.';
                 }
-                field("Total Amount"; "Total Amount")
+                field("Total Amount"; Rec."Total Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Amount.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                 }
-                field("Customer No."; "Customer No.")
+                field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer No.';
                 }
-                field("Country/Region Code"; "Country/Region Code")
+                field("Country/Region Code"; Rec."Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region Code.';
                 }
-                field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Country/Region Code.';
                 }
-                field("Shipping Method ID"; "Shipping Method ID")
+                field("Shipping Method ID"; Rec."Shipping Method ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Method ID.';
                 }
-                field("Payment Method ID"; "Payment Method ID")
+                field("Payment Method ID"; Rec."Payment Method ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Method ID.';
                 }
-                field("Language Code"; "Language Code")
+                field("Language Code"; Rec."Language Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Language Code.';
                 }
-                field("Gift Wrapped"; "Gift Wrapped")
+                field("Gift Wrapped"; Rec."Gift Wrapped")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gift Wrapped.';
                 }
-                field("Bill to Customer No."; "Bill to Customer No.")
+                field("Bill to Customer No."; Rec."Bill to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill to Customer No.';
                 }
-                field("Bill to Contact No."; "Bill to Contact No.")
+                field("Bill to Contact No."; Rec."Bill to Contact No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill to Contact No.';
                 }
-                field("Payment Method Code"; "Payment Method Code")
+                field("Payment Method Code"; Rec."Payment Method Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Method Code.';
                 }
-                field("Vouchers Total"; "Vouchers Total")
+                field("Vouchers Total"; Rec."Vouchers Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vouchers Total.';
                 }
-                field("No. Series"; "No. Series")
+                field("No. Series"; Rec."No. Series")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. Series.';
                     Visible = false;
                 }
-                field("Release Prepayment"; "Release Prepayment")
+                field("Release Prepayment"; Rec."Release Prepayment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Release Prepayment.';
                 }
-                field("Archived Datetime"; "Archived Datetime")
+                field("Archived Datetime"; Rec."Archived Datetime")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Archive Date and Archive Time.';
                 }
-                field("Archived from"; "Archived from")
+                field("Archived from"; Rec."Archived from")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the archiving user.';
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Code.';
                 }
-                field("Consider pickup by customer"; "Consider pickup by customer")
+                field("Consider pickup by customer"; Rec."Consider pickup by customer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Consider pickup by customer.';
                 }
-                field(webshopChannel; webshopChannel)
+                field(webshopChannel; Rec.webshopChannel)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the webshopChannel.';
                 }
-                field(subclient; subclient)
+                field(subclient; Rec.subclient)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the subclient.';
                 }
-                field(customerIP; customerIP)
+                field(customerIP; Rec.customerIP)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the customerIP.';
                 }
-                field(orderType; orderType)
+                field(orderType; Rec.orderType)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the orderType.';
                 }
-                field(orderDate; orderDate)
+                field(orderDate; Rec.orderDate)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the orderDate.';
                 }
-                field(adChannel; adChannel)
+                field(adChannel; Rec.adChannel)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the adChannel.';
                 }
-                field(adMedia; adMedia)
+                field(adMedia; Rec.adMedia)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the adMedia.';
                 }
-                field(subtotal; subtotal)
+                field(subtotal; Rec.subtotal)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the subtotal.';
                 }
-                field(tax; tax)
+                field(tax; Rec.tax)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the tax.';
                 }
-                field(shippingCosts; shippingCosts)
+                field(shippingCosts; Rec.shippingCosts)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the shippingCosts.';
                 }
-                field(totalAmount; totalAmount)
+                field(totalAmount; Rec.totalAmount)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the totalAmount.';
                 }
-                field(currency; currency)
+                field(currency; Rec.currency)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the currency.';
                 }
-                field(customerComment; customerComment)
+                field(customerComment; Rec.customerComment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the customerComment.';
                 }
-                field(customerNo; customerNo)
+                field(customerNo; Rec.customerNo)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the customerNo.';
                 }
-                field(salutation; salutation)
+                field(salutation; Rec.salutation)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the salutation.';
                 }
-                field(title; title)
+                field(title; Rec.title)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the title.';
                 }
-                field(name; name)
+                field(name; Rec.name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the name.';
                 }
-                field(addressSecondLine; addressSecondLine)
+                field(addressSecondLine; Rec.addressSecondLine)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the addressSecondLine.';
                 }
-                field(street; street)
+                field(street; Rec.street)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the street.';
                 }
-                field(housenumber; housenumber)
+                field(housenumber; Rec.housenumber)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the housenumber.';
                 }
-                field(zip; zip)
+                field(zip; Rec.zip)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the zip.';
                 }
-                field(city; city)
+                field(city; Rec.city)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the city.';
                 }
-                field(iso_country; iso_country)
+                field(iso_country; Rec.iso_country)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the iso_country.';
                 }
-                field(state; state)
+                field(state; Rec.state)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the state.';
                 }
-                field(email; email)
+                field(email; Rec.email)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the email.';
                 }
-                field(phone; phone)
+                field(phone; Rec.phone)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the phone no.';
                 }
-                field("salutation (Shipping)"; "salutation (Shipping)")
+                field("salutation (Shipping)"; Rec."salutation (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the salutation (Shipping).';
                 }
-                field("title (Shipping)"; "title (Shipping)")
+                field("title (Shipping)"; Rec."title (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the title (Shipping).';
                 }
-                field("name (Shipping)"; "name (Shipping)")
+                field("name (Shipping)"; Rec."name (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the name (Shipping).';
                 }
-                field("street (Shipping)"; "street (Shipping)")
+                field("street (Shipping)"; Rec."street (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the street (Shipping).';
                 }
-                field("housenumber (Shipping)"; "housenumber (Shipping)")
+                field("housenumber (Shipping)"; Rec."housenumber (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the housenumber (Shipping).';
                 }
-                field("zip (Shipping)"; "zip (Shipping)")
+                field("zip (Shipping)"; Rec."zip (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the zip (Shipping).';
                 }
-                field("city (Shipping)"; "city (Shipping)")
+                field("city (Shipping)"; Rec."city (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the city (Shipping).';
                 }
-                field("iso_country (Shipping)"; "iso_country (Shipping)")
+                field("iso_country (Shipping)"; Rec."iso_country (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the iso_country (Shipping).';
                 }
-                field("addressSecondLine (Shipping)"; "addressSecondLine (Shipping)")
+                field("addressSecondLine (Shipping)"; Rec."addressSecondLine (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the addressSecondLine (Shipping).';
                 }
-                field("state (Shipping)"; "state (Shipping)")
+                field("state (Shipping)"; Rec."state (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the state (Shipping).';
                 }
-                field(shippingMethodId; shippingMethodId)
+                field(shippingMethodId; Rec.shippingMethodId)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the shippingMethodId.';
                 }
-                field(paymentMethodId; paymentMethodId)
+                field(paymentMethodId; Rec.paymentMethodId)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the paymentMethodId.';
                 }
-                field(language; language)
+                field(language; Rec.language)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the language.';
                 }
-                field("phone (Shipping)"; "phone (Shipping)")
+                field("phone (Shipping)"; Rec."phone (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the phone (Shipping).';
                 }
-                field(transactionId; transactionId)
+                field(transactionId; Rec.transactionId)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the transactionId.';

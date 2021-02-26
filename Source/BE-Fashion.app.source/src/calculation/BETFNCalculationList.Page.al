@@ -19,68 +19,68 @@ page 5138675 "BET FN Calculation List"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Visible = false;
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Calculation from Template"; "Calculation from Template")
+                field("Calculation from Template"; Rec."Calculation from Template")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation from Template.';
                 }
-                field("Calculation Templ. Descr."; "Calculation Templ. Descr.")
+                field("Calculation Templ. Descr."; Rec."Calculation Templ. Descr.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Templ. Descr.';
                 }
-                field("Purchase Price"; "Purchase Price")
+                field("Purchase Price"; Rec."Purchase Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Price.';
                 }
-                field("Sales Price"; "Sales Price")
+                field("Sales Price"; Rec."Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Price.';
                 }
-                field("Gross Sales Price"; "Gross Sales Price")
+                field("Gross Sales Price"; Rec."Gross Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Sales Price.';
                 }
-                field(Margin; Margin)
+                field(Margin; Rec.Margin)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Margin.';

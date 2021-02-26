@@ -22,27 +22,27 @@ page 5232609 "BET FN Purchaser Activities"
             cuegroup(Purchase)
             {
                 Caption = 'Purchase';
-                field("Purchase Orders - All"; "BET FN Purchase Orders All")
+                field("Purchase Orders - All"; Rec."BET FN Purchase Orders All")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                     ToolTip = 'Specifies the value of the Purchase Orders - All field';
                 }
-                field("Purchase Orders - Overdue"; "BET FN Purchase Orders Overdue")
+                field("Purchase Orders - Overdue"; Rec."BET FN Purchase Orders Overdue")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                     ToolTip = 'Specifies the value of the Purchase Orders - Overdue field';
 
                 }
-                field("Advices - All"; "BET FN Advices All")
+                field("Advices - All"; Rec."BET FN Advices All")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Advice List";
                     ToolTip = 'Specifies the value of the Advices - All field';
 
                 }
-                field("Advices - Overdue"; "BET FN Advices Overdue")
+                field("Advices - Overdue"; Rec."BET FN Advices Overdue")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Advice List";
@@ -53,28 +53,28 @@ page 5232609 "BET FN Purchaser Activities"
             cuegroup(Invoice)
             {
                 Caption = 'Invoice';
-                field("Purchase Invoices - All"; "BET FN Purchase Invoices All")
+                field("Purchase Invoices - All"; Rec."BET FN Purchase Invoices All")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Invoices";
                     ToolTip = 'Specifies the value of the Purchase Invoices - All field';
 
                 }
-                field("Purchase Return Orders - All"; "Purchase Return Orders - All")
+                field("Purchase Return Orders - All"; Rec."Purchase Return Orders - All")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Return Order List";
                     ToolTip = 'Specifies the value of the Purchase Return Orders - All field';
 
                 }
-                field("Purchase Credit Memos - All"; "BET FN Purchase Cr Memos All")
+                field("Purchase Credit Memos - All"; Rec."BET FN Purchase Cr Memos All")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Credit Memos";
                     ToolTip = 'Specifies the value of the Purchase Credit Memos - All field';
 
                 }
-                field("Received Not Invoiced"; "BET FN Received Not Invoiced")
+                field("Received Not Invoiced"; Rec."BET FN Received Not Invoiced")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Purchase Receipts";
@@ -85,7 +85,7 @@ page 5232609 "BET FN Purchaser Activities"
             cuegroup("Quality Checks")
             {
                 Caption = 'Quality Checks';
-                field("Not Relased QC Documents"; "BET FN Not Released QC Docs")
+                field("Not Relased QC Documents"; Rec."BET FN Not Released QC Docs")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Quality Checksum";
@@ -93,7 +93,7 @@ page 5232609 "BET FN Purchaser Activities"
                     ToolTip = 'Specifies the value of the Not Relased QC Documents field';
 
                 }
-                field("Not Finished QC Documents"; "BET FN Not Finished QC Docs")
+                field("Not Finished QC Documents"; Rec."BET FN Not Finished QC Docs")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Quality Checksum";
@@ -192,13 +192,13 @@ page 5232609 "BET FN Purchaser Activities"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
 
-        SetFilter("BET FN Overdue Date Filter", '<%1', WorkDate());  // BEDAV USC 01.07.15
+        Rec.SetFilter("BET FN Overdue Date Filter", '<%1', WorkDate());  // BEDAV USC 01.07.15
     end;
 }
 

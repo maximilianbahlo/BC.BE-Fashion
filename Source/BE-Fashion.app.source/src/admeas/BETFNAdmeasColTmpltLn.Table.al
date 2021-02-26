@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5138696 "BET FN Admeas Col Tmplt Ln"
 {
     // //BEDAV AD 26.03.09 TableRelation von Caption auf "Sample Type" (ohne Prüfung) gestellt
@@ -65,6 +64,3 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
     {
     }
 }
-
-//#pragma implicitwith restore
-

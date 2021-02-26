@@ -21,60 +21,60 @@ page 5232552 "BET FN Package List"
             repeater(Control1119402000)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Shipment No."; "Shipment No.")
+                field("Shipment No."; Rec."Shipment No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment No.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Shipping Unit"; "Shipping Unit")
+                field("Shipping Unit"; Rec."Shipping Unit")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Unit.';
                 }
-                field(Weight; Weight)
+                field(Weight; Rec.Weight)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weight.';
                 }
-                field(Volume; Volume)
+                field(Volume; Rec.Volume)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Volume.';
                 }
-                field("Manual Package"; "Manual Package")
+                field("Manual Package"; Rec."Manual Package")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the package was manually created.';
                     Editable = false;
                 }
-                field("Tracking ID"; "Tracking ID")
+                field("Tracking ID"; Rec."Tracking ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tracking ID.';
                 }
-                field("Package was weighted"; "Package was weighted")
+                field("Package was weighted"; Rec."Package was weighted")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Package was weighed.';
                     Editable = false;
                 }
-                field("Label Printed"; "Label Printed")
+                field("Label Printed"; Rec."Label Printed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the shipping label was printed.';
                     Editable = false;
                 }
-                field("Label Printed at Date"; "Label Printed at Date")
+                field("Label Printed at Date"; Rec."Label Printed at Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the printing date of the shipping label.';
@@ -82,7 +82,7 @@ page 5232552 "BET FN Package List"
                     Importance = Additional;
                     Visible = false;
                 }
-                field("Label Printed from User"; "Label Printed from User")
+                field("Label Printed from User"; Rec."Label Printed from User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user that has printed the shipping label.';
@@ -90,73 +90,73 @@ page 5232552 "BET FN Package List"
                     Importance = Additional;
                     Visible = false;
                 }
-                field("Ship-to Name"; "Ship-to Name")
+                field("Ship-to Name"; Rec."Ship-to Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Name.';
                 }
-                field("Ship-to Name 2"; "Ship-to Name 2")
+                field("Ship-to Name 2"; Rec."Ship-to Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Name 2.';
                     Visible = false;
                 }
-                field("Ship-to Address"; "Ship-to Address")
+                field("Ship-to Address"; Rec."Ship-to Address")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Address.';
                 }
-                field("Ship-to Address 2"; "Ship-to Address 2")
+                field("Ship-to Address 2"; Rec."Ship-to Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Address 2.';
                     Visible = false;
                 }
-                field("Ship-to Contact"; "Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Contact.';
                     Visible = false;
                 }
-                field("Ship-to City"; "Ship-to City")
+                field("Ship-to City"; Rec."Ship-to City")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to City.';
                 }
-                field("Ship-to Post Code"; "Ship-to Post Code")
+                field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Post Code.';
                 }
-                field("Ship-to County"; "Ship-to County")
+                field("Ship-to County"; Rec."Ship-to County")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to County.';
                     Visible = false;
                 }
-                field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Country/Region Code.';
                 }
-                field("Shipping Agent Code"; "Shipping Agent Code")
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Code.';
                     Editable = false;
                 }
-                field("Shipping Agent Name"; "Shipping Agent Name")
+                field("Shipping Agent Name"; Rec."Shipping Agent Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Name.';
                 }
-                field("Shipping Agent Service Code"; "Shipping Agent Service Code")
+                field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Service Code.';
                     Editable = false;
                 }
-                field("Shipping Agent Service Descr."; "Shipping Agent Service Descr.")
+                field("Shipping Agent Service Descr."; Rec."Shipping Agent Service Descr.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Service Description';
@@ -223,7 +223,7 @@ page 5232552 "BET FN Package List"
                     trigger OnAction()
                     begin
                         //Versandaukfleber (UPS etc.)
-                        PrintShippingAgentLabel(Rec, true);
+                        Rec.PrintShippingAgentLabel(Rec, true);
                     end;
                 }
                 action(Action5079225)

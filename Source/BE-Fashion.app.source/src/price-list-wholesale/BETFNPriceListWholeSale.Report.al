@@ -135,6 +135,7 @@ report 5079393 "BET FN Price List Whole Sale"
                         ApplicationArea = All;
                         Caption = 'Selection';
                         OptionCaption = 'Whole Sale,Retail,Other';
+                        ToolTip = 'Specifies the Selection.';
                     }
                 }
             }

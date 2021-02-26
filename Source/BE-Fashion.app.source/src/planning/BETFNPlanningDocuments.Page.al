@@ -22,42 +22,42 @@ page 5138643 "BET FN Planning Documents"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Financial Year"; "Financial Year")
+                field("Financial Year"; Rec."Financial Year")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Financial Year.';
                 }
-                field("Planning Type"; "Planning Type")
+                field("Planning Type"; Rec."Planning Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Type.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Is Copy"; "Is Copy")
+                field("Is Copy"; Rec."Is Copy")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Is Copy.';
                 }
-                field("Copy From Document No."; "Copy From Document No.")
+                field("Copy From Document No."; Rec."Copy From Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Copy From Document No.';

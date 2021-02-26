@@ -2070,11 +2070,13 @@ report 5079320 "BET FN Purchase Order Fashion"
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
+                        ToolTip = 'Specifies the number of copies.';
                     }
                     field(ShowInternalInformation; ShowInternalInfo)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Internal Information';
+                        ToolTip = 'Specifies whether to show internal information.';
 
                         trigger OnValidate()
                         begin
@@ -2087,6 +2089,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                     {
                         ApplicationArea = All;
                         Caption = 'Archive Document';
+                        ToolTip = 'Specifies whether to archive the document.';
 
                         trigger OnValidate()
                         begin
@@ -2099,6 +2102,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                         ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
+                        ToolTip = 'Specifies whether to log interaction.';
 
                         trigger OnValidate()
                         begin
@@ -2110,17 +2114,20 @@ report 5079320 "BET FN Purchase Order Fashion"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Specifies whether to print the item picture.';
                     }
                     field(PrintCompanyLogo; PrintCompanyLogo_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Company Logo';
+                        ToolTip = 'Specifies whether to print the company logo.';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
                         Enabled = NOT ShowInternalInfo;
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -2135,6 +2142,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                         ApplicationArea = All;
                         Caption = 'Print All Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to print all sizes.';
 
                         trigger OnValidate()
                         begin
@@ -2148,6 +2156,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to compress sizes.';
 
                         trigger OnValidate()
                         begin
@@ -2160,11 +2169,13 @@ report 5079320 "BET FN Purchase Order Fashion"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Reference Size';
+                        ToolTip = 'Specifies whether to print the reference size.';
                     }
                     field(PrintEpostLayout; UseEpostLayout_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
+                        ToolTIp = 'Specifies whether to use E-Post layout.';
                     }
                 }
             }

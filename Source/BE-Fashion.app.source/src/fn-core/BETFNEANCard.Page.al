@@ -20,7 +20,7 @@ page 5079220 "BET FN EAN Card"
             group(General)
             {
                 Caption = 'General';
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
@@ -28,76 +28,76 @@ page 5079220 "BET FN EAN Card"
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Importance = Promoted;
                 }
-                field("EAN Type"; "EAN Type")
+                field("EAN Type"; Rec."EAN Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EAN Type.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                     Editable = false;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                     Caption = 'Vendor Item No.';
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Lot Code"; "Lot Code")
+                field("Lot Code"; Rec."Lot Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Code.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                     Importance = Promoted;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
@@ -109,43 +109,43 @@ page 5079220 "BET FN EAN Card"
                 group(Control5079204)
                 {
                     ShowCaption = false;
-                    field("Lead Time Calculation"; "Lead Time Calculation")
+                    field("Lead Time Calculation"; Rec."Lead Time Calculation")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Lead Time Calculation.';
                         Importance = Promoted;
                     }
-                    field("Vendor Colour"; "Vendor Colour")
+                    field("Vendor Colour"; Rec."Vendor Colour")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Colour.';
                     }
-                    field("Vendor Colour Desription"; "Vendor Colour Desription")
+                    field("Vendor Colour Desription"; Rec."Vendor Colour Desription")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description of the Vendor Colour.';
                     }
-                    field("Vendor Size Run"; "Vendor Size Run")
+                    field("Vendor Size Run"; Rec."Vendor Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Size Run.';
                     }
-                    field("Vendor Size"; "Vendor Size")
+                    field("Vendor Size"; Rec."Vendor Size")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Size.';
                     }
-                    field("Currency Code"; "Currency Code")
+                    field("Currency Code"; Rec."Currency Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Currency Code.';
                     }
-                    field("Unit Cost (LCY)"; "Unit Cost (LCY)")
+                    field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Unit Cost (LCY).';
                     }
-                    field("Gross Sales Price (LCY)"; "Gross Sales Price (LCY)")
+                    field("Gross Sales Price (LCY)"; Rec."Gross Sales Price (LCY)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Gross Sales Price (LCY).';
@@ -154,39 +154,39 @@ page 5079220 "BET FN EAN Card"
                 group(Control5079205)
                 {
                     ShowCaption = false;
-                    field("First Possible Order Date"; "First Possible Order Date")
+                    field("First Possible Order Date"; Rec."First Possible Order Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the First Possible Order Date.';
                         Importance = Promoted;
                     }
-                    field("Last Possible Order Date"; "Last Possible Order Date")
+                    field("Last Possible Order Date"; Rec."Last Possible Order Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Last Possible Order Date.';
                         Importance = Promoted;
                     }
-                    field("Earliest Shipment Date"; "Earliest Shipment Date")
+                    field("Earliest Shipment Date"; Rec."Earliest Shipment Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Earliest Shipment Date.';
                     }
-                    field("Latest Shipment Date"; "Latest Shipment Date")
+                    field("Latest Shipment Date"; Rec."Latest Shipment Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Latest Shipment Date.';
                     }
-                    field(Inventory; Inventory)
+                    field(Inventory; Rec.Inventory)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Inventory.';
                     }
-                    field("Sales (Qty.)"; "Sales (Qty.)")
+                    field("Sales (Qty.)"; Rec."Sales (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of sales.';
                     }
-                    field("Purchases (Qty.)"; "Purchases (Qty.)")
+                    field("Purchases (Qty.)"; Rec."Purchases (Qty.)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of purchases.';

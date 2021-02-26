@@ -125,6 +125,7 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
                     Caption = 'Company Plan';
                     TableRelation = "BET FN Planning Document";
                     Visible = false;
+                    ToolTip = 'Specifies the Company Plan.';
 
                     trigger OnValidate()
                     var
@@ -138,6 +139,7 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
                 {
                     ApplicationArea = All;
                     Caption = 'Financial Year';
+                    ToolTip = 'Specifies the Financial Year.';
                     TableRelation = "BET FN Financial Year";
                     Visible = false;
                 }

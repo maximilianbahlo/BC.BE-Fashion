@@ -19,72 +19,72 @@ page 5079225 "BET FN NOS Correction Factor"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field(Division; Division)
+                field(Division; Rec.Division)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Main Waregroup"; "Main Waregroup")
+                field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("Ending Date"; "Ending Date")
+                field("Ending Date"; Rec."Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("Correction Factor"; "Correction Factor")
+                field("Correction Factor"; Rec."Correction Factor")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Correction Factor.';
                 }
-                field("Division Description"; "Division Description")
+                field("Division Description"; Rec."Division Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division Description.';
                 }
-                field("Main Waregroup Decription"; "Main Waregroup Decription")
+                field("Main Waregroup Decription"; Rec."Main Waregroup Decription")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup Decription.';
                 }
-                field("Item Category Description"; "Item Category Description")
+                field("Item Category Description"; Rec."Item Category Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Description.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';

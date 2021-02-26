@@ -1323,11 +1323,13 @@ report 5079370 "BET FN Item Information List"
                     {
                         ApplicationArea = All;
                         Caption = 'First period of time';
+                        ToolTip = 'Specifies the first period of time.';
                     }
                     field("Second Period"; SecondPeriod_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Second period of time';
+                        ToolTip = 'Specifies the second period of time.';
                     }
                 }
             }

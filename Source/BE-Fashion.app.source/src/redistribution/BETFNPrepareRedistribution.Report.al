@@ -145,6 +145,7 @@ report 5079270 "BET FN Prepare Redistribution"
                     {
                         ApplicationArea = All;
                         Caption = 'Distribution Key';
+                        ToolTip = 'Specifies the Distribution Key.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
@@ -165,31 +166,37 @@ report 5079270 "BET FN Prepare Redistribution"
                     {
                         ApplicationArea = All;
                         Caption = 'Delete old Proposal_Gs?';
+                        ToolTip = 'Specifies if old Proposal_Gs should be deleted.';
                     }
                     field(BlockedItem; BlockedItem_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Redistribute blocked items?';
+                        ToolTip = 'Specifies if blocked items should be redistributed.';
                     }
                     field(RedistrCentral; RedistrCentral_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Redistribute from central warehouse?';
+                        ToolTip = 'Specifies if redistribution from central warehouse should be done.';
                     }
                     field(RedistrSurplus; RedistrSurplus_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Redistribute surplus?';
+                        ToolTip = 'Specifies if redistribution of surplus should be done.';
                     }
                     field(RedistrBranch; RedistrBranch_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Redistribute from branches?';
+                        ToolTip = 'Specifies if redistribution from branches should be done.';
                     }
                     field(SurplusBack; SurplusBack_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Get back surplus?';
+                        ToolTip = 'Specifies if surplus should be get back.';
                     }
                 }
             }

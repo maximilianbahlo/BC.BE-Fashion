@@ -23,7 +23,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                     begin
                         Clear(PurchLine_LT);
-                        Modify(true);
+                        Rec.Modify(true);
                         BarcodeScanMgt_LC.InsertPurchLineFromScanfield(Barcode_G, Rec, Cancel_G, ReturnReason_G);
                         Clear(Barcode_G);
                         Cancel_G := false;
@@ -89,7 +89,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
 
     trigger OnAfterGetRecord()
     begin
-        if "No." <> xRec."No." then begin
+        if Rec."No." <> xRec."No." then begin
             ReturnReason_G := '';
             ReturnReasonText_G := '';
             Cancel_G := false;

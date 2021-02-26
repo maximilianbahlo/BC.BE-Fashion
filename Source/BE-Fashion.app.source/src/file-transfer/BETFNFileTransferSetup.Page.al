@@ -20,32 +20,32 @@ page 5407802 "BET FN File Transfer Setup"
         {
             group(Allgemein)
             {
-                field("File Transfer is active"; "File Transfer is active")
+                field("File Transfer is active"; Rec."File Transfer is active")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if File Transfer is active.';
                 }
-                field("File Transfer Nos."; "File Transfer Nos.")
+                field("File Transfer Nos."; Rec."File Transfer Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Transfer number-series.';
                 }
-                field("Default Sleep Time Betw. Files"; "Default Sleep Time Betw. Files")
+                field("Default Sleep Time Betw. Files"; Rec."Default Sleep Time Betw. Files")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Sleep Time Between Files.';
                 }
-                field("Default Max. No. of Filetrans."; "Default Max. No. of Filetrans.")
+                field("Default Max. No. of Filetrans."; Rec."Default Max. No. of Filetrans.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Max. No. of Filetransfers.';
                 }
-                field("Default Deactivate MD5 Check"; "Default Deactivate MD5 Check")
+                field("Default Deactivate MD5 Check"; Rec."Default Deactivate MD5 Check")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if MD5 Check is deactivated by default.';
                 }
-                field("Only Allow Transfers By UserID"; "Only Allow Transfers By UserID")
+                field("Only Allow Transfers By UserID"; Rec."Only Allow Transfers By UserID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if transfers are only allowed for specific UserID.';
@@ -73,10 +73,10 @@ page 5407802 "BET FN File Transfer Setup"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }

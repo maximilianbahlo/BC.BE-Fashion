@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5138691 "BET FN Admeasurement Scale Txt"
 {
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
@@ -110,6 +109,3 @@ table 5138691 "BET FN Admeasurement Scale Txt"
         end;
     end;
 }
-
-//#pragma implicitwith restore
-

@@ -28,7 +28,7 @@ page 5079448 "BET FN Calendar Subpage"
                     StyleExpr = CurrentCalendarCodeAttention;
                     Visible = false;
                 }
-                field("Period Start"; "Period Start")
+                field("Period Start"; Rec."Period Start")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Date.';
@@ -37,7 +37,7 @@ page 5079448 "BET FN Calendar Subpage"
                     Style = Attention;
                     StyleExpr = "Period StartAttention";
                 }
-                field("Period Name"; "Period Name")
+                field("Period Name"; Rec."Period Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Day.';
@@ -70,7 +70,7 @@ page 5079448 "BET FN Calendar Subpage"
                         ModProcLine_LT.Reset();
                         ModProcLine_LT.SetCurrentKey(Status);
                         ModProcLine_LT.SetRange(Status, ModProcLine_LT.Status::Open);
-                        ModProcLine_LT.SetRange("Due Date", "Period Start");
+                        ModProcLine_LT.SetRange("Due Date", Rec."Period Start");
 
 
                         if CalendarPersonFilter_G <> '' then
@@ -107,12 +107,12 @@ page 5079448 "BET FN Calendar Subpage"
         ManyTasksLbl: Label 'Many tasks';
     begin
         // Nonworking := CalendarMgmt.CheckDateStatus(CurrentCalendarCode, "Period Start", Description); temp fix for AL
-        WeekNo := Date2DWY("Period Start", 2);
+        WeekNo := Date2DWY(Rec."Period Start", 2);
 
         ModProcLine_GT.Reset();
         ModProcLine_GT.SetCurrentKey(Status);
         ModProcLine_GT.SetRange(Status, ModProcLine_GT.Status::Open);
-        ModProcLine_GT.SetRange("Due Date", "Period Start");
+        ModProcLine_GT.SetRange("Due Date", Rec."Period Start");
 
         if CalendarPersonFilter_G <> '' then
             ModProcLine_GT.SetFilter(Responsibility, '=%1', CalendarPersonFilter_G);
@@ -142,7 +142,7 @@ page 5079448 "BET FN Calendar Subpage"
 
     trigger OnOpenPage()
     begin
-        Reset();
+        Rec.Reset();
         // USC SetFilter("Period Start",'>%1',31120000D);
     end;
 
@@ -178,22 +178,22 @@ page 5079448 "BET FN Calendar Subpage"
     begin
         BaseCalendarChange.Reset();
         BaseCalendarChange.SetRange("Base Calendar Code", CurrCalendarCode);
-        BaseCalendarChange.SetRange(Date, "Period Start");
+        BaseCalendarChange.SetRange(Date, Rec."Period Start");
         if BaseCalendarChange.Find('-') then
             BaseCalendarChange.Delete();
         BaseCalendarChange.Init();
         BaseCalendarChange."Base Calendar Code" := CurrCalendarCode;
-        BaseCalendarChange.Date := "Period Start";
+        BaseCalendarChange.Date := Rec."Period Start";
         BaseCalendarChange.Description := DescriptionText;
         BaseCalendarChange.Nonworking := Nonworking;
-        BaseCalendarChange.Day := "Period No.";
+        BaseCalendarChange.Day := Rec."Period No.";
         BaseCalendarChange.Insert();
     end;
 
     [Scope('OnPrem')]
     procedure GetCurrentDate(): Date
     begin
-        exit("Period Start");
+        exit(Rec."Period Start");
     end;
 
     [Scope('OnPrem')]

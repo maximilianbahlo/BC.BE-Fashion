@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 page 5079285 "BET FN Stocktaking Shelf Prot"
 {
@@ -18,50 +19,50 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Calculated Quantity"; "Calculated Quantity")
+                field("Calculated Quantity"; Rec."Calculated Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculated Quantity.';
                 }
-                field(Transferred; Transferred)
+                field(Transferred; Rec.Transferred)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transferred.';
                     Editable = false;
                 }
-                field("Journal Template Name"; "Journal Template Name")
+                field("Journal Template Name"; Rec."Journal Template Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Journal Template Name.';
                     Editable = false;
                 }
-                field("Journal Batch Name"; "Journal Batch Name")
+                field("Journal Batch Name"; Rec."Journal Batch Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Journal Batch Name.';
@@ -112,7 +113,7 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                         CreateStocktakingAreas_LR: Report "BET FN Create Stock Shlfs";
                     begin
                         Clear(CreateStocktakingAreas_LR);
-                        CreateStocktakingAreas_LR.GetStockTaking("No.");
+                        CreateStocktakingAreas_LR.GetStockTaking(Rec."No.");
                         CreateStocktakingAreas_LR.RunModal();
                     end;
                 }
@@ -132,7 +133,7 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                     var
                         PhysInvRecordingScanform_LP: Page "BET FN Phys Invt Rcdg Barc";
                     begin
-                        PhysInvRecordingScanform_LP.SetFormParameters('', '', false, '', 0, false, "No.", true);
+                        PhysInvRecordingScanform_LP.SetFormParameters('', '', false, '', 0, false, Rec."No.", true);
                         PhysInvRecordingScanform_LP.Run();
                     end;
                 }
@@ -152,7 +153,7 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                     var
                         StocktakingTransfer_LR: Report "BET FN Stocktaking Transfer";
                     begin
-                        StocktakingTransfer_LR.SetReportParameters("No.");
+                        StocktakingTransfer_LR.SetReportParameters(Rec."No.");
                         StocktakingTransfer_LR.Run();
                     end;
                 }
@@ -194,7 +195,7 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                         StocktakingAreaHeader_LT: Record "BET FN Stock Shlf Prot Hdr";
                     begin
                         StocktakingAreaHeader_LT.Reset();
-                        StocktakingAreaHeader_LT.SetRange("No.", "No.");
+                        StocktakingAreaHeader_LT.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"BET FN Area Difference List", true, true, StocktakingAreaHeader_LT);
                     end;
                 }

@@ -19,17 +19,17 @@ page 5407671 "BET FN Sanction Template List"
             repeater(Control5079206)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Default Template"; "Default Template")
+                field("Default Template"; Rec."Default Template")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Template.';

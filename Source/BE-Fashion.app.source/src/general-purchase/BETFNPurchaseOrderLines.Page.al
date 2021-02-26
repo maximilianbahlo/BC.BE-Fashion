@@ -21,96 +21,96 @@ page 5232582 "BET FN Purchase Order Lines"
         {
             repeater(Control1119402000)
             {
-                IndentationColumn = "BET FN No Of Order";
+                IndentationColumn = Rec."BET FN No Of Order";
                 IndentationControls = "No.", Description;
                 ShowAsTree = true;
                 ShowCaption = false;
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
-                field("Statistic Colour Code"; "BET FN Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
-                field("Colour Description"; "BET FN Colour Description")
+                field("Colour Description"; Rec."BET FN Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                     Visible = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Visible = false;
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field(Brand; "BET FN Brand")
+                field(Brand; Rec."BET FN Brand")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Visible = false;
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G = FALSE;
                 }
-                field("Unit of Measure"; "Unit of Measure")
+                field("Unit of Measure"; Rec."Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure.';
                     Visible = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
@@ -127,7 +127,7 @@ page 5232582 "BET FN Purchase Order Lines"
 
     trigger OnAfterGetRecord()
     begin
-        ShowAsBold_G := Type = Type::" ";
+        ShowAsBold_G := Rec.Type = Rec.Type::" ";
     end;
 
     trigger OnOpenPage()
@@ -144,7 +144,7 @@ page 5232582 "BET FN Purchase Order Lines"
                     if PurchaseLine_GT."BET FN Colour" <> PrevColour_G then begin
                         if TempPurchaseColHdLine_GTT."Line No." <> 0 then begin
                             Rec := TempPurchaseColHdLine_GTT;
-                            Insert();
+                            Rec.Insert();
                         end;
 
                         TempPurchaseColHdLine_GTT.Init();
@@ -172,15 +172,15 @@ page 5232582 "BET FN Purchase Order Lines"
                         TempPurchaseColHdLine_GTT.Quantity := TempPurchaseColHdLine_GTT.Quantity + PurchaseLine_GT.Quantity;
 
                     Rec := PurchaseLine_GT;
-                    "BET FN No Of Order" := 1;
-                    Insert();
+                    Rec."BET FN No Of Order" := 1;
+                    Rec.Insert();
 
                     LastLineNo_L := PurchaseLine_GT."Line No.";
                 until PurchaseLine_GT.Next() = 0;
 
                 if TempPurchaseColHdLine_GTT."Line No." <> 0 then begin
                     Rec := TempPurchaseColHdLine_GTT;
-                    if Insert() then;
+                    if Rec.Insert() then;
                 end;
 
             end;

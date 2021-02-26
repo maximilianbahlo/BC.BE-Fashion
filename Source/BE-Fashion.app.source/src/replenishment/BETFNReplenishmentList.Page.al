@@ -21,112 +21,112 @@ page 5079290 "BET FN Replenishment List"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Turnover Time Calc. Formula"; "Turnover Time Calc. Formula")
+                field("Turnover Time Calc. Formula"; Rec."Turnover Time Calc. Formula")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Turnover Time Calculation Formula.';
                 }
-                field("Order Time Calc. Formula"; "Order Time Calc. Formula")
+                field("Order Time Calc. Formula"; Rec."Order Time Calc. Formula")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Time Calculation Formula.';
                 }
-                field("Location Filter"; "Location Filter")
+                field("Location Filter"; Rec."Location Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Filter.';
                 }
-                field("Delete after Processing"; "Delete after Processing")
+                field("Delete after Processing"; Rec."Delete after Processing")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Delete after Processing.';
                 }
-                field("Order Date"; "Order Date")
+                field("Order Date"; Rec."Order Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Date.';
                 }
-                field("Purchaser Code"; "Purchaser Code")
+                field("Purchaser Code"; Rec."Purchaser Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchaser Code.';
                 }
-                field("Type of Replenishment"; "Type of Replenishment")
+                field("Type of Replenishment"; Rec."Type of Replenishment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type of Replenishment.';
                 }
-                field("No. Series"; "No. Series")
+                field("No. Series"; Rec."No. Series")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. Series.';
                 }
-                field("Create Date"; "Create Date")
+                field("Create Date"; Rec."Create Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Create Time"; "Create Time")
+                field("Create Time"; Rec."Create Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creation time.';
                 }
-                field("Create from User ID"; "Create from User ID")
+                field("Create from User ID"; Rec."Create from User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the User ID that has created the document.';
                 }
-                field("Expected Receipt Date Order"; "Expected Receipt Date Order")
+                field("Expected Receipt Date Order"; Rec."Expected Receipt Date Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date Order.';
                 }
-                field("Purch. Order to Location"; "Purch. Order to Location")
+                field("Purch. Order to Location"; Rec."Purch. Order to Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purch. Order to Location.';
                 }
-                field("Create Type of Purchase Order"; "Create Type of Purchase Order")
+                field("Create Type of Purchase Order"; Rec."Create Type of Purchase Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the order type of the purchase order.';
                 }
-                field("Sales Datefilter Text"; "Sales Datefilter Text")
+                field("Sales Datefilter Text"; Rec."Sales Datefilter Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Datefilter Text.';
                 }
-                field("Purch. Order Datefilter Text"; "Purch. Order Datefilter Text")
+                field("Purch. Order Datefilter Text"; Rec."Purch. Order Datefilter Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purch. Order Datefilter Text.';
                 }
-                field("Documents Created"; "Documents Created")
+                field("Documents Created"; Rec."Documents Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Documents Created.';
                 }
-                field("Documents Created From User"; "Documents Created From User")
+                field("Documents Created From User"; Rec."Documents Created From User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Documents Created From User.';
                 }
-                field("Documents Created Date"; "Documents Created Date")
+                field("Documents Created Date"; Rec."Documents Created Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Documents Created Date.';
                 }
-                field("Documents Created Time"; "Documents Created Time")
+                field("Documents Created Time"; Rec."Documents Created Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Documents Created Time.';

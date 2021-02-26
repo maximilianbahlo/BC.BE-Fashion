@@ -27,11 +27,13 @@ report 5079234 "BET FN Copy Document Transfer"
                     ApplicationArea = All;
                     Caption = 'Document Type';
                     OptionCaption = 'Transfer Order,Posted Transfer Shpt.';
+                    ToolTip = 'Specifies the Document Type.';
                 }
                 field("Document No."; DocNo)
                 {
                     ApplicationArea = All;
                     Caption = 'Document No.';
+                    ToolTip = 'Specifies the Document No.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin

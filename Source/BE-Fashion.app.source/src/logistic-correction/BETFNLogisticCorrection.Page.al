@@ -18,7 +18,7 @@ page 5407658 "BET FN Logistic Correction"
         {
             group(Allgemein)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
@@ -26,58 +26,58 @@ page 5407658 "BET FN Logistic Correction"
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Importance = Promoted;
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date.';
                     Importance = Additional;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                     Importance = Promoted;
                 }
-                field("Entry Type"; "Entry Type")
+                field("Entry Type"; Rec."Entry Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry Type.';
                     Importance = Promoted;
                 }
-                field("Reason Code"; "Reason Code")
+                field("Reason Code"; Rec."Reason Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reason Code.';
                 }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shortcut Dimension 1 Code.';
                     Importance = Additional;
                 }
-                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shortcut Dimension 2 Code.';
                     Importance = Additional;
                 }
-                field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
+                field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the General Business Posting Group.';
@@ -187,13 +187,13 @@ page 5407658 "BET FN Logistic Correction"
                 group(Values)
                 {
                     Caption = 'Values';
-                    field("Qty. Positive Adjustment"; "Qty. Positive Adjustment")
+                    field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the positive adjustment quantity.';
                         Importance = Promoted;
                     }
-                    field("Qty. Negative Adjustment"; "Qty. Negative Adjustment")
+                    field("Qty. Negative Adjustment"; Rec."Qty. Negative Adjustment")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the negative adjustment quantity .';
@@ -203,19 +203,19 @@ page 5407658 "BET FN Logistic Correction"
                 group(Created)
                 {
                     Caption = 'Created';
-                    field("Created by User"; "Created by User")
+                    field("Created by User"; Rec."Created by User")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Creating User.';
                         Editable = false;
                     }
-                    field("Creation Date"; "Creation Date")
+                    field("Creation Date"; Rec."Creation Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Creation Date.';
                         Editable = false;
                     }
-                    field("Creation Time"; "Creation Time")
+                    field("Creation Time"; Rec."Creation Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Creation Time.';
@@ -260,7 +260,7 @@ page 5407658 "BET FN Logistic Correction"
 
                 trigger OnAction()
                 begin
-                    ShowDocDim();
+                    Rec.ShowDocDim();
                     CurrPage.SaveRecord();
                 end;
             }
@@ -344,7 +344,7 @@ page 5407658 "BET FN Logistic Correction"
         if Barcode_G = '' then
             exit;
 
-        Modify(true);
+        Rec.Modify(true);
         Barcode_L := Barcode_G;
 
         Clear(LogisticCorrectionMgt_LC);

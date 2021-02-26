@@ -58,25 +58,25 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
             {
                 FreezeColumn = "Unit of Measure Code";
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     Tooltip = 'Specifies the value of the No. field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
-                field("No. 2"; "BET FN No 2")
+                field("No. 2"; Rec."BET FN No 2")
                 {
                     Tooltip = 'Specifies the value of the No. 2 field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     Tooltip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
-                field("Unit of Measure Code"; "Unit of Measure Code")
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
                     Tooltip = 'Specifies the value of the Unit of Measure Code field.';
                     ApplicationArea = All;
@@ -425,10 +425,10 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
     trigger OnOpenPage()
     begin
         if ProdBomHeader_GT."No." <> '' then begin
-            FilterGroup(10);
-            SetRange("Production BOM No.", ProdBomHeader_GT."No.");
-            SetRange("BET FN Base BOM", true);
-            FilterGroup(0);
+            Rec.FilterGroup(10);
+            Rec.SetRange("Production BOM No.", ProdBomHeader_GT."No.");
+            Rec.SetRange("BET FN Base BOM", true);
+            Rec.FilterGroup(0);
             MATRIX_SetColumns(MATRIX_SetWanted::Initial);
         end;
     end;
@@ -488,7 +488,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
             exit;
         xColour_G := MATRIX_CellData[ColumnID_P] [1];
         ColoursAssigned_LT.Reset();
-        ColoursAssigned_LT.SetRange("Item No.", "No.");
+        ColoursAssigned_LT.SetRange("Item No.", Rec."No.");
         if Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK then begin
             MATRIX_CellData[ColumnID_P] [1] := ColoursAssigned_LT."Colour Code";
             ProdBOMMgt_GC.MatrixColourInsertColour(Rec, MATRIX_CellData[ColumnID_P] [1], ProdBomHeader_GT."BET FN Model No", MATRIX_CellData[ColumnID_P] [2], xColour_G);
@@ -504,8 +504,8 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
         MATRIX_CellData[ColumnID_P] [1] := '';
 
         ProdBOMCol_LT.Reset();
-        ProdBOMCol_LT.SetRange("Production BOM No.", "Production BOM No.");
-        ProdBOMCol_LT.SetRange("Prod. BOM Line No. Base", "Line No.");
+        ProdBOMCol_LT.SetRange("Production BOM No.", Rec."Production BOM No.");
+        ProdBOMCol_LT.SetRange("Prod. BOM Line No. Base", Rec."Line No.");
         ProdBOMCol_LT.SetRange("Model Colour", MATRIX_CellData[ColumnID_P] [2]);
         if ProdBOMCol_LT.FindFirst() then
             MATRIX_CellData[ColumnID_P] [1] := ProdBOMCol_LT."Ingredient Colour";

@@ -8,12 +8,12 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     {
         addafter("Document Status")
         {
-            field("Destination Type"; "BET FN Destination Type")
+            field("Destination Type"; Rec."BET FN Destination Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination Type.';
             }
-            field("Destination No."; "BET FN Destination No")
+            field("Destination No."; Rec."BET FN Destination No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination No.';
@@ -24,17 +24,17 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     CurrPage.Update();
                 end;
             }
-            field("Destination Name"; "BET FN Destination Name")
+            field("Destination Name"; Rec."BET FN Destination Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination Name.';
             }
-            field("Shipping Agent Code"; "BET FN Shipping Agent Code")
+            field("Shipping Agent Code"; Rec."BET FN Shipping Agent Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Agent Code.';
             }
-            field("Currency Code"; "BET FN Currency Code")
+            field("Currency Code"; Rec."BET FN Currency Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Currency Code.';
@@ -69,7 +69,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
 
         addafter("Vendor Shipment No.")
         {
-            field("Vendor Invoice No."; "BET FN Vendor Invoice No")
+            field("Vendor Invoice No."; Rec."BET FN Vendor Invoice No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Invoice No.';
@@ -77,18 +77,18 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             group(Advice)
             {
                 Caption = 'Advice';
-                field("Create Advice"; "BET FN Create Advice")
+                field("Create Advice"; Rec."BET FN Create Advice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if an advice will be created.';
                 }
-                field("Expected Receipt Date"; "BET FN Expected Receipt Date")
+                field("Expected Receipt Date"; Rec."BET FN Expected Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date.';
                     ShowMandatory = true;
                 }
-                field("Finish Advice"; "BET FN Finish Advice")
+                field("Finish Advice"; Rec."BET FN Finish Advice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if an advice will be finished.';
@@ -101,82 +101,82 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             group("Advice Information")
             {
                 Caption = 'Advice Information';
-                field("Transport Method"; "BET FN Transport Method")
+                field("Transport Method"; Rec."BET FN Transport Method")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transport Method.';
                     Importance = Promoted;
                 }
-                field("Transport Method Desc."; "BET FN Transport Method Desc")
+                field("Transport Method Desc."; Rec."BET FN Transport Method Desc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description of the Transport Method.';
                 }
-                field("Transport Reference"; "BET FN Transport Reference")
+                field("Transport Reference"; Rec."BET FN Transport Reference")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transport Reference.';
                     Importance = Promoted;
                 }
-                field("Est. Time of Departure ETD"; "BET FN Estimated Time Of Dep")
+                field("Est. Time of Departure ETD"; Rec."BET FN Estimated Time Of Dep")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Est. Time of Departure ETD".';
                 }
-                field("Port of Departure"; "BET FN Port Of Departure")
+                field("Port of Departure"; Rec."BET FN Port Of Departure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Port of Departure.';
                 }
-                field("Estimated Time of Arrival ETA"; "BET FN Estimated Time Of Arriv")
+                field("Estimated Time of Arrival ETA"; Rec."BET FN Estimated Time Of Arriv")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Estimated Time of Arrival ETA".';
                 }
-                field("Port of Arrival"; "BET FN Port Of Arrival")
+                field("Port of Arrival"; Rec."BET FN Port Of Arrival")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Port of Arrival.';
                 }
-                field("Bill of Lading No."; "BET FN Bill Of Freight No")
+                field("Bill of Lading No."; Rec."BET FN Bill Of Freight No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill of Lading No.';
                     Importance = Promoted;
                 }
-                field("Container Type"; "BET FN Container Type")
+                field("Container Type"; Rec."BET FN Container Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Container Type.';
                     Importance = Promoted;
                 }
-                field("Container No."; "BET FN Container No")
+                field("Container No."; Rec."BET FN Container No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Container No.';
                     Importance = Promoted;
                 }
-                field("No. of Boxes"; "BET FN No Of Boxes")
+                field("No. of Boxes"; Rec."BET FN No Of Boxes")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Boxes.';
                 }
-                field("Type of shipment"; "BET FN Type Of Shipment")
+                field("Type of shipment"; Rec."BET FN Type Of Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type of shipment.';
                 }
-                field("Unit Volume"; "BET FN Unit Volume")
+                field("Unit Volume"; Rec."BET FN Unit Volume")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Volume.';
                 }
-                field(Weight; "BET FN Weight")
+                field(Weight; Rec."BET FN Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weight.';
                 }
-                field("Customs Registration No."; "BET FN Customers Regn No")
+                field("Customs Registration No."; Rec."BET FN Customers Regn No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customs Registration No.';
@@ -230,7 +230,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 var
                     WhseDocStatistics_LP: Page "BET FN Warehouse Doc Stats";
                 begin
-                    WhseDocStatistics_LP.CallCalculateValues("No.", Database::"Warehouse Receipt Header");
+                    WhseDocStatistics_LP.CallCalculateValues(Rec."No.", Database::"Warehouse Receipt Header");
                     WhseDocStatistics_LP.RunModal();
                 end;
             }
@@ -326,7 +326,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
 
     trigger OnAfterGetRecord()
     begin
-        if "No." <> xRec."No." then
+        if Rec."No." <> xRec."No." then
             PurchOrder_G := '';
     end;
 

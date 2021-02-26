@@ -30,7 +30,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         if IsHandled then
             exit;
 
-        if "Item Charge No." <> '' then
+        if Rec."Item Charge No." <> '' then
             exit;
 
         // Lagerort muss Mandant zugeordnet sein
@@ -45,15 +45,15 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 Rec.TestField("BET FN Main Waregroup");
 
             if FashSetup_GT."Use Item Category" then begin
-                TestField("Item Category Code");
-                ItemCat_GT.Get("Item Category Code");
+                Rec.TestField("Item Category Code");
+                ItemCat_GT.Get(Rec."Item Category Code");
             end;
 
             if FashSetup_GT."Use Item Category" then begin
                 if FashSetup_GT."Division used" then
-                    TestField("BET FN Division", ItemCat_GT."BET FN Division");
+                    Rec.TestField("BET FN Division", ItemCat_GT."BET FN Division");
                 if FashSetup_GT."Main Waregroups used" then
-                    TestField("BET FN Main Waregroup", ItemCat_GT."BET FN Main Waregroup");
+                    Rec.TestField("BET FN Main Waregroup", ItemCat_GT."BET FN Main Waregroup");
             end;
 
             // Marken
@@ -61,20 +61,20 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 Rec.TestField("BET FN Brand");
 
             // Einkaufsart Normal/Kommissionsware
-            if "Entry Type" = "Entry Type"::Purchase then begin
-                Item_GT.Get("Item No.");
-                Item_GT.TestField("BET FN Purchase Type", "BET FN Purchase Type");
+            if Rec."Entry Type" = Rec."Entry Type"::Purchase then begin
+                Item_GT.Get(Rec."Item No.");
+                Item_GT.TestField("BET FN Purchase Type", Rec."BET FN Purchase Type");
             end;
 
             // Buchungsgruppen
             //BEDAV SF 18.03.16...
             if not FashSetup_GT."PostWithemptGen.Bus.PosGr.allo" then
-                TestField("Gen. Bus. Posting Group");
+                Rec.TestField("Gen. Bus. Posting Group");
             //...BEDAV SF 18.03.16
             if not FashSetup_GT.PostWithEmptVATBusPosGrAllowed then
-                if not Adjustment and
-                   not ("Value Entry Type" = "Value Entry Type"::Rounding) then
-                    TestField("BET FN VAT Bus Posting Gr Pr");
+                if not Rec.Adjustment and
+                   not (Rec."Value Entry Type" = Rec."Value Entry Type"::Rounding) then
+                    Rec.TestField("BET FN VAT Bus Posting Gr Pr");
 
         end;
 
@@ -82,33 +82,33 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         if not FashSetup_GT."Use FN Item Variant" then
             exit;
 
-        if "BET FN Identification Nos Type" <> "BET FN Identification Nos Type"::Default then begin
-            TestField("Variant Code");
-            TestField("BET FN Colour");
-            TestField("BET FN Size Run");
-            TestField("BET FN Size");
-            ItemVar_GT.Get("Item No.", "Variant Code");
-            TestField("BET FN Colour", ItemVar_GT."BET FN Colour");
-            TestField("BET FN Size Run", ItemVar_GT."BET FN Size Run");
-            TestField("BET FN Size", ItemVar_GT."BET FN Size");
+        if Rec."BET FN Identification Nos Type" <> Rec."BET FN Identification Nos Type"::Default then begin
+            Rec.TestField("Variant Code");
+            Rec.TestField("BET FN Colour");
+            Rec.TestField("BET FN Size Run");
+            Rec.TestField("BET FN Size");
+            ItemVar_GT.Get(Rec."Item No.", Rec."Variant Code");
+            Rec.TestField("BET FN Colour", ItemVar_GT."BET FN Colour");
+            Rec.TestField("BET FN Size Run", ItemVar_GT."BET FN Size Run");
+            Rec.TestField("BET FN Size", ItemVar_GT."BET FN Size");
         end else begin
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.");
-            ItemVariant_LT.SetRange("Item No.", "Item No.");
+            ItemVariant_LT.SetRange("Item No.", Rec."Item No.");
             if not ItemVariant_LT.IsEmpty() then
-                TestField("Variant Code");
+                Rec.TestField("Variant Code");
         end;
 
-        case "BET FN Identification Nos Type" of
-            "BET FN Identification Nos Type"::Default:
+        case Rec."BET FN Identification Nos Type" of
+            Rec."BET FN Identification Nos Type"::Default:
                 begin
-                    TestField("BET FN Colour", '');
-                    TestField("BET FN Size Run", '');
-                    TestField("BET FN Size", '');
+                    Rec.TestField("BET FN Colour", '');
+                    Rec.TestField("BET FN Size Run", '');
+                    Rec.TestField("BET FN Size", '');
                 end;
-            "BET FN Identification Nos Type"::"Single Ident":
+            Rec."BET FN Identification Nos Type"::"Single Ident":
                 begin
-                    Item_GT.Get("Item No.");
+                    Item_GT.Get(Rec."Item No.");
                     Item_GT.TestField("Item Tracking Code");
                     ItemTrackCode_GT.Get(Item_GT."Item Tracking Code");
                     ItemTrackCode_GT.TestField("SN Specific Tracking");
@@ -142,9 +142,9 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                     //      ItemTrackCode_GT.TestField("Lot Manuf. Outbound Tracking",FALSE);
                     // ..beterna DAN 28.09.17
                 end;
-            "BET FN Identification Nos Type"::"Group Ident":
+            Rec."BET FN Identification Nos Type"::"Group Ident":
                 begin
-                    Item_GT.Get("Item No.");
+                    Item_GT.Get(Rec."Item No.");
                     Item_GT.TestField("Item Tracking Code");
                     ItemTrackCode_GT.Get(Item_GT."Item Tracking Code");
                     // beterna DAN 28.09.17..

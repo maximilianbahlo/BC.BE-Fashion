@@ -1,5 +1,6 @@
 /// <summary>
 /// Defines available audio types.
+/// 
 /// Modules: [controladdin]
 /// </summary>
 enum 5079205 "BET FN BET FN AudioType"

@@ -17,17 +17,17 @@ page 5232674 "BET FN Quality Check Types"
             repeater(Control5079201)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("No. of Criterias"; "No. of Criterias")
+                field("No. of Criterias"; Rec."No. of Criterias")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Criterias.';
@@ -78,7 +78,7 @@ page 5232674 "BET FN Quality Check Types"
 
         QualityCheckTypeCriteria_LT.Reset();
         QualityCheckTypeCriteria_LT.FilterGroup(2);
-        QualityCheckTypeCriteria_LT.SetRange("Quality Check Type", Code);
+        QualityCheckTypeCriteria_LT.SetRange("Quality Check Type", Rec.Code);
         QualityCheckTypeCriteria_LT.FilterGroup(0);
         Page.RunModal(0, QualityCheckTypeCriteria_LT);
     end;

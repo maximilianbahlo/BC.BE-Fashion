@@ -2425,6 +2425,103 @@ codeunit 92003 "BET FN Sales Documents"
         InitializeBeFashion_LC.EnableUseCalendarForSale();
     end;
 
+    [Test]
+    procedure CheckWhseShipmentNosInSalesInvoice()
+    var
+        Location: Record Location;
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        PostedWhseShipmentLine2: Record "Posted Whse. Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        ShippingAgent: Record "Shipping Agent";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        SalesGetShipment: Codeunit "Sales-Get Shipment";
+        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        CustomerCode: Code[20];
+        PostedSaleShipmentNo: Code[20];
+        PostedSaleShipmentNo2: Code[20];
+        ShipmentNoTxt: Label 'Shipment No. %1 (%2):', Comment = '%1';
+        Description: Text;
+    begin
+        // beterna SKe 11.02.2021
+        // [FEATURE] [Sales] [Warehouse Shipment] [Get Source Documents]
+        // [SCENARIO] Post 2 warehouse shipments. Add shipments to invoice and check if description line contains whse shipment
+        // [SCENARIO] FN ticket 1532 bug #11197
+
+        Initialize();
+        LibrarySales.SetStockoutWarning(false);
+
+        // [GIVEN] Create 1st sales order, create & post warehouse shipment.
+        CustomerCode := LibrarySales.CreateCustomerNo();
+        LibraryInventory.CreateShippingAgent(ShippingAgent);
+
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, CustomerCode);
+        SalesHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
+        SalesHeader.Modify();
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        // Post first warehouse shipment
+        InitializeBeFashion.EnableInitQtyToShipInWhseShipment(); // init with zero
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 10000); //ship only first line
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+
+        // get first posted warehouse shipment no.
+        PostedWhseShipmentLine.Reset();
+        PostedWhseShipmentLine.SetRange("Source Type", DATABASE::"Sales Line");
+        PostedWhseShipmentLine.SetRange("Source Line No.", 10000);
+        PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+        PostedWhseShipmentLine.FindLast();
+
+        // [GIVEN] Create 2nd sales order, create & post warehouse shipment.
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        PostedSaleShipmentNo2 := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+
+        // Post warehouse document as ship.
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0); //ship all other lines
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+
+        // get 2nd posted warehouse shipment no.
+        PostedWhseShipmentLine2.Reset();
+        PostedWhseShipmentLine2.SetRange("Source Type", DATABASE::"Sales Line");
+        PostedWhseShipmentLine2.SetRange("Source No.", SalesHeader."No.");
+        PostedWhseShipmentLine2.FindLast();
+
+        // [WHEN] Create sales invoice and add all shipment lines.
+        LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
+        SalesGetShipment.SetSalesHeader(SalesHeader2);
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetFilter("Document No.", '%1|%2', PostedSaleShipmentNo, PostedSaleShipmentNo2);
+        if not SalesShipmentLine.IsEmpty() then
+            SalesGetShipment.CreateInvLines(SalesShipmentLine);
+
+
+        // [THEN] Description line for 1st whse shipment exists.
+        Description := StrSubstNo(ShipmentNoTxt, PostedWhseShipmentLine."No.", PostedWhseShipmentLine."Posting Date"); // COD Sales Shipment Line Functions InsertDescriptionLineWithShipmentNo()
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader2."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::" ");
+        SalesLine.SetRange(Description, Description);
+        Assert.RecordIsNotEmpty(SalesLine);
+
+        // [THEN] Description line for 2nd whse shipment exists.
+        Description := StrSubstNo(ShipmentNoTxt, PostedWhseShipmentLine2."No.", PostedWhseShipmentLine2."Posting Date"); // COD Sales Shipment Line Functions InsertDescriptionLineWithShipmentNo()
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader2."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::" ");
+        SalesLine.SetRange(Description, Description);
+        Assert.RecordIsNotEmpty(SalesLine);
+
+        // teardown
+        InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
+    end;
+
     #region helpers
 
     local procedure ReleaseWarehouseDocument(DocumentNo: Code[20]): Code[20]
@@ -2439,11 +2536,13 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
         WarehouseShipmentLine.FindFirst();
 
-        // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
-        LibraryInventory.CreateShippingAgent(ShippingAgent);
+        // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung        
         WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
-        WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
-        WarehouseShipmentHeader.Modify();
+        if WarehouseShipmentHeader."Shipping Agent Code" = '' then begin
+            LibraryInventory.CreateShippingAgent(ShippingAgent);
+            WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
+            WarehouseShipmentHeader.Modify();
+        end;
 
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
@@ -2455,7 +2554,7 @@ codeunit 92003 "BET FN Sales Documents"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt FN";
+        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
@@ -2473,7 +2572,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentLine.Reset();
         WarehouseShipmentLine.SetRange("No.", DocumentNo);
         WarehouseShipmentLine.FindFirst();
-        WhsePostShipmentFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostShipmentFN.BETFNSetCreateInvoice(CreateInvoice_P);
         WhsePostShipmentFN.RUN(WarehouseShipmentLine);  // FN Buchungsfunktion
     end;
 

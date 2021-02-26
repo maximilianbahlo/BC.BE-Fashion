@@ -41,7 +41,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
                     PhysInventoryMgt_LC.StartImportFile(Rec);
 
                     PhysInvtRecordingHeader_LT.Reset();
-                    PhysInvtRecordingHeader_LT.SetRange("Order No.", "No.");
+                    PhysInvtRecordingHeader_LT.SetRange("Order No.", Rec."No.");
                     if PhysInvtRecordingHeader_LT.FindLast() then
                         Page.Run(Page::"Phys. Inventory Recording", PhysInvtRecordingHeader_LT);
                 end;

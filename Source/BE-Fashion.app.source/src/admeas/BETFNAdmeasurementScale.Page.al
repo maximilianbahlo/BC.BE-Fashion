@@ -29,7 +29,7 @@ page 5138691 "BET FN Admeasurement Scale"
                 group(Control5079203)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
@@ -37,29 +37,29 @@ page 5138691 "BET FN Admeasurement Scale"
                         trigger OnAssistEdit()
                         begin
                             // beterna FD 21.06.17...
-                            if AssistEdit() then
+                            if Rec.AssistEdit() then
                                 CurrPage.Update();
                             // ...beterna FD 21.06.17
                         end;
                     }
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Editable = false;
                     }
-                    field("Size Run"; "Size Run")
+                    field("Size Run"; Rec."Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                     }
-                    field("Template Name"; "Template Name")
+                    field("Template Name"; Rec."Template Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Template Name.';
@@ -69,18 +69,18 @@ page 5138691 "BET FN Admeasurement Scale"
                             TemplateNameOnAfterValidate();
                         end;
                     }
-                    field("Template Description"; "Template Description")
+                    field("Template Description"; Rec."Template Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Template Description.';
                     }
-                    field("Gradin Size Run"; "Gradin Size Run")
+                    field("Gradin Size Run"; Rec."Gradin Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Gradin Size Run.';
                         Lookup = false;
                     }
-                    field("Gradin Reference Size"; "Gradin Reference Size")
+                    field("Gradin Reference Size"; Rec."Gradin Reference Size")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Gradin Reference Size.';
@@ -90,42 +90,42 @@ page 5138691 "BET FN Admeasurement Scale"
                 group(Control5079205)
                 {
                     ShowCaption = false;
-                    field("Version No."; "Version No.")
+                    field("Version No."; Rec."Version No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Version No.';
                     }
-                    field("Active Version"; "Active Version")
+                    field("Active Version"; Rec."Active Version")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Active Version.';
                         Editable = false;
                     }
-                    field(Status; Status)
+                    field(Status; Rec.Status)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Status.';
                         Editable = false;
                     }
-                    field("Creation Date/Time"; "Creation Date/Time")
+                    field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                     }
-                    field("Created by User"; "Created by User")
+                    field("Created by User"; Rec."Created by User")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the creating user.';
                         Editable = false;
                     }
-                    field("Last Date/Time Modified"; "Last Date/Time Modified")
+                    field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                     }
-                    field("Last Modified by User"; "Last Modified by User")
+                    field("Last Modified by User"; Rec."Last Modified by User")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Last Modified User.';
@@ -219,7 +219,7 @@ page 5138691 "BET FN Admeasurement Scale"
                     trigger OnAction()
                     begin
                         // beterna FD 21.06.17
-                        CreateNewVersion(Rec);
+                        Rec.CreateNewVersion(Rec);
                         CurrPage.Update(false);
                     end;
                 }
@@ -234,7 +234,7 @@ page 5138691 "BET FN Admeasurement Scale"
 
                     trigger OnAction()
                     begin
-                        SetStatus(Rec, Status::Released);
+                        Rec.SetStatus(Rec, Rec.Status::Released);
                         CurrPage.Update();
                     end;
                 }
@@ -250,7 +250,7 @@ page 5138691 "BET FN Admeasurement Scale"
                     trigger OnAction()
                     begin
                         CurrPage.Editable(true);
-                        SetStatus(Rec, Status::Open);
+                        Rec.SetStatus(Rec, Rec.Status::Open);
                         CurrPage.Update();
                     end;
                 }
@@ -275,7 +275,7 @@ page 5138691 "BET FN Admeasurement Scale"
 
     trigger OnAfterGetRecord()
     begin
-        PageEditable_G := (Status = Status::Open) and "Active Version";  // beterna FD 21.06.17
+        PageEditable_G := (Rec.Status = Rec.Status::Open) and Rec."Active Version";  // beterna FD 21.06.17
     end;
 
     trigger OnOpenPage()

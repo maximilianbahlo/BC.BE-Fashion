@@ -28,7 +28,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                 group(Control5079203)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
@@ -36,32 +36,32 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                         trigger OnAssistEdit()
                         begin
                             // beterna FD 21.06.17...
-                            if AssistEdit() then
+                            if Rec.AssistEdit() then
                                 CurrPage.Update();
                             // ...beterna FD 21.06.17
                         end;
                     }
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
-                    field("Size Run"; "Size Run")
+                    field("Size Run"; Rec."Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                         Importance = Promoted;
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                         Importance = Promoted;
                     }
-                    field("Admeasurement Scale No."; "Admeasurement Scale No.")
+                    field("Admeasurement Scale No."; Rec."Admeasurement Scale No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Admeasurement Scale No.';
@@ -71,13 +71,13 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                             CurrPage.Update();  // beterna FD 21.06.17
                         end;
                     }
-                    field("Gradin Size Run"; "Gradin Size Run")
+                    field("Gradin Size Run"; Rec."Gradin Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Gradin Size Run.';
                         Lookup = false;
                     }
-                    field("Gradin Reference Size"; "Gradin Reference Size")
+                    field("Gradin Reference Size"; Rec."Gradin Reference Size")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Gradin Reference Size.';
@@ -86,37 +86,37 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                 group(Control5079204)
                 {
                     ShowCaption = false;
-                    field(Status; Status)
+                    field(Status; Rec.Status)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Status.';
                         Editable = false;
                         Importance = Promoted;
                     }
-                    field("No. of Recordings"; "No. of Recordings")
+                    field("No. of Recordings"; Rec."No. of Recordings")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number of Recordings.';
                     }
-                    field("Creation Date/Time"; "Creation Date/Time")
+                    field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                     }
-                    field("Created by User"; "Created by User")
+                    field("Created by User"; Rec."Created by User")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the creating user.';
                         Editable = false;
                     }
-                    field("Last Date/Time Modified"; "Last Date/Time Modified")
+                    field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                     }
-                    field("Last Modified by User"; "Last Modified by User")
+                    field("Last Modified by User"; Rec."Last Modified by User")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the modifying user.';
@@ -209,7 +209,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
 
                     trigger OnAction()
                     begin
-                        UpdateOverwatch(Rec);  // beterna FD 22.06.17
+                        Rec.UpdateOverwatch(Rec);  // beterna FD 22.06.17
                     end;
                 }
                 action("New &Recording")
@@ -223,7 +223,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
 
                     trigger OnAction()
                     begin
-                        CreateNewRecording(Rec, true);  // beterna FD 22.06.17
+                        Rec.CreateNewRecording(Rec, true);  // beterna FD 22.06.17
                     end;
                 }
                 action("Create New Document")
@@ -240,8 +240,8 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                         CreateNewQst: Label 'Do you really want to create a new %1 for %2 %3?', Comment = '%1, %2, %3';
                     begin
                         // beterna FD 21.06.17...
-                        if Confirm(CreateNewQst, true, TableCaption(), "Item No.", "Size Run") then begin
-                            Get(CreateNewAdmeasurement("Item No.", "Size Run"));
+                        if Confirm(CreateNewQst, true, Rec.TableCaption(), Rec."Item No.", Rec."Size Run") then begin
+                            Rec.Get(Rec.CreateNewAdmeasurement(Rec."Item No.", Rec."Size Run"));
                             CurrPage.Update(false);
                         end;
                         // ...beterna FD 21.06.17
@@ -260,7 +260,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
 
                     trigger OnAction()
                     begin
-                        SetStatus(Rec, Status::Released);
+                        Rec.SetStatus(Rec, Rec.Status::Released);
                         CurrPage.Update();
                     end;
                 }
@@ -276,7 +276,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     trigger OnAction()
                     begin
                         CurrPage.Editable(true);
-                        SetStatus(Rec, Status::Open);
+                        Rec.SetStatus(Rec, Rec.Status::Open);
                         CurrPage.Update();
                     end;
                 }
@@ -286,12 +286,12 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.Editable(Status = Status::Open);  // beterna FD 22.06.17
+        CurrPage.Editable(Rec.Status = Rec.Status::Open);  // beterna FD 22.06.17
     end;
 
     trigger OnAfterGetRecord()
     begin
-        CurrPage.Editable(Status = Status::Open);
+        CurrPage.Editable(Rec.Status = Rec.Status::Open);
     end;
 }
 

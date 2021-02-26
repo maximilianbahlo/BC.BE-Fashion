@@ -90,12 +90,20 @@ controladdin "BET FN Scheduler"
     procedure AddEvents(EventArray: JsonArray)
 
     /// <summary>
-    /// Dynamically adds an event source.
+    /// Adds a new event source to the calendar.
     /// 
     /// https://fullcalendar.io/docs/Calendar-addEventSource
     /// </summary>
-    /// <param name="EventSource"></param>
-    procedure AddEventSource(EventSource: Text)
+    /// <param name="EventSource">The eventSource to add to the calendar.</param>
+    procedure AddEventSource(EventSource: JsonObject)
+
+    /// <summary>
+    /// Adds new event sources to the calendar.
+    /// 
+    /// https://fullcalendar.io/docs/Calendar-addEventSource
+    /// </summary>
+    /// <param name="EventSources">The eventSources to add to the calendar.</param>
+    procedure AddEventSources(EventSources: JsonArray)
 
     /// <summary>
     /// Allows programmatic rendering of a new resource on the calendar after the initial set of resources has already been displayed.

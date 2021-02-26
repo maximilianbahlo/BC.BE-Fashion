@@ -318,11 +318,11 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         ItemJnlTemplate.TestField("Page ID");
         ItemJnlBatch.TestField(Name);
 
-        //ItemJnlLine.FILTERGROUP := 2;
+        //ItemJnlLine.FilterGroup(2);
         ItemJnlLine.SetRange("Journal Template Name", ItemJnlTemplate.Name);
         ItemJnlLine.SetRange("Journal Batch Name", ItemJnlBatch.Name);
         ItemJnlLine.SetRange("Location Code", ItemJnlBatch."Location Code");
-        //ItemJnlLine.FILTERGROUP := 0;
+        //ItemJnlLine.FilterGroup(0);
 
         //ItemJnlLine."Journal Template Name" := ItemJnlBatch."Journal Template Name";
         ItemJnlLine."Journal Batch Name" := ItemJnlBatch.Name;

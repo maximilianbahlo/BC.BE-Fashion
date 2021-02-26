@@ -23,120 +23,120 @@ page 5232589 "BET FN Stock Value Entries"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Item Ledger Entry Type"; "Item Ledger Entry Type")
+                field("Item Ledger Entry Type"; Rec."Item Ledger Entry Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Ledger Entry Type.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("EAN-Code"; "EAN-Code")
+                field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EAN-Code.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Equation Location Code"; "Equation Location Code")
+                field("Equation Location Code"; Rec."Equation Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Equation Location Code.';
                     Visible = false;
                 }
-                field("Valued Quantity"; "Valued Quantity")
+                field("Valued Quantity"; Rec."Valued Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Valued Quantity.';
                 }
-                field("Valuation Price"; "Valuation Price")
+                field("Valuation Price"; Rec."Valuation Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Valuation Price.';
                 }
-                field("Sales Stock Value"; "Sales Stock Value")
+                field("Sales Stock Value"; Rec."Sales Stock Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Stock Value.';
                 }
-                field("Reduction Quantity"; "Reduction Quantity")
+                field("Reduction Quantity"; Rec."Reduction Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Quantity.';
                     DecimalPlaces = 0 : 5;
                 }
-                field("Reduction (Expected)"; "Reduction (Expected)")
+                field("Reduction (Expected)"; Rec."Reduction (Expected)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the expected Reduction.';
                 }
-                field("Reduction (Actual)"; "Reduction (Actual)")
+                field("Reduction (Actual)"; Rec."Reduction (Actual)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the actual Reduction.';
                 }
-                field("Item Ledger Entry No."; "Item Ledger Entry No.")
+                field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
-                field("Stock Value Entry Type"; "Stock Value Entry Type")
+                field("Stock Value Entry Type"; Rec."Stock Value Entry Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Stock Value Entry Type.';
                 }
-                field(Expected; Expected)
+                field(Expected; Rec.Expected)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the entry is expected.';
                 }
-                field(Positive; Positive)
+                field(Positive; Rec.Positive)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the entry is positive.';
                 }
-                field(Adjustment; Adjustment)
+                field(Adjustment; Rec.Adjustment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the entry is an adjustment.';
@@ -176,7 +176,7 @@ page 5232589 "BET FN Stock Value Entries"
                 var
                     Navigate_LP: Page Navigate;
                 begin
-                    Navigate_LP.SetDoc("Posting Date", "Document No.");
+                    Navigate_LP.SetDoc(Rec."Posting Date", Rec."Document No.");
                     Navigate_LP.Run();
                 end;
             }
@@ -222,23 +222,23 @@ page 5232589 "BET FN Stock Value Entries"
         Description_L := '';
 
         case true of
-            GetFilter("Item Ledger Entry No.") <> '':
+            Rec.GetFilter("Item Ledger Entry No.") <> '':
                 begin
                     SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 32);
-                    SourceFilter_L := GetFilter("Item Ledger Entry No.");
+                    SourceFilter_L := Rec.GetFilter("Item Ledger Entry No.");
                 end;
-            GetFilter("Item No.") <> '':
+            Rec.GetFilter("Item No.") <> '':
                 begin
                     SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 27);
-                    SourceFilter_L := GetFilter("Item No.");
+                    SourceFilter_L := Rec.GetFilter("Item No.");
                     if MaxStrLen(Item_LT."No.") >= StrLen(SourceFilter_L) then
                         if Item_LT.Get(SourceFilter_L) then
                             Description_L := Item_LT.Description;
                 end;
-            GetFilter("Location Code") <> '':
+            Rec.GetFilter("Location Code") <> '':
                 begin
                     SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 14);
-                    SourceFilter_L := GetFilter("Location Code");
+                    SourceFilter_L := Rec.GetFilter("Location Code");
                     if MaxStrLen(Location_LT.Code) >= StrLen(SourceFilter_L) then
                         if Location_LT.Get(SourceFilter_L) then
                             Description_L := Location_LT.Name;

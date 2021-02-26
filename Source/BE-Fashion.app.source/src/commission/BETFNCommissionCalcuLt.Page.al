@@ -18,53 +18,53 @@ page 5079327 "BET FN Commission Calcu Lt"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Created by User"; "Created by User")
+                field("Created by User"; Rec."Created by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Created by User.';
                 }
-                field("Agent No."; "Agent No.")
+                field("Agent No."; Rec."Agent No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Applies to Document Type"; "Applies to Document Type")
+                field("Applies to Document Type"; Rec."Applies to Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Applies to Document Type.';
                 }
-                field("Agent Name"; "Agent Name")
+                field("Agent Name"; Rec."Agent Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent Name.';
                 }
-                field("Currency Code (Agent)"; "Currency Code (Agent)")
+                field("Currency Code (Agent)"; Rec."Currency Code (Agent)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code (Agent).';
                 }
-                field("Calculation Period"; "Calculation Period")
+                field("Calculation Period"; Rec."Calculation Period")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Period.';
                     Editable = false;
                 }
-                field("Calculated Automatically"; "Calculated Automatically")
+                field("Calculated Automatically"; Rec."Calculated Automatically")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document was calculated automatically.';

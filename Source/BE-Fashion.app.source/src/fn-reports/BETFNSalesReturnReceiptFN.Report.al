@@ -998,27 +998,32 @@ report 5079231 "BET FN Sales Return Receipt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
+                        ToolTip = 'Specifies the number of copies.';
                     }
                     field("Show Internal Information"; ShowInternalInfo)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Internal Information';
+                        ToolTip = 'Specifies whether to show internal information.';
                     }
                     field("Show Correction Lines"; ShowCorrectionLines)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Correction Lines';
+                        ToolTip = 'Specifies whether to show correction lines.';
                     }
                     field("Log Interaction"; LogInteraction)
                     {
                         ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
+                        ToolTip = 'Specifies whether to log interaction.';
                     }
                     field("Print Matrix"; PrintMatrix_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -1033,6 +1038,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                         ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to print all sizes.';
 
                         trigger OnValidate()
                         begin
@@ -1047,6 +1053,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to compress sizes.';
 
                         trigger OnValidate()
                         begin
@@ -1060,12 +1067,14 @@ report 5079231 "BET FN Sales Return Receipt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Specifies whether to print the item picture.';
                     }
                     field("Print Company Logo"; PrintCompanyLogo_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Company Logo';
                         Visible = ShowPrintCompanyLogo_G;
+                        ToolTip = 'Specifies whether to print the company logo.';
                     }
                 }
             }

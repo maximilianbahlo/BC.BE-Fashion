@@ -22,54 +22,54 @@ page 5079312 "BET FN Item Distribution List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Allocation Type"; "Allocation Type")
+                field("Allocation Type"; Rec."Allocation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation Type.';
                     Visible = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Distribute %"; "Distribute %")
+                field("Distribute %"; Rec."Distribute %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the percentage that will be distributed.';
                 }
-                field("Distribute from Location Code"; "Distribute from Location Code")
+                field("Distribute from Location Code"; Rec."Distribute from Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the location code from which will be distributed.';
                 }
-                field(Stored; Stored)
+                field(Stored; Rec.Stored)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies "Stored".';
                 }
-                field("Distribution Option"; "Distribution Option")
+                field("Distribution Option"; Rec."Distribution Option")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Distribution Option.';

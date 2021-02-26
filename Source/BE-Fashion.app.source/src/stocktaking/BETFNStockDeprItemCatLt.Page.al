@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 page 5079357 "BET FN Stock Depr Item Cat Lt"
 {
@@ -20,32 +21,32 @@ page 5079357 "BET FN Stock Depr Item Cat Lt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Stocktaking Date"; "Stocktaking Date")
+                field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Stocktaking Date.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Division; Division)
+                field(Division; Rec.Division)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Comparison Stocktaking"; "Comparison Stocktaking")
+                field("Comparison Stocktaking"; Rec."Comparison Stocktaking")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comparison Stocktaking.';

@@ -2,7 +2,6 @@
 /// [adv-inv-inf]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5079282 "BET FN Advanced Inventory Info"
 {
     // beterna ROP 13.06.18 Field 121..140,221..240
@@ -596,6 +595,3 @@ table 5079282 "BET FN Advanced Inventory Info"
     {
     }
 }
-
-//#pragma implicitwith restore
-

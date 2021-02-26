@@ -18,22 +18,22 @@ page 5232556 "BET FN Correction Entry Item"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Change Field"; "Change Field")
+                field("Change Field"; Rec."Change Field")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Change Field ID.';
                 }
-                field("Field Name"; "Field Name")
+                field("Field Name"; Rec."Field Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field Name.';
@@ -41,47 +41,47 @@ page 5232556 "BET FN Correction Entry Item"
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Old Value"; "Old Value")
+                field("Old Value"; Rec."Old Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Old Value.';
                 }
-                field("New Value"; "New Value")
+                field("New Value"; Rec."New Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Value.';
                 }
-                field("Change From User"; "Change From User")
+                field("Change From User"; Rec."Change From User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the changing user.';
                 }
-                field("Change Date"; "Change Date")
+                field("Change Date"; Rec."Change Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Change Date.';
                 }
-                field("Change Time"; "Change Time")
+                field("Change Time"; Rec."Change Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Change Time.';
                 }
-                field("Correction Done"; "Correction Done")
+                field("Correction Done"; Rec."Correction Done")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the correction is processed.';
                 }
-                field("Corrcetion Done From User"; "Corrcetion Done From User")
+                field("Corrcetion Done From User"; Rec."Corrcetion Done From User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user that has processed the correction.';
                 }
-                field("Corrcetion Done Date"; "Corrcetion Done Date")
+                field("Corrcetion Done Date"; Rec."Corrcetion Done Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the processing date the correction.';
                 }
-                field("Corrcetion Done Time"; "Corrcetion Done Time")
+                field("Corrcetion Done Time"; Rec."Corrcetion Done Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the processing time the correction.';

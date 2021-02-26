@@ -17,7 +17,7 @@ page 5407519 "BET FN Warehouse Shpt Add Info"
         {
             group(Allgemein)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
@@ -34,7 +34,7 @@ page 5407519 "BET FN Warehouse Shpt Add Info"
     [Scope('OnPrem')]
     procedure SetWhsShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
-        Get(WarehouseShipmentHeader_PT."No.");
+        Rec.Get(WarehouseShipmentHeader_PT."No.");
     end;
 }
 

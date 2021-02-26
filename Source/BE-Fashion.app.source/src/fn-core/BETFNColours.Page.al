@@ -23,43 +23,43 @@ page 5079215 "BET FN Colours"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
-                field(Picture; Picture)
+                field(Picture; Rec.Picture)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture.';
                 }
-                field("RGB Value"; "RGB Value")
+                field("RGB Value"; Rec."RGB Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value.';
                 }
-                field("RGB Value (Red)"; "RGB Value (Red)")
+                field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Red).';
                 }
-                field("RGB Value (Green)"; "RGB Value (Green)")
+                field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Green).';
                 }
-                field("RGB Value (Blue)"; "RGB Value (Blue)")
+                field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Blue).';

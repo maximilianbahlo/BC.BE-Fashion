@@ -17,23 +17,23 @@ page 5232657 "BET FN Zone Assigned"
         {
             repeater(Group)
             {
-                field("Zone Group"; "Zone Group")
+                field("Zone Group"; Rec."Zone Group")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Zone Group.';
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Location Code.';
                 }
-                field("Zone Code"; "Zone Code")
+                field("Zone Code"; Rec."Zone Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Zone Code.';
                 }
-                field("Zone Description"; "Zone Description")
+                field("Zone Description"; Rec."Zone Description")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Zone Description.';

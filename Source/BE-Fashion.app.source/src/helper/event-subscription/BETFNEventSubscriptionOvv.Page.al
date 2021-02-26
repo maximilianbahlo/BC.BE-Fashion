@@ -20,80 +20,96 @@ page 5079203 "BET FN Event Subscription Ovv"
         {
             repeater(Group)
             {
-                IndentationColumn = "Indentation Level";
+                IndentationColumn = Rec."Indentation Level";
                 ShowAsTree = true;
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Visible = false;
+                    ToolTip = 'Specifies the Entry No.';
                 }
-                field("Indentation Level"; "Indentation Level")
+                field("Indentation Level"; Rec."Indentation Level")
                 {
                     ApplicationArea = All;
                     Visible = false;
+                    ToolTip = 'Specifies the Indentation Level.';
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Line Type.';
                 }
-                field("Publisher Object Type"; "Publisher Object Type")
-                {
-                    ApplicationArea = All;
-                    StyleExpr = StyleExpression_G;
-                }
-                field("Publisher Object ID"; "Publisher Object ID")
+                field("Publisher Object Type"; Rec."Publisher Object Type")
                 {
                     ApplicationArea = All;
                     StyleExpr = StyleExpression_G;
+                    ToolTip = 'Specifies the Publisher Object Type.';
                 }
-                field("No. of Publishers"; "No. of Publishers")
+                field("Publisher Object ID"; Rec."Publisher Object ID")
+                {
+                    ApplicationArea = All;
+                    StyleExpr = StyleExpression_G;
+                    ToolTip = 'Specifies the Publisher Object ID.';
+                }
+                field("No. of Publishers"; Rec."No. of Publishers")
                 {
                     ApplicationArea = All;
                     BlankZero = true;
                     StyleExpr = StyleExpression_G;
+                    ToolTip = 'Specifies the number of publishers.';
                 }
-                field("Publisher Object Name"; "Publisher Object Name")
+                field("Publisher Object Name"; Rec."Publisher Object Name")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Publisher Object Name.';
                 }
-                field("Published Function"; "Published Function")
+                field("Published Function"; Rec."Published Function")
                 {
                     ApplicationArea = All;
                     StyleExpr = StyleExpression_G;
+                    ToolTip = 'Specifies the Published Function.';
                 }
-                field("No. of Subscribers"; "No. of Subscribers")
+                field("No. of Subscribers"; Rec."No. of Subscribers")
                 {
                     ApplicationArea = All;
                     BlankZero = true;
                     StyleExpr = StyleExpression_G;
+                    ToolTip = 'Specifies the number of subscribers.';
                 }
-                field("Subscriber Codeunit ID"; "Subscriber Codeunit ID")
+                field("Subscriber Codeunit ID"; Rec."Subscriber Codeunit ID")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Subscriber Codeunit ID.';
                 }
-                field("Subscriber Object Name"; "Subscriber Object Name")
+                field("Subscriber Object Name"; Rec."Subscriber Object Name")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Subscriber Object Name.';
                 }
-                field("Subscriber Function"; "Subscriber Function")
+                field("Subscriber Function"; Rec."Subscriber Function")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Subscriber Function.';
                 }
-                field("Event Type"; "Event Type")
+                field("Event Type"; Rec."Event Type")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Event Type.';
                 }
-                field(Active; Active)
+                field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies Active.';
                 }
-                field("Number of Calls"; "Number of Calls")
+                field("Number of Calls"; Rec."Number of Calls")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the number of calls.';
                 }
-                field("Error Information"; "Error Information")
+                field("Error Information"; Rec."Error Information")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the error information.';
                 }
             }
         }
@@ -107,6 +123,7 @@ page 5079203 "BET FN Event Subscription Ovv"
             {
                 ApplicationArea = All;
                 Caption = 'Calculate';
+                ToolTip = 'Calculate.';
                 Image = CalculateHierarchy;
                 Promoted = true;
                 PromotedOnly = true;
@@ -115,7 +132,7 @@ page 5079203 "BET FN Event Subscription Ovv"
 
                 trigger OnAction()
                 begin
-                    Create(Rec);
+                    Rec.Create(Rec);
                     CurrPage.Update();
                 end;
             }
@@ -129,7 +146,7 @@ page 5079203 "BET FN Event Subscription Ovv"
 
     trigger OnOpenPage()
     begin
-        Create(Rec);
+        Rec.Create(Rec);
     end;
 
     var
@@ -155,7 +172,7 @@ page 5079203 "BET FN Event Subscription Ovv"
         end;
 
         //Es sollte nur einen Subscriber für jeden Publisher geben
-        if "No. of Subscribers" > 1 then
+        if Rec."No. of Subscribers" > 1 then
             StyleExpression_L := 'Attention';
 
         exit(StyleExpression_L);

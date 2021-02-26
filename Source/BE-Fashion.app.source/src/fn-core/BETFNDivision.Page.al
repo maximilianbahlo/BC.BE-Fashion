@@ -21,17 +21,17 @@ page 5079243 "BET FN Division"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Def. No. Series"; "Def. No. Series")
+                field("Def. No. Series"; Rec."Def. No. Series")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default number series.';

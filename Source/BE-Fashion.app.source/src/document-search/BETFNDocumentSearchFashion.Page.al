@@ -52,7 +52,7 @@ page 5407525 "BET FN Document Search Fashion"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Document No. Filter"), TempDocumentSearch_GTT."Document No. Filter");
+                            SetFlowFilters(Rec.FieldNo("Document No. Filter"), TempDocumentSearch_GTT."Document No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -74,12 +74,12 @@ page 5407525 "BET FN Document Search Fashion"
                             //TODO ItemSearch_LP.SetCalledFromExternal();
                             ItemSearch_LP.RunModal();
                             TempDocumentSearch_GTT."Item No. Filter" := ItemSearch_LP.GetSelectedItemNo();
-                            SetFlowFilters(FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");
+                            SetFlowFilters(Rec.FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");
                         end;
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");
+                            SetFlowFilters(Rec.FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -95,7 +95,7 @@ page 5407525 "BET FN Document Search Fashion"
                         begin
                             FilterTokens_LC.MakeDateFilter(TempDocumentSearch_GTT."Document Date Filter"); //HB AxS 09.01.14  // beterna CLI 07.12.18
 
-                            SetFlowFilters(FieldNo("Document Date Filter"), Format(TempDocumentSearch_GTT."Document Date Filter"));
+                            SetFlowFilters(Rec.FieldNo("Document Date Filter"), Format(TempDocumentSearch_GTT."Document Date Filter"));
                             FilterOnAfterValidate();
                         end;
                     }
@@ -110,7 +110,7 @@ page 5407525 "BET FN Document Search Fashion"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Season Filter"), TempDocumentSearch_GTT."Season Filter");
+                            SetFlowFilters(Rec.FieldNo("Season Filter"), TempDocumentSearch_GTT."Season Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -125,7 +125,7 @@ page 5407525 "BET FN Document Search Fashion"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Location Filter"), TempDocumentSearch_GTT."Location Filter");
+                            SetFlowFilters(Rec.FieldNo("Location Filter"), TempDocumentSearch_GTT."Location Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -154,7 +154,7 @@ page 5407525 "BET FN Document Search Fashion"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Customer No. Filter"), TempDocumentSearch_GTT."Customer No. Filter");
+                            SetFlowFilters(Rec.FieldNo("Customer No. Filter"), TempDocumentSearch_GTT."Customer No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -169,7 +169,7 @@ page 5407525 "BET FN Document Search Fashion"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Vendor No. Filter"), TempDocumentSearch_GTT."Vendor No. Filter");
+                            SetFlowFilters(Rec.FieldNo("Vendor No. Filter"), TempDocumentSearch_GTT."Vendor No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -182,7 +182,7 @@ page 5407525 "BET FN Document Search Fashion"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Vendor Shipment No. Filter"), TempDocumentSearch_GTT."Vendor Shipment No. Filter");
+                            SetFlowFilters(Rec.FieldNo("Vendor Shipment No. Filter"), TempDocumentSearch_GTT."Vendor Shipment No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -195,7 +195,7 @@ page 5407525 "BET FN Document Search Fashion"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Vendor Invoice No. Filter"), TempDocumentSearch_GTT."Vendor Invoice No. Filter");
+                            SetFlowFilters(Rec.FieldNo("Vendor Invoice No. Filter"), TempDocumentSearch_GTT."Vendor Invoice No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -207,7 +207,7 @@ page 5407525 "BET FN Document Search Fashion"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("External Document No. Filter"), TempDocumentSearch_GTT."External Document No. Filter");
+                            SetFlowFilters(Rec.FieldNo("External Document No. Filter"), TempDocumentSearch_GTT."External Document No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -228,10 +228,10 @@ page 5407525 "BET FN Document Search Fashion"
                             //ShowOnlyOriginallyRootGOnAfterValidate;
                             //BB FD 31.07.15...
                             if ShowOnlyOriginallyRoot_G then
-                                SetRange("Originally Searched", true)
+                                Rec.SetRange("Originally Searched", true)
                             else
-                                SetRange("Originally Searched");
-                            if not IsEmpty() then
+                                Rec.SetRange("Originally Searched");
+                            if not Rec.IsEmpty() then
                                 CurrPage.Update(false);
                             //...BB FD 31.07.15
                         end;
@@ -241,38 +241,38 @@ page 5407525 "BET FN Document Search Fashion"
             repeater(Control5079210)
             {
                 Editable = false;
-                IndentationColumn = Indentation;
+                IndentationColumn = Rec.Indentation;
                 ShowAsTree = true;
                 ShowCaption = false;
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
-                field("Destination No."; "Destination No.")
+                field("Destination No."; Rec."Destination No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Destination No.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
-                field("Destination Name"; "Destination Name")
+                field("Destination Name"; Rec."Destination Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Destination Name.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
@@ -404,20 +404,20 @@ page 5407525 "BET FN Document Search Fashion"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
 
         Clear(NoOfDocuments_G);
         ParaTallSmall_G := '@';
         SearchOption_G := 2;
 
         if CalledFromExternal_G then begin
-            SetFilter("Item No. Filter", ItemFilter_G);
-            SetFilter("Customer No. Filter", CustFilter_G);
-            SetFilter("Vendor No. Filter", VendFilter_G);
-            SetFilter("Season Filter", SeasonFilter_G);
-            SetFilter("Location Filter", LocationFilter_G);
-            SetFilter("Document No. Filter", DocNoFilter_G);
+            Rec.SetFilter("Item No. Filter", ItemFilter_G);
+            Rec.SetFilter("Customer No. Filter", CustFilter_G);
+            Rec.SetFilter("Vendor No. Filter", VendFilter_G);
+            Rec.SetFilter("Season Filter", SeasonFilter_G);
+            Rec.SetFilter("Location Filter", LocationFilter_G);
+            Rec.SetFilter("Document No. Filter", DocNoFilter_G);
 
             CallSearch();
         end;
@@ -456,7 +456,7 @@ page 5407525 "BET FN Document Search Fashion"
         TempDocumentSearch_GTT.Reset();
         TempDocumentSearch_GTT.DeleteAll();
         TempDocumentSearch_GTT.Init();
-        Reset();
+        Rec.Reset();
         CurrPage.Update();
     end;
 
@@ -465,10 +465,10 @@ page 5407525 "BET FN Document Search Fashion"
         Clear(BETFNDocumentSearchMgt);
         BETFNDocumentSearchMgt.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
         BETFNDocumentSearchMgt.SetInclArchiv(InclArchiv_G);
-        "Starting Level" := SearchLevel_G;
+        Rec."Starting Level" := SearchLevel_G;
         BETFNDocumentSearchMgt.DocumentSearch(Rec, SearchArea_G);
         FillTempTable();
-        NoOfDocuments_G := Count();
+        NoOfDocuments_G := Rec.Count();
         CurrPage.Update(false);
     end;
 
@@ -494,7 +494,7 @@ page 5407525 "BET FN Document Search Fashion"
         ReturnReceiptHeader_LT: Record "Return Receipt Header";
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
     begin
-        case "Source Type" of
+        case Rec."Source Type" of
             Database::"Sales Header":
                 begin
                     SalesHeader_LT.Reset();
@@ -729,19 +729,19 @@ page 5407525 "BET FN Document Search Fashion"
         TempDocumentSearchBuffer_GTT.Reset();
         TempDocumentSearchBuffer_GTT.DeleteAll();
 
-        if FindSet() then
+        if Rec.FindSet() then
             repeat
                 TempDocumentSearchBuffer_GTT.Init();
                 TempDocumentSearchBuffer_GTT := Rec;
                 TempDocumentSearchBuffer_GTT.Insert();
-            until Next() = 0;
+            until Rec.Next() = 0;
 
-        if FindFirst() then;
+        if Rec.FindFirst() then;
     end;
 
     local procedure DescriptionOnFormat()
     begin
-        DescriptionIndent := Indentation;
+        DescriptionIndent := Rec.Indentation;
         //CurrPage.Description.UPDATEFORECOLOR(GetForeColor());
     end;
 
@@ -774,10 +774,10 @@ page 5407525 "BET FN Document Search Fashion"
 
     local procedure GetForeColor(): Text
     begin
-        case "Source Type" of
+        case Rec."Source Type" of
             Database::"Sales Header",
             Database::"Purchase Header":
-                case "Source Subtype" of
+                case Rec."Source Subtype" of
                     1:
                         exit('Standard');        //schwarz Auftrag
                     2:

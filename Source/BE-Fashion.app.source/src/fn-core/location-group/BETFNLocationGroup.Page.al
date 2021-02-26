@@ -17,17 +17,17 @@ page 5232546 "BET FN Location Group"
             repeater(Control5079206)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the location group code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the description of the location group.';
                 }
-                field("No. of Locations assigned"; "No. of Locations assigned")
+                field("No. of Locations assigned"; Rec."No. of Locations assigned")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the number of assigned locations.';

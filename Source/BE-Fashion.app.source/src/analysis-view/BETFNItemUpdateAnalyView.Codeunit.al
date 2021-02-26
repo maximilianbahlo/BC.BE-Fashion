@@ -12,8 +12,8 @@ codeunit 5079250 "BET FN Item Update Analy View"
     trigger OnRun()
     begin
         MaxNumber_G := 2147483647;
-        if Code <> '' then
-            if Confirm(UpdateQst, true, TableCaption(), Code) then begin
+        if Rec.Code <> '' then
+            if Confirm(UpdateQst, true, Rec.TableCaption(), Rec.Code) then begin
                 Rec.Modify();
                 UpdateOne(Rec, 2, true);
             end;

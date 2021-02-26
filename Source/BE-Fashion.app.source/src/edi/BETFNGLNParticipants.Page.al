@@ -18,57 +18,57 @@ page 5407753 "BET FN GLN Participants"
         {
             repeater(Group)
             {
-                field(GLN; GLN)
+                field(GLN; Rec.GLN)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN.';
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Source No. 2"; "Source No. 2")
+                field("Source No. 2"; Rec."Source No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. 2.';
                 }
-                field("Source Name"; "Source Name")
+                field("Source Name"; Rec."Source Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Name.';
                 }
-                field("Source Name 2"; "Source Name 2")
+                field("Source Name 2"; Rec."Source Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Name 2.';
                 }
-                field("Attached to Company"; "Attached to Company")
+                field("Attached to Company"; Rec."Attached to Company")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Attached Company.';
                 }
-                field("Blocked For Export"; "Blocked For Export")
+                field("Blocked For Export"; Rec."Blocked For Export")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the GLN is blocked for the document export.';
                 }
-                field("Parameter 1"; "Parameter 1")
+                field("Parameter 1"; Rec."Parameter 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Parameter 1.';
                 }
-                field("Parameter 2"; "Parameter 2")
+                field("Parameter 2"; Rec."Parameter 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Parameter 2.';

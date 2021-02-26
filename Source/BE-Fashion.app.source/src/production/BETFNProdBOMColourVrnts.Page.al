@@ -18,27 +18,27 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     Tooltip = 'Specifies the value of the No. field.';
                     ApplicationArea = All;
                     Editable = false;
                     Importance = Promoted;
                 }
-                field("Model No."; "BET FN Model No")
+                field("Model No."; Rec."BET FN Model No")
                 {
                     Tooltip = 'Specifies the value of the Model No. field.';
                     ApplicationArea = All;
                     Editable = false;
                     Importance = Promoted;
                 }
-                field("Model No. 2"; "BET FN Model No 2")
+                field("Model No. 2"; Rec."BET FN Model No 2")
                 {
                     Tooltip = 'Specifies the value of the Model No. 2 field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     Tooltip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
@@ -127,7 +127,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     var
                         ProdBOMMatrixSize_LP: Page "BET FN Prod BOM Size Matrix";
                     begin
-                        ProdBOMMatrixSize_LP.SetHeaderInfos("No.", "BET FN Model No", '');
+                        ProdBOMMatrixSize_LP.SetHeaderInfos(Rec."No.", Rec."BET FN Model No", '');
                         ProdBOMMatrixSize_LP.RunModal();
                     end;
                 }
@@ -154,7 +154,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                         ProductionBOMMgt_LC: Codeunit "BET FN Prod BOM Mgt";
                         CreateProdBomVariantQst: Label 'Create Production BOM Variant for Prod. BOM %1?', Comment = '%1';
                     begin
-                        if not Confirm(StrSubstNo(CreateProdBomVariantQst, "No.")) then
+                        if not Confirm(StrSubstNo(CreateProdBomVariantQst, Rec."No.")) then
                             exit;
                         Clear(ProductionBOMMgt_LC);
                         ProductionBOMMgt_LC.CreateProdBOMVariant(Rec);
@@ -166,7 +166,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
 
     trigger OnAfterGetRecord()
     begin
-        CurrPage.SubPage.Page.SetBomNo("No.");
+        CurrPage.SubPage.Page.SetBomNo(Rec."No.");
     end;
 }
 

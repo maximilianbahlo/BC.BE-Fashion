@@ -20,14 +20,14 @@ page 5232610 "BET FN Logistician Activities"
             cuegroup(Inbound)
             {
                 Caption = 'Inbound';
-                field("Advices - All"; "Advices - All")
+                field("Advices - All"; Rec."Advices - All")
                 {
 
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Advice List";
                     ToolTip = 'Specifies the value of the Advices - Alle field';
                 }
-                field("Warehouse Receipts - All"; "Warehouse Receipts - All")
+                field("Warehouse Receipts - All"; Rec."Warehouse Receipts - All")
                 {
 
                     ApplicationArea = All;
@@ -38,7 +38,7 @@ page 5232610 "BET FN Logistician Activities"
             cuegroup(Outbound)
             {
                 Caption = 'Outbound';
-                field("Warehouse Shipments - All"; "Warehouse Shipments - All")
+                field("Warehouse Shipments - All"; Rec."Warehouse Shipments - All")
                 {
 
                     ApplicationArea = All;
@@ -47,7 +47,7 @@ page 5232610 "BET FN Logistician Activities"
                     ToolTip = 'Specifies the value of the Warehouse Receipts - All field';
 
                 }
-                field("Whse.Ship.Prepayment to Create"; "Whse.Ship.Prepayment to Create")
+                field("Whse.Ship.Prepayment to Create"; Rec."Whse.Ship.Prepayment to Create")
                 {
 
                     ApplicationArea = All;
@@ -56,7 +56,7 @@ page 5232610 "BET FN Logistician Activities"
                     ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field';
 
                 }
-                field("Whse.Ship.Prepayment not Payed"; "Whse.Ship.Prepayment not Payed")
+                field("Whse.Ship.Prepayment not Payed"; Rec."Whse.Ship.Prepayment not Payed")
                 {
 
                     ApplicationArea = All;
@@ -69,7 +69,7 @@ page 5232610 "BET FN Logistician Activities"
             cuegroup("Label Print Jobs")
             {
                 Caption = 'Label Print Jobs';
-                field("Label Print Jobs - All"; "Label Print Jobs - All")
+                field("Label Print Jobs - All"; Rec."Label Print Jobs - All")
                 {
 
                     ApplicationArea = All;
@@ -82,7 +82,7 @@ page 5232610 "BET FN Logistician Activities"
             cuegroup("Quality Checks")
             {
                 Caption = 'Quality Checks';
-                field("Not Relased QC Documents"; "Not Relased QC Documents")
+                field("Not Relased QC Documents"; Rec."Not Relased QC Documents")
                 {
 
                     ApplicationArea = All;
@@ -91,7 +91,7 @@ page 5232610 "BET FN Logistician Activities"
                     ToolTip = 'Specifies the value of the Not Relased QC Documents field';
 
                 }
-                field("Not Finished QC Documents"; "Not Finished QC Documents")
+                field("Not Finished QC Documents"; Rec."Not Finished QC Documents")
                 {
 
                     ApplicationArea = All;
@@ -165,10 +165,10 @@ page 5232610 "BET FN Logistician Activities"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }

@@ -1159,6 +1159,40 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                       Item_LT."Base Unit of Measure", LabelPrintJobHeader_LT."Sales Type", LabelPrintJobHeader_LT."Sales Code", LabelPrintJobHeader_LT."Sales Price Date", LabelPrintJobHeader_LT."Currency Code");
     end;
 
+    procedure CheckPrintJobWhsShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    var
+        Location_LT: Record Location;
+        LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
+        DocNotFoundQst: Label 'No label print job found for warehouse shipment %1. Should the warehouse shipment be posted?', Comment = '%1';
+        DocNotFoundErr: Label 'No label print job found for warehouse shipment %1.', Comment = '%1';
+    begin
+        Location_LT.Reset();
+        Location_LT.Get(WarehouseShipmentHeader_PT."Location Code");
+        if not Location_LT."BET FN Chk PJ Exist Whse Shpt" then
+            exit;
+
+        if not LabelPrintJobMgt_LC.CheckIfPrintJobExists(Database::"Warehouse Shipment Header", 0, WarehouseShipmentHeader_PT."No.") then
+            if not Confirm(DocNotFoundQst, false, WarehouseShipmentHeader_PT."No.") then
+                Error(DocNotFoundErr, WarehouseShipmentHeader_PT."No.");
+    end;
+
+    procedure BETFNCheckPrintJobWhsReceipt(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    var
+        Location_LT: Record Location;
+        LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
+        PostWhseReceiptQst: Label 'No label print job found for warehouse receipt %1. Should the warehouse receipt be posted?', Comment = '%1';
+        NoPrintJobFoundErr: Label 'No label print job found for warehouse receipt %1.', Comment = '%1';
+    begin
+        Location_LT.Reset();
+        Location_LT.Get(WarehouseReceiptHeader_PT."Location Code");
+        if not Location_LT."BET FN Chk PJ Exist Whse Rcpt" then
+            exit;
+
+        if not LabelPrintJobMgt_LC.CheckIfPrintJobExists(Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_PT."No.") then
+            if not Confirm(PostWhseReceiptQst, false, WarehouseReceiptHeader_PT."No.") then
+                Error(NoPrintJobFoundErr, WarehouseReceiptHeader_PT."No.");
+    end;
+
     local procedure "#####Locals#####"()
     begin
     end;

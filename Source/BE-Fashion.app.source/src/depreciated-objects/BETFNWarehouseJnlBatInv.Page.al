@@ -20,49 +20,49 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Journal Template Name"; "Journal Template Name")
+                field("Journal Template Name"; Rec."Journal Template Name")
                 {
                     ApplicationArea = All;
                     Caption = 'Journal Template Name';
                     ToolTip = 'Specifies the Journal Template Name.';
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Caption = 'Name';
                     ToolTip = 'Specifies the Name.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Caption = 'Description';
                     ToolTip = 'Specifies the Description.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Caption = 'Location Code';
                     ToolTip = 'Specifies the Location Code.';
                 }
-                field("Reason Code"; "Reason Code")
+                field("Reason Code"; Rec."Reason Code")
                 {
                     ApplicationArea = All;
                     Caption = 'Reason Code';
                     ToolTip = 'Specifies the Reason Code.';
                 }
-                field("No. Series"; "No. Series")
+                field("No. Series"; Rec."No. Series")
                 {
                     ApplicationArea = All;
                     Caption = 'No. Series';
                     ToolTip = 'Specifies the No. Series.';
                 }
-                field("Registering No. Series"; "Registering No. Series")
+                field("Registering No. Series"; Rec."Registering No. Series")
                 {
                     ApplicationArea = All;
                     Caption = 'Registering No. Series';
                     ToolTip = 'Specifies the Registering No. Series.';
                 }
-                field("Assigned User ID"; "Assigned User ID")
+                field("Assigned User ID"; Rec."Assigned User ID")
                 {
                     ApplicationArea = All;
                     Caption = 'Assigned User ID';
@@ -133,7 +133,7 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
         if StrLen(TemplateFilter_L) > 0 then
             TemplateFilter_L := CopyStr(TemplateFilter_L, 1, StrLen(TemplateFilter_L) - 1);
 
-        SetFilter("Journal Template Name", StrSubstNo('=%1', TemplateFilter_L));
+        Rec.SetFilter("Journal Template Name", StrSubstNo('=%1', TemplateFilter_L));
         // ...Fashion WHS
     end;
 }

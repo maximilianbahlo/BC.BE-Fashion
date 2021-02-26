@@ -1,6 +1,7 @@
 /// <summary>
-/// [master-data-creation]
-/// Modules: 
+/// 
+/// 
+/// Modules: [master-data-creation]
 /// </summary>
 page 5079369 "BET FN Create Variants View"
 {
@@ -10,6 +11,8 @@ page 5079369 "BET FN Create Variants View"
     // beterna ROP 11.06.18 #1141,Anp. Fkt. CreateTable,UpdateItemVariants,SetSelectionsAsCurrentColour,SetFieldsVisible,ShowSize;Fields "Create Variant Size 21".."Create Variant Size 40"
     // beterna ROP 03.07.18 #1141,Fkt. SetFieldsEditable
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Create Variants';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -23,36 +26,36 @@ page 5079369 "BET FN Create Variants View"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Create Variant Size 1"; "Create Variant Size 1")
+                field("Create Variant Size 1"; Rec."Create Variant Size 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 1.';
                     CaptionClass = GetCaptionClassValue(1);
                 }
-                field("Create Variant Size 2"; "Create Variant Size 2")
+                field("Create Variant Size 2"; Rec."Create Variant Size 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 2.';
@@ -60,7 +63,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable2_G;
                     Visible = FieldVisible2_G;
                 }
-                field("Create Variant Size 3"; "Create Variant Size 3")
+                field("Create Variant Size 3"; Rec."Create Variant Size 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 3.';
@@ -68,7 +71,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable3_G;
                     Visible = FieldVisible3_G;
                 }
-                field("Create Variant Size 4"; "Create Variant Size 4")
+                field("Create Variant Size 4"; Rec."Create Variant Size 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 4.';
@@ -76,7 +79,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable4_G;
                     Visible = FieldVisible4_G;
                 }
-                field("Create Variant Size 5"; "Create Variant Size 5")
+                field("Create Variant Size 5"; Rec."Create Variant Size 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 5.';
@@ -84,7 +87,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable5_G;
                     Visible = FieldVisible5_G;
                 }
-                field("Create Variant Size 6"; "Create Variant Size 6")
+                field("Create Variant Size 6"; Rec."Create Variant Size 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 6.';
@@ -92,7 +95,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable6_G;
                     Visible = FieldVisible6_G;
                 }
-                field("Create Variant Size 7"; "Create Variant Size 7")
+                field("Create Variant Size 7"; Rec."Create Variant Size 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 7.';
@@ -100,7 +103,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable7_G;
                     Visible = FieldVisible7_G;
                 }
-                field("Create Variant Size 8"; "Create Variant Size 8")
+                field("Create Variant Size 8"; Rec."Create Variant Size 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 8.';
@@ -108,7 +111,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable8_G;
                     Visible = FieldVisible8_G;
                 }
-                field("Create Variant Size 9"; "Create Variant Size 9")
+                field("Create Variant Size 9"; Rec."Create Variant Size 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 9.';
@@ -116,7 +119,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable9_G;
                     Visible = FieldVisible9_G;
                 }
-                field("Create Variant Size 10"; "Create Variant Size 10")
+                field("Create Variant Size 10"; Rec."Create Variant Size 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 10.';
@@ -124,7 +127,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable10_G;
                     Visible = FieldVisible10_G;
                 }
-                field("Create Variant Size 11"; "Create Variant Size 11")
+                field("Create Variant Size 11"; Rec."Create Variant Size 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 11.';
@@ -132,7 +135,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable11_G;
                     Visible = FieldVisible11_G;
                 }
-                field("Create Variant Size 12"; "Create Variant Size 12")
+                field("Create Variant Size 12"; Rec."Create Variant Size 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 12.';
@@ -140,7 +143,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable12_G;
                     Visible = FieldVisible12_G;
                 }
-                field("Create Variant Size 13"; "Create Variant Size 13")
+                field("Create Variant Size 13"; Rec."Create Variant Size 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 13.';
@@ -148,7 +151,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable13_G;
                     Visible = FieldVisible13_G;
                 }
-                field("Create Variant Size 14"; "Create Variant Size 14")
+                field("Create Variant Size 14"; Rec."Create Variant Size 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 14.';
@@ -156,7 +159,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable14_G;
                     Visible = FieldVisible14_G;
                 }
-                field("Create Variant Size 15"; "Create Variant Size 15")
+                field("Create Variant Size 15"; Rec."Create Variant Size 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 15.';
@@ -164,7 +167,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable15_G;
                     Visible = FieldVisible15_G;
                 }
-                field("Create Variant Size 16"; "Create Variant Size 16")
+                field("Create Variant Size 16"; Rec."Create Variant Size 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 16.';
@@ -172,7 +175,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable16_G;
                     Visible = FieldVisible16_G;
                 }
-                field("Create Variant Size 17"; "Create Variant Size 17")
+                field("Create Variant Size 17"; Rec."Create Variant Size 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 17.';
@@ -180,7 +183,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable17_G;
                     Visible = FieldVisible17_G;
                 }
-                field("Create Variant Size 18"; "Create Variant Size 18")
+                field("Create Variant Size 18"; Rec."Create Variant Size 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 18.';
@@ -188,7 +191,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable18_G;
                     Visible = FieldVisible18_G;
                 }
-                field("Create Variant Size 19"; "Create Variant Size 19")
+                field("Create Variant Size 19"; Rec."Create Variant Size 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 19.';
@@ -196,7 +199,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable19_G;
                     Visible = FieldVisible19_G;
                 }
-                field("Create Variant Size 20"; "Create Variant Size 20")
+                field("Create Variant Size 20"; Rec."Create Variant Size 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 20.';
@@ -204,7 +207,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable20_G;
                     Visible = FieldVisible20_G;
                 }
-                field("Create Variant Size 21"; "Create Variant Size 21")
+                field("Create Variant Size 21"; Rec."Create Variant Size 21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 21.';
@@ -212,7 +215,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable21_G;
                     Visible = FieldVisible21_G;
                 }
-                field("Create Variant Size 22"; "Create Variant Size 22")
+                field("Create Variant Size 22"; Rec."Create Variant Size 22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 22.';
@@ -220,7 +223,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable22_G;
                     Visible = FieldVisible22_G;
                 }
-                field("Create Variant Size 23"; "Create Variant Size 23")
+                field("Create Variant Size 23"; Rec."Create Variant Size 23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 23.';
@@ -228,7 +231,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable23_G;
                     Visible = FieldVisible23_G;
                 }
-                field("Create Variant Size 24"; "Create Variant Size 24")
+                field("Create Variant Size 24"; Rec."Create Variant Size 24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 24.';
@@ -236,7 +239,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable24_G;
                     Visible = FieldVisible24_G;
                 }
-                field("Create Variant Size 25"; "Create Variant Size 25")
+                field("Create Variant Size 25"; Rec."Create Variant Size 25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 25.';
@@ -244,7 +247,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable25_G;
                     Visible = FieldVisible25_G;
                 }
-                field("Create Variant Size 26"; "Create Variant Size 26")
+                field("Create Variant Size 26"; Rec."Create Variant Size 26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 26.';
@@ -252,7 +255,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable26_G;
                     Visible = FieldVisible26_G;
                 }
-                field("Create Variant Size 27"; "Create Variant Size 27")
+                field("Create Variant Size 27"; Rec."Create Variant Size 27")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 27.';
@@ -260,7 +263,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable27_G;
                     Visible = FieldVisible27_G;
                 }
-                field("Create Variant Size 28"; "Create Variant Size 28")
+                field("Create Variant Size 28"; Rec."Create Variant Size 28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 28.';
@@ -268,7 +271,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable28_G;
                     Visible = FieldVisible28_G;
                 }
-                field("Create Variant Size 29"; "Create Variant Size 29")
+                field("Create Variant Size 29"; Rec."Create Variant Size 29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 29.';
@@ -276,7 +279,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable29_G;
                     Visible = FieldVisible29_G;
                 }
-                field("Create Variant Size 30"; "Create Variant Size 30")
+                field("Create Variant Size 30"; Rec."Create Variant Size 30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 30.';
@@ -284,7 +287,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable30_G;
                     Visible = FieldVisible30_G;
                 }
-                field("Create Variant Size 31"; "Create Variant Size 31")
+                field("Create Variant Size 31"; Rec."Create Variant Size 31")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 31.';
@@ -292,7 +295,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable31_G;
                     Visible = FieldVisible31_G;
                 }
-                field("Create Variant Size 32"; "Create Variant Size 32")
+                field("Create Variant Size 32"; Rec."Create Variant Size 32")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 32.';
@@ -300,7 +303,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable32_G;
                     Visible = FieldVisible32_G;
                 }
-                field("Create Variant Size 33"; "Create Variant Size 33")
+                field("Create Variant Size 33"; Rec."Create Variant Size 33")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 33.';
@@ -308,7 +311,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable33_G;
                     Visible = FieldVisible33_G;
                 }
-                field("Create Variant Size 34"; "Create Variant Size 34")
+                field("Create Variant Size 34"; Rec."Create Variant Size 34")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 34.';
@@ -316,7 +319,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable34_G;
                     Visible = FieldVisible34_G;
                 }
-                field("Create Variant Size 35"; "Create Variant Size 35")
+                field("Create Variant Size 35"; Rec."Create Variant Size 35")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 35.';
@@ -324,7 +327,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable35_G;
                     Visible = FieldVisible35_G;
                 }
-                field("Create Variant Size 36"; "Create Variant Size 36")
+                field("Create Variant Size 36"; Rec."Create Variant Size 36")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 36.';
@@ -332,7 +335,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable36_G;
                     Visible = FieldVisible36_G;
                 }
-                field("Create Variant Size 37"; "Create Variant Size 37")
+                field("Create Variant Size 37"; Rec."Create Variant Size 37")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 37.';
@@ -340,7 +343,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable37_G;
                     Visible = FieldVisible37_G;
                 }
-                field("Create Variant Size 38"; "Create Variant Size 38")
+                field("Create Variant Size 38"; Rec."Create Variant Size 38")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 38.';
@@ -348,7 +351,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable38_G;
                     Visible = FieldVisible38_G;
                 }
-                field("Create Variant Size 39"; "Create Variant Size 39")
+                field("Create Variant Size 39"; Rec."Create Variant Size 39")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 39.';
@@ -356,7 +359,7 @@ page 5079369 "BET FN Create Variants View"
                     Editable = FieldEditable39_G;
                     Visible = FieldVisible39_G;
                 }
-                field("Create Variant Size 40"; "Create Variant Size 40")
+                field("Create Variant Size 40"; Rec."Create Variant Size 40")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 40.';
@@ -514,48 +517,48 @@ page 5079369 "BET FN Create Variants View"
     procedure ShowSize()
     begin
         Clear(SizeCaption_G);
-        SizeCaption_G[1] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '1' + ',' + "Size 1";
-        SizeCaption_G[2] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '2' + ',' + "Size 2";
-        SizeCaption_G[3] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '3' + ',' + "Size 3";
-        SizeCaption_G[4] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '4' + ',' + "Size 4";
-        SizeCaption_G[5] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '5' + ',' + "Size 5";
-        SizeCaption_G[6] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '6' + ',' + "Size 6";
-        SizeCaption_G[7] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '7' + ',' + "Size 7";
-        SizeCaption_G[8] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '8' + ',' + "Size 8";
-        SizeCaption_G[9] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '9' + ',' + "Size 9";
-        SizeCaption_G[10] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '10' + ',' + "Size 10";
-        SizeCaption_G[11] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '11' + ',' + "Size 11";
-        SizeCaption_G[12] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '12' + ',' + "Size 12";
-        SizeCaption_G[13] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '13' + ',' + "Size 13";
-        SizeCaption_G[14] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '14' + ',' + "Size 14";
-        SizeCaption_G[15] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '15' + ',' + "Size 15";
-        SizeCaption_G[16] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '16' + ',' + "Size 16";
-        SizeCaption_G[17] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '17' + ',' + "Size 17";
-        SizeCaption_G[18] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '18' + ',' + "Size 18";
-        SizeCaption_G[19] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '19' + ',' + "Size 19";
-        SizeCaption_G[20] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '20' + ',' + "Size 20";
+        SizeCaption_G[1] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '1' + ',' + Rec."Size 1";
+        SizeCaption_G[2] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '2' + ',' + Rec."Size 2";
+        SizeCaption_G[3] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '3' + ',' + Rec."Size 3";
+        SizeCaption_G[4] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '4' + ',' + Rec."Size 4";
+        SizeCaption_G[5] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '5' + ',' + Rec."Size 5";
+        SizeCaption_G[6] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '6' + ',' + Rec."Size 6";
+        SizeCaption_G[7] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '7' + ',' + Rec."Size 7";
+        SizeCaption_G[8] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '8' + ',' + Rec."Size 8";
+        SizeCaption_G[9] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '9' + ',' + Rec."Size 9";
+        SizeCaption_G[10] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '10' + ',' + Rec."Size 10";
+        SizeCaption_G[11] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '11' + ',' + Rec."Size 11";
+        SizeCaption_G[12] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '12' + ',' + Rec."Size 12";
+        SizeCaption_G[13] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '13' + ',' + Rec."Size 13";
+        SizeCaption_G[14] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '14' + ',' + Rec."Size 14";
+        SizeCaption_G[15] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '15' + ',' + Rec."Size 15";
+        SizeCaption_G[16] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '16' + ',' + Rec."Size 16";
+        SizeCaption_G[17] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '17' + ',' + Rec."Size 17";
+        SizeCaption_G[18] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '18' + ',' + Rec."Size 18";
+        SizeCaption_G[19] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '19' + ',' + Rec."Size 19";
+        SizeCaption_G[20] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '20' + ',' + Rec."Size 20";
 
         //FN ROP 11.06.18...
-        SizeCaption_G[21] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '21' + ',' + "Size 21";
-        SizeCaption_G[22] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '22' + ',' + "Size 22";
-        SizeCaption_G[23] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '23' + ',' + "Size 23";
-        SizeCaption_G[24] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '24' + ',' + "Size 24";
-        SizeCaption_G[25] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '25' + ',' + "Size 25";
-        SizeCaption_G[26] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '26' + ',' + "Size 26";
-        SizeCaption_G[27] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '27' + ',' + "Size 27";
-        SizeCaption_G[28] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '28' + ',' + "Size 28";
-        SizeCaption_G[29] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '29' + ',' + "Size 29";
-        SizeCaption_G[30] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '30' + ',' + "Size 30";
-        SizeCaption_G[31] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '31' + ',' + "Size 31";
-        SizeCaption_G[32] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '32' + ',' + "Size 32";
-        SizeCaption_G[33] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '33' + ',' + "Size 33";
-        SizeCaption_G[34] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '34' + ',' + "Size 34";
-        SizeCaption_G[35] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '35' + ',' + "Size 35";
-        SizeCaption_G[36] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '36' + ',' + "Size 36";
-        SizeCaption_G[37] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '37' + ',' + "Size 37";
-        SizeCaption_G[38] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '38' + ',' + "Size 38";
-        SizeCaption_G[39] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '39' + ',' + "Size 39";
-        SizeCaption_G[40] := '11,' + ConvertStr("Size Run", ',', '.') + ',' + '40' + ',' + "Size 40";
+        SizeCaption_G[21] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '21' + ',' + Rec."Size 21";
+        SizeCaption_G[22] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '22' + ',' + Rec."Size 22";
+        SizeCaption_G[23] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '23' + ',' + Rec."Size 23";
+        SizeCaption_G[24] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '24' + ',' + Rec."Size 24";
+        SizeCaption_G[25] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '25' + ',' + Rec."Size 25";
+        SizeCaption_G[26] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '26' + ',' + Rec."Size 26";
+        SizeCaption_G[27] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '27' + ',' + Rec."Size 27";
+        SizeCaption_G[28] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '28' + ',' + Rec."Size 28";
+        SizeCaption_G[29] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '29' + ',' + Rec."Size 29";
+        SizeCaption_G[30] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '30' + ',' + Rec."Size 30";
+        SizeCaption_G[31] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '31' + ',' + Rec."Size 31";
+        SizeCaption_G[32] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '32' + ',' + Rec."Size 32";
+        SizeCaption_G[33] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '33' + ',' + Rec."Size 33";
+        SizeCaption_G[34] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '34' + ',' + Rec."Size 34";
+        SizeCaption_G[35] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '35' + ',' + Rec."Size 35";
+        SizeCaption_G[36] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '36' + ',' + Rec."Size 36";
+        SizeCaption_G[37] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '37' + ',' + Rec."Size 37";
+        SizeCaption_G[38] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '38' + ',' + Rec."Size 38";
+        SizeCaption_G[39] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '39' + ',' + Rec."Size 39";
+        SizeCaption_G[40] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '40' + ',' + Rec."Size 40";
         // ...FN ROP 11.06.18
     end;
 
@@ -586,11 +589,11 @@ page 5079369 "BET FN Create Variants View"
         Index_L: Integer;
         FieldNo_L: Integer;
     begin
-        Reset();
-        SetRange("Item No.", ItemNo_G);
-        DeleteAll();
+        Rec.Reset();
+        Rec.SetRange("Item No.", ItemNo_G);
+        Rec.DeleteAll();
 
-        FilterGroup(2);
+        Rec.FilterGroup(2);
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetCurrentKey("Item No.");
         SizeRunsAssigned_LT.SetRange("Item No.", ItemNo_G);
@@ -612,23 +615,23 @@ page 5079369 "BET FN Create Variants View"
                 ColoursAssigned_LT.SetRange("Item No.", ItemNo_G);
                 if ColoursAssigned_LT.Find('-') then
                     repeat
-                        Init();
-                        "Item No." := ItemNo_G;
-                        "Size Run" := SizeRunsAssigned_LT."Size Run";
-                        Colour := ColoursAssigned_LT."Colour Code";
-                        "Colour Description" := ColoursAssigned_LT."Colour Description";
+                        Rec.Init();
+                        Rec."Item No." := ItemNo_G;
+                        Rec."Size Run" := SizeRunsAssigned_LT."Size Run";
+                        Rec.Colour := ColoursAssigned_LT."Colour Code";
+                        Rec."Colour Description" := ColoursAssigned_LT."Colour Description";
 
                         RecRef_LTR.GetTable(Rec);
                         Index_L := 1;
                         //FN ROP 11.06.18...
-                        for FieldNo_L := FieldNo("Size 1") to FieldNo("Size 40") do begin
+                        for FieldNo_L := Rec.FieldNo("Size 1") to Rec.FieldNo("Size 40") do begin
                             //statt:FOR FieldNo_L := FIELDNO("Size 1") TO FIELDNO("Size 20") do begin
                             // ...FN ROP 11.06.18
                             FieldRef_L := RecRef_LTR.Field(FieldNo_L);
                             FieldRef_L.Value(SizeArray_L[Index_L]);
 
-                            FieldRef_L := RecRef_LTR.Field(FieldNo_L + (FieldNo("Create Variant Size 1") - FieldNo("Size 1")));
-                            FieldRef_L.Value(CheckIfVariantExists("Item No.", SizeRunsAssigned_LT."Size Run",
+                            FieldRef_L := RecRef_LTR.Field(FieldNo_L + (Rec.FieldNo("Create Variant Size 1") - Rec.FieldNo("Size 1")));
+                            FieldRef_L.Value(CheckIfVariantExists(Rec."Item No.", SizeRunsAssigned_LT."Size Run",
                               SizeArray_L[Index_L], ColoursAssigned_LT."Colour Code"));
                             Index_L := Index_L + 1;
                         end;
@@ -640,9 +643,9 @@ page 5079369 "BET FN Create Variants View"
     [Scope('OnPrem')]
     procedure DeleteTable()
     begin
-        Reset();
-        SetRange("Item No.", "Item No.");
-        DeleteAll();
+        Rec.Reset();
+        Rec.SetRange("Item No.", Rec."Item No.");
+        Rec.DeleteAll();
     end;
 
     [Scope('OnPrem')]
@@ -665,16 +668,16 @@ page 5079369 "BET FN Create Variants View"
             exit;
 
         CreateVariants_LT.Reset();
-        CreateVariants_LT.SetRange("Item No.", "Item No.");
+        CreateVariants_LT.SetRange("Item No.", Rec."Item No.");
         if CreateVariants_LT.Find('-') then
             repeat
                 RecRef_LTR.GetTable(CreateVariants_LT);
                 //FN ROP 11.06.18...
-                for FieldNo_L := FieldNo("Create Variant Size 1") to FieldNo("Create Variant Size 40") do begin
+                for FieldNo_L := Rec.FieldNo("Create Variant Size 1") to Rec.FieldNo("Create Variant Size 40") do begin
                     //statt:FOR FieldNo_L := FIELDNO("Create Variant Size 1") TO FIELDNO("Create Variant Size 20") do begin
                     // ...FN ROP 11.06.18
                     Evaluate(CreateVariantForSize_L, Format(RecRef_LTR.Field(FieldNo_L)));
-                    SizeCode_L := Format(RecRef_LTR.Field(FieldNo_L - (FieldNo("Create Variant Size 1") - FieldNo("Size 1"))));
+                    SizeCode_L := Format(RecRef_LTR.Field(FieldNo_L - (Rec.FieldNo("Create Variant Size 1") - Rec.FieldNo("Size 1"))));
                     if CreateVariantForSize_L then begin
                         if not CheckIfVariantExists(CreateVariants_LT."Item No.", CreateVariants_LT."Size Run", SizeCode_L,
                            CreateVariants_LT.Colour)
@@ -715,14 +718,14 @@ page 5079369 "BET FN Create Variants View"
         CreateVariantForSize_L: Boolean;
     begin
         CreateVariants_LT.Reset();
-        CreateVariants_LT.SetRange("Item No.", "Item No.");
-        CreateVariants_LT.SetRange("Size Run", "Size Run");
+        CreateVariants_LT.SetRange("Item No.", Rec."Item No.");
+        CreateVariants_LT.SetRange("Size Run", Rec."Size Run");
         if CreateVariants_LT.Find('-') then
             repeat
                 RecRef_LTR.GetTable(CreateVariants_LT);
                 RecRefCurrentColour_LTR.GetTable(Rec);
                 //FN ROP 11.06.18...
-                for FieldNo_L := FieldNo("Create Variant Size 1") to FieldNo("Create Variant Size 40") do begin
+                for FieldNo_L := Rec.FieldNo("Create Variant Size 1") to Rec.FieldNo("Create Variant Size 40") do begin
                     //statt:FOR FieldNo_L := FIELDNO("Create Variant Size 1") TO FIELDNO("Create Variant Size 20") do begin
                     // ...FN ROP 11.06.18
                     FieldRef_L := RecRef_LTR.Field(FieldNo_L);
@@ -758,10 +761,10 @@ page 5079369 "BET FN Create Variants View"
         MaxSizeRunLength_L := 1;
 
         //FN ROP 03.07.18...
-        if FindSet() then;
+        if Rec.FindSet() then;
         repeat
             // ...FN ROP 03.07.18
-            if SizeRunsTotal_LT.Get("Size Run") then begin
+            if SizeRunsTotal_LT.Get(Rec."Size Run") then begin
                 SizeRunsTotal_LT.CalcFields("No. of Sizes");
                 if MaxSizeRunLength_L < SizeRunsTotal_LT."No. of Sizes" then //FN ROP 03.07.18
                     MaxSizeRunLength_L := SizeRunsTotal_LT."No. of Sizes";
@@ -810,7 +813,7 @@ page 5079369 "BET FN Create Variants View"
             FieldVisible40_G := 39 < MaxSizeRunLength_L;
         // ...FN ROP 11.06.18
 
-        until Next() = 0;   //beterna CB MTH 03.07.18
+        until Rec.Next() = 0;   //beterna CB MTH 03.07.18
     end;
 
     local procedure SetFieldsEditable()

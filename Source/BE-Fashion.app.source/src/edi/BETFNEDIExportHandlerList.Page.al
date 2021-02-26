@@ -19,47 +19,47 @@ page 5407768 "BET FN EDI Export Handler List"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("EDI Document Type"; "EDI Document Type")
+                field("EDI Document Type"; Rec."EDI Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Document Type.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subtype.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field("Cancel User"; "Cancel User")
+                field("Cancel User"; Rec."Cancel User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the cancelling User.';

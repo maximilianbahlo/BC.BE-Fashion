@@ -18,12 +18,12 @@ page 5138688 "BET FN Model Procedure Cal"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Due Date.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
@@ -43,35 +43,35 @@ page 5138688 "BET FN Model Procedure Cal"
                     Editable = false;
                     Visible = false;
                 }
-                field("Task Code"; "Task Code")
+                field("Task Code"; Rec."Task Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Task Code.';
                     Visible = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Visible = false;
                 }
-                field("Preparation Date"; "Preparation Date")
+                field("Preparation Date"; Rec."Preparation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Preparation Date.';
                     Visible = false;
                 }
-                field(Responsibility; Responsibility)
+                field(Responsibility; Rec.Responsibility)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Responsibility.';
@@ -99,7 +99,7 @@ page 5138688 "BET FN Model Procedure Cal"
 
     trigger OnAfterGetRecord()
     begin
-        if not Item_LT.Get("Item No.") then
+        if not Item_LT.Get(Rec."Item No.") then
             Item_LT.Init();
     end;
 

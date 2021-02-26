@@ -278,14 +278,14 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     procedure OnBeforeWhseActivHeaderInsert(FirstWhseDocNo: Code[20]; LastWhseDocNo: Code[20])
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
-        Text001_L: Label 'No picking document found. Please check internal.';
+        NoPickingDocumentErr: Label 'No picking document found. Please check internal.';
     begin
         //beterna SFI 14.04.20
-        WarehouseActivityHeader_LT.Reset;
+        WarehouseActivityHeader_LT.Reset();
         WarehouseActivityHeader_LT.SetRange(Type, WarehouseActivityHeader_LT.Type::Pick);
         WarehouseActivityHeader_LT.SetRange("No.", FirstWhseDocNo, LastWhseDocNo);
         if not WarehouseActivityHeader_LT.FindSet(true, false) then
-            Error(Text001_L);
+            Error(NoPickingDocumentErr);
 
         SetValuesFromLineOnHeaders(WarehouseActivityHeader_LT);
     end;
@@ -295,10 +295,10 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
     begin
         //beterna SFI 14.04.20
-        WarehouseActivityHeader_PT.FindSet;
+        WarehouseActivityHeader_PT.FindSet();
         repeat
             SetValuesFromLineOnHeader(WarehouseActivityHeader_PT);
-        until WarehouseActivityHeader_PT.Next = 0;
+        until WarehouseActivityHeader_PT.Next() = 0;
     end;
 
     local procedure SetValuesFromLineOnHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
@@ -310,7 +310,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         //beterna SFI 14.04.20
         FirstLine_P := true;
         Clear(HeaderIsChanged_L);
-        WarehouseActivityLine_LT.Reset;
+        WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
         WarehouseActivityLine_LT.SetRange("Action Type", WarehouseActivityLine_LT."Action Type"::Take);
@@ -319,10 +319,10 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         repeat
             SetShipmentDateOnHeader(WarehouseActivityHeader_PT, WarehouseActivityLine_LT, HeaderIsChanged_L);
             SetWhsDocumentOnHeader(WarehouseActivityHeader_PT, WarehouseActivityLine_LT, FirstLine_P, HeaderIsChanged_L);
-        until WarehouseActivityLine_LT.Next = 0;
+        until WarehouseActivityLine_LT.Next() = 0;
 
         if HeaderIsChanged_L then
-            WarehouseActivityHeader_PT.Modify;
+            WarehouseActivityHeader_PT.Modify();
     end;
 
     local procedure SetShipmentDateOnHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var HeaderIsChanged_P: Boolean)
@@ -402,7 +402,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
           '',
           0,
           0,
-          6,
+          Enum::"Whse. Activity Sorting Method"::"Bin Ranking",
           false,
           false,
           false,
@@ -413,18 +413,18 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
           false,
           false);
 
-        WhseCreatePick_LR.RunModal;
-        if WhseCreatePick_LR.GetResultMessage then
+        WhseCreatePick_LR.RunModal();
+        if WhseCreatePick_LR.GetResultMessage() then
             WhseWorksheetLine_PT.AutofillQtyToHandle(WhseWorksheetLine_PT);
         Clear(WhseCreatePick_LR);
 
-        WhseWorksheetLine_PT.Reset;
+        WhseWorksheetLine_PT.Reset();
         WhseWorksheetLine_PT.SetCurrentKey("Worksheet Template Name", Name, "Location Code", "Sorting Sequence No.");
-        WhseWorksheetLine_PT.FilterGroup := 2;
+        WhseWorksheetLine_PT.FilterGroup(2);
         WhseWorksheetLine_PT.SetRange("Worksheet Template Name", WhseWorksheetLine_PT."Worksheet Template Name");
         WhseWorksheetLine_PT.SetRange(Name, WhseWorksheetLine_PT.Name);
         WhseWorksheetLine_PT.SetRange("Location Code", WhseWorksheetLine_PT."Location Code");
-        WhseWorksheetLine_PT.FilterGroup := 0;
+        WhseWorksheetLine_PT.FilterGroup(0);
     end;
 
     #endregion [pmde]

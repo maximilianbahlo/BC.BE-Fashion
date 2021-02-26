@@ -1,6 +1,7 @@
 page 5079402 "BET FN WS Channel Card"
 {
-
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Channel Card';
     PageType = Card;
     SourceTable = "BET FN WS Channel";
@@ -43,77 +44,77 @@ page 5079402 "BET FN WS Channel Card"
                     Tooltip = 'Specifies the user who created the data record.';
                     Visible = false;
                 }
-                field("Location Group Webshop"; "Location Group Webshop")
+                field("Location Group Webshop"; Rec."Location Group Webshop")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group Webshop.';
                 }
-                field("Loc. Group Branch Inventory"; "Loc. Group Branch Inventory")
+                field("Loc. Group Branch Inventory"; Rec."Loc. Group Branch Inventory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group for the Branch Inventory.';
                 }
-                field("Sales Location Code Webshop"; "Sales Location Code Webshop")
+                field("Sales Location Code Webshop"; Rec."Sales Location Code Webshop")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Location Code Webshop.';
                 }
-                field("Order Type Webshop"; "Order Type Webshop")
+                field("Order Type Webshop"; Rec."Order Type Webshop")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type for Webshop Documents.';
                 }
-                field("Release Document"; "Release Document")
+                field("Release Document"; Rec."Release Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document will be released after creation.';
                 }
-                field("Release Warehouse Shipment"; "Release Warehouse Shipment")
+                field("Release Warehouse Shipment"; Rec."Release Warehouse Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if warehouse shipments will be released.';
                 }
-                field("Allocate Orders"; "Allocate Orders")
+                field("Allocate Orders"; Rec."Allocate Orders")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if sales orders will be allocated.';
                 }
-                field("Check Availability by Import"; "Check Availability On Import")
+                field("Check Availability by Import"; Rec."Check Availability On Import")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the availability will be checked after the import.';
                 }
-                field("Use Origin Document No."; "Use Origin Document No.")
+                field("Use Origin Document No."; Rec."Use Origin Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if  the origin document no. will be used as internal document no.';
                 }
-                field("Check Start With Document No."; "Check Start With Document No.")
+                field("Check Start With Document No."; Rec."Check Start With Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies a minimum value for the order-id of imported webshop documents.';
                 }
-                field("Per Order one Whs.Shipment"; "Per Order one Whs.Shipment")
+                field("Per Order one Whs.Shipment"; Rec."Per Order one Whs.Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies that a warehouse shipment contains only lines from a single sales order and not from multiple sales orders.';
                 }
-                field("Freight Cost From Shop"; "Freight Cost From Shop")
+                field("Freight Cost From Shop"; Rec."Freight Cost From Shop")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies "Freight Cost From Shop".';
                 }
-                field("Allow Contact Modification"; "Allow Contact Modification")
+                field("Allow Contact Modification"; Rec."Allow Contact Modification")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the creation or the updating of contacts is allowed.';
                 }
-                field("Use Internal Editor"; "Use Internal Editor")
+                field("Use Internal Editor"; Rec."Use Internal Editor")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the internal editor is used.';
                 }
-                field("Error Notification Order/Cont."; "Error Notification Order/Cont.")
+                field("Error Notification Order/Cont."; Rec."Error Notification Order/Cont.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies a error notification code that is used for notifications from processing errors.';
@@ -121,22 +122,22 @@ page 5079402 "BET FN WS Channel Card"
                 group("Interface")
                 {
                     Caption = 'Interface';
-                    field("Import deactivate"; "Import deactivate")
+                    field("Import deactivate"; Rec."Import deactivate")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Import is deactivated.';
                     }
-                    field("Export deactivate"; "Export deactivate")
+                    field("Export deactivate"; Rec."Export deactivate")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Export is deactivated.';
                     }
-                    field("Doc.Date Retroactive to read"; "Doc.Date Retroactive to read")
+                    field("Doc.Date Retroactive to read"; Rec."Doc.Date Retroactive to read")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies a date formula that excludes imported webshop documents from being processed if the order date is not in the defined timespan.';
                     }
-                    field("Start Small Check Lines"; "Start Small Check Lines")
+                    field("Start Small Check Lines"; Rec."Start Small Check Lines")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if a small check of the lines should be processed.';
@@ -145,22 +146,22 @@ page 5079402 "BET FN WS Channel Card"
                 group("Assigned Setups")
                 {
                     Caption = 'Assigned Setups';
-                    field("No. of ass. Attachment Types"; "No. of ass. Attachment Types")
+                    field("No. of ass. Attachment Types"; Rec."No. of ass. Attachment Types")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number of assigned Attachment Types.';
                     }
-                    field("No. of ass. Languages"; "No. of ass. Languages")
+                    field("No. of ass. Languages"; Rec."No. of ass. Languages")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number of assigned Languages.';
                     }
-                    field("No. of ass. Country PostGroups"; "No. of ass. Country PostGroups")
+                    field("No. of ass. Country PostGroups"; Rec."No. of ass. Country PostGroups")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number of assigned Posting Groups.';
                     }
-                    field("No. of ass. Webshop Line Types"; "No. of ass. Webshop Line Types")
+                    field("No. of ass. Webshop Line Types"; Rec."No. of ass. Webshop Line Types")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number of assigned Webshop Line Types.';

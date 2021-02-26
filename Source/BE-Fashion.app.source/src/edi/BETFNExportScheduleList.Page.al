@@ -19,84 +19,84 @@ page 5407764 "BET FN Export Schedule List"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Recurrence; Recurrence)
+                field(Recurrence; Rec.Recurrence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Recurrence.';
 
                     trigger OnValidate()
                     begin
-                        DaysEditable_G := (Recurrence = Recurrence::Week);
+                        DaysEditable_G := (Rec.Recurrence = Rec.Recurrence::Week);
                     end;
                 }
-                field("Export on Mondays"; "Export on Mondays")
+                field("Export on Mondays"; Rec."Export on Mondays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Export is active on Mondays.';
                     Editable = DaysEditable_G;
                 }
-                field("Export on Tuesdays"; "Export on Tuesdays")
+                field("Export on Tuesdays"; Rec."Export on Tuesdays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Export is active on Tuesdays.';
                     Editable = DaysEditable_G;
                 }
-                field("Export on Wednesdays"; "Export on Wednesdays")
+                field("Export on Wednesdays"; Rec."Export on Wednesdays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Export is active on Wednesdays.';
                     Editable = DaysEditable_G;
                 }
-                field("Export on Thursdays"; "Export on Thursdays")
+                field("Export on Thursdays"; Rec."Export on Thursdays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Export is active on Thursdays.';
                     Editable = DaysEditable_G;
                 }
-                field("Export on Fridays"; "Export on Fridays")
+                field("Export on Fridays"; Rec."Export on Fridays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Export is active on Fridays.';
                     Editable = DaysEditable_G;
                 }
-                field("Export on Saturdays"; "Export on Saturdays")
+                field("Export on Saturdays"; Rec."Export on Saturdays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Export is active on Saturdays.';
                     Editable = DaysEditable_G;
                 }
-                field("Export on Sundays"; "Export on Sundays")
+                field("Export on Sundays"; Rec."Export on Sundays")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Export is active on Sundays.';
                     Editable = DaysEditable_G;
                 }
-                field("Earliest Export Date"; "Earliest Export Date")
+                field("Earliest Export Date"; Rec."Earliest Export Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the earliest export date.';
                 }
-                field("Last Export Date"; "Last Export Date")
+                field("Last Export Date"; Rec."Last Export Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the last export date.';
                 }
-                field("Use for OUT SLSRPT"; "Use for OUT SLSRPT")
+                field("Use for OUT SLSRPT"; Rec."Use for OUT SLSRPT")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if export schedule is used for OUT SLSRPT-documents.';
                 }
-                field("Use for OUT INVRPT"; "Use for OUT INVRPT")
+                field("Use for OUT INVRPT"; Rec."Use for OUT INVRPT")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if export schedule is used for OUT INVRPT-documents.';
@@ -119,7 +119,7 @@ page 5407764 "BET FN Export Schedule List"
 
                 trigger OnAction()
                 begin
-                    CalculateNextExport(Rec);
+                    Rec.CalculateNextExport(Rec);
                 end;
             }
             action("Verarbeite Zeile")
@@ -144,7 +144,7 @@ page 5407764 "BET FN Export Schedule List"
 
     trigger OnAfterGetCurrRecord()
     begin
-        DaysEditable_G := (Recurrence = Recurrence::Week); // BEDAV AS FD 18.07.16
+        DaysEditable_G := (Rec.Recurrence = Rec.Recurrence::Week); // BEDAV AS FD 18.07.16
     end;
 
     trigger OnAfterGetRecord()

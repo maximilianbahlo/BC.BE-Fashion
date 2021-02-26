@@ -14,22 +14,22 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
 
         addafter("Vendor Authorization No.")
         {
-            field("Buy-from Vendor Name 2"; "Buy-from Vendor Name 2")
+            field("Buy-from Vendor Name 2"; Rec."Buy-from Vendor Name 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Buy-from Vendor Name 2.';
             }
-            field("Buy-from Address"; "Buy-from Address")
+            field("Buy-from Address"; Rec."Buy-from Address")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Buy-from Address.';
             }
-            field("Buy-from Address 2"; "Buy-from Address 2")
+            field("Buy-from Address 2"; Rec."Buy-from Address 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Buy-from Address 2.';
             }
-            field("Buy-from City"; "Buy-from City")
+            field("Buy-from City"; Rec."Buy-from City")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Buy-from City.';
@@ -38,7 +38,7 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
 
         addafter("Buy-from Post Code")
         {
-            field("Buy-from County"; "Buy-from County")
+            field("Buy-from County"; Rec."Buy-from County")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Buy-from County.';
@@ -47,22 +47,22 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
 
         addafter("Buy-from Country/Region Code")
         {
-            field("Order Date"; "Order Date")
+            field("Order Date"; Rec."Order Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Date.';
             }
-            field("Order Season"; "BET FN Order Season")
+            field("Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
             }
-            field("Order Type (variable)"; "BET FN Order Type Variable")
+            field("Order Type (variable)"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Type (variable).';
             }
-            field("Expected Receipt Date"; "Expected Receipt Date")
+            field("Expected Receipt Date"; Rec."Expected Receipt Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Expected Receipt Date.';
@@ -72,22 +72,22 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
 
         addafter("Ship-to Contact")
         {
-            field("Agency No."; "BET FN Agency No")
+            field("Agency No."; Rec."BET FN Agency No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Agency No.';
             }
-            field("Agency Name"; "BET FN Agency Name")
+            field("Agency Name"; Rec."BET FN Agency Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Agency Name.';
             }
-            field("Factory No."; "BET FN Factory No")
+            field("Factory No."; Rec."BET FN Factory No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Factory No.';
             }
-            field("Factory Name"; "BET FN Factory Name")
+            field("Factory Name"; Rec."BET FN Factory Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Factory Name.';
@@ -96,12 +96,12 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
 
         addafter("Shortcut Dimension 2 Code")
         {
-            field("Total Quantity Items"; "BET FN Total Quantity Items")
+            field("Total Quantity Items"; Rec."BET FN Total Quantity Items")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the total quantity of items in the purchase order.';
             }
-            field("Total Outst. Quantity Items"; "BET FN Total Outstd Qty Items")
+            field("Total Outst. Quantity Items"; Rec."BET FN Total Outstd Qty Items")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Total Outstanding Quantity of Items.';
@@ -110,12 +110,12 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
 
         addafter("Job Queue Status")
         {
-            field("Replenishment No."; "BET FN Replenishment No")
+            field("Replenishment No."; Rec."BET FN Replenishment No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Replenishment No.';
             }
-            field("NOS Order"; "BET FN NOS Order")
+            field("NOS Order"; Rec."BET FN NOS Order")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the order is a NOS-Order.';
@@ -142,7 +142,7 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
                     // Fashion LT 17.04.15
-                    AvailabilityCalcMgt_LC.ShowPurchInvoicesFromOrder("No.");
+                    AvailabilityCalcMgt_LC.ShowPurchInvoicesFromOrder(Rec."No.");
                 end;
             }
         }
@@ -167,8 +167,8 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
                     PurchHead_LT: Record "Purchase Header";
                 begin
                     PurchHead_LT.Reset();
-                    PurchHead_LT.SetRange("Document Type", "Document Type");
-                    PurchHead_LT.SetRange("No.", "No.");
+                    PurchHead_LT.SetRange("Document Type", Rec."Document Type");
+                    PurchHead_LT.SetRange("No.", Rec."No.");
                     if PurchHead_LT.Find('-') then
                         Page.Run(Page::"BET FN OTB Statistic", PurchHead_LT);
                 end;
@@ -180,7 +180,7 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
     var
         PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
     begin
-        NoAttention_G := Status = Status::Open;
+        NoAttention_G := Rec.Status = Rec.Status::Open;
         ExpRecptDateStyle_G := PurchaseHeaderFunctions_LC.SetExpRecptDateStyle_FN(Rec);
     end;
 

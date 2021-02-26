@@ -93,9 +93,9 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         LineNo_L: Integer;
     begin
         LineNo_L := 10000;
-        RegisteredWhseActivityLine_LT.Reset;
+        RegisteredWhseActivityLine_LT.Reset();
         RegisteredWhseActivityLine_LT.SetRange("No.", RegisteredWhseActivityLine_PT."No.");
-        if RegisteredWhseActivityLine_LT.FindLast then
+        if RegisteredWhseActivityLine_LT.FindLast() then
             LineNo_L := LineNo_L + RegisteredWhseActivityLine_LT."Line No.";
 
         RegisteredWhseActivityLine_PT."Line No." := LineNo_L;
@@ -107,9 +107,9 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         LineNo_L: Integer;
     begin
         LineNo_L := 10000;
-        RegisteredInvtMovementLine_LT.Reset;
+        RegisteredInvtMovementLine_LT.Reset();
         RegisteredInvtMovementLine_LT.SetRange("No.", RegisteredInvtMovementLine_PT."No.");
-        if RegisteredInvtMovementLine_LT.FindLast then
+        if RegisteredInvtMovementLine_LT.FindLast() then
             LineNo_L := LineNo_L + RegisteredInvtMovementLine_LT."Line No.";
 
         RegisteredInvtMovementLine_PT."Line No." := LineNo_L;

@@ -8,7 +8,7 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
     {
         addafter("No.")
         {
-            field("No. 2"; "BET FN No 2")
+            field("No. 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
@@ -17,32 +17,32 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
 
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Statistic Colour Code"; "BET FN Statistic Colour Code")
+            field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Statistic Colour Code.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -51,12 +51,12 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
 
         addafter("Unit Cost (LCY)")
         {
-            field("Component Price (LCY)"; "BET FN Component Price LCY")
+            field("Component Price (LCY)"; Rec."BET FN Component Price LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Component Price (LCY).';
             }
-            field("Overhead Rate"; "Overhead Rate")
+            field("Overhead Rate"; Rec."Overhead Rate")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Overhead Rate.';
@@ -122,18 +122,18 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
         RE_LT: Record "Reservation Entry";
     begin
         RE_LT.SetFilter("Source Type", '= %1', Database::"Purchase Line");
-        RE_LT.SetFilter("Source ID", "Document No.");
-        RE_LT.SetRange("Source Ref. No.", "Line No.");
-        case "Document Type" of
-            "Document Type"::Quote:
+        RE_LT.SetFilter("Source ID", Rec."Document No.");
+        RE_LT.SetRange("Source Ref. No.", Rec."Line No.");
+        case Rec."Document Type" of
+            Rec."Document Type"::Quote:
                 RE_LT.SetRange("Reservation Status", RE_LT."Reservation Status"::Prospect);
-            "Document Type"::Order:
+            Rec."Document Type"::Order:
                 RE_LT.SetFilter("Reservation Status", '%1|%2', RE_LT."Reservation Status"::Surplus, RE_LT."Reservation Status"::Reservation);
-            "Document Type"::Invoice:
+            Rec."Document Type"::Invoice:
                 RE_LT.SetRange("Reservation Status", RE_LT."Reservation Status"::Prospect);
-            "Document Type"::"Return Order":
+            Rec."Document Type"::"Return Order":
                 RE_LT.SetRange("Reservation Status", RE_LT."Reservation Status"::Surplus);
-            "Document Type"::"Credit Memo":
+            Rec."Document Type"::"Credit Memo":
                 RE_LT.SetRange("Reservation Status", RE_LT."Reservation Status"::Prospect);
         end;
         Page.RunModal(Page::"BET FN ID No Reserv Entrs", RE_LT);

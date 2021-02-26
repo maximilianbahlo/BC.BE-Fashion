@@ -21,19 +21,19 @@ page 5407681 "BET FN Scan Check List"
         {
             repeater(Group)
             {
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     Tooltip = 'Specifies the value of the Document No. field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     Tooltip = 'Specifies the value of the Source Type field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     Tooltip = 'Specifies the value of the Source Subtype field.';
                     ApplicationArea = All;
@@ -47,12 +47,12 @@ page 5407681 "BET FN Scan Check List"
                     Importance = Promoted;
                     Visible = false;
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     Tooltip = 'Specifies the value of the Source No. field.';
                     ApplicationArea = All;
                 }
-                field("Source Batch Name"; "Source Batch Name")
+                field("Source Batch Name"; Rec."Source Batch Name")
                 {
                     Tooltip = 'Specifies the value of the Source Batch Name field.';
                     ApplicationArea = All;
@@ -90,42 +90,42 @@ page 5407681 "BET FN Scan Check List"
                     Importance = Promoted;
                     Visible = InfoField4Vis_G;
                 }
-                field("Document Location Code"; "Document Location Code")
+                field("Document Location Code"; Rec."Document Location Code")
                 {
                     Tooltip = 'Specifies the value of the Document Location Code field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field("New Document Location Code"; "New Document Location Code")
+                field("New Document Location Code"; Rec."New Document Location Code")
                 {
                     Tooltip = 'Specifies the value of the New Document Location Code field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     Tooltip = 'Specifies the value of the Creation Date field.';
                     ApplicationArea = All;
                 }
-                field("Creation User"; "Creation User")
+                field("Creation User"; Rec."Creation User")
                 {
                     Tooltip = 'Specifies the value of the Creation User field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field("Scan Finished"; "Scan Finished")
+                field("Scan Finished"; Rec."Scan Finished")
                 {
                     Tooltip = 'Specifies the value of the Scan Finished field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field("Scan Finished Date"; "Scan Finished Date")
+                field("Scan Finished Date"; Rec."Scan Finished Date")
                 {
                     Tooltip = 'Specifies the value of the Finished Date field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field("Scan Finished User"; "Scan Finished User")
+                field("Scan Finished User"; Rec."Scan Finished User")
                 {
                     Tooltip = 'Specifies the value of the Finished User field.';
                     ApplicationArea = All;
@@ -149,7 +149,7 @@ page 5407681 "BET FN Scan Check List"
         SourceTableText_L: Text;
         SourceTable_L: Integer;
     begin
-        SetVisibilityAndCaption;
+        SetVisibilityAndCaption();
     end;
 
     var
@@ -175,14 +175,14 @@ page 5407681 "BET FN Scan Check List"
         if ScanCheckSourceTable_LT.Get(ScanCheckHeader_PT."Source Type") then begin
             if (ScanCheckSourceTable_LT."Info Field No. 1" <> 0) then begin
                 RecordRef_LRR.Open(ScanCheckHeader_PT."Source Type");
-                RecordRef_LRR.FindFirst;
+                RecordRef_LRR.FindFirst();
                 KeyRef_LKR := RecordRef_LRR.KeyIndex(1);
                 case KeyRef_LKR.FieldCount of
                     1:
                         begin
                             FieldRef_LFR := KeyRef_LKR.FieldIndex(1);
                             FieldRef_LFR.SetRange(ScanCheckHeader_PT."Source No.");
-                            if RecordRef_LRR.FindFirst then
+                            if RecordRef_LRR.FindFirst() then
                                 RecFound_L := true;
                         end;
                     2:
@@ -191,7 +191,7 @@ page 5407681 "BET FN Scan Check List"
                             FieldRef_LFR.SetRange(ScanCheckHeader_PT."Source Subtype");
                             FieldRef_LFR := KeyRef_LKR.FieldIndex(2);
                             FieldRef_LFR.SetRange(ScanCheckHeader_PT."Source No.");
-                            if RecordRef_LRR.FindFirst then
+                            if RecordRef_LRR.FindFirst() then
                                 RecFound_L := true;
                         end;
                 end;
@@ -223,13 +223,13 @@ page 5407681 "BET FN Scan Check List"
         RecordRef_LRR: RecordRef;
         SourceTable_L: Integer;
     begin
-        if GetFilter("Source Type") <> '' then
-            Evaluate(SourceTable_L, GetFilter("Source Type"))
+        if Rec.GetFilter("Source Type") <> '' then
+            Evaluate(SourceTable_L, Rec.GetFilter("Source Type"))
         else begin
-            FilterGroup(2);
-            if GetFilter("Source Type") <> '' then
-                Evaluate(SourceTable_L, GetFilter("Source Type"));
-            FilterGroup(0);
+            Rec.FilterGroup(2);
+            if Rec.GetFilter("Source Type") <> '' then
+                Evaluate(SourceTable_L, Rec.GetFilter("Source Type"));
+            Rec.FilterGroup(0);
         end;
 
         if SourceTable_L <> 0 then begin

@@ -17,77 +17,77 @@ page 5407857 "BET FN Freight Doc Subp Arch"
         {
             repeater(Group)
             {
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subtype.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Source Type Name"; "Source Type Name")
+                field("Source Type Name"; Rec."Source Type Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type Name.';
                 }
-                field(Weight; Weight)
+                field(Weight; Rec.Weight)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weight.';
                 }
-                field("Destination No."; "Destination No.")
+                field("Destination No."; Rec."Destination No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Destination No.';
                 }
-                field("Destination Name"; "Destination Name")
+                field("Destination Name"; Rec."Destination Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Destination Name.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                 }
-                field("Logistic Document"; "Logistic Document")
+                field("Logistic Document"; Rec."Logistic Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Logistic Document No.';
                 }
-                field("Logistic Document posted"; "Logistic Document posted")
+                field("Logistic Document posted"; Rec."Logistic Document posted")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Logistic Document is posted.';
                 }
-                field("Posted Logistic Document"; "Posted Logistic Document")
+                field("Posted Logistic Document"; Rec."Posted Logistic Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posted Logistic Document No.';
                 }
-                field("Error by Posting"; "Error by Posting")
+                field("Error by Posting"; Rec."Error by Posting")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies "Error by Posting".';
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';

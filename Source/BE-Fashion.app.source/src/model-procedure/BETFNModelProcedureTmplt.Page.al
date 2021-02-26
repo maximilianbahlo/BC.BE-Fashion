@@ -17,17 +17,17 @@ page 5138683 "BET FN Model Procedure Tmplt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Process Chain Type"; "Process Chain Type")
+                field("Process Chain Type"; Rec."Process Chain Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Process Chain Type.';

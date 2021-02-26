@@ -35,7 +35,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                             else
                                 DocumentNoFilter_G := DocumentNoFilter_G + '|' + SalesHeader_LT."No.";
 
-                        SetFilter("Document No. Filter", DocumentNoFilter_G);
+                        Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -117,7 +117,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                             else
                                 OrderSeasonFilter_G := OrderSeasonFilter_G + '|' + Season_LT.Code;
 
-                        SetFilter("Order Season Filter", OrderSeasonFilter_G);
+                        Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -142,7 +142,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                             else
                                 AgentNoFilter_G := AgentNoFilter_G + '|' + Agent_LT.Code;
 
-                        SetFilter("Agent No. Filter", AgentNoFilter_G);
+                        Rec.SetFilter("Agent No. Filter", AgentNoFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -168,7 +168,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                             else
                                 OrderTypeFilter_G := OrderTypeFilter_G + '|' + OrderType_LT.Code;
 
-                        SetFilter("Order Type (variable) Filter", OrderTypeFilter_G);
+                        Rec.SetFilter("Order Type (variable) Filter", OrderTypeFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -213,7 +213,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
 
     trigger OnAfterGetRecord()
     begin
-        SelltoCustomerNoFilter_G := GetFilter("Sell-to Customer No. Filter");  // BEDAV USC
+        SelltoCustomerNoFilter_G := Rec.GetFilter("Sell-to Customer No. Filter");  // BEDAV USC
     end;
 
     var
@@ -227,37 +227,37 @@ page 5232547 "BET FN Sales Ords Shp Stats"
 
     local procedure DocumentNoFilterGOnAfterValida()
     begin
-        SetFilter("Document No. Filter", DocumentNoFilter_G);
+        Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
     end;
 
     local procedure SelltoCustomerNoFilterGOnAfter()
     begin
-        SetFilter("Sell-to Customer No. Filter", SelltoCustomerNoFilter_G);
+        Rec.SetFilter("Sell-to Customer No. Filter", SelltoCustomerNoFilter_G);
     end;
 
     local procedure BilltoCustomerNoFilterGOnAfter()
     begin
-        SetFilter("Bill-to Customer No. Filter", BilltoCustomerNoFilter_G);
+        Rec.SetFilter("Bill-to Customer No. Filter", BilltoCustomerNoFilter_G);
     end;
 
     local procedure ShipmentDateFilterGOnAfterVali()
     begin
-        SetFilter("Shipment Date Filter", ShipmentDateFilter_G);
+        Rec.SetFilter("Shipment Date Filter", ShipmentDateFilter_G);
     end;
 
     local procedure OrderSeasonFilterGOnAfterValid()
     begin
-        SetFilter("Order Season Filter", OrderSeasonFilter_G);
+        Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
     end;
 
     local procedure AgentNoFilterGOnAfterValidate()
     begin
-        SetFilter("Agent No. Filter", AgentNoFilter_G);
+        Rec.SetFilter("Agent No. Filter", AgentNoFilter_G);
     end;
 
     local procedure OrderTypeFilterGOnAfterValidat()
     begin
-        SetFilter("Order Type (variable) Filter", OrderTypeFilter_G);
+        Rec.SetFilter("Order Type (variable) Filter", OrderTypeFilter_G);
     end;
 }
 

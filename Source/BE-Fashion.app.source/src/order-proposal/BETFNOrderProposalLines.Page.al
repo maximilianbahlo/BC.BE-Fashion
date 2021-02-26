@@ -22,129 +22,129 @@ page 5232711 "BET FN Order Proposal Lines"
         {
             repeater(Group)
             {
-                field("Order Proposal No."; "Order Proposal No.")
+                field("Order Proposal No."; Rec."Order Proposal No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Proposal No.';
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Inventory Quantity"; "Inventory Quantity")
+                field("Inventory Quantity"; Rec."Inventory Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Quantity.';
                 }
-                field("Outs. Qty. Sales Order (Base)"; "Outs. Qty. Sales Order (Base)")
+                field("Outs. Qty. Sales Order (Base)"; Rec."Outs. Qty. Sales Order (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity in Sales Orders (Base).';
                 }
-                field("Outs. Qty. Purch. Order (Base)"; "Outs. Qty. Purch. Order (Base)")
+                field("Outs. Qty. Purch. Order (Base)"; Rec."Outs. Qty. Purch. Order (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity in Purchase Orders (Base).';
                 }
-                field("Outs. Qty. Advice (Base)"; "Outs. Qty. Advice (Base)")
+                field("Outs. Qty. Advice (Base)"; Rec."Outs. Qty. Advice (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity in Advices (Base).';
                 }
-                field("Outs. Qty. To Provide (Base)"; "Outs. Qty. To Provide (Base)")
+                field("Outs. Qty. To Provide (Base)"; Rec."Outs. Qty. To Provide (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity To Provide (Base).';
                 }
-                field("Balance (Base)"; "Balance (Base)")
+                field("Balance (Base)"; Rec."Balance (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Balance (Base).';
                 }
-                field("Replenishment Qty."; "Replenishment Qty.")
+                field("Replenishment Qty."; Rec."Replenishment Qty.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Replenishment Quantity.';
                 }
-                field("Create Replenishment"; "Create Replenishment")
+                field("Create Replenishment"; Rec."Create Replenishment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a Replenishment will be created.';
                 }
-                field("Replenishment Created"; "Replenishment Created")
+                field("Replenishment Created"; Rec."Replenishment Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a Replenishment is Created.';
                 }
-                field("Replenishment No."; "Replenishment No.")
+                field("Replenishment No."; Rec."Replenishment No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Replenishment No.';

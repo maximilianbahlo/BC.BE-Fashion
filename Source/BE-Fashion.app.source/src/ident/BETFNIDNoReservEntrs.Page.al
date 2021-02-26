@@ -9,7 +9,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Reservation Entries';
-    DataCaptionExpression = TextCaption();
+    DataCaptionExpression = Rec.TextCaption();
     InsertAllowed = false;
     PageType = List;
     SourceTable = "Reservation Entry";
@@ -21,77 +21,77 @@ page 5079283 "BET FN ID No Reserv Entrs"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Reservation Status"; "Reservation Status")
+                field("Reservation Status"; Rec."Reservation Status")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reservation Status.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Editable = false;
                 }
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Editable = false;
                 }
-                field("Serial No."; "Serial No.")
+                field("Serial No."; Rec."Serial No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Serial No.';
                     Editable = false;
                 }
-                field("Lot No."; "Lot No.")
+                field("Lot No."; Rec."Lot No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot No.';
                     Editable = false;
                 }
-                field("Expected Receipt Date"; "Expected Receipt Date")
+                field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Quantity (Base)"; "Quantity (Base)")
+                field("Quantity (Base)"; Rec."Quantity (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity (Base).';
@@ -99,64 +99,64 @@ page 5079283 "BET FN ID No Reserv Entrs"
 
                     trigger OnValidate()
                     begin
-                        ReservEngineMgt_GC.ModifyReservEntry(xRec, "Quantity (Base)", Description, false);
+                        ReservEngineMgt_GC.ModifyReservEntry(xRec, Rec."Quantity (Base)", Rec.Description, false);
                         QuantityBaseOnAfterValidate();
                     end;
                 }
-                field(Printed; "BET FN Printed")
+                field(Printed; Rec."BET FN Printed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the entry was printed.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Visible = false;
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subtype.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Source ID"; "Source ID")
+                field("Source ID"; Rec."Source ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source ID.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Source Batch Name"; "Source Batch Name")
+                field("Source Batch Name"; Rec."Source Batch Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Batch Name.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Source Ref. No."; "Source Ref. No.")
+                field("Source Ref. No."; Rec."Source Ref. No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Ref. No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
@@ -202,7 +202,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
     var
         ReservEntry_LT: Record "Reservation Entry";
     begin
-        ReservEntry_LT.Get("Entry No.", false);
+        ReservEntry_LT.Get(Rec."Entry No.", false);
         LookupReserved(ReservEntry_LT);
     end;
 
@@ -211,7 +211,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
     var
         ReservEntry_LT: Record "Reservation Entry";
     begin
-        ReservEntry_LT.Get("Entry No.", true);
+        ReservEntry_LT.Get(Rec."Entry No.", true);
         LookupReserved(ReservEntry_LT);
     end;
 

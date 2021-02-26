@@ -27,131 +27,131 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
                     Tooltip = 'Specifies the Source Table Name.';
                     Caption = 'Source Table Name';
                 }
-                field("Source Field 1"; "Source Field 1")
+                field("Source Field 1"; Rec."Source Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                 }
-                field("Source Field 2"; "Source Field 2")
+                field("Source Field 2"; Rec."Source Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                 }
-                field("Source Field 3"; "Source Field 3")
+                field("Source Field 3"; Rec."Source Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                 }
-                field("Source Field 4"; "Source Field 4")
+                field("Source Field 4"; Rec."Source Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                 }
-                field("Language Code"; "Language Code")
+                field("Language Code"; Rec."Language Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Language Code.';
                 }
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("Ending Date"; "Ending Date")
+                field("Ending Date"; Rec."Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("All Language Codes"; "All Language Codes")
+                field("All Language Codes"; Rec."All Language Codes")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the All Language Codes.';
                 }
-                field("Manually Text"; "Manually Text")
+                field("Manually Text"; Rec."Manually Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Manually Text.';
                 }
-                field("Sales Quote"; "Sales Quote")
+                field("Sales Quote"; Rec."Sales Quote")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Quote.';
                 }
-                field("Sales Invoice"; "Sales Invoice")
+                field("Sales Invoice"; Rec."Sales Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Invoice.';
                 }
-                field("Sales Order"; "Sales Order")
+                field("Sales Order"; Rec."Sales Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Order.';
                 }
-                field("Sales Credit Memo"; "Sales Credit Memo")
+                field("Sales Credit Memo"; Rec."Sales Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Credit Memo.';
                 }
-                field("Sales Blanket Order"; "Sales Blanket Order")
+                field("Sales Blanket Order"; Rec."Sales Blanket Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Blanket Order.';
                 }
-                field("Sales Return Order"; "Sales Return Order")
+                field("Sales Return Order"; Rec."Sales Return Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Return Order.';
                 }
-                field("Prepmt. Sales Invoice"; "Prepmt. Sales Invoice")
+                field("Prepmt. Sales Invoice"; Rec."Prepmt. Sales Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepmt. Sales Invoice.';
                 }
-                field("Prepmt. Sales Credit Memo"; "Prepmt. Sales Credit Memo")
+                field("Prepmt. Sales Credit Memo"; Rec."Prepmt. Sales Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepmt. Sales Credit Memo.';
                 }
-                field("Purchase Quote"; "Purchase Quote")
+                field("Purchase Quote"; Rec."Purchase Quote")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Quote.';
                 }
-                field("Purchase Invoice"; "Purchase Invoice")
+                field("Purchase Invoice"; Rec."Purchase Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Invoice.';
                 }
-                field("Purchase Order"; "Purchase Order")
+                field("Purchase Order"; Rec."Purchase Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Order.';
                 }
-                field("Purchase Credit Memo"; "Purchase Credit Memo")
+                field("Purchase Credit Memo"; Rec."Purchase Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Credit Memo.';
                 }
-                field("Purchase Blanket Order"; "Purchase Blanket Order")
+                field("Purchase Blanket Order"; Rec."Purchase Blanket Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Blanket Order.';
                 }
-                field("Purchase Return Order"; "Purchase Return Order")
+                field("Purchase Return Order"; Rec."Purchase Return Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Return Order.';
                 }
-                field("Prepmt. Purchase Invoice"; "Prepmt. Purchase Invoice")
+                field("Prepmt. Purchase Invoice"; Rec."Prepmt. Purchase Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepmt. Purchase Invoice.';
                 }
-                field("Prepmt. Purchase Credit Memo"; "Prepmt. Purchase Credit Memo")
+                field("Prepmt. Purchase Credit Memo"; Rec."Prepmt. Purchase Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepmt. Purchase Credit Memo.';
@@ -186,10 +186,10 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
     var
         Object_LT: Record "Object";
     begin
-        if "Source Table" <> 0 then begin
+        if Rec."Source Table" <> 0 then begin
             Object_LT.Reset();
             Object_LT.SetRange(Type, Object_LT.Type::Table);
-            Object_LT.SetRange(ID, "Source Table");
+            Object_LT.SetRange(ID, Rec."Source Table");
             if Object_LT.FindFirst() then begin
                 Object_LT.CalcFields(Caption);
                 SourceTableCaption_G := Object_LT.Caption;
@@ -210,13 +210,13 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
         for i := 1 to ArrayLen(Caption_G) do
             case i of
                 1:
-                    Caption_G[i] := "Source Field 1 Caption";
+                    Caption_G[i] := Rec."Source Field 1 Caption";
                 2:
-                    Caption_G[i] := "Source Field 2 Caption";
+                    Caption_G[i] := Rec."Source Field 2 Caption";
                 3:
-                    Caption_G[i] := "Source Field 3 Caption";
+                    Caption_G[i] := Rec."Source Field 3 Caption";
                 4:
-                    Caption_G[i] := "Source Field 4 Caption";
+                    Caption_G[i] := Rec."Source Field 4 Caption";
                 else
                     Caption_G[i] := '';
             end;

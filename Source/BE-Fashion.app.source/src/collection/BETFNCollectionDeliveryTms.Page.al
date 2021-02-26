@@ -19,22 +19,22 @@ page 5138730 "BET FN Collection Delivery Tms"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("First Delivery Date"; "First Delivery Date")
+                field("First Delivery Date"; Rec."First Delivery Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the First Delivery Date.';
                 }
-                field("Last Delivery Date"; "Last Delivery Date")
+                field("Last Delivery Date"; Rec."Last Delivery Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Delivery Date.';
                 }
-                field("Order Date"; "Order Date")
+                field("Order Date"; Rec."Order Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Date.';
                 }
-                field(Blocked; Blocked)
+                field(Blocked; Rec.Blocked)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Delivery Term is blocked.';

@@ -19,7 +19,7 @@ page 5079224 "BET FN EAN Remaining Quantity"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
@@ -30,27 +30,27 @@ page 5079224 "BET FN EAN Remaining Quantity"
                     Tooltip = 'Specifies the Location Description';
                     Caption = 'Location Description';
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Remaining Quantity"; "Remaining Quantity")
+                field("Remaining Quantity"; Rec."Remaining Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Remaining Quantity.';
                 }
-                field("Gross Sales Price (LCY)"; "BET FN Gross Sales Price LCY")
+                field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Sales Price (LCY).';
@@ -78,7 +78,7 @@ page 5079224 "BET FN EAN Remaining Quantity"
 
     trigger OnAfterGetRecord()
     begin
-        if Location_GT.Get("Location Code") then
+        if Location_GT.Get(Rec."Location Code") then
             LocName_G := Location_GT.Name
         else
             LocName_G := '';

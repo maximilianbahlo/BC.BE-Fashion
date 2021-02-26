@@ -24,72 +24,72 @@ page 5079452 "BET FN IN PRICAT List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field("Record Key"; "Record Key")
+                field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key.';
                 }
-                field("Message Name"; "Message Name")
+                field("Message Name"; Rec."Message Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Name.';
                 }
-                field("ID Receiver"; "ID Receiver")
+                field("ID Receiver"; Rec."ID Receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver ID.';
                 }
-                field("Receiver Name"; "Receiver Name")
+                field("Receiver Name"; Rec."Receiver Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver Name.';
                 }
-                field("ID Sender"; "ID Sender")
+                field("ID Sender"; Rec."ID Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender ID.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("GLN Participant Name"; "GLN Participant Name")
+                field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Participant Name.';
@@ -133,7 +133,7 @@ page 5079452 "BET FN IN PRICAT List"
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                    if Confirm(CreateConversionsQst, false, INPRICATHeader_LT.Count(), "No.") then
+                    if Confirm(CreateConversionsQst, false, INPRICATHeader_LT.Count(), Rec."No.") then
                         INPRICATMgt_LC.BatchCheckInPricat(INPRICATHeader_LT);
                 end;
             }
@@ -155,7 +155,7 @@ page 5079452 "BET FN IN PRICAT List"
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                    if Confirm(ProcessInPricatDocQst, false, INPRICATHeader_LT.Count(), "No.") then
+                    if Confirm(ProcessInPricatDocQst, false, INPRICATHeader_LT.Count(), Rec."No.") then
                         INPRICATMgt_LC.ProcessBatchInPricat(INPRICATHeader_LT, false, false);
                 end;
             }

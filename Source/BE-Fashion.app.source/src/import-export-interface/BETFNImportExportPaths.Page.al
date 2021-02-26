@@ -18,27 +18,27 @@ page 5407539 "BET FN Import Export Paths"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Productive Path"; "Productive Path")
+                field("Productive Path"; Rec."Productive Path")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Productive Path.';
                 }
-                field("Test Path"; "Test Path")
+                field("Test Path"; Rec."Test Path")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Test Path.';
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';

@@ -626,6 +626,11 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             DataClassification = CustomerContent;
             Caption = 'DHL Shipping Label File Type';
         }
+        field(592; "DHL Shpg Skip Addr. Validation"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'DHL Shipping Skip Address Validation';
+        }
         #endregion
         #region PCH
         field(600; "PCH Archive Request"; Code[20])

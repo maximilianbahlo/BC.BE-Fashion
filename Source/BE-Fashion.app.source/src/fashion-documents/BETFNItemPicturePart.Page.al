@@ -19,7 +19,7 @@ page 5232583 "BET FN Item Picture Part"
     {
         area(content)
         {
-            field(Picture; Picture)
+            field(Picture; Rec.Picture)
             {
                 ApplicationArea = All;
                 ShowCaption = false;
@@ -123,7 +123,7 @@ page 5232583 "BET FN Item Picture Part"
         // Get no. of pictures for current item
         FashionDocument_LT.Reset();
         FashionDocument_LT.SetRange("Source Table", Database::Item);
-        FashionDocument_LT.SetRange("Source Field 1", "No.");
+        FashionDocument_LT.SetRange("Source Field 1", Rec."No.");
         FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
         exit(StrSubstNo(NoOfPicturesTextLbl, FashionDocument_LT.Count()));
     end;
@@ -162,11 +162,11 @@ page 5232583 "BET FN Item Picture Part"
         if IsHandled_L then
             exit;
 
-        FilterGroup(2);
+        Rec.FilterGroup(2);
         FashionDocument_LT.Reset();
         FashionDocument_LT.SetCurrentKey("Output Sequence");
         FashionDocument_LT.SetRange("Source Table", Database::"BET FN Colours Assigned");
-        FashionDocument_LT.SetRange("Source Field 1", "No.");
+        FashionDocument_LT.SetRange("Source Field 1", Rec."No.");
         FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
         FashionDocumentsPictures_LP.SetTableView(FashionDocument_LT);
         FashionDocumentsPictures_LP.SetShowColour(true);
@@ -185,11 +185,11 @@ page 5232583 "BET FN Item Picture Part"
         if IsHandled_L then
             exit;
 
-        FilterGroup(2);
+        Rec.FilterGroup(2);
         FashionDocument_LT.Reset();
         FashionDocument_LT.SetCurrentKey("Output Sequence");
         FashionDocument_LT.SetRange("Source Table", Database::Item);
-        FashionDocument_LT.SetRange("Source Field 1", "No.");
+        FashionDocument_LT.SetRange("Source Field 1", Rec."No.");
         FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
         FashionDocumentsPictures_LP.SetTableView(FashionDocument_LT);
         FashionDocumentsPictures_LP.SetShowColour(false);

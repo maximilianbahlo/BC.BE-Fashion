@@ -309,7 +309,7 @@ codeunit 92000 "BET FN Library - Sales"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt FN";
+        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
@@ -317,15 +317,17 @@ codeunit 92000 "BET FN Library - Sales"
             WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
         WarehouseShipmentLine.FindFirst();
 
-        // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
-        LibraryInventory.CreateShippingAgent(ShippingAgent);
+        // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung        
         WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
-        WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
-        WarehouseShipmentHeader.Modify();
+        if WarehouseShipmentHeader."Shipping Agent Code" = '' then begin
+            LibraryInventory.CreateShippingAgent(ShippingAgent);
+            WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
+            WarehouseShipmentHeader.Modify();
+        end;
 
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        WhsePostShipmentFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostShipmentFN.BETFNSetCreateInvoice(CreateInvoice_P);
         WhsePostShipmentFN.RUN(WarehouseShipmentLine);  // FN Buchungsfunktion
     end;
 

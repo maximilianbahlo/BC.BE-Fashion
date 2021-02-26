@@ -8,7 +8,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     {
         addafter("In-Transit Code")
         {
-            field("Return Reason Code"; "BET FN Return Reason Code")
+            field("Return Reason Code"; Rec."BET FN Return Reason Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Return Reason Code.';
@@ -17,13 +17,13 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
 
         addafter(Status)
         {
-            field("Source Type"; "BET FN Source Type")
+            field("Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Type.';
                 Editable = false;
             }
-            field("Source No."; "BET FN Source No")
+            field("Source No."; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source No.';
@@ -46,7 +46,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
                             ItemNo2_G := Item_LT."No. 2";
 
-                        Modify(true);
+                        Rec.Modify(true);
                         TransferHeaderFunctions_LC.InsertTransferLineFromItemNo2_FN(ItemNo2_G, Rec, true);
                         Clear(ItemNo2_G);
                         CurrPage.Update(false);
@@ -56,7 +56,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     var
                         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
                     begin
-                        Modify(true);
+                        Rec.Modify(true);
                         TransferHeaderFunctions_LC.InsertTransferLineFromItemNo2_FN(ItemNo2_G, Rec, true);
                         Clear(ItemNo2_G);
                         CurrPage.Update(false);
@@ -87,7 +87,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                             exit;
                         Clear(TransferLine_LT);
 
-                        Modify(true);
+                        Rec.Modify(true);
                         Barcode_L := Barcode_G;
 
                         BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_G, Rec, Cancel_G);
@@ -248,8 +248,8 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
 
     trigger OnAfterGetRecord()
     begin
-        SetRange("No.");
-        if "No." <> xRec."No." then
+        Rec.SetRange("No.");
+        if Rec."No." <> xRec."No." then
             Cancel_G := false;
     end;
 

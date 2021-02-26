@@ -17,14 +17,10 @@ controladdin "BET FN FocusHandler"
     Scripts = 'src/controladdin/global.js',
             'src/controladdin/focushandler/Script/main.js',
             'src/controladdin/focushandler/Script/interface.js';
-    // StyleSheets = 'src/controladdstyle.css';
-    // StartupScript = 'startupScript.js';
-    // RecreateScript = 'recreateScript.js';
-    // RefreshScript = 'refreshScript.js';
 
     /// <summary>
     /// Sets the focus on a specific element.
     /// </summary>
     /// <param name="ElementId">The id or the caption of the element to focus on.</param>
-    procedure Focus(ElementId: Text)
+    procedure Focus(ElementIdOrCaption: Text)
 }

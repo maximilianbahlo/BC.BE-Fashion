@@ -23,37 +23,37 @@ page 5407833 "BET FN Component Providing Lt"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Vendor Component Location Code"; "Vendor Component Location Code")
+                field("Vendor Component Location Code"; Rec."Vendor Component Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Component Location Code.';
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                 }
-                field("Providing Registered"; "Providing Registered")
+                field("Providing Registered"; Rec."Providing Registered")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the providing is registered.';

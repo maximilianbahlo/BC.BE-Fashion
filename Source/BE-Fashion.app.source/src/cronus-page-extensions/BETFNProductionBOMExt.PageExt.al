@@ -8,12 +8,12 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
     {
         addafter("No.")
         {
-            field("Model No."; "BET FN Model No")
+            field("Model No."; Rec."BET FN Model No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Model No.';
             }
-            field("Model No. 2"; "BET FN Model No 2")
+            field("Model No. 2"; Rec."BET FN Model No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Model No. 2.';
@@ -22,12 +22,12 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
 
         addafter("Unit of Measure Code")
         {
-            field("Vendor No."; "BET FN Vendor No")
+            field("Vendor No."; Rec."BET FN Vendor No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor No.';
             }
-            field(Season; "BET FN Season")
+            field(Season; Rec."BET FN Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Season.';

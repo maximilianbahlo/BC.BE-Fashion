@@ -25,23 +25,23 @@ page 5079493 "BET FN IN DESADV"
                 group(Control5079207)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                     }
-                    field("Has Error"; "Has Error")
+                    field("Has Error"; Rec."Has Error")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if document has an error.';
                         Editable = false;
                     }
-                    field("Error Text"; "Error Text")
+                    field("Error Text"; Rec."Error Text")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Error Text.';
@@ -50,27 +50,27 @@ page 5079493 "BET FN IN DESADV"
                 group(Control5079209)
                 {
                     ShowCaption = false;
-                    field("Document created"; "Document created")
+                    field("Document created"; Rec."Document created")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Document has been created.';
                     }
-                    field("Document Creation Date"; "Document Creation Date")
+                    field("Document Creation Date"; Rec."Document Creation Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Document Creation Date.';
                     }
-                    field("Document Creation Time"; "Document Creation Time")
+                    field("Document Creation Time"; Rec."Document Creation Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Document Creation Time.';
                     }
-                    field("Document No."; "Document No.")
+                    field("Document No."; Rec."Document No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Document No.';
                     }
-                    field("Posted Document No."; "Posted Document No.")
+                    field("Posted Document No."; Rec."Posted Document No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Posted Document No.';
@@ -79,29 +79,29 @@ page 5079493 "BET FN IN DESADV"
                 group(Control5079208)
                 {
                     ShowCaption = false;
-                    field("Record Key"; "Record Key")
+                    field("Record Key"; Rec."Record Key")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Record Key.';
                         Editable = false;
                     }
-                    field("Message Name"; "Message Name")
+                    field("Message Name"; Rec."Message Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Message Name.';
                         Editable = false;
                     }
-                    field("ID Receiver"; "ID Receiver")
+                    field("ID Receiver"; Rec."ID Receiver")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Receiver ID.';
                     }
-                    field("Receiver Name"; "Receiver Name")
+                    field("Receiver Name"; Rec."Receiver Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Receiver Name.';
                     }
-                    field("ID Sender"; "ID Sender")
+                    field("ID Sender"; Rec."ID Sender")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Sender ID.';
@@ -116,38 +116,38 @@ page 5079493 "BET FN IN DESADV"
             group("Internal Fields")
             {
                 Caption = 'Internal Fields';
-                field("EDI Partner Code"; "EDI Partner Code")
+                field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                 }
-                field("EDI Partner Description"; "EDI Partner Description")
+                field("EDI Partner Description"; Rec."EDI Partner Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Description.';
                 }
-                field("GLN Vendor (internal)"; "GLN Vendor (internal)")
+                field("GLN Vendor (internal)"; Rec."GLN Vendor (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Vendor (internal).';
                 }
-                field("GLN Participant Name"; "GLN Participant Name")
+                field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Participant Name.';
                 }
-                field("Delivery Receipt No. (int.)"; "Delivery Receipt No. (int.)")
+                field("Delivery Receipt No. (int.)"; Rec."Delivery Receipt No. (int.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Delivery Receipt No. (internal).';
                 }
-                field("Delivery Receipt Date (int.)"; "Delivery Receipt Date (int.)")
+                field("Delivery Receipt Date (int.)"; Rec."Delivery Receipt Date (int.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Delivery Receipt Date (internal).';
                 }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.")
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from Vendor No.';
@@ -162,25 +162,25 @@ page 5079493 "BET FN IN DESADV"
             {
                 Caption = 'Datei Informationen';
                 Editable = false;
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                     Editable = false;
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                     Editable = false;
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                     Editable = false;
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
@@ -265,7 +265,7 @@ page 5079493 "BET FN IN DESADV"
                         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                         CreateConversionQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
-                        if Confirm(CreateConversionQst, false, TableCaption(), "No.") then
+                        if Confirm(CreateConversionQst, false, Rec.TableCaption(), Rec."No.") then
                             INDESADVMgt_LC.CheckINDESADV(Rec);
                     end;
                 }
@@ -285,7 +285,7 @@ page 5079493 "BET FN IN DESADV"
                         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                         ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
                     begin
-                        if Confirm(ProcesQst, false, TableCaption(), "No.") then
+                        if Confirm(ProcesQst, false, Rec.TableCaption(), Rec."No.") then
                             INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
                     end;
                 }
@@ -327,7 +327,7 @@ page 5079493 "BET FN IN DESADV"
                     begin
                         WarehouseReceiptHeader_LT.Reset();
                         WarehouseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header"); //Statt: SETRANGE("Created from IN DESADV",TRUE); // BEDAV BL 27.05.2016
-                        WarehouseReceiptHeader_LT.SetRange("BET FN Source No", "No."); // statt: SETRANGE("IN DESADV No.","No."); //BEDAV BL 27.05.2016
+                        WarehouseReceiptHeader_LT.SetRange("BET FN Source No", Rec."No."); // statt: SETRANGE("IN DESADV No.","No."); //BEDAV BL 27.05.2016
 
                         Clear(WarehouseReceipts_LP);
                         WarehouseReceipts_LP.SetTableView(WarehouseReceiptHeader_LT);

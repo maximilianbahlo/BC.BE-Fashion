@@ -97,7 +97,8 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
                                                        'application/soap+xml;charset=UTF-8;action="urn:' + MsgType_P + '"',
                                                        false,                 // Show Error
                                                        false,
-                                                       '') then begin      // Convert CodePage
+                                                       '',
+                                                       Enum::"BET FN Shipping Agent"::"DHL Intraship") then begin      // Convert CodePage
                     if ResponseText_L.Length() = 0 then
                         Error(NoResponseErr, MsgType_P);
                     ResponseFileName_L := SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P, ResponseText_L, MsgType_P);
@@ -582,14 +583,9 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
     begin
         xPath_L := '//shipmentNumber[text()=''' + TempSalLine_GTT."Request - Shipment Number" + ''']/following::Labelurl[1]';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
-            TempSalLine_GTT."Label Url" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 250);
+            TempSalLine_GTT."Label Url" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 250);
             TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."DHL Intraship Label File Type");
             //  SalMgt_LC.DownloadFile(TempSalLine_GTT."Label Url",TempSalLine_GTT."Label Path");
-            if TempSalHeader_GTT."Print Label" then
-                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
-                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                    SalSetup_PT."DHL Intraship Label File Type",
-                                    SalSetup_PT."Interface Type"::"DHL Intraship", false);
         end else
             Message(NodeNotFoundErr, 'Labelurl');
         TempSalLine_GTT.Modify();
@@ -610,7 +606,7 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
 
         xPath_L := '//SequenceNumber[text()=' + Format(TempSalLine_GTT."Line No.") + ']/following-sibling::ShipmentNumber/shipmentNumber';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-            TempSalLine_GTT."Response - Shipment Number" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30)
+            TempSalLine_GTT."Response - Shipment Number" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'shipmentNumber');
             exit(ErrorMsg_P = '');
@@ -625,10 +621,10 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
                     if Loop2_L > 1 then begin
                         TempSalLine_LTT.Copy(TempSalLine_GTT, true);
                         TempSalLine_LTT.Next(Loop2_L);
-                        TempSalLine_LTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30);
+                        TempSalLine_LTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30);
                         TempSalLine_LTT.Modify();
                     end else
-                        TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30);
+                        TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30);
                 end;
             end else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'licensePlate');
@@ -636,7 +632,7 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
             end;
         end else
             if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30)
+                TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30)
             else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'licensePlate');
                 exit(ErrorMsg_P = '');
@@ -644,15 +640,9 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
 
         xPath_L := '//SequenceNumber[text()=' + Format(TempSalLine_GTT."Line No.") + ']/following-sibling::Labelurl';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
-            TempSalLine_GTT."Label Url" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 250);
+            TempSalLine_GTT."Label Url" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 250);
             TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."DHL Intraship Label File Type");
             //  SalMgt_LC.DownloadFile(TempSalLine_GTT."Label Url",TempSalLine_GTT."Label Path");
-
-            if TempSalHeader_GTT."Print Label" then
-                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
-                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                    SalSetup_PT."DHL Intraship Label File Type",
-                                    SalSetup_PT."Interface Type"::"DHL Intraship", false);
 
         end else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'Labelurl');
@@ -705,12 +695,6 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
     local procedure GetFileExt(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"): Text
     begin
         exit('xml');
-        /*
-        CASE "DHL File Extension" OF
-         "DHL File Extension"::XML : exit('xml');
-         "DHL File Extension"::TXT : exit('txt');
-        end;
-        */
     end;
 
     local procedure GetDate(Date_P: Date): Text[250]

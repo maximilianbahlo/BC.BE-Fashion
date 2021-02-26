@@ -20,7 +20,7 @@ page 5232607 "BET FN Store Manager Activs"
             cuegroup(Items)
             {
                 Caption = 'Items';
-                field(Campaigns; Campaigns)
+                field(Campaigns; Rec.Campaigns)
                 {
                     Tooltip = 'Specifies the value of the Campaigns field.';
                     ApplicationArea = All;
@@ -30,7 +30,7 @@ page 5232607 "BET FN Store Manager Activs"
             cuegroup(Salesperson)
             {
                 Caption = 'Salesperson';
-                field(Control5079202; Salesperson)
+                field(Control5079202; Rec.Salesperson)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Salespersons/Purchasers.';
@@ -84,10 +84,10 @@ page 5232607 "BET FN Store Manager Activs"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }

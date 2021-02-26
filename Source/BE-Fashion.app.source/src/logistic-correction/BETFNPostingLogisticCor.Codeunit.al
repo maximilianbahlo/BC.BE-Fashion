@@ -19,7 +19,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         PostedLogCorrectionHeader_LT: Record "BET FN Posted Logistic Cor Hdr";
         UserSetup_LT: Record "User Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
+        ItemJnlPostBatch: Codeunit "Item Jnl.-Post Batch";
         PostingNo_L: Code[20];
         PostingNoSeries_L: Code[10];
         PostLbl: Label 'Post:';
@@ -90,8 +90,9 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                     else
                         LogisticCorrectionHeader_PT.FieldError("Entry Type");
                 end;
-                Clear(ItemJnlPostLine_LC);
-                ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
+                Clear(ItemJnlPostBatch);
+                ItemJnlPostBatch.SetSuppressCommit(true);
+                ItemJnlPostBatch.Run(ItemJournalLine_LT);
                 CreatePostedLines(PostedLogCorrectionHeader_LT, LogisticCorrectionLine_LT); //Geb. Zeilen
                 DialogMgt_LC.UpdateDialog(0);
             until LogisticCorrectionLine_LT.Next() = 0;

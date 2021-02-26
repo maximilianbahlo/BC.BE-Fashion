@@ -19,22 +19,22 @@ page 5407860 "BET FN Branch Retail Actions"
         {
             repeater(Group)
             {
-                field("Campaign No."; "Campaign No.")
+                field("Campaign No."; Rec."Campaign No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Campaign No.';
                 }
-                field("Campaign Description"; "Campaign Description")
+                field("Campaign Description"; Rec."Campaign Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Campaign Description.';
                 }
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("Ending Date"; "Ending Date")
+                field("Ending Date"; Rec."Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';

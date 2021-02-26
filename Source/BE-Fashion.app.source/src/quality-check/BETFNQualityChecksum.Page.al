@@ -19,116 +19,116 @@ page 5232670 "BET FN Quality Checksum"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("At least one piece is blocked"; "At least one piece is blocked")
+                field("At least one piece is blocked"; Rec."At least one piece is blocked")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if at least one item is blocked.';
                     Visible = false;
                 }
-                field("Order No."; "Order No.")
+                field("Order No."; Rec."Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("Comments Exists"; "Comments Exists")
+                field("Comments Exists"; Rec."Comments Exists")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if comments exist.';
                 }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.")
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Factory No."; "Factory No.")
+                field("Factory No."; Rec."Factory No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Factory No.';
                     Visible = false;
                 }
-                field("Factory Name"; "Factory Name")
+                field("Factory Name"; Rec."Factory Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Factory Name.';
                     Visible = false;
                 }
-                field("Total Qty. Received"; "Total Qty. Received")
+                field("Total Qty. Received"; Rec."Total Qty. Received")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Qty. Received.';
                 }
-                field("Quality Check Qty."; "Quality Check Qty.")
+                field("Quality Check Qty."; Rec."Quality Check Qty.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Qty.';
                 }
-                field("First Shipment Date"; "First Shipment Date")
+                field("First Shipment Date"; Rec."First Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the First Shipment Date.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Withdrawal exists"; "Withdrawal exists")
+                field("Withdrawal exists"; Rec."Withdrawal exists")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Withdrawal exists.';
                     Visible = false;
                 }
-                field("QM Location Code"; "QM Location Code")
+                field("QM Location Code"; Rec."QM Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the QM Location Code.';
                 }
-                field("Target Location"; "Target Location")
+                field("Target Location"; Rec."Target Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Target Location.';
                 }
-                field("QM Released (Yes/No)"; "QM Released (Yes/No)")
+                field("QM Released (Yes/No)"; Rec."QM Released (Yes/No)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if QM Released (Yes/No).';
                 }
-                field("Transfer Order QM Qty. Created"; "Transfer Order QM Qty. Created")
+                field("Transfer Order QM Qty. Created"; Rec."Transfer Order QM Qty. Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Transfer Order QM Qty. Created.';
                 }
-                field(Finished; Finished)
+                field(Finished; Rec.Finished)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the process is finished.';
                 }
-                field("Quality Check Rating"; "Quality Check Rating")
+                field("Quality Check Rating"; Rec."Quality Check Rating")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Rating.';
                 }
-                field("Quality Check Rating Descr."; "Quality Check Rating Descr.")
+                field("Quality Check Rating Descr."; Rec."Quality Check Rating Descr.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Rating Description.';

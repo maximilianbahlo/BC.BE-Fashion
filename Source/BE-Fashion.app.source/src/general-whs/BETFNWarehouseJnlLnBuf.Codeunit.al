@@ -69,7 +69,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
     local procedure CreateWhseJnlLineForWhseShipment_FN(var WhseJnlLine: Record "Warehouse Journal Line"; PostedWhseShptLine: Record "Posted Whse. Shipment Line")
     var
         SourceCodeSetup: Record "Source Code Setup";
-        WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt FN";
+        BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
         // beterna SKe 13.06.2019
         // Analog" Whse.-Post Shipment" CreateWhseJnlLine()
@@ -129,9 +129,8 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
                 end;
         end;
 
-
         // analog COD5763 CreateWhseJnlLine():
-        WhsePostShipmentFN_LC.FillFNFieldsOnWarehouseJournalLine(WhseJnlLine, PostedWhseShptLine);
+        BETFNWhsePostShptFuncs.FillFNFieldsOnWarehouseJournalLine(WhseJnlLine, PostedWhseShptLine);
     end;
 
     local procedure GetItemUnitOfMeasure_FN(ItemNo: Code[20]; UOMCode: Code[10])
@@ -233,7 +232,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         Location: Record Location;
         SourceCodeSetup_LT: Record "Source Code Setup";
         ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt FN";
+        BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
         WMSMgt_LC: Codeunit "WMS Management";
     begin
         // beterna SKe 14.06.2019
@@ -300,7 +299,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         end;
 
         // analog COD5760 CreateWhseJnlLine
-        WhsePostReceiptFN_LC.FillFNFieldsOnWarehouseJournalLine(TempWhseJnlLine_GTT, PostedWhseRcptLine_PT);
+        BETFNWhsePostRcptFuncs.BETFNFillFNFieldsOnWarehouseJournalLine(TempWhseJnlLine_GTT, PostedWhseRcptLine_PT);
         OnBeforeInsertTempWhseJnlLine(TempWhseJnlLine_GTT, PostedWhseRcptLine_PT);
 
         ItemTrackingMgt_LC.GetWhseItemTrkgSetup(PostedWhseRcptLine_PT."Item No.", WhseItemTrackingSetup);
@@ -313,8 +312,8 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
 
     local procedure CheckWhseJnlLine(var TempWhseJnlLine: Record "Warehouse Journal Line" temporary)
     var
-        IsHandled: Boolean;
         WMSMgt: Codeunit "WMS Management";
+        IsHandled: Boolean;
     begin
         IsHandled := false;
         OnBeforeCheckWhseJnlLine(TempWhseJnlLine, IsHandled);

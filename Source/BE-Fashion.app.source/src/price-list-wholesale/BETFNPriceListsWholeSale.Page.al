@@ -19,27 +19,27 @@ page 5079399 "BET FN Price Lists Whole Sale"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Price List Code"; "Price List Code")
+                field("Price List Code"; Rec."Price List Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price List Code.';
                 }
-                field(Collection; Collection)
+                field(Collection; Rec.Collection)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Collection.';
                 }
-                field("Price Group"; "Price Group")
+                field("Price Group"; Rec."Price Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Price Group.';
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';

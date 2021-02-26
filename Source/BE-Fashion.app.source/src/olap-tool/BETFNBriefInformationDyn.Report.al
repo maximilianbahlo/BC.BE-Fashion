@@ -291,6 +291,7 @@ report 5407612 "BET FN Brief Information Dyn"
                         ApplicationArea = All;
                         Caption = 'From';
                         NotBlank = true;
+                        ToolTip = 'From.';
 
                         trigger OnValidate()
                         begin
@@ -302,6 +303,7 @@ report 5407612 "BET FN Brief Information Dyn"
                     {
                         ApplicationArea = All;
                         Caption = 'To';
+                        ToolTip = 'To.';
                         NotBlank = true;
 
                         trigger OnValidate()
@@ -314,6 +316,7 @@ report 5407612 "BET FN Brief Information Dyn"
                     {
                         ApplicationArea = All;
                         Caption = 'Details';
+                        ToolTip = 'Specifies the Details.';
                         OptionCaption = ',Vendor,Location,Item Category,Main Waregroup,Brand,Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -330,6 +333,7 @@ report 5407612 "BET FN Brief Information Dyn"
                     {
                         ApplicationArea = All;
                         Caption = 'Detail Filter';
+                        ToolTip = 'Specifies the Detail Filter.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
@@ -351,12 +355,14 @@ report 5407612 "BET FN Brief Information Dyn"
                     {
                         ApplicationArea = All;
                         Caption = 'Filter 1';
+                        ToolTip = 'Specifies the Filter 1.';
                         OptionCaption = '(nothing),Vendor,Location,Item Category,Main Waregroup,Brand,Season';
                     }
                     field("Filter Selection 1"; FilterSelection1_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Filter Selection 1';
+                        ToolTip = 'Specifies the Filter Selection 1.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
@@ -374,12 +380,14 @@ report 5407612 "BET FN Brief Information Dyn"
                     {
                         ApplicationArea = All;
                         Caption = 'Filter 2';
+                        ToolTip = 'Specifies the Filter 2.';
                         OptionCaption = '(nothing),Vendor,Location,Item Category,Main Waregroup,Brand,Season';
                     }
                     field("Filter Selection 2"; FilterSelection2_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Filter Selection 2';
+                        ToolTip = 'Specifies the Filter Selection 2.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
@@ -397,6 +405,7 @@ report 5407612 "BET FN Brief Information Dyn"
                     {
                         ApplicationArea = All;
                         Caption = 'Grouping';
+                        ToolTip = 'Specifies the Grouping.';
                         OptionCaption = ',Vendor,Location,Item Category,Main Waregroup,Brand,Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -413,6 +422,7 @@ report 5407612 "BET FN Brief Information Dyn"
                     {
                         ApplicationArea = All;
                         Caption = 'Grouping Filter';
+                        ToolTip = 'Specifies the Grouping Filter.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
@@ -434,16 +444,19 @@ report 5407612 "BET FN Brief Information Dyn"
                     {
                         ApplicationArea = All;
                         Caption = 'Show Quota in %';
+                        ToolTip = 'Specifies whether to show Quota in %.';
                     }
                     field("Show Previous Year"; ShowPrevYear_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Prev. Year';
+                        ToolTip = 'Specifies whether to show the previous year.';
                     }
                     field("Show Prev. Year Rate"; ShowQuotaPrevYear_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Prev. Year in %';
+                        ToolTip = 'Specifies whether to show the previous year rate.';
                     }
                 }
             }

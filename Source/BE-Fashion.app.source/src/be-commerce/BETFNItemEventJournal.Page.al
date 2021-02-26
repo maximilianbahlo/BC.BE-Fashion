@@ -22,97 +22,97 @@ page 5407562 "BET FN Item Event Journal"
         {
             repeater(Group)
             {
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                     Editable = false;
                 }
-                field("Event Date"; "Event Date")
+                field("Event Date"; Rec."Event Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event Date.';
                     Editable = false;
                 }
-                field("Event Time"; "Event Time")
+                field("Event Time"; Rec."Event Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event Time.';
                     Editable = false;
                 }
-                field("Start Time"; "Start Time")
+                field("Start Time"; Rec."Start Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Time.';
                     Editable = false;
                 }
-                field("End Time"; "End Time")
+                field("End Time"; Rec."End Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Time.';
                     Editable = false;
                 }
-                field(Error; Error)
+                field(Error; Rec.Error)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error.';
                     Editable = false;
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                     Editable = false;
                 }
-                field(Show; Show)
+                field(Show; Rec.Show)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Show.';
                     Editable = false;
                 }
-                field("Filter"; Filter)
+                field("Filter"; Rec.Filter)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Filter.';
                     Editable = false;
                 }
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                     Editable = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     Editable = false;
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                     Editable = false;
                 }
-                field("Source Code"; "Source Code")
+                field("Source Code"; Rec."Source Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Code.';
                     Editable = false;
                 }
-                field("Language Code"; "Language Code")
+                field("Language Code"; Rec."Language Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Language Code.';
                     Editable = false;
                 }
-                field(Checked; Checked)
+                field(Checked; Rec.Checked)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Checked.';
@@ -153,8 +153,8 @@ page 5407562 "BET FN Item Event Journal"
                 var
                     Item_LT: Record Item;
                 begin
-                    if "Item No." <> '' then begin
-                        Item_LT.Get("Item No.");
+                    if Rec."Item No." <> '' then begin
+                        Item_LT.Get(Rec."Item No.");
                         Page.Run(Page::"BET FN WS Item Card", Item_LT);
                     end;
                 end;

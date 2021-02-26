@@ -17,82 +17,82 @@ page 5232624 "BET FN Price Mgt Entries"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Preparing Date"; "Preparing Date")
+                field("Preparing Date"; Rec."Preparing Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Preparing Date.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Equation Location Code"; "Equation Location Code")
+                field("Equation Location Code"; Rec."Equation Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Equation Location Code.';
                 }
-                field("Item Ledger Entry Type"; "Item Ledger Entry Type")
+                field("Item Ledger Entry Type"; Rec."Item Ledger Entry Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Ledger Entry Type.';
                 }
-                field("Item Ledger Entry No."; "Item Ledger Entry No.")
+                field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
-                field("Curr. Gross Sales Price (LCY)"; "Curr. Gross Sales Price (LCY)")
+                field("Curr. Gross Sales Price (LCY)"; Rec."Curr. Gross Sales Price (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the current Gross Sales Price (LCY).';
                 }
-                field("New Gross Sales Price (LCY)"; "New Gross Sales Price (LCY)")
+                field("New Gross Sales Price (LCY)"; Rec."New Gross Sales Price (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Gross Sales Price (LCY).';
                 }
-                field("Remaining Quantity"; "Remaining Quantity")
+                field("Remaining Quantity"; Rec."Remaining Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Remaining Quantity.';
                 }
-                field("New Inventory Sales Value"; "New Inventory Sales Value")
+                field("New Inventory Sales Value"; Rec."New Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the sales value of the new inventory.';
                 }
-                field("Reduction Amount"; "Reduction Amount")
+                field("Reduction Amount"; Rec."Reduction Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Amount.';

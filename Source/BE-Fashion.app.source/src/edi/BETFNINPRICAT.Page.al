@@ -22,85 +22,85 @@ page 5079450 "BET FN IN PRICAT"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                     Editable = false;
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                     Editable = false;
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                     Editable = false;
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                     Editable = false;
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                     Editable = false;
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                     Editable = false;
                 }
-                field("Record Key"; "Record Key")
+                field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key.';
                     Editable = false;
                 }
-                field("Message Name"; "Message Name")
+                field("Message Name"; Rec."Message Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Name.';
                     Editable = false;
                 }
-                field("ID Receiver"; "ID Receiver")
+                field("ID Receiver"; Rec."ID Receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver ID.';
                 }
-                field("Receiver Name"; "Receiver Name")
+                field("Receiver Name"; Rec."Receiver Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver Name.';
                 }
-                field("ID Sender"; "ID Sender")
+                field("ID Sender"; Rec."ID Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender ID.';
                 }
-                field("GLN Participant Name"; "GLN Participant Name")
+                field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Participant Name.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
@@ -190,7 +190,7 @@ page 5079450 "BET FN IN PRICAT"
                         INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
-                        if Confirm(CreateConversionsQst, false, TableCaption(), "No.") then
+                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then
                             INPRICATMgt_LC.CheckINPRICAT(Rec);
                     end;
                 }

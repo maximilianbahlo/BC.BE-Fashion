@@ -19,57 +19,57 @@ page 5079362 "BET FN Sets"
             {
                 Caption = 'General';
                 Editable = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("No. of Size Runs"; "BET FN No Of Size Runs")
+                field("No. of Size Runs"; Rec."BET FN No Of Size Runs")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Size Runs.';
                 }
-                field("No. of Colours"; "BET FN No Of Colours")
+                field("No. of Colours"; Rec."BET FN No Of Colours")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Colours.';
                 }
-                field("No. of Variants"; "BET FN No Of Variants")
+                field("No. of Variants"; Rec."BET FN No Of Variants")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Variants.';
                 }
-                field("Unit Cost"; "Unit Cost")
+                field("Unit Cost"; Rec."Unit Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost.';
                 }
-                field("Standard Cost"; "Standard Cost")
+                field("Standard Cost"; Rec."Standard Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Standard Cost.';
                 }
-                field("Last Direct Cost"; "Last Direct Cost")
+                field("Last Direct Cost"; Rec."Last Direct Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Direct Cost.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
                 }
-                field("Profit %"; "Profit %")
+                field("Profit %"; Rec."Profit %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Profit %.';
@@ -119,13 +119,13 @@ page 5079362 "BET FN Sets"
                         CalcSetUnitCostNotPossibleErr: Label 'Calculate Set Unit Cost is not possible, if more then one Parent Variant exists.';
                     begin
                         BOMComponent_LT.Reset();
-                        BOMComponent_LT.SetRange("Parent Item No.", "No.");
+                        BOMComponent_LT.SetRange("Parent Item No.", Rec."No.");
                         if BOMComponent_LT.Find('-') then begin
                             BOMComponent_LT.SetFilter("BET FN Parent Variant Code", '<>%1', BOMComponent_LT."BET FN Parent Variant Code");
                             if not BOMComponent_LT.IsEmpty() then
                                 Error(CalcSetUnitCostNotPossibleErr)
                             else
-                                CalculateStdCost_GC.CalcItem("No.", true);
+                                CalculateStdCost_GC.CalcItem(Rec."No.", true);
                         end;
                     end;
                 }

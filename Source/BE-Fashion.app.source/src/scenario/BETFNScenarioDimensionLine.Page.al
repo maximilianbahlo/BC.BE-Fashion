@@ -20,20 +20,20 @@ page 5138656 "BET FN Scenario Dimension Line"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Dimension Code"; "Dimension Code")
+                field("Dimension Code"; Rec."Dimension Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Dimension Code.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                     Editable = false;
                 }
-                field(Active; Active)
+                field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Active.';
@@ -43,13 +43,13 @@ page 5138656 "BET FN Scenario Dimension Line"
                         CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
-                field(Weight; Weight)
+                field(Weight; Rec.Weight)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weight.';
@@ -60,7 +60,7 @@ page 5138656 "BET FN Scenario Dimension Line"
                         CurrPage.Update();
                     end;
                 }
-                field(Percentage; Percentage)
+                field(Percentage; Rec.Percentage)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Percentage.';
@@ -71,7 +71,7 @@ page 5138656 "BET FN Scenario Dimension Line"
                         CurrPage.Update();
                     end;
                 }
-                field("Avg. Price"; "Avg. Price")
+                field("Avg. Price"; Rec."Avg. Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Avg. Price.';
@@ -125,7 +125,7 @@ page 5138656 "BET FN Scenario Dimension Line"
         Editable_L: Boolean;
     begin
         xRec := Rec;
-        Editable_L := Active and not DateLine_G;
+        Editable_L := Rec.Active and not DateLine_G;
         WeightEditable := Editable_L;
         CalcSumPercent();
     end;
@@ -144,8 +144,8 @@ page 5138656 "BET FN Scenario Dimension Line"
     begin
         // ### wenn Datum, dann Wichtung nicht editierbar (da <> 12 Monate möglich); Prozente editierbar
         ScenarioDimension_LT.Reset();
-        ScenarioDimension_LT.SetFilter("Scenario Code", GetFilter("Scenario Code"));
-        ScenarioDimension_LT.SetFilter(Code, GetFilter("Dimension Code"));
+        ScenarioDimension_LT.SetFilter("Scenario Code", Rec.GetFilter("Scenario Code"));
+        ScenarioDimension_LT.SetFilter(Code, Rec.GetFilter("Dimension Code"));
         ScenarioDimension_LT.FindFirst();
 
         // ### bei Verwendung von WG/HWG/Abteilung DS-Preis-Spalte anzeigen:
@@ -166,10 +166,10 @@ page 5138656 "BET FN Scenario Dimension Line"
         PercentageEditable := DateLine_G;
 
         // ### Filter dürfen nicht aufgehoben werden:
-        FilterText := GetView();
-        FilterGroup := 2;
-        SetView(FilterText);
-        FilterGroup := 0;
+        FilterText := Rec.GetView();
+        Rec.FilterGroup(2);
+        Rec.SetView(FilterText);
+        Rec.FilterGroup(0);
     end;
 
     var
@@ -190,8 +190,8 @@ page 5138656 "BET FN Scenario Dimension Line"
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
     begin
         ScenarioDimLine_LT.Reset();
-        ScenarioDimLine_LT.SetRange("Scenario Code", "Scenario Code");
-        ScenarioDimLine_LT.SetRange("Dimension Code", "Dimension Code");
+        ScenarioDimLine_LT.SetRange("Scenario Code", Rec."Scenario Code");
+        ScenarioDimLine_LT.SetRange("Dimension Code", Rec."Dimension Code");
         ScenarioDimLine_LT.CalcSums(Percentage);
         SumPercent_G := ScenarioDimLine_LT.Percentage;
     end;
@@ -204,8 +204,8 @@ page 5138656 "BET FN Scenario Dimension Line"
     begin
         ScenarioDimensionLine_LT.Reset();
         ScenarioDimensionLine_LT.SetCurrentKey(Active);
-        ScenarioDimensionLine_LT.SetRange("Scenario Code", "Scenario Code");
-        ScenarioDimensionLine_LT.SetRange("Dimension Code", "Dimension Code");
+        ScenarioDimensionLine_LT.SetRange("Scenario Code", Rec."Scenario Code");
+        ScenarioDimensionLine_LT.SetRange("Dimension Code", Rec."Dimension Code");
         ScenarioDimensionLine_LT.SetRange(Active, false);
         if ScenarioDimensionLine_LT.IsEmpty() then begin
             //### es sind bereits alle Zeilen aktiv: alle inaktiv schalten

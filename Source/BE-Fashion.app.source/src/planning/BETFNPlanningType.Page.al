@@ -16,77 +16,77 @@ page 5138649 "BET FN Planning Type"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Write Planning Entries"; "Write Planning Entries")
+                field("Write Planning Entries"; Rec."Write Planning Entries")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Write Planning Entries.';
                 }
-                field("Layout Template"; "Layout Template")
+                field("Layout Template"; Rec."Layout Template")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Layout Template.';
                 }
-                field("Company Plan"; "Company Plan")
+                field("Company Plan"; Rec."Company Plan")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Company Plan.';
                 }
-                field("Purchase Plan"; "Purchase Plan")
+                field("Purchase Plan"; Rec."Purchase Plan")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Plan.';
                 }
-                field(Level1; Level1)
+                field(Level1; Rec.Level1)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level1.';
                 }
-                field(Level2; Level2)
+                field(Level2; Rec.Level2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level2.';
                 }
-                field(Level3; Level3)
+                field(Level3; Rec.Level3)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level3.';
                 }
-                field(Level4; Level4)
+                field(Level4; Rec.Level4)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level4.';
                 }
-                field(Level5; Level5)
+                field(Level5; Rec.Level5)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level5.';
                 }
-                field(Level6; Level6)
+                field(Level6; Rec.Level6)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level6.';
                 }
-                field("Use Date Level"; "Use Date Level")
+                field("Use Date Level"; Rec."Use Date Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Use Date Level.';
                 }
-                field("Starting Level"; "Starting Level")
+                field("Starting Level"; Rec."Starting Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Level.';
                 }
-                field("Auto Filter On Level Changing"; "Auto Filter On Level Changing")
+                field("Auto Filter On Level Changing"; Rec."Auto Filter On Level Changing")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Auto Filter On Level Changing.';

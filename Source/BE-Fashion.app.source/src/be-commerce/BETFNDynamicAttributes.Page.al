@@ -18,12 +18,12 @@ page 5407565 "BET FN Dynamic Attributes"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -33,22 +33,22 @@ page 5407565 "BET FN Dynamic Attributes"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Dynamic Attribute",
-                                                                   Code,
+                                                                   Rec.Code,
                                                                    '',
                                                                    '',
                                                                    '',
                                                                    false,
                                                                    true,
-                                                                   FieldNo(Description));
+                                                                   Rec.FieldNo(Description));
                         CurrPage.Update(false);
                     end;
                 }
-                field("Filter"; Filter)
+                field("Filter"; Rec.Filter)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Filter.';
                 }
-                field(Show; Show)
+                field(Show; Rec.Show)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Show.';
@@ -105,13 +105,13 @@ page 5407565 "BET FN Dynamic Attributes"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Dynamic Attribute",
-                                                                   Code,
+                                                                   Rec.Code,
                                                                    '',
                                                                    '',
                                                                    '',
                                                                    false,
                                                                    true,
-                                                                   FieldNo(Description));
+                                                                   Rec.FieldNo(Description));
                         CurrPage.Update(false);
                     end;
                 }

@@ -17,17 +17,17 @@ page 5407567 "BET FN Dyn Attrs Assgd Subp"
         {
             repeater(Group)
             {
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Dynamic Attribute Code"; "Dynamic Attribute Code")
+                field("Dynamic Attribute Code"; Rec."Dynamic Attribute Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Dynamic Attribute Code.';
                 }
-                field("Dyn. Attribute Description"; "Dyn. Attribute Description")
+                field("Dyn. Attribute Description"; Rec."Dyn. Attribute Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Dyn. Attribute Description.';
@@ -38,7 +38,7 @@ page 5407567 "BET FN Dyn Attrs Assgd Subp"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Dynamic Attribute",
-                                                                   "Dynamic Attribute Code",
+                                                                   Rec."Dynamic Attribute Code",
                                                                    '',
                                                                    '',
                                                                    '',
@@ -47,12 +47,12 @@ page 5407567 "BET FN Dyn Attrs Assgd Subp"
                                                                    DynamicAttribute_LT.FieldNo(Description));
                     end;
                 }
-                field("Dynamic Attribute Value Code"; "Dynamic Attribute Value Code")
+                field("Dynamic Attribute Value Code"; Rec."Dynamic Attribute Value Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Dynamic Attribute Value Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -63,8 +63,8 @@ page 5407567 "BET FN Dyn Attrs Assgd Subp"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Dynamic Attribute Value",
-                                                                   "Dynamic Attribute Code",
-                                                                   "Dynamic Attribute Value Code",
+                                                                   Rec."Dynamic Attribute Code",
+                                                                   Rec."Dynamic Attribute Value Code",
                                                                    '',
                                                                    '',
                                                                    true,
@@ -95,7 +95,7 @@ page 5407567 "BET FN Dyn Attrs Assgd Subp"
                         DynamicAttributeAssigned_LT: Record "BET FN Dynamic Attribute Assgd";
                     begin
                         CurrPage.SetSelectionFilter(DynamicAttributeAssigned_LT);
-                        CopyDynamicAttributesToItems(DynamicAttributeAssigned_LT);
+                        Rec.CopyDynamicAttributesToItems(DynamicAttributeAssigned_LT);
                     end;
                 }
                 action("Copy to Channels")
@@ -110,7 +110,7 @@ page 5407567 "BET FN Dyn Attrs Assgd Subp"
                         DynamicAttributeAssigned_LT: Record "BET FN Dynamic Attribute Assgd";
                     begin
                         CurrPage.SetSelectionFilter(DynamicAttributeAssigned_LT);
-                        CopyDynamicAttributesToChannels(DynamicAttributeAssigned_LT);
+                        Rec.CopyDynamicAttributesToChannels(DynamicAttributeAssigned_LT);
                     end;
                 }
             }
@@ -121,7 +121,7 @@ page 5407567 "BET FN Dyn Attrs Assgd Subp"
     var
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
     begin
-        "Webshop Channel Code" := WebshopMgt_LC.GetDefaulltWebshopChannel();
+        Rec."Webshop Channel Code" := WebshopMgt_LC.GetDefaulltWebshopChannel();
     end;
 }
 

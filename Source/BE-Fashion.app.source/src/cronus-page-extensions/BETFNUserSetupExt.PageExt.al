@@ -8,7 +8,7 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
     {
         addafter("User ID")
         {
-            field("E-Mail"; "E-Mail")
+            field("E-Mail"; Rec."E-Mail")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the E-Mail.';
@@ -17,7 +17,7 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
 
         addafter("Allow Posting To")
         {
-            field("Unlimited Purchase Approval"; "Unlimited Purchase Approval")
+            field("Unlimited Purchase Approval"; Rec."Unlimited Purchase Approval")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies that the user on this line is allowed to approve purchase records with no maximum amount. If you select this check box, then you cannot fill the Purchase Amount Approval Limit field.';
@@ -26,42 +26,37 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
 
         addafter("Time Sheet Admin.")
         {
-            field("Hide Fashion Documents"; "BET FN Hide Fashion Documents")
+            field("Hide Fashion Documents"; Rec."BET FN Hide Fashion Documents")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if Fashion Documents are hidden.';
             }
-            field("Photo Camera Path"; "BET FN Photo Camera Path")
+            field("Photo Camera Path"; Rec."BET FN Photo Camera Path")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Photo Camera Path.';
             }
-            field("Finish Advice"; "BET FN Finish Advice")
+            field("Finish Advice"; Rec."BET FN Finish Advice")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the finishing of advices is allowed.';
             }
-            field("Start Item Correction"; "BET FN Start Item Correction")
+            field("Start Item Correction"; Rec."BET FN Start Item Correction")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if starting an Item Correction is allowed.';
             }
-            field("Use Master Data Setup"; "BET FN Use Master Data Setup")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies if the use of the Master Data Setup is allowed.';
-            }
-            field("Whse. Pos. & Neg. Adj. allowed"; "Whse. Pos. & Neg. Adj. allowed")
+            field("Whse. Pos. & Neg. Adj. allowed"; Rec."Whse. Pos. & Neg. Adj. allowed")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if warehouse posting and negative adjustjments are allowed.';
             }
-            field("Allow Post Log. Correction"; "BET FN Allowance Post Log Cor")
+            field("Allow Post Log. Correction"; Rec."BET FN Allowance Post Log Cor")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the posting of Logistic Corrections is allowed.';
             }
-            field("Payment Release allowed"; "BET FN Payment Release Allowed")
+            field("Payment Release allowed"; Rec."BET FN Payment Release Allowed")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the release of payments is allowed.';

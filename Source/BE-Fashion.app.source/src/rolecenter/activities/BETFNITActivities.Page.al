@@ -18,22 +18,22 @@ page 5407551 "BET FN IT Activities"
             cuegroup(NAS)
             {
                 Caption = 'NAS';
-                field("Job Que Entry Ready"; "Job Que Entry Ready")
+                field("Job Que Entry Ready"; Rec."Job Que Entry Ready")
                 {
                     Tooltip = 'Specifies the value of the Job Que Entry Ready field.';
                     ApplicationArea = All;
                 }
-                field("Job Que Entry In Process"; "Job Que Entry In Process")
+                field("Job Que Entry In Process"; Rec."Job Que Entry In Process")
                 {
                     Tooltip = 'Specifies the value of the Job Que Entry In Process field.';
                     ApplicationArea = All;
                 }
-                field("Job Que Entry On Hold"; "Job Que Entry On Hold")
+                field("Job Que Entry On Hold"; Rec."Job Que Entry On Hold")
                 {
                     Tooltip = 'Specifies the value of the Job Que Entry On Hold field.';
                     ApplicationArea = All;
                 }
-                field("Job Que Entry Error"; "Job Que Entry Error")
+                field("Job Que Entry Error"; Rec."Job Que Entry Error")
                 {
                     Tooltip = 'Specifies the value of the Job Que Entry Error field.';
                     ApplicationArea = All;
@@ -42,7 +42,7 @@ page 5407551 "BET FN IT Activities"
             cuegroup(General)
             {
                 Caption = 'General';
-                field("Active Sessions"; "Active Sessions")
+                field("Active Sessions"; Rec."Active Sessions")
                 {
                     Tooltip = 'Specifies the value of the Active Sessions field.';
                     ApplicationArea = All;
@@ -53,28 +53,28 @@ page 5407551 "BET FN IT Activities"
             cuegroup("E-Mail")
             {
                 Caption = 'E-Mail';
-                field("No. of Open EMail Invoiced"; "No. of Open EMail Invoiced")
+                field("No. of Open EMail Invoiced"; Rec."No. of Open EMail Invoiced")
                 {
                     Tooltip = 'Specifies the value of the No. of Open EMail Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Email Document Entries";
                     LookupPageID = "BET FN Email Document Entries";
                 }
-                field("No. of Open EMail Credit Memo"; "No. of Open EMail Credit Memo")
+                field("No. of Open EMail Credit Memo"; Rec."No. of Open EMail Credit Memo")
                 {
                     Tooltip = 'Specifies the value of the No. of Open EMail Credit Memo field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Email Document Entries";
                     LookupPageID = "BET FN Email Document Entries";
                 }
-                field("No. of Errors EMail Invoiced"; "No. of Errors EMail Invoiced")
+                field("No. of Errors EMail Invoiced"; Rec."No. of Errors EMail Invoiced")
                 {
                     Tooltip = 'Specifies the value of the No. of Errors EMail Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Email Document Entries";
                     LookupPageID = "BET FN Email Document Entries";
                 }
-                field("No. of Errors EMail CrMemo"; "No. of Errors EMail CrMemo")
+                field("No. of Errors EMail CrMemo"; Rec."No. of Errors EMail CrMemo")
                 {
                     Tooltip = 'Specifies the value of the No. of Errors EMail CrMemo field.';
                     ApplicationArea = All;
@@ -111,10 +111,10 @@ page 5407551 "BET FN IT Activities"
     trigger OnOpenPage()
     begin
         // beterna CLI 07.11.2018 #1235...
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
         // ...beterna CLI 07.11.2018
     end;

@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 table 5079353 "BET FN Stocktaking Depr Invt"
 {
@@ -139,7 +140,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         }
         field(26; Description; Text[100])
         {
-
             CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Description';
             Editable = false;
@@ -175,7 +175,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         }
         field(40; "Vendor Name"; Text[100])
         {
-
             CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Text';
             Editable = false;
@@ -183,7 +182,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         }
         field(42; "Colour Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 27.10.15 Text30 => Text50';
@@ -192,7 +190,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         }
         field(43; "Item Category Text"; Text[100])
         {
-
             CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Text';
             Editable = false;
@@ -200,7 +197,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         }
         field(44; "Comparison Quantity"; Decimal)
         {
-
             BlankZero = true;
             CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("Comparison Stocktaking"),
                                                                         "Item No." = FIELD("Item No."),
@@ -211,7 +207,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         }
         field(45; "Comparison Price"; Decimal)
         {
-
             BlankZero = true;
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("Comparison Stocktaking"),
                                                                                           "Item No." = FIELD("Item No."),
@@ -220,12 +215,10 @@ table 5079353 "BET FN Stocktaking Depr Invt"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(46; "Depreciation Type"; Option)
+        field(46; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
-            OptionCaption = 'Season,Age Group';
-            OptionMembers = Season,"Age Group";
         }
     }
 

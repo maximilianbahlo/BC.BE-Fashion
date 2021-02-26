@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 table 5079351 "BET FN Stock Depr Item Cat Prd"
 {
@@ -87,7 +88,6 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(7; Quantity; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("No."),
                                                                         "Item Category Code" = FIELD("Item Category Code"),
                                                                         "Season Age Group" = FIELD("Season Age Group")));
@@ -98,7 +98,6 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" WHERE("No." = FIELD("No."),
                                                                                            "Item Category Code" = FIELD("Item Category Code"),
                                                                                            "Season Age Group" = FIELD("Season Age Group")));
@@ -108,7 +107,6 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(9; "Value after Depreciation"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("No."),
                                                                                           "Item Category Code" = FIELD("Item Category Code"),
                                                                                           "Season Age Group" = FIELD("Season Age Group")));
@@ -118,7 +116,6 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(10; "Depreciation Amount"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" WHERE("No." = FIELD("No."),
                                                                                      "Item Category Code" = FIELD("Item Category Code"),
                                                                                      "Season Age Group" = FIELD("Season Age Group")));
@@ -128,7 +125,6 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(11; Description; Text[100])
         {
-
             CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Description';
             Editable = false;
@@ -147,12 +143,10 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
             Caption = 'Season Description';
             Editable = false;
         }
-        field(16; "Depreciation Type"; Option)
+        field(16; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
-            OptionCaption = 'Season,Age Group';
-            OptionMembers = Season,"Age Group";
         }
     }
 

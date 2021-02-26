@@ -18,18 +18,18 @@ page 5232535 "BET FN Season Colour"
             repeater(Control1119402000)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Season Code"; "Season Code")
+                field("Season Code"; Rec."Season Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season Code.';

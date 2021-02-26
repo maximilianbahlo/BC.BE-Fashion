@@ -1,11 +1,10 @@
 /// <summary>
-/// [be-commerce]
-/// Modules: 
+/// 
+/// 
+/// Modules: [be-commerce]
 /// </summary>
 page 5407557 "BET FN WS Items"
 {
-    // [be-commerce]
-
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Webshop Items';
@@ -15,7 +14,6 @@ page 5407557 "BET FN WS Items"
     SourceTable = Item;
     PromotedActionCategories = 'New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes';
 
-
     layout
     {
         area(content)
@@ -24,75 +22,75 @@ page 5407557 "BET FN WS Items"
             {
                 FreezeColumn = Description;
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("No. 2"; "No. 2")
+                field("No. 2"; Rec."No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. 2.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Webshop Item"; "BET FN WS Item")
+                field("Webshop Item"; Rec."BET FN WS Item")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item is a webshop item.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
-                field("Item Category Description"; "BET FN Item Category Desc")
+                field("Item Category Description"; Rec."BET FN Item Category Desc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Description.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Name"; "BET FN Vendor Name")
+                field("Vendor Name"; Rec."BET FN Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
-                field(Brand; "BET FN Brand")
+                field(Brand; Rec."BET FN Brand")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                 }
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Tariff No."; "Tariff No.")
+                field("Tariff No."; Rec."Tariff No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tariff No.';
                     Visible = false;
                 }
-                field("Search Description"; "Search Description")
+                field("Search Description"; Rec."Search Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Description.';
                 }
-                field(Blocked; Blocked)
+                field(Blocked; Rec.Blocked)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item is blocked.';
@@ -176,7 +174,7 @@ page 5407557 "BET FN WS Items"
                         InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                     begin
                         Clear(InventoryMatrix_LP);
-                        InventoryMatrix_LP.SetItemNoFilter("No.");
+                        InventoryMatrix_LP.SetItemNoFilter(Rec."No.");
                         InventoryMatrix_LP.SetSkipSales(true);
                         InventoryMatrix_LP.SetSkipPurchases(true);
                         InventoryMatrix_LP.SetOnlyItemWithInv(true);
@@ -263,7 +261,7 @@ page 5407557 "BET FN WS Items"
 
                         trigger OnAction()
                         begin
-                            ShowTimelineFromItem(Rec);
+                            Rec.ShowTimelineFromItem(Rec);
                         end;
                     }
                     action(Calculated)
@@ -288,7 +286,7 @@ page 5407557 "BET FN WS Items"
                             ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
                         begin
                             Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter("No.");
+                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
                             ItemAvailabilityMatrix_LP.RunModal();
                         end;
                     }
@@ -496,7 +494,7 @@ page 5407557 "BET FN WS Items"
 
                         trigger OnAction()
                         begin
-                            CalculateStdCost.CalcItem("No.", true);
+                            CalculateStdCost.CalcItem(Rec."No.", true);
                         end;
                     }
                     action("Calc. Unit Price")
@@ -508,7 +506,7 @@ page 5407557 "BET FN WS Items"
 
                         trigger OnAction()
                         begin
-                            CalculateStdCost.CalcAssemblyItemPrice("No.");
+                            CalculateStdCost.CalcAssemblyItemPrice(Rec."No.");
                         end;
                     }
                 }
@@ -549,7 +547,7 @@ page 5407557 "BET FN WS Items"
 
                         trigger OnAction()
                         begin
-                            CalculateStdCost.CalcItem("No.", false);
+                            CalculateStdCost.CalcItem(Rec."No.", false);
                         end;
                     }
                 }
@@ -628,7 +626,7 @@ page 5407557 "BET FN WS Items"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, Rec."No.", '', '', '');
                         end;
                     }
                     action("&Warehouse Entries")
@@ -970,7 +968,7 @@ page 5407557 "BET FN WS Items"
                             ResourceSkill: Record "Resource Skill";
                         begin
                             Clear(SkilledResourceList);
-                            SkilledResourceList.Initialize(ResourceSkill.Type::Item, "No.", Description);
+                            SkilledResourceList.Initialize(ResourceSkill.Type::Item, Rec."No.", Rec.Description);
                             SkilledResourceList.RunModal();
                         end;
                     }
@@ -1060,7 +1058,7 @@ page 5407557 "BET FN WS Items"
                     var
                         Item: Record Item;
                     begin
-                        Item.SetRange("No.", "No.");
+                        Item.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"Create Stockkeeping Unit", true, false, Item);
                     end;
                 }
@@ -1134,7 +1132,7 @@ page 5407557 "BET FN WS Items"
                     begin
                         Clear(WebshopItemSelection_LT);
                         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        WebshopItemSelection_LT.SetRange("Source Code 1", Rec."No.");
                         ItemExport_LX.SetTableView(WebshopItemSelection_LT);
                         ItemExport_LX.Run();
                     end;
@@ -1153,7 +1151,7 @@ page 5407557 "BET FN WS Items"
                     begin
                         Clear(WebshopItemSelection_LT);
                         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        WebshopItemSelection_LT.SetRange("Source Code 1", Rec."No.");
                         ItemListExport_LX.SetTableView(WebshopItemSelection_LT);
                         ItemListExport_LX.Run();
                     end;
@@ -1172,7 +1170,7 @@ page 5407557 "BET FN WS Items"
                     begin
                         Clear(WebshopItemSelection_LT);
                         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        WebshopItemSelection_LT.SetRange("Source Code 1", Rec."No.");
                         InventoryExport_LX.SetTableView(WebshopItemSelection_LT);
                         InventoryExport_LX.Run();
                     end;
@@ -1191,7 +1189,7 @@ page 5407557 "BET FN WS Items"
                     begin
                         Clear(WebshopItemSelection_LT);
                         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        WebshopItemSelection_LT.SetRange("Source Code 1", Rec."No.");
                         PriceExport_LX.SetTableView(WebshopItemSelection_LT);
                         PriceExport_LX.Run();
                     end;

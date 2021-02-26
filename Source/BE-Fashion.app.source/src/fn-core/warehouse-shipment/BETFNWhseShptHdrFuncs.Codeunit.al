@@ -1,5 +1,5 @@
 /// <summary>
-/// [cronus-object-functions]
+/// [warehouse-shipment]
 /// Modules: 
 /// </summary>
 codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
@@ -33,7 +33,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
     begin
-        // beterna CLI 05.03.19
+        // [prepayment] beterna CLI 05.03.19
         PrepaymentFNMgt_LC.FindAndSetWhsShipFromCustLedgerEntry(DtldCustLedgEntry_PT."Cust. Ledger Entry No.");  // Fashion BEDAV SF 16.03.16
     end;
 
@@ -315,14 +315,14 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     procedure OnAfterValidatePickingType_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        Text001_L: Label 'Value can not be changed. Because there is already exists an Picking Document.  ';
+        PickingDocumentAlreadyExistsErr: Label 'Value cannot be changed because there already exists an picking document.';
     begin
         //beterna SFI 09.04.20
-        WarehouseActivityLine_LT.Reset;
+        WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
         WarehouseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
         if not WarehouseActivityLine_LT.IsEmpty then
-            Error(StrSubstNo(Text001_L, Rec."No."));
+            Error(StrSubstNo(PickingDocumentAlreadyExistsErr, Rec."No."));
     end;
     #endregion [pmde]
 }

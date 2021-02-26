@@ -18,19 +18,19 @@ page 5138715 "BET FN Property Template Line"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
-                field("Property Group"; "Property Group")
+                field("Property Group"; Rec."Property Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property Group.';
@@ -42,36 +42,36 @@ page 5138715 "BET FN Property Template Line"
                         PropertyGroupOnAfterValidate();
                     end;
                 }
-                field("Property Group Description"; "Property Group Description")
+                field("Property Group Description"; Rec."Property Group Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property Group Description.';
                     Style = Strong;
                     StyleExpr = PropertyGroupDescriptionEmphas;
                 }
-                field("Property Group Description 2"; "Property Group Description 2")
+                field("Property Group Description 2"; Rec."Property Group Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property Group Description 2.';
                     Style = Strong;
                     StyleExpr = PropertyGroupDescription2Empha;
                 }
-                field(Property; Property)
+                field(Property; Rec.Property)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("Property Class"; "Property Class")
+                field("Property Class"; Rec."Property Class")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property Class.';
@@ -133,22 +133,22 @@ page 5138715 "BET FN Property Template Line"
 
     local procedure PropertyGroupOnAfterValidate()
     begin
-        CalcFields("Property Group Description", "Property Group Description 2");
+        Rec.CalcFields("Property Group Description", "Property Group Description 2");
     end;
 
     local procedure PropertyGroupOnFormat()
     begin
-        "Property GroupEmphasize" := "Property Group" <> '';
+        "Property GroupEmphasize" := Rec."Property Group" <> '';
     end;
 
     local procedure PropertyGroupDescriptionOnForm()
     begin
-        PropertyGroupDescriptionEmphas := "Property Group" <> '';
+        PropertyGroupDescriptionEmphas := Rec."Property Group" <> '';
     end;
 
     local procedure PropertyGroupDescription2OnFor()
     begin
-        PropertyGroupDescription2Empha := "Property Group" <> '';
+        PropertyGroupDescription2Empha := Rec."Property Group" <> '';
     end;
 }
 

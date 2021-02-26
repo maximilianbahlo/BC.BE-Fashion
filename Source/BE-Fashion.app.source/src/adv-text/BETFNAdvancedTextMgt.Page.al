@@ -61,27 +61,27 @@ page 5232638 "BET FN Advanced Text Mgt"
             {
                 Caption = 'General';
                 FreezeColumn = "Section Type";
-                field("Language Code"; "Language Code")
+                field("Language Code"; Rec."Language Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Language Code.';
                 }
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("Ending Date"; "Ending Date")
+                field("Ending Date"; Rec."Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("All Language Codes"; "All Language Codes")
+                field("All Language Codes"; Rec."All Language Codes")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the All Language Codes.';
                 }
-                field("Text Category Code"; "Text Category Code")
+                field("Text Category Code"; Rec."Text Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text Category Code.';
@@ -91,112 +91,112 @@ page 5232638 "BET FN Advanced Text Mgt"
                         CurrPage.Update();
                     end;
                 }
-                field("Text Category Description"; "Text Category Description")
+                field("Text Category Description"; Rec."Text Category Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text Category Description.';
                 }
-                field("Opt. Description"; "Opt. Description")
+                field("Opt. Description"; Rec."Opt. Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Opt. Description.';
                 }
-                field("Section Type"; "Section Type")
+                field("Section Type"; Rec."Section Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Section Type.';
                 }
-                field("Sales Quote"; "Sales Quote")
+                field("Sales Quote"; Rec."Sales Quote")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Quote.';
                     Visible = Sale_G;
                 }
-                field("Sales Order"; "Sales Order")
+                field("Sales Order"; Rec."Sales Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Order.';
                     Visible = Sale_G;
                 }
-                field("Sales Invoice"; "Sales Invoice")
+                field("Sales Invoice"; Rec."Sales Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Invoice.';
                     Visible = Sale_G;
                 }
-                field("Sales Credit Memo"; "Sales Credit Memo")
+                field("Sales Credit Memo"; Rec."Sales Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Credit Memo.';
                     Visible = Sale_G;
                 }
-                field("Sales Blanket Order"; "Sales Blanket Order")
+                field("Sales Blanket Order"; Rec."Sales Blanket Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Blanket Order.';
                     Visible = Sale_G;
                 }
-                field("Sales Return Order"; "Sales Return Order")
+                field("Sales Return Order"; Rec."Sales Return Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Return Order.';
                     Visible = Sale_G;
                 }
-                field("Prepmt. Sales Invoice"; "Prepmt. Sales Invoice")
+                field("Prepmt. Sales Invoice"; Rec."Prepmt. Sales Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepmt. Sales Invoice.';
                     Visible = Sale_G;
                 }
-                field("Prepmt. Sales Credit Memo"; "Prepmt. Sales Credit Memo")
+                field("Prepmt. Sales Credit Memo"; Rec."Prepmt. Sales Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepmt. Sales Credit Memo.';
                     Visible = Sale_G;
                 }
-                field("Purchase Quote"; "Purchase Quote")
+                field("Purchase Quote"; Rec."Purchase Quote")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Quote.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Order"; "Purchase Order")
+                field("Purchase Order"; Rec."Purchase Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Order.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Invoice"; "Purchase Invoice")
+                field("Purchase Invoice"; Rec."Purchase Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Invoice.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Credit Memo"; "Purchase Credit Memo")
+                field("Purchase Credit Memo"; Rec."Purchase Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Credit Memo.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Blanket Order"; "Purchase Blanket Order")
+                field("Purchase Blanket Order"; Rec."Purchase Blanket Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Blanket Order.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Return Order"; "Purchase Return Order")
+                field("Purchase Return Order"; Rec."Purchase Return Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Return Order.';
                     Visible = Purchase_G;
                 }
-                field("Prepmt. Purchase Invoice"; "Prepmt. Purchase Invoice")
+                field("Prepmt. Purchase Invoice"; Rec."Prepmt. Purchase Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepmt. Purchase Invoice.';
                     Visible = Purchase_G;
                 }
-                field("Prepmt. Purchase Credit Memo"; "Prepmt. Purchase Credit Memo")
+                field("Prepmt. Purchase Credit Memo"; Rec."Prepmt. Purchase Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepmt. Purchase Credit Memo.';
@@ -243,12 +243,12 @@ page 5232638 "BET FN Advanced Text Mgt"
                 trigger OnAction()
                 begin
                     CurrPage.SaveRecord();
-                    if "Entry No." = 0 then begin //Page ist noch im Insert-Modus, DS noch nicht gespeichert -> erzwingen
-                        "Starting Date" := Today();
+                    if Rec."Entry No." = 0 then begin //Page ist noch im Insert-Modus, DS noch nicht gespeichert -> erzwingen
+                        Rec."Starting Date" := Today();
                         CurrPage.Update(true);
                     end;
                     Commit();
-                    EditTextLines();
+                    Rec.EditTextLines();
                 end;
             }
         }
@@ -256,10 +256,10 @@ page 5232638 "BET FN Advanced Text Mgt"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        SetSource(SourceArray_G, TableNo_G);
+        Rec.SetSource(SourceArray_G, TableNo_G);
         SetVisibility();
-        "All Language Codes" := true;
-        "Manually Text" := true;
+        Rec."All Language Codes" := true;
+        Rec."Manually Text" := true;
     end;
 
     var
@@ -286,17 +286,17 @@ page 5232638 "BET FN Advanced Text Mgt"
         if TableCaption_G <> '' then
             Caption_G := TableCaption_G + ': ';
 
-        if "Source Field 1" <> '' then
-            Caption_G := Caption_G + "Source Field 1 Caption" + ': ' + "Source Field 1" + ', ';
+        if Rec."Source Field 1" <> '' then
+            Caption_G := Caption_G + Rec."Source Field 1 Caption" + ': ' + Rec."Source Field 1" + ', ';
 
-        if "Source Field 2" <> '' then
-            Caption_G := Caption_G + "Source Field 2 Caption" + ': ' + "Source Field 2" + ', ';
+        if Rec."Source Field 2" <> '' then
+            Caption_G := Caption_G + Rec."Source Field 2 Caption" + ': ' + Rec."Source Field 2" + ', ';
 
-        if "Source Field 3" <> '' then
-            Caption_G := Caption_G + "Source Field 3 Caption" + ': ' + "Source Field 3" + ', ';
+        if Rec."Source Field 3" <> '' then
+            Caption_G := Caption_G + Rec."Source Field 3 Caption" + ': ' + Rec."Source Field 3" + ', ';
 
-        if "Source Field 4" <> '' then
-            Caption_G := Caption_G + "Source Field 4 Caption" + ': ' + "Source Field 4";
+        if Rec."Source Field 4" <> '' then
+            Caption_G := Caption_G + Rec."Source Field 4 Caption" + ': ' + Rec."Source Field 4";
 
         Caption_G := DelChr(Caption_G, '>', ', ');
 
@@ -319,20 +319,20 @@ page 5232638 "BET FN Advanced Text Mgt"
         // TableCaption_G := Object_GT.Caption;
         TableCaption_G := RecRef_PRR.Name();
 
-        SetRange("Source Table", TableNo_G);
+        Rec.SetRange("Source Table", TableNo_G);
         for i := 1 to ArrayLen(SourceArray_G) do
             case i of
                 1:
-                    SetRange("Source Field 1", SourceArray_G[i] [3]);
+                    Rec.SetRange("Source Field 1", SourceArray_G[i] [3]);
                 2:
-                    SetRange("Source Field 2", SourceArray_G[i] [3]);
+                    Rec.SetRange("Source Field 2", SourceArray_G[i] [3]);
                 3:
-                    SetRange("Source Field 3", SourceArray_G[i] [3]);
+                    Rec.SetRange("Source Field 3", SourceArray_G[i] [3]);
                 4:
-                    SetRange("Source Field 4", SourceArray_G[i] [3]);
+                    Rec.SetRange("Source Field 4", SourceArray_G[i] [3]);
             end;
 
-        SetSource(SourceArray_G, TableNo_G);
+        Rec.SetSource(SourceArray_G, TableNo_G);
         SetVisibility();
     end;
 
@@ -344,13 +344,13 @@ page 5232638 "BET FN Advanced Text Mgt"
         for i := 1 to ArrayLen(SourceArray_G) do
             case i of
                 1:
-                    Source1Visible_G := "Source Field 1 Caption" <> '';
+                    Source1Visible_G := Rec."Source Field 1 Caption" <> '';
                 2:
-                    Source2Visible_G := "Source Field 2 Caption" <> '';
+                    Source2Visible_G := Rec."Source Field 2 Caption" <> '';
                 3:
-                    Source3Visible_G := "Source Field 3 Caption" <> '';
+                    Source3Visible_G := Rec."Source Field 3 Caption" <> '';
                 4:
-                    Source4Visible_G := "Source Field 4 Caption" <> '';
+                    Source4Visible_G := Rec."Source Field 4 Caption" <> '';
             end;
     end;
 

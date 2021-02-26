@@ -8,39 +8,39 @@ pageextension 5407893 "BET FN Sales Comment Sheet Ext" extends "Sales Comment Sh
     {
         addafter(Comment)
         {
-            field("Source Document Type"; "BET FN Source Document Type")
+            field("Source Document Type"; Rec."BET FN Source Document Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Document Type.';
                 Visible = ControlVisible_G;
             }
-            field("Source No."; "BET FN Source No")
+            field("Source No."; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source No.';
                 Visible = ControlVisible_G;
             }
-            field("Order Confirmation"; "BET FN Order Confirmation")
+            field("Order Confirmation"; Rec."BET FN Order Confirmation")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for an Order Confirmation.';
             }
-            field("Picking Document"; "BET FN Picking Document")
+            field("Picking Document"; Rec."BET FN Picking Document")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for a Picking Document.';
             }
-            field("Delivery Note"; "BET FN Delivery Note")
+            field("Delivery Note"; Rec."BET FN Delivery Note")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for a Delivery Note.';
             }
-            field(Invoice; "BET FN Invoice")
+            field(Invoice; Rec."BET FN Invoice")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for a Invoice.';
             }
-            field("Credit Memo"; "BET FN Credit Memo")
+            field("Credit Memo"; Rec."BET FN Credit Memo")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for a Credit Memo.';
@@ -50,7 +50,7 @@ pageextension 5407893 "BET FN Sales Comment Sheet Ext" extends "Sales Comment Sh
 
     trigger OnAfterGetCurrRecord()
     begin
-        if "Document Type" in ["Document Type"::Invoice, "Document Type"::"Credit Memo"] then
+        if Rec."Document Type" in [Rec."Document Type"::Invoice, Rec."Document Type"::"Credit Memo"] then
             ControlVisible_G := true
         else
             ControlVisible_G := false;

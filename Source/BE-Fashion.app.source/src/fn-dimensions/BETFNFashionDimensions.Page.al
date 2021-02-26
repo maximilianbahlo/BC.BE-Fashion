@@ -17,22 +17,22 @@ page 5079387 "BET FN Fashion Dimensions"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                 }
-                field("Code Caption"; "Code Caption")
+                field("Code Caption"; Rec."Code Caption")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code Caption.';
                 }
-                field("Filter Caption"; "Filter Caption")
+                field("Filter Caption"; Rec."Filter Caption")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Filter Caption.';
@@ -78,7 +78,7 @@ page 5079387 "BET FN Fashion Dimensions"
                     begin
                         FashionSetup_GT.Get();
 
-                        case Code of
+                        case Rec.Code of
                             FashionSetup_GT.FDim1:
                                 begin
                                     FashDim_GT.Get(FashionSetup_GT.FDim1);
@@ -150,7 +150,7 @@ page 5079387 "BET FN Fashion Dimensions"
                                     Clear(Dim10_GP);
                                 end
                             else
-                                Error(CodeNotAllocatedErr, Code);
+                                Error(CodeNotAllocatedErr, Rec.Code);
                         end;
                     end;
                 }

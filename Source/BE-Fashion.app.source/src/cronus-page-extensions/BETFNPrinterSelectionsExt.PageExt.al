@@ -8,7 +8,7 @@ pageextension 5407866 "BET FN Printer Selections Ext" extends "Printer Selection
     {
         addafter("Printer Name")
         {
-            field("Printer Path"; "BET FN Printer Path")
+            field("Printer Path"; Rec."BET FN Printer Path")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Printer Path.';

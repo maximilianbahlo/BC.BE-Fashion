@@ -8,7 +8,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     {
         addafter("Variant Code")
         {
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -19,23 +19,23 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                 begin
                     InsertExtendedText(false);
 
-                    if "BET FN Agent No" <> '' then begin
+                    if Rec."BET FN Agent No" <> '' then begin
                         CurrPage.SaveRecord();
                         Clear(CommissionMgt_LC);
                         CommissionMgt_LC.CreateSalesCommissionLines(Rec);
                     end;
 
-                    if (Type = Type::"Charge (Item)") and ("BET FN EAN Code" <> xRec."BET FN EAN Code") and
+                    if (Rec.Type = Rec.Type::"Charge (Item)") and (Rec."BET FN EAN Code" <> xRec."BET FN EAN Code") and
                        (xRec."BET FN EAN Code" <> '')
                     then
                         CurrPage.SaveRecord();
 
-                    if (Reserve = Reserve::Always) and
-                       ("Outstanding Qty. (Base)" <> 0) and
-                       ("BET FN EAN Code" <> xRec."BET FN EAN Code")
+                    if (Rec.Reserve = Rec.Reserve::Always) and
+                       (Rec."Outstanding Qty. (Base)" <> 0) and
+                       (Rec."BET FN EAN Code" <> xRec."BET FN EAN Code")
                     then begin
                         CurrPage.SaveRecord();
-                        AutoReserve();
+                        Rec.AutoReserve();
                         CurrPage.Update(false);
                     end;
                 end;
@@ -44,40 +44,40 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
 
         addafter(Description)
         {
-            field("Lot Code"; "BET FN Lot Code")
+            field("Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Code.';
                 Visible = false;
             }
-            field("Lot Quantity"; "BET FN Lot Quantity")
+            field("Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity.';
                 Visible = false;
             }
-            field("Lot Quantity (Base)"; "BET FN Lot Quantity Base")
+            field("Lot Quantity (Base)"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity (Base).';
                 Visible = false;
             }
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
@@ -86,7 +86,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
 
         addafter("Return Reason Code")
         {
-            field("Return Reason Description"; "BET FN Return Reason Desc")
+            field("Return Reason Description"; Rec."BET FN Return Reason Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Return Reason Description.';
@@ -95,7 +95,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
 
         addafter(Quantity)
         {
-            field("Gross Sales Price (LCY)"; "BET FN Gross Sales Price LCY")
+            field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Gross Sales Price (LCY).';
@@ -123,7 +123,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                 begin
                     SalesLine_LT.Reset();
                     GetSelectionFilter_FN(SalesLine_LT);
-                    SalesHeader_LT.Get("Document Type", "Document No.");
+                    SalesHeader_LT.Get(Rec."Document Type", Rec."Document No.");
                     Clear(SubstituteOrderMgt_LC);
                     SubstituteOrderMgt_LC.CreateSubstOrderFromReturnOrd(SalesHeader_LT, SalesLine_LT, false);
                 end;
@@ -192,7 +192,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     procedure FindLastRecord_FN()
     begin
         CurrPage.SaveRecord();
-        if FindLast() then;
+        if Rec.FindLast() then;
         CurrPage.Update(false);
     end;
 }

@@ -18,22 +18,22 @@ page 5138714 "BET FN Property Definition"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Property; Property)
+                field(Property; Rec.Property)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("Property Class"; "Property Class")
+                field("Property Class"; Rec."Property Class")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property Class.';

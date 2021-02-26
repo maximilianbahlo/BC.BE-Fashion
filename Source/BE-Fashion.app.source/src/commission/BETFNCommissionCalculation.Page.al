@@ -17,17 +17,17 @@ page 5079328 "BET FN Commission Calculation"
         {
             group(Allgemein)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
-                        AssistEdit(Rec);
+                        Rec.AssistEdit(Rec);
                     end;
                 }
-                field("Agent No."; "Agent No.")
+                field("Agent No."; Rec."Agent No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
@@ -38,24 +38,24 @@ page 5079328 "BET FN Commission Calculation"
                         CurrPage.Update();
                     end;
                 }
-                field("Agent Name"; "Agent Name")
+                field("Agent Name"; Rec."Agent Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent Name.';
                 }
-                field("Personal Accounting"; "Personal Accounting")
+                field("Personal Accounting"; Rec."Personal Accounting")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Personal Accounting.';
                     Editable = false;
                 }
-                field("Currency Code (Agent)"; "Currency Code (Agent)")
+                field("Currency Code (Agent)"; Rec."Currency Code (Agent)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code of the Agent.';
                     Editable = Editable_G;
                 }
-                field(Control5079206; Status)
+                field(Control5079206; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
@@ -66,48 +66,48 @@ page 5079328 "BET FN Commission Calculation"
                         CurrPage.Update();
                     end;
                 }
-                field("Only Paid Documents"; "Only Paid Documents")
+                field("Only Paid Documents"; Rec."Only Paid Documents")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Only Paid Documents are used.';
                 }
-                field("Payment Status"; "Payment Status")
+                field("Payment Status"; Rec."Payment Status")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Status.';
                     Editable = false;
                 }
-                field("Applies to Document Type"; "Applies to Document Type")
+                field("Applies to Document Type"; Rec."Applies to Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Applies to Document Type.';
                     Editable = false;
                 }
-                field("Applies to Document No."; "Applies to Document No.")
+                field("Applies to Document No."; Rec."Applies to Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Applies to Document No.';
                     Editable = false;
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                     Editable = false;
                 }
-                field("Created by User"; "Created by User")
+                field("Created by User"; Rec."Created by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';
                     Editable = false;
                 }
-                field("Calculation Period"; "Calculation Period")
+                field("Calculation Period"; Rec."Calculation Period")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Period.';
                     Editable = false;
                 }
-                field("Calculated Automatically"; "Calculated Automatically")
+                field("Calculated Automatically"; Rec."Calculated Automatically")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document was calculated automatically.';
@@ -157,7 +157,7 @@ page 5079328 "BET FN Commission Calculation"
 
                     trigger OnAction()
                     begin
-                        Validate(Status, Status::closed);
+                        Rec.Validate(Status, Rec.Status::closed);
                     end;
                 }
                 action("Re&open")
@@ -171,7 +171,7 @@ page 5079328 "BET FN Commission Calculation"
 
                     trigger OnAction()
                     begin
-                        Validate(Status, Status::open);
+                        Rec.Validate(Status, Rec.Status::open);
                     end;
                 }
             }
@@ -194,11 +194,11 @@ page 5079328 "BET FN Commission Calculation"
                         CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
                         CommissionCalculation_LR: Report "BET FN Create Commission Calcu";
                     begin
-                        TestField("Agent No.");
-                        TestField(Status, Status::open);
+                        Rec.TestField("Agent No.");
+                        Rec.TestField(Status, Rec.Status::open);
 
                         CommissionHeader_LT.Reset();
-                        CommissionHeader_LT.SetRange("No.", "No.");
+                        CommissionHeader_LT.SetRange("No.", Rec."No.");
                         CommissionCalculation_LR.SetTableView(CommissionHeader_LT);
                         CommissionCalculation_LR.RunModal();
                         CurrPage.Update();
@@ -257,7 +257,7 @@ page 5079328 "BET FN Commission Calculation"
                     begin
                         Clear(CommissionMgt_LC);
 
-                        Agent_LT.Get("Agent No.");
+                        Agent_LT.Get(Rec."Agent No.");
                         case Agent_LT."Accounting Type" of
                             Agent_LT."Accounting Type"::"Sales Credit Memo":
                                 CommissionMgt_LC.CreateSalesCrMemoFromComDoc(Rec);
@@ -280,7 +280,7 @@ page 5079328 "BET FN Commission Calculation"
                         DeleteCommissionLinesQst: Label 'Do you really want to delete all commission lines for commission document %1 that are not paid?', Comment = '%1';
                     begin
 
-                        if not Confirm(DeleteCommissionLinesQst, false, "No.") then
+                        if not Confirm(DeleteCommissionLinesQst, false, Rec."No.") then
                             exit;
 
                         Clear(CommissionMgt_LC);
@@ -306,7 +306,7 @@ page 5079328 "BET FN Commission Calculation"
 
     trigger OnAfterGetRecord()
     begin
-        Editable_G := Status < Status::closed;
+        Editable_G := Rec.Status < Rec.Status::closed;
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)

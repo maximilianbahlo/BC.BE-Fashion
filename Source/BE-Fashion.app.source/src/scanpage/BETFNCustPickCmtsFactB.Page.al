@@ -20,17 +20,17 @@ page 5407518 "BET FN Cust Pick Cmts FactB"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field(Date; Date)
+                field(Date; Rec.Date)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Date.';
                 }
-                field(Comment; Comment)
+                field(Comment; Rec.Comment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comment.';
                 }
-                field("Picking Document"; "BET FN Picking Document")
+                field("Picking Document"; Rec."BET FN Picking Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picking Document.';
@@ -46,21 +46,21 @@ page 5407518 "BET FN Cust Pick Cmts FactB"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        SetUpNewLine();
+        Rec.SetUpNewLine();
     end;
 
     trigger OnOpenPage()
     begin
-        SetRange("BET FN Picking Document", true);
+        Rec.SetRange("BET FN Picking Document", true);
     end;
 
     [Scope('OnPrem')]
     procedure SetCustomerFilter(CustomerNo_P: Code[20])
     begin
-        SetRange("Table Name", "Table Name"::Customer);
-        SetRange("No.", CustomerNo_P);
+        Rec.SetRange("Table Name", Rec."Table Name"::Customer);
+        Rec.SetRange("No.", CustomerNo_P);
         if CustomerNo_P = '' then
-            SetRange("No.", 'XXX');
+            Rec.SetRange("No.", 'XXX');
         CurrPage.Update(false);
     end;
 }

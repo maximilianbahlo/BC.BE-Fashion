@@ -16,29 +16,29 @@ page 5407570 "BET FN Free Text Attrs Assgd"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Sort Order"; "Sort Order")
+                field("Sort Order"; Rec."Sort Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sort Order.';
                     Visible = false;
                 }
-                field("Free Text Attribute Code"; "Free Text Attribute Code")
+                field("Free Text Attribute Code"; Rec."Free Text Attribute Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Free Text Attribute Code.';
                 }
-                field("Free Text Attribute Descr."; "Free Text Attribute Descr.")
+                field("Free Text Attribute Descr."; Rec."Free Text Attribute Descr.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Free Text Attribute Descr.';
@@ -48,16 +48,16 @@ page 5407570 "BET FN Free Text Attrs Assgd"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Free Text Attribute",
-                                                                   "Free Text Attribute Code",
+                                                                   Rec."Free Text Attribute Code",
                                                                    '',
                                                                    '',
                                                                    '',
                                                                    true,
                                                                    false,
-                                                                   FieldNo("Free Text Attribute Descr."));
+                                                                   Rec.FieldNo("Free Text Attribute Descr."));
                     end;
                 }
-                field("Free Text"; "Free Text")
+                field("Free Text"; Rec."Free Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Free Text.';
@@ -67,13 +67,13 @@ page 5407570 "BET FN Free Text Attrs Assgd"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Free Text Attr Assgd",
-                                                                   "Item No.",
-                                                                   "Webshop Channel Code",
-                                                                   "Free Text Attribute Code",
+                                                                   Rec."Item No.",
+                                                                   Rec."Webshop Channel Code",
+                                                                   Rec."Free Text Attribute Code",
                                                                    '',
                                                                    false,
                                                                    true,
-                                                                   FieldNo("Free Text"));
+                                                                   Rec.FieldNo("Free Text"));
                         CurrPage.Update(false);
                     end;
                 }
@@ -100,7 +100,7 @@ page 5407570 "BET FN Free Text Attrs Assgd"
                         FreeTextAttributeAssigned_LT: Record "BET FN Free Text Attr Assgd";
                     begin
                         CurrPage.SetSelectionFilter(FreeTextAttributeAssigned_LT);
-                        CopyFreeTextAttributeToItems(FreeTextAttributeAssigned_LT);
+                        Rec.CopyFreeTextAttributeToItems(FreeTextAttributeAssigned_LT);
                     end;
                 }
                 action("Copy to Channels")
@@ -115,7 +115,7 @@ page 5407570 "BET FN Free Text Attrs Assgd"
                         FreeTextAttributeAssigned_LT: Record "BET FN Free Text Attr Assgd";
                     begin
                         CurrPage.SetSelectionFilter(FreeTextAttributeAssigned_LT);
-                        CopyFreeTextAttributeToChannels(FreeTextAttributeAssigned_LT);
+                        Rec.CopyFreeTextAttributeToChannels(FreeTextAttributeAssigned_LT);
                     end;
                 }
             }
@@ -126,7 +126,7 @@ page 5407570 "BET FN Free Text Attrs Assgd"
     var
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
     begin
-        "Webshop Channel Code" := WebshopMgt_LC.GetDefaulltWebshopChannel();
+        Rec."Webshop Channel Code" := WebshopMgt_LC.GetDefaulltWebshopChannel();
     end;
 
     trigger OnOpenPage()

@@ -13,7 +13,7 @@
     "dependencies": [],
     "screenshots": [],
     "platform": "17.0.0.0",
-    "application": "17.2.0.0",
+    "application": "17.3.0.0",
     "idRanges": [{
             "from": 5079200,
             "to": 5079499
@@ -41,8 +41,9 @@
         "de-DE"
     ],
     "showMyCode": true,
-    "runtime": "6.1",
+    "runtime": "6.0",
     "features": [
-        "TranslationFile"
+        "TranslationFile",
+        "NoImplicitWith"
     ]
 }

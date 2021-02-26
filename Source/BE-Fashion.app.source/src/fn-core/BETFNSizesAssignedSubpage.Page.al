@@ -15,18 +15,18 @@ page 5079209 "BET FN Sizes Assigned Subpage"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
                     BlankZero = true;
                 }
-                field("Print Size"; "Print Size")
+                field("Print Size"; Rec."Print Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Print Size.';
@@ -39,13 +39,13 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                     Caption = 'Description';
                     Editable = false;
                 }
-                field("Statistic Size Run"; "Statistic Size Run")
+                field("Statistic Size Run"; Rec."Statistic Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Size Run.';
                     Visible = false;
                 }
-                field("Statistic Size"; "Statistic Size")
+                field("Statistic Size"; Rec."Statistic Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Size.';
@@ -195,9 +195,9 @@ page 5079209 "BET FN Sizes Assigned Subpage"
         SizeTxt: Label 'Size';
     begin
         Descrip_G := '';
-        if Size <> '' then
-            if SizeRunsTotal_GT.Get("Size Run") then
-                Descrip_G := SizeRunsTotal_GT.Description + ' ' + SizeTxt + ' ' + Size;
+        if Rec.Size <> '' then
+            if SizeRunsTotal_GT.Get(Rec."Size Run") then
+                Descrip_G := SizeRunsTotal_GT.Description + ' ' + SizeTxt + ' ' + Rec.Size;
 
         MatrixMgt_LC.GetCountrySizeTranslations(Rec, CountryArray_G, SizeTranslationArray_G);//FN ROP 25.06.18
 

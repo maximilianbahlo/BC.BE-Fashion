@@ -18,42 +18,42 @@ page 5138721 "BET FN Accessory Card"
             group(General)
             {
                 Caption = 'General';
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                 }
-                field(Producer; Producer)
+                field(Producer; Rec.Producer)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Producer.';
                 }
-                field("Producer Name"; "Producer Name")
+                field("Producer Name"; Rec."Producer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Producer Name.';
                 }
-                field("Producer Comment"; "Producer Comment")
+                field("Producer Comment"; Rec."Producer Comment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Producer Comment.';
                 }
-                field(Class; Class)
+                field(Class; Rec.Class)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Class.';
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';

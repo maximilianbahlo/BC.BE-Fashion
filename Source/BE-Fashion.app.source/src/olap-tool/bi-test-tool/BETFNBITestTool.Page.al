@@ -18,27 +18,27 @@ page 5407618 "BET FN BI Test Tool"
             group(General)
             {
                 Caption = 'General';
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
 
                     trigger OnValidate()
                     begin
                         Clear(OLAPManagement_GC);
-                        OLAPManagement_GC.CheckStartDate("Start Date");
+                        OLAPManagement_GC.CheckStartDate(Rec."Start Date");
                     end;
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
 
                     trigger OnValidate()
                     begin
                         Clear(OLAPManagement_GC);
-                        OLAPManagement_GC.CheckEndDate("Start Date", "End Date");
+                        OLAPManagement_GC.CheckEndDate(Rec."Start Date", Rec."End Date");
                     end;
                 }
-                field("Item Filter"; "Item Filter")
+                field("Item Filter"; Rec."Item Filter")
                 {
                     ApplicationArea = All;
 
@@ -57,12 +57,13 @@ page 5407618 "BET FN BI Test Tool"
                     trigger OnValidate()
                     begin
                         Clear(OLAPManagement_GC);
-                        OLAPManagement_GC.CheckItemFilter("Item Filter");
+                        OLAPManagement_GC.CheckItemFilter(Rec."Item Filter");
                     end;
                 }
-                field("Location Filter"; "Location Filter")
+                field("Location Filter"; Rec."Location Filter")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Location Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -78,10 +79,10 @@ page 5407618 "BET FN BI Test Tool"
                     trigger OnValidate()
                     begin
                         Clear(OLAPManagement_GC);
-                        OLAPManagement_GC.CheckLocationFilter("Location Filter");
+                        OLAPManagement_GC.CheckLocationFilter(Rec."Location Filter");
                     end;
                 }
-                field("Brand Filter"; "Brand Filter")
+                field("Brand Filter"; Rec."Brand Filter")
                 {
                     ApplicationArea = All;
 
@@ -99,10 +100,10 @@ page 5407618 "BET FN BI Test Tool"
                     trigger OnValidate()
                     begin
                         Clear(OLAPManagement_GC);
-                        OLAPManagement_GC.CheckBrandFilter("Brand Filter");
+                        OLAPManagement_GC.CheckBrandFilter(Rec."Brand Filter");
                     end;
                 }
-                field("Season Filter"; "Season Filter")
+                field("Season Filter"; Rec."Season Filter")
                 {
                     ApplicationArea = All;
 
@@ -120,10 +121,10 @@ page 5407618 "BET FN BI Test Tool"
                     trigger OnValidate()
                     begin
                         Clear(OLAPManagement_GC);
-                        OLAPManagement_GC.CheckSeasonFilter("Season Filter");
+                        OLAPManagement_GC.CheckSeasonFilter(Rec."Season Filter");
                     end;
                 }
-                field("Item Category Filter"; "Item Category Filter")
+                field("Item Category Filter"; Rec."Item Category Filter")
                 {
                     ApplicationArea = All;
 
@@ -141,10 +142,10 @@ page 5407618 "BET FN BI Test Tool"
                     trigger OnValidate()
                     begin
                         Clear(OLAPManagement_GC);
-                        OLAPManagement_GC.CheckItemCategoryFilter("Item Category Filter");
+                        OLAPManagement_GC.CheckItemCategoryFilter(Rec."Item Category Filter");
                     end;
                 }
-                field("Main Waregroup Filter"; "Main Waregroup Filter")
+                field("Main Waregroup Filter"; Rec."Main Waregroup Filter")
                 {
                     ApplicationArea = All;
 
@@ -162,10 +163,10 @@ page 5407618 "BET FN BI Test Tool"
                     trigger OnValidate()
                     begin
                         Clear(OLAPManagement_GC);
-                        OLAPManagement_GC.CheckMainWaregroupFilter("Main Waregroup Filter");
+                        OLAPManagement_GC.CheckMainWaregroupFilter(Rec."Main Waregroup Filter");
                     end;
                 }
-                field("Division Filter"; "Division Filter")
+                field("Division Filter"; Rec."Division Filter")
                 {
                     ApplicationArea = All;
 
@@ -183,7 +184,7 @@ page 5407618 "BET FN BI Test Tool"
                     trigger OnValidate()
                     begin
                         Clear(OLAPManagement_GC);
-                        OLAPManagement_GC.CheckDivisionFilter("Division Filter");
+                        OLAPManagement_GC.CheckDivisionFilter(Rec."Division Filter");
                     end;
                 }
             }

@@ -19,17 +19,17 @@ page 5407702 "BET FN MDE Packages"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Package Number.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Quantity in Package.';
                 }
-                field("Picking Container Picture"; "Picking Container Picture")
+                field("Picking Container Picture"; Rec."Picking Container Picture")
                 {
                     ApplicationArea = All;
                     Editable = false;
@@ -57,7 +57,7 @@ page 5407702 "BET FN MDE Packages"
                 var
                     MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
                 begin
-                    MDEPickWhseMgt_LC.ShowPackageDetails("No.");
+                    MDEPickWhseMgt_LC.ShowPackageDetails(Rec."No.");
                 end;
             }
         }
@@ -65,7 +65,7 @@ page 5407702 "BET FN MDE Packages"
 
     trigger OnAfterGetRecord()
     begin
-        CalcFields("Picking Container Picture");
+        Rec.CalcFields("Picking Container Picture");
     end;
 }
 

@@ -19,62 +19,62 @@ page 5407568 "BET FN WS Event Journal"
         {
             repeater(Group)
             {
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field("Event Date"; "Event Date")
+                field("Event Date"; Rec."Event Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event Date.';
                 }
-                field("Event Time"; "Event Time")
+                field("Event Time"; Rec."Event Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event Time.';
                 }
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Event Type"; "Event Type")
+                field("Event Type"; Rec."Event Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event Type.';
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Filter"; Filter)
+                field("Filter"; Rec.Filter)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Filter.';
                 }
-                field("Error Checked"; "Error Checked")
+                field("Error Checked"; Rec."Error Checked")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Checked.';

@@ -8,7 +8,7 @@ pageextension 5407899 "BET FN Sales Invoice Subp Ext" extends "Sales Invoice Sub
     {
         addafter("No.")
         {
-            field("No. 2"; "BET FN No 2")
+            field("No. 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
@@ -17,27 +17,27 @@ pageextension 5407899 "BET FN Sales Invoice Subp Ext" extends "Sales Invoice Sub
 
         addafter("Return Reason Code")
         {
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
             }
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
@@ -87,7 +87,7 @@ pageextension 5407899 "BET FN Sales Invoice Subp Ext" extends "Sales Invoice Sub
     procedure FindLastRecord_FN()
     begin
         CurrPage.SaveRecord();
-        if FindLast() then;
+        if Rec.FindLast() then;
         CurrPage.Update(false);
     end;
 }

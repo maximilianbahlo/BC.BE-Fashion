@@ -262,7 +262,7 @@ codeunit 92026 "BET FN Freight Costs"
     var
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt FN";
+        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         // WA buchen
@@ -274,7 +274,7 @@ codeunit 92026 "BET FN Freight Costs"
         WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        WhsePostShipmentFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostShipmentFN.BETFNSetCreateInvoice(CreateInvoice_P);
         WhsePostShipmentFN.Run(WarehouseShipmentLine);  // FN Buchungsfunktion
     end;
 

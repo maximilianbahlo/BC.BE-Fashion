@@ -20,33 +20,33 @@ page 5079374 "BET FN NOS Proposal"
                 group(Control1117300009)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
-                            if AssistEdit(xRec) then
+                            if Rec.AssistEdit(xRec) then
                                 CurrPage.Update();
                         end;
                     }
-                    field("Start Date"; "Start Date")
+                    field("Start Date"; Rec."Start Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Start Date.';
                     }
-                    field("Ending Date"; "Ending Date")
+                    field("Ending Date"; Rec."Ending Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ending Date.';
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                     }
-                    field("Price Group"; "Price Group")
+                    field("Price Group"; Rec."Price Group")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Customer Price Group.';
@@ -55,17 +55,17 @@ page 5079374 "BET FN NOS Proposal"
                 group(Control1117300008)
                 {
                     ShowCaption = false;
-                    field("Nos. of Item/Colours"; "Nos. of Item/Colours")
+                    field("Nos. of Item/Colours"; Rec."Nos. of Item/Colours")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Nos. of Item/Colours.';
                     }
-                    field("Total Qantitiy"; "Total Qantitiy")
+                    field("Total Qantitiy"; Rec."Total Qantitiy")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Total Qantitiy.';
                     }
-                    field("Unit Cost Amount"; "Unit Cost Amount")
+                    field("Unit Cost Amount"; Rec."Unit Cost Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Unit Cost Amount.';
@@ -121,7 +121,7 @@ page 5079374 "BET FN NOS Proposal"
                     var
                         NOSPropHead_LT: Record "BET FN NOS Proposal Header";
                     begin
-                        NOSPropHead_LT.SetRange("No.", "No.");
+                        NOSPropHead_LT.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"BET FN NOS Proposal Create", true, false, NOSPropHead_LT);
                     end;
                 }
@@ -142,7 +142,7 @@ page 5079374 "BET FN NOS Proposal"
             if not Confirm(RenumberPriceListQst, false) then
                 exit;
         PriceLine_GT.Reset();
-        PriceLine_GT.SetRange("Document No.", "No.");
+        PriceLine_GT.SetRange("Document No.", Rec."No.");
         Cnt_G := 0;
         if PriceLine_GT.Find('-') then
             repeat

@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 page 5079288 "BET FN Stock Shlf Prot Ent"
 {
@@ -18,54 +19,54 @@ page 5079288 "BET FN Stock Shlf Prot Ent"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("User ID"; "User ID")
+                field("User ID"; Rec."User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the User ID.';
                 }
-                field("Counting Date"; "Counting Date")
+                field("Counting Date"; Rec."Counting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Counting Date.';
                     Editable = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Editable = false;
                 }
-                field("Shelf/Bin No."; "Shelf/Bin No.")
+                field("Shelf/Bin No."; Rec."Shelf/Bin No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shelf/Bin No.';
                 }
-                field("Ident Numbers Type"; "Ident Numbers Type")
+                field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                 }
-                field("Serial No."; "Serial No.")
+                field("Serial No."; Rec."Serial No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Serial No.';
                 }
-                field("Lot No."; "Lot No.")
+                field("Lot No."; Rec."Lot No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot No.';
                 }
-                field("EAN-Code"; "EAN-Code")
+                field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EAN-Code.';
                 }
-                field("Unknown Barcode"; "Unknown Barcode")
+                field("Unknown Barcode"; Rec."Unknown Barcode")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unknown Barcode.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';

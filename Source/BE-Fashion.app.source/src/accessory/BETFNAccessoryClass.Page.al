@@ -2,7 +2,6 @@
 /// [accessory]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5138720 "BET FN Accessory Class"
 {
     ApplicationArea = All;
@@ -49,6 +48,4 @@ page 5138720 "BET FN Accessory Class"
     {
     }
 }
-
-//#pragma implicitwith restore
 

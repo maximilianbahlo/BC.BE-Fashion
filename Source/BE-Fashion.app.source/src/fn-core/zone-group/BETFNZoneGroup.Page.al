@@ -16,17 +16,17 @@ page 5232656 "BET FN Zone Group"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Description.';
                 }
-                field("No. of Zones assigned"; "No. of Zones assigned")
+                field("No. of Zones assigned"; Rec."No. of Zones assigned")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the No. of Zones assigned.';

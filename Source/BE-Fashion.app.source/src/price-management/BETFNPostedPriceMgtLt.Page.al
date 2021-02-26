@@ -22,27 +22,27 @@ page 5232621 "BET FN Posted Price Mgt Lt"
             repeater(Control5079208)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Reduction Date"; "Reduction Date")
+                field("Reduction Date"; Rec."Reduction Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Date.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Reduction Amount"; "Reduction Amount")
+                field("Reduction Amount"; Rec."Reduction Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction Amount.';
                 }
-                field("Inventory Sales Value"; "Inventory Sales Value")
+                field("Inventory Sales Value"; Rec."Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the sales value of the inventory.';

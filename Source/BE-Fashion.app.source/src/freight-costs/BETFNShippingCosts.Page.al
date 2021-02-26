@@ -17,57 +17,57 @@ page 5079268 "BET FN Shipping Costs"
         {
             repeater(Group)
             {
-                field("Type of Calculation"; "Type of Calculation")
+                field("Type of Calculation"; Rec."Type of Calculation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type of Calculation.';
                 }
-                field("Shipping Agent Code"; "Shipping Agent Code")
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Code.';
                 }
-                field("Shipping Agent Name"; "Shipping Agent Name")
+                field("Shipping Agent Name"; Rec."Shipping Agent Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Name.';
                 }
-                field("Shipping Agent Service Code"; "Shipping Agent Service Code")
+                field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Service Code.';
                 }
-                field("Shipping Unit"; "Shipping Unit")
+                field("Shipping Unit"; Rec."Shipping Unit")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Unit.';
                 }
-                field("Country Code"; "Country Code")
+                field("Country Code"; Rec."Country Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country Code.';
                 }
-                field("Weightto/Volumeto/No.ofShUnit"; "Weightto/Volumeto/No.ofShUnit")
+                field("Weightto/Volumeto/No.ofShUnit"; Rec."Weightto/Volumeto/No.ofShUnit")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weightto/Volumeto/No.ofShUnit.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                 }
-                field(Costs; Costs)
+                field(Costs; Rec.Costs)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Costs.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Inland/Abroad"; "Inland/Abroad")
+                field("Inland/Abroad"; Rec."Inland/Abroad")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inland/Abroad.';

@@ -23,60 +23,60 @@ page 5079216 "BET FN Assigned Colours"
             repeater(Control5079214)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                 }
-                field("Nos. Seasons"; "Nos. Seasons")
+                field("Nos. Seasons"; Rec."Nos. Seasons")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of seasons.';
                     Visible = false;
                 }
-                field("Last Season"; "Last Season")
+                field("Last Season"; Rec."Last Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Season.';
                     Visible = false;
                 }
-                field(NOS; NOS)
+                field(NOS; Rec.NOS)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
                 }
-                field("Restocking by"; "Restocking by")
+                field("Restocking by"; Rec."Restocking by")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies how the item will be restocked.';
                 }
-                field("NOS Starting Date"; "NOS Starting Date")
+                field("NOS Starting Date"; Rec."NOS Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the NOS Starting Date.';
                 }
-                field("NOS Ending Date"; "NOS Ending Date")
+                field("NOS Ending Date"; Rec."NOS Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the NOS Ending Date.';
                 }
-                field("RGB Value"; "RGB Value")
+                field("RGB Value"; Rec."RGB Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value.';

@@ -25,84 +25,84 @@ page 5079420 "BET FN Fashion Items By Vendor"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Editable = false;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
-                field("Purchase Type"; "BET FN Purchase Type")
+                field("Purchase Type"; Rec."BET FN Purchase Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Type.';
                 }
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Ident Numbers Type"; "BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field(FDim1; "BET FN FDim1")
+                field(FDim1; Rec."BET FN FDim1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 1.';
                     CaptionClass = DimCaption_G[1];
                 }
-                field(FDim2; "BET FN FDim2")
+                field(FDim2; Rec."BET FN FDim2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 2.';
                     CaptionClass = DimCaption_G[2];
                 }
-                field(Inventory; Inventory)
+                field(Inventory; Rec.Inventory)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory.';
                     Editable = false;
                 }
-                field("Qty. on Sales Order"; "Qty. on Sales Order")
+                field("Qty. on Sales Order"; Rec."Qty. on Sales Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Sales Orders.';
                     Editable = false;
                 }
-                field("Qty. on Purch. Order"; "Qty. on Purch. Order")
+                field("Qty. on Purch. Order"; Rec."Qty. on Purch. Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Purchase Orders.';
                     Editable = false;
                 }
-                field("Unit Cost"; "Unit Cost")
+                field("Unit Cost"; Rec."Unit Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
@@ -110,7 +110,7 @@ page 5079420 "BET FN Fashion Items By Vendor"
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Sales (Qty.)"; "Sales (Qty.)")
+                field("Sales (Qty.)"; Rec."Sales (Qty.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the quantity of sales.';

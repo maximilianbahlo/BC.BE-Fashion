@@ -22,162 +22,162 @@ page 5079477 "BET FN OUT INVRPT List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Creation Time"; "Creation Time")
+                field("Creation Time"; Rec."Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Time.';
                 }
-                field("File created"; "File created")
+                field("File created"; Rec."File created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File created.';
                 }
-                field("File Creation Date"; "File Creation Date")
+                field("File Creation Date"; Rec."File Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Creation Date.';
                 }
-                field("File Creation Time"; "File Creation Time")
+                field("File Creation Time"; Rec."File Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Creation Time.';
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field("Record Key"; "Record Key")
+                field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key.';
                 }
-                field("Message Name"; "Message Name")
+                field("Message Name"; Rec."Message Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Name.';
                 }
-                field("Message Version"; "Message Version")
+                field("Message Version"; Rec."Message Version")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Version.';
                 }
-                field("Message Release"; "Message Release")
+                field("Message Release"; Rec."Message Release")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Release.';
                 }
-                field("ID Receiver"; "ID Receiver")
+                field("ID Receiver"; Rec."ID Receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver ID.';
                 }
-                field("ID Sender"; "ID Sender")
+                field("ID Sender"; Rec."ID Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender ID.';
                 }
-                field("Record Key 2"; "Record Key 2")
+                field("Record Key 2"; Rec."Record Key 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key 2.';
                 }
-                field("Inventory Report No."; "Inventory Report No.")
+                field("Inventory Report No."; Rec."Inventory Report No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Report No.';
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date.';
                 }
-                field("Inventory Report Date"; "Inventory Report Date")
+                field("Inventory Report Date"; Rec."Inventory Report Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Report Date.';
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Date.';
                 }
-                field("GLN Seller"; "GLN Seller")
+                field("GLN Seller"; Rec."GLN Seller")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Seller.';
                 }
-                field("GLN Supplier"; "GLN Supplier")
+                field("GLN Supplier"; Rec."GLN Supplier")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Supplier.';
                 }
-                field("GLN Reporter"; "GLN Reporter")
+                field("GLN Reporter"; Rec."GLN Reporter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Reporter.';
                 }
-                field("Purchasing Department"; "Purchasing Department")
+                field("Purchasing Department"; Rec."Purchasing Department")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchasing Department.';
                 }
-                field("GLN Location"; "GLN Location")
+                field("GLN Location"; Rec."GLN Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Location.';
                 }
-                field("Report Document Type"; "Report Document Type")
+                field("Report Document Type"; Rec."Report Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Report Document Type.';
                 }
-                field("GLN Sender Location"; "GLN Sender Location")
+                field("GLN Sender Location"; Rec."GLN Sender Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Sender Location.';
                 }
-                field("GLN Receiver Location"; "GLN Receiver Location")
+                field("GLN Receiver Location"; Rec."GLN Receiver Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Receiver Location.';
                 }
-                field("Transfer Date"; "Transfer Date")
+                field("Transfer Date"; Rec."Transfer Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer Date.';
                 }
-                field("Department of Branch Inv. Rep."; "Department of Branch Inv. Rep.")
+                field("Department of Branch Inv. Rep."; Rec."Department of Branch Inv. Rep.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Department of Branch Inv. Rep.';
                 }
-                field("Department of Receiving Branch"; "Department of Receiving Branch")
+                field("Department of Receiving Branch"; Rec."Department of Receiving Branch")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Department of Receiving Branch.';

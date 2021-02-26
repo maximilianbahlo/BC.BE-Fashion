@@ -14,14 +14,14 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
             begin
                 CustomerSearch_LP.LookupMode(true);
                 if CustomerSearch_LP.RunModal() = Action::LookupOK then
-                    Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
+                    Rec.Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
                 CurrPage.Update(true);
             end;
         }
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -30,7 +30,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; "BET FN Payment Method Desc")
+            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -57,7 +57,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                     begin
                         Clear(SalesLine_LT);
 
-                        Modify(true);
+                        Rec.Modify(true);
                         Barcode_L := Barcode_G;
 
                         BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_G, Rec, Cancel_G, '');

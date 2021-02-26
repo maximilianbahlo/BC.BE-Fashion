@@ -27,12 +27,14 @@ page 5079319 "BET FN Sales Orders By Date"
                 field("Date Option"; DateOption_G)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Date Option.';
                     OptionCaption = 'Outst. Orders Amount (by Shipment Date),New Orders booked (by Order Date)';
                 }
                 field("Only Moved"; OnlyMoved_G)
                 {
                     ApplicationArea = All;
                     OptionCaption = 'All,Only with Values';
+                    ToolTip = 'Specifies the Only Moved.';
 
                     trigger OnValidate()
                     begin
@@ -50,6 +52,7 @@ page 5079319 "BET FN Sales Orders By Date"
                 {
                     ApplicationArea = All;
                     Caption = 'Column Set';
+                    ToolTip = 'Specifies the Column Set.';
                     Editable = false;
                 }
             }
@@ -96,7 +99,7 @@ page 5079319 "BET FN Sales Orders By Date"
 
     trigger OnOpenPage()
     begin
-        SetFilter("Customer Posting Group", '<>ZAMI');
+        Rec.SetFilter("Customer Posting Group", '<>ZAMI');
     end;
 
     var
@@ -144,12 +147,12 @@ page 5079319 "BET FN Sales Orders By Date"
 
     local procedure AllOnlyMovedGOnPush()
     begin
-        SetRange("Outstanding Orders (LCY)");
+        Rec.SetRange("Outstanding Orders (LCY)");
     end;
 
     local procedure MovedOnlyMovedGOnPush()
     begin
-        SetFilter("Outstanding Orders (LCY)", '<>0');
+        Rec.SetFilter("Outstanding Orders (LCY)", '<>0');
     end;
 
     local procedure AllOnlyMovedGOnValidate()

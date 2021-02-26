@@ -549,9 +549,9 @@ table 5079252 "BET FN Price Mgt Line"
     end;
 
     var
-        FashionSetupRead: Boolean;
         FashionSetup: Record "BET FN Fashion Setup";
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        FashionSetupRead: Boolean;
 
     local procedure GetFashionSetup()
     begin

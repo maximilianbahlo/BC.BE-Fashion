@@ -17,72 +17,72 @@ page 5407787 "BET FN VERPAC"
         {
             repeater(Group)
             {
-                field("Record Key"; "Record Key")
+                field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key.';
                 }
-                field("Hierarchical ID No."; "Hierarchical ID No.")
+                field("Hierarchical ID No."; Rec."Hierarchical ID No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Hierarchical ID No.';
                 }
-                field("No. of packages per hierarchy"; "No. of packages per hierarchy")
+                field("No. of packages per hierarchy"; Rec."No. of packages per hierarchy")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of packages per hierarchy.';
                 }
-                field("Packing Type"; "Packing Type")
+                field("Packing Type"; Rec."Packing Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Packing Type.';
                 }
-                field("Total Net Weight"; "Total Net Weight")
+                field("Total Net Weight"; Rec."Total Net Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Net Weight.';
                 }
-                field("Total Gross Weight"; "Total Gross Weight")
+                field("Total Gross Weight"; Rec."Total Gross Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Gross Weight.';
                 }
-                field("Measuring Unit Weight"; "Measuring Unit Weight")
+                field("Measuring Unit Weight"; Rec."Measuring Unit Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Measuring Unit Weight.';
                 }
-                field(Length; Length)
+                field(Length; Rec.Length)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Length.';
                 }
-                field(Width; Width)
+                field(Width; Rec.Width)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Width.';
                 }
-                field(Height; Height)
+                field(Height; Rec.Height)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Height.';
                 }
-                field("Measuring Unit of Dimensions"; "Measuring Unit of Dimensions")
+                field("Measuring Unit of Dimensions"; Rec."Measuring Unit of Dimensions")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Measuring Unit of Dimensions.';
                 }
-                field("Label Indicator Code"; "Label Indicator Code")
+                field("Label Indicator Code"; Rec."Label Indicator Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Label Indicator Code.';
                 }
-                field("First ID NVE"; "First ID NVE")
+                field("First ID NVE"; Rec."First ID NVE")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the First ID NVE.';
                 }
-                field("Last ID NVE"; "Last ID NVE")
+                field("Last ID NVE"; Rec."Last ID NVE")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last ID NVE.';

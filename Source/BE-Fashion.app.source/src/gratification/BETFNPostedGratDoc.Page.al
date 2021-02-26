@@ -27,34 +27,34 @@ page 5232700 "BET FN Posted Grat Doc"
                 group(Control1117300010)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                     }
-                    field("Evaluation Period"; "Evaluation Period")
+                    field("Evaluation Period"; Rec."Evaluation Period")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Evaluation Period.';
                         Enabled = false;
                         Visible = false;
                     }
-                    field("Starting Date"; "Starting Date")
+                    field("Starting Date"; Rec."Starting Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Starting Date.';
                     }
-                    field("Ending Date"; "Ending Date")
+                    field("Ending Date"; Rec."Ending Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ending Date.';
                     }
-                    field("Gratification Type"; "Gratification Type")
+                    field("Gratification Type"; Rec."Gratification Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Gratification Type.';
@@ -65,42 +65,42 @@ page 5232700 "BET FN Posted Grat Doc"
                 group(Control1117300008)
                 {
                     ShowCaption = false;
-                    field("Created by"; "Created by")
+                    field("Created by"; Rec."Created by")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Created by.';
                     }
-                    field("Creation Date"; "Creation Date")
+                    field("Creation Date"; Rec."Creation Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Creation Date.';
                         Editable = false;
                     }
-                    field("No. Lines"; "No. Lines")
+                    field("No. Lines"; Rec."No. Lines")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No. Lines.';
                     }
-                    field("No. with Gratification"; "No. with Gratification")
+                    field("No. with Gratification"; Rec."No. with Gratification")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No. with Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
-                    field("No. without Gratification"; "No. without Gratification")
+                    field("No. without Gratification"; Rec."No. without Gratification")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No. without Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
-                    field("Calculated Grat. Amount (LCY)"; "Calculated Grat. Amount (LCY)")
+                    field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
                     }
-                    field("Create Voucher"; "Create Voucher")
+                    field("Create Voucher"; Rec."Create Voucher")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if a voucher should be created.';

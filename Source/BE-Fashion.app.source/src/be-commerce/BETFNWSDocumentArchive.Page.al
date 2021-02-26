@@ -1,11 +1,11 @@
 /// <summary>
-/// [be-commerce]
-/// Modules: 
+/// 
+/// 
+/// Modules: [be-commerce]
 /// </summary>
 page 5407587 "BET FN WS Document Archive"
 {
-    // [be-commerce]
-
+    UsageCategory = None;
     Caption = 'Webshop Document Archive';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -21,69 +21,69 @@ page 5407587 "BET FN WS Document Archive"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                 }
-                field(Warning; Warning)
+                field(Warning; Rec.Warning)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Warning.';
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field("Order Change"; "Order Change")
+                field("Order Change"; Rec."Order Change")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Change.';
                     Visible = true;
                 }
-                field(orderId; orderId)
+                field(orderId; Rec.orderId)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the orderId.';
                     Caption = 'orderID';
                 }
-                field("Document created"; "Document created")
+                field("Document created"; Rec."Document created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Document has been created.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Document Creation Date"; "Document Creation Date")
+                field("Document Creation Date"; Rec."Document Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Creation Date.';
                 }
-                field("Document Creation Time"; "Document Creation Time")
+                field("Document Creation Time"; Rec."Document Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Creation Time.';
@@ -98,37 +98,37 @@ page 5407587 "BET FN WS Document Archive"
             group("Converted Data")
             {
                 Caption = 'Converted Data';
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Test Order"; "Test Order")
+                field("Test Order"; Rec."Test Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Test Order.';
                 }
-                field("registered Customer"; "registered Customer")
+                field("registered Customer"; Rec."registered Customer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the registered Customer.';
                 }
-                field("Order Type"; "Order Type")
+                field("Order Type"; Rec."Order Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type.';
                 }
-                field("Order Date"; "Order Date")
+                field("Order Date"; Rec."Order Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Date.';
                 }
-                field("Order Time"; "Order Time")
+                field("Order Time"; Rec."Order Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Time.';
                 }
-                field("Warhouse Shipment Date"; "Warhouse Shipment Date")
+                field("Warhouse Shipment Date"; Rec."Warhouse Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Warhouse Shipment Date.';
@@ -136,99 +136,99 @@ page 5407587 "BET FN WS Document Archive"
                 group("Order Values")
                 {
                     Caption = 'Order Values';
-                    field("Currency Code"; "Currency Code")
+                    field("Currency Code"; Rec."Currency Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Currency Code.';
                     }
-                    field("Sub Total"; "Sub Total")
+                    field("Sub Total"; Rec."Sub Total")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Sub Total.';
                     }
-                    field("Lines Total to pay"; "Lines Total to pay")
+                    field("Lines Total to pay"; Rec."Lines Total to pay")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Lines Total to pay.';
                     }
-                    field("VAT Amount"; "VAT Amount")
+                    field("VAT Amount"; Rec."VAT Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the VAT Amount.';
                     }
-                    field("Shipping Cost"; "Shipping Cost")
+                    field("Shipping Cost"; Rec."Shipping Cost")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shipping Cost.';
                     }
-                    field("Payment Cost"; "Payment Cost")
+                    field("Payment Cost"; Rec."Payment Cost")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Payment Cost.';
                     }
-                    field("Lines Total"; "Lines Total")
+                    field("Lines Total"; Rec."Lines Total")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Lines Total.';
                         Caption = 'Lines Total';
                     }
-                    field("Total Amount"; "Total Amount")
+                    field("Total Amount"; Rec."Total Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Total Amount.';
                     }
                 }
-                field("Gift Wrapped"; "Gift Wrapped")
+                field("Gift Wrapped"; Rec."Gift Wrapped")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gift Wrapped.';
                 }
-                field("Customer No."; "Customer No.")
+                field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer No.';
                 }
-                field("Country/Region Code"; "Country/Region Code")
+                field("Country/Region Code"; Rec."Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region Code.';
                 }
-                field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Country/Region Code.';
                 }
-                field("Shipping Method ID"; "Shipping Method ID")
+                field("Shipping Method ID"; Rec."Shipping Method ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Method ID.';
                 }
-                field("Shipping Agent Code"; "Shipping Agent Code")
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Code.';
                 }
-                field("Shipping Agent Service Code"; "Shipping Agent Service Code")
+                field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Service Code.';
                 }
-                field("Payment Method ID"; "Payment Method ID")
+                field("Payment Method ID"; Rec."Payment Method ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Method ID.';
                 }
-                field("Language Code"; "Language Code")
+                field("Language Code"; Rec."Language Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Language Code.';
                 }
-                field("Payment Method Code"; "Payment Method Code")
+                field("Payment Method Code"; Rec."Payment Method Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Method Code.';
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Code.';
@@ -237,97 +237,97 @@ page 5407587 "BET FN WS Document Archive"
             group("Order Data")
             {
                 Caption = 'Order Data';
-                field(webshopChannel; webshopChannel)
+                field(webshopChannel; Rec.webshopChannel)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the webshopChannel.';
                 }
-                field(subclient; subclient)
+                field(subclient; Rec.subclient)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the subclient.';
                 }
-                field(customerIP; customerIP)
+                field(customerIP; Rec.customerIP)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the customerIP.';
                 }
-                field(orderType; orderType)
+                field(orderType; Rec.orderType)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the orderType.';
                 }
-                field(orderDate; orderDate)
+                field(orderDate; Rec.orderDate)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the orderDate.';
                 }
-                field(adChannel; adChannel)
+                field(adChannel; Rec.adChannel)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the adChannel.';
                 }
-                field(adMedia; adMedia)
+                field(adMedia; Rec.adMedia)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the adMedia.';
                 }
-                field(customerComment; customerComment)
+                field(customerComment; Rec.customerComment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the customerComment.';
                 }
-                field(shippingMethodId; shippingMethodId)
+                field(shippingMethodId; Rec.shippingMethodId)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the shippingMethodId.';
                 }
-                field(language; language)
+                field(language; Rec.language)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the language.';
                 }
-                field(subtotal; subtotal)
+                field(subtotal; Rec.subtotal)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the subtotal.';
                 }
-                field(tax; tax)
+                field(tax; Rec.tax)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the tax.';
                 }
-                field(shippingCosts; shippingCosts)
+                field(shippingCosts; Rec.shippingCosts)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the shippingCosts.';
                 }
-                field(paymentCosts; paymentCosts)
+                field(paymentCosts; Rec.paymentCosts)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the paymentCosts.';
                 }
-                field(totalAmount; totalAmount)
+                field(totalAmount; Rec.totalAmount)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the totalAmount.';
                 }
-                field(currency; currency)
+                field(currency; Rec.currency)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the currency.';
                 }
-                field(paymentMethodId; paymentMethodId)
+                field(paymentMethodId; Rec.paymentMethodId)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the paymentMethodId.';
                 }
-                field(transactionId; transactionId)
+                field(transactionId; Rec.transactionId)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the transactionId.';
                 }
-                field(warhouseShipmentDate; warhouseShipmentDate)
+                field(warhouseShipmentDate; Rec.warhouseShipmentDate)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the warhouseShipmentDate.';
@@ -336,77 +336,77 @@ page 5407587 "BET FN WS Document Archive"
             group(Auftragsadresse)
             {
                 Caption = 'Order Data';
-                field(customerNo; customerNo)
+                field(customerNo; Rec.customerNo)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the customerNo.';
                 }
-                field(contactNo; contactNo)
+                field(contactNo; Rec.contactNo)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactNo.';
                 }
-                field(salutation; salutation)
+                field(salutation; Rec.salutation)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the salutation.';
                 }
-                field(title; title)
+                field(title; Rec.title)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the title.';
                 }
-                field(name; name)
+                field(name; Rec.name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the name.';
                 }
-                field(name2; name2)
+                field(name2; Rec.name2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the name2.';
                 }
-                field(street; street)
+                field(street; Rec.street)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the street.';
                 }
-                field(housenumber; housenumber)
+                field(housenumber; Rec.housenumber)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the housenumber.';
                 }
-                field(addressSecondLine; addressSecondLine)
+                field(addressSecondLine; Rec.addressSecondLine)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the addressSecondLine.';
                 }
-                field(zip; zip)
+                field(zip; Rec.zip)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the zip.';
                 }
-                field(city; city)
+                field(city; Rec.city)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the city.';
                 }
-                field(iso_country; iso_country)
+                field(iso_country; Rec.iso_country)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the iso_country.';
                 }
-                field(state; state)
+                field(state; Rec.state)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the state.';
                 }
-                field(email; email)
+                field(email; Rec.email)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the email.';
                 }
-                field(phone; phone)
+                field(phone; Rec.phone)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the phone no.';
@@ -415,77 +415,77 @@ page 5407587 "BET FN WS Document Archive"
             group("Billing Address")
             {
                 Caption = 'Billing Address';
-                field("customerNo (Billing)"; "customerNo (Billing)")
+                field("customerNo (Billing)"; Rec."customerNo (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the customerNo (Billing).';
                 }
-                field("contactNo (Billing)"; "contactNo (Billing)")
+                field("contactNo (Billing)"; Rec."contactNo (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactNo (Billing).';
                 }
-                field("salutation (Billing)"; "salutation (Billing)")
+                field("salutation (Billing)"; Rec."salutation (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the salutation (Billing).';
                 }
-                field("title (Billing)"; "title (Billing)")
+                field("title (Billing)"; Rec."title (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the title (Billing).';
                 }
-                field("name (Billing)"; "name (Billing)")
+                field("name (Billing)"; Rec."name (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the name (Billing).';
                 }
-                field("name2 (Billing)"; "name2 (Billing)")
+                field("name2 (Billing)"; Rec."name2 (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the name2 (Billing).';
                 }
-                field("street (Billing)"; "street (Billing)")
+                field("street (Billing)"; Rec."street (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the street (Billing).';
                 }
-                field("housenumber (Billing)"; "housenumber (Billing)")
+                field("housenumber (Billing)"; Rec."housenumber (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the housenumber (Billing).';
                 }
-                field("addressSecondLine (Billing)"; "addressSecondLine (Billing)")
+                field("addressSecondLine (Billing)"; Rec."addressSecondLine (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the addressSecondLine (Billing).';
                 }
-                field("zip (Billing)"; "zip (Billing)")
+                field("zip (Billing)"; Rec."zip (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the zip (Billing).';
                 }
-                field("city (Billing)"; "city (Billing)")
+                field("city (Billing)"; Rec."city (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the city (Billing).';
                 }
-                field("iso_country (Billing)"; "iso_country (Billing)")
+                field("iso_country (Billing)"; Rec."iso_country (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the iso_country (Billing).';
                 }
-                field("state (Billing)"; "state (Billing)")
+                field("state (Billing)"; Rec."state (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the state (Billing).';
                 }
-                field("email (Billing)"; "email (Billing)")
+                field("email (Billing)"; Rec."email (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the email (Billing).';
                 }
-                field("phone (Billing)"; "phone (Billing)")
+                field("phone (Billing)"; Rec."phone (Billing)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the phone (Billing).';
@@ -494,62 +494,62 @@ page 5407587 "BET FN WS Document Archive"
             group("Shipping Address")
             {
                 Caption = 'Shipping Address';
-                field("salutation (Shipping)"; "salutation (Shipping)")
+                field("salutation (Shipping)"; Rec."salutation (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the salutation (Shipping).';
                 }
-                field("title (Shipping)"; "title (Shipping)")
+                field("title (Shipping)"; Rec."title (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the title (Shipping).';
                 }
-                field("name (Shipping)"; "name (Shipping)")
+                field("name (Shipping)"; Rec."name (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the name (Shipping).';
                 }
-                field("name2 (Shipping)"; "name2 (Shipping)")
+                field("name2 (Shipping)"; Rec."name2 (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the name2 (Shipping).';
                 }
-                field("street (Shipping)"; "street (Shipping)")
+                field("street (Shipping)"; Rec."street (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the street (Shipping).';
                 }
-                field("housenumber (Shipping)"; "housenumber (Shipping)")
+                field("housenumber (Shipping)"; Rec."housenumber (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the housenumber (Shipping).';
                 }
-                field("addressSecondLine (Shipping)"; "addressSecondLine (Shipping)")
+                field("addressSecondLine (Shipping)"; Rec."addressSecondLine (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the addressSecondLine (Shipping).';
                 }
-                field("zip (Shipping)"; "zip (Shipping)")
+                field("zip (Shipping)"; Rec."zip (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the zip (Shipping).';
                 }
-                field("city (Shipping)"; "city (Shipping)")
+                field("city (Shipping)"; Rec."city (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the city (Shipping).';
                 }
-                field("iso_country (Shipping)"; "iso_country (Shipping)")
+                field("iso_country (Shipping)"; Rec."iso_country (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the iso_country (Shipping).';
                 }
-                field("state (Shipping)"; "state (Shipping)")
+                field("state (Shipping)"; Rec."state (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the state (Shipping).';
                 }
-                field("phone (Shipping)"; "phone (Shipping)")
+                field("phone (Shipping)"; Rec."phone (Shipping)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the phone (Shipping).';
@@ -624,7 +624,7 @@ page 5407587 "BET FN WS Document Archive"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.WebshopDocHeaderFactbox.Page.SetDocHeader("No.");
+        CurrPage.WebshopDocHeaderFactbox.Page.SetDocHeader(Rec."No.");
     end;
 }
 

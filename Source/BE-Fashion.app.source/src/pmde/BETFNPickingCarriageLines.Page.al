@@ -17,48 +17,48 @@ page 5407709 "BET FN Picking Carriage Lines"
         {
             repeater(Group)
             {
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Document No. for this Document.';
                     Visible = false;
                 }
-                field("Container No."; "Container No.")
+                field("Container No."; Rec."Container No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Container No. for this Line. This must be unique!';
                 }
-                field(Barcode; Barcode)
+                field(Barcode; Rec.Barcode)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Barcode for the container no.! This Field is intial insert by the Container No.';
                 }
-                field("Package Header exists"; "Package Header exists")
+                field("Package Header exists"; Rec."Package Header exists")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Barcode for the container no.! This Field is intial insert by the Container No.';
                 }
-                field("RGB Value"; "RGB Value")
+                field("RGB Value"; Rec."RGB Value")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the RGB Value.';
                 }
-                field("RGB Value (Red)"; "RGB Value (Red)")
+                field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the red RGB Value.';
                 }
-                field("RGB Value (Green)"; "RGB Value (Green)")
+                field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the green RGB Value.';
                 }
-                field("RGB Value (Blue)"; "RGB Value (Blue)")
+                field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the blue RGB Value.';
                 }
-                field(Picture; Picture)
+                field(Picture; Rec.Picture)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the picture for container no, to show the correct container in process.';
@@ -91,10 +91,10 @@ page 5407709 "BET FN Picking Carriage Lines"
                         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
                         PickingCarriage_LP: Page "BET FN Picking Carriage";
                     begin
-                        PickingCarriageHeader_LT.Get("Document No.");
+                        PickingCarriageHeader_LT.Get(Rec."Document No.");
                         Clear(PickingCarriage_LP);
                         PickingCarriage_LP.SetRecord(PickingCarriageHeader_LT);
-                        PickingCarriage_LP.RunModal;
+                        PickingCarriage_LP.RunModal();
                     end;
                 }
             }

@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 5079408 "BET FN BE-Code Register List"
 {
     ApplicationArea = All;
@@ -42,6 +41,3 @@ page 5079408 "BET FN BE-Code Register List"
     {
     }
 }
-
-#pragma implicitwith restore
-

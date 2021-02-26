@@ -17,150 +17,150 @@ page 5407835 "BET FN Component Prov Subp"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Editable = false;
                 }
-                field("Component Base Unit of Measure"; "Component Base Unit of Measure")
+                field("Component Base Unit of Measure"; Rec."Component Base Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Base Unit of Measure.';
                     Editable = false;
                 }
-                field("Ident Numbers Type"; "Ident Numbers Type")
+                field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Providing Unit of Measure"; "Providing Unit of Measure")
+                field("Providing Unit of Measure"; Rec."Providing Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Providing Unit of Measure.';
                     Editable = false;
                 }
-                field("Qty. per Unit of Measure"; "Qty. per Unit of Measure")
+                field("Qty. per Unit of Measure"; Rec."Qty. per Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the quantity per Unit of Measure.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                     Editable = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Editable = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                     Editable = false;
                 }
-                field("Component Location Code"; "Component Location Code")
+                field("Component Location Code"; Rec."Component Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Location Code.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Quantity Reqiured (Base)"; "Quantity Reqiured (Base)")
+                field("Quantity Reqiured (Base)"; Rec."Quantity Reqiured (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Reqiured (Base).';
                     Editable = false;
                 }
-                field("Inv. Qty. Comp. Loc. (Base)"; "Inv. Qty. Comp. Loc. (Base)")
+                field("Inv. Qty. Comp. Loc. (Base)"; Rec."Inv. Qty. Comp. Loc. (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inv. Qty. Comp. Loc. (Base).';
                     Editable = false;
                 }
-                field("Inv.Qty. Vend. Location (Base)"; "Inv.Qty. Vend. Location (Base)")
+                field("Inv.Qty. Vend. Location (Base)"; Rec."Inv.Qty. Vend. Location (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inv.Qty. Vend. Location (Base).';
                     Editable = false;
                 }
-                field("Qty. in Transf (Vendor) (Base)"; "Qty. in Transf (Vendor) (Base)")
+                field("Qty. in Transf (Vendor) (Base)"; Rec."Qty. in Transf (Vendor) (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Transf (Vendor) (Base).';
                     Editable = false;
                 }
-                field("Avail. Qty. (Vendor) (Base)"; "Avail. Qty. (Vendor) (Base)")
+                field("Avail. Qty. (Vendor) (Base)"; Rec."Avail. Qty. (Vendor) (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Avail. Qty. (Vendor) (Base).';
                     Editable = false;
                 }
-                field("Balance to Provide (Base)"; "Balance to Provide (Base)")
+                field("Balance to Provide (Base)"; Rec."Balance to Provide (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Balance to Provide (Base).';
                     Editable = false;
                     Visible = false;
                 }
-                field("Balance to Transfer (Base)"; "Balance to Transfer (Base)")
+                field("Balance to Transfer (Base)"; Rec."Balance to Transfer (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Balance to Transfer (Base).';
                     Editable = false;
                     Visible = false;
                 }
-                field("Balance to Provide"; "Balance to Provide")
+                field("Balance to Provide"; Rec."Balance to Provide")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Balance to Provide.';
                     Editable = false;
                 }
-                field("Balance to Transfer"; "Balance to Transfer")
+                field("Balance to Transfer"; Rec."Balance to Transfer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Balance to Transfer.';
                     Editable = false;
                 }
-                field("Quantity to Provide"; "Quantity to Provide")
+                field("Quantity to Provide"; Rec."Quantity to Provide")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity to Provide.';
@@ -172,7 +172,7 @@ page 5407835 "BET FN Component Prov Subp"
                         CheckAttention();
                     end;
                 }
-                field("Quantity to Transfer"; "Quantity to Transfer")
+                field("Quantity to Transfer"; Rec."Quantity to Transfer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity to Transfer.';
@@ -184,13 +184,13 @@ page 5407835 "BET FN Component Prov Subp"
                         CheckAttention();
                     end;
                 }
-                field("Quantity Provided"; "Quantity Provided")
+                field("Quantity Provided"; Rec."Quantity Provided")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Provided.';
                     Editable = false;
                 }
-                field("Quantity Provided (Base)"; "Quantity Provided (Base)")
+                field("Quantity Provided (Base)"; Rec."Quantity Provided (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Provided (Base).';
@@ -221,8 +221,8 @@ page 5407835 "BET FN Component Prov Subp"
 
     local procedure CheckAttention()
     begin
-        AttentionTransfer_G := "Quantity to Transfer" mod 1 <> 0;
-        AttentionProviding_G := "Quantity to Provide" mod 1 <> 0;
+        AttentionTransfer_G := Rec."Quantity to Transfer" mod 1 <> 0;
+        AttentionProviding_G := Rec."Quantity to Provide" mod 1 <> 0;
     end;
 }
 

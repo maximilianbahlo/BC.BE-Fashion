@@ -20,55 +20,55 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
             repeater(Control5079223)
             {
                 ShowCaption = false;
-                field("Pick To Cr. Memo"; "BET FN Pick To Credit Memo")
+                field("Pick To Cr. Memo"; Rec."BET FN Pick To Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if document is selected for the Credit Memo.';
                     Editable = true;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Editable = false;
                 }
-                field("Return Order No."; "Return Order No.")
+                field("Return Order No."; Rec."Return Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Return Order Number.';
                     Editable = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Editable = false;
                 }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.")
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from Vendor No.';
                     Editable = false;
                 }
-                field("Vendor Shipment No."; "BET FN Vendor Shipment No")
+                field("Vendor Shipment No."; Rec."BET FN Vendor Shipment No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Shipment No.';
                     Editable = false;
                 }
-                field("Vendor Authorization No."; "Vendor Authorization No.")
+                field("Vendor Authorization No."; Rec."Vendor Authorization No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Authorization No.';
                     Editable = false;
                 }
-                field("Whse. Receipt No."; "BET FN Warehouse Receipt No")
+                field("Whse. Receipt No."; Rec."BET FN Warehouse Receipt No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Whse. Receipt No.';
                     Editable = false;
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
@@ -76,65 +76,65 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     Style = Attention;
                     StyleExpr = CurrencyCodeAttention_G;
                 }
-                field("Currency Factor"; "Currency Factor")
+                field("Currency Factor"; Rec."Currency Factor")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Factor.';
                     Editable = false;
                 }
-                field("Pay-to Vendor No."; "Pay-to Vendor No.")
+                field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Pay-to Vendor No.';
                     Editable = false;
                 }
-                field("Pay-to Name"; "Pay-to Name")
+                field("Pay-to Name"; Rec."Pay-to Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Pay-to Name.';
                     Editable = false;
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Code.';
                     Editable = false;
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date.';
                     Editable = false;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
-                field("Expected Receipt Date"; "Expected Receipt Date")
+                field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                 }
-                field("Posting Description"; "Posting Description")
+                field("Posting Description"; Rec."Posting Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Description.';
                     Editable = false;
                 }
-                field("Qty. Rcd. Not Invoiced"; "BET FN Quantity Rcd Not Invd")
+                field("Qty. Rcd. Not Invoiced"; Rec."BET FN Quantity Rcd Not Invd")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity that is received but not invoiced.';
                 }
-                field("Quantity in Invoice"; "BET FN Quantity In Invoice")
+                field("Quantity in Invoice"; Rec."BET FN Quantity In Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the quantity that is alreade contained in an invoice.';
                 }
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Due Date.';
@@ -142,19 +142,19 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     Style = Attention;
                     StyleExpr = DueDateAttention_G;
                 }
-                field("Payment Discount %"; "Payment Discount %")
+                field("Payment Discount %"; Rec."Payment Discount %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Discount %.';
                     Editable = false;
                 }
-                field("Pmt. Discount Date"; "Pmt. Discount Date")
+                field("Pmt. Discount Date"; Rec."Pmt. Discount Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Pmt. Discount Date.';
                     Editable = false;
                 }
-                field("Purchaser Code"; "Purchaser Code")
+                field("Purchaser Code"; Rec."Purchaser Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchaser Code.';
@@ -221,9 +221,9 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 var
                     TransferReturnShipmentQst: Label 'Do you really want to transfer marked Return Shipments to Cr Memo? (Return Shipments with different currency will be ignored.)';
                 begin
-                    Reset();
-                    SetRange("BET FN Pick To Credit Memo", true);
-                    if not IsEmpty() then
+                    Rec.Reset();
+                    Rec.SetRange("BET FN Pick To Credit Memo", true);
+                    if not Rec.IsEmpty() then
                         if Confirm(TransferReturnShipmentQst, false) then
                             CreateInvLines();
                     CurrPage.Close();
@@ -241,7 +241,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
 
                 trigger OnAction()
                 begin
-                    Navigate();
+                    Rec.Navigate();
                 end;
             }
         }
@@ -286,9 +286,9 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 ReturnShipmentLine_LT.SetFilter("Return Qty. Shipped Not Invd.", '<>%1', 0);
                 ReturnShipmentLine_LT.SetRange("BET FN Complete In Cr Memo", false);
                 if not ReturnShipmentLine_LT.IsEmpty() then
-                    if not Get(ReturnShipmentHeader_LT."No.") then begin
-                        TransferFields(ReturnShipmentHeader_LT);
-                        Insert();
+                    if not Rec.Get(ReturnShipmentHeader_LT."No.") then begin
+                        Rec.TransferFields(ReturnShipmentHeader_LT);
+                        Rec.Insert();
                     end;
             until ReturnShipmentHeader_LT.Next() = 0;
             Commit();
@@ -310,57 +310,57 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
         if not InitialCalled_G then
             Error(InitErr);
 
-        Reset();
-        SetRange("BET FN Pick To Credit Memo", true);
-        if Find('-') then begin
-            DialogMgt_LC.OpenDialog(Count(), GetPurchReceiptsLbl);
+        Rec.Reset();
+        Rec.SetRange("BET FN Pick To Credit Memo", true);
+        if Rec.Find('-') then begin
+            DialogMgt_LC.OpenDialog(Rec.Count(), GetPurchReceiptsLbl);
             FirstRcpt_L := true;
             repeat
                 DialogMgt_LC.UpdateDialog(1);
 
                 ReturnShipmentLine_LT.Reset();
-                ReturnShipmentLine_LT.SetRange("Document No.", "No.");
+                ReturnShipmentLine_LT.SetRange("Document No.", Rec."No.");
                 ReturnShipmentLine_LT.SetRange("Pay-to Vendor No.", PurchCrMemoHeader_GT."Pay-to Vendor No.");
                 ReturnShipmentLine_LT.SetFilter("Return Qty. Shipped Not Invd.", '<>0');
                 ReturnShipmentLine_LT.SetRange("BET FN Complete In Cr Memo", false);
                 ReturnShipmentLine_LT.SetRange("Currency Code", PurchCrMemoHeader_GT."Currency Code");
                 if ReturnShipmentLine_LT.FindSet() then begin
                     if FirstRcpt_L then begin
-                        if PurchCrMemoHeader_GT."Currency Factor" <> "Currency Factor" then begin
+                        if PurchCrMemoHeader_GT."Currency Factor" <> Rec."Currency Factor" then begin
                             PurchCrMemoLines_LT.Reset();
                             PurchCrMemoLines_LT.SetRange("Document Type", PurchCrMemoHeader_GT."Document Type");
                             PurchCrMemoLines_LT.SetRange("Document No.", PurchCrMemoHeader_GT."No.");
                             PurchCrMemoLines_LT.SetFilter("Receipt No.", '<>%1', '');
                             if PurchCrMemoLines_LT.IsEmpty() then begin
-                                PurchCrMemoHeader_GT."Currency Factor" := "Currency Factor";
+                                PurchCrMemoHeader_GT."Currency Factor" := Rec."Currency Factor";
                                 PurchCrMemoHeader_GT.Modify();
                             end;
                         end;
                         FirstRcpt_L := false;
                     end;
 
-                    if PurchCrMemoHeader_GT."Currency Factor" <> "Currency Factor" then
-                        if not Confirm(StrSubstNo(ContinueQst, FieldCaption("Currency Factor")), false) then
+                    if PurchCrMemoHeader_GT."Currency Factor" <> Rec."Currency Factor" then
+                        if not Confirm(StrSubstNo(ContinueQst, Rec.FieldCaption("Currency Factor")), false) then
                             exit;
                     GetReturnShipments_LC.SetPurchHeader(PurchCrMemoHeader_GT);
                     GetReturnShipments_LC.CreateInvLines(ReturnShipmentLine_LT);
                 end;
-            until Next() = 0;
+            until Rec.Next() = 0;
             DialogMgt_LC.CloseDialog();
         end;
 
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
     end;
 
     local procedure CurrencyCodeOnFormat()
     begin
-        CurrencyCodeAttention_G := ("Currency Code" <> PurchCrMemoHeader_GT."Currency Code");
+        CurrencyCodeAttention_G := (Rec."Currency Code" <> PurchCrMemoHeader_GT."Currency Code");
     end;
 
     local procedure DueDateOnFormat()
     begin
-        DueDateAttention_G := ("Due Date" < WorkDate());
+        DueDateAttention_G := (Rec."Due Date" < WorkDate());
     end;
 }
 

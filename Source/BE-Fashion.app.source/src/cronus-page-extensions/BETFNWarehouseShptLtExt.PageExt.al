@@ -8,24 +8,24 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
     {
         addafter("No.")
         {
-            field(Blocked; "BET FN Blocked")
+            field(Blocked; Rec."BET FN Blocked")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the warehouse shipment is blocked.';
             }
             #region [pmde]
-            field("Picking Type"; "BET FN Picking Type")
+            field("Picking Type"; Rec."BET FN Picking Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the picking type.';
             }
             #endregion [pmde]
-            field("Prepayment Necessary"; "BET FN Prepayment Necessary")
+            field("Prepayment Necessary"; Rec."BET FN Prepayment Necessary")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if a prepayment is necessary.';
             }
-            field("Advance Prepayments"; "BET FN Advance Prepayments")
+            field("Advance Prepayments"; Rec."BET FN Advance Prepayments")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies whether the prepayment has been made.';
@@ -40,12 +40,12 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
 
         addafter("Assignment Date")
         {
-            field("Zone for Picking"; "BET FN Zone For Picking")
+            field("Zone for Picking"; Rec."BET FN Zone For Picking")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Zone for Picking.';
             }
-            field("Destination No."; "BET FN Destination No")
+            field("Destination No."; Rec."BET FN Destination No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination No.';
@@ -54,66 +54,66 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
 
         addafter("Shipment Date")
         {
-            field("Collective Delivery"; "BET FN Collective Delivery")
+            field("Collective Delivery"; Rec."BET FN Collective Delivery")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if Collective Delivery is used.';
             }
-            field("Customer Name"; "BET FN Customer Name")
+            field("Customer Name"; Rec."BET FN Customer Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customer Name.';
             }
-            field("Ship-to Code"; "BET FN Ship To Code")
+            field("Ship-to Code"; Rec."BET FN Ship To Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to Code.';
             }
-            field("Ship-to Name"; "BET FN Ship To Name")
+            field("Ship-to Name"; Rec."BET FN Ship To Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to Name.';
             }
-            field("Ship-to Name 2"; "BET FN Ship To Name 2")
+            field("Ship-to Name 2"; Rec."BET FN Ship To Name 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to Name 2.';
                 Visible = false;
             }
-            field("Ship-to Address"; "BET FN Ship To Address")
+            field("Ship-to Address"; Rec."BET FN Ship To Address")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to Address.';
             }
-            field("Ship-to Address 2"; "BET FN Ship To Address 2")
+            field("Ship-to Address 2"; Rec."BET FN Ship To Address 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to Address 2.';
                 Visible = false;
             }
-            field("Ship-to City"; "BET FN Ship To City")
+            field("Ship-to City"; Rec."BET FN Ship To City")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to City.';
             }
-            field("Ship-to Contact"; "BET FN Ship To Contact")
+            field("Ship-to Contact"; Rec."BET FN Ship To Contact")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to Contact.';
                 Visible = false;
             }
-            field("Ship-to Post Code"; "BET FN Ship To Posting Code")
+            field("Ship-to Post Code"; Rec."BET FN Ship To Posting Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to Post Code.';
             }
-            field("Ship-to County"; "BET FN Ship To County")
+            field("Ship-to County"; Rec."BET FN Ship To County")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to County.';
                 Visible = false;
             }
-            field("Ship-to Country/Region Code"; "BET FN Ship To Cntry Rgn Code")
+            field("Ship-to Country/Region Code"; Rec."BET FN Ship To Cntry Rgn Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ship-to Country/Region Code.';
@@ -122,7 +122,7 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
 
         addafter("Shipping Agent Code")
         {
-            field("Shipping Agent Name"; "BET FN Shipping Agent Name")
+            field("Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Agent Name.';
@@ -131,72 +131,72 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
             }
-            field("Payment Terms Code"; "BET FN Payment Terms Code")
+            field("Payment Terms Code"; Rec."BET FN Payment Terms Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Code.';
             }
-            field("Payment Method Code"; "BET FN Payment Method Code")
+            field("Payment Method Code"; Rec."BET FN Payment Method Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Code.';
             }
-            field("Currency Code"; "BET FN Currency Code")
+            field("Currency Code"; Rec."BET FN Currency Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Currency Code.';
             }
-            field("Pickinglist Printed"; "BET FN Picking List Printed")
+            field("Pickinglist Printed"; Rec."BET FN Picking List Printed")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the Pickinglist was printed.';
             }
-            field("First Printdate Pickinglist"; "BET FN First Print D Pickg Lt")
+            field("First Printdate Pickinglist"; Rec."BET FN First Print D Pickg Lt")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the first printing date of the Pickinglist.';
             }
-            field("Per Order one Whs.Shipment"; "BET FN Per Order One Whse Shpt")
+            field("Per Order one Whs.Shipment"; Rec."BET FN Per Order One Whse Shpt")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies that a warehouse shipment contains only lines from a single sales order and not from multiple sales orders.';
             }
-            field("Charge forward"; "BET FN Charge Forward")
+            field("Charge forward"; Rec."BET FN Charge Forward")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the Charge is forwarded.';
             }
-            field("No. Printed"; "BET FN No Printed")
+            field("No. Printed"; Rec."BET FN No Printed")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the number of prints.';
                 BlankZero = true;
             }
-            field("Total Quantity Outstanding"; "BET FN Total Quantity Outstd")
+            field("Total Quantity Outstanding"; Rec."BET FN Total Quantity Outstd")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Total Quantity Outstanding.';
                 BlankZero = true;
                 DecimalPlaces = 0 : 2;
             }
-            field("Total Amount"; "BET FN Total Amount")
+            field("Total Amount"; Rec."BET FN Total Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Total Amount.';
                 BlankZero = true;
             }
-            field("Total Amount (LCY)"; "BET FN Total Amount LCY")
+            field("Total Amount (LCY)"; Rec."BET FN Total Amount LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Total Amount (LCY).';
                 BlankZero = true;
             }
-            field("Allocation Document No."; "BET FN Allocation Document No")
+            field("Allocation Document No."; Rec."BET FN Allocation Document No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Allocation Document No.';
@@ -298,7 +298,7 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
     begin
         DeliveryStatus_G := WhseShpmtHeaderFunctions_LC.CalcDeliveryStatus_FN(Rec, TotalOrderAmtLCY_L, TotalOrderAmtWorkdateLCY_L, OtherAllocatedAmtLCY_L,
                             NotAllocOrdersDueLCY_L) * 10000;
-        StatusAttention_G := (Status = Status::Open);
+        StatusAttention_G := (Rec.Status = Rec.Status::Open);
     end;
 
     var

@@ -34,7 +34,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter("No.")
         {
-            field("No. 2"; "BET FN No 2")
+            field("No. 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
@@ -54,27 +54,27 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -83,7 +83,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter(Description)
         {
-            field("Lot Code"; "BET FN Lot Code")
+            field("Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Code.';
@@ -94,7 +94,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     CurrPage.Update(true);
                 end;
             }
-            field("Lot Quantity"; "BET FN Lot Quantity")
+            field("Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity.';
@@ -108,7 +108,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     CurrPage.Update(true);
                 end;
             }
-            field("Lot Quantity (Base)"; "BET FN Lot Quantity Base")
+            field("Lot Quantity (Base)"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity (Base).';
@@ -118,7 +118,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter("Unit Price")
         {
-            field("Suggested Retail Price"; "BET FN Suggested Retail Price")
+            field("Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Suggested Retail Price.';
@@ -132,17 +132,17 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter("Qty. Assigned")
         {
-            field(Canceled; "BET FN Canceled")
+            field(Canceled; Rec."BET FN Canceled")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the record is canceled.';
             }
-            field("Cancel Date"; "BET FN Cancel Date")
+            field("Cancel Date"; Rec."BET FN Cancel Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Cancel Date.';
             }
-            field("Canceled Quantity"; "BET FN Canceled Quantity")
+            field("Canceled Quantity"; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the canceled quantity.';
@@ -152,17 +152,17 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addlast(Control1)
         {
-            field("Agent No."; "BET FN Agent No")
+            field("Agent No."; Rec."BET FN Agent No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Agent No.';
             }
-            field("Commission Code"; "BET FN Commission Code")
+            field("Commission Code"; Rec."BET FN Commission Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Commission Code.';
             }
-            field("No. of Commission Lines"; "BET FN No Of Commission Lines")
+            field("No. of Commission Lines"; Rec."BET FN No Of Commission Lines")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the number of Commission Lines.';
@@ -189,7 +189,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     // Fashion TB
                     CurrPage.SaveRecord();
                     RecRef_LRR.GetTable(Rec);
-                    AdvancedTextMgt_LC.InsertAdvancedTexts(RecRef_LRR, false, FieldNo("No."), true);
+                    AdvancedTextMgt_LC.InsertAdvancedTexts(RecRef_LRR, false, Rec.FieldNo("No."), true);
                 end;
             }
             action("BET FN EditAdvancedTexts")
@@ -325,7 +325,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                 trigger OnAction()
                 begin
-                    ShowItemSub();
+                    Rec.ShowItemSub();
                 end;
             }
         }
@@ -336,7 +336,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         //beterna MTH 15.11.17...
-        if "BET FN Agent No" <> '' then begin
+        if Rec."BET FN Agent No" <> '' then begin
             CurrPage.SaveRecord();
             Clear(CommissionMgt_LC);
             CommissionMgt_LC.CreateSalesCommissionLines(Rec);
@@ -392,7 +392,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         if SalesLine_LT.FindSet() then begin
             SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
             if SalesHeaderFunctions_LC.IsReorder_FN(SalesHeader_LT) then
-                Error(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable");
+                Error(OrderTypeRequiresInventoryCheckErr, Rec."BET FN Order Type Variable");
 
             if (Evaluate(WhsShipmentDate_L, InputDialog(StrSubstNo(EnterNewWHSShipmentDataTxt, SalesLine_LT.Count())))) and
                (WhsShipmentDate_L <> 0D)
@@ -424,14 +424,14 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
         SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
     begin
-        TestField(Type, Type::Item);
+        Rec.TestField(Type, Rec.Type::Item);
 
-        TestField("No.");
+        Rec.TestField("No.");
         MatrixLine_LT.CreateLines(Rec, true);
         Commit();
         MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Sale);
         MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
-        MatrixLine_LT.SetRange("Document No.", "Document No.");
+        MatrixLine_LT.SetRange("Document No.", Rec."Document No.");
         MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2', MatrixLine_LT."Line Type"::"Unit Cost",
                                                              MatrixLine_LT."Line Type"::"Gross S. Price");
 
@@ -446,14 +446,14 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
         SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
     begin
-        TestField(Type, Type::Item);
+        Rec.TestField(Type, Rec.Type::Item);
 
-        TestField("No.");
+        Rec.TestField("No.");
         MatrixLine_LT.CreateLines(Rec, false);
         Commit();
         MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Sale);
         MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
-        MatrixLine_LT.SetRange("Document No.", "Document No.");
+        MatrixLine_LT.SetRange("Document No.", Rec."Document No.");
         MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2', MatrixLine_LT."Line Type"::"Unit Cost", MatrixLine_LT."Line Type"::"Gross S. Price");
 
         SalesLineMatrix_LP.DefPrefacing(Rec, false);
@@ -529,7 +529,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
         DistribShipDate_LF: Page "BET FN Distribution Shipment D";
     begin
-        TestField("BET FN Block Order");
+        Rec.TestField("BET FN Block Order");
         Clear(DistribShipDate_LF);
         Clear(DistribHeader_LT);
         SalesLine_LT := Rec;

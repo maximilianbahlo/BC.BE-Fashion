@@ -21,22 +21,22 @@ page 5138679 "BET FN Colour Position"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Colour Position"; "Colour Position")
+                field("Colour Position"; Rec."Colour Position")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Position.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Material; Material)
+                field(Material; Rec.Material)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Material.';
                 }
-                field("No. of Textlines"; "No. of Textlines")
+                field("No. of Textlines"; Rec."No. of Textlines")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Textlines.';
@@ -110,7 +110,7 @@ page 5138679 "BET FN Colour Position"
                     begin
                         Item_LT.Reset();
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
-                            if Item_LT."No." = "Item No." then
+                            if Item_LT."No." = Rec."Item No." then
                                 Error(CopyNotAllowedErr);
 
                             ColourPos_LT.Reset();
@@ -118,7 +118,7 @@ page 5138679 "BET FN Colour Position"
                             if ColourPos_LT.Find('-') then
                                 repeat
                                     ColourPos2_LT := ColourPos_LT;
-                                    ColourPos2_LT."Item No." := "Item No.";
+                                    ColourPos2_LT."Item No." := Rec."Item No.";
                                     if not ColourPos2_LT.Insert() then
                                         ColourPos2_LT.Modify();
 

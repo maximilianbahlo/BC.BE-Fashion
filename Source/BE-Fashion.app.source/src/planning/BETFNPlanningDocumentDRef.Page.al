@@ -19,25 +19,25 @@ page 5138642 "BET FN Planning Document D Ref"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Planning Document No."; "Planning Document No.")
+                field("Planning Document No."; Rec."Planning Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Document No.';
                     Editable = false;
                 }
-                field(Date; Date)
+                field(Date; Rec.Date)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Date.';
                     Editable = false;
                 }
-                field("Reference Date"; "Reference Date")
+                field("Reference Date"; Rec."Reference Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference Date.';
                     Editable = false;
                 }
-                field(Weight; Weight)
+                field(Weight; Rec.Weight)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weight.';
@@ -47,7 +47,7 @@ page 5138642 "BET FN Planning Document D Ref"
                         CurrPage.Update();
                     end;
                 }
-                field(Percentage; Percentage)
+                field(Percentage; Rec.Percentage)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Percentage.';
@@ -72,14 +72,14 @@ page 5138642 "BET FN Planning Document D Ref"
         FilterText_L: Text[250];
         PlanDocNotFoundErr: Label 'Planning Document not found.';
     begin
-        if not PlanDoc_LT.Get("Planning Document No.") then
+        if not PlanDoc_LT.Get(Rec."Planning Document No.") then
             Error(PlanDocNotFoundErr);
 
         // ### Filter dürfen nicht aufgehoben werden:
-        FilterText_L := GetView();
-        FilterGroup := 2;
-        SetView(FilterText_L);
-        FilterGroup := 0;
+        FilterText_L := Rec.GetView();
+        Rec.FilterGroup(2);
+        Rec.SetView(FilterText_L);
+        Rec.FilterGroup(0);
     end;
 }
 

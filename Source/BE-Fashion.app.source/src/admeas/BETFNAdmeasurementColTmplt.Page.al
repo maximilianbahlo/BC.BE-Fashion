@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5138697 "BET FN Admeasurement Col Tmplt"
 {
     ApplicationArea = All;
@@ -78,6 +77,3 @@ page 5138697 "BET FN Admeasurement Col Tmplt"
         CurrPage.Editable(not CurrPage.LookupMode());
     end;
 }
-
-//#pragma implicitwith restore
-

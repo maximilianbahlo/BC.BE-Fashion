@@ -8,7 +8,7 @@ pageextension 5079232 "BET FN Warehouse Mvmt Subp Ext" extends "Warehouse Moveme
     {
         addafter("Item No.")
         {
-            field("Item No. 2"; "BET FN Item No 2")
+            field("Item No. 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
@@ -17,27 +17,27 @@ pageextension 5079232 "BET FN Warehouse Mvmt Subp Ext" extends "Warehouse Moveme
 
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -46,21 +46,21 @@ pageextension 5079232 "BET FN Warehouse Mvmt Subp Ext" extends "Warehouse Moveme
 
         addafter(Cubage)
         {
-            field("Create from user"; "BET FN Create From User")
+            field("Create from user"; Rec."BET FN Create From User")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creating user.';
                 Editable = false;
                 Visible = false;
             }
-            field("Create Date"; "BET FN Create Date")
+            field("Create Date"; Rec."BET FN Create Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creation date.';
                 Editable = false;
                 Visible = false;
             }
-            field("Create Time"; "BET FN Create Time")
+            field("Create Time"; Rec."BET FN Create Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creation date.';

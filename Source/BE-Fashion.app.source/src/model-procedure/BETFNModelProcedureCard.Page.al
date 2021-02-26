@@ -19,7 +19,7 @@ page 5138687 "BET FN Model Procedure Card"
             group(General)
             {
                 Caption = 'General';
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
@@ -37,47 +37,47 @@ page 5138687 "BET FN Model Procedure Card"
                     Tooltip = 'Specifies the Description 2.';
                     Caption = 'Description 2';
                 }
-                field("Task Code"; "Task Code")
+                field("Task Code"; Rec."Task Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Task Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                 }
-                field("Preparation Date"; "Preparation Date")
+                field("Preparation Date"; Rec."Preparation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Preparation Date.';
                 }
-                field(Responsibility; Responsibility)
+                field(Responsibility; Rec.Responsibility)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Responsibility.';
                 }
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Due Date.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
@@ -85,26 +85,26 @@ page 5138687 "BET FN Model Procedure Card"
 
                     trigger OnAssistEdit()
                     begin
-                        if "Document No." <> '' then
-                            OpenDocument(Rec);
+                        if Rec."Document No." <> '' then
+                            Rec.OpenDocument(Rec);
                     end;
                 }
-                field("Sample Type"; "Sample Type")
+                field("Sample Type"; Rec."Sample Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sample Type.';
                 }
-                field("Kind of receiver"; "Kind of receiver")
+                field("Kind of receiver"; Rec."Kind of receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Kind of receiver.';
                 }
-                field(Receiver; Receiver)
+                field(Receiver; Rec.Receiver)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver.';
                 }
-                field("Receiver Name"; "Receiver Name")
+                field("Receiver Name"; Rec."Receiver Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver Name.';
@@ -130,19 +130,19 @@ page 5138687 "BET FN Model Procedure Card"
                             EineVarianteQtyTypeGOnValidate();
                     end;
                 }
-                field(Var1; "Variant Code")
+                field(Var1; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Editable = Var1Editable;
                 }
-                field(Var2; Colour)
+                field(Var2; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = Var2Editable;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
@@ -156,13 +156,13 @@ page 5138687 "BET FN Model Procedure Card"
                     Caption = 'Shipment Date';
                     Visible = Date1Visible;
                 }
-                field(Var3; "Size Run")
+                field(Var3; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = Var3Editable;
                 }
-                field(Var4; Size)
+                field(Var4; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
@@ -216,19 +216,19 @@ page 5138687 "BET FN Model Procedure Card"
                     CreateDocQst: Label 'Create document according to task %1?', Comment = '%1';
                     DefineShipmentDateErr: Label 'Define shipment date.';
                 begin
-                    TestField(Status, Status::Open);
+                    Rec.TestField(Status, Rec.Status::Open);
 
-                    if Confirm(CreateDocQst, false, Description) then begin
+                    if Confirm(CreateDocQst, false, Rec.Description) then begin
                         if SourceShipDate_G = 0D then
                             Error(DefineShipmentDateErr);
-                        case "Kind of receiver" of
-                            "Kind of receiver"::Vendor:
-                                CreateVendorSampleOrder(Rec, QtyType_G, SourceShipDate_G);
-                            "Kind of receiver"::Customer:
-                                CreateCustomerSampleOrder(Rec, QtyType_G, SourceShipDate_G);
+                        case Rec."Kind of receiver" of
+                            Rec."Kind of receiver"::Vendor:
+                                Rec.CreateVendorSampleOrder(Rec, QtyType_G, SourceShipDate_G);
+                            Rec."Kind of receiver"::Customer:
+                                Rec.CreateCustomerSampleOrder(Rec, QtyType_G, SourceShipDate_G);
                         end;
                         Commit();
-                        OpenDocument(Rec);
+                        Rec.OpenDocument(Rec);
                     end;
                 end;
             }
@@ -249,7 +249,7 @@ page 5138687 "BET FN Model Procedure Card"
                 trigger OnAction()
                 begin
                     // BEDAV USC 30.06.11
-                    OpenDocument(Rec);
+                    Rec.OpenDocument(Rec);
                 end;
             }
         }
@@ -257,9 +257,9 @@ page 5138687 "BET FN Model Procedure Card"
 
     trigger OnAfterGetRecord()
     begin
-        FashItem_GT.Get("Item No.");
+        FashItem_GT.Get(Rec."Item No.");
 
-        if Status <> Status::Open then begin
+        if Rec.Status <> Rec.Status::Open then begin
             MengenTyp1Visible := false;
             MengenTyp2Visible := false;
             MengenTyp3Visible := false;
@@ -320,7 +320,7 @@ page 5138687 "BET FN Model Procedure Card"
                     Var2Editable := true;
                     Var3Editable := true;
                     Var4Editable := true;
-                    Quantity := 1;
+                    Rec.Quantity := 1;
                 end;
             QtyType_G::"Pro Farbe eine Variante":
                 begin
@@ -328,11 +328,11 @@ page 5138687 "BET FN Model Procedure Card"
                     Var2Editable := false;
                     Var3Editable := true;
                     Var4Editable := true;
-                    "Variant Code" := '';
-                    Colour := '';
-                    "Size Run" := '';
-                    Size := '';
-                    Quantity := 1;
+                    Rec."Variant Code" := '';
+                    Rec.Colour := '';
+                    Rec."Size Run" := '';
+                    Rec.Size := '';
+                    Rec.Quantity := 1;
                 end;
             QtyType_G::"Alle Varianten":
                 begin
@@ -340,11 +340,11 @@ page 5138687 "BET FN Model Procedure Card"
                     Var2Editable := false;
                     Var3Editable := false;
                     Var4Editable := false;
-                    "Variant Code" := '';
-                    Colour := '';
-                    "Size Run" := '';
-                    Size := '';
-                    Quantity := 1;
+                    Rec."Variant Code" := '';
+                    Rec.Colour := '';
+                    Rec."Size Run" := '';
+                    Rec.Size := '';
+                    Rec.Quantity := 1;
                 end;
         end;
         CurrPage.Update();

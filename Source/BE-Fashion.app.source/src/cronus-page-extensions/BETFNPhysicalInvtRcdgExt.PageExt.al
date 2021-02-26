@@ -58,7 +58,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
 
         addlast(General)
         {
-            field("Source Type"; "BET FN Source Type")
+            field("Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Type.';
@@ -66,27 +66,27 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 QuickEntry = false;
                 Visible = false;
             }
-            field("Source No."; "BET FN Source No")
+            field("Source No."; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source No.';
                 Editable = false;
                 QuickEntry = false;
             }
-            field("Inventory Zone"; "BET FN Inventory Zone")
+            field("Inventory Zone"; Rec."BET FN Inventory Zone")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Inventory Zone.';
                 QuickEntry = false;
             }
-            field("MDE Recording Completed"; "BET FN MDE Recording Completed")
+            field("MDE Recording Completed"; Rec."BET FN MDE Recording Completed")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the MDE Recording is completed.';
                 Editable = false;
                 QuickEntry = false;
             }
-            field("User Recorded"; "BET FN User Recorded")
+            field("User Recorded"; Rec."BET FN User Recorded")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the User.';
@@ -94,14 +94,14 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 Importance = Additional;
                 QuickEntry = false;
             }
-            field(IsCancelRecording; "BET FN Is Cancel Recording")
+            field(IsCancelRecording; Rec."BET FN Is Cancel Recording")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the Recording is used for Canceling.';
                 Editable = false;
                 QuickEntry = false;
             }
-            field("Cancelled by Recording No."; "BET FN Canceled By Rcdg No")
+            field("Cancelled by Recording No."; Rec."BET FN Canceled By Rcdg No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Recording No. that has cancelled the document.';
@@ -136,7 +136,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
 
                         //EAN_LT.Get(Barcode_G);  //beterna DAN 07.11.17
 
-                        Modify(true);
+                        Rec.Modify(true);
 
                         Barcode_L := Barcode_G;// Fashion beterna SFI 06.07.18
                         BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_G, Rec, Cancel_G, '', Factor_G);
@@ -154,7 +154,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                         Clear(Barcode_G);
                         Cancel_G := false;
 
-                        Modify();
+                        Rec.Modify();
                         CurrPage.Update(false);
                     end;
                 }
@@ -280,7 +280,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     // ImportPhysInvtRecording: XMLport "Import Phys. Invt. Recording";
                     PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
                 begin
-                    PhysInventoryOrderHeader_LT.Get("Order No.");
+                    PhysInventoryOrderHeader_LT.Get(Rec."Order No.");
                     PhysInventoryMgt_LC.ImportPhysInventoryFile('', false, false, false, false, PhysInventoryOrderHeader_LT, Rec);
                     exit;
 
@@ -329,7 +329,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 var
                     PhysInvRecordingScanform_LP: Page "BET FN Phys Invt Rcdg Barc";
                 begin
-                    PhysInvRecordingScanform_LP.SetFormParameters('', '', false, "Order No.", "Recording No.", true, '', false);
+                    PhysInvRecordingScanform_LP.SetFormParameters('', '', false, Rec."Order No.", Rec."Recording No.", true, '', false);
                     PhysInvRecordingScanform_LP.Run();
                 end;
             }

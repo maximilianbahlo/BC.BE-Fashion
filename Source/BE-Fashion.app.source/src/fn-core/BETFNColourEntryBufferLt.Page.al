@@ -25,26 +25,26 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
             repeater(Group)
             {
                 Editable = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                     Editable = false;
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                     Editable = false;
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
@@ -85,15 +85,15 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
     [Scope('OnPrem')]
     procedure SetColours(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
 
         ColourEntryBuffer_PT.Reset();
         if ColourEntryBuffer_PT.Find('-') then
             repeat
-                Init();
-                TransferFields(ColourEntryBuffer_PT);
-                Insert();
+                Rec.Init();
+                Rec.TransferFields(ColourEntryBuffer_PT);
+                Rec.Insert();
             until ColourEntryBuffer_PT.Next() = 0;
 
         CurrPage.Update(false);
@@ -105,13 +105,13 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
         ColourEntryBuffer_PT.Reset();
         ColourEntryBuffer_PT.DeleteAll();
 
-        Reset();
-        if Find('-') then
+        Rec.Reset();
+        if Rec.Find('-') then
             repeat
                 ColourEntryBuffer_PT.Init();
                 ColourEntryBuffer_PT.TransferFields(Rec);
                 ColourEntryBuffer_PT.Insert();
-            until Next() = 0;
+            until Rec.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -119,16 +119,16 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
     var
         Colour_L: Code[35];
     begin
-        Reset();
-        if FindLast() then
-            Colour_L := IncStr("Colour Code")
+        Rec.Reset();
+        if Rec.FindLast() then
+            Colour_L := IncStr(Rec."Colour Code")
         else
             Colour_L := '01';
 
-        Init();
-        "Item No." := ItemNo_G;
-        "Colour Code" := Colour_L;
-        Insert();
+        Rec.Init();
+        Rec."Item No." := ItemNo_G;
+        Rec."Colour Code" := Colour_L;
+        Rec.Insert();
 
         CurrPage.Update(false);
     end;

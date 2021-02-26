@@ -8,7 +8,7 @@ pageextension 5407817 "BET FN Pstd Sales Inv Subp Ext" extends "Posted Sales Inv
     {
         addafter("No.")
         {
-            field("No. 2"; "BET FN No 2")
+            field("No. 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
@@ -17,22 +17,22 @@ pageextension 5407817 "BET FN Pstd Sales Inv Subp Ext" extends "Posted Sales Inv
 
         addafter("Return Reason Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
@@ -41,7 +41,7 @@ pageextension 5407817 "BET FN Pstd Sales Inv Subp Ext" extends "Posted Sales Inv
 
         addafter("Shortcut Dimension 2 Code")
         {
-            field("No. of Commission Lines"; "BET FN No Of Commission Lines")
+            field("No. of Commission Lines"; Rec."BET FN No Of Commission Lines")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the number of Commission Lines.';

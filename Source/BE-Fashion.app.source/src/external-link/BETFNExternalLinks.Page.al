@@ -19,27 +19,27 @@ page 5407861 "BET FN External Links"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field(Path1; Path1)
+                field(Path1; Rec.Path1)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Path1.';
                 }
-                field(Path2; Path2)
+                field(Path2; Rec.Path2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Path2.';
                 }
-                field(Path3; Path3)
+                field(Path3; Rec.Path3)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Path3.';

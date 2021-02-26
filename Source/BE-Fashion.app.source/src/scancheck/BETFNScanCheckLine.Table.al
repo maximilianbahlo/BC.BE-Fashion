@@ -63,7 +63,7 @@ table 5407679 "BET FN Scan Check Line"
 
             trigger OnValidate()
             begin
-                SetMedia;
+                SetMedia();
             end;
         }
         field(23; "Variant Code"; Code[10])
@@ -81,16 +81,16 @@ table 5407679 "BET FN Scan Check Line"
                     "Size Run" := ItemVariant_LT."BET FN Size Run";
                     Size := ItemVariant_LT."BET FN Size";
                     "Sequence Size" := ItemVariant_LT."BET FN Sequence Size";
-                    EAN_LT.Reset;
+                    EAN_LT.Reset();
                     EAN_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
                     EAN_LT.SetRange("Item No.", "Item No.");
                     EAN_LT.SetRange("Variant Code", "Variant Code");
-                    if EAN_LT.FindLast then
+                    if EAN_LT.FindLast() then
                         "EAN-Code" := EAN_LT.Code;
                 end;
 
-                SetMedia;
-                SetVariantText;
+                SetMedia();
+                SetVariantText();
             end;
         }
         field(24; "Serial No."; Code[20])
@@ -251,17 +251,17 @@ table 5407679 "BET FN Scan Check Line"
             var
                 ItemVariant_LT: Record "Item Variant";
             begin
-                SetMedia;
+                SetMedia();
 
                 if (xRec.Colour <> '') and (xRec.Colour <> Colour) then begin
                     //Finde neue Variante
                     if "Variant Code" <> '' then begin
-                        ItemVariant_LT.Reset;
+                        ItemVariant_LT.Reset();
                         ItemVariant_LT.SetRange("Item No.", "Item No.");
                         ItemVariant_LT.SetRange("BET FN Colour", Colour);
                         ItemVariant_LT.SetRange("BET FN Size Run", "Size Run");
                         ItemVariant_LT.SetRange("BET FN Size", Size);
-                        if ItemVariant_LT.FindFirst then
+                        if ItemVariant_LT.FindFirst() then
                             Validate("Variant Code", ItemVariant_LT.Code)
                         else begin
                             "Size Run" := '';
@@ -271,7 +271,7 @@ table 5407679 "BET FN Scan Check Line"
                         end;
                     end;
                 end;
-                SetVariantText;
+                SetVariantText();
             end;
         }
         field(5079220; "EAN-Code"; Code[20])
@@ -311,17 +311,17 @@ table 5407679 "BET FN Scan Check Line"
         if ScanCheckLine_PT."Item Line No." <> 0 then begin
             ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."Item Line No.");
             ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
-            ScanCheckLine_LT.Modify;
+            ScanCheckLine_LT.Modify();
         end;
         if ScanCheckLine_PT."Item Colour Line No." <> 0 then begin
             ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."Item Colour Line No.");
             ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
-            ScanCheckLine_LT.Modify;
+            ScanCheckLine_LT.Modify();
         end;
         if ScanCheckLine_PT."Item Variant Line No." <> 0 then begin
             ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."Item Variant Line No.");
             ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
-            ScanCheckLine_LT.Modify;
+            ScanCheckLine_LT.Modify();
         end;
     end;
 

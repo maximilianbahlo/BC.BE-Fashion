@@ -21,27 +21,27 @@ page 5079282 "BET FN Main Waregroup"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Division; Division)
+                field(Division; Rec.Division)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Division Description"; "Division Description")
+                field("Division Description"; Rec."Division Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division Description.';
                 }
-                field("Def. No. Series"; "Def. No. Series")
+                field("Def. No. Series"; Rec."Def. No. Series")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default No. Series.';

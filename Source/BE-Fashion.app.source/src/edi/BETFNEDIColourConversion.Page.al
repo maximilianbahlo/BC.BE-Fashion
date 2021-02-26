@@ -18,40 +18,40 @@ page 5079445 "BET FN EDI Colour Conversion"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Vendor No. internal"; "Vendor No. internal")
+                field("Vendor No. internal"; Rec."Vendor No. internal")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the internal Vendor No.';
                     Editable = false;
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Vendor Colour"; "Vendor Colour")
+                field("Vendor Colour"; Rec."Vendor Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour.';
                     Editable = false;
                 }
-                field("Vendor Colour Text"; "Vendor Colour Text")
+                field("Vendor Colour Text"; Rec."Vendor Colour Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour Text.';
                     Editable = false;
                 }
-                field("Colour (internal)"; "Colour (internal)")
+                field("Colour (internal)"; Rec."Colour (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour (internal).';
                 }
-                field("Colour Text (internal)"; "Colour Text (internal)")
+                field("Colour Text (internal)"; Rec."Colour Text (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Text (internal).';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';

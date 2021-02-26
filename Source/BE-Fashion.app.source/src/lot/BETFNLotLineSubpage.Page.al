@@ -28,31 +28,31 @@ page 5079212 "BET FN Lot Line Subpage"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';
                     Editable = false;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -64,10 +64,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 1"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 1"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -79,10 +79,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 2"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 2"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -94,10 +94,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 3"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 3"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -109,10 +109,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 4"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 4"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -124,10 +124,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 5"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 5"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -139,10 +139,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 6"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 6"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -154,10 +154,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 7"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 7"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -169,10 +169,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 8"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 8"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -184,10 +184,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 9"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 9"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -199,10 +199,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 10"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 10"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -214,10 +214,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 11"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 11"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -229,10 +229,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 12"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 12"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -244,10 +244,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 13"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 13"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -259,10 +259,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 14"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 14"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -274,10 +274,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 15"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 15"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -290,10 +290,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 16"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 16"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -306,10 +306,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 17"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 17"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -322,10 +322,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 18"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 18"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -338,10 +338,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 19"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 19"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -354,10 +354,10 @@ page 5079212 "BET FN Lot Line Subpage"
 
                     trigger OnValidate()
                     begin
-                        ModifyLotLine(Rec, FieldNo("Field 20"));  // BEDAV THK 14.04.16
+                        ModifyLotLine(Rec, Rec.FieldNo("Field 20"));  // BEDAV THK 14.04.16
                     end;
                 }
-                field("Total Quantity (Colour,Base)"; "Total Quantity (Colour,Base)")
+                field("Total Quantity (Colour,Base)"; Rec."Total Quantity (Colour,Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Quantity (Colour,Base).';
@@ -505,102 +505,102 @@ page 5079212 "BET FN Lot Line Subpage"
 
     local procedure SetFieldsEditable()
     begin
-        if CheckVariantExists(Rec, FieldNo("Field 1")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 1")) then
             Field1Editable_G := true
         else
             Field1Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 2")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 2")) then
             Field2Editable_G := true
         else
             Field2Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 3")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 3")) then
             Field3Editable_G := true
         else
             Field3Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 4")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 4")) then
             Field4Editable_G := true
         else
             Field4Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 5")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 5")) then
             Field5Editable_G := true
         else
             Field5Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 6")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 6")) then
             Field6Editable_G := true
         else
             Field6Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 7")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 7")) then
             Field7Editable_G := true
         else
             Field7Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 8")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 8")) then
             Field8Editable_G := true
         else
             Field8Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 9")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 9")) then
             Field9Editable_G := true
         else
             Field9Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 10")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 10")) then
             Field10Editable_G := true
         else
             Field10Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 11")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 11")) then
             Field11Editable_G := true
         else
             Field11Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 12")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 12")) then
             Field12Editable_G := true
         else
             Field12Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 13")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 13")) then
             Field13Editable_G := true
         else
             Field13Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 14")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 14")) then
             Field14Editable_G := true
         else
             Field14Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 15")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 15")) then
             Field15Editable_G := true
         else
             Field15Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 16")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 16")) then
             Field16Editable_G := true
         else
             Field16Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 17")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 17")) then
             Field17Editable_G := true
         else
             Field17Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 18")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 18")) then
             Field18Editable_G := true
         else
             Field18Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 19")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 19")) then
             Field19Editable_G := true
         else
             Field19Editable_G := false;
 
-        if CheckVariantExists(Rec, FieldNo("Field 20")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 20")) then
             Field20Editable_G := true
         else
             Field20Editable_G := false;
@@ -617,7 +617,7 @@ page 5079212 "BET FN Lot Line Subpage"
 
     local procedure FieldOnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             FieldEmphasize_G := true
         else
             FieldEmphasize_G := false;
@@ -656,7 +656,7 @@ page 5079212 "BET FN Lot Line Subpage"
         LotMgt_LC.CreateTempLotLines(LotHeader_PT."Item No.", LotHeader_PT."Lot Code", Rec, SizeRun_L, TempLotSizeLine_GTT, AllColours_P);
         //..BEDAV DAN 21.10.16
 
-        Reset();
+        Rec.Reset();
     end;
 
     local procedure ModifyLotLine(var LotLine_PT: Record "BET FN Lot Line"; FieldNo_P: Integer)

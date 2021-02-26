@@ -174,43 +174,43 @@ page 5407526 "BET FN Customer Search"
             repeater(Control5079218)
             {
                 ShowCaption = false;
-                field("Customer No."; "Customer No.")
+                field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer No.';
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                 }
-                field("Name 2"; "Name 2")
+                field("Name 2"; Rec."Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name 2.';
                 }
-                field(Address; Address)
+                field(Address; Rec.Address)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Address.';
                 }
-                field("Address 2"; "Address 2")
+                field("Address 2"; Rec."Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Address 2.';
                     Visible = false;
                 }
-                field("Post Code"; "Post Code")
+                field("Post Code"; Rec."Post Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Post Code.';
                 }
-                field(City; City)
+                field(City; Rec.City)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the City.';
                 }
-                field("Country/Region Code"; "Country/Region Code")
+                field("Country/Region Code"; Rec."Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region Code.';
@@ -416,8 +416,8 @@ page 5407526 "BET FN Customer Search"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
 
         MaxNoOfEntries_G := 50;
         Clear(NoOfCust_G);
@@ -441,14 +441,14 @@ page 5407526 "BET FN Customer Search"
 
     local procedure CopyFiltersFromPage()
     begin
-        SetFlowFilters(FieldNo("Customer No. Filter"), CustomerSearch_GT."Customer No. Filter");
-        SetFlowFilters(FieldNo("Name Filter"), CustomerSearch_GT."Name Filter");
-        SetFlowFilters(FieldNo("Address Filter"), CustomerSearch_GT."Address Filter");
-        SetFlowFilters(FieldNo("Post Code Filter"), CustomerSearch_GT."Post Code Filter");
-        SetFlowFilters(FieldNo("City Filter"), CustomerSearch_GT."City Filter");
-        SetFlowFilters(FieldNo("Country/Region Filter"), CustomerSearch_GT."Country/Region Filter");
-        SetFlowFilters(FieldNo("Season Filter"), CustomerSearch_GT."Season Filter");
-        SetFlowFilters(FieldNo("Item No. Filter"), CustomerSearch_GT."Item No. Filter");
+        SetFlowFilters(Rec.FieldNo("Customer No. Filter"), CustomerSearch_GT."Customer No. Filter");
+        SetFlowFilters(Rec.FieldNo("Name Filter"), CustomerSearch_GT."Name Filter");
+        SetFlowFilters(Rec.FieldNo("Address Filter"), CustomerSearch_GT."Address Filter");
+        SetFlowFilters(Rec.FieldNo("Post Code Filter"), CustomerSearch_GT."Post Code Filter");
+        SetFlowFilters(Rec.FieldNo("City Filter"), CustomerSearch_GT."City Filter");
+        SetFlowFilters(Rec.FieldNo("Country/Region Filter"), CustomerSearch_GT."Country/Region Filter");
+        SetFlowFilters(Rec.FieldNo("Season Filter"), CustomerSearch_GT."Season Filter");
+        SetFlowFilters(Rec.FieldNo("Item No. Filter"), CustomerSearch_GT."Item No. Filter");
     end;
 
     local procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
@@ -467,17 +467,17 @@ page 5407526 "BET FN Customer Search"
         Clear(BETFNCustomerSearchMgt);
         BETFNCustomerSearchMgt.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
         BETFNCustomerSearchMgt.CustomerSearch(Rec);
-        NoOfCust_G := Count();
+        NoOfCust_G := Rec.Count();
 
-        Reset();
-        if FindFirst() then;
+        Rec.Reset();
+        if Rec.FindFirst() then;
         CurrPage.Update(false);
     end;
 
     local procedure ReleaseFilters()
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
         Clear(CustomerSearch_GT);
         CurrPage.Update();
     end;
@@ -485,7 +485,7 @@ page 5407526 "BET FN Customer Search"
     [Scope('OnPrem')]
     procedure GetSelectedCustomerNo(): Code[20]
     begin
-        exit("Customer No.");
+        exit(Rec."Customer No.");
     end;
 }
 

@@ -17,54 +17,54 @@ page 5407696 "BET FN Picking Carriages"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies then Document No for this Document.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the description for this Document.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Status of this Document. The Status is changing by the process.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Typ of Picking Carriage.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the picking carriage belongs to the location.';
                 }
-                field("User-ID Picking"; "User-ID Picking")
+                field("User-ID Picking"; Rec."User-ID Picking")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the User, who create this document.';
                 }
-                field("No. Of Container"; "No. Of Container")
+                field("No. Of Container"; Rec."No. Of Container")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the no. of Container to a picking carriage.';
                 }
-                field("No. Of Container in Used"; "No. Of Container in Used")
+                field("No. Of Container in Used"; Rec."No. Of Container in Used")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the no. of Container to a picking carriage which are in use.';
                 }
-                field("Warehouse Activity Header Type"; "Warehouse Activity Header Type")
+                field("Warehouse Activity Header Type"; Rec."Warehouse Activity Header Type")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the type of warehouse activity, which assgined the picking carriage.';
                 }
-                field("Warehouse Activity Header No."; "Warehouse Activity Header No.")
+                field("Warehouse Activity Header No."; Rec."Warehouse Activity Header No.")
                 {
                     ApplicationArea = All;
                     Editable = false;

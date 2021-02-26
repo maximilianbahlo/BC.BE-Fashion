@@ -8,42 +8,42 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
     {
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
             }
-            field("Order Season"; "BET FN Order Season")
+            field("Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
             }
-            field(Brand; "BET FN Brand")
+            field(Brand; Rec."BET FN Brand")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Brand.';
             }
-            field("Main Waregroup"; "BET FN Main Waregroup")
+            field("Main Waregroup"; Rec."BET FN Main Waregroup")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Main Waregroup.';
             }
-            field("Item Category Code"; "Item Category Code")
+            field("Item Category Code"; Rec."Item Category Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item Category Code.';
@@ -51,7 +51,7 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
         }
         addafter("Cost Amount (Non-Invtbl.)(ACY)")
         {
-            field("Sales Stock Value"; "BET FN Sales Stock Value")
+            field("Sales Stock Value"; Rec."BET FN Sales Stock Value")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Sales Stock Value.';
@@ -59,13 +59,13 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
         }
         addafter("Drop Shipment")
         {
-            field("Is IC Sale"; "BET FN Is Intercompany Sale")
+            field("Is IC Sale"; Rec."BET FN Is Intercompany Sale")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies whether the items on the line have been shipped directly to the customer.';
                 Visible = false;
             }
-            field("Is Innercompany Posting"; "BET FN Is Innercompany Posting")
+            field("Is Innercompany Posting"; Rec."BET FN Is Innercompany Posting")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies whether the items on the line have been shipped directly to the customer.';

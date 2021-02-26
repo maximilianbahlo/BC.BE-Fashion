@@ -1398,11 +1398,13 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
+                        ToolTip = 'Specifies the number of copies.';
                     }
                     field("Show Internal Information"; ShowInternalInfo)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Internal Information';
+                        ToolTip = 'Specifies whether to show internal information.';
 
                         trigger OnValidate()
                         begin
@@ -1416,27 +1418,32 @@ report 5079402 "BET FN Sales Shipment Fashion"
                         ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
+                        ToolTip = 'Specifies whether to log interaction.';
                     }
                     field("Show Correction Lines"; ShowCorrectionLines)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Correction Lines';
+                        ToolTip = 'Specifies whether to show correction lines.';
                     }
                     field("Show Serial/Lot Number Appendix"; ShowLotSN)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Serial/Lot Number Appendix';
+                        ToolTip = 'Specifies whether to show serial/lot number appendix.';
                     }
                     field(DisplayAsmInfo; DisplayAssemblyInformation)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Assembly Components';
+                        ToolTip = 'Specifies whether to show assembly components.';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
                         Enabled = NOT ShowInternalInfo;
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -1451,6 +1458,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                         ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to print all sizes.';
 
                         trigger OnValidate()
                         begin
@@ -1465,6 +1473,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to compress sizes.';
 
                         trigger OnValidate()
                         begin
@@ -1480,21 +1489,25 @@ report 5079402 "BET FN Sales Shipment Fashion"
                         Caption = 'Print Logo';
                         Enabled = ShowPrintLogo_G;
                         Visible = ShowPrintLogo_G;
+                        ToolTip = 'Specifies whether to print the logo.';
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Specifies whether to print the item picture.';
                     }
                     field(PrintUnitPrices; PrintUnitPrices_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Unit Prices';
+                        ToolTip = 'Specifies whether to print unit prices.';
                     }
                     field(PrintEpostLayout; UseEpostLayout_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
+                        ToolTip = 'Specifies whether to use epost layout.';
                     }
                 }
             }

@@ -18,17 +18,17 @@ page 5079227 "BET FN Brands Assigned"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Vendor No.';
                 }
-                field("Brand Code"; "Brand Code")
+                field("Brand Code"; Rec."Brand Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Brand Code.';
                 }
-                field("Brand Name"; "Brand Name")
+                field("Brand Name"; Rec."Brand Name")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Brand Name.';

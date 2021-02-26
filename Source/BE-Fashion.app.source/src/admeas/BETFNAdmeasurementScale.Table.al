@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5138689 "BET FN Admeasurement Scale"
 {
     // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
@@ -472,6 +471,3 @@ table 5138689 "BET FN Admeasurement Scale"
         AdmeasurementScale_PT.Validate(Status, Status_P);
     end;
 }
-
-//#pragma implicitwith restore
-

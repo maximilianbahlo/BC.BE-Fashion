@@ -18,19 +18,19 @@ page 5407792 "BET FN Agencies Assigned"
         {
             repeater(Group)
             {
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
-                field("Agency No."; "Agency No.")
+                field("Agency No."; Rec."Agency No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agency No.';
@@ -40,12 +40,12 @@ page 5407792 "BET FN Agencies Assigned"
                         CurrPage.Update();
                     end;
                 }
-                field("Agency Name"; "Agency Name")
+                field("Agency Name"; Rec."Agency Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agency Name.';
                 }
-                field(Default; Default)
+                field(Default; Rec.Default)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default agency.';

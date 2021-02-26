@@ -17,79 +17,79 @@ page 5232566 "BET FN Email Document Entries"
             repeater(Group)
             {
                 Editable = false;
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                     Visible = false;
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source Type Name"; "Source Type Name")
+                field("Source Type Name"; Rec."Source Type Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type Name.';
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subtype.';
                     Visible = false;
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Created At"; "Created At")
+                field("Created At"; Rec."Created At")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creation date.';
                 }
-                field("Created Time"; "Created Time")
+                field("Created Time"; Rec."Created Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creation date.';
                 }
-                field("Error E-Mail Send"; "Error E-Mail Send")
+                field("Error E-Mail Send"; Rec."Error E-Mail Send")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if an error occured while sending the E-Mail.';
                 }
-                field("E-Mail Sent"; "E-Mail Sent")
+                field("E-Mail Sent"; Rec."E-Mail Sent")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if E-Mail was sent.';
                 }
-                field("E-Mail Sent at"; "E-Mail Sent at")
+                field("E-Mail Sent at"; Rec."E-Mail Sent at")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies E-Mail sending date.';
                 }
-                field("E-Mail Sent time"; "E-Mail Sent time")
+                field("E-Mail Sent time"; Rec."E-Mail Sent time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the E-Mail sending time.';
                 }
-                field("Reset E-Mail Send"; "Reset E-Mail Send")
+                field("Reset E-Mail Send"; Rec."Reset E-Mail Send")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if "E-Mail Sending" is resetted.';
                 }
-                field("Reset E-Mail Send at"; "Reset E-Mail Send at")
+                field("Reset E-Mail Send at"; Rec."Reset E-Mail Send at")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the reset date.';
                 }
-                field("Reset E-Mail Send time"; "Reset E-Mail Send time")
+                field("Reset E-Mail Send time"; Rec."Reset E-Mail Send time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the reset time.';
                 }
-                field("Created Entry Manual"; "Created Entry Manual")
+                field("Created Entry Manual"; Rec."Created Entry Manual")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the entry was created manually.';

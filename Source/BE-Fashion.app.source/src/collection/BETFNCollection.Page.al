@@ -17,53 +17,53 @@ page 5138726 "BET FN Collection"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Brand Code"; "Brand Code")
+                field("Brand Code"; Rec."Brand Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand Code.';
                 }
-                field(Theme; Theme)
+                field(Theme; Rec.Theme)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Theme.';
                 }
-                field("Theme Description"; "Theme Description")
+                field("Theme Description"; Rec."Theme Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Theme Description.';
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Program"; "Program")
+                field("Program"; Rec."Program")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Program.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
@@ -84,12 +84,12 @@ page 5138726 "BET FN Collection"
             group(Details)
             {
                 Caption = 'Details';
-                field(Producer; Producer)
+                field(Producer; Rec.Producer)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Producer.';
                 }
-                field("Producer Name"; "Producer Name")
+                field("Producer Name"; Rec."Producer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Producer Name.';
@@ -141,7 +141,7 @@ page 5138726 "BET FN Collection"
                     var
                         ModelStatusMatrix_LP: Page "BET FN Model Status Matrix";
                     begin
-                        ModelStatusMatrix_LP.DefCollection("No.");
+                        ModelStatusMatrix_LP.DefCollection(Rec."No.");
                         ModelStatusMatrix_LP.RunModal();
                         Clear(ModelStatusMatrix_LP);
                     end;

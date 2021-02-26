@@ -17,54 +17,54 @@ page 5079397 "BET FN Price List Whole Sale"
             group(General)
             {
                 Caption = 'General';
-                field("Price List Code"; "Price List Code")
+                field("Price List Code"; Rec."Price List Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price List Code.';
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field("Price List Type"; "Price List Type")
+                field("Price List Type"; Rec."Price List Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price List Type.';
                     Editable = "Price List TypeEditable";
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Price Group"; "Price Group")
+                field("Price Group"; Rec."Price Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Price Group.';
                 }
-                field("Calculation Model"; "Calculation Model")
+                field("Calculation Model"; Rec."Calculation Model")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Model.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Verifying Date"; "Verifying Date")
+                field("Verifying Date"; Rec."Verifying Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Verifying Date.';
                 }
-                field("Verified by User ID"; "Verified by User ID")
+                field("Verified by User ID"; Rec."Verified by User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Verified by User ID.';
@@ -164,10 +164,10 @@ page 5079397 "BET FN Price List Whole Sale"
                         TransferPricesQst: Label 'Now the prices will be transfered in to Sales Price Table?';
                         SpecialPricesMsg: Label 'Attention: Special Prices for Customer Price Group "%1", DIS-Prices will not be transfered.', Comment = '%1';
                     begin
-                        TestField(Status, Status::Open);
+                        Rec.TestField(Status, Rec.Status::Open);
                         if not Confirm(TransferPricesQst, false) then
                             exit;
-                        PriceListHeader_GT.SetRange("Price List Code", "Price List Code");
+                        PriceListHeader_GT.SetRange("Price List Code", Rec."Price List Code");
                         if PriceListHeader_GT.Find('-') then begin
                             if PriceListHeader_GT."Price Group" <> '' then
                                 Message(SpecialPricesMsg, PriceListHeader_GT."Price Group");
@@ -189,9 +189,9 @@ page 5079397 "BET FN Price List Whole Sale"
 
                 trigger OnAction()
                 begin
-                    SetRecFilter();
+                    Rec.SetRecFilter();
                     Report.Run(Report::"BET FN Price List Whole Sale", true, true, Rec);
-                    Reset();
+                    Rec.Reset();
                 end;
             }
         }
@@ -199,13 +199,13 @@ page 5079397 "BET FN Price List Whole Sale"
 
     trigger OnAfterGetRecord()
     begin
-        PriceListLine_GT.SetRange(PriceListLine_GT."Price List Code", "Price List Code");
+        PriceListLine_GT.SetRange(PriceListLine_GT."Price List Code", Rec."Price List Code");
         if PriceListLine_GT.Find('-') then
             "Price List TypeEditable" := false
         else
             "Price List TypeEditable" := true;
 
-        if "Price List Type" = "Price List Type"::Item then
+        if Rec."Price List Type" = Rec."Price List Type"::Item then
             CurrPage.Subform.Page.ShowSizeCulumn(false)
         else
             CurrPage.Subform.Page.ShowSizeCulumn(true);
@@ -233,7 +233,7 @@ page 5079397 "BET FN Price List Whole Sale"
             if not Confirm(RenumberPriceListQst, false) then
                 exit;
         PriceListLine_GT.Reset();
-        PriceListLine_GT.SetRange("Price List Code", "Price List Code");
+        PriceListLine_GT.SetRange("Price List Code", Rec."Price List Code");
         Counter_G := 0;
         if PriceListLine_GT.Find('-') then
             repeat

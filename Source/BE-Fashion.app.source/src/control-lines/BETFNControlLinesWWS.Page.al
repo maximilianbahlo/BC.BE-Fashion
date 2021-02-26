@@ -20,17 +20,17 @@ page 5232706 "BET FN Control Lines WWS"
         {
             repeater(Group)
             {
-                field(Company; Company)
+                field(Company; Rec.Company)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Company.';
                 }
-                field("S. Shpt. Shipped Not Invoiced"; "S. Shpt. Shipped Not Invoiced")
+                field("S. Shpt. Shipped Not Invoiced"; Rec."S. Shpt. Shipped Not Invoiced")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Shipments that are shipped and not invoiced.';
                 }
-                field("P. Rcpt. Received Not Invoiced"; "P. Rcpt. Received Not Invoiced")
+                field("P. Rcpt. Received Not Invoiced"; Rec."P. Rcpt. Received Not Invoiced")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Receipts that are received and not invoiced.';
@@ -66,7 +66,7 @@ page 5232706 "BET FN Control Lines WWS"
 
                 trigger OnAction()
                 begin
-                    CreateWWSControlLines(Rec, true);
+                    Rec.CreateWWSControlLines(Rec, true);
                     CurrPage.Update(false);
                 end;
             }
@@ -88,7 +88,7 @@ page 5232706 "BET FN Control Lines WWS"
 
     trigger OnOpenPage()
     begin
-        CreateWWSControlLines(Rec, true);
+        Rec.CreateWWSControlLines(Rec, true);
     end;
 }
 

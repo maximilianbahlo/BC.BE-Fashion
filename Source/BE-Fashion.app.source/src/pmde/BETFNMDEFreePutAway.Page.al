@@ -22,55 +22,76 @@ page 5407678 "BET FN MDE Free Put Away"
             {
                 ApplicationArea = All;
             }
-            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
-            // {
+            usercontrol(Button; "BET FN Button")
+            {
+                ApplicationArea = All;
 
-            //     trigger ControlAddInReady()
-            //     begin
-            //         InitXpansionMDE;
-            //     end;
+                trigger OnReady()
+                begin
+                    InitializeButton();
+                end;
 
-            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-            //     begin
-            //         //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
-            //         if eventName = 'init' then
-            //             exit;
+                trigger OnValidate()
+                begin
+                    ValidateButton();
+                end;
+            }
+            usercontrol(ScanField; "BET FN ScanField")
+            {
+                ApplicationArea = All;
 
-            //         HandleXpansionMDE(nodeID, eventName, value);
-            //     end;
+                trigger OnReady()
+                begin
+                    InitializeScanField();
+                end;
 
-            //     trigger CloseRequested()
-            //     begin
-            //     end;
-            // }
-            field("WarehouseEmployee_GT.""Location Code"" + ' | ' +MDEProcess_GTT.""Transfer Bin Scanned Descr."""; WarehouseEmployee_GT."Location Code" + ' | ' + MDEProcess_GTT."Transfer Bin Scanned Descr.")
+                trigger OnValidate(Value: Text)
+                begin
+                    ValidateScanField(Value);
+                end;
+            }
+            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            {
+                ApplicationArea = All;
+
+                trigger OnReady()
+                begin
+                    InitializeToggleSwitch();
+                end;
+
+                trigger OnValidate(Value: Boolean)
+                begin
+                    ValidateToggleSwitch(Value);
+                end;
+            }
+            field(LocationTargetBin; WarehouseEmployee_GT."Location Code" + ' | ' + TempMDEProcess_GTT."Transfer Bin Scanned Descr.")
             {
                 ApplicationArea = All;
                 Caption = 'Location | Target Bin';
                 ToolTip = 'Specifies the current Location and the source bin.';
             }
-            field("MDEProcess_GTT.Barcode"; MDEProcess_GTT.Barcode)
+            field("MDEProcess_GTT.Barcode"; TempMDEProcess_GTT.Barcode)
             {
                 ApplicationArea = All;
                 Caption = 'Barcode';
                 Editable = false;
                 ToolTip = 'Specifies the current Barcode';
             }
-            field("MDEProcess_GTT.""Item Description"" + ' ' + MDEProcess_GTT.""Colour Description"" + ' ' + MDEProcess_GTT.Size"; MDEProcess_GTT."Item Description" + ' ' + MDEProcess_GTT."Colour Description" + ' ' + MDEProcess_GTT.Size)
+            field(ItemDescription; TempMDEProcess_GTT."Item Description" + ' ' + TempMDEProcess_GTT."Colour Description" + ' ' + TempMDEProcess_GTT.Size)
             {
                 ApplicationArea = All;
                 Caption = 'Item Desc.';
                 Editable = false;
                 ToolTip = 'Specifies the current Item incl. FN Attributes.';
             }
-            field("MDEProcess_GTT.""First Bin Text"""; MDEProcess_GTT."First Bin Text")
+            field(FirstBinText; TempMDEProcess_GTT."First Bin Text")
             {
                 ApplicationArea = All;
                 Caption = 'Stellplatz Vorschlag';
                 Editable = false;
                 ToolTip = 'Specifies the current Bin. Additional bin are displayed. All associated bins can be displayed via functions.';
             }
-            field("MDEProcess_GTT.Quantity"; MDEProcess_GTT.Quantity)
+            field("MDEProcess_GTT.Quantity"; TempMDEProcess_GTT.Quantity)
             {
                 ApplicationArea = All;
                 Caption = 'Quantity';
@@ -80,22 +101,22 @@ page 5407678 "BET FN MDE Free Put Away"
 
                 trigger OnAssistEdit()
                 begin
-                    SetScanFactor;
+                    SetScanFactor();
                 end;
 
                 trigger OnDrillDown()
                 begin
-                    SetScanFactor;
+                    SetScanFactor();
                 end;
             }
-            field("MDEProcess_GTT.""Last Scan Text"""; MDEProcess_GTT."Last Scan Text")
+            field(LastScanText; TempMDEProcess_GTT."Last Scan Text")
             {
                 ApplicationArea = All;
                 Caption = 'Last Scan (EAN | Quantity | Bin)';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
-            field("MDEProcess_GTT.""Last Item Description Scanned"""; MDEProcess_GTT."Last Item Description Scanned")
+            field(LastItemDescriptionScanned; TempMDEProcess_GTT."Last Item Description Scanned")
             {
                 ApplicationArea = All;
                 Caption = 'Last Item';
@@ -122,7 +143,7 @@ page 5407678 "BET FN MDE Free Put Away"
                 var
                     MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
                 begin
-                    if not MDEGeneralMgt_LC.SKUInformationShowBinsFromItemVariant(MDEProcess_GTT."Item No.", MDEProcess_GTT."Variant Code") then begin
+                    if not MDEGeneralMgt_LC.SKUInformationShowBinsFromItemVariant(TempMDEProcess_GTT."Item No.", TempMDEProcess_GTT."Variant Code") then begin
                         MDEGeneralMgt_LC.ShowErrorText(GetLastErrorText);
                     end;
                 end;
@@ -138,10 +159,10 @@ page 5407678 "BET FN MDE Free Put Away"
 
                 trigger OnAction()
                 var
-                    MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
                     Item_LT: Record Item;
+                    MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
                 begin
-                    Item_LT.Get(MDEProcess_GTT."Item No.");
+                    Item_LT.Get(TempMDEProcess_GTT."Item No.");
                     MDEPicturePreview_LP.SetItem(Item_LT);
                     MDEPicturePreview_LP.RunModal();
                 end;
@@ -151,69 +172,99 @@ page 5407678 "BET FN MDE Free Put Away"
 
     var
         WarehouseEmployee_GT: Record "Warehouse Employee";
-        MDEProcess_GTT: Record "BET FN MDE Process" temporary;
+        TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEFreeMovementMgt_GC: Codeunit "BET FN MDE Free Movement Mgt";
-        XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox;
-        NodeID_G: Option GuidingButtonID,ResetButtonID,PutBoxID,ToggleSwitch,QuantityField;
         ScannedValueIs_G: Option Fehler,WAH,Bin,EAN,Lagerort,Quantity;
         ErrorOption_G: Option "Ungültiger Wert",Lagerort,"Fehler in CU";
         DeactivateScan_G: Boolean;
-        ScanValueIsNotValidErr: Label 'The value %1 is no valid %2.';
+        ScanValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
         EnterADecimalErr: Label 'Put a decimal number.';
         ChooseLocationErr: Label 'Select Location.';
         FreePutAwayLbl: Label 'Free Put Away';
         ScanLocationLbl: Label 'Scan/Record Location';
         ActivateCancelLbl: Label 'Cancel Activate/Cancel Deactivate';
 
-    local procedure InitXpansionMDE()
-    var
-        ReceiptBook_LTT: Record "BET FN Receipt Book" temporary;
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        GeneralMDE_LC: Codeunit "BET FN C5778WhseCreatePickEH";
+    local procedure InitializeButton()
     begin
-        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + FreePutAwayLbl + ',width:100%');
-        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'value:,title:' + ScanLocationLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
-        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitch), '', 'value:' + ActivateCancelLbl + ',active:false,disabled:false');
+        // Format(NodeID_G::GuidingButtonID)
+        CurrPage.Button.Create();
+        CurrPage.Button.Text(FreePutAwayLbl);
+        CurrPage.Button.Width('100%');
     end;
 
-    local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
+    local procedure ValidateButton()
+    begin
+        if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, '') then begin
+            TempMDEProcess_GTT."Location Code" := WarehouseEmployee_GT."Location Code";
+            MDEFreeMovementMgt_GC.InitMDEProcessForFreePutAway(TempMDEProcess_GTT);
+            UpdatePutBox();
+        end;
+        ClearPutBox();
+    end;
+
+    local procedure InitializeScanField()
+    begin
+        CurrPage.ScanField.Create();
+        CurrPage.ScanField.Title(ScanLocationLbl);
+        CurrPage.ScanField.Disable();
+        // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+    end;
+
+    local procedure ValidateScanField(Value: Text)
     var
         HasError_L: Boolean;
     begin
-        // bei deaktiviertem Scanner kein Event
-        if DeactivateScan_G then
-            exit;
+        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+            if Value <> '' then begin
+                HasError_L := StrLen(Value) > 20;
+                if not HasError_L then
+                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value);
+                if not (ScannedValueIs_G in [ScannedValueIs_G::Bin, ScannedValueIs_G::EAN, ScannedValueIs_G::Lagerort, ScannedValueIs_G::Quantity]) then begin
+                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
+                    HasError_L := true;
+                end;
 
-        // Welches Event wurde ausgelöst?
-        case NodeID_P of
-            Format(NodeID_G::GuidingButtonID):
-                NodeID_G := NodeID_G::GuidingButtonID;
-            Format(NodeID_G::ResetButtonID):
-                NodeID_G := NodeID_G::ResetButtonID;
-            Format(NodeID_G::PutBoxID):
-                NodeID_G := NodeID_G::PutBoxID;
-            Format(NodeID_G::ToggleSwitch):
-                NodeID_G := NodeID_G::ToggleSwitch;
+                if not HasError_L then begin
+                    case ScannedValueIs_G of
+                        ScannedValueIs_G::Lagerort:
+                            ScanLocation(Value, HasError_L);
+                        ScannedValueIs_G::Quantity:
+                            ScanQuantity(Value);
+                        ScannedValueIs_G::EAN:
+                            ScanEAN(Value, HasError_L);
+                        ScannedValueIs_G::Bin:
+                            ScanBin(Value, HasError_L);
+                    end;
+                end;
+                UpdatePutBox();
+                if HasError_L then begin
+                    ClearPutBox();
+                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value, MDEFreeMovementMgt_GC.GetFreePutAwayCaption()));
+                end;
+            end;
+        end else begin
+            PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(ScanValueIsNotValidErr, Value, MDEFreeMovementMgt_GC.GetFreePutAwayCaption()));
         end;
+        ClearPutBox();
+    end;
 
-        case NodeID_G of
-            NodeID_G::GuidingButtonID:
-                StartNodeGuidingButtonID(MDEProcess_GTT, WarehouseEmployee_GT, Value_P);
-            NodeID_G::PutBoxID:
-                StartNodePutBoxID(EventName_P, Value_P, HasError_L);
-            NodeID_G::ToggleSwitch:
-                StartNodeToggleSwitch(Value_P);
-            NodeID_G::QuantityField:
-                StartNodeQuantityField(Value_P);
-        end;
+    local procedure InitializeToggleSwitch()
+    begin
+        CurrPage.ToggleSwitch.Create();
+        CurrPage.ToggleSwitch.Text(ActivateCancelLbl);
+        // Format(NodeID_G::ToggleSwitch)
+    end;
+
+    local procedure ValidateToggleSwitch(Value: Boolean)
+    begin
+        TempMDEProcess_GTT."Is Cancel" := not TempMDEProcess_GTT."Is Cancel";
         ClearPutBox();
     end;
 
     local procedure ClearPutBox()
     begin
-        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
@@ -251,14 +302,14 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure UpdatePutBox()
     begin
-        // if MDEProcess_GTT."Transfer Bin Code" = '' then begin
-        //     CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:Scanne/Erfasse Quell-Stellplatz');
-        // end else
-        //     if MDEProcess_GTT.Barcode = '' then begin
-        //         CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:Scanne/Erfasse Barcode');
-        //     end else begin
-        //         CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:Scanne/Erfasse Ziel-Stellplatz');
-        //     end;
+        if TempMDEProcess_GTT."Transfer Bin Code" = '' then begin
+            CurrPage.ScanField.Title('Scanne/Erfasse Quell-Stellplatz');
+        end else
+            if TempMDEProcess_GTT.Barcode = '' then begin
+                CurrPage.ScanField.Title('Scanne/Erfasse Barcode');
+            end else begin
+                CurrPage.ScanField.Title('Scanne/Erfasse Ziel-Stellplatz');
+            end;
     end;
 
     local procedure SetScanFactor()
@@ -266,77 +317,8 @@ page 5407678 "BET FN MDE Free Put Away"
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
         DeactivateScan_G := true;
-        MDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(MDEProcess_GTT.Quantity);
+        TempMDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(TempMDEProcess_GTT.Quantity);
         DeactivateScan_G := false;
-    end;
-
-    local procedure "###Start Node###"()
-    begin
-    end;
-
-    local procedure StartNodeGuidingButtonID(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var WarehouseEmployee_PT: Record "Warehouse Employee"; Value_P: Text)
-    begin
-        Clear(Value_P);
-        if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, Value_P) then begin
-            MDEProcess_GTT."Location Code" := WarehouseEmployee_GT."Location Code";
-            MDEFreeMovementMgt_GC.InitMDEProcessForFreePutAway(MDEProcess_GTT);
-            UpdatePutBox;
-        end;
-    end;
-
-    local procedure StartNodePutBoxID(EventName_P: Text; Value_P: Text; var HasError_P: Boolean)
-    begin
-        if (not DeactivateScan_G) and (EventName_P in ['change', 'keypress']) then begin
-            if Value_P <> '' then begin
-                HasError_P := StrLen(Value_P) > 20;
-                if not HasError_P then
-                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value_P);
-                if not (ScannedValueIs_G in [ScannedValueIs_G::Bin, ScannedValueIs_G::EAN, ScannedValueIs_G::Lagerort, ScannedValueIs_G::Quantity]) then begin
-                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
-                    HasError_P := true;
-                end;
-
-                if not HasError_P then begin
-                    case ScannedValueIs_G of
-                        ScannedValueIs_G::Lagerort:
-                            ScanLocation(Value_P, HasError_P);
-                        ScannedValueIs_G::Quantity:
-                            ScanQuantity(Value_P);
-                        ScannedValueIs_G::EAN:
-                            ScanEAN(Value_P, HasError_P);
-                        ScannedValueIs_G::Bin:
-                            ScanBin(Value_P, HasError_P);
-                    end;
-                end;
-                UpdatePutBox;
-                if HasError_P then begin
-                    ClearPutBox();
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value_P, MDEFreeMovementMgt_GC.GetFreePutAwayCaption));
-                end;
-            end;
-        end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(ScanValueIsNotValidErr, Value_P, MDEFreeMovementMgt_GC.GetFreePutAwayCaption));
-        end;
-    end;
-
-    local procedure StartNodeToggleSwitch(Value_P: Text)
-    begin
-        MDEProcess_GTT."Is Cancel" := not MDEProcess_GTT."Is Cancel";
-    end;
-
-    local procedure StartNodeQuantityField(Value_P: Text)
-    var
-        DecimalBuffer_L: Decimal;
-    begin
-        exit;//;Aktuell nicht vorgesehen!
-        if not Evaluate(DecimalBuffer_L, Value_P) then
-            Error(EnterADecimalErr);
-        MDEProcess_GTT.Quantity := DecimalBuffer_L;
-        CurrPage.FocusHandler.Focus(Format(NodeID_G::PutBoxID));
-    end;
-
-    local procedure "###Start Scan###"()
-    begin
     end;
 
     local procedure ScanLocation(Value_P: Text; var HasError_P: Boolean)
@@ -344,15 +326,15 @@ page 5407678 "BET FN MDE Free Put Away"
         if not MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, Value_P) then
             HasError_P := true;
         if not HasError_P then begin
-            MDEProcess_GTT."Location Code" := WarehouseEmployee_GT."Location Code";
-            MDEFreeMovementMgt_GC.InitMDEProcessForFreePutAway(MDEProcess_GTT);
-            UpdatePutBox;
+            TempMDEProcess_GTT."Location Code" := WarehouseEmployee_GT."Location Code";
+            MDEFreeMovementMgt_GC.InitMDEProcessForFreePutAway(TempMDEProcess_GTT);
+            UpdatePutBox();
         end;
     end;
 
     local procedure ScanQuantity(Value_P: Text)
     begin
-        Evaluate(MDEProcess_GTT.Quantity, Value_P);
+        Evaluate(TempMDEProcess_GTT.Quantity, Value_P);
     end;
 
     local procedure ScanEAN(Value_P: Text; var HasError_P: Boolean)
@@ -375,15 +357,17 @@ page 5407678 "BET FN MDE Free Put Away"
         end;
 
         if not HasError_P then begin
-            MDEProcess_GTT."Scan Input" := Value_P;
-            if not MDEPostDocuments_LC.Run(MDEProcess_GTT) then begin
+            TempMDEProcess_GTT."Scan Input" := Value_P;
+            if not MDEPostDocuments_LC.Run(TempMDEProcess_GTT) then begin
                 HasError_P := true;
                 ErrorOption_G := ErrorOption_G::"Fehler in CU";
             end;
         end;
 
-        if not MDEProcess_GTT."Is Cancel" then begin
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitch), 'init', 'value:Storno Aktiviert/Storno Deaktiviert,active:false,disabled:false');
+        if not TempMDEProcess_GTT."Is Cancel" then begin
+            CurrPage.ToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+            CurrPage.ToggleSwitch.State(false);
+            CurrPage.ToggleSwitch.Enable();
         end;
     end;
 }

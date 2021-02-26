@@ -18,28 +18,28 @@ page 5079241 "BET FN Price Class Rngs"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Price Class Code"; "Price Class Code")
+                field("Price Class Code"; Rec."Price Class Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Class Code.';
                     Visible = false;
                 }
-                field("Area"; Area)
+                field("Area"; Rec.Area)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Area.';
                 }
-                field("From Price"; "From Price")
+                field("From Price"; Rec."From Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the start of the price range.';
                 }
-                field("To Price"; "To Price")
+                field("To Price"; Rec."To Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the end of the price range.';
                 }
-                field("Price Class Sign"; "Price Class Sign")
+                field("Price Class Sign"; Rec."Price Class Sign")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Class Sign.';

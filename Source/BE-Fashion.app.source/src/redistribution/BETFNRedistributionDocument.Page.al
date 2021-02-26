@@ -21,7 +21,7 @@ page 5079270 "BET FN Redistribution Document"
                 group(Control1117300006)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
@@ -29,28 +29,28 @@ page 5079270 "BET FN Redistribution Document"
 
                         trigger OnAssistEdit()
                         begin
-                            if AssistEdit(xRec) then
+                            if Rec.AssistEdit(xRec) then
                                 CurrPage.Update();
                         end;
                     }
-                    field("Redistribution Date"; "Redistribution Date")
+                    field("Redistribution Date"; Rec."Redistribution Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Redistribution Date.';
                         Importance = Promoted;
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                         Importance = Promoted;
                     }
-                    field("No. of Items"; "No. of Items")
+                    field("No. of Items"; Rec."No. of Items")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number of Items.';
                     }
-                    field(Status; Status)
+                    field(Status; Rec.Status)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Status.';
@@ -60,22 +60,22 @@ page 5079270 "BET FN Redistribution Document"
                 group(Control1117300005)
                 {
                     ShowCaption = false;
-                    field("Warehouse redistributed"; "Warehouse redistributed")
+                    field("Warehouse redistributed"; Rec."Warehouse redistributed")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Warehouse is redistributed.';
                     }
-                    field("Surplus redistributed"; "Surplus redistributed")
+                    field("Surplus redistributed"; Rec."Surplus redistributed")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Surplus is redistributed.';
                     }
-                    field("Branches redistributed"; "Branches redistributed")
+                    field("Branches redistributed"; Rec."Branches redistributed")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Branches will be redistributed.';
                     }
-                    field("Surplus fetch back"; "Surplus fetch back")
+                    field("Surplus fetch back"; Rec."Surplus fetch back")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if Surpluses are fetched back.';

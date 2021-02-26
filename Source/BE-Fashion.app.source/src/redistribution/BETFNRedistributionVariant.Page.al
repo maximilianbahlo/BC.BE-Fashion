@@ -19,37 +19,37 @@ page 5079273 "BET FN Redistribution Variant"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Inventory; Inventory)
+                field(Inventory; Rec.Inventory)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory.';
                 }
-                field("Sales (Quantity)"; "Sales (Quantity)")
+                field("Sales (Quantity)"; Rec."Sales (Quantity)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales (Quantity).';
                 }
-                field("Redistribution (Quantity)"; "Redistribution (Quantity)")
+                field("Redistribution (Quantity)"; Rec."Redistribution (Quantity)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Redistribution (Quantity).';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';

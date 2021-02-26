@@ -26,182 +26,182 @@ page 5232585 "BET FN Ingredient List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("No. 2"; "No. 2")
+                field("No. 2"; Rec."No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. 2.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Ident Numbers Type"; "BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                 }
-                field("Created From Nonstock Item"; "Created From Nonstock Item")
+                field("Created From Nonstock Item"; Rec."Created From Nonstock Item")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the ingredient was created from a nonstock Item.';
                     Visible = false;
                 }
-                field("Substitutes Exist"; "Substitutes Exist")
+                field("Substitutes Exist"; Rec."Substitutes Exist")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a substitutes exists.';
                 }
-                field("Stockkeeping Unit Exists"; "Stockkeeping Unit Exists")
+                field("Stockkeeping Unit Exists"; Rec."Stockkeeping Unit Exists")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a Stockkeeping Unit exists.';
                     Visible = false;
                 }
-                field("Production BOM No."; "Production BOM No.")
+                field("Production BOM No."; Rec."Production BOM No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Production BOM No.';
                 }
-                field("Routing No."; "Routing No.")
+                field("Routing No."; Rec."Routing No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Routing Number of the item.';
                 }
-                field("Base Unit of Measure"; "Base Unit of Measure")
+                field("Base Unit of Measure"; Rec."Base Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Base Unit of Measure.';
                 }
-                field("Shelf No."; "Shelf No.")
+                field("Shelf No."; Rec."Shelf No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shelf No.';
                     Visible = false;
                 }
-                field("Costing Method"; "Costing Method")
+                field("Costing Method"; Rec."Costing Method")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Costing Method.';
                     Visible = false;
                 }
-                field("Cost is Adjusted"; "Cost is Adjusted")
+                field("Cost is Adjusted"; Rec."Cost is Adjusted")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the costs are adjusted.';
                 }
-                field("Standard Cost"; "Standard Cost")
+                field("Standard Cost"; Rec."Standard Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Standard Cost.';
                     Visible = false;
                 }
-                field("Unit Cost"; "Unit Cost")
+                field("Unit Cost"; Rec."Unit Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost.';
                 }
-                field("Last Direct Cost"; "Last Direct Cost")
+                field("Last Direct Cost"; Rec."Last Direct Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Direct Cost.';
                     Visible = false;
                 }
-                field("Price/Profit Calculation"; "Price/Profit Calculation")
+                field("Price/Profit Calculation"; Rec."Price/Profit Calculation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price/Profit Calculation.';
                     Visible = false;
                 }
-                field("Profit %"; "Profit %")
+                field("Profit %"; Rec."Profit %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Profit %.';
                     Visible = false;
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
                 }
-                field("Inventory Posting Group"; "Inventory Posting Group")
+                field("Inventory Posting Group"; Rec."Inventory Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Posting Group.';
                     Visible = false;
                 }
-                field("Gen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+                field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the General Product Posting Group.';
                     Visible = false;
                 }
-                field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
+                field("VAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the VAT Product Posting Group.';
                     Visible = false;
                 }
-                field("Item Disc. Group"; "Item Disc. Group")
+                field("Item Disc. Group"; Rec."Item Disc. Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Discount Group.';
                     Visible = false;
                 }
-                field(VendorNo; "Vendor No.")
+                field(VendorNo; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field(VendorItemNo; "Vendor Item No.")
+                field(VendorItemNo; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
-                field("Tariff No."; "Tariff No.")
+                field("Tariff No."; Rec."Tariff No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tariff No.';
                     Visible = false;
                 }
-                field("Search Description"; "Search Description")
+                field("Search Description"; Rec."Search Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Description.';
                 }
-                field("Overhead Rate"; "Overhead Rate")
+                field("Overhead Rate"; Rec."Overhead Rate")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Overhead Rate.';
                     Visible = false;
                 }
-                field("Indirect Cost %"; "Indirect Cost %")
+                field("Indirect Cost %"; Rec."Indirect Cost %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Indirect Cost %.';
@@ -337,7 +337,7 @@ page 5232585 "BET FN Ingredient List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, Rec."No.", '', '', '');
                         end;
                     }
                 }
@@ -424,7 +424,7 @@ page 5232585 "BET FN Ingredient List"
                             InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                         begin
                             Clear(InventoryMatrix_LP);
-                            InventoryMatrix_LP.SetItemNoFilter("No.");
+                            InventoryMatrix_LP.SetItemNoFilter(Rec."No.");
                             InventoryMatrix_LP.RunModal();
                         end;
                     }
@@ -442,7 +442,7 @@ page 5232585 "BET FN Ingredient List"
                             AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";
                         begin
                             Clear(AdvancedInventoryInformation_LP);
-                            AdvancedInventoryInformation_LP.SetItemFilter("No.");
+                            AdvancedInventoryInformation_LP.SetItemFilter(Rec."No.");
                             AdvancedInventoryInformation_LP.Run();
                         end;
                     }
@@ -507,7 +507,7 @@ page 5232585 "BET FN Ingredient List"
                             ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
                         begin
                             Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter("No.");
+                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
                             ItemAvailabilityMatrix_LP.RunModal();
                         end;
                     }
@@ -730,7 +730,7 @@ page 5232585 "BET FN Ingredient List"
                             CompUsage_LR: Report "BET FN Component Usage";
                         begin
                             Clear(CompUsage_LR);
-                            CompUsage_LR.GetUsage("No.");
+                            CompUsage_LR.GetUsage(Rec."No.");
                             CompUsage_LR.RunModal();
                         end;
                     }
@@ -743,7 +743,7 @@ page 5232585 "BET FN Ingredient List"
 
                         trigger OnAction()
                         begin
-                            CalculateStdCost.CalcItem("No.", false);
+                            CalculateStdCost.CalcItem(Rec."No.", false);
                         end;
                     }
                 }
@@ -853,7 +853,7 @@ page 5232585 "BET FN Ingredient List"
                     var
                         Item: Record Item;
                     begin
-                        Item.SetRange("No.", "No.");
+                        Item.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"Create Stockkeeping Unit", true, false, Item);
                     end;
                 }
@@ -885,14 +885,14 @@ page 5232585 "BET FN Ingredient List"
                         ItemVar_LT: Record "Item Variant";
                         CreateVariantsView_LP: Page "BET FN Create Variants View";
                     begin
-                        if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then begin
+                        if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
                             ItemVar_LT.Reset();
-                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", "No.");
+                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
                             ItemVar_LT.FilterGroup(2);
                             Page.RunModal(Page::"Item Variants", ItemVar_LT);
                         end else begin
                             Clear(CreateVariantsView_LP);
-                            CreateVariantsView_LP.DefItem("No.");
+                            CreateVariantsView_LP.DefItem(Rec."No.");
                             CreateVariantsView_LP.RunModal();
                         end;
                     end;

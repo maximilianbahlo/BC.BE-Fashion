@@ -30,40 +30,40 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
             repeater(Control1119402001)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field(Colour; Colour + '  ' + "Colour Description")
+                field(Colour; Rec.Colour + '  ' + Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Caption = 'Colour';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Visible = false;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
@@ -80,7 +80,7 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
 
     trigger OnAfterGetRecord()
     begin
-        CalcFields("Colour Description");
+        Rec.CalcFields("Colour Description");
     end;
 
     trigger OnFindRecord(Which: Text): Boolean

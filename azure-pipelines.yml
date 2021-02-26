@@ -1,7 +1,7 @@
 # Name: BE-Fashion CI pipeline
 
 trigger:
-- master
+- main
 
 pool:
   name: BC.BE-Fashion

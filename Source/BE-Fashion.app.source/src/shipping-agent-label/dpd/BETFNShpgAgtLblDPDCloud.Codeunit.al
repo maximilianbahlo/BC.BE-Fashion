@@ -79,12 +79,12 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
         SalSetup_LT: Record "BET FN Shipping Agt Lbl Setup";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         TempBlob: Codeunit "Temp Blob";
-        InStream: InStream;
-        OutStream: OutStream;
-        Response: Text;
         RequestText_L: BigText;
         ResponseText_L: BigText;
+        InStream: InStream;
+        OutStream: OutStream;
         HttpMethod_L: Option GET,POST;
+        Response: Text;
         RequestFileName_L: Text[250];
         URL_L: Text;
         ContentType_L: Text;
@@ -136,7 +136,8 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
                                                 ContentType_L,
                                                 false,                 // Show Error
                                                 false,
-                                                '') then begin      // Convert CodePage
+                                                '',
+                                                Enum::"BET FN Shipping Agent"::"DPD Cloud") then begin      // Convert CodePage
                         if ResponseText_L.Length() = 0 then
                             Error(ReceivedNoResponseErr, MsgType_P);
                         SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P, ResponseText_L, MsgType_P);
@@ -415,8 +416,8 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
     local procedure GetRespValues_setOrder(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        XmlNode_L: XmlNode;
         Base64_L: BigText;
+        XmlNode_L: XmlNode;
         xPath_L: Text;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
     begin
@@ -424,13 +425,13 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
 
         xPath_L := '//ParcelNo';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30)
+            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'ParcelNo');
 
             xPath_L := '//ErrorMsgLong';
             if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                ErrorMsg_P := XmlNode_L.AsXmlText().Value();
+                ErrorMsg_P := XmlNode_L.AsXmlElement().InnerText();
 
             exit(ErrorMsg_P = '');
         end;
@@ -440,13 +441,8 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
             TempSalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."DPD Cloud Label File Type");
 
             Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlText().Value());
+            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
             SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
-
-            if TempSalHeader_GTT."Print Label" then
-                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
-                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                    SalSetup_PT."DPD Cloud Label File Type", SalSetup_PT."Interface Type"::"DPD Cloud", false);
 
         end else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'LabelPDF');
@@ -793,12 +789,6 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
     local procedure GetFileExt(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"): Text
     begin
         exit('xml');
-        /*
-        CASE "DPD File Extension" OF
-         "DPD File Extension"::XML : exit('xml');
-         "DPD File Extension"::TXT : exit('txt');
-        end;
-        */
     end;
 
     local procedure GetDate(Date_P: Date): Text[250]

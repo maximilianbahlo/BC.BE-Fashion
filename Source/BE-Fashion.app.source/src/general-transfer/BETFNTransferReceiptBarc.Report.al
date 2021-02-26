@@ -456,11 +456,13 @@ report 5407805 "BET FN Transfer Receipt Barc"
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
+                        ToolTip = 'Specifies the number of copies.';
                     }
                     field("Print Out"; Layout_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Out';
+                        ToolTip = 'Specifies whether to print out.';
                     }
                 }
             }

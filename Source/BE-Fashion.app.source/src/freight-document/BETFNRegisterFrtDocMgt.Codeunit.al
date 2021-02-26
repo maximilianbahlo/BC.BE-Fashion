@@ -229,7 +229,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     local procedure PostWhseShipment(var FreightDocumentLineArchive_PT: Record "BET FN Freight Doc Ln Arch"; var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt FN";
+        WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WrongFunctionCallErr: Label '[intern] falscher Aufruf der Funktion.';
     begin
         //FreightDocumentLineArchive_PT gefilter auf WA wenn typ Paket, dann N Datensätze, bei Whse Shipment kommt ein DS rein

@@ -19,7 +19,7 @@ page 5407832 "BET FN Get Purchase Comp Lns"
         {
             repeater(Group)
             {
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
@@ -27,169 +27,169 @@ page 5407832 "BET FN Get Purchase Comp Lns"
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Document Line No."; "Document Line No.")
+                field("Document Line No."; Rec."Document Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Line No.';
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                     Visible = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Component Buy-from Vendor No."; "Component Buy-from Vendor No.")
+                field("Component Buy-from Vendor No."; Rec."Component Buy-from Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Buy-from Vendor No.';
                 }
-                field("Unit of Measure Code"; "Unit of Measure Code")
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure Code.';
                     Visible = false;
                 }
-                field("Qty. per Unit of Measure"; "Qty. per Unit of Measure")
+                field("Qty. per Unit of Measure"; Rec."Qty. per Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the quantity per Unit of Measure.';
                     Visible = false;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Model No."; "Model No.")
+                field("Model No."; Rec."Model No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Model No.';
                 }
-                field("Model Variant Code"; "Model Variant Code")
+                field("Model Variant Code"; Rec."Model Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Model Variant Code.';
                     Visible = false;
                 }
-                field("Ident Numbers Type"; "Ident Numbers Type")
+                field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                     Visible = false;
                 }
-                field("Purchase Quantity"; "Purchase Quantity")
+                field("Purchase Quantity"; Rec."Purchase Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Quantity.';
                 }
-                field("Component Quantity"; "Component Quantity")
+                field("Component Quantity"; Rec."Component Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Quantity.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity")
+                field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity.';
                 }
-                field("Quantity Provided"; "Quantity Provided")
+                field("Quantity Provided"; Rec."Quantity Provided")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Provided.';
                 }
-                field("Canceled Qty. to Provide"; "Canceled Qty. to Provide")
+                field("Canceled Qty. to Provide"; Rec."Canceled Qty. to Provide")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Canceled Qty. to Provide.';
                     Visible = false;
                 }
-                field("Consumed Quantity"; "Consumed Quantity")
+                field("Consumed Quantity"; Rec."Consumed Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Consumed Quantity.';
                 }
-                field("Component Location Code"; "Component Location Code")
+                field("Component Location Code"; Rec."Component Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Location Code.';
                     Visible = false;
                 }
-                field("Vendor Component Location Code"; "Vendor Component Location Code")
+                field("Vendor Component Location Code"; Rec."Vendor Component Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Component Location Code.';
                     Visible = false;
                 }
-                field("Unit Cost (LCY)"; "Unit Cost (LCY)")
+                field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost (LCY).';
                 }
-                field("Unit Amount (LCY)"; "Unit Amount (LCY)")
+                field("Unit Amount (LCY)"; Rec."Unit Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Amount (LCY).';
                 }
-                field("Outstanding Unit Amount (LCY)"; "Outstanding Unit Amount (LCY)")
+                field("Outstanding Unit Amount (LCY)"; Rec."Outstanding Unit Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Unit Amount (LCY).';
                 }
-                field("Providing Date"; "Providing Date")
+                field("Providing Date"; Rec."Providing Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Providing Date.';
                 }
-                field("Production BOM No."; "Production BOM No.")
+                field("Production BOM No."; Rec."Production BOM No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Production BOM No.';
                     Visible = false;
                 }
-                field("Production BOM Version Code"; "Production BOM Version Code")
+                field("Production BOM Version Code"; Rec."Production BOM Version Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Production BOM Version Code.';
                     Visible = false;
                 }
-                field("Production BOM Line No."; "Production BOM Line No.")
+                field("Production BOM Line No."; Rec."Production BOM Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Production BOM Line No.';
                     Visible = false;
                 }
-                field("Manual changed"; "Manual changed")
+                field("Manual changed"; Rec."Manual changed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Manual changed.';
                 }
-                field("Manual Created"; "Manual Created")
+                field("Manual Created"; Rec."Manual Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Manual Created.';
@@ -215,12 +215,12 @@ page 5407832 "BET FN Get Purchase Comp Lns"
         TEMPPurchaseCompLine_GTT.Reset();
         TEMPPurchaseCompLine_GTT.DeleteAll();
 
-        if FindSet() then
+        if Rec.FindSet() then
             repeat
                 TEMPPurchaseCompLine_GTT.Init();
                 TEMPPurchaseCompLine_GTT := Rec;
                 TEMPPurchaseCompLine_GTT.Insert();
-            until Next() = 0;
+            until Rec.Next() = 0;
     end;
 
     var
@@ -233,16 +233,16 @@ page 5407832 "BET FN Get Purchase Comp Lns"
     begin
         TEMPPurchaseCompLine_GTT.Reset();
         TEMPPurchaseCompLine_GTT.CopyFilters(Rec);
-        TEMPPurchaseCompLine_GTT.SetRange("Document No.", "Document No.");
+        TEMPPurchaseCompLine_GTT.SetRange("Document No.", Rec."Document No.");
         if not TEMPPurchaseCompLine_GTT.FindFirst() then begin
             PurchaseComponentLine_LT.CopyFilters(Rec);
-            PurchaseComponentLine_LT.SetRange("Document No.", "Document No.");
+            PurchaseComponentLine_LT.SetRange("Document No.", Rec."Document No.");
             if PurchaseComponentLine_LT.FindFirst() then begin
                 TEMPPurchaseCompLine_GTT := PurchaseComponentLine_LT;
                 if TEMPPurchaseCompLine_GTT.Insert() then;
             end;
         end;
-        if ("Document Line No." = TEMPPurchaseCompLine_GTT."Document Line No.") and ("Line No." = TEMPPurchaseCompLine_GTT."Line No.") then
+        if (Rec."Document Line No." = TEMPPurchaseCompLine_GTT."Document Line No.") and (Rec."Line No." = TEMPPurchaseCompLine_GTT."Line No.") then
             exit(true);
     end;
 

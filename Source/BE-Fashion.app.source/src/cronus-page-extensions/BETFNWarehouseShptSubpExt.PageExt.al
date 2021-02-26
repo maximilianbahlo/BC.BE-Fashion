@@ -2,7 +2,6 @@
 /// [cronus-page-extensions]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment Subform"
 {
     layout
@@ -189,5 +188,3 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
         }
     }
 }
-
-//#pragma implicitwith restore

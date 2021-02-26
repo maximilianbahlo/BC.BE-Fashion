@@ -127,7 +127,8 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
                                                        'text/xml;charset=utf-8',
                                                        false,                 // Show Error
                                                        false,
-                                                       '') then begin      // Convert CodePage
+                                                       '',
+                                                       Enum::"BET FN Shipping Agent"::"Swiss Post") then begin      // Convert CodePage
                     if ResponseText_L.Length() = 0 then
                         Error(NoResponseErr, MsgType_P);
                     ResponseFileName_L := SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P, ResponseText_L, MsgType_P);
@@ -340,7 +341,7 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
                 TempSalLine_GTT."Package No." := TempSalHeader_GTT."Ext. Doc. No."
             else
                 TempSalLine_GTT."Package No." := TempSalHeader_GTT."Ship. Reference No.";
-            TempSalLine_GTT."Pack. Weight" := SalSetup_PT."PCH def. Pack. Weight";
+            TempSalLine_GTT."Pack. Weight" := SalSetup_PT."PCH Def. Pack. Weight";
             TempSalLine_GTT.Insert();
         end;
         TempSalLine_GTT.FindSet();
@@ -518,8 +519,8 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
     local procedure GetRespValues_GetLabel(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text)
     var
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        XmlNode_L: XmlNode;
         Base64_L: BigText;
+        XmlNode_L: XmlNode;
         xPath_L: Text;
         NoLabelCreatedMsg: Label 'No label created for %1. \Return of shipment partner:"%2"', Comment = '%1 %2';
     begin
@@ -530,14 +531,9 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
             //SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
 
             Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlText().Value());
+            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
             SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
 
-            if TempSalHeader_GTT."Print Label" then
-                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
-                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                    SalSetup_PT."PCH Label File Type",
-                                    SalSetup_PT."Interface Type"::"Swiss Post", false);
         end else begin
             xPath_L := '//ItemID[text()="' + TempSalLine_GTT."Package No." + '"]/following-sibling::*[name()="Errors"]';
             if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
@@ -545,7 +541,7 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
                 if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
                     xPath_L := '//Message';
                     if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                        Message(StrSubstNo(NoLabelCreatedMsg, TempSalLine_GTT."Package No.", XmlNode_L.AsXmlText().Value()));
+                        Message(StrSubstNo(NoLabelCreatedMsg, TempSalLine_GTT."Package No.", XmlNode_L.AsXmlElement().InnerText()));
                 end;
             end;
         end;
@@ -566,7 +562,7 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
         SalSetup_PT.TestField("PCH Webservice License");
         SalSetup_PT.TestField("PCH Webservice User");
         SalSetup_PT.TestField("PCH Webservice Password");
-        SalSetup_PT.TestField("PCH def. Pack. Weight");
+        SalSetup_PT.TestField("PCH Def. Pack. Weight");
         // SalSetup_PT.TestField("PCH Label File Type");
         // SalSetup_PT.TestField("PCH Label Size");
         // SalSetup_PT.TestField("PCH Label Layout");

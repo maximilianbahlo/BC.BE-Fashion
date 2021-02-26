@@ -16,12 +16,12 @@ page 5407788 "BET FN EDI Charge Signs"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Charge Sign"; "Charge Sign")
+                field("Charge Sign"; Rec."Charge Sign")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Charge Sign.';

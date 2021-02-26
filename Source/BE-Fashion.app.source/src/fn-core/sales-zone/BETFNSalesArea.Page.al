@@ -17,33 +17,40 @@ page 5079389 "BET FN Sales Area"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Area Code"; "Area Code")
+                field("Area Code"; Rec."Area Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Area Code.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Location Code.';
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Start Date.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Type.';
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Description.';
                 }
-                field("Area"; Area)
+                field("Area"; Rec.Area)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Area.';
                 }
             }
         }

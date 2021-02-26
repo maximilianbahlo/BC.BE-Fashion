@@ -1091,7 +1091,7 @@ codeunit 5138647 "BET FN Planning Functions"
         //###  1 : Ebene hoch
 
 
-        CurrentView_PT.FilterGroup := 2;
+        CurrentView_PT.FilterGroup(2);
 
         //### aktuelle Ebene und deren Elternebene ermitteln
         Evaluate(DocNo_L, CurrentView_PT.GetFilter("Planning Document No."));
@@ -1102,7 +1102,7 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanView_RT.Reset();
         PlanView_RT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
 
-        PlanView_RT.FilterGroup := 2;
+        PlanView_RT.FilterGroup(2);
         PlanView_RT.SetRange("Planning Document No.", DocNo_L);
 
         PlanView_RT.SetRange("Planning Document Level", Vert_L);
@@ -1296,8 +1296,8 @@ codeunit 5138647 "BET FN Planning Functions"
             // Error(Text001);
             Error('Filter:\ %1', PlanView_RT.GetFilters());
 
-        PlanView_RT.FilterGroup := 0;
-        CurrentView_PT.FilterGroup := 0;
+        PlanView_RT.FilterGroup(0);
+        CurrentView_PT.FilterGroup(0);
 
         exit(true);
     end;
@@ -1396,7 +1396,7 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
     begin
 
-        PlanView_RT.FilterGroup := 2;
+        PlanView_RT.FilterGroup(2);
 
         //### Prüfen, ob IndexFilterX ein einzelnes Element oder ein zusammengesetzter Filter ist!
         //### (wegen Marken mit Sonderzeichen (Klammern, Kaufmanns-Und), etc.)
@@ -1455,7 +1455,7 @@ codeunit 5138647 "BET FN Planning Functions"
         end else
             PlanView_RT.SetRange(Date, 0D);
 
-        PlanView_RT.FilterGroup := 0;
+        PlanView_RT.FilterGroup(0);
     end;
 
     [Scope('OnPrem')]
@@ -1471,7 +1471,7 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanView_LT.SetRange("Planning Document No.", PlanView_PT."Planning Document No.");
         PlanView_LT.SetRange("Planning Document Level", PlanView_PT."Planning Document Level");
 
-        PlanView_PT.FilterGroup := 2;
+        PlanView_PT.FilterGroup(2);
         if PlanView_PT.GetFilter("Index 1") <> '' then
             PlanView_LT.SetFilter("Index 1", PlanView_PT.GetFilter("Index 1"));
         if PlanView_PT.GetFilter("Index 2") <> '' then
@@ -1487,7 +1487,7 @@ codeunit 5138647 "BET FN Planning Functions"
 
         if PlanView_PT.GetFilter(Date) <> '' then
             PlanView_LT.SetFilter(Date, PlanView_PT.GetFilter(Date));
-        PlanView_PT.FilterGroup := 0;
+        PlanView_PT.FilterGroup(0);
 
         if PlanView_LT.IsEmpty() then
             exit(false);
@@ -1728,9 +1728,9 @@ codeunit 5138647 "BET FN Planning Functions"
 
         PlanView_LT.Reset();
         PlanView_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
-        PlanView_PT.FilterGroup := 2;
+        PlanView_PT.FilterGroup(2);
         PlanView_LT.CopyFilters(PlanView_PT);
-        PlanView_PT.FilterGroup := 0;
+        PlanView_PT.FilterGroup(0);
         case PlanView_PT."Planning Document Level" of
             1:
                 PlanView_LT.SetFilter("Index 1", '<>%1', PlanView_PT."Index 1");

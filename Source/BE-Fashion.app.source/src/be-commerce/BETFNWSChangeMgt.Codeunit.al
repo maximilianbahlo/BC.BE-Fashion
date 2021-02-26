@@ -91,14 +91,14 @@ codeunit 5407547 "BET FN WS Change Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NoOfRequest_L: Integer;
         NoOfRequestPerChannel_L: Integer;
-        MissingHTTPSetup: Label 'Missing HTTP Setup for Webshop Channel %1', Comment = '%1';
+        MissingHTTPSetupErr: Label 'Missing HTTP Setup for Webshop Channel %1', Comment = '%1';
         SendingRequestsTxt: Label 'Sending requests';
     begin
         if WebshopChannel_P = '' then
             exit;
 
         if not HTTPSetup_LT.Get(WebshopChannel_P) then
-            Error(MissingHTTPSetup, WebshopChannel_P);
+            Error(MissingHTTPSetupErr, WebshopChannel_P);
 
         if not HTTPSetup_LT."Send HTTP Requests" then
             exit;
@@ -1442,9 +1442,9 @@ codeunit 5407547 "BET FN WS Change Mgt"
     local procedure ShowNotificationRequestsDisabled()
     var
         MyNotification: Notification;
-        RequDisabled: Label 'HTTP Requests are not enabled. Please check the HTTP Setup for this webshop channel.';
+        RequDisabledMsg: Label 'HTTP Requests are not enabled. Please check the HTTP Setup for this webshop channel.';
     begin
-        MyNotification.Message := RequDisabled;
+        MyNotification.Message := RequDisabledMsg;
         MyNotification.Scope := NotificationScope::LocalScope;
         MyNotification.Send();
         NotificationSend_G := true;

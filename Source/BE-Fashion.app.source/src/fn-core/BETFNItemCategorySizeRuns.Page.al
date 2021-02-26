@@ -18,18 +18,18 @@ page 5079210 "BET FN Item Category Size Runs"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field("Description Size Run"; "Description Size Run")
+                field("Description Size Run"; Rec."Description Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run Description.';
@@ -61,7 +61,7 @@ page 5079210 "BET FN Item Category Size Runs"
         AllSizes_G := '';
         SizesAssigned_GT.Reset();
         SizesAssigned_GT.SetCurrentKey("Size Run", Sequence);
-        SizesAssigned_GT.SetRange("Size Run", "Size Run");
+        SizesAssigned_GT.SetRange("Size Run", Rec."Size Run");
         if SizesAssigned_GT.Find('-') then
             repeat
                 AllSizes_G := AllSizes_G + SizesAssigned_GT.Size + '  ';

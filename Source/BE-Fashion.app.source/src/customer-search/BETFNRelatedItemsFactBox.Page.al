@@ -19,55 +19,55 @@ page 5407527 "BET FN Related Items FactBox"
             repeater(Control5079210)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("No. of Orders (FF)"; "No. of Orders")
+                field("No. of Orders (FF)"; Rec."No. of Orders")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Orders.';
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     Visible = false;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
-                field(Brand; Brand)
+                field(Brand; Rec.Brand)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Item Category Description"; "Item Category Description")
+                field("Item Category Description"; Rec."Item Category Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Description.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
@@ -93,7 +93,7 @@ page 5407527 "BET FN Related Items FactBox"
                     Item_LT: Record Item;
                     ItemFunctions_LC: Codeunit "BET FN Item Functions";
                 begin
-                    if Item_LT.Get("Item No.") then
+                    if Item_LT.Get(Rec."Item No.") then
                         // beterna KWE 22.07.2019 - Aufruf angepasst
                         ItemFunctions_LC.OpenItemDetailsPage(Item_LT);
                 end;
@@ -104,8 +104,8 @@ page 5407527 "BET FN Related Items FactBox"
     [Scope('OnPrem')]
     procedure DeleteTempTable()
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
         CurrPage.Update(false);
     end;
 

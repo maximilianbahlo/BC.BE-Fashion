@@ -22,112 +22,112 @@ page 5079438 "BET FN Identification Card"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Editable = false;
                     TableRelation = "BET FN Identification Card";
                 }
-                field("Ident Numbers Type"; "Ident Numbers Type")
+                field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                     Editable = false;
                 }
-                field("Main Ident No."; "Main Ident No.")
+                field("Main Ident No."; Rec."Main Ident No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Ident No.';
                     Editable = false;
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Editable = false;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                     Editable = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                     Editable = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = false;
                     Visible = true;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Editable = false;
                 }
-                field(Season; Season)
+                field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Campaign No."; "Campaign No.")
+                field("Campaign No."; Rec."Campaign No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Campaign No.';
                 }
-                field(Brand; Brand)
+                field(Brand; Rec.Brand)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                 }
-                field(Division; Division)
+                field(Division; Rec.Division)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Main Waregroup"; "Main Waregroup")
+                field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
@@ -136,70 +136,70 @@ page 5079438 "BET FN Identification Card"
             group(Dimensions)
             {
                 Caption = 'Dimensions';
-                field(FDim1; FDim1)
+                field(FDim1; Rec.FDim1)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 1.';
                     CaptionClass = DimCaption_G[1];
                     Editable = false;
                 }
-                field(FDim2; FDim2)
+                field(FDim2; Rec.FDim2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 2.';
                     CaptionClass = DimCaption_G[2];
                     Editable = false;
                 }
-                field(FDim3; FDim3)
+                field(FDim3; Rec.FDim3)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 3.';
                     CaptionClass = DimCaption_G[3];
                     Editable = false;
                 }
-                field(FDim4; FDim4)
+                field(FDim4; Rec.FDim4)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 4.';
                     CaptionClass = DimCaption_G[4];
                     Editable = false;
                 }
-                field(FDim5; FDim5)
+                field(FDim5; Rec.FDim5)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 5.';
                     CaptionClass = DimCaption_G[5];
                     Editable = false;
                 }
-                field(FDim6; FDim6)
+                field(FDim6; Rec.FDim6)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 6.';
                     CaptionClass = DimCaption_G[6];
                     Editable = false;
                 }
-                field(FDim7; FDim7)
+                field(FDim7; Rec.FDim7)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 7.';
                     CaptionClass = DimCaption_G[7];
                     Editable = false;
                 }
-                field(FDim8; FDim8)
+                field(FDim8; Rec.FDim8)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 8.';
                     CaptionClass = DimCaption_G[8];
                     Editable = false;
                 }
-                field(FDim9; FDim9)
+                field(FDim9; Rec.FDim9)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 9.';
                     CaptionClass = DimCaption_G[9];
                     Editable = false;
                 }
-                field(FDim10; FDim10)
+                field(FDim10; Rec.FDim10)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 10.';
@@ -260,7 +260,7 @@ page 5079438 "BET FN Identification Card"
 
                         trigger OnAction()
                         begin
-                            ShowEntries(true);
+                            Rec.ShowEntries(true);
                         end;
                     }
                     action("&All Entries")
@@ -274,7 +274,7 @@ page 5079438 "BET FN Identification Card"
 
                         trigger OnAction()
                         begin
-                            ShowEntries(false);
+                            Rec.ShowEntries(false);
                         end;
                     }
                 }

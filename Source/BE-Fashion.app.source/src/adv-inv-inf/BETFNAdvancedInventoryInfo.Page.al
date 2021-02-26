@@ -2,7 +2,6 @@
 /// [adv-inv-inf]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5232691 "BET FN Advanced Inventory Info"
 {
     // Übernommen aus Schoeffel
@@ -803,6 +802,3 @@ page 5232691 "BET FN Advanced Inventory Info"
         FilterSet_G := true;
     end;
 }
-
-//#pragma implicitwith restore
-

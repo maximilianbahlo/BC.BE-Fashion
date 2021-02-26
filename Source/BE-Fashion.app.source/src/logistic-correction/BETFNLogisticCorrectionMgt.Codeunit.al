@@ -172,9 +172,9 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     procedure CreateLogisticCorrectionHeader(var LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; LocationCode_P: Code[10]; EntryType_P: Option "Positive Adjmt.","Negative Adjmt."; PostingDate_P: Date; ReasonCode_P: Code[10]; GenBusPostingGroup_P: Code[20]; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20])
     begin
         // beterna THK 05.05.20
-        LogisticCorrectionHeader_PT.Reset;
+        LogisticCorrectionHeader_PT.Reset();
         Clear(LogisticCorrectionHeader_PT);
-        LogisticCorrectionHeader_PT.Init;
+        LogisticCorrectionHeader_PT.Init();
         LogisticCorrectionHeader_PT."No." := '';
         LogisticCorrectionHeader_PT.Insert(true);
 
@@ -190,15 +190,15 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         LogisticCorrectionHeader_PT."Source Type" := SourceType_P;
         LogisticCorrectionHeader_PT."Source Subtype" := SourceSubtype_P;
         LogisticCorrectionHeader_PT."Source No." := SourceNo_P;
-        LogisticCorrectionHeader_PT.Modify;
+        LogisticCorrectionHeader_PT.Modify();
     end;
 
     procedure CreateLogisticCorrectionLine(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; var LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; var NextLineNo_P: Integer; LocationCode_P: Code[10]; BinCode_P: Code[20]; EntryType_P: Option "Positive Adjmt.","Negative Adjmt."; ReasonCode_P: Code[10]; GenBusPostingGroup_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     begin
         // beterna THK 05.05.20
-        LogisticCorrectionLine_PT.Reset;
+        LogisticCorrectionLine_PT.Reset();
         Clear(LogisticCorrectionLine_PT);
-        LogisticCorrectionLine_PT.Init;
+        LogisticCorrectionLine_PT.Init();
         LogisticCorrectionLine_PT."Document No." := LogisticCorrectionHeader_PT."No.";
         NextLineNo_P += 10000;
         LogisticCorrectionLine_PT."Line No." := NextLineNo_P;
@@ -223,7 +223,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         LogisticCorrectionLine_PT."Source Subtype" := SourceSubtype_P;
         LogisticCorrectionLine_PT."Source No." := SourceNo_P;
         LogisticCorrectionLine_PT."Source Line No." := SourceLineNo_P;
-        LogisticCorrectionLine_PT.Modify;
+        LogisticCorrectionLine_PT.Modify();
     end;
 
     #endregion [pmde]

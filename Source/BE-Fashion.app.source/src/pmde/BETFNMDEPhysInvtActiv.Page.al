@@ -5,7 +5,7 @@
 page 5407707 "BET FN MDE Phys Invt Activ"
 {
     Caption = 'Phys. Inventory';
-    DataCaptionExpression = Text001_G;
+    DataCaptionExpression = PhysInvtLbl;
     Editable = false;
     UsageCategory = None;
 
@@ -26,6 +26,7 @@ page 5407707 "BET FN MDE Phys Invt Activ"
                         RunObject = Page "BET FN MDE Phys Inventory Rcdg";
                         RunPageMode = View;
                         ToolTip = 'Start the Inventory Recording Proccess without Bin.';
+                        Image = TileReport;
                     }
                     action("Warehouse Phys. Inventory")
                     {
@@ -34,6 +35,7 @@ page 5407707 "BET FN MDE Phys Invt Activ"
                         RunObject = Page "BET FN MDE Phys Inventory Bin";
                         RunPageMode = View;
                         ToolTip = 'Starts a Warehouse Bin Inventory.';
+                        Image = TileReport;
                     }
                 }
             }
@@ -48,6 +50,7 @@ page 5407707 "BET FN MDE Phys Invt Activ"
             {
                 ApplicationArea = All;
                 Caption = 'Picking';
+                ToolTip = 'Specifies the Picking.';
                 Image = FaultDefault;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -63,6 +66,6 @@ page 5407707 "BET FN MDE Phys Invt Activ"
     end;
 
     var
-        Text001_G: Label 'Phys. Inventory';
+        PhysInvtLbl: Label 'Phys. Inventory';
 }
 

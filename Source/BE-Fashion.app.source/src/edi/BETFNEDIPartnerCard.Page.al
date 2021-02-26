@@ -23,43 +23,43 @@ page 5407751 "BET FN EDI Partner Card"
             group(Allgemein)
             {
                 Caption = 'General';
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("No. of Vendors Assigned"; "No. of Vendors Assigned")
+                field("No. of Vendors Assigned"; Rec."No. of Vendors Assigned")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Vendors Assigned.';
                     Editable = false;
                 }
-                field("Message Sender Type"; "Message Sender Type")
+                field("Message Sender Type"; Rec."Message Sender Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Sender Type.';
                 }
-                field("Message Sender"; "Message Sender")
+                field("Message Sender"; Rec."Message Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Sender.';
                 }
-                field("No. of Customer Assigned"; "No. of Customer Assigned")
+                field("No. of Customer Assigned"; Rec."No. of Customer Assigned")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Customer Assigned.';
                 }
-                field("Message Receiver Type"; "Message Receiver Type")
+                field("Message Receiver Type"; Rec."Message Receiver Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Receiver Type.';
                 }
-                field("Message Receiver"; "Message Receiver")
+                field("Message Receiver"; Rec."Message Receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Receiver.';
@@ -71,7 +71,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein IN PRICAT")
                 {
                     Caption = 'General';
-                    field("Process Type IN PRICAT"; "Process Type IN PRICAT")
+                    field("Process Type IN PRICAT"; Rec."Process Type IN PRICAT")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Process Type IN PRICAT.';
@@ -80,18 +80,18 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung IN PRICAT")
                 {
                     Caption = 'Process';
-                    field("IN PRICAT no Colour Conversion"; "IN PRICAT no Colour Conversion")
+                    field("IN PRICAT no Colour Conversion"; Rec."IN PRICAT no Colour Conversion")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if colours are converted to internal colours.';
                         Visible = false;
                     }
-                    field("IN PRICAT V.-Col. is int. Col."; "IN PRICAT V.-Col. is int. Col.")
+                    field("IN PRICAT V.-Col. is int. Col."; Rec."IN PRICAT V.-Col. is int. Col.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the IN PRICAT vendor colour is the internal colour';
                     }
-                    field("No Check Fields IN PRICAT"; "No Check Fields IN PRICAT")
+                    field("No Check Fields IN PRICAT"; Rec."No Check Fields IN PRICAT")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the mandatory fields will be checked in IN PRICAT-documents.';
@@ -104,7 +104,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein IN ORDRSP")
                 {
                     Caption = 'General';
-                    field("Process Type IN ORDRSP"; "Process Type IN ORDRSP")
+                    field("Process Type IN ORDRSP"; Rec."Process Type IN ORDRSP")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Process Type IN ORDRSP.';
@@ -113,17 +113,17 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung IN ORDRSP")
                 {
                     Caption = 'Process';
-                    field("IN ORDRSP Create Purch. Order"; "IN ORDRSP Create Purch. Order")
+                    field("IN ORDRSP Create Purch. Order"; Rec."IN ORDRSP Create Purch. Order")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the IN ORDRSP Create Purch. Order.';
                     }
-                    field("Use Net Price from ORDRSP"; "Use Net Price from ORDRSP")
+                    field("Use Net Price from ORDRSP"; Rec."Use Net Price from ORDRSP")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Use Net Price from ORDRSP.';
                     }
-                    field("Use Gr. Sal. Price from ORDRSP"; "Use Gr. Sal. Price from ORDRSP")
+                    field("Use Gr. Sal. Price from ORDRSP"; Rec."Use Gr. Sal. Price from ORDRSP")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Use Gr. Sal. Price from ORDRSP.';
@@ -137,7 +137,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein IN DESADV")
                 {
                     Caption = 'General';
-                    field("Process Type IN DESADV"; "Process Type IN DESADV")
+                    field("Process Type IN DESADV"; Rec."Process Type IN DESADV")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Process Type IN DESADV.';
@@ -146,17 +146,17 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung IN DESADV")
                 {
                     Caption = 'Process';
-                    field("Fill Del. Qty. From IN DESADV"; "Fill Del. Qty. From IN DESADV")
+                    field("Fill Del. Qty. From IN DESADV"; Rec."Fill Del. Qty. From IN DESADV")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fill Del. Qty. From IN DESADV.';
                     }
-                    field("IN DESADV Cr. Purch. Order"; "IN DESADV Cr. Purch. Order")
+                    field("IN DESADV Cr. Purch. Order"; Rec."IN DESADV Cr. Purch. Order")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the IN DESADV Cr. Purch. Order.';
                     }
-                    field("IN DESADV Post Whse. Rcpt."; "IN DESADV Post Whse. Rcpt.")
+                    field("IN DESADV Post Whse. Rcpt."; Rec."IN DESADV Post Whse. Rcpt.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the IN DESADV Post Whse. Rcpt.';
@@ -169,7 +169,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein IN INVOIC")
                 {
                     Caption = 'General';
-                    field("Process Type IN INVOIC"; "Process Type IN INVOIC")
+                    field("Process Type IN INVOIC"; Rec."Process Type IN INVOIC")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Process Type IN INVOIC.';
@@ -178,22 +178,22 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung IN INVOIC")
                 {
                     Caption = 'Process';
-                    field("IN INVOIC Use Direct Unit Cost"; "IN INVOIC Use Direct Unit Cost")
+                    field("IN INVOIC Use Direct Unit Cost"; Rec."IN INVOIC Use Direct Unit Cost")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the IN INVOIC Use Direct Unit Cost.';
                     }
-                    field("IN INVOIC Post Inv./Cr. Memo"; "IN INVOIC Post Inv./Cr. Memo")
+                    field("IN INVOIC Post Inv./Cr. Memo"; Rec."IN INVOIC Post Inv./Cr. Memo")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the IN INVOIC Post Inv./Cr. Memo.';
                     }
-                    field("IN INVOIC Doc. Type Invoice"; "IN INVOIC Doc. Type Invoice")
+                    field("IN INVOIC Doc. Type Invoice"; Rec."IN INVOIC Doc. Type Invoice")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the IN INVOIC Doc. Type Invoice.';
                     }
-                    field("IN INVOIC Doc. Type Cr. Memo"; "IN INVOIC Doc. Type Cr. Memo")
+                    field("IN INVOIC Doc. Type Cr. Memo"; Rec."IN INVOIC Doc. Type Cr. Memo")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the IN INVOIC Doc. Type Cr. Memo.';
@@ -206,7 +206,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein IN ORDERS")
                 {
                     Caption = 'General';
-                    field("Process Type IN ORDERS"; "Process Type IN ORDERS")
+                    field("Process Type IN ORDERS"; Rec."Process Type IN ORDERS")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Process Type IN ORDERS.';
@@ -215,12 +215,12 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung IN ORDERS")
                 {
                     Caption = 'Process';
-                    field("Check Availability IN ORDERS"; "Check Availability IN ORDERS")
+                    field("Check Availability IN ORDERS"; Rec."Check Availability IN ORDERS")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Check Availability IN ORDERS.';
                     }
-                    field("Use IN ORDERS Prices"; "Use IN ORDERS Prices")
+                    field("Use IN ORDERS Prices"; Rec."Use IN ORDERS Prices")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Use IN ORDERS Prices.';
@@ -233,7 +233,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein IN SLSRPT")
                 {
                     Caption = 'General';
-                    field("Process Type IN SLSRPT"; "Process Type IN SLSRPT")
+                    field("Process Type IN SLSRPT"; Rec."Process Type IN SLSRPT")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Process Type IN SLSRPT.';
@@ -242,42 +242,42 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung IN SLSRPT")
                 {
                     Caption = 'Process';
-                    field("IN SLSRPT Proccesing Type"; "IN SLSRPT Proccesing Type")
+                    field("IN SLSRPT Proccesing Type"; Rec."IN SLSRPT Proccesing Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the IN SLSRPT Proccesing Type.';
                     }
-                    field("Create Inv. per Sell-to Cust."; "Create Inv. per Sell-to Cust.")
+                    field("Create Inv. per Sell-to Cust."; Rec."Create Inv. per Sell-to Cust.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if invoices are created per Sell-to Customer.';
                     }
-                    field("SLSRPT Invoice Posting Date"; "SLSRPT Invoice Posting Date")
+                    field("SLSRPT Invoice Posting Date"; Rec."SLSRPT Invoice Posting Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the SLSRPT Invoice Posting Date.';
                     }
-                    field("Realized Sales Price incl. VAT"; "Realized Sales Price incl. VAT")
+                    field("Realized Sales Price incl. VAT"; Rec."Realized Sales Price incl. VAT")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Realized Sales Price incl. VAT.';
                     }
-                    field("Realized Sales Price VAT %"; "Realized Sales Price VAT %")
+                    field("Realized Sales Price VAT %"; Rec."Realized Sales Price VAT %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Realized Sales Price VAT %.';
                     }
-                    field("Return Order Mandatory"; "Return Order Mandatory")
+                    field("Return Order Mandatory"; Rec."Return Order Mandatory")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Return Order Mandatory.';
                     }
-                    field("SLSRPT Price Type"; "SLSRPT Price Type")
+                    field("SLSRPT Price Type"; Rec."SLSRPT Price Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the SLSRPT Price Type.';
                     }
-                    field("SLSRPT Price Calculation %"; "SLSRPT Price Calculation %")
+                    field("SLSRPT Price Calculation %"; Rec."SLSRPT Price Calculation %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the SLSRPT Price Calculation %.';
@@ -290,7 +290,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein IN INVPRT")
                 {
                     Caption = 'General';
-                    field("Process Type IN INVRPT"; "Process Type IN INVRPT")
+                    field("Process Type IN INVRPT"; Rec."Process Type IN INVRPT")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Process Type IN INVRPT.';
@@ -299,42 +299,42 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung IN INVRPT")
                 {
                     Caption = 'Verarbeitung';
-                    field("Transit Location Code Branch"; "Transit Location Code Branch")
+                    field("Transit Location Code Branch"; Rec."Transit Location Code Branch")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Transit Location Code Branch.';
                     }
-                    field("Transit Location Code Central"; "Transit Location Code Central")
+                    field("Transit Location Code Central"; Rec."Transit Location Code Central")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Transit Location Code Central.';
                     }
-                    field("Post INVRPT Returned Qty Imm."; "Post INVRPT Returned Qty Imm.")
+                    field("Post INVRPT Returned Qty Imm."; Rec."Post INVRPT Returned Qty Imm.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Post INVRPT Returned Qty Imm.';
                     }
-                    field("Post INVRPT Inventory Imm."; "Post INVRPT Inventory Imm.")
+                    field("Post INVRPT Inventory Imm."; Rec."Post INVRPT Inventory Imm.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Post INVRPT Inventory Imm.';
                     }
-                    field("Allow Lines without Phys. Inv"; "Allow Lines without Phys. Inv")
+                    field("Allow Lines without Phys. Inv"; Rec."Allow Lines without Phys. Inv")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Allow Lines without Phys. Inv.';
                     }
-                    field("Multiple INVRPTs allowed"; "Multiple INVRPTs allowed")
+                    field("Multiple INVRPTs allowed"; Rec."Multiple INVRPTs allowed")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Multiple INVRPTs allowed.';
                     }
-                    field("Post INVRPT Correction as Sale"; "Post INVRPT Correction as Sale")
+                    field("Post INVRPT Correction as Sale"; Rec."Post INVRPT Correction as Sale")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Post INVRPT Correction as Sale.';
                     }
-                    field("Return Order for Invt. Withdr."; "Return Order for Invt. Withdr.")
+                    field("Return Order for Invt. Withdr."; Rec."Return Order for Invt. Withdr.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Return Order for Invt. Withdr.';
@@ -347,7 +347,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein OUT ORDER")
                 {
                     Caption = 'General';
-                    field("Create OUT ORDER"; "Create OUT ORDER")
+                    field("Create OUT ORDER"; Rec."Create OUT ORDER")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT ORDER-documents should be created.';
@@ -364,7 +364,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein OUT SLSRPT")
                 {
                     Caption = 'General';
-                    field("Create OUT SLSRPT"; "Create OUT SLSRPT")
+                    field("Create OUT SLSRPT"; Rec."Create OUT SLSRPT")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT SLSRPT-documents should be created.';
@@ -373,7 +373,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung OUT SLSRPT")
                 {
                     Caption = 'Process';
-                    field("OUT SLSRPT Export Schedule"; "OUT SLSRPT Export Schedule")
+                    field("OUT SLSRPT Export Schedule"; Rec."OUT SLSRPT Export Schedule")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OUT SLSRPT Export Schedule.';
@@ -386,17 +386,17 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein OUT INVRPT")
                 {
                     Caption = 'General';
-                    field("Create OUT INVRPT Transfer"; "Create OUT INVRPT Transfer")
+                    field("Create OUT INVRPT Transfer"; Rec."Create OUT INVRPT Transfer")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT INVRPT-Documents are created for Transfer.';
                     }
-                    field("Create OUT INVRPT Inventory"; "Create OUT INVRPT Inventory")
+                    field("Create OUT INVRPT Inventory"; Rec."Create OUT INVRPT Inventory")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT INVRPT-Documents are created for Inventory.';
                     }
-                    field("Create OUT INVRPT Adjustment"; "Create OUT INVRPT Adjustment")
+                    field("Create OUT INVRPT Adjustment"; Rec."Create OUT INVRPT Adjustment")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT INVRPT-Documents are created for Adjustment.';
@@ -405,27 +405,27 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung OUT INVRPT")
                 {
                     Caption = 'Process';
-                    field("OUT INVRPT Export Schedule"; "OUT INVRPT Export Schedule")
+                    field("OUT INVRPT Export Schedule"; Rec."OUT INVRPT Export Schedule")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OUT INVRPT Export Schedule.';
                     }
-                    field("OUT INVRPT Tr. Document Type"; "OUT INVRPT Tr. Document Type")
+                    field("OUT INVRPT Tr. Document Type"; Rec."OUT INVRPT Tr. Document Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OUT INVRPT Transfer Document Type.';
                     }
-                    field("OUT INVRPT Phy. Inv. Doc Type"; "OUT INVRPT Phy. Inv. Doc Type")
+                    field("OUT INVRPT Phy. Inv. Doc Type"; Rec."OUT INVRPT Phy. Inv. Doc Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OUT INVRPT Physical Inventory Document Type.';
                     }
-                    field("OUT INVRPT Adj. Document Type"; "OUT INVRPT Adj. Document Type")
+                    field("OUT INVRPT Adj. Document Type"; Rec."OUT INVRPT Adj. Document Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OUT INVRPT Adjustment Document Type.';
                     }
-                    field("Create OUT INVRPT from Transit"; "Create OUT INVRPT from Transit")
+                    field("Create OUT INVRPT from Transit"; Rec."Create OUT INVRPT from Transit")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT INVRPT-Documents will be created from Transit postings.';
@@ -438,12 +438,12 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein OUT PRICAT")
                 {
                     Caption = 'General';
-                    field("Create OUT PRICAT"; "Create OUT PRICAT")
+                    field("Create OUT PRICAT"; Rec."Create OUT PRICAT")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT PRICAT-documents should be created.';
                     }
-                    field("Additional Partner ID Customer"; "Additional Partner ID Customer")
+                    field("Additional Partner ID Customer"; Rec."Additional Partner ID Customer")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Additional Partner ID Customer.';
@@ -452,28 +452,28 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung OUT PRICAT")
                 {
                     Caption = 'Process';
-                    field("Use Season Conversion"; "Use Season Conversion")
+                    field("Use Season Conversion"; Rec."Use Season Conversion")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Season Conversion should be used.';
                     }
-                    field("Use Item Hierarchy Conversion"; "Use Item Hierarchy Conversion")
+                    field("Use Item Hierarchy Conversion"; Rec."Use Item Hierarchy Conversion")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Item Hierarchy Conversion should be used.';
                     }
-                    field("Use Product Group Conversion"; "Use Product Group Conversion")
+                    field("Use Product Group Conversion"; Rec."Use Product Group Conversion")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Product Group Conversion should be used.';
                     }
-                    field("Purch. Department Mandatory"; "Purch. Department Mandatory")
+                    field("Purch. Department Mandatory"; Rec."Purch. Department Mandatory")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if a Purchase Department is mandatory.';
                         Visible = false;
                     }
-                    field("Sugg. Retail Price Mandatory"; "Sugg. Retail Price Mandatory")
+                    field("Sugg. Retail Price Mandatory"; Rec."Sugg. Retail Price Mandatory")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if a Suggested Retail Price is mandatory.';
@@ -486,7 +486,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein OUT ORDRSP")
                 {
                     Caption = 'General';
-                    field("Create OUT ORDRSP"; "Create OUT ORDRSP")
+                    field("Create OUT ORDRSP"; Rec."Create OUT ORDRSP")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if create OUT ORDRSP.';
@@ -499,7 +499,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein OUT DESADV")
                 {
                     Caption = 'General';
-                    field("Create OUT DESADV"; "Create OUT DESADV")
+                    field("Create OUT DESADV"; Rec."Create OUT DESADV")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT DESADV-Documents will be created.';
@@ -508,7 +508,7 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung OUT DESADV")
                 {
                     Caption = 'Process';
-                    field("Send Package Data"; "Send Package Data")
+                    field("Send Package Data"; Rec."Send Package Data")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the package data should be sent.';
@@ -521,12 +521,12 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Allgemein OUT INVOIC")
                 {
                     Caption = 'General';
-                    field("Create OUT INVOIC for Sls Inv"; "Create OUT INVOIC for Sls Inv")
+                    field("Create OUT INVOIC for Sls Inv"; Rec."Create OUT INVOIC for Sls Inv")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT INVOIC-Documents will befor Sales Invoices.';
                     }
-                    field("Create OUT INVOIC for Cr. Memo"; "Create OUT INVOIC for Cr. Memo")
+                    field("Create OUT INVOIC for Cr. Memo"; Rec."Create OUT INVOIC for Cr. Memo")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT INVOIC-Documents will be for Sales Credit Memos.';
@@ -535,12 +535,12 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung OUT INVOIC")
                 {
                     Caption = 'Process';
-                    field("Message Receiver Type INVOIC"; "Message Receiver Type INVOIC")
+                    field("Message Receiver Type INVOIC"; Rec."Message Receiver Type INVOIC")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Message Receiver Type for "INVOIC".';
                     }
-                    field("Message Receiver INVOIC"; "Message Receiver INVOIC")
+                    field("Message Receiver INVOIC"; Rec."Message Receiver INVOIC")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Message Receiver for "INVOIC".';

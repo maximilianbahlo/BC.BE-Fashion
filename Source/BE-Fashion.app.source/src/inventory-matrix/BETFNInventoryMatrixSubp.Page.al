@@ -29,68 +29,68 @@ page 5079315 "BET FN Inventory Matrix Subp"
             {
                 FreezeColumn = "Total Quantity";
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                     Visible = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Editable = false;
                     Width = 4;
                 }
-                field("Location Name"; "Location Name")
+                field("Location Name"; Rec."Location Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Name.';
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     StyleExpr = StyleTxt_G;
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';
@@ -98,7 +98,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     Style = Strong;
                     StyleExpr = StyleTxt_G;
                 }
-                field("Total Quantity"; "Total Quantity")
+                field("Total Quantity"; Rec."Total Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Quantity.';
@@ -107,7 +107,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     Editable = false;
                     Style = Strong;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -116,7 +116,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -126,7 +126,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -136,7 +136,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -146,7 +146,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -156,7 +156,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -166,7 +166,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -176,7 +176,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -186,7 +186,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -196,7 +196,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -206,7 +206,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -216,7 +216,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -226,7 +226,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -236,7 +236,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -246,7 +246,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -256,7 +256,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -266,7 +266,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -276,7 +276,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -286,7 +286,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -296,7 +296,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -306,7 +306,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 21"; "Field 21")
+                field("Field 21"; Rec."Field 21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 21.';
@@ -315,7 +315,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 22"; "Field 22")
+                field("Field 22"; Rec."Field 22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 22.';
@@ -325,7 +325,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 23"; "Field 23")
+                field("Field 23"; Rec."Field 23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 23.';
@@ -335,7 +335,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 24"; "Field 24")
+                field("Field 24"; Rec."Field 24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 24.';
@@ -345,7 +345,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 25"; "Field 25")
+                field("Field 25"; Rec."Field 25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 25.';
@@ -355,7 +355,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 26"; "Field 26")
+                field("Field 26"; Rec."Field 26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 26.';
@@ -365,7 +365,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 27"; "Field 27")
+                field("Field 27"; Rec."Field 27")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 27.';
@@ -375,7 +375,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 28"; "Field 28")
+                field("Field 28"; Rec."Field 28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 28.';
@@ -385,7 +385,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 29"; "Field 29")
+                field("Field 29"; Rec."Field 29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 29.';
@@ -395,7 +395,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 30"; "Field 30")
+                field("Field 30"; Rec."Field 30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 30.';
@@ -405,7 +405,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 31"; "Field 31")
+                field("Field 31"; Rec."Field 31")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 31.';
@@ -415,7 +415,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 32"; "Field 32")
+                field("Field 32"; Rec."Field 32")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 32.';
@@ -425,7 +425,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 33"; "Field 33")
+                field("Field 33"; Rec."Field 33")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 33.';
@@ -435,7 +435,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 34"; "Field 34")
+                field("Field 34"; Rec."Field 34")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 34.';
@@ -445,7 +445,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 35"; "Field 35")
+                field("Field 35"; Rec."Field 35")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 35.';
@@ -455,7 +455,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 36"; "Field 36")
+                field("Field 36"; Rec."Field 36")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 36.';
@@ -465,7 +465,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 37"; "Field 37")
+                field("Field 37"; Rec."Field 37")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 37.';
@@ -475,7 +475,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 38"; "Field 38")
+                field("Field 38"; Rec."Field 38")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 38.';
@@ -485,7 +485,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 39"; "Field 39")
+                field("Field 39"; Rec."Field 39")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 39.';
@@ -495,7 +495,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
                     StyleExpr = StyleTxt_G;
                     Width = 6;
                 }
-                field("Field 40"; "Field 40")
+                field("Field 40"; Rec."Field 40")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 40.';
@@ -531,13 +531,13 @@ page 5079315 "BET FN Inventory Matrix Subp"
 
     trigger OnAfterGetCurrRecord()
     var
-        InventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
+        TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
     begin
-        InventoryMatrix_LTT.Copy(Rec, true);
-        if InventoryMatrix_LTT.Get("Size Line No.") then
-            ShowSize(InventoryMatrix_LTT);
+        TempInventoryMatrix_LTT.Copy(Rec, true);
+        if TempInventoryMatrix_LTT.Get(Rec."Size Line No.") then
+            ShowSize(TempInventoryMatrix_LTT);
 
-        StartDateKeepinStockQtyEditable_G := "Line Type" = "Line Type"::"Keep in Stock Quantities";
+        StartDateKeepinStockQtyEditable_G := Rec."Line Type" = Rec."Line Type"::"Keep in Stock Quantities";
     end;
 
     trigger OnAfterGetRecord()
@@ -545,7 +545,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
         Clear(SizeCaption_G);
         // ShowSize(Rec);  // USC test
         SetFieldsEditable();
-        StyleTxt_G := SetStyle(Rec);
+        StyleTxt_G := Rec.SetStyle(Rec);
     end;
 
     trigger OnInit()
@@ -711,9 +711,9 @@ page 5079315 "BET FN Inventory Matrix Subp"
     [Scope('OnPrem')]
     procedure DeleteTmpLines()
     begin
-        Reset();
-        if not IsEmpty() then begin
-            DeleteAll();
+        Rec.Reset();
+        if not Rec.IsEmpty() then begin
+            Rec.DeleteAll();
             CurrPage.Update();
         end;
     end;
@@ -722,13 +722,13 @@ page 5079315 "BET FN Inventory Matrix Subp"
     procedure GetTmpRec(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
         InventoryMatrix_PT.DeleteAll();
-        Reset();
-        if Find('-') then
+        Rec.Reset();
+        if Rec.Find('-') then
             repeat
                 InventoryMatrix_PT.Init();
                 InventoryMatrix_PT.TransferFields(Rec);
                 InventoryMatrix_PT.Insert();
-            until Next() = 0;
+            until Rec.Next() = 0;
         InventoryMatrix_PT.Reset();
     end;
 
@@ -758,7 +758,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
     var
         PrintItemInfomatrix_LR: Report "BET FN Print Invt Info Mtx";
     begin
-        PrintItemInfomatrix_LR.TypeToShow(GetFilter("Line Type"), GetFilter(Colour), GetFilter("Size Run"));
+        PrintItemInfomatrix_LR.TypeToShow(Rec.GetFilter("Line Type"), Rec.GetFilter(Colour), Rec.GetFilter("Size Run"));
         PrintItemInfomatrix_LR.FillInventoryMatrixTable(Rec);
         PrintItemInfomatrix_LR.RunModal();
     end;
@@ -766,14 +766,14 @@ page 5079315 "BET FN Inventory Matrix Subp"
     [Scope('OnPrem')]
     procedure ColourForLineType(): Integer
     begin
-        case "Line Type" of
-            "Line Type"::Inventory:
+        case Rec."Line Type" of
+            Rec."Line Type"::Inventory:
                 exit(0);                       // Black
-            "Line Type"::Sale:
+            Rec."Line Type"::Sale:
                 exit(16711680);                // Blue
-            "Line Type"::"Purch. Order":
+            Rec."Line Type"::"Purch. Order":
                 exit(255);                     // Red
-            "Line Type"::Purchase:
+            Rec."Line Type"::Purchase:
                 exit(32768);                   // Green
         end;
     end;
@@ -784,51 +784,51 @@ page 5079315 "BET FN Inventory Matrix Subp"
     begin
         LineEditable_L := CheckIfLineTypeEditable(Rec);
 
-        if "Line No." = 0 then
+        if Rec."Line No." = 0 then
             exit;
 
-        Field1Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 1"));
-        Field2Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 2"));
-        Field3Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 3"));
-        Field4Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 4"));
-        Field5Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 5"));
-        Field6Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 6"));
-        Field7Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 7"));
-        Field8Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 8"));
-        Field9Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 9"));
-        Field10Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 10"));
-        Field11Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 11"));
-        Field12Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 12"));
-        Field13Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 13"));
-        Field14Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 14"));
-        Field15Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 15"));
-        Field16Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 16"));
-        Field17Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 17"));
-        Field18Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 18"));
-        Field19Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 19"));
-        Field20Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 20"));
+        Field1Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 1"));
+        Field2Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 2"));
+        Field3Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 3"));
+        Field4Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 4"));
+        Field5Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 5"));
+        Field6Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 6"));
+        Field7Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 7"));
+        Field8Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 8"));
+        Field9Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 9"));
+        Field10Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 10"));
+        Field11Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 11"));
+        Field12Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 12"));
+        Field13Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 13"));
+        Field14Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 14"));
+        Field15Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 15"));
+        Field16Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 16"));
+        Field17Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 17"));
+        Field18Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 18"));
+        Field19Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 19"));
+        Field20Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 20"));
 
         //FN ROP 12.06.18...
-        Field21Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 21"));
-        Field22Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 22"));
-        Field23Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 23"));
-        Field24Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 24"));
-        Field25Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 25"));
-        Field26Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 26"));
-        Field27Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 27"));
-        Field28Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 28"));
-        Field29Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 29"));
-        Field30Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 30"));
-        Field31Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 31"));
-        Field32Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 32"));
-        Field33Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 33"));
-        Field34Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 34"));
-        Field35Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 35"));
-        Field36Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 36"));
-        Field37Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 37"));
-        Field38Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 38"));
-        Field39Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 39"));
-        Field40Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, FieldNo("Field 40"));
+        Field21Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 21"));
+        Field22Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 22"));
+        Field23Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 23"));
+        Field24Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 24"));
+        Field25Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 25"));
+        Field26Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 26"));
+        Field27Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 27"));
+        Field28Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 28"));
+        Field29Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 29"));
+        Field30Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 30"));
+        Field31Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 31"));
+        Field32Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 32"));
+        Field33Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 33"));
+        Field34Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 34"));
+        Field35Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 35"));
+        Field36Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 36"));
+        Field37Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 37"));
+        Field38Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 38"));
+        Field39Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 39"));
+        Field40Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 40"));
         // ...FN ROP 12.06.18
     end;
 
@@ -870,34 +870,34 @@ page 5079315 "BET FN Inventory Matrix Subp"
         //         PurchaseLines_LF.RunModal();
         //     end else
         //         Error(LineTypeErr);
-        case "Line Type" of
-            "Line Type"::"Sales Order":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Sales Order":
                 begin
                     //!!  SalesLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,"Shipment Date","Order Season",
                     //!!                             "Size Run","Sell-to Customer No.");
                     SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
                     SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    SalesLine_LT.SetRange("No.", "Item No.");
-                    SalesLine_LT.SetRange("BET FN Colour", Colour);
-                    SalesLine_LT.SetRange("BET FN Size Run", "Size Run");
-                    SalesLine_LT.SetRange("Location Code", "Location Code");
+                    SalesLine_LT.SetRange("No.", Rec."Item No.");
+                    SalesLine_LT.SetRange("BET FN Colour", Rec.Colour);
+                    SalesLine_LT.SetRange("BET FN Size Run", Rec."Size Run");
+                    SalesLine_LT.SetRange("Location Code", Rec."Location Code");
                     SalesLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-                    SalesLine_LT.SetFilter("Shipment Date", GetFilter("Date Filter Sales Order"));
+                    SalesLine_LT.SetFilter("Shipment Date", Rec.GetFilter("Date Filter Sales Order"));
                     SalesLines_LF.SetTableView(SalesLine_LT);
                     SalesLines_LF.RunModal();
                 end;
-            "Line Type"::"Purch. Order":
+            Rec."Line Type"::"Purch. Order":
                 begin
                     //!!  PurchaseLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,
                     //!!                                "Expected Receipt Date","Order Season","Size Run");
                     PurchaseLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
                     PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    PurchaseLine_LT.SetRange("No.", "Item No.");
-                    PurchaseLine_LT.SetRange("BET FN Colour", Colour);
-                    PurchaseLine_LT.SetRange("BET FN Size Run", "Size Run");
-                    PurchaseLine_LT.SetRange("Location Code", "Location Code");
+                    PurchaseLine_LT.SetRange("No.", Rec."Item No.");
+                    PurchaseLine_LT.SetRange("BET FN Colour", Rec.Colour);
+                    PurchaseLine_LT.SetRange("BET FN Size Run", Rec."Size Run");
+                    PurchaseLine_LT.SetRange("Location Code", Rec."Location Code");
                     PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-                    PurchaseLine_LT.SetFilter(PurchaseLine_LT."Expected Receipt Date", GetFilter("Date Filter Sales Order"));
+                    PurchaseLine_LT.SetFilter(PurchaseLine_LT."Expected Receipt Date", Rec.GetFilter("Date Filter Sales Order"));
                     PurchaseLines_LF.SetTableView(PurchaseLine_LT);
                     PurchaseLines_LF.RunModal();
                 end;
@@ -918,7 +918,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
     [Scope('OnPrem')]
     procedure ActivateFirstLine()
     begin
-        if FindFirst() then
+        if Rec.FindFirst() then
             CurrPage.Activate();
     end;
 }

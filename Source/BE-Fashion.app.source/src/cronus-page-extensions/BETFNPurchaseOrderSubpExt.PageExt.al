@@ -13,12 +13,12 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
         addafter("No.")
         {
-            field("No. 2"; "BET FN No 2")
+            field("No. 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
             }
-            field("Vendor Item No."; "Vendor Item No.")
+            field("Vendor Item No."; Rec."Vendor Item No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Item No.';
@@ -31,7 +31,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
@@ -41,12 +41,12 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     CurrPage.Update();
                 end;
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
@@ -56,7 +56,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     CurrPage.Update();
                 end;
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
@@ -66,7 +66,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     CurrPage.Update();
                 end;
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -75,12 +75,12 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
         addafter("Quantity Invoiced")
         {
-            field("Qty. to overship"; "BET FN Quantity To Overship")
+            field("Qty. to overship"; Rec."BET FN Quantity To Overship")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Qty. to overship.';
             }
-            field("Qty. overshipped"; "BET FN Quantity Overshipped")
+            field("Qty. overshipped"; Rec."BET FN Quantity Overshipped")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the overshipped quantity.';
@@ -94,13 +94,13 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
         addafter("Job Line Disc. Amount (LCY)")
         {
-            field("Advertised Quantity"; "BET FN Advertised Quantity")
+            field("Advertised Quantity"; Rec."BET FN Advertised Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Advertised Quantity.';
                 Visible = false;
             }
-            field("Lot Code"; "BET FN Lot Code")
+            field("Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Code.';
@@ -111,7 +111,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     CurrPage.Update(true);
                 end;
             }
-            field("Lot Quantity"; "BET FN Lot Quantity")
+            field("Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity.';
@@ -122,137 +122,137 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     CurrPage.Update(true);
                 end;
             }
-            field("Lot Quantity (Base)"; "BET FN Lot Quantity Base")
+            field("Lot Quantity (Base)"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity (Base).';
                 Visible = false;
             }
-            field("Order Season"; "BET FN Order Season")
+            field("Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
                 Visible = false;
             }
-            field(Season; "BET FN Season")
+            field(Season; Rec."BET FN Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Season.';
                 Visible = false;
             }
-            field(Brand; "BET FN Brand")
+            field(Brand; Rec."BET FN Brand")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Brand.';
             }
-            field("Sales Zone"; "BET FN Sales Zone")
+            field("Sales Zone"; Rec."BET FN Sales Zone")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Sales Zone.';
                 Visible = false;
             }
-            field("Campaign No."; "BET FN Campaign No")
+            field("Campaign No."; Rec."BET FN Campaign No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Campaign No.';
                 Visible = false;
             }
-            field("Item Category Code"; "Item Category Code")
+            field("Item Category Code"; Rec."Item Category Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item Category Code.';
             }
-            field("Posting Group"; "Posting Group")
+            field("Posting Group"; Rec."Posting Group")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Posting Group.';
             }
-            field("Vendor Colour Code"; "BET FN Vendor Colour Code")
+            field("Vendor Colour Code"; Rec."BET FN Vendor Colour Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Code.';
                 Visible = ShowVendorColours_G;
             }
-            field("Vendor Colour Description"; "BET FN Vendor Colour Desc")
+            field("Vendor Colour Description"; Rec."BET FN Vendor Colour Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Description.';
                 Visible = ShowVendorColours_G;
             }
-            field("Label Type"; "BET FN Label Type")
+            field("Label Type"; Rec."BET FN Label Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Label Type.';
                 Visible = false;
             }
-            field("Ident Numbers Type"; "BET FN Identification Nos Type")
+            field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ident Numbers Type.';
                 Visible = false;
             }
-            field("Component Price (LCY)"; "BET FN Component Price LCY")
+            field("Component Price (LCY)"; Rec."BET FN Component Price LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Component Price (LCY).';
                 Visible = false;
             }
-            field("Overhead Rate"; "Overhead Rate")
+            field("Overhead Rate"; Rec."Overhead Rate")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Overhead Rate.';
                 Visible = false;
             }
-            field("Gross Sales Price (LCY)"; "BET FN Gross Sales Price LCY")
+            field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Gross Sales Price (LCY).';
             }
-            field("Label Price (LCY)"; "BET FN Label Price LCY")
+            field("Label Price (LCY)"; Rec."BET FN Label Price LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Label Price (LCY).';
             }
-            field("Gross Sales Profit %"; "BET FN Gross Sales Profit Pctg")
+            field("Gross Sales Profit %"; Rec."BET FN Gross Sales Profit Pctg")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Gross Sales Profit %.';
             }
-            field(Canceled; "BET FN Canceled")
+            field(Canceled; Rec."BET FN Canceled")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the record is canceled.';
             }
-            field("Cancel Date"; "BET FN Cancel Date")
+            field("Cancel Date"; Rec."BET FN Cancel Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Cancel Date.';
             }
-            field("Canceled Quantity"; "BET FN Canceled Quantity")
+            field("Canceled Quantity"; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the canceled quantity.';
                 BlankZero = true;
             }
-            field(Canceled_; "BET FN Canceled")
+            field(Canceled_; Rec."BET FN Canceled")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the record is canceled.';
                 Visible = false;
             }
-            field(Cancel_Date; "BET FN Cancel Date")
+            field(Cancel_Date; Rec."BET FN Cancel Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Cancel Date.';
                 Visible = false;
             }
-            field(CanceledQuantity; "BET FN Canceled Quantity")
+            field(CanceledQuantity; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the canceled quantity.';
                 Visible = false;
             }
-            field("Cancel Reason Code"; "BET FN Cancel Reason Code")
+            field("Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Cancel Reason Code.';
@@ -272,7 +272,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
         addafter("Expected Receipt Date")
         {
-            field("Shipment Date Ex Work"; "BET FN Shipment Date Ex Work")
+            field("Shipment Date Ex Work"; Rec."BET FN Shipment Date Ex Work")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Shipment Date Ex Work".';
@@ -281,7 +281,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
         addafter("Lead Time Calculation")
         {
-            field("Component Providing Date"; "BET FN Component Providing D")
+            field("Component Providing Date"; Rec."BET FN Component Providing D")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Component Providing Date.';
@@ -399,7 +399,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 begin
                     CurrPage.SaveRecord();
                     RecRef_LRR.GetTable(Rec);
-                    AdvancedTextMgt_LC.InsertAdvancedTexts(RecRef_LRR, false, FieldNo("No."), true);
+                    AdvancedTextMgt_LC.InsertAdvancedTexts(RecRef_LRR, false, Rec.FieldNo("No."), true);
                 end;
             }
             action("BET FN EditAdvancedTexts")
@@ -503,13 +503,13 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         CreateItemCardQst: Label 'Create Item-Card now ?';
     begin
         CurrPage.SaveRecord();
-        if (Type <> Type::Item) then
+        if (Rec.Type <> Rec.Type::Item) then
             exit;
-        if ("No." <> '') then
-            Item_LT.Get("No.")
+        if (Rec."No." <> '') then
+            Item_LT.Get(Rec."No.")
         else begin
-            TestField("BET FN Size Run");
-            TestField("BET FN Colour");
+            Rec.TestField("BET FN Size Run");
+            Rec.TestField("BET FN Colour");
             if Confirm(CreateItemCardQst, true) then begin
                 CurrPage.SaveRecord();
                 CreateItemProc_LC.CreateItemFromOrderLine(Rec);
@@ -529,24 +529,24 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         PurchaseLineMatrix_LP: Page "BET FN Purchase Line Matrix";
     begin
         // BEDAV USC 16.10.15..
-        Vendor_LT.Get("Buy-from Vendor No.");
+        Vendor_LT.Get(Rec."Buy-from Vendor No.");
         MatrixLine_LT.SetVendorColours(Vendor_LT."BET FN Use Vendor Colours");
         // ..BEDAV USC 16.10.15
 
         CreateItem();
 
-        TestField(Type, Type::Item);
-        TestField("No.");
-        if not Item_LT.Get("No.") then begin
-            "No." := '';
-            Modify();
+        Rec.TestField(Type, Rec.Type::Item);
+        Rec.TestField("No.");
+        if not Item_LT.Get(Rec."No.") then begin
+            Rec."No." := '';
+            Rec.Modify();
         end;
 
         MatrixLine_LT.CreateLines(Rec, true);
         Commit();
         MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Purchase);
         MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
-        MatrixLine_LT.SetRange("Document No.", "Document No.");
+        MatrixLine_LT.SetRange("Document No.", Rec."Document No.");
         MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2&<>%3', MatrixLine_LT."Line Type"::"Unit Cost",
                                                              MatrixLine_LT."Line Type"::"Gross Sales Price",
                                                              MatrixLine_LT."Line Type"::"Label Price");
@@ -562,16 +562,16 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
         PurchaseLineMatrix_LP: Page "BET FN Purchase Line Matrix";
     begin
-        TestField(Type, Type::Item);
+        Rec.TestField(Type, Rec.Type::Item);
 
         CreateItem();
 
-        TestField("No.");
+        Rec.TestField("No.");
         MatrixLine_LT.CreateLines(Rec, false);
         Commit();
         MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Purchase);
         MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
-        MatrixLine_LT.SetRange("Document No.", "Document No.");
+        MatrixLine_LT.SetRange("Document No.", Rec."Document No.");
         MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2&<>%3', MatrixLine_LT."Line Type"::"Unit Cost",
                                                              MatrixLine_LT."Line Type"::"Gross Sales Price",
                                                              MatrixLine_LT."Line Type"::"Label Price");
@@ -587,21 +587,21 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         ReservationEntry_LT: Record "Reservation Entry";
     begin
         ReservationEntry_LT.SetFilter("Source Type", '= %1', Database::"Purchase Line");
-        ReservationEntry_LT.SetFilter("Source ID", "Document No.");
-        ReservationEntry_LT.SetRange("Source Ref. No.", "Line No.");
-        case "Document Type" of
-            "Document Type"::Quote:
+        ReservationEntry_LT.SetFilter("Source ID", Rec."Document No.");
+        ReservationEntry_LT.SetRange("Source Ref. No.", Rec."Line No.");
+        case Rec."Document Type" of
+            Rec."Document Type"::Quote:
                 ReservationEntry_LT.SetRange("Reservation Status", ReservationEntry_LT."Reservation Status"::Prospect);
-            "Document Type"::Order:
+            Rec."Document Type"::Order:
                 ReservationEntry_LT.SetFilter("Reservation Status",
                                               '%1|%2',
                                               ReservationEntry_LT."Reservation Status"::Surplus,
                                               ReservationEntry_LT."Reservation Status"::Reservation);
-            "Document Type"::Invoice:
+            Rec."Document Type"::Invoice:
                 ReservationEntry_LT.SetRange("Reservation Status", ReservationEntry_LT."Reservation Status"::Prospect);
-            "Document Type"::"Return Order":
+            Rec."Document Type"::"Return Order":
                 ReservationEntry_LT.SetRange("Reservation Status", ReservationEntry_LT."Reservation Status"::Surplus);
-            "Document Type"::"Credit Memo":
+            Rec."Document Type"::"Credit Memo":
                 ReservationEntry_LT.SetRange("Reservation Status", ReservationEntry_LT."Reservation Status"::Prospect);
         end;
         Page.RunModal(Page::"BET FN ID No Reserv Entrs", ReservationEntry_LT);
@@ -612,23 +612,23 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     var
         NewVendorItemQst: Label 'New Vendor Item with the same Vendor Item No.?';
     begin
-        TestField(Type, Type::Item);
-        TestField("No.");
-        TestField("Quantity Received", 0);
+        Rec.TestField(Type, Rec.Type::Item);
+        Rec.TestField("No.");
+        Rec.TestField("Quantity Received", 0);
         if not Confirm(NewVendorItemQst) then
             exit;
 
-        "No." := '';
-        "BET FN Season" := "BET FN Order Season";
-        "BET FN Size Run" := '';
-        "BET FN Size" := '';
-        "BET FN Colour" := '';
-        "BET FN Statistic Colour Code" := '';  // BEDAV USC 16.10.15
-        "BET FN Colour Description" := '';
-        "BET FN EAN Code" := '';
-        "Direct Unit Cost" := 0;
-        "Unit Cost (LCY)" := 0;
-        Modify();
+        Rec."No." := '';
+        Rec."BET FN Season" := Rec."BET FN Order Season";
+        Rec."BET FN Size Run" := '';
+        Rec."BET FN Size" := '';
+        Rec."BET FN Colour" := '';
+        Rec."BET FN Statistic Colour Code" := '';  // BEDAV USC 16.10.15
+        Rec."BET FN Colour Description" := '';
+        Rec."BET FN EAN Code" := '';
+        Rec."Direct Unit Cost" := 0;
+        Rec."Unit Cost (LCY)" := 0;
+        Rec.Modify();
     end;
 
     [Scope('OnPrem')]

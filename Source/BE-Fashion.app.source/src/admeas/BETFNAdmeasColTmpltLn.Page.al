@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5138699 "BET FN Admeas Col Tmplt Ln"
 {
     ApplicationArea = All;
@@ -54,6 +53,4 @@ page 5138699 "BET FN Admeas Col Tmplt Ln"
     {
     }
 }
-
-//#pragma implicitwith restore
 

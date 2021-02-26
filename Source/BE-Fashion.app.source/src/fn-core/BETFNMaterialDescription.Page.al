@@ -2,7 +2,6 @@
 /// [fn-core]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5079341 "BET FN Material Description"
 {
     AutoSplitKey = true;
@@ -30,6 +29,3 @@ page 5079341 "BET FN Material Description"
     {
     }
 }
-
-//#pragma implicitwith restore
-

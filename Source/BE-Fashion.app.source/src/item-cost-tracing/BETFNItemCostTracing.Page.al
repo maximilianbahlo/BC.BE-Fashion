@@ -22,20 +22,20 @@ page 5407749 "BET FN Item Cost Tracing"
             {
                 Editable = false;
                 FreezeColumn = "Item Ledger Entry No.";
-                IndentationColumn = Level;
+                IndentationColumn = Rec.Level;
                 IndentationControls = "Entry Type";
                 ShowAsTree = true;
-                field("Entry Type"; "Entry Type")
+                field("Entry Type"; Rec."Entry Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry Type.';
                 }
-                field("Item Ledger Entry No."; "Item Ledger Entry No.")
+                field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
@@ -47,61 +47,61 @@ page 5407749 "BET FN Item Cost Tracing"
                     Caption = 'Item Description';
                     Visible = false;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Cost Amount (Actual)"; "Cost Amount (Actual)")
+                field("Cost Amount (Actual)"; Rec."Cost Amount (Actual)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cost Amount (Actual).';
                 }
-                field("Cost Amount (Expected)"; "Cost Amount (Expected)")
+                field("Cost Amount (Expected)"; Rec."Cost Amount (Expected)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cost Amount (Expected).';
                     Visible = false;
                 }
-                field("Traced Quantity"; "BET FN Traced Quantity")
+                field("Traced Quantity"; Rec."BET FN Traced Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Traced Quantity.';
                 }
-                field("Traced Cost Amount (Actual)"; "BET FN Traced Cost Amount Actl")
+                field("Traced Cost Amount (Actual)"; Rec."BET FN Traced Cost Amount Actl")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Traced Cost Amount (Actual).';
                 }
-                field("Traced Cost Amount (Expected)"; "BET FN Traced Cost Amount Expd")
+                field("Traced Cost Amount (Expected)"; Rec."BET FN Traced Cost Amount Expd")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Traced Cost Amount (Expected).';
                     Visible = false;
                 }
-                field("Traced Ind. Cost Amt. (Act.)"; "BET FN Traced Ind Cst Amt Actl")
+                field("Traced Ind. Cost Amt. (Act.)"; Rec."BET FN Traced Ind Cst Amt Actl")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Traced Ind. Cost Amt. (Act.).';
                     Visible = false;
                 }
-                field("Traced Ind. Cost Amt. (Exp.)"; "BET FN Traced Ind Cst Amt Expd")
+                field("Traced Ind. Cost Amt. (Exp.)"; Rec."BET FN Traced Ind Cst Amt Expd")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Traced Ind. Cost Amt. (Exp.).';
@@ -114,19 +114,19 @@ page 5407749 "BET FN Item Cost Tracing"
                     Caption = 'Unit Cost';
                     Visible = false;
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                     Visible = false;
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Visible = false;
                 }
-                field("Document Line No."; "Document Line No.")
+                field("Document Line No."; Rec."Document Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Line No.';
@@ -185,7 +185,7 @@ page 5407749 "BET FN Item Cost Tracing"
                         Item: Record Item;
                         ShowAvgCalcItem: Codeunit "Show Avg. Calc. - Item";
                     begin
-                        Item.Get("Item No.");
+                        Item.Get(Rec."Item No.");
                         ShowAvgCalcItem.DrillDownAvgCostAdjmtPoint(Item);
                     end;
                 }
@@ -219,7 +219,7 @@ page 5407749 "BET FN Item Cost Tracing"
                         Worksheet: Page "Application Worksheet";
                     begin
                         Clear(Worksheet);
-                        ItemLedgEntry.Get("Item Ledger Entry No.");
+                        ItemLedgEntry.Get(Rec."Item Ledger Entry No.");
                         Worksheet.SetRecordToShow(ItemLedgEntry);
                         Worksheet.Run();
                     end;
@@ -243,7 +243,7 @@ page 5407749 "BET FN Item Cost Tracing"
                 var
                     Navigate: Page Navigate;
                 begin
-                    Navigate.SetDoc("Posting Date", "Document No.");
+                    Navigate.SetDoc(Rec."Posting Date", Rec."Document No.");
                     Navigate.Run();
                 end;
             }
@@ -262,7 +262,7 @@ page 5407749 "BET FN Item Cost Tracing"
                     Item: Record Item;
                     ItemStatistics: Page "Item Statistics";
                 begin
-                    Item.Get("Item No.");
+                    Item.Get(Rec."Item No.");
                     ItemStatistics.SetItem(Item);
                     ItemStatistics.RunModal();
                 end;
@@ -272,10 +272,10 @@ page 5407749 "BET FN Item Cost Tracing"
 
     trigger OnAfterGetRecord()
     begin
-        Item.Get("Item No.");
+        Item.Get(Rec."Item No.");
         UnitCost := 0;
-        if "BET FN Traced Quantity" <> 0 then
-            UnitCost := ("BET FN Traced Cost Amount Actl" + "BET FN Traced Cost Amount Expd" + "BET FN Traced Ind Cst Amt Actl" + "BET FN Traced Ind Cst Amt Expd") / "BET FN Traced Quantity";
+        if Rec."BET FN Traced Quantity" <> 0 then
+            UnitCost := (Rec."BET FN Traced Cost Amount Actl" + Rec."BET FN Traced Cost Amount Expd" + Rec."BET FN Traced Ind Cst Amt Actl" + Rec."BET FN Traced Ind Cst Amt Expd") / Rec."BET FN Traced Quantity";
     end;
 
     var
@@ -366,7 +366,7 @@ page 5407749 "BET FN Item Cost Tracing"
         TempAvgCostCalcOverview."BET FN Traced Ind Cst Amt Expd" := IndirCostAmountExpected / ItemLedgEntry.Quantity * TempAvgCostCalcOverview."BET FN Traced Quantity";
         //end;
         TempAvgCostCalcOverview."Entry Type" := ItemLedgEntry."Entry Type";
-        TempAvgCostCalcOverview."Document Type" := ItemLedgEntry."Document Type";
+        TempAvgCostCalcOverview."Document Type" := ItemLedgEntry."Document Type".AsInteger();
         TempAvgCostCalcOverview."Document No." := ItemLedgEntry."Document No.";
         TempAvgCostCalcOverview."Document Line No." := ItemLedgEntry."Document Line No.";
 

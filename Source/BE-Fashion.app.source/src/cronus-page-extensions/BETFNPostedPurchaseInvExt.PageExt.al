@@ -8,7 +8,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
     {
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -17,7 +17,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; "BET FN Payment Method Desc")
+            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -26,7 +26,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -65,7 +65,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
                 var
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
-                    AvailabilityCalcMgt_LC.ShowPurchOrdersFromInvoice("No.");
+                    AvailabilityCalcMgt_LC.ShowPurchOrdersFromInvoice(Rec."No.");
                 end;
             }
             action("BET FN A&rchived Purchase Orders")
@@ -81,7 +81,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
                 var
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
-                    AvailabilityCalcMgt_LC.ShowArchPurchOrdersFromInvoice("No.");
+                    AvailabilityCalcMgt_LC.ShowArchPurchOrdersFromInvoice(Rec."No.");
                 end;
             }
         }

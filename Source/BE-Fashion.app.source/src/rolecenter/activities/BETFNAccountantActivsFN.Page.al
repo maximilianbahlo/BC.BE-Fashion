@@ -18,19 +18,19 @@ page 5232611 "BET FN Accountant Activs FN"
             cuegroup(Receivables)
             {
                 Caption = 'Receivables';
-                field("Overdue Sales Invoices"; "Overdue Sales Invoices")
+                field("Overdue Sales Invoices"; Rec."Overdue Sales Invoices")
                 {
                     Tooltip = 'Specifies the value of the Overdue Sales Invoices field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Customer Ledger Entries";
                 }
-                field("SOs Shipped Not Invoiced"; "SOs Shipped Not Invoiced")
+                field("SOs Shipped Not Invoiced"; Rec."SOs Shipped Not Invoiced")
                 {
                     Tooltip = 'Specifies the value of the SOs Shipped Not Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                 }
-                field("Customers - Blocked"; "Customers - Blocked")
+                field("Customers - Blocked"; Rec."Customers - Blocked")
                 {
                     Tooltip = 'Specifies the value of the Customers - Blocked field.';
                     ApplicationArea = All;
@@ -40,13 +40,13 @@ page 5232611 "BET FN Accountant Activs FN"
             cuegroup(Payables)
             {
                 Caption = 'Payables';
-                field("Purchase Invoices Due Today"; "Purchase Invoices Due Today")
+                field("Purchase Invoices Due Today"; Rec."Purchase Invoices Due Today")
                 {
                     Tooltip = 'Specifies the value of the Purchase Invoices Due Today field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Vendor Ledger Entries";
                 }
-                field("Vendors - Payment on Hold"; "Vendors - Payment on Hold")
+                field("Vendors - Payment on Hold"; Rec."Vendors - Payment on Hold")
                 {
                     Tooltip = 'Specifies the value of the Vendors - Payment on Hold field.';
                     ApplicationArea = All;
@@ -113,10 +113,10 @@ page 5232611 "BET FN Accountant Activs FN"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }

@@ -30,17 +30,17 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
             repeater(Control5079208)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item No. 2"; "BET FN Item No 2")
+                field("Item No. 2"; Rec."BET FN Item No 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field(Colour; "BET FN Colour" + '  ' + "BET FN Colour Description")
+                field(Colour; Rec."BET FN Colour" + '  ' + Rec."BET FN Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
@@ -48,36 +48,36 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
                     Style = Attention;
                     StyleExpr = ColourAttention;
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Visible = false;
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
-                field("Qty. Outstanding"; "Qty. Outstanding")
+                field("Qty. Outstanding"; Rec."Qty. Outstanding")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the outstanding quantity.';
                 }
-                field("Quantity in Package"; "BET FN Quantity In Package")
+                field("Quantity in Package"; Rec."BET FN Quantity In Package")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Package.';
                     Caption = 'Quantity in Package';
                     DecimalPlaces = 0 : 2;
                 }
-                field("To Pack"; "Qty. Outstanding" - "BET FN Quantity In Package")
+                field("To Pack"; Rec."Qty. Outstanding" - Rec."BET FN Quantity In Package")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity To Pack.';
@@ -97,12 +97,12 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
     begin
         SetColourAttention();
 
-        CalcFields("BET FN Quantity In Package");
+        Rec.CalcFields("BET FN Quantity In Package");
     end;
 
     trigger OnOpenPage()
     begin
-        SetRange("No.", WarehouseShipmentHeader_GT."No.");
+        Rec.SetRange("No.", WarehouseShipmentHeader_GT."No.");
     end;
 
     var
@@ -119,7 +119,7 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
     local procedure SetColourAttention()
     begin
         ColourAttention := false;
-        if "Qty. Outstanding" - "BET FN Quantity In Package" > 0 then
+        if Rec."Qty. Outstanding" - Rec."BET FN Quantity In Package" > 0 then
             ColourAttention := true;
     end;
 }

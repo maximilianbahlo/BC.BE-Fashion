@@ -8,7 +8,7 @@ pageextension 5079228 "BET FN Warehouse Entries Ext" extends "Warehouse Entries"
     {
         addafter("Item No.")
         {
-            field("Item No. 2"; "BET FN Item No 2")
+            field("Item No. 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
@@ -17,17 +17,17 @@ pageextension 5079228 "BET FN Warehouse Entries Ext" extends "Warehouse Entries"
 
         addafter("Variant Code")
         {
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
@@ -36,22 +36,22 @@ pageextension 5079228 "BET FN Warehouse Entries Ext" extends "Warehouse Entries"
 
         addafter("Qty. (Base)")
         {
-            field("Remaining Quantity"; "BET FN Remaining Quantity")
+            field("Remaining Quantity"; Rec."BET FN Remaining Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Remaining Quantity.';
             }
-            field("Remaining Quantity (Base)"; "BET FN Remaining Quantity Base")
+            field("Remaining Quantity (Base)"; Rec."BET FN Remaining Quantity Base")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Remaining Quantity (Base).';
             }
-            field(Open; "BET FN Open")
+            field(Open; Rec."BET FN Open")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the entry is open.';
             }
-            field(Positive; "BET FN Positive")
+            field(Positive; Rec."BET FN Positive")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the entry is positive.';
@@ -60,17 +60,17 @@ pageextension 5079228 "BET FN Warehouse Entries Ext" extends "Warehouse Entries"
 
         addafter("User ID")
         {
-            field("Source Type Name"; "BET FN Source Type Name")
+            field("Source Type Name"; Rec."BET FN Source Type Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Type Name.';
             }
-            field("To Location Code"; "BET FN To Location Code")
+            field("To Location Code"; Rec."BET FN To Location Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the To Location Code.';
             }
-            field("Registering Time"; "BET FN Registering Time")
+            field("Registering Time"; Rec."BET FN Registering Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Registering Time.';

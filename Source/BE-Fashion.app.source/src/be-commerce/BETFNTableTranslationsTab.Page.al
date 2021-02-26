@@ -19,27 +19,27 @@ page 5407561 "BET FN Table Translations Tab"
         {
             repeater(Group)
             {
-                field("Table ID"; "Table ID")
+                field("Table ID"; Rec."Table ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Table ID.';
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Code 2"; "Code 2")
+                field("Code 2"; Rec."Code 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code 2.';
                 }
-                field("Code 3"; "Code 3")
+                field("Code 3"; Rec."Code 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code 3.';
                 }
-                field("Language Code"; "Language Code")
+                field("Language Code"; Rec."Language Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Language Code.';
@@ -69,12 +69,12 @@ page 5407561 "BET FN Table Translations Tab"
     var
         Filter_L: Text[1024];
     begin
-        Filter_L := GetFilter(Code);
+        Filter_L := Rec.GetFilter(Code);
 
         if Filter_L = '' then begin
-            FilterGroup(2);
-            Filter_L := GetFilter(Code);
-            FilterGroup(0);
+            Rec.FilterGroup(2);
+            Filter_L := Rec.GetFilter(Code);
+            Rec.FilterGroup(0);
         end;
 
         CurrPage.Editable := Filter_L <> '';

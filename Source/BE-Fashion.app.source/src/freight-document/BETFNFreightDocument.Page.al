@@ -19,7 +19,7 @@ page 5079332 "BET FN Freight Document"
         {
             group(Allgemein)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
@@ -27,42 +27,42 @@ page 5079332 "BET FN Freight Document"
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     QuickEntry = false;
                 }
-                field("Shipping Agent Code"; "Shipping Agent Code")
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Code.';
                     QuickEntry = false;
                     ShowMandatory = true;
                 }
-                field("Shipping Agent Name"; "Shipping Agent Name")
+                field("Shipping Agent Name"; Rec."Shipping Agent Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Name.';
                     QuickEntry = false;
                 }
-                field("Shipping Agent Service Code"; "Shipping Agent Service Code")
+                field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Service Code.';
                     QuickEntry = false;
                 }
-                field("Customer No."; "Customer No.")
+                field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer No.';
                     QuickEntry = false;
                 }
-                field("Shipment Date Filter"; "Shipment Date Filter")
+                field("Shipment Date Filter"; Rec."Shipment Date Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date Filter.';
@@ -71,32 +71,32 @@ page 5079332 "BET FN Freight Document"
                 }
                 group(Beleginformation)
                 {
-                    field("License plate truck"; "License plate truck")
+                    field("License plate truck"; Rec."License plate truck")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the License plate truck.';
                         QuickEntry = false;
                     }
-                    field("Seal Number"; "Seal Number")
+                    field("Seal Number"; Rec."Seal Number")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Seal Number.';
                         QuickEntry = false;
                     }
-                    field("Total Quantity"; "Total Quantity")
+                    field("Total Quantity"; Rec."Total Quantity")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Total Quantity.';
                         QuickEntry = false;
                     }
-                    field("Total Weight"; "Total Weight")
+                    field("Total Weight"; Rec."Total Weight")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Total Weight.';
                         QuickEntry = false;
                     }
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
@@ -119,7 +119,7 @@ page 5079332 "BET FN Freight Document"
                         if Barcode_G = '' then
                             exit;
 
-                        Modify(true);
+                        Rec.Modify(true);
                         FreightDocumentMgt_LC.InsertFreightDocumentLineFromScanfield(Rec, Barcode_G, Cancel_G);
 
                         Clear(Barcode_G);
@@ -147,19 +147,19 @@ page 5079332 "BET FN Freight Document"
                 group(Control5079227)
                 {
                     ShowCaption = false;
-                    field("Created Date"; "Created Date")
+                    field("Created Date"; Rec."Created Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the creation date.';
                         QuickEntry = false;
                     }
-                    field("Created Time"; "Created Time")
+                    field("Created Time"; Rec."Created Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Creation Time.';
                         QuickEntry = false;
                     }
-                    field("Created by user"; "Created by user")
+                    field("Created by user"; Rec."Created by user")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the creating user.';
@@ -169,19 +169,19 @@ page 5079332 "BET FN Freight Document"
                 group(Control5079223)
                 {
                     ShowCaption = false;
-                    field("Printed Date"; "Printed Date")
+                    field("Printed Date"; Rec."Printed Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the printing date.';
                         QuickEntry = false;
                     }
-                    field("Printed Time"; "Printed Time")
+                    field("Printed Time"; Rec."Printed Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the printing time.';
                         QuickEntry = false;
                     }
-                    field("Printed by user"; "Printed by user")
+                    field("Printed by user"; Rec."Printed by user")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the printing user.';
@@ -192,61 +192,61 @@ page 5079332 "BET FN Freight Document"
             group("Ship-to Address")
             {
                 Caption = 'Ship-to Address';
-                field("Ship-to Name"; "Ship-to Name")
+                field("Ship-to Name"; Rec."Ship-to Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Name.';
                     QuickEntry = false;
                 }
-                field("Ship-to Name 2"; "Ship-to Name 2")
+                field("Ship-to Name 2"; Rec."Ship-to Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Name 2.';
                     QuickEntry = false;
                 }
-                field("Ship-to Name 3"; "Ship-to Name 3")
+                field("Ship-to Name 3"; Rec."Ship-to Name 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Name 3.';
                     QuickEntry = false;
                 }
-                field(Control5079215; "Ship-to Address")
+                field(Control5079215; Rec."Ship-to Address")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Address.';
                     QuickEntry = false;
                 }
-                field("Ship-to Address 2"; "Ship-to Address 2")
+                field("Ship-to Address 2"; Rec."Ship-to Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Address 2.';
                     QuickEntry = false;
                 }
-                field("Ship-to City"; "Ship-to City")
+                field("Ship-to City"; Rec."Ship-to City")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to City.';
                     QuickEntry = false;
                 }
-                field("Ship-to Contact"; "Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Contact.';
                     QuickEntry = false;
                 }
-                field("Ship-to Post Code"; "Ship-to Post Code")
+                field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Post Code.';
                     QuickEntry = false;
                 }
-                field("Ship-to County"; "Ship-to County")
+                field("Ship-to County"; Rec."Ship-to County")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to County.';
                     QuickEntry = false;
                 }
-                field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Country/Region Code.';
@@ -256,49 +256,49 @@ page 5079332 "BET FN Freight Document"
             group(Control5079208)
             {
                 Caption = 'Ship-to Address';
-                field("Sender Name"; "Sender Name")
+                field("Sender Name"; Rec."Sender Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender Name.';
                     QuickEntry = false;
                 }
-                field("Sender Name 2"; "Sender Name 2")
+                field("Sender Name 2"; Rec."Sender Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender Name 2.';
                     QuickEntry = false;
                 }
-                field("Sender Address"; "Sender Address")
+                field("Sender Address"; Rec."Sender Address")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender Address.';
                     QuickEntry = false;
                 }
-                field("Sender Address 2"; "Sender Address 2")
+                field("Sender Address 2"; Rec."Sender Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender Address 2.';
                     QuickEntry = false;
                 }
-                field("Sender City"; "Sender City")
+                field("Sender City"; Rec."Sender City")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender City.';
                     QuickEntry = false;
                 }
-                field("Sender Post Code"; "Sender Post Code")
+                field("Sender Post Code"; Rec."Sender Post Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender Post Code.';
                     QuickEntry = false;
                 }
-                field("Sender County"; "Sender County")
+                field("Sender County"; Rec."Sender County")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender County.';
                     QuickEntry = false;
                 }
-                field("Sender Country/Region Code"; "Sender Country/Region Code")
+                field("Sender Country/Region Code"; Rec."Sender Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender Country/Region Code.';

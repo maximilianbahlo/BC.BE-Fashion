@@ -5,7 +5,7 @@
 page 5407689 "BET FN MDE Whse Pick Activs"
 {
     Caption = 'Warehouse Pick';
-    DataCaptionExpression = Text001_G;
+    DataCaptionExpression = WhsePickLbl;
     Editable = false;
     SourceTable = "BET FN MDE Cue";
     UsageCategory = None;
@@ -20,7 +20,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                 cuegroup(Single)
                 {
                     Caption = 'Single';
-                    field("Whse. Single Picks (unsigned)"; "Whse. Single Picks (unsigned)")
+                    field("Whse. Single Picks (unsigned)"; Rec."Whse. Single Picks (unsigned)")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for Single Orders, which are unsigned.';
@@ -28,10 +28,10 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, 0);
-                            CurrPage.Update;
+                            CurrPage.Update();
                         end;
                     }
-                    field("Whse. Single Picks (assigned)"; "Whse. Single Picks (assigned)")
+                    field("Whse. Single Picks (assigned)"; Rec."Whse. Single Picks (assigned)")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for Single Orders, which are signed.';
@@ -39,14 +39,14 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId, false, 0);
-                            CurrPage.Update;
+                            CurrPage.Update();
                         end;
                     }
                 }
                 cuegroup(Multi)
                 {
                     Caption = 'Multi';
-                    field("Whse. Multi Picks (unsigned)"; "Whse. Multi Picks (unsigned)")
+                    field("Whse. Multi Picks (unsigned)"; Rec."Whse. Multi Picks (unsigned)")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for Multi Orders, which are unsigned.';
@@ -54,10 +54,10 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, 1);
-                            CurrPage.Update;
+                            CurrPage.Update();
                         end;
                     }
-                    field("Whse. Multi Picks (assigned)"; "Whse. Multi Picks (assigned)")
+                    field("Whse. Multi Picks (assigned)"; Rec."Whse. Multi Picks (assigned)")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for Multi Orders, which are signed.';
@@ -65,14 +65,14 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId, false, 1);
-                            CurrPage.Update;
+                            CurrPage.Update();
                         end;
                     }
                 }
                 cuegroup("Ein Artikel")
                 {
                     Caption = 'Multi';
-                    field("Whse.OneItemPicks (unsigned)"; "Whse.OneItemPicks (unsigned)")
+                    field("Whse.OneItemPicks (unsigned)"; Rec."Whse.OneItemPicks (unsigned)")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for One Ite Orders, which are unsigned.';
@@ -80,10 +80,10 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, 2);
-                            CurrPage.Update;
+                            CurrPage.Update();
                         end;
                     }
-                    field("Whse.OneItem Picks (assigned)"; "Whse.OneItem Picks (assigned)")
+                    field("Whse.OneItem Picks (assigned)"; Rec."Whse.OneItem Picks (assigned)")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for One Ite Orders, which are signed.';
@@ -91,7 +91,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId, false, 2);
-                            CurrPage.Update;
+                            CurrPage.Update();
                         end;
                     }
                 }
@@ -109,6 +109,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                             RunObject = Page "BET FN MDE Pick Whse Activity";
                             RunPageMode = View;
                             ToolTip = 'Start the Picking Process for Single Orders.';
+                            Image = TileBlue;
                         }
                         action(Action5079212)
                         {
@@ -117,6 +118,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                             RunObject = Page "BET FN MDE Multi Ord WhseActiv";
                             RunPageMode = View;
                             ToolTip = 'Start the Picking Process for Multi Orders.';
+                            Image = TileGreen;
                         }
                         action("One Item")
                         {
@@ -125,6 +127,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                             RunObject = Page "BET FN MDE One Item WhseActivs";
                             RunPageMode = View;
                             ToolTip = 'Start the Picking Process for One Item Orders.';
+                            Image = TileYellow;
                         }
                     }
                 }
@@ -151,8 +154,8 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
     trigger OnInit()
     begin
-        if not Get then
-            Insert();
+        if not Rec.Get() then
+            Rec.Insert();
     end;
 
     trigger OnOpenPage()
@@ -160,13 +163,13 @@ page 5407689 "BET FN MDE Whse Pick Activs"
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
         LocationCode_G := MDEGeneralMgt_LC.GetUserLocation();
-        SetFilter("Location Filter", LocationCode_G);
-        SetFilter("User Filter", UserId);
+        Rec.SetFilter("Location Filter", LocationCode_G);
+        Rec.SetFilter("User Filter", UserId);
     end;
 
     var
-        Text001_G: Label 'Warehouse Pick';
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
+        WhsePickLbl: Label 'Warehouse Pick';
         LocationCode_G: Code[10];
 }
 

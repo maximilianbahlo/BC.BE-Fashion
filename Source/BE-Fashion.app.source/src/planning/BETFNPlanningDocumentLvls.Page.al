@@ -7,7 +7,7 @@ page 5138644 "BET FN Planning Document Lvls"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Planning Document Levels';
-    DataCaptionExpression = "Planning Document No.";
+    DataCaptionExpression = Rec."Planning Document No.";
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = List;
@@ -21,36 +21,36 @@ page 5138644 "BET FN Planning Document Lvls"
         {
             repeater(Control1117300000)
             {
-                IndentationColumn = "Planning Document Level Index";
+                IndentationColumn = Rec."Planning Document Level Index";
                 ShowCaption = false;
-                field("Planning Document Level Index"; "Planning Document Level Index")
+                field("Planning Document Level Index"; Rec."Planning Document Level Index")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Document Level Index.';
                     Caption = 'Level';
                     Editable = false;
                 }
-                field("Index Code"; "Index Code")
+                field("Index Code"; Rec."Index Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Index Code.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Index Description"; "Index Description")
+                field("Index Description"; Rec."Index Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Index Description.';
                     Editable = false;
                 }
-                field("Index Table No."; "Index Table No.")
+                field("Index Table No."; Rec."Index Table No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Index Table No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("No. of Source-Records"; "No. of Source-Records")
+                field("No. of Source-Records"; Rec."No. of Source-Records")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Source-Records.';
@@ -60,14 +60,14 @@ page 5138644 "BET FN Planning Document Lvls"
                     var
                         PlanDoc_LT: Record "BET FN Planning Document";
                     begin
-                        if PlanDoc_LT.Get("Planning Document No.") then begin
+                        if PlanDoc_LT.Get(Rec."Planning Document No.") then begin
                             ShowSourceRecords(Rec, (PlanDoc_LT."Planning Document Created" = 0DT));
                             CalcBufferElements();
                             CurrPage.Update(false);
                         end;
                     end;
                 }
-                field("Activate Date Level"; "Activate Date Level")
+                field("Activate Date Level"; Rec."Activate Date Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Activate Date Level.';
@@ -78,22 +78,22 @@ page 5138644 "BET FN Planning Document Lvls"
                         PlanDoc_LT: Record "BET FN Planning Document";
                         PlanDocLevel_LT: Record "BET FN Planning Document Level";
                     begin
-                        if PlanDoc_LT.Get("Planning Document No.") then
+                        if PlanDoc_LT.Get(Rec."Planning Document No.") then
                             if PlanDoc_LT."Planning Document Created" <> 0DT then
                                 Error(NoAlterationOfLevelsPossibleErr);
 
-                        if "Activate Date Level" then
-                            "No. of Records on Date Level" := "No. of Records" * PlanDoc_LT."No. of Date-Records"
+                        if Rec."Activate Date Level" then
+                            Rec."No. of Records on Date Level" := Rec."No. of Records" * PlanDoc_LT."No. of Date-Records"
                         else
-                            "No. of Records on Date Level" := 0;
+                            Rec."No. of Records on Date Level" := 0;
 
                         PlanDocLevel_LT.Reset();
-                        PlanDocLevel_LT.SetRange("Planning Document No.", "Planning Document No.");
-                        PlanDocLevel_LT.SetFilter("Index Code", '<>%1', "Index Code");    //### alle anderen Ebenen mit anpassen
+                        PlanDocLevel_LT.SetRange("Planning Document No.", Rec."Planning Document No.");
+                        PlanDocLevel_LT.SetFilter("Index Code", '<>%1', Rec."Index Code");    //### alle anderen Ebenen mit anpassen
                         if PlanDocLevel_LT.Find('-') then
                             repeat
-                                PlanDocLevel_LT."Activate Date Level" := "Activate Date Level";
-                                if "Activate Date Level" then
+                                PlanDocLevel_LT."Activate Date Level" := Rec."Activate Date Level";
+                                if Rec."Activate Date Level" then
                                     PlanDocLevel_LT."No. of Records on Date Level" := PlanDocLevel_LT."No. of Records" * PlanDoc_LT."No. of Date-Records"
                                 else
                                     PlanDocLevel_LT."No. of Records on Date Level" := 0;
@@ -103,7 +103,7 @@ page 5138644 "BET FN Planning Document Lvls"
                         CurrPage.Update();
                     end;
                 }
-                field("No. of Records"; "No. of Records")
+                field("No. of Records"; Rec."No. of Records")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Records.';
@@ -111,7 +111,7 @@ page 5138644 "BET FN Planning Document Lvls"
                     Style = Strong;
                     StyleExpr = WarningStyle_G;
                 }
-                field("No. of Records on Date Level"; "No. of Records on Date Level")
+                field("No. of Records on Date Level"; Rec."No. of Records on Date Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Records on Date Level.';
@@ -143,7 +143,7 @@ page 5138644 "BET FN Planning Document Lvls"
                     trigger OnAction()
                     begin
                         CopyLevelsFromPlanningDocument();
-                        UpdateNoOfRecords(Rec);
+                        Rec.UpdateNoOfRecords(Rec);
                         CurrPage.Update();
                     end;
                 }
@@ -194,7 +194,7 @@ page 5138644 "BET FN Planning Document Lvls"
                     var
                         PlanDoc_LT: Record "BET FN Planning Document";
                     begin
-                        if PlanDoc_LT.Get("Planning Document No.") and (PlanDoc_LT.Status = PlanDoc_LT.Status::Open) then
+                        if PlanDoc_LT.Get(Rec."Planning Document No.") and (PlanDoc_LT.Status = PlanDoc_LT.Status::Open) then
                             ShowSourceRecords(Rec, (PlanDoc_LT."Planning Document Created" = 0DT));
                     end;
                 }
@@ -229,12 +229,12 @@ page 5138644 "BET FN Planning Document Lvls"
 
     trigger OnAfterGetRecord()
     begin
-        if "No. of Records" > PlanSetup_GT."No. of Records for Warning" then
+        if Rec."No. of Records" > PlanSetup_GT."No. of Records for Warning" then
             WarningStyle_G := 'Attention'
         else
             WarningStyle_G := 'None';
 
-        if "No. of Records on Date Level" > PlanSetup_GT."No. of Records for Warning" then
+        if Rec."No. of Records on Date Level" > PlanSetup_GT."No. of Records for Warning" then
             WarningStyleDate_G := 'Attention'
         else
             WarningStyleDate_G := 'None';
@@ -251,12 +251,12 @@ page 5138644 "BET FN Planning Document Lvls"
         PlanView_LT: Record "BET FN Planning View";
         LevelLbl: Label ' Levels';
     begin
-        FilterGroup := 2;
-        if not PlanDoc_GT.Get(GetFilter("Planning Document No.")) then begin
-            FilterGroup := 0;
-            PlanDoc_GT.Get(GetFilter("Planning Document No."));
+        Rec.FilterGroup(2);
+        if not PlanDoc_GT.Get(Rec.GetFilter("Planning Document No.")) then begin
+            Rec.FilterGroup(0);
+            PlanDoc_GT.Get(Rec.GetFilter("Planning Document No."));
         end;
-        FilterGroup := 0;
+        Rec.FilterGroup(0);
 
         FunctionEnable_G := PlanDoc_GT."Planning Document Created" = 0DT;
         CurrPage.Caption(Format(PlanDoc_GT."Document Type") + LevelLbl);
@@ -268,7 +268,7 @@ page 5138644 "BET FN Planning Document Lvls"
         //  UpdateNoOfRecords(PlanDocLevel_LT);
 
         PlanView_LT.Reset();
-        PlanView_LT.SetRange("Planning Document No.", GetFilter("Planning Document No."));
+        PlanView_LT.SetRange("Planning Document No.", Rec.GetFilter("Planning Document No."));
 
         PlanSetup_GT.Get();
     end;
@@ -291,7 +291,7 @@ page 5138644 "BET FN Planning Document Lvls"
     begin
         //### neue Ebene immer ganz unten einfügen:
         PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", "Planning Document No.");
+        PlanDocLevel_LT.SetRange("Planning Document No.", Rec."Planning Document No.");
         PlanDocLevel_LT.FindLast();
 
         PlanDocMgmt_LC.CreateNewLevelLine(PlanDocLevel_LT);
@@ -306,7 +306,7 @@ page 5138644 "BET FN Planning Document Lvls"
         //### immer unterste Ebene löschen:
         //PlanDocMgmt_LC.DeleteLevelLine(Rec);
         PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", "Planning Document No.");
+        PlanDocLevel_LT.SetRange("Planning Document No.", Rec."Planning Document No.");
         PlanDocLevel_LT.SetRange("Path End", true);
         PlanDocLevel_LT.FindLast();
         PlanDocMgmt_LC.DeleteLevelLine(PlanDocLevel_LT);
@@ -319,11 +319,11 @@ page 5138644 "BET FN Planning Document Lvls"
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
     begin
-        PlanDocLevelBuffer_LT.FilterGroup := 2;
+        PlanDocLevelBuffer_LT.FilterGroup(2);
         PlanDocLevelBuffer_LT.SetRange("Planning Document No.", PlanDocLevel_PT."Planning Document No.");
         PlanDocLevelBuffer_LT.SetRange("Planning Document Level", PlanDocLevel_PT."Planning Document Level Index");
 
-        PlanDocLevelBuffer_LT.FilterGroup := 0;
+        PlanDocLevelBuffer_LT.FilterGroup(0);
         if not PlanDocLevelBuffer_LT.Find('-') then
             Error(NoSourceRecordsFoundErr);
         if EditYN_P then
@@ -340,10 +340,10 @@ page 5138644 "BET FN Planning Document Lvls"
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
     begin
         LevelBuffer_LT.Reset();
-        LevelBuffer_LT.FilterGroup := 2;
-        LevelBuffer_LT.SetRange("Planning Document No.", "Planning Document No.");
-        LevelBuffer_LT.SetRange("Planning Document Level", "Planning Document Level Index");
-        LevelBuffer_LT.FilterGroup := 0;
+        LevelBuffer_LT.FilterGroup(2);
+        LevelBuffer_LT.SetRange("Planning Document No.", Rec."Planning Document No.");
+        LevelBuffer_LT.SetRange("Planning Document Level", Rec."Planning Document Level Index");
+        LevelBuffer_LT.FilterGroup(0);
         Page.RunModal(Page::"BET FN Planning Type", LevelBuffer_LT);
     end;
 
@@ -353,7 +353,7 @@ page 5138644 "BET FN Planning Document Lvls"
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
-        if PlanDoc_LT.Get("Planning Document No.") and (PlanDoc_LT."Planning Document Created" = 0DT) then
+        if PlanDoc_LT.Get(Rec."Planning Document No.") and (PlanDoc_LT."Planning Document Created" = 0DT) then
             PlanDocMgmt_LC.CopyLevelsFromPlanningDocument(PlanDoc_LT, true)   // TRUE: Confirm + händische Belegauswahl
         else
             Error(ChangingLevelsNotAllowedErr);

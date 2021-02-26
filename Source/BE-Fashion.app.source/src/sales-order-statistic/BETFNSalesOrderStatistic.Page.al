@@ -19,186 +19,186 @@ page 5232541 "BET FN Sales Order Statistic"
             repeater(Control1140000)
             {
                 ShowCaption = false;
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
                 }
-                field("Sell-to Customer Name"; "Sell-to Customer Name")
+                field("Sell-to Customer Name"; Rec."Sell-to Customer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer Name.';
                 }
-                field("Bill-to Customer No."; "Bill-to Customer No.")
+                field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill-to Customer No.';
                     Visible = false;
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Code.';
                 }
-                field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Country/Region Code.';
                 }
-                field("Agent No."; "Agent No.")
+                field("Agent No."; Rec."Agent No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
                 }
-                field("Order Season"; "Order Season")
+                field("Order Season"; Rec."Order Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Season.';
                 }
-                field("Order Type (variable)"; "Order Type (variable)")
+                field("Order Type (variable)"; Rec."Order Type (variable)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type (variable).';
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                 }
-                field("Latest Shipment Date"; "Latest Shipment Date")
+                field("Latest Shipment Date"; Rec."Latest Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Latest Shipment Date.';
                 }
-                field("Cancel Reason Code"; "Cancel Reason Code")
+                field("Cancel Reason Code"; Rec."Cancel Reason Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cancel Reason Code.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("No. 2"; "No. 2")
+                field("No. 2"; Rec."No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. 2.';
                     Visible = false;
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field(Brand; Brand)
+                field(Brand; Rec.Brand)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
-                field("Amount (LCY)"; "Amount (LCY)")
+                field("Amount (LCY)"; Rec."Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount (LCY).';
                     BlankZero = true;
                 }
-                field("Quantity Outst. Order"; "Quantity Outst. Order")
+                field("Quantity Outst. Order"; Rec."Quantity Outst. Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Outst. Order.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
-                field("Amount (LCY) Outst. Order"; "Amount (LCY) Outst. Order")
+                field("Amount (LCY) Outst. Order"; Rec."Amount (LCY) Outst. Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount (LCY) Outst. Order.';
                     BlankZero = true;
                 }
-                field("Quantity Canceled Col"; "Quantity Canceled")
+                field("Quantity Canceled Col"; Rec."Quantity Canceled")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Canceled Col.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
-                field("Amount (LCY) Canceled"; "Amount (LCY) Canceled")
+                field("Amount (LCY) Canceled"; Rec."Amount (LCY) Canceled")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the canceled Amount (LCY).';
                     BlankZero = true;
                 }
-                field("Quantity Shipped Col"; "Quantity Shipped")
+                field("Quantity Shipped Col"; Rec."Quantity Shipped")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Shipped Col.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
-                field("Amount (LCY) Shipped"; "Amount (LCY) Shipped")
+                field("Amount (LCY) Shipped"; Rec."Amount (LCY) Shipped")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the shipped Amount (LCY).';
                     BlankZero = true;
                 }
-                field("Quantity Invoiced"; "Quantity Invoiced")
+                field("Quantity Invoiced"; Rec."Quantity Invoiced")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the quantity that is already invoiced.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
-                field("Amount (LCY) Invoiced"; "Amount (LCY) Invoiced")
+                field("Amount (LCY) Invoiced"; Rec."Amount (LCY) Invoiced")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the invoiced Amount (LCY).';
                     BlankZero = true;
                 }
-                field("Quantity in Whs. Shipment"; "Quantity in Whs. Shipment")
+                field("Quantity in Whs. Shipment"; Rec."Quantity in Whs. Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Warehouse Shipment.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
-                field("Amount (LCY)  in Whs. Shipm."; "Amount (LCY)  in Whs. Shipm.")
+                field("Amount (LCY)  in Whs. Shipm."; Rec."Amount (LCY)  in Whs. Shipm.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount (LCY) in Warehouse Shipment.';
@@ -366,8 +366,8 @@ page 5232541 "BET FN Sales Order Statistic"
                         SalesHeader_LT: Record "Sales Header";
                     begin
                         SalesHeader_LT.Reset();
-                        SalesHeader_LT.SetRange("Document Type", "Document Type");
-                        SalesHeader_LT.SetRange("No.", "Document No.");
+                        SalesHeader_LT.SetRange("Document Type", Rec."Document Type");
+                        SalesHeader_LT.SetRange("No.", Rec."Document No.");
                         Page.RunModal(Page::"Sales Order", SalesHeader_LT);
                     end;
                 }
@@ -387,13 +387,13 @@ page 5232541 "BET FN Sales Order Statistic"
                     begin
                         SalesLine_LT.Reset();
                         SalesLine_LT.SetCurrentKey("No.", "Variant Code", "Location Code", "Shipment Date", Type, "BET FN Latest Shipment Date");
-                        SalesLine_LT.SetRange("Document Type", "Document Type");
-                        SalesLine_LT.SetRange("Document No.", "Document No.");
-                        SalesLine_LT.SetRange("Sell-to Customer No.", "Sell-to Customer No.");
+                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
+                        SalesLine_LT.SetRange("Document No.", Rec."Document No.");
+                        SalesLine_LT.SetRange("Sell-to Customer No.", Rec."Sell-to Customer No.");
                         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                        SalesLine_LT.SetRange("No.", "No.");
-                        SalesLine_LT.SetRange("BET FN Colour", Colour);
-                        SalesLine_LT.SetRange("BET FN Size Run", "Size Run");
+                        SalesLine_LT.SetRange("No.", Rec."No.");
+                        SalesLine_LT.SetRange("BET FN Colour", Rec.Colour);
+                        SalesLine_LT.SetRange("BET FN Size Run", Rec."Size Run");
                         Page.RunModal(Page::"Sales Orders", SalesLine_LT);
                     end;
                 }

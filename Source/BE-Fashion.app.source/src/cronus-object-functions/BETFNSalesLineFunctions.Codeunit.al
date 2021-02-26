@@ -643,7 +643,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         // beterna SKe 11.09.2019
         // DIM of Location
         SalesLine_PT.CreateDim(
-              DimMgt_LC.TypeToTableID3(SalesLine_PT.Type), SalesLine_PT."No.",
+              DimMgt_LC.TypeToTableID3(SalesLine_PT.Type.AsInteger()), SalesLine_PT."No.",
               Database::Job, SalesLine_PT."Job No.",
               Database::"Responsibility Center", SalesLine_PT."Responsibility Center");
 

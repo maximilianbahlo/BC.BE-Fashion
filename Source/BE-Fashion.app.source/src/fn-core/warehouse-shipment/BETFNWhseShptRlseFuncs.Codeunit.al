@@ -1,10 +1,9 @@
 /// <summary>
-/// [cronus-object-functions]
-/// Modules: 
+/// [warehouse-shipment]
+/// Modules: [pmde] 
 /// </summary>
 codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
 {
-    // [pmde]    
 
     trigger OnRun()
     begin

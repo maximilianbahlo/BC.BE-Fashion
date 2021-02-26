@@ -19,35 +19,35 @@ page 5232717 "BET FN Picking Proposal"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit(xRec) then
+                        if Rec.AssistEdit(xRec) then
                             CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Pick. Prop. Template Code"; "Pick. Prop. Template Code")
+                field("Pick. Prop. Template Code"; Rec."Pick. Prop. Template Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picking Proposal Template Code.';
                 }
-                field("Max. Outst. Amount Filter"; "Max. Outst. Amount Filter")
+                field("Max. Outst. Amount Filter"; Rec."Max. Outst. Amount Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the filter for the maximum outstanding amount.';
                     BlankZero = true;
                     Editable = StatusOpenEditable_G;
                 }
-                field("Allocation sequence"; "Allocation sequence")
+                field("Allocation sequence"; Rec."Allocation sequence")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation sequence.';
@@ -59,12 +59,12 @@ page 5232717 "BET FN Picking Proposal"
                         CurrPage.Update();
                     end;
                 }
-                field("Whs. Shipments for User"; "Whs. Shipments for User")
+                field("Whs. Shipments for User"; Rec."Whs. Shipments for User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
@@ -87,23 +87,23 @@ page 5232717 "BET FN Picking Proposal"
             group(Information)
             {
                 Caption = 'Information';
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Created by User"; "Created by User")
+                field("Created by User"; Rec."Created by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';
                 }
-                field("Selected Filter"; "Selected Filter")
+                field("Selected Filter"; Rec."Selected Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Selected Filter.';
                     Editable = false;
                 }
-                field("Created From Batch"; "Created From Batch")
+                field("Created From Batch"; Rec."Created From Batch")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Document has been created from a batch process.';
@@ -204,7 +204,7 @@ page 5232717 "BET FN Picking Proposal"
                         NotFinishedDocsContinueQst: Label 'There exist not finished documents. Continue anyway?';
                     begin
                         PickingProposalHeader_LT.Reset();
-                        PickingProposalHeader_LT.SetFilter("No.", '<>%1', "No.");
+                        PickingProposalHeader_LT.SetFilter("No.", '<>%1', Rec."No.");
                         PickingProposalHeader_LT.SetFilter(Status, '<>%1', PickingProposalHeader_LT.Status::Finished);
                         if not PickingProposalHeader_LT.IsEmpty() then
                             if not Confirm(NotFinishedDocsContinueQst) then
@@ -213,8 +213,8 @@ page 5232717 "BET FN Picking Proposal"
                         Clear(PickingProposalPreselection_LR);
 
                         // beterna MTH 28.09.18...
-                        if "Pick. Prop. Template Code" <> '' then begin
-                            PickingProposalBatchSetup_LT.Get("Pick. Prop. Template Code");
+                        if Rec."Pick. Prop. Template Code" <> '' then begin
+                            PickingProposalBatchSetup_LT.Get(Rec."Pick. Prop. Template Code");
 
                             Clear(PickingProposalMgt_LC);
                             PickingProposalMgt_LC.SetPreselectionFilterFromTemplate(PickingProposalPresFilter_LT, PickingProposalBatchSetup_LT);
@@ -265,7 +265,7 @@ page 5232717 "BET FN Picking Proposal"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        "Allocation sequence" := "Allocation sequence"::"Order sorted by Priority and Order Date";
+        Rec."Allocation sequence" := Rec."Allocation sequence"::"Order sorted by Priority and Order Date";
     end;
 
     var
@@ -282,9 +282,9 @@ page 5232717 "BET FN Picking Proposal"
     [Scope('OnPrem')]
     procedure SetupForm()
     begin
-        StatusOpenEditable_G := Status = Status::Open;
+        StatusOpenEditable_G := Rec.Status = Rec.Status::Open;
 
-        if Status in [Status::Open, Status::"Preselection created"] then
+        if Rec.Status in [Rec.Status::Open, Rec.Status::"Preselection created"] then
             AllocationSequenceEditable_G := true
         else
             AllocationSequenceEditable_G := false;
@@ -293,13 +293,13 @@ page 5232717 "BET FN Picking Proposal"
     [Scope('OnPrem')]
     procedure SetVisibleSubform()
     begin
-        case "Allocation sequence" of
-            "Allocation sequence"::"Customer and Order sorted by Max Shipment Amount":
+        case Rec."Allocation sequence" of
+            Rec."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount":
                 begin
                     CustOrderVisible_G := true;
                     OrderVisible_G := false;
                 end;
-            "Allocation sequence"::"Order sorted by Priority and Order Date":
+            Rec."Allocation sequence"::"Order sorted by Priority and Order Date":
                 begin
                     CustOrderVisible_G := false;
                     OrderVisible_G := true;

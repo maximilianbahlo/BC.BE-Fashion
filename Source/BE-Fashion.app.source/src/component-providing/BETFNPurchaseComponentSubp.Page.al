@@ -16,191 +16,191 @@ page 5407831 "BET FN Purchase Component Subp"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
-                    Editable = "Manual Created";
+                    Editable = Rec."Manual Created";
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
-                    Editable = "Manual Created";
+                    Editable = Rec."Manual Created";
                     Visible = false;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
-                    Editable = "Manual Created";
+                    Editable = Rec."Manual Created";
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
-                    Editable = "Manual Created";
+                    Editable = Rec."Manual Created";
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
-                    Editable = "Manual Created";
+                    Editable = Rec."Manual Created";
                 }
-                field("Purchase Quantity"; "Purchase Quantity")
+                field("Purchase Quantity"; Rec."Purchase Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Quantity.';
                     Editable = false;
                 }
-                field("Purchase Outstanding Qty."; "Purchase Outstanding Qty.")
+                field("Purchase Outstanding Qty."; Rec."Purchase Outstanding Qty.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Outstanding Qty.';
                     Editable = false;
                 }
-                field("Component Quantity"; "Component Quantity")
+                field("Component Quantity"; Rec."Component Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Quantity.';
                 }
-                field("Unit of Measure Code"; "Unit of Measure Code")
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure Code.';
                     Editable = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity")
+                field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity.';
                     Editable = false;
                 }
-                field("Quantity Provided"; "Quantity Provided")
+                field("Quantity Provided"; Rec."Quantity Provided")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Provided.';
                     Editable = false;
                 }
-                field("Canceled Qty. to Provide"; "Canceled Qty. to Provide")
+                field("Canceled Qty. to Provide"; Rec."Canceled Qty. to Provide")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Canceled Qty. to Provide.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Consumed Quantity"; "Consumed Quantity")
+                field("Consumed Quantity"; Rec."Consumed Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Consumed Quantity.';
                     Editable = false;
                 }
-                field("Quantity Provided not Consumed"; "Quantity Provided not Consumed")
+                field("Quantity Provided not Consumed"; Rec."Quantity Provided not Consumed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity Provided not Consumed.';
                     Editable = false;
                 }
-                field("In Providing Document"; "In Providing Document")
+                field("In Providing Document"; Rec."In Providing Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the In Providing Document.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Component Location Code"; "Component Location Code")
+                field("Component Location Code"; Rec."Component Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Location Code.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Vendor Component Location Code"; "Vendor Component Location Code")
+                field("Vendor Component Location Code"; Rec."Vendor Component Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Component Location Code.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Unit Cost (LCY)"; "Unit Cost (LCY)")
+                field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost (LCY).';
                     Editable = false;
                 }
-                field("Unit Amount (LCY)"; "Unit Amount (LCY)")
+                field("Unit Amount (LCY)"; Rec."Unit Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Amount (LCY).';
                     Editable = false;
                 }
-                field("Unit Cost last Invoice (LCY)"; "Unit Cost last Invoice (LCY)")
+                field("Unit Cost last Invoice (LCY)"; Rec."Unit Cost last Invoice (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost last Invoice (LCY).';
                     Editable = false;
                 }
-                field("Unit Amount last Invoice (LCY)"; "Unit Amount last Invoice (LCY)")
+                field("Unit Amount last Invoice (LCY)"; Rec."Unit Amount last Invoice (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Amount last Invoice (LCY).';
                     Editable = false;
                 }
-                field("Providing Date"; "Providing Date")
+                field("Providing Date"; Rec."Providing Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Providing Date.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Manual changed"; "Manual changed")
+                field("Manual changed"; Rec."Manual changed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Manual changed.';
                 }
-                field("Manual Created"; "Manual Created")
+                field("Manual Created"; Rec."Manual Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Manual Created.';
                     Editable = false;
                 }
-                field("Production BOM No."; "Production BOM No.")
+                field("Production BOM No."; Rec."Production BOM No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Production BOM No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Production BOM Version Code"; "Production BOM Version Code")
+                field("Production BOM Version Code"; Rec."Production BOM Version Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Production BOM Version Code.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Production BOM Line No."; "Production BOM Line No.")
+                field("Production BOM Line No."; Rec."Production BOM Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Production BOM Line No.';
@@ -248,7 +248,7 @@ page 5407831 "BET FN Purchase Component Subp"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        "Manual Created" := true;
+        Rec."Manual Created" := true;
     end;
 }
 

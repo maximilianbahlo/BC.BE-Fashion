@@ -17,91 +17,91 @@ page 5138654 "BET FN Scenario"
             group(General)
             {
                 Caption = 'General';
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Date.';
                 }
-                field("Opening Stock"; "Opening Stock")
+                field("Opening Stock"; Rec."Opening Stock")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Opening Stock.';
                     DecimalPlaces = 0 : 0;
                 }
-                field("Real. Sal. Am. per Year"; "Real. Sal. Am. per Year")
+                field("Real. Sal. Am. per Year"; Rec."Real. Sal. Am. per Year")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Real. Sal. Am. per Year.';
                     DecimalPlaces = 0 : 0;
                 }
-                field(Deduction; Deduction)
+                field(Deduction; Rec.Deduction)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Deduction.';
                     DecimalPlaces = 0 : 0;
                 }
-                field(Discount; Discount)
+                field(Discount; Rec.Discount)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Discount.';
                     DecimalPlaces = 0 : 0;
                 }
-                field("Purchase Value Gross"; "Purchase Value Gross")
+                field("Purchase Value Gross"; Rec."Purchase Value Gross")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Value Gross.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
-                field("Closing Stock"; "Closing Stock")
+                field("Closing Stock"; Rec."Closing Stock")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Closing Stock.';
                     DecimalPlaces = 0 : 0;
                 }
-                field(Active; Active)
+                field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Active.';
                     Editable = false;
                 }
-                field("Closing Stock Rate"; "Closing Stock Rate")
+                field("Closing Stock Rate"; Rec."Closing Stock Rate")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Closing Stock Rate.';
                 }
-                field("Calculation (act.)"; "Calculation (act.)")
+                field("Calculation (act.)"; Rec."Calculation (act.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation (act.).';
                     Caption = 'Kalkulation (WE)';
                 }
-                field(Fluctuation; Fluctuation)
+                field(Fluctuation; Rec.Fluctuation)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fluctuation.';
                 }
-                field("Purch. Val. in Purch. Order %"; "Purch. Val. in Purch. Order %")
+                field("Purch. Val. in Purch. Order %"; Rec."Purch. Val. in Purch. Order %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purch. Val. in Purch. Order %.';
                 }
-                field("VAT %"; "VAT %")
+                field("VAT %"; Rec."VAT %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the VAT %.';
@@ -174,7 +174,7 @@ page 5138654 "BET FN Scenario"
     var
         ScenarioMgmt_LC: Codeunit "BET FN Scenario Mgt";
     begin
-        ScenarioMgmt_LC.CreateFashionStatisticEntries(Code);
+        ScenarioMgmt_LC.CreateFashionStatisticEntries(Rec.Code);
     end;
 
     [Scope('OnPrem')]
@@ -182,7 +182,7 @@ page 5138654 "BET FN Scenario"
     var
         ScenarioMgmt_LC: Codeunit "BET FN Scenario Mgt";
     begin
-        ScenarioMgmt_LC.CreatePurchaseStatisticEntries(Code);
+        ScenarioMgmt_LC.CreatePurchaseStatisticEntries(Rec.Code);
     end;
 
     [Scope('OnPrem')]
@@ -190,7 +190,7 @@ page 5138654 "BET FN Scenario"
     var
         ScenarioMgmt_LC: Codeunit "BET FN Scenario Mgt";
     begin
-        ScenarioMgmt_LC.CopyScenario(Code);
+        ScenarioMgmt_LC.CopyScenario(Rec.Code);
     end;
 
     local procedure Subform1OnActivate()

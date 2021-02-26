@@ -16,97 +16,97 @@ page 5079322 "BET FN Label Print Job Subpage"
         {
             repeater(Group)
             {
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the number of the item a label has to be printed.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the description of the item in the line.';
                     Visible = false;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the variant of the item on the line.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the colour of the item on the line.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the description of the colour in the line.';
                     Visible = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the size run of the item on the line.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the size of the item on the line.';
                 }
-                field("Print Size"; "Print Size")
+                field("Print Size"; Rec."Print Size")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the print description of the size that will be printed on the label.';
                 }
-                field(EAN; EAN)
+                field(EAN; Rec.EAN)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the EAN';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the code of the location where the items exists.';
                     Visible = false;
                 }
-                field("Zone Code"; "Zone Code")
+                field("Zone Code"; Rec."Zone Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the zone in which the item exists.';
                     Visible = false;
                 }
-                field("Bin Code"; "Bin Code")
+                field("Bin Code"; Rec."Bin Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the bin in which the item exists.';
                     Visible = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the number of labels that should be printed.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the price for one unit on the line that will be printed on the label.';
                 }
-                field("Label Price (LCY)"; "Label Price (LCY)")
+                field("Label Price (LCY)"; Rec."Label Price (LCY)")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the label price for one unit on the line that will be printed on the label.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the code for the currency of the sales price.';

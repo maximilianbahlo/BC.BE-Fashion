@@ -20,32 +20,32 @@ page 5138731 "BET FN Status Colours"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field(Picture; Picture)
+                field(Picture; Rec.Picture)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture.';
                 }
-                field("RGB Value"; "RGB Value")
+                field("RGB Value"; Rec."RGB Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value.';
                 }
-                field("RGB Value (Red)"; "RGB Value (Red)")
+                field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Red).';
                 }
-                field("RGB Value (Green)"; "RGB Value (Green)")
+                field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Green).';
                 }
-                field("RGB Value (Blue)"; "RGB Value (Blue)")
+                field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Blue).';

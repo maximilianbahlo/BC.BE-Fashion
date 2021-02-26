@@ -18,30 +18,30 @@ page 5407695 "BET FN MDE Package Stats Dtl"
             repeater(Control1117300001)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the item no..';
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the item 2 no..';
                     Visible = false;
                 }
-                field(Colour; Colour + '  ' + "Colour Description" + '  ' + "Size Run" + ' ' + Size)
+                field(Colour; Rec.Colour + '  ' + Rec."Colour Description" + '  ' + Rec."Size Run" + ' ' + Rec.Size)
                 {
                     ApplicationArea = All;
                     Caption = 'Colour';
                     ToolTip = 'Specifies the colour.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the item variant.';
                     Visible = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Caption = 'Quantity';
@@ -58,16 +58,16 @@ page 5407695 "BET FN MDE Package Stats Dtl"
 
     trigger OnAfterGetRecord()
     begin
-        CalcFields("Colour Description");
+        Rec.CalcFields("Colour Description");
     end;
 
     trigger OnFindRecord(Which: Text): Boolean
     var
         Found_L: Boolean;
     begin
-        PackageLine_GTT.Copy(Rec);
-        Found_L := PackageLine_GTT.Find(Which);
-        Rec := PackageLine_GTT;
+        TempPackageLine_GTT.Copy(Rec);
+        Found_L := TempPackageLine_GTT.Find(Which);
+        Rec := TempPackageLine_GTT;
         exit(Found_L);
     end;
 
@@ -75,15 +75,15 @@ page 5407695 "BET FN MDE Package Stats Dtl"
     var
         ResultSteps_L: Integer;
     begin
-        PackageLine_GTT.Copy(Rec);
-        ResultSteps_L := PackageLine_GTT.Next(Steps);
-        Rec := PackageLine_GTT;
+        TempPackageLine_GTT.Copy(Rec);
+        ResultSteps_L := TempPackageLine_GTT.Next(Steps);
+        Rec := TempPackageLine_GTT;
         exit(ResultSteps_L);
     end;
 
     var
         PackageHeader_GT: Record "BET FN Package Header";
-        PackageLine_GTT: Record "BET FN Package Line" temporary;
+        TempPackageLine_GTT: Record "BET FN Package Line" temporary;
 
 
     procedure SetPackageHeader(PackageHeader_PT: Record "BET FN Package Header")
@@ -101,18 +101,18 @@ page 5407695 "BET FN MDE Package Stats Dtl"
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
         if PackageLine_LT.Find('-') then begin
             repeat
-                PackageLine_GTT.Reset();
-                PackageLine_GTT.SetRange("Document No.", PackageLine_LT."Document No.");
-                PackageLine_GTT.SetRange("EAN-Code", PackageLine_LT."EAN-Code");
-                if not PackageLine_GTT.FindFirst then begin
-                    PackageLine_GTT.Init();
-                    PackageLine_GTT.TransferFields(PackageLine_LT);
-                    PackageLine_GTT.Quantity := 0;
-                    PackageLine_GTT.Insert();
+                TempPackageLine_GTT.Reset();
+                TempPackageLine_GTT.SetRange("Document No.", PackageLine_LT."Document No.");
+                TempPackageLine_GTT.SetRange("EAN-Code", PackageLine_LT."EAN-Code");
+                if not TempPackageLine_GTT.FindFirst() then begin
+                    TempPackageLine_GTT.Init();
+                    TempPackageLine_GTT.TransferFields(PackageLine_LT);
+                    TempPackageLine_GTT.Quantity := 0;
+                    TempPackageLine_GTT.Insert();
                 end;
 
-                PackageLine_GTT.Quantity := PackageLine_GTT.Quantity + PackageLine_LT.Quantity;
-                PackageLine_GTT.Modify();
+                TempPackageLine_GTT.Quantity := TempPackageLine_GTT.Quantity + PackageLine_LT.Quantity;
+                TempPackageLine_GTT.Modify();
             until PackageLine_LT.Next() = 0;
         end;
     end;

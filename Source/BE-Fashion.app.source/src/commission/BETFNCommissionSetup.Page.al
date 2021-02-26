@@ -19,12 +19,12 @@ page 5232636 "BET FN Commission Setup"
             group(Numbering)
             {
                 Caption = 'Numbering';
-                field("Commission Nos."; "Commission Nos.")
+                field("Commission Nos."; Rec."Commission Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Commission No. Series.';
                 }
-                field("Account Document Nos."; "Account Document Nos.")
+                field("Account Document Nos."; Rec."Account Document Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Account Document No. Series.';
@@ -39,7 +39,7 @@ page 5232636 "BET FN Commission Setup"
 
     trigger OnOpenPage()
     begin
-        if not Get() then Insert();
+        if not Rec.Get() then Rec.Insert();
     end;
 }
 

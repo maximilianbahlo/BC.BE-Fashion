@@ -1,12 +1,14 @@
 /// <summary>
-/// [availability]
-/// Modules: 
+/// 
+/// 
+/// Modules: [availability]
 /// </summary>
 page 5232537 "BET FN Availability List"
 {
     // BEDAV LT 20.04.15 Änderung PageType von Worksheet auf Liste wegen Filterung
     // BEDAV LT 20.04.15 Lagerort, Artikelnr.2
 
+    ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'Availability List';
     PageType = List;
@@ -21,13 +23,13 @@ page 5232537 "BET FN Availability List"
             group(General)
             {
                 Caption = 'General';
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                     Editable = false;
                 }
-                field("Creation Time"; "Creation Time")
+                field("Creation Time"; Rec."Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Time.';
@@ -60,13 +62,13 @@ page 5232537 "BET FN Availability List"
             {
                 Editable = false;
                 ShowCaption = false;
-                field(Location; Location)
+                field(Location; Rec.Location)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location.';
                     Editable = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
@@ -74,27 +76,27 @@ page 5232537 "BET FN Availability List"
                     Style = Attention;
                     StyleExpr = "Item No.Attention";
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Style = Attention;
                     StyleExpr = DescriptionAttention;
                 }
-                field("Main Waregroup"; "Main Waregroup")
+                field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                     Style = Attention;
                     StyleExpr = "Main WaregroupAttention";
                 }
-                field("Main Waregroup Description"; "Main Waregroup Description")
+                field("Main Waregroup Description"; Rec."Main Waregroup Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup Description.';
@@ -104,14 +106,14 @@ page 5232537 "BET FN Availability List"
                     Style = Attention;
                     StyleExpr = MainWaregroupDescriptionAttent;
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                     Style = Attention;
                     StyleExpr = "Item Category CodeAttention";
                 }
-                field("Item Category Description"; "Item Category Description")
+                field("Item Category Description"; Rec."Item Category Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Description.';
@@ -120,14 +122,14 @@ page 5232537 "BET FN Availability List"
                     Style = Attention;
                     StyleExpr = ItemCategoryDescriptionAttenti;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Style = Attention;
                     StyleExpr = ColourAttention;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
@@ -135,7 +137,7 @@ page 5232537 "BET FN Availability List"
                     Style = Attention;
                     StyleExpr = "Description 2Attention";
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
@@ -143,7 +145,7 @@ page 5232537 "BET FN Availability List"
                     Style = Attention;
                     StyleExpr = "Size RunAttention";
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
@@ -151,7 +153,7 @@ page 5232537 "BET FN Availability List"
                     StyleExpr = "Unit PriceAttention";
                     Visible = false;
                 }
-                field("Suggested retail price"; "Suggested retail price")
+                field("Suggested retail price"; Rec."Suggested retail price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Suggested retail price.';
@@ -160,7 +162,7 @@ page 5232537 "BET FN Availability List"
                     StyleExpr = SuggestedretailpriceAttention;
                     Visible = false;
                 }
-                field(Date; Date)
+                field(Date; Rec.Date)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Date.';
@@ -168,7 +170,7 @@ page 5232537 "BET FN Availability List"
                     Style = Attention;
                     StyleExpr = DateAttention;
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
@@ -177,7 +179,7 @@ page 5232537 "BET FN Availability List"
                     StyleExpr = "Start DateAttention";
                     Visible = false;
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Date.';
@@ -194,7 +196,7 @@ page 5232537 "BET FN Availability List"
                     Style = Attention;
                     StyleExpr = CWAttention;
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';
@@ -202,7 +204,7 @@ page 5232537 "BET FN Availability List"
                     Style = Attention;
                     StyleExpr = TextAttention;
                 }
-                field("Total Quantity"; "Total Quantity")
+                field("Total Quantity"; Rec."Total Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Quantity.';
@@ -211,7 +213,7 @@ page 5232537 "BET FN Availability List"
                     Style = Attention;
                     StyleExpr = "Total QuantityAttention";
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -219,7 +221,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 1Emphasize";
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -227,7 +229,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 2Emphasize";
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -235,7 +237,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 3Emphasize";
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -243,7 +245,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 4Emphasize";
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -251,7 +253,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 5Emphasize";
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -259,7 +261,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 6Emphasize";
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -267,7 +269,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 7Emphasize";
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -275,7 +277,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 8Emphasize";
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -283,7 +285,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 9Emphasize";
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -291,7 +293,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 10Emphasize";
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -299,7 +301,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 11Emphasize";
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -307,7 +309,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 12Emphasize";
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -315,7 +317,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 13Emphasize";
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -323,7 +325,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 14Emphasize";
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -331,7 +333,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 15Emphasize";
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -339,7 +341,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 16Emphasize";
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -347,7 +349,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 17Emphasize";
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -355,7 +357,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 18Emphasize";
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -363,7 +365,7 @@ page 5232537 "BET FN Availability List"
                     Style = Strong;
                     StyleExpr = "Field 19Emphasize";
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -453,27 +455,27 @@ page 5232537 "BET FN Availability List"
         EndDateOnFormat();
         CWTextGOnFormat();
         TextOnFormat();
-        TotalQuantityOnFormat(Format("Total Quantity"));
-        Field1OnFormat(Format("Field 1"));
-        Field2OnFormat(Format("Field 2"));
-        Field3OnFormat(Format("Field 3"));
-        Field4OnFormat(Format("Field 4"));
-        Field5OnFormat(Format("Field 5"));
-        Field6OnFormat(Format("Field 6"));
-        Field7OnFormat(Format("Field 7"));
-        Field8OnFormat(Format("Field 8"));
-        Field9OnFormat(Format("Field 9"));
-        Field10OnFormat(Format("Field 10"));
-        Field11OnFormat(Format("Field 11"));
-        Field12OnFormat(Format("Field 12"));
-        Field13OnFormat(Format("Field 13"));
-        Field14OnFormat(Format("Field 14"));
-        Field15OnFormat(Format("Field 15"));
-        Field16OnFormat(Format("Field 16"));
-        Field17OnFormat(Format("Field 17"));
-        Field18OnFormat(Format("Field 18"));
-        Field19OnFormat(Format("Field 19"));
-        Field20OnFormat(Format("Field 20"));
+        TotalQuantityOnFormat(Format(Rec."Total Quantity"));
+        Field1OnFormat(Format(Rec."Field 1"));
+        Field2OnFormat(Format(Rec."Field 2"));
+        Field3OnFormat(Format(Rec."Field 3"));
+        Field4OnFormat(Format(Rec."Field 4"));
+        Field5OnFormat(Format(Rec."Field 5"));
+        Field6OnFormat(Format(Rec."Field 6"));
+        Field7OnFormat(Format(Rec."Field 7"));
+        Field8OnFormat(Format(Rec."Field 8"));
+        Field9OnFormat(Format(Rec."Field 9"));
+        Field10OnFormat(Format(Rec."Field 10"));
+        Field11OnFormat(Format(Rec."Field 11"));
+        Field12OnFormat(Format(Rec."Field 12"));
+        Field13OnFormat(Format(Rec."Field 13"));
+        Field14OnFormat(Format(Rec."Field 14"));
+        Field15OnFormat(Format(Rec."Field 15"));
+        Field16OnFormat(Format(Rec."Field 16"));
+        Field17OnFormat(Format(Rec."Field 17"));
+        Field18OnFormat(Format(Rec."Field 18"));
+        Field19OnFormat(Format(Rec."Field 19"));
+        Field20OnFormat(Format(Rec."Field 20"));
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -622,24 +624,24 @@ page 5232537 "BET FN Availability List"
     var
         CurrWeekLbl: Label 'CW %1', Comment = '%1';
     begin
-        if Date = 0D then
+        if Rec.Date = 0D then
             CWText_G := ''
         else
-            CWText_G := StrSubstNo(CurrWeekLbl, Date2DWY(Date, 2));
+            CWText_G := StrSubstNo(CurrWeekLbl, Date2DWY(Rec.Date, 2));
     end;
 
     procedure SetupMatrixForm()
     begin
-        FilterGroup(2);
+        Rec.FilterGroup(2);
         if not ShowSizes_G then
-            SetFilter("Line Type", '<>%1', "Line Type"::Size)
+            Rec.SetFilter("Line Type", '<>%1', Rec."Line Type"::Size)
         else
-            SetRange("Line Type");
+            Rec.SetRange("Line Type");
         if ShowOnlyNegatives_G then
-            SetRange(Negative, true)
+            Rec.SetRange(Negative, true)
         else
-            SetRange(Negative);
-        FilterGroup(0);
+            Rec.SetRange(Negative);
+        Rec.FilterGroup(0);
     end;
 
     procedure IsBold(AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"): Boolean
@@ -654,8 +656,8 @@ page 5232537 "BET FN Availability List"
         xRec := Rec;
         AvailabilityMatrixLine_LT.Reset();
         AvailabilityMatrixLine_LT.SetCurrentKey("Item No.");
-        AvailabilityMatrixLine_LT.SetRange("Item No.", "Item No.");
-        AvailabilityMatrixLine_LT.SetRange("Size Run", "Size Run");
+        AvailabilityMatrixLine_LT.SetRange("Item No.", Rec."Item No.");
+        AvailabilityMatrixLine_LT.SetRange("Size Run", Rec."Size Run");
         AvailabilityMatrixLine_LT.SetRange("Line Type", AvailabilityMatrixLine_LT."Line Type"::Size);
         if AvailabilityMatrixLine_LT.FindFirst() then
             UpdateSizeCaptions(SizeCaptions_G, AvailabilityMatrixLine_LT);
@@ -675,7 +677,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure ItemNoC1140000OnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             "Item No.Attention" := true
         else
             "Item No.Attention" := false;
@@ -683,7 +685,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure DescriptionC1140015OnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             DescriptionAttention := true
         else
             DescriptionAttention := false;
@@ -691,7 +693,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure MainWaregroupOnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             "Main WaregroupAttention" := true
         else
             "Main WaregroupAttention" := false;
@@ -699,7 +701,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure MainWaregroupDescriptionOnForm()
     begin
-        if Negative then
+        if Rec.Negative then
             MainWaregroupDescriptionAttent := true
         else
             MainWaregroupDescriptionAttent := false;
@@ -707,7 +709,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure ItemCategoryCodeOnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             "Item Category CodeAttention" := true
         else
             "Item Category CodeAttention" := false;
@@ -715,7 +717,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure ItemCategoryDescriptionOnForma()
     begin
-        if Negative then
+        if Rec.Negative then
             ItemCategoryDescriptionAttenti := true
         else
             ItemCategoryDescriptionAttenti := false;
@@ -723,7 +725,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure ColourC1140004OnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             ColourAttention := true
         else
             ColourAttention := false;
@@ -731,7 +733,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure Description2C1140017OnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             "Description 2Attention" := true
         else
             "Description 2Attention" := false;
@@ -739,7 +741,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure SizeRunC1140002OnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             "Size RunAttention" := true
         else
             "Size RunAttention" := false;
@@ -747,7 +749,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure UnitPriceOnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             "Unit PriceAttention" := true
         else
             "Unit PriceAttention" := false;
@@ -755,7 +757,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure SuggestedretailpriceOnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             SuggestedretailpriceAttention := true
         else
             SuggestedretailpriceAttention := false;
@@ -763,7 +765,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure DateOnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             DateAttention := true
         else
             DateAttention := false;
@@ -771,7 +773,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure StartDateOnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             "Start DateAttention" := true
         else
             "Start DateAttention" := false;
@@ -779,7 +781,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure EndDateOnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             "End DateAttention" := true
         else
             "End DateAttention" := false;
@@ -787,7 +789,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure CWTextGOnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             CWAttention := true
         else
             CWAttention := false;
@@ -795,7 +797,7 @@ page 5232537 "BET FN Availability List"
 
     local procedure TextOnFormat()
     begin
-        if Negative then
+        if Rec.Negative then
             TextAttention := true
         else
             TextAttention := false;
@@ -803,12 +805,12 @@ page 5232537 "BET FN Availability List"
 
     local procedure TotalQuantityOnFormat(Text: Text[1024])
     begin
-        if Negative then
+        if Rec.Negative then
             "Total QuantityAttention" := true
         else
             "Total QuantityAttention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -816,12 +818,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 1Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 1Attention" := true
         else
             "Field 1Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -829,12 +831,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 2Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 2Attention" := true
         else
             "Field 2Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -842,12 +844,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 3Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 3Attention" := true
         else
             "Field 3Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -855,12 +857,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 4Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 4Attention" := true
         else
             "Field 4Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -868,12 +870,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 5Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 5Attention" := true
         else
             "Field 5Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -881,12 +883,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 6Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 6Attention" := true
         else
             "Field 6Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -894,12 +896,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 7Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 7Attention" := true
         else
             "Field 7Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -907,12 +909,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 8Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 8Attention" := true
         else
             "Field 8Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -920,12 +922,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 9Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 9Attention" := true
         else
             "Field 9Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -933,12 +935,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 10Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 10Attention" := true
         else
             "Field 10Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -946,12 +948,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 11Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 11Attention" := true
         else
             "Field 11Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -959,12 +961,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 12Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 12Attention" := true
         else
             "Field 12Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -972,12 +974,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 13Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 13Attention" := true
         else
             "Field 13Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -985,12 +987,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 14Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 14Attention" := true
         else
             "Field 14Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -998,12 +1000,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 15Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 15Attention" := true
         else
             "Field 15Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -1011,12 +1013,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 16Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 16Attention" := true
         else
             "Field 16Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -1024,12 +1026,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 17Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 17Attention" := true
         else
             "Field 17Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -1037,12 +1039,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 18Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 18Attention" := true
         else
             "Field 18Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -1050,12 +1052,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 19Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 19Attention" := true
         else
             "Field 19Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -1063,12 +1065,12 @@ page 5232537 "BET FN Availability List"
     begin
         "Field 20Emphasize" := IsBold(Rec);
 
-        if Negative then
+        if Rec.Negative then
             "Field 20Attention" := true
         else
             "Field 20Attention" := false;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 }

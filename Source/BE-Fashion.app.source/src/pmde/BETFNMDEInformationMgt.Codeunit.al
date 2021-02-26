@@ -12,31 +12,29 @@ codeunit 5407680 "BET FN MDE Information Mgt"
 
     procedure GetMDEScanTitle(): Text[20]
     var
-        Text001_L: Label 'Input/Scanfield';
+        InputScanfieldLbl: Label 'Input/Scanfield';
     begin
-        exit(Text001_L);
+        exit(InputScanfieldLbl);
     end;
 
 
     procedure GetEANCaption(): Text
     var
-        Text001_L: Label 'EAN';
+        EANLbl: Label 'EAN';
     begin
-        exit(Text001_L);
+        exit(EANLbl);
     end;
 
 
     procedure GetPickingCarriageCaption(): Text
     var
-        Text001_L: Label 'Picking Carriage';
+        PickingCarriageLbl: Label 'Picking Carriage';
     begin
-        exit(Text001_L);
+        exit(PickingCarriageLbl);
     end;
 
 
     procedure LookUpLogisticDocument(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; InputBarcode_P: Text; Type_P: Option WarehouseShipment,WarehouseActivity): Boolean
-    var
-        Text001_L: Label 'Current Location is %1. Whse. Shipment %2 assigned to Location %3.';
     begin
         Clear(WarehouseActivityHeader_PT);
         Clear(WarehouseShipmentHeader_PT);
@@ -52,7 +50,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
 
     local procedure LookUpWarehouseActivity(InputBarcode_P: Text; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
-        WarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
         DiffPickDocuments_L: Integer;
@@ -69,24 +67,24 @@ codeunit 5407680 "BET FN MDE Information Mgt"
             WarehouseActivityHeader_PT.SetRange(Type, WarehouseActivityHeader_PT.Type::Pick);
 
             //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören
-            WarehouseActivityHeader_LTT.Reset();
-            WarehouseActivityHeader_LTT.DeleteAll();
+            TempWarehouseActivityHeader_LTT.Reset();
+            TempWarehouseActivityHeader_LTT.DeleteAll();
             Clear(DocsCounter_L);
             Clear(EnoughDocs_L);
-            WarehouseActivityHeader_LTT.SetCurrentKey("BET FN MDE Sorting Sequence");
+            TempWarehouseActivityHeader_LTT.SetCurrentKey("BET FN MDE Sorting Sequence");
 
             //1. mir zugwiesen
             WarehouseActivityHeader_PT.SetRange("Assigned User ID", UserId);
-            MDEGeneralMgt_LC.CollectWhseActivityHeaders(WarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
+            MDEGeneralMgt_LC.CollectWhseActivityHeaders(TempWarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
             //2. Leer
             WarehouseActivityHeader_PT.SetRange("Assigned User ID", '');
-            MDEGeneralMgt_LC.CollectWhseActivityHeaders(WarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
+            MDEGeneralMgt_LC.CollectWhseActivityHeaders(TempWarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
 
-            if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader_LTT) = Action::LookupOK) then begin
+            if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", TempWarehouseActivityHeader_LTT) = Action::LookupOK) then begin
                 Clear(WarehouseActivityHeader_PT);
                 exit(false);
             end;
-            WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_LTT.Type, WarehouseActivityHeader_LTT."No.");
+            WarehouseActivityHeader_PT.Get(TempWarehouseActivityHeader_LTT.Type, TempWarehouseActivityHeader_LTT."No.");
             if WarehouseActivityHeader_PT."BET FN Whse Document No" <> '' then
                 WarehouseShipmentHeader_PT.Get(WarehouseActivityHeader_PT."BET FN Whse Document No");
         end;
@@ -94,7 +92,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
 
     local procedure LookUpWarehouseShipment(InputBarcode_P: Text; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
-        WarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
     begin
         if InputBarcode_P <> '' then begin
             if not WarehouseShipmentHeader_PT.Get(InputBarcode_P) then
@@ -118,46 +116,46 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     local procedure CheckAndChooseWhseActivityHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        WarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
     begin
         //Existiert nur ein Warehouse Activity, wenn nicht Auswählen lassen
         WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
         WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
         WarehouseActivityLine_LT.SetRange("Whse. Document No.", WarehouseShipmentHeader_PT."No.");
-        if not WarehouseActivityLine_LT.FindFirst then
+        if not WarehouseActivityLine_LT.FindFirst() then
             exit;
 
         WarehouseActivityLine_LT.SetFilter("No.", '<>%1', WarehouseActivityLine_LT."No.");
         if WarehouseActivityLine_LT.IsEmpty() then begin
             WarehouseActivityLine_LT.SetRange("No.");
-            WarehouseActivityLine_LT.FindFirst;
+            WarehouseActivityLine_LT.FindFirst();
             WarehouseActivityHeader_PT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.");
             exit; // OK, nur ein Komm Beleg
         end;
 
 
-        WarehouseActivityHeader_LTT.Reset();
-        WarehouseActivityHeader_LTT.DeleteAll();
+        TempWarehouseActivityHeader_LTT.Reset();
+        TempWarehouseActivityHeader_LTT.DeleteAll();
 
         WarehouseActivityLine_LT.SetRange("Whse. Document No.", WarehouseShipmentHeader_PT."No.");
         WarehouseActivityLine_LT.FindSet();
         repeat
-            if not WarehouseActivityHeader_LTT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.") then begin
-                WarehouseActivityHeader_LTT.Init();
-                WarehouseActivityHeader_LTT.Type := WarehouseActivityLine_LT."Activity Type";
-                WarehouseActivityHeader_LTT."No." := WarehouseActivityLine_LT."No.";
-                WarehouseActivityHeader_LTT.Insert();
+            if not TempWarehouseActivityHeader_LTT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.") then begin
+                TempWarehouseActivityHeader_LTT.Init();
+                TempWarehouseActivityHeader_LTT.Type := WarehouseActivityLine_LT."Activity Type";
+                TempWarehouseActivityHeader_LTT."No." := WarehouseActivityLine_LT."No.";
+                TempWarehouseActivityHeader_LTT.Insert();
             end;
         until WarehouseActivityLine_LT.Next() = 0;
 
 
-        if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader_LTT) = Action::LookupOK) then begin
+        if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", TempWarehouseActivityHeader_LTT) = Action::LookupOK) then begin
             Clear(WarehouseActivityHeader_PT);
             exit(false);
         end;
 
-        WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_LTT.Type, WarehouseActivityHeader_LTT."No.");
+        WarehouseActivityHeader_PT.Get(TempWarehouseActivityHeader_LTT.Type, TempWarehouseActivityHeader_LTT."No.");
         exit(true);
     end;
 
@@ -184,7 +182,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
             GetQtyFromRegWhseActLine_LQ.SetRange(Whse_Activity_No, WarehouseActivityHeader_PT."No.");
             GetQtyFromRegWhseActLine_LQ.SetRange(Type, WarehouseActivityHeader_PT.Type);
             if GetQtyFromRegWhseActLine_LQ.Open() then
-                GetQtyFromRegWhseActLine_LQ.Read;
+                GetQtyFromRegWhseActLine_LQ.Read();
 
 
             Quantity_P := WarehouseActivityLine_LT."Qty. Outstanding" + GetQtyFromRegWhseActLine_LQ.Sum_Quantity;
@@ -208,12 +206,12 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     procedure ShowCalcValueLines(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        WarehouseActivityLine_LTT: Record "Warehouse Activity Line" temporary;
+        TempWarehouseActivityLine_LTT: Record "Warehouse Activity Line" temporary;
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
     begin
         //die berechneten Werte aus CalcValues auf POS Ebene anzeigen
-        WarehouseActivityLine_LTT.Reset();
-        WarehouseActivityLine_LTT.DeleteAll();
+        TempWarehouseActivityLine_LTT.Reset();
+        TempWarehouseActivityLine_LTT.DeleteAll();
 
         if WarehouseActivityHeader_PT."No." <> '' then begin
             WarehouseActivityLine_LT.Reset();
@@ -222,14 +220,14 @@ codeunit 5407680 "BET FN MDE Information Mgt"
             WarehouseActivityLine_LT.SetRange("Action Type", WarehouseActivityLine_LT."Action Type"::Take);
             WarehouseActivityLine_LT.FindSet();
             repeat
-                if not WarehouseActivityLine_LTT.Get(WarehouseActivityLine_LTT."Activity Type"::Pick, WarehouseActivityLine_LT."Whse. Document No.", WarehouseActivityLine_LT."Whse. Document Line No.") then begin
-                    WarehouseActivityLine_LTT.Init();
-                    WarehouseActivityLine_LTT.TransferFields(WarehouseActivityLine_LT);
-                    WarehouseActivityLine_LTT."Activity Type" := WarehouseActivityLine_LTT."Activity Type"::Pick;
-                    WarehouseActivityLine_LTT."No." := WarehouseActivityLine_LT."Whse. Document No.";
-                    WarehouseActivityLine_LTT."Line No." := WarehouseActivityLine_LT."Whse. Document Line No.";
-                    WarehouseActivityLine_LTT.Insert();
-                    UpdateValues(WarehouseActivityLine_LTT);
+                if not TempWarehouseActivityLine_LTT.Get(TempWarehouseActivityLine_LTT."Activity Type"::Pick, WarehouseActivityLine_LT."Whse. Document No.", WarehouseActivityLine_LT."Whse. Document Line No.") then begin
+                    TempWarehouseActivityLine_LTT.Init();
+                    TempWarehouseActivityLine_LTT.TransferFields(WarehouseActivityLine_LT);
+                    TempWarehouseActivityLine_LTT."Activity Type" := TempWarehouseActivityLine_LTT."Activity Type"::Pick;
+                    TempWarehouseActivityLine_LTT."No." := WarehouseActivityLine_LT."Whse. Document No.";
+                    TempWarehouseActivityLine_LTT."Line No." := WarehouseActivityLine_LT."Whse. Document Line No.";
+                    TempWarehouseActivityLine_LTT.Insert();
+                    UpdateValues(TempWarehouseActivityLine_LTT);
                 end;
             until WarehouseActivityLine_LT.Next() = 0;
         end else
@@ -238,19 +236,19 @@ codeunit 5407680 "BET FN MDE Information Mgt"
                 WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
                 WarehouseShipmentLine_LT.FindSet();
                 repeat
-                    if not WarehouseActivityLine_LTT.Get(WarehouseActivityLine_LTT."Activity Type"::Pick, WarehouseActivityLine_LT."Whse. Document No.", WarehouseActivityLine_LT."Whse. Document Line No.") then begin
-                        WarehouseActivityLine_LTT.Init();
-                        WarehouseActivityLine_LTT."Activity Type" := WarehouseActivityLine_LTT."Activity Type"::Pick;
-                        WarehouseActivityLine_LTT."No." := WarehouseShipmentLine_LT."No.";
-                        WarehouseActivityLine_LTT."Line No." := WarehouseShipmentLine_LT."Line No.";
-                        WarehouseActivityLine_LTT.Insert();
-                        UpdateValues(WarehouseActivityLine_LTT);
+                    if not TempWarehouseActivityLine_LTT.Get(TempWarehouseActivityLine_LTT."Activity Type"::Pick, WarehouseActivityLine_LT."Whse. Document No.", WarehouseActivityLine_LT."Whse. Document Line No.") then begin
+                        TempWarehouseActivityLine_LTT.Init();
+                        TempWarehouseActivityLine_LTT."Activity Type" := TempWarehouseActivityLine_LTT."Activity Type"::Pick;
+                        TempWarehouseActivityLine_LTT."No." := WarehouseShipmentLine_LT."No.";
+                        TempWarehouseActivityLine_LTT."Line No." := WarehouseShipmentLine_LT."Line No.";
+                        TempWarehouseActivityLine_LTT.Insert();
+                        UpdateValues(TempWarehouseActivityLine_LTT);
                     end;
                 until WarehouseShipmentHeader_PT.Next() = 0;
             end;
 
-        WarehouseActivityLine_LTT.Reset();
-        Page.RunModal(Page::"BET FN MDE Whse Activitiy Lns", WarehouseActivityLine_LTT);
+        TempWarehouseActivityLine_LTT.Reset();
+        Page.RunModal(Page::"BET FN MDE Whse Activitiy Lns", TempWarehouseActivityLine_LTT);
     end;
 
     local procedure UpdateValues(var WarehouseActivityLine_PTT: Record "Warehouse Activity Line" temporary)

@@ -844,16 +844,19 @@ report 5079397 "BET FN Transfer Order Fashion"
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
+                        ToolTip = 'Specifies the number of copies.';
                     }
                     field("Show Internal Information"; ShowInternalInfo)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Internal Information';
+                        ToolTip = 'Specifies whether to show internal information.';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -868,6 +871,7 @@ report 5079397 "BET FN Transfer Order Fashion"
                         ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Editable = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to print all sizes.';
 
                         trigger OnValidate()
                         begin
@@ -882,6 +886,7 @@ report 5079397 "BET FN Transfer Order Fashion"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to compress sizes.';
 
                         trigger OnValidate()
                         begin
@@ -896,11 +901,13 @@ report 5079397 "BET FN Transfer Order Fashion"
                         ApplicationArea = All;
                         Caption = 'Print Quantity Type';
                         OptionCaption = 'Quantity,Qty. to Ship,Qty. to Receive,Quantity Shipped,Quantity Received';
+                        ToolTip = 'Specifies the Print Quantity Type.';
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Specifies whether to print the item picture.';
                     }
                 }
             }

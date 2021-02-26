@@ -2303,11 +2303,13 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
+                        ToolTip = 'Specifies the number of copies.';
                     }
                     field("Show Internal Information"; ShowInternalInfo)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Internal Information';
+                        ToolTip = 'Specifies whether to show internal information.';
 
                         trigger OnValidate()
                         begin
@@ -2319,6 +2321,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Archive Document';
+                        ToolTip = 'Specifies whether to archive the document.';
 
                         trigger OnValidate()
                         begin
@@ -2331,6 +2334,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                         ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
+                        ToolTip = 'Specifies whether to log interaction.';
 
                         trigger OnValidate()
                         begin
@@ -2342,12 +2346,14 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Show Assembly Components';
+                        ToolTip = 'Specifies whether to show assembly components.';
                     }
                     field("Print Matrix"; PrintMatrix_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
                         Enabled = NOT ShowInternalInfo;
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -2362,6 +2368,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                         ApplicationArea = All;
                         Caption = 'Print All Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to print all sizes.';
 
                         trigger OnValidate()
                         begin
@@ -2376,6 +2383,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to compress sizes.';
 
                         trigger OnValidate()
                         begin
@@ -2389,27 +2397,32 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Reference Size';
+                        ToolTip = 'Specifies whether to print reference size.';
                     }
                     field("Print Item Picture"; PrintItemPicture_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Specifies whether to print the item picture.';
                     }
                     field("Print Cancelled"; PrintCancelledPos_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Cancelled Items';
+                        ToolTip = 'Specifies whether to print cancelled items.';
                     }
                     field("Print Epost Layout"; UseEpostLayout_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
+                        ToolTip = 'Specifies whether to print Epost layout.';
                     }
                     field("Print Company Logo"; PrintCompanyLogo_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Company Logo';
                         Visible = ShowPrintCompanyLogo_G;
+                        ToolTip = 'Specifies whether to print the company logo.';
                     }
                 }
             }

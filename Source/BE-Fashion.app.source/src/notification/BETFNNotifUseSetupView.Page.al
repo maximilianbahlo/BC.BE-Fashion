@@ -16,47 +16,47 @@ page 5407547 "BET FN Notif Use Setup View"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Type of Use"; "Type of Use")
+                field("Type of Use"; Rec."Type of Use")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type of Use.';
                 }
-                field("Notification Template Code"; "Notification Template Code")
+                field("Notification Template Code"; Rec."Notification Template Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Notification Template Code.';
                 }
-                field("Notification Template Desc."; "Notification Template Desc.")
+                field("Notification Template Desc."; Rec."Notification Template Desc.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Notification Template Description.';
                 }
-                field(Active; Active)
+                field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the notification is active.';
                 }
-                field("Typ of Sending"; "Typ of Sending")
+                field("Typ of Sending"; Rec."Typ of Sending")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Typ of Sending.';
                 }
-                field("No. of Receipents"; "No. of Receipents")
+                field("No. of Receipents"; Rec."No. of Receipents")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Receipents.';
                 }
-                field("Page No. to Show Rec in NAV"; "Page No. to Show Rec in NAV")
+                field("Page No. to Show Rec in NAV"; Rec."Page No. to Show Rec in NAV")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Page No. to Show Rec in NAV.';
                 }
-                field("Sender User ID"; "Sender User ID")
+                field("Sender User ID"; Rec."Sender User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender User ID.';

@@ -1,30 +1,10 @@
 /// <summary>
-/// [fn-core]
+/// Diese Codeunit ersetzt Codeunit 5760 "Whse.-Post Receipt" aus Cronus. Anpassungen in den Cronusfunktionen sind mit 'BE-Fashion' gekennzeichnet.
+/// [warehouse-receipt]
 /// Modules: 
 /// </summary>
-codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
+codeunit 5138666 "BET FN Warehouse Post Rcpt"
 {
-    // Fashion [edi],IC
-    // Fashion WHS PSB - Warehouse Entries im Stapel buchen
-    // 
-    // BEDAV LT 26.03.15 InitSourceDocumentHeader Buchungsdatum im Ursprungsbeleg wenn ungleich WE-Buchungsdatum
-    // BEDAV TK 09.07.2015 Ticket 469 Kred.-Liefernummer nur bei WE auf Order prüfen
-    // BEDAV CZ 17.02.16 IN DESADV archivieren, wenn es nicht noch weitere ungebuchte WE-Köpfe gibt
-    // BEDAV SF 09.03.16 Avis automatisch abschließen
-    // BEDAV FD 15.03.16 Anpassung Transfer2Quality_FN für Avise und Bestellungen (bisher nur Bestellungen)
-    // BEDAV FD 21.03.16 Prüfung, ob Avis noch vorhanden ist, da ggf. automtatisch abgeschlossen
-    // BEDAV THK 04.04.16 Kein hartes GET auf Aviszeile, da diese bereits gebucht ist
-    // BEDAV SF 18.05.16 geb. Herkunfsnr. um AVIS ergänzt
-    // BEDAV BL 27.05.2016 Anpassung an neue Herkunftsfelder statt "Created From IN DESADV"
-    // BEDAV SF 27.05.16 new fkt. CreateQSDocument_FN QS
-    // BEDAV FD 07.07.16 Text001_L in CheckQty2Quality_FN() an neue Feldbezeichnung angepasst (nicht mehr 2. Wahl, jetzt QS)
-    // BEDAV DAN 22.11.16 Parameter für FinishAdvice ergänzt
-    // beterna MTH 31.05.18 Fashion wieder auskommentiert -> wenn man die Standard-Einlagerungen verwenden will hat das nichts mit dem Buchen der Lagerplatzposten zu tun
-    // 
-    // beterna SKe 20.05.2019 - FN Business Central: eigene Buchungsfunktion für Wareneingänge. Ersetzt CU 5760.
-    // beterna CLI 02.07.2019 - setzen von SuppressCommit in COD5705 TransferOrder-Post Receipt
-    // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "PostUpdateWhseDocuments" angepasst
-
     Permissions = TableData "Whse. Item Entry Relation" = i,
                   TableData "Posted Whse. Receipt Header" = i,
                   TableData "Posted Whse. Receipt Line" = i;
@@ -74,15 +54,20 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         IsNotWithinYourRangeOfAllowedPostingDatesErr: Label 'is not within your range of allowed posting dates';
 
     local procedure "Code"()
+    var
+        WhseManagement: Codeunit "Whse. Management";
+        IsHandled: Boolean;
     begin
-        ClearWhseJnlBuffer_FN();
+        // BE-Fashion ...
         // Nachgelagerte Lagerplatzpostenbuchung
+        BETFNClearWhseJnlBuffer();
+        // ... BE-Fashion
         WhseRcptLine.SetCurrentKey(WhseRcptLine."No.");
         WhseRcptLine.SetRange(WhseRcptLine."No.", WhseRcptLine."No.");
         WhseRcptLine.SetFilter(WhseRcptLine."Qty. to Receive", '>0');
         if WhseRcptLine.Find('-') then
             repeat
-                WhseRcptLine.TestField(WhseRcptLine."Unit of Measure Code");
+                CheckUnitOfMeasureCode(WhseRcptLine);
                 WhseRqst.Get(
                   WhseRqst.Type::Inbound, WhseRcptLine."Location Code", WhseRcptLine."Source Type", WhseRcptLine."Source Subtype", WhseRcptLine."Source No.");
                 if WhseRqst."Document Status" <> WhseRqst."Document Status"::Released then
@@ -99,9 +84,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
 
         WhseRcptHeader.Get(WhseRcptLine."No.");
         WhseRcptHeader.TestField("Posting Date");
-
-        FashionChecks_FN();
-
+        // BE-Fashion ...
+        BETFNFashionChecks();
+        // ... BE-Fashion
         OnAfterCheckWhseRcptLines(WhseRcptHeader, WhseRcptLine);
         if WhseRcptHeader."Receiving No." = '' then begin
             WhseRcptHeader.TestField("Receiving No. Series");
@@ -112,23 +97,39 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         WhseRcptHeader."Create Posted Header" := true;
         OnCodeOnBeforeWhseRcptHeaderModify(WhseRcptHeader, WhseRcptLine);
         WhseRcptHeader.Modify();
-        // Fashion : Commit();
+        // BE-Fashion ...
+        // auskommentiert:
+        // if not SuppressCommit then
+        // Commit();
+        // ... BE-Fashion
+
+        OnCodeOnAfterWhseRcptHeaderModify(WhseRcptHeader);
         WhseRcptLine.SetCurrentKey(WhseRcptLine."No.", WhseRcptLine."Source Type", WhseRcptLine."Source Subtype", WhseRcptLine."Source No.", WhseRcptLine."Source Line No.");
         WhseRcptLine.FindSet(true, true);
         repeat
-            WhseRcptLine.SetSourceFilter(WhseRcptLine."Source Type", WhseRcptLine."Source Subtype", WhseRcptLine."Source No.", -1, false);
+            WhseManagement.SetSourceFilterForWhseRcptLine(WhseRcptLine, WhseRcptLine."Source Type", WhseRcptLine."Source Subtype", WhseRcptLine."Source No.", -1, false);
             GetSourceDocument();
             MakePreliminaryChecks();
-            // statt:
+            // BE-Fashion ...
+            // statt (Sperrreihenfolge):
             // InitSourceDocumentLines(WhseRcptLine);
             // InitSourceDocumentHeader;
             InitSourceDocumentHeader();
             InitSourceDocumentLines(WhseRcptLine);
-            // Fashion : Commit();
+            // ... BE-Fashion
+
+            // BE-Fashion ...
+            // auskommentiert:
+            // if not SuppressCommit then
+            // Commit();
+            // ... BE-Fashion
             CounterSourceDocTotal := CounterSourceDocTotal + 1;
 
-            OnBeforePostSourceDocument(WhseRcptLine, PurchHeader, SalesHeader, TransHeader);
-            PostSourceDocument(WhseRcptLine);
+            IsHandled := false;
+            OnBeforePostSourceDocument(
+                WhseRcptLine, PurchHeader, SalesHeader, TransHeader, CounterSourceDocOK, HideValidationDialog, IsHandled);
+            if not IsHandled then
+                PostSourceDocument(WhseRcptLine);
 
             if WhseRcptLine.FindLast() then;
             WhseRcptLine.SetRange(WhseRcptLine."Source Type");
@@ -136,42 +137,79 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
             WhseRcptLine.SetRange(WhseRcptLine."Source No.");
         until WhseRcptLine.Next() = 0;
 
+        OnCodeOnAfterPostSourceDocuments(WhseRcptHeader, WhseRcptLine);
+
         GetLocation(WhseRcptLine."Location Code");
         PutAwayRequired := Location.RequirePutaway(WhseRcptLine."Location Code");
-        if PutAwayRequired and not Location."Use Put-away Worksheet" then
+        OnCodeOnAfterSetPutAwayRequired(WhseRcptHeader, PutAwayRequired);
+        if PutAwayRequired and not Location."Use Put-away Worksheet" then begin
             CreatePutAwayDoc(WhseRcptHeader);
+            // BE-Fashion ...
+            // auskommentiert:
+            // if not SuppressCommit then
+            // Commit();
+            // ... BE-Fashion
+        end;
 
         Clear(WMSMgt);
         Clear(WhseJnlRegisterLine);
 
-        ProcessAfterPosting_FN();
+        OnAfterCode(WhseRcptHeader);
 
+        // BE-Fashion ...
+        BETFNProcessAfterPosting();
+        // ... BE-Fashion
+    end;
+
+    local procedure CheckUnitOfMeasureCode(WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckUnitOfMeasureCode(WarehouseReceiptLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        WarehouseReceiptLine.TestField("Unit of Measure Code");
     end;
 
     local procedure GetSourceDocument()
+    var
+        SourceHeader: Variant;
     begin
         case WhseRcptLine."Source Type" of
             Database::"Purchase Line":
                 begin
+                    // BE-Fashion ...
                     PurchHeader.LockTable();
+                    // ... BE-Fashion
                     PurchHeader.Get(WhseRcptLine."Source Subtype", WhseRcptLine."Source No.");
+                    SourceHeader := PurchHeader;
                 end;
             Database::"Sales Line":
                 begin
                     // Return Order
+                    // BE-Fashion ...
                     SalesHeader.LockTable();
+                    // ... BE-Fashion
                     SalesHeader.Get(WhseRcptLine."Source Subtype", WhseRcptLine."Source No.");
+                    SourceHeader := SalesHeader;
                 end;
             Database::"Transfer Line":
                 begin
+                    // BE-Fashion ...
                     TransHeader.LockTable();
+                    // ... BE-Fashion
                     TransHeader.Get(WhseRcptLine."Source No.");
+                    SourceHeader := TransHeader;
                 end;
+            // BE-Fashion ...    
             Database::"BET FN Advice Line":
                 begin
                     AdviceHeader_GT.LockTable();
                     AdviceHeader_GT.Get(WhseRcptLine."Source No.");
                 end;
+        // ... BE-Fashion
         end;
     end;
 
@@ -188,7 +226,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         SalesRelease: Codeunit "Release Sales Document";
         PurchRelease: Codeunit "Release Purchase Document";
         ModifyHeader: Boolean;
+        // BE-Fashion ...  
         ReRelease_L: Boolean;
+    // ... BE-Fashion
     begin
         case WhseRcptLine."Source Type" of
             Database::"Purchase Line":
@@ -196,22 +236,29 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                     if (PurchHeader."Posting Date" = 0D) or
                        (PurchHeader."Posting Date" <> WhseRcptHeader."Posting Date")
                     then begin
+                        OnInitSourceDocumentHeaderOnBeforePurchHeaderReopen(PurchHeader, WhseRcptHeader);
                         PurchRelease.Reopen(PurchHeader);
                         PurchRelease.SetSkipCheckReleaseRestrictions();
                         PurchHeader.SetHideValidationDialog(true);
                         PurchHeader.Validate("Posting Date", WhseRcptHeader."Posting Date");
-                        // PurchRelease.Run(PurchHeader);  <= Fashion
+                        // BE-Fashion ... 
+                        // statt: 
+                        // PurchRelease.Run(PurchHeader);
                         ReRelease_L := true;
+                        // ... BE-Fashion
                         ModifyHeader := true;
                     end;
                     if WhseRcptHeader."Vendor Shipment No." <> '' then begin
                         PurchHeader."Vendor Shipment No." := WhseRcptHeader."Vendor Shipment No.";
                         ModifyHeader := true;
                     end;
+                    OnInitSourceDocumentHeaderOnBeforePurchHeaderModify(PurchHeader, WhseRcptHeader, ModifyHeader);
                     if ModifyHeader then begin
                         PurchHeader.Modify();
+                        // BE-Fashion ... 
                         if ReRelease_L then
                             PurchRelease.Run(PurchHeader);
+                        // ... BE-Fashion
                     end;
                 end;
             Database::"Sales Line":
@@ -227,6 +274,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                         SalesRelease.Run(SalesHeader);
                         ModifyHeader := true;
                     end;
+                    OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader, WhseRcptHeader, ModifyHeader);
                     if ModifyHeader then
                         SalesHeader.Modify();
                 end;
@@ -243,6 +291,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                         TransHeader."External Document No." := WhseRcptHeader."Vendor Shipment No.";
                         ModifyHeader := true;
                     end;
+                    OnInitSourceDocumentHeaderOnBeforeTransHeaderModify(TransHeader, WhseRcptHeader, ModifyHeader);
                     if ModifyHeader then
                         TransHeader.Modify();
                 end;
@@ -259,20 +308,25 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         PurchLine: Record "Purchase Line";
         AdviceLine_LT: Record "BET FN Advice Line";
         ModifyLine: Boolean;
-        MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInitSourceDocumentLines(WhseRcptLine, IsHandled);
+        if IsHandled then
+            exit;
+
         WhseRcptLine2.Copy(WhseRcptLine);
         case WhseRcptLine2."Source Type" of
             Database::"Purchase Line":
                 begin
                     PurchLine.SetRange("Document Type", WhseRcptLine2."Source Subtype");
                     PurchLine.SetRange("Document No.", WhseRcptLine2."Source No.");
+                    // BE-Fashion ...
                     PurchLine.LockTable();
+                    // ... BE-Fashion
                     if PurchLine.Find('-') then
                         repeat
                             WhseRcptLine2.SetRange(WhseRcptLine2."Source Line No.", PurchLine."Line No.");
-                            if WhseRcptLine2.Find('-') and (WhseRcptLine2.Next() = 1) then
-                                Error(MoreThanOneXForOneYFoundErr, WhseRcptLine.TableCaption(), PurchLine.TableCaption());
                             if WhseRcptLine2.FindFirst() then begin
                                 OnAfterFindWhseRcptLineForPurchLine(WhseRcptLine2, PurchLine);
                                 if WhseRcptLine2."Source Document" = WhseRcptLine2."Source Document"::"Purchase Order" then begin
@@ -308,7 +362,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                 begin
                     SalesLine.SetRange("Document Type", WhseRcptLine2."Source Subtype");
                     SalesLine.SetRange("Document No.", WhseRcptLine2."Source No.");
+                    // BE-Fashion ...
                     SalesLine.LockTable();
+                    // ... BE-Fashion
                     if SalesLine.Find('-') then
                         repeat
                             WhseRcptLine2.SetRange(WhseRcptLine2."Source Line No.", SalesLine."Line No.");
@@ -323,10 +379,8 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                                     if ModifyLine then
                                         SalesLine.Validate("Return Qty. to Receive", WhseRcptLine2."Qty. to Receive");
                                 end;
-                                if SalesLine."Bin Code" <> WhseRcptLine2."Bin Code" then begin
-                                    SalesLine."Bin Code" := WhseRcptLine2."Bin Code";
-                                    ModifyLine := true;
-                                end;
+                                CheckUpdateSalesLineBinCode(SalesLine, WhseRcptLine2, ModifyLine);
+                                OnInitSourceDocumentLinesOnAfterSourceSalesLineFound(SalesLine, WhseRcptLine2, ModifyLine, WhseRcptHeader, WhseRcptLine);
                             end else
                                 if WhseRcptLine2."Source Document" = WhseRcptLine2."Source Document"::"Sales Order" then begin
                                     ModifyLine := SalesLine."Qty. to Ship" <> 0;
@@ -346,7 +400,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                 begin
                     TransLine.SetRange("Document No.", WhseRcptLine2."Source No.");
                     TransLine.SetRange("Derived From Line No.", 0);
+                    // BE-Fashion ...
                     TransLine.LockTable();
+                    // ... BE-Fashion
                     if TransLine.Find('-') then
                         repeat
                             WhseRcptLine2.SetRange(WhseRcptLine2."Source Line No.", TransLine."Line No.");
@@ -359,6 +415,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                                     TransLine."Transfer-To Bin Code" := WhseRcptLine2."Bin Code";
                                     ModifyLine := true;
                                 end;
+                                OnInitSourceDocumentLinesOnAfterSourceTransLineFound(TransLine, WhseRcptLine2, ModifyLine);
                             end else begin
                                 ModifyLine := TransLine."Qty. to Receive" <> 0;
                                 if ModifyLine then
@@ -369,6 +426,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                                 TransLine.Modify();
                         until TransLine.Next() = 0;
                 end;
+            // BE-Fashion ...    
             Database::"BET FN Advice Line":
                 begin
                     AdviceLine_LT.SetRange("Document No.", WhseRcptLine2."Source No.");
@@ -399,6 +457,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                                 AdviceLine_LT.Modify();
                         until AdviceLine_LT.Next() = 0;
                 end;
+            // ... BE-Fashion
             else
                 OnInitSourceDocumentLines(WhseRcptLine2);
         end;
@@ -408,13 +467,31 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         OnAfterInitSourceDocumentLines(WhseRcptLine2);
     end;
 
+    local procedure CheckUpdateSalesLineBinCode(var SalesLine: Record "Sales Line"; WhseRcptLine2: Record "Warehouse Receipt Line"; var ModifyLine: Boolean)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckUpdateSalesLineBinCode(SalesLine, WhseRcptLine2, ModifyLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if SalesLine."Bin Code" <> WhseRcptLine2."Bin Code" then begin
+            SalesLine."Bin Code" := WhseRcptLine2."Bin Code";
+            ModifyLine := true;
+        end;
+    end;
+
     local procedure PostSourceDocument(WhseRcptLine: Record "Warehouse Receipt Line")
     var
         WhseSetup: Record "Warehouse Setup";
         PurchPost: Codeunit "Purch.-Post";
         SalesPost: Codeunit "Sales-Post";
         TransferPostReceipt: Codeunit "TransferOrder-Post Receipt";
+        IsHandled: Boolean;
+        // BE-Fashion ...
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
+    // ... BE-Fashion 
     begin
         WhseSetup.Get();
         WhseRcptHeader.Get(WhseRcptLine."No.");
@@ -426,21 +503,21 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                     else
                         PurchHeader.Ship := true;
                     PurchHeader.Invoice := false;
+
                     PurchPost.SetWhseRcptHeader(WhseRcptHeader);
                     case WhseSetup."Receipt Posting Policy" of
                         WhseSetup."Receipt Posting Policy"::"Posting errors are not processed":
-                            begin
-                                ShowErrorForWhseSetup_FN();
-                                if PurchPost.Run(PurchHeader) then
-                                    CounterSourceDocOK := CounterSourceDocOK + 1;
-                            end;
+                            PostPurchErrorsNotProcessed(PurchPost);
                         WhseSetup."Receipt Posting Policy"::"Stop and show the first posting error":
                             begin
+                                // BE-Fashion ...
                                 PurchPost.SetSuppressCommit(true);
+                                // ... BE-Fashion
                                 PurchPost.Run(PurchHeader);
                                 CounterSourceDocOK := CounterSourceDocOK + 1;
                             end;
                     end;
+                    OnPostSourceDocumentOnAfterPostPurchaseHeader(PurchHeader);
                     Clear(PurchPost);
                 end;
             Database::"Sales Line":
@@ -451,17 +528,22 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                     else
                         SalesHeader.Receive := true;
                     SalesHeader.Invoice := false;
+
                     SalesPost.SetWhseRcptHeader(WhseRcptHeader);
                     case WhseSetup."Receipt Posting Policy" of
                         WhseSetup."Receipt Posting Policy"::"Posting errors are not processed":
                             begin
-                                ShowErrorForWhseSetup_FN();
+                                // BE-Fashion ...
+                                BETFNShowErrorForWhseSetup();
+                                // ... BE-Fashion
                                 if SalesPost.Run(SalesHeader) then
                                     CounterSourceDocOK := CounterSourceDocOK + 1;
                             end;
                         WhseSetup."Receipt Posting Policy"::"Stop and show the first posting error":
                             begin
+                                // BE-Fashion ...
                                 SalesPost.SetSuppressCommit(true);
+                                // ... BE-Fashion
                                 SalesPost.Run(SalesHeader);
                                 CounterSourceDocOK := CounterSourceDocOK + 1;
                             end;
@@ -470,30 +552,34 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                 end;
             Database::"Transfer Line":
                 begin
+                    // BE-Fashion ...
                     TransHeader."BET FN No FN Whse Post Code 80" := true;
-                    // Fashion WHS PSB // beterna SKe 14.06.2019 ToDo kann perspektivisch raus
+                    // ... BE-Fashion
                     if HideValidationDialog then
                         TransferPostReceipt.SetHideValidationDialog(HideValidationDialog);
                     TransferPostReceipt.SetWhseRcptHeader(WhseRcptHeader);
                     case WhseSetup."Receipt Posting Policy" of
                         WhseSetup."Receipt Posting Policy"::"Posting errors are not processed":
                             begin
-                                ShowErrorForWhseSetup_FN();
+                                // BE-Fashion ...
+                                BETFNShowErrorForWhseSetup();
                                 TransferPostReceipt.SetSuppressCommit(true);
-                                // beterna CLI 02.07.2019
+                                // ... BE-Fashion
                                 if TransferPostReceipt.Run(TransHeader) then
                                     CounterSourceDocOK := CounterSourceDocOK + 1;
                             end;
                         WhseSetup."Receipt Posting Policy"::"Stop and show the first posting error":
                             begin
+                                // BE-Fashion ...
                                 TransferPostReceipt.SetSuppressCommit(true);
-                                // beterna CLI 02.07.2019
+                                // ... BE-Fashion
                                 TransferPostReceipt.Run(TransHeader);
                                 CounterSourceDocOK := CounterSourceDocOK + 1;
                             end;
                     end;
                     Clear(TransferPostReceipt);
                 end;
+            // BE-Fashion ...
             Database::"BET FN Advice Line":
                 begin
                     AdviceMgt_LC.SetWhseReceiptHeader(WhseRcptHeader);
@@ -508,10 +594,29 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
                     CounterSourceDocOK := CounterSourceDocOK + 1;
                     Clear(AdviceMgt_LC);
                 end;
+            // ... BE-Fashion
             else
                 OnPostSourceDocument(WhseRcptHeader, WhseRcptLine);
         end;
 
+    end;
+
+    local procedure PostPurchErrorsNotProcessed(var PurchPost: Codeunit "Purch.-Post")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforePostPurchErrorsNotProcessed(PurchPost, PurchHeader, CounterSourceDocOK, IsHandled);
+        if IsHandled then
+            exit;
+
+        // BE-Fashion ...
+        BETFNShowErrorForWhseSetup();
+        PurchPost.SetSuppressCommit(true);
+        // ... BE-Fashion 
+
+        if PurchPost.Run(PurchHeader) then
+            CounterSourceDocOK := CounterSourceDocOK + 1;
     end;
 
     procedure GetResultMessage()
@@ -524,51 +629,27 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         Message(MessageText, CounterSourceDocOK, CounterSourceDocTotal, CounterPutAways);
     end;
 
-    local procedure UpdateTempWhseRcptLineBuf(WhseRcptLine2: Record "Warehouse Receipt Line")
-    begin
-        TempWhseRcptLineBuf."No." := WhseRcptLine2."No.";
-        TempWhseRcptLineBuf."Line No." := WhseRcptLine2."Line No.";
-        if not TempWhseRcptLineBuf.Find() then begin
-            TempWhseRcptLineBuf.Init();
-            TempWhseRcptLineBuf := WhseRcptLine2;
-            TempWhseRcptLineBuf.Insert();
-        end;
-
-    end;
-
-    local procedure InsertWhseItemEntryRelation(var PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var TempWhseSplitSpecification: Record "Tracking Specification" temporary)
+    procedure GetFirstPutAwayDocument(var WhseActivHeader: Record "Warehouse Activity Header") Result: Boolean
     var
-        WhseItemEntryRelation: Record "Whse. Item Entry Relation";
+        IsHandled: boolean;
     begin
-        if ItemEntryRelationCreated then begin
-            if TempWhseItemEntryRelation.Find('-') then begin
-                repeat
-                    WhseItemEntryRelation := TempWhseItemEntryRelation;
-                    WhseItemEntryRelation.SetSource(
-                      Database::"Posted Whse. Receipt Line", 0, PostedWhseRcptHeader."No.", PostedWhseRcptLine."Line No.");
-                    WhseItemEntryRelation.Insert();
-                until TempWhseItemEntryRelation.Next() = 0;
-                ItemEntryRelationCreated := false;
-            end;
-            exit;
-        end;
-        TempWhseSplitSpecification.Reset();
-        if TempWhseSplitSpecification.Find('-') then
-            repeat
-                WhseItemEntryRelation.InitFromTrackingSpec(TempWhseSplitSpecification);
-                WhseItemEntryRelation.SetSource(
-                  Database::"Posted Whse. Receipt Line", 0, PostedWhseRcptHeader."No.", PostedWhseRcptLine."Line No.");
-                WhseItemEntryRelation.Insert();
-            until TempWhseSplitSpecification.Next() = 0;
-    end;
+        IsHandled := false;
+        OnBeforeGetFirstPutAwayDocument(WhseActivHeader, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
 
-    procedure GetFirstPutAwayDocument(var WhseActivHeader: Record "Warehouse Activity Header"): Boolean
-    begin
         exit(CreatePutAway.GetFirstPutAwayDocument(WhseActivHeader));
     end;
 
-    procedure GetNextPutAwayDocument(var WhseActivHeader: Record "Warehouse Activity Header"): Boolean
+    procedure GetNextPutAwayDocument(var WhseActivHeader: Record "Warehouse Activity Header") Result: Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetNextPutAwayDocument(WhseRcptHeader, WhseActivHeader, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         exit(CreatePutAway.GetNextPutAwayDocument(WhseActivHeader));
     end;
 
@@ -580,9 +661,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         TempPostedWhseRcptLine2: Record "Posted Whse. Receipt Line" temporary;
         WhseWkshLine: Record "Whse. Worksheet Line";
         WhseSourceCreateDocument: Report "Whse.-Source - Create Document";
-        WhseSNRequired: Boolean;
-        WhseLNRequired: Boolean;
+        ItemTrackingMgt: Codeunit "Item Tracking Management";
         RemQtyToHandleBase: Decimal;
+        IsHandled: Boolean;
     begin
         PostedWhseRcptLine.SetRange("No.", WhseRcptHeader."Receiving No.");
         if not PostedWhseRcptLine.Find('-') then
@@ -590,37 +671,41 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
 
         repeat
             RemQtyToHandleBase := PostedWhseRcptLine."Qty. (Base)";
-            CreatePutAway.SetCrossDockValues(true);
+            IsHandled := false;
+            OnBeforeCreatePutAwayDoc(WhseRcptHeader, PostedWhseRcptLine, IsHandled);
+            if not IsHandled then begin
+                CreatePutAway.SetValues('', "Whse. Activity Sorting Method"::None, false, false);
+                CreatePutAway.SetCrossDockValues(true);
 
-            ItemTrackingMgt.CheckWhseItemTrkgSetup(PostedWhseRcptLine."Item No.", WhseSNRequired, WhseLNRequired, false);
-            if WhseSNRequired or WhseLNRequired then
-                ItemTrackingMgt.InitItemTrkgForTempWkshLine(
-                  WhseWkshLine."Whse. Document Type"::Receipt,
-                  PostedWhseRcptLine."No.",
-                  PostedWhseRcptLine."Line No.",
-                  PostedWhseRcptLine."Source Type",
-                  PostedWhseRcptLine."Source Subtype",
-                  PostedWhseRcptLine."Source No.",
-                  PostedWhseRcptLine."Source Line No.",
-                  0);
+                if ItemTrackingMgt.GetWhseItemTrkgSetup(PostedWhseRcptLine."Item No.") then
+                    ItemTrackingMgt.InitItemTrkgForTempWkshLine(
+                      WhseWkshLine."Whse. Document Type"::Receipt,
+                      PostedWhseRcptLine."No.", PostedWhseRcptLine."Line No.",
+                      PostedWhseRcptLine."Source Type", PostedWhseRcptLine."Source Subtype",
+                      PostedWhseRcptLine."Source No.", PostedWhseRcptLine."Source Line No.", 0);
 
-            ItemTrackingMgt.SplitPostedWhseRcptLine(PostedWhseRcptLine, TempPostedWhseRcptLine);
+                ItemTrackingMgt.SplitPostedWhseRcptLine(PostedWhseRcptLine, TempPostedWhseRcptLine);
 
-            TempPostedWhseRcptLine.Reset();
-            if TempPostedWhseRcptLine.Find('-') then
-                repeat
-                    TempPostedWhseRcptLine2 := TempPostedWhseRcptLine;
-                    TempPostedWhseRcptLine2."Line No." := PostedWhseRcptLine."Line No.";
-                    WhseSourceCreateDocument.SetQuantity(TempPostedWhseRcptLine2, Database::"Posted Whse. Receipt Line", RemQtyToHandleBase);
-                    CreatePutAway.Run(TempPostedWhseRcptLine2);
-                until TempPostedWhseRcptLine.Next() = 0;
-        until PostedWhseRcptLine.Next() = 0;
+                TempPostedWhseRcptLine.Reset();
+                if TempPostedWhseRcptLine.Find('-') then
+                    repeat
+                        TempPostedWhseRcptLine2 := TempPostedWhseRcptLine;
+                        TempPostedWhseRcptLine2."Line No." := PostedWhseRcptLine."Line No.";
+                        WhseSourceCreateDocument.SetQuantity(TempPostedWhseRcptLine2, DATABASE::"Posted Whse. Receipt Line", RemQtyToHandleBase);
+                        OnCreatePutAwayDocOnBeforeCreatePutAwayRun(TempPostedWhseRcptLine2, CreatePutAway);
+                        CreatePutAway.Run(TempPostedWhseRcptLine2);
+                    until TempPostedWhseRcptLine.Next = 0;
+            end;
+        until PostedWhseRcptLine.Next = 0;
 
         if GetFirstPutAwayDocument(WhseActivHeader) then
             repeat
                 CreatePutAway.DeleteBlankBinContent(WhseActivHeader);
+                OnAfterCreatePutAwayDeleteBlankBinContent(WhseActivHeader);
                 CounterPutAways := CounterPutAways + 1;
             until not GetNextPutAwayDocument(WhseActivHeader);
+
+        OnAfterCreatePutAwayDoc(WhseRcptHeader);
     end;
 
     local procedure GetLocation(LocationCode: Code[10])
@@ -719,11 +804,6 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostSourceDocument(var WhseRcptLine: Record "Warehouse Receipt Line"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; TransferHeader: Record "Transfer Header")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
     local procedure OnCodeOnBeforeWhseRcptHeaderModify(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin
     end;
@@ -739,18 +819,129 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckUnitOfMeasureCode(WarehouseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCodeOnAfterWhseRcptHeaderModify(WhseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostSourceDocument(var WhseRcptLine: Record "Warehouse Receipt Line"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; TransferHeader: Record "Transfer Header"; var CounterSourceDocOK: Integer; HideValidationDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCodeOnAfterPostSourceDocuments(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCodeOnAfterSetPutAwayRequired(WhseRcptHeader: Record "Warehouse Receipt Header"; var PutAwayRequired: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCode(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPostSourceDocument(var WhseReceiptHeader: Record "Warehouse Receipt Header"; var WhseReceiptLine: Record "Warehouse Receipt Line")
     begin
     end;
 
-    [Scope('OnPrem')]
+    [IntegrationEvent(false, false)]
+    local procedure OnInitSourceDocumentHeaderOnBeforeTransHeaderModify(var TransferHeader: Record "Transfer Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var ModifyHeader: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(var SalesHeader: Record "Sales Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var ModifyHeader: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitSourceDocumentHeaderOnBeforePurchHeaderModify(var PurchaseHeader: Record "Purchase Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var ModifyHeader: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitSourceDocumentHeaderOnBeforePurchHeaderReopen(var PurchaseHeader: Record "Purchase Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitSourceDocumentLines(var WhseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitSourceDocumentLinesOnAfterSourceSalesLineFound(var SalesLine: Record "Sales Line"; WhseRcptLine: Record "Warehouse Receipt Line"; ModifyLine: Boolean; WhseRcptHeader: Record "Warehouse Receipt Header"; OldWhseRcptLine: Record "Warehouse Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitSourceDocumentLinesOnAfterSourceTransLineFound(var TransferLine: Record "Transfer Line"; WhseRcptLine: Record "Warehouse Receipt Line"; ModifyLine: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckUpdateSalesLineBinCode(var SalesLine: Record "Sales Line"; WhseRcptLine: Record "Warehouse Receipt Line"; var ModifyLine: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostPurchErrorsNotProcessed(var PurchPost: Codeunit "Purch.-Post"; var PurchHeader: Record "Purchase Header"; var CounterSourceDocOK: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostSourceDocumentOnAfterPostPurchaseHeader(PurchaseHeader: record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetFirstPutAwayDocument(var WhseActivHeader: Record "Warehouse Activity Header"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetNextPutAwayDocument(var WhseReceiptHeader: Record "Warehouse Receipt Header"; var WhseActivHeader: Record "Warehouse Activity Header"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePutAwayDoc(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePutAwayDocOnBeforeCreatePutAwayRun(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var CreatePutAway: Codeunit "Create Put-away")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreatePutAwayDeleteBlankBinContent(var WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreatePutAwayDoc(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    #region BE-Fashion
+
     procedure SetCreateInvoice_FN(CreateInvoice_P: Boolean)
     begin
         CreateInvoice_G := CreateInvoice_P;
     end;
 
-    [Scope('OnPrem')]
-    procedure CreateInvoiceFromPstdWhseRcpt_FN(PostedWhseRcptHeader_PT: Record "Posted Whse. Receipt Header"; OpenForm_P: Boolean)
+    procedure BETFNCreateInvoiceFromPstdWhseRcpt(PostedWhseRcptHeader_PT: Record "Posted Whse. Receipt Header"; OpenForm_P: Boolean)
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
@@ -880,13 +1071,16 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         end;
     end;
 
-    [Scope('OnPrem')]
-    procedure CheckQty2Quality_FN(WhsRecHeader_PT: Record "Warehouse Receipt Header")
+    /// <summary>
+    /// "Gezählte Menge Anteil QS" muss 0 sein, wenn Avis errichtet werden soll.
+    /// [quality-check] [advice]
+    /// </summary>
+    /// <param name="WhsRecHeader_PT"></param>
+    procedure BETFNCheckQty2Quality(WhsRecHeader_PT: Record "Warehouse Receipt Header")
     var
         WhsRecLine_LT: Record "Warehouse Receipt Line";
         MustBeZeroInAllLinesErr: Label '''%1'' must be 0 in all lines if an advice should be created.', Comment = '%1';
     begin
-        // "Gezählte Menge Anteil QS" muss 0 sein, wenn Avis errichtet werden soll.
         if not WhsRecHeader_PT."BET FN Create Advice" then
             exit;
 
@@ -897,8 +1091,12 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
             Error(MustBeZeroInAllLinesErr, WhsRecLine_LT.FieldCaption("BET FN Quantity To Rc Part QM"));
     end;
 
-    [Scope('OnPrem')]
-    procedure Transfer2Quality_FN(PostedWhsRecNo_P: Code[20])
+    /// <summary>
+    /// Umlagerung QS für Bestellungen und Avise
+    /// [quality-check] [advice]
+    /// </summary>
+    /// <param name="PostedWhsRecNo_P"></param>
+    procedure BETFNTransfer2Quality(PostedWhsRecNo_P: Code[20])
     var
         PostedWhsRecHeader_LT: Record "Posted Whse. Receipt Header";
         PostedWhsRecLine_LT: Record "Posted Whse. Receipt Line";
@@ -913,7 +1111,6 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         Count_L: Integer;
         PostTransferQmLbl: Label 'Post transfer QM/2.Quality @1@@@@@@@@@@@@@';
     begin
-        // Umlagerung QS für Bestellungen und Avise
         PostedWhsRecHeader_LT.Get(PostedWhsRecNo_P);
         if PostedWhsRecHeader_LT."BET FN Create Advice" then
             exit;
@@ -963,13 +1160,16 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         end;
     end;
 
-    local procedure CreateQSDocument_FN(PostedWhsRecNo_P: Code[20])
+    /// <summary>
+    /// QS-Beleg erstellen
+    /// [quality-check]
+    /// </summary>
+    /// <param name="PostedWhsRecNo_P"></param>
+    local procedure BETFNCreateQSDocument(PostedWhsRecNo_P: Code[20])
     var
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
     begin
-        // BEDAV SF 27.05.16
-        // QS-Beleg erstellen
         if not PostedWhseReceiptHeader_LT.Get(PostedWhsRecNo_P) then
             exit;
 
@@ -977,30 +1177,34 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         WhseReceiptQualityMgt_LC.CreateQualityCheckDocumentFromPostedWhseReceipt(PostedWhseReceiptHeader_LT);
     end;
 
-    local procedure ShowErrorForWhseSetup_FN()
+    /// <summary>
+    /// Option wird durch FN nicht unterstützt
+    /// </summary>
+    local procedure BETFNShowErrorForWhseSetup()
     var
-        WarehouseSetup_LT: Record "Warehouse Setup";
-        OptionNotSupportedErr: Label 'Option ''%1'' for ''%2'' in ''%3'' is not supported. Please change the setup to .%4''.', Comment = '%1 %2 %3 %4';
+        BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
-        // beterna SKe 14.06.2019
-        // Option wird durch FN nicht unterstützt
-        Error(OptionNotSupportedErr, Format(WarehouseSetup_LT."Receipt Posting Policy"::"Posting errors are not processed"),
-                        WarehouseSetup_LT.FieldCaption("Receipt Posting Policy"),
-                        WarehouseSetup_LT.TableCaption(),
-                        Format(WarehouseSetup_LT."Receipt Posting Policy"::"Stop and show the first posting error"));
+        BETFNWhsePostRcptFuncs.BETFNShowErrorForWhseSetup();
     end;
 
-    local procedure FashionChecks_FN()
+    /// <summary>
+    /// Fashion Prüfungen vor Buchung.
+    /// </summary>
+    local procedure BETFNFashionChecks()
     var
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
         CannotBeErr: Label 'cannot be %1', Comment = '%1';
     begin
-        // beterna SKe 14.06.2019
-        // Fashion Prüfungen vor Buchung
-        CheckQty2Quality_FN(WhseRcptHeader);
+        // [quality-check] [advice]
+        BETFNCheckQty2Quality(WhseRcptHeader);
 
         if WhseRcptHeader."BET FN Source Type" = Database::"Purchase Line" then  // BEDAV TK 09.07.2015 Ticket 469
             WhseRcptHeader.TestField("Vendor Shipment No.");
 
+        if CreateInvoice_G then
+            WhseRcptHeader.TestField("BET FN Vendor Invoice No");
+
+        // [advice]
         if WhseRcptHeader."BET FN Source Type" = Database::"BET FN Advice Line" then begin
             WhseRcptHeader.TestField("BET FN Create Advice", false);
             if CreateInvoice_G then
@@ -1011,65 +1215,63 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         if WhseRcptHeader."BET FN Create Advice" then
             WhseRcptHeader.TestField("BET FN Expected Receipt Date");
 
-        if CreateInvoice_G then
-            WhseRcptHeader.TestField("BET FN Vendor Invoice No");
-
-        CheckPrintJobWhsReceipt(WhseRcptHeader);
+        // [label-print-job] Prüfen, ob Etikettendruckauftrag erstellt wurde
+        BETFNLabelPrintJobMgt.BETFNCheckPrintJobWhsReceipt(WhseRcptHeader);
     end;
 
-    local procedure ProcessAfterPosting_FN()
+    /// <summary>
+    /// Fashion Funktionen nach Buchung
+    /// </summary>
+    local procedure BETFNProcessAfterPosting()
     var
         PostedWhseRcptHeader_LT: Record "Posted Whse. Receipt Header";
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 14.06.2019
-        // Fashion Funktionen nach Buchung
-
         // Nachgelagerte Lagerplatzpostenbuchung
-        RegisterWhseJnlLines_FN();
+        BETFNRegisterWhseJnlLines();
 
         PostedWhseRcptHeader_LT.Get(WhseRcptHeader."Receiving No.");
 
         // Einkaufsrechnung erstellen
         if CreateInvoice_G then
-            CreateInvoiceFromPstdWhseRcpt_FN(PostedWhseRcptHeader_LT, GuiAllowed());
+            BETFNCreateInvoiceFromPstdWhseRcpt(PostedWhseRcptHeader_LT, GuiAllowed());
 
-        // Avis
+        // [advice]
         if WhseRcptHeader."BET FN Create Advice" then
             AdviceMgt_LC.CreateAdvDocFromPostedWhseRcpt(WhseRcptHeader."Receiving No.");
 
-        // Umlagerung QS für Bestellungen und Avise
-        Transfer2Quality_FN(WhseRcptHeader."Receiving No.");
-        CreateQSDocument_FN(WhseRcptHeader."Receiving No.");//BEDAV SF 27.05.16
+        // [quality-check] Umlagerung QS für Bestellungen und Avise
+        BETFNTransfer2Quality(WhseRcptHeader."Receiving No.");
+        BETFNCreateQSDocument(WhseRcptHeader."Receiving No.");//BEDAV SF 27.05.16
 
-        // IC
+        // [intercompany]
         if WhseRcptHeader."BET FN Crtd Frm ICInbx Transac" then
             ICPostingMgt_LC.CheckIfInvoicesToUnpark(PostedWhseRcptHeader_LT);
 
-        // BEDAV SF 09.03.16 ..
-        // Avis automatisch abschließen
+        // [advice] Avis automatisch abschließen
         AdviceMgt_LC.FinishAdviceAfterPostingWhsReceipt(PostedWhseRcptHeader_LT);
-        // .. BEDAV SF 09.03.16
     end;
 
-    local procedure ClearWhseJnlBuffer_FN()
+    /// <summary>
+    /// Nachgelagerte Lagerplatzpostenbuchung: Buffer leeren vor WA Buchung
+    /// </summary>
+    local procedure BETFNClearWhseJnlBuffer()
     var
         WarehouseJournalLineBuffer_LC: Codeunit "BET FN Warehouse Jnl Ln Buf";
     begin
-        // beterna SKe 14.06.2019
-        // Nachgelagerte Lagerplatzpostenbuchung: Buffer leeren vor WA Buchung
         WarehouseJournalLineBuffer_LC.ClearBuffer();
     end;
 
-    local procedure RegisterWhseJnlLines_FN()
+    /// <summary>
+    /// Nachgelagerte Lagerplatzpostenbuchung: Whse Jnl Line registrieren
+    /// </summary>
+    local procedure BETFNRegisterWhseJnlLines()
     var
         TempWarehouseJournalLine_LTT: Record "Warehouse Journal Line" temporary;
         WarehouseJournalLineBuffer_LC: Codeunit "BET FN Warehouse Jnl Ln Buf";
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
     begin
-        // beterna SKe 14.06.2019
-        // Nachgelagerte Lagerplatzpostenbuchung: Whse Jnl Line registrieren
         WarehouseJournalLineBuffer_LC.GetWhseJnlLinesFromBuffer_FN(TempWarehouseJournalLine_LTT);
         TempWarehouseJournalLine_LTT.Reset();
         if TempWarehouseJournalLine_LTT.FindSet() then begin
@@ -1081,81 +1283,6 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
         end;
     end;
 
-    procedure FillFNFieldsOnWarehouseJournalLine(var TempWarehouseJournalLine_PT: Record "Warehouse Journal Line" temporary; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
-    var
-        Item_LT: Record Item;
-    begin
-        // beterna SKe 21.04.2020
-        // Fill FN fields on warehouse journal line
-        TempWarehouseJournalLine_PT."BET FN EAN" := PostedWhseReceiptLine_PT."BET FN EAN Code";
-        TempWarehouseJournalLine_PT."BET FN Vendor Item No" := PostedWhseReceiptLine_PT."BET FN Vendor Item No";
-        TempWarehouseJournalLine_PT."BET FN Size Run" := PostedWhseReceiptLine_PT."BET FN Size Run";
-        TempWarehouseJournalLine_PT."BET FN Size" := PostedWhseReceiptLine_PT."BET FN Size";
-        TempWarehouseJournalLine_PT."BET FN Colour" := PostedWhseReceiptLine_PT."BET FN Colour";
-        if Item_LT.Get(PostedWhseReceiptLine_PT."Item No.") then begin
-            TempWarehouseJournalLine_PT."BET FN Item Category Code" := Item_LT."Item Category Code";
-            TempWarehouseJournalLine_PT."BET FN Item No 2" := Item_LT."No. 2";
-        end;
-    end;
-
-    procedure SetDeleteWhseRcptLine(var DeleteWhseRcptLine_P: Boolean)
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-    begin
-        // beterna SKe 22.04.2020
-        // Set DeleteWhseRcptLine
-        FashionSetup_LT.Get();
-        DeleteWhseRcptLine_P := FashionSetup_LT."Complete Whse. Receipts";
-    end;
-
-    procedure DeleteWhseRcptLines(var WhseReceiptHeader_PT: Record "Warehouse Receipt Header")
-    var
-        WhseRcptLineDelete_LT: Record "Warehouse Receipt Line";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-    begin
-        // beterna SKe 22.04.2020
-        // Delete warehouse shipment lines (optional keine WE-Teillieferungen)
-        FashionSetup_LT.Get();
-        WhseRcptLineDelete_LT.Reset();
-        WhseRcptLineDelete_LT.SetRange("No.", WhseReceiptHeader_PT."No.");
-        WhseRcptLineDelete_LT.SetRange("Source No.", '');
-        if not WhseRcptLineDelete_LT.IsEmpty() then
-            WhseRcptLineDelete_LT.DeleteAll();
-
-        if FashionSetup_LT."Complete Whse. Receipts" then begin
-            WhseRcptLineDelete_LT.SetRange("Source No.");
-            WhseRcptLineDelete_LT.SetRange("Qty. to Receive", 0);
-            if not WhseRcptLineDelete_LT.IsEmpty() then
-                WhseRcptLineDelete_LT.DeleteAll();
-        end;
-    end;
-
-    procedure FillFNFieldsInPostedWhseRcptLine(var PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
-    begin
-        // beterna SKe 08.05.2020
-        // Fill fn fields in COD5760 CreatePostedRcptLine()
-        if WarehouseReceiptLine_PT."Source Document" = WarehouseReceiptLine_PT."Source Document"::Advice then
-            PostedWhseReceiptLine_PT."Posted Source Document" := PostedWhseReceiptLine_PT."Posted Source Document"::"Posted Advice";
-
-        PostedWhseReceiptLine_PT."BET FN Amount" := WarehouseReceiptLine_PT."BET FN Amount Quantity To Rc";
-        PostedWhseReceiptLine_PT."BET FN Amount LCY" := WarehouseReceiptLine_PT."BET FN Amount LCY Qty To Rc";
-    end;
-
-    procedure CheckPrintJobWhsReceipt(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
-    var
-        Location_LT: Record Location;
-        LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
-        Text001_L: Label 'No label print job found for warehouse receipt %1. Should the warehouse receipt be posted?', Comment = '%1';
-        Text002_L: Label 'No label print job found for warehouse receipt %1.', Comment = '%1';
-    begin
-        Location_LT.Reset();
-        Location_LT.Get(WarehouseReceiptHeader_PT."Location Code");
-        if not Location_LT."BET FN Chk PJ Exist Whse Rcpt" then
-            exit;
-
-        if not LabelPrintJobMgt_LC.CheckIfPrintJobExists(Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_PT."No.") then
-            if not Confirm(Text001_L, false, WarehouseReceiptHeader_PT."No.") then
-                Error(Text002_L, WarehouseReceiptHeader_PT."No.");
-    end;
+    #endregion BE-Fashion
 }
 

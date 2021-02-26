@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 table 5079350 "BET FN Stocktaking Depr"
 {
@@ -46,14 +47,12 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(4; "Division Filter"; Code[10])
         {
-
             Caption = 'Division Filter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Division";
         }
         field(5; "Item Category Filter"; Code[20])
         {
-
             Caption = 'Item Category Filter';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             FieldClass = FlowFilter;
@@ -61,7 +60,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(6; "Number of Item Categories"; Integer)
         {
-
             CalcFormula = Count("BET FN Stock Depr Item Cat" WHERE("No." = FIELD("No.")));
             Caption = 'Number of Item Categories';
             Editable = false;
@@ -69,7 +67,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(7; Quantity; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 0;
@@ -78,7 +75,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" WHERE("No." = FIELD("No.")));
             Caption = 'Value before Depreciation';
             Editable = false;
@@ -86,7 +82,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(9; "Value after Depreciation"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("No.")));
             Caption = 'Value after Depreciation';
             Editable = false;
@@ -94,7 +89,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(10; "Depreciation Amount"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" WHERE("No." = FIELD("No.")));
             Caption = 'Depreciation Amount';
             Editable = false;
@@ -118,7 +112,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(12; "No. of Divisions"; Integer)
         {
-
             CalcFormula = Count("BET FN Stock Depr Div" WHERE("No." = FIELD("No.")));
             Caption = 'No. of Divisions';
             Editable = false;
@@ -140,7 +133,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(15; "Season Filter"; Code[10])
         {
-
             Caption = 'Season Filter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Season";
@@ -160,16 +152,13 @@ table 5079350 "BET FN Stocktaking Depr"
             OptionCaption = 'Current Inventory,Inventory at Stocktaking Date,Phys. Inventory Ledger Entry';
             OptionMembers = "Current Inventory","Inventory at Stocktaking Date","Phys. Inventory Ledger Entry";
         }
-        field(18; "Depreciation Type"; Option)
+        field(18; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
-            OptionCaption = 'Season,Age Group';
-            OptionMembers = Season,"Age Group";
         }
         field(19; "Age Group Filter"; Code[10])
         {
-
             Caption = 'Age Group Filter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Stock Depr Age Group";

@@ -30,11 +30,6 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ghostscript Path.';
-
-                    trigger OnAssistEdit()
-                    begin
-                        SalMgt_GC.UrlDirectFolderSelection(Rec."Ghostscript Path", 'GHOST');
-                    end;
                 }
                 field("Sumatra PDF Path"; Rec."Sumatra PDF Path")
                 {
@@ -152,21 +147,11 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DHL Shipping Archive Request.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection(Rec."DHL Shipping Archive Request", 'DHLV_ARCH_REQ');
-                        end;
                     }
                     field("DHL Shipping Archive Response"; Rec."DHL Shipping Archive Response")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DHL Shipping Archive Response.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection(Rec."DHL Shipping Archive Response", 'DHLV_ARCH_RSP');
-                        end;
                     }
                     field("DHL Shipping Cis User"; Rec."DHL Shipping Cis User")
                     {
@@ -193,6 +178,11 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DHL Shipping Def. Pack. Weight.';
+                    }
+                    field("DHL Shpg Skip Addr. Validation"; Rec."DHL Shpg Skip Addr. Validation")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies whether to skip the DHL Shipping address validation.';
                     }
                 }
                 group(Test)
@@ -288,7 +278,7 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DHL Express Label Report No.';
                     }
-                    field("DHL Express def. Pack. Weight"; Rec."DHL Express def. Pack. Weight")
+                    field("DHL Express Def. Pack. Weight"; Rec."DHL Express Def. Pack. Weight")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DHL Express Def. Pack. Weight.';
@@ -513,10 +503,10 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Label Report No.';
                     }
-                    field("UPS def. Pack. Weight"; Rec."UPS def. Pack. Weight")
+                    field("UPS Def. Pack. Weight"; Rec."UPS Def. Pack. Weight")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the UPS def. Pack. Weight.';
+                        Tooltip = 'Specifies the UPS Def. Pack. Weight.';
                     }
                     field("UPS negotiated Rates"; Rec."UPS negotiated Rates")
                     {
@@ -614,10 +604,10 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Label Report No.';
                     }
-                    field("DPD Cloud def. Pack. Weight"; Rec."DPD Cloud def. Pack. Weight")
+                    field("DPD Cloud Def. Pack. Weight"; Rec."DPD Cloud Def. Pack. Weight")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DPD Cloud def. Pack. Weight.';
+                        Tooltip = 'Specifies the DPD Cloud Def. Pack. Weight.';
                     }
                     field("DPD Cloud Label File Type"; Rec."DPD Cloud Label File Type")
                     {
@@ -733,10 +723,10 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Label Report No.';
                     }
-                    field("DPD Core def. Pack. Weight"; Rec."DPD Core def. Pack. Weight")
+                    field("DPD Core Def. Pack. Weight"; Rec."DPD Core Def. Pack. Weight")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DPD Core def. Pack. Weight.';
+                        Tooltip = 'Specifies the DPD Core Def. Pack. Weight.';
                     }
                     field("DPD Core Label File Type"; Rec."DPD Core Label File Type")
                     {
@@ -967,8 +957,5 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
             Rec.Insert();
         end;
     end;
-
-    var
-        SalMgt_GC: Codeunit "BET FN Shpg Agt Lbl Mgt";
 }
 

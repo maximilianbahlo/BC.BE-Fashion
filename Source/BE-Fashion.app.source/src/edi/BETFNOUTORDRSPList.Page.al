@@ -22,67 +22,67 @@ page 5079488 "BET FN OUT ORDRSP List"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Creation Time"; "Creation Time")
+                field("Creation Time"; Rec."Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Time.';
                 }
-                field("File created"; "File created")
+                field("File created"; Rec."File created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File created.';
                 }
-                field("File Creation Date"; "File Creation Date")
+                field("File Creation Date"; Rec."File Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Creation Date.';
                 }
-                field("File Creation Time"; "File Creation Time")
+                field("File Creation Time"; Rec."File Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Creation Time.';
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field("Record Key"; "Record Key")
+                field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key.';
                 }
-                field("Message Name"; "Message Name")
+                field("Message Name"; Rec."Message Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Name.';
                 }
-                field("ID Receiver"; "ID Receiver")
+                field("ID Receiver"; Rec."ID Receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver ID.';
                 }
-                field("ID Sender"; "ID Sender")
+                field("ID Sender"; Rec."ID Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender ID.';

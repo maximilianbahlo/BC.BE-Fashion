@@ -19,154 +19,154 @@ page 5232642 "BET FN Adv Txt Mgt Tabs Assgd"
         {
             repeater(Group)
             {
-                field("Category Code"; "Category Code")
+                field("Category Code"; Rec."Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Category Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Section Type"; "Section Type")
+                field("Section Type"; Rec."Section Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Section Type.';
                 }
-                field("Sales Quote"; "Sales Quote")
+                field("Sales Quote"; Rec."Sales Quote")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Sales Quote.';
                     Visible = Sale_G;
                 }
-                field("Sales Order"; "Sales Order")
+                field("Sales Order"; Rec."Sales Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Sales Order.';
                     Visible = Sale_G;
                 }
-                field("Sales Invoice"; "Sales Invoice")
+                field("Sales Invoice"; Rec."Sales Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Sales Invoice.';
                     Visible = Sale_G;
                 }
-                field("Sales Credit Memo"; "Sales Credit Memo")
+                field("Sales Credit Memo"; Rec."Sales Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Sales Credit Memo.';
                     Visible = Sale_G;
                 }
-                field("Sales Blanket Order"; "Sales Blanket Order")
+                field("Sales Blanket Order"; Rec."Sales Blanket Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Sales Blanket Order.';
                     Visible = Sale_G;
                 }
-                field("Sales Return Order"; "Sales Return Order")
+                field("Sales Return Order"; Rec."Sales Return Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Sales Return Order.';
                     Visible = Sale_G;
                 }
-                field("Prepmt. Sales Invoice"; "Prepmt. Sales Invoice")
+                field("Prepmt. Sales Invoice"; Rec."Prepmt. Sales Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Prepayment Sales Invoice.';
                     Visible = Sale_G;
                 }
-                field("Prepmt. Sales Credit Memo"; "Prepmt. Sales Credit Memo")
+                field("Prepmt. Sales Credit Memo"; Rec."Prepmt. Sales Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Prepayment Sales Credit Memo.';
                     Visible = Sale_G;
                 }
-                field("Purchase Quote"; "Purchase Quote")
+                field("Purchase Quote"; Rec."Purchase Quote")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Purchase Quote.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Order"; "Purchase Order")
+                field("Purchase Order"; Rec."Purchase Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Purchase Order.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Invoice"; "Purchase Invoice")
+                field("Purchase Invoice"; Rec."Purchase Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Purchase Invoice.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Credit Memo"; "Purchase Credit Memo")
+                field("Purchase Credit Memo"; Rec."Purchase Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Purchase Credit Memo.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Blanket Order"; "Purchase Blanket Order")
+                field("Purchase Blanket Order"; Rec."Purchase Blanket Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Purchase Blanket Order.';
                     Visible = Purchase_G;
                 }
-                field("Purchase Return Order"; "Purchase Return Order")
+                field("Purchase Return Order"; Rec."Purchase Return Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Purchase Return Order.';
                     Visible = Purchase_G;
                 }
-                field("Prepmt. Purchase Invoice"; "Prepmt. Purchase Invoice")
+                field("Prepmt. Purchase Invoice"; Rec."Prepmt. Purchase Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Prepayment Purchase Invoice.';
                     Visible = Purchase_G;
                 }
-                field("Prepmt. Purchase Credit Memo"; "Prepmt. Purchase Credit Memo")
+                field("Prepmt. Purchase Credit Memo"; Rec."Prepmt. Purchase Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Prepayment Purchase Credit Memo.';
                     Visible = Purchase_G;
                 }
-                field(Reminder; Reminder)
+                field(Reminder; Rec.Reminder)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Reminder.';
                     Visible = Service_G;
                 }
-                field("Delivery Reminder"; "Delivery Reminder")
+                field("Delivery Reminder"; Rec."Delivery Reminder")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Delivery Reminder.';
                     Visible = Service_G;
                 }
-                field("Finance Charge Memo"; "Finance Charge Memo")
+                field("Finance Charge Memo"; Rec."Finance Charge Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Finance Charge Memo.';
                     Visible = Service_G;
                 }
-                field("Service Order"; "Service Order")
+                field("Service Order"; Rec."Service Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Service Order.';
                     Visible = Service_G;
                 }
-                field("Service Quote"; "Service Quote")
+                field("Service Quote"; Rec."Service Quote")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Service Quote.';
                     Visible = Service_G;
                 }
-                field("Service Invoice"; "Service Invoice")
+                field("Service Invoice"; Rec."Service Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Service Invoice.';
                     Visible = Service_G;
                 }
-                field("Service Credit Memo"; "Service Credit Memo")
+                field("Service Credit Memo"; Rec."Service Credit Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if text will be printed on a Service Credit Memo.';

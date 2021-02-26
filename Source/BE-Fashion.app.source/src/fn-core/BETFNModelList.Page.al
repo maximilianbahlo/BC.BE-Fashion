@@ -30,170 +30,170 @@ page 5138689 "BET FN Model List"
             {
                 FreezeColumn = Description;
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("No. 2"; "No. 2")
+                field("No. 2"; Rec."No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. 2.';
                     Visible = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Visible = false;
                 }
-                field(Brand; "BET FN Brand")
+                field(Brand; Rec."BET FN Brand")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                 }
-                field("Brand Description"; "BET FN Brand Description")
+                field("Brand Description"; Rec."BET FN Brand Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand Description.';
                 }
-                field(Collection; "BET FN Collection")
+                field(Collection; Rec."BET FN Collection")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Collection.';
                 }
-                field("Collection Description"; "BET FN Collection Description")
+                field("Collection Description"; Rec."BET FN Collection Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Collection Description.';
                 }
-                field("Model Status"; "BET FN Model Status")
+                field("Model Status"; Rec."BET FN Model Status")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Model Status.';
                     Visible = false;
                 }
-                field("Division Description"; "BET FN Division Description")
+                field("Division Description"; Rec."BET FN Division Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division Description.';
                 }
-                field(Division; "BET FN Division")
+                field(Division; Rec."BET FN Division")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Main Waregroup"; "BET FN Main Waregroup")
+                field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                 }
-                field("Main Waregroup Description"; "BET FN Main Waregroup Desc")
+                field("Main Waregroup Description"; Rec."BET FN Main Waregroup Desc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup Description.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Item Category Description"; "BET FN Item Category Desc")
+                field("Item Category Description"; Rec."BET FN Item Category Desc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Description.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Name"; "BET FN Vendor Name")
+                field("Vendor Name"; Rec."BET FN Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Routing No."; "Routing No.")
+                field("Routing No."; Rec."Routing No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Routing Number of the item.';
                     Visible = false;
                 }
-                field("Base Unit of Measure"; "Base Unit of Measure")
+                field("Base Unit of Measure"; Rec."Base Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the base unit used to measure the item, such as piece, box, or pallet. The base unit of measure also serves as the conversion basis for alternate units of measure.';
                 }
-                field("Costing Method"; "Costing Method")
+                field("Costing Method"; Rec."Costing Method")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies how the item''s cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.';
                     Visible = false;
                 }
-                field("Cost is Adjusted"; "Cost is Adjusted")
+                field("Cost is Adjusted"; Rec."Cost is Adjusted")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies whether the item''s unit cost has been adjusted, either automatically or manually.';
                 }
-                field("Inventory Posting Group"; "Inventory Posting Group")
+                field("Inventory Posting Group"; Rec."Inventory Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.';
                     Visible = false;
                 }
-                field("Gen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+                field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the General Product Posting Group.';
                     Visible = false;
                 }
-                field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
+                field("VAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the VAT Product Posting Group.';
                     Visible = false;
                 }
-                field("Tariff No."; "Tariff No.")
+                field("Tariff No."; Rec."Tariff No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tariff No.';
                 }
-                field("Country/Region of Origin Code"; "Country/Region of Origin Code")
+                field("Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the code of the Country/Region of Origin.';
                 }
-                field("Country/Region Purchased Code"; "Country/Region Purchased Code")
+                field("Country/Region Purchased Code"; Rec."Country/Region Purchased Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the code of the Country/Region where the item was purchased.';
                 }
-                field("Gross Weight"; "Gross Weight")
+                field("Gross Weight"; Rec."Gross Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Weight.';
                 }
-                field("Net Weight"; "Net Weight")
+                field("Net Weight"; Rec."Net Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Net Weight.';
                 }
-                field("Production BOM No."; "Production BOM No.")
+                field("Production BOM No."; Rec."Production BOM No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Production BOM No.';
@@ -303,11 +303,11 @@ page 5138689 "BET FN Model List"
                     begin
                         ProcessChainHeader_LT.Reset();
                         ProcessChainHeader_LT.SetCurrentKey("Item No.");
-                        ProcessChainHeader_LT.SetRange("Item No.", "No.");
+                        ProcessChainHeader_LT.SetRange("Item No.", Rec."No.");
                         if not ProcessChainHeader_LT.FindFirst() then begin
                             ProcessChainHeader_LT.Init();
                             ProcessChainHeader_LT."No." := '';
-                            ProcessChainHeader_LT."Item No." := "No.";
+                            ProcessChainHeader_LT."Item No." := Rec."No.";
                             ProcessChainHeader_LT.Insert(true);
                         end;
                         Commit();
@@ -365,7 +365,7 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     begin
-                        TestField("BET FN Main Material");
+                        Rec.TestField("BET FN Main Material");
                     end;
                 }
                 action(Material)
@@ -459,11 +459,11 @@ page 5138689 "BET FN Model List"
                         begin
                             SizeRunsAssi_LT.Reset();
                             SizeRunsAssi_LT.SetCurrentKey("Item No.");
-                            SizeRunsAssi_LT.SetRange("Item No.", "No.");
+                            SizeRunsAssi_LT.SetRange("Item No.", Rec."No.");
                             if not SizeRunsAssi_LT.IsEmpty() then;
 
                             AdmScale_LT.Reset();
-                            AdmScale_LT.SetRange("Item No.", "No.");
+                            AdmScale_LT.SetRange("Item No.", Rec."No.");
                             if AdmScale_LT.IsEmpty() then
                                 AdmScale_LT.CreateAdmeasurement(Rec);
                         end;
@@ -528,14 +528,14 @@ page 5138689 "BET FN Model List"
                     begin
                         CalcHead_LT.Reset();
                         CalcHead_LT.SetCurrentKey("Item No.", Season);
-                        CalcHead_LT.SetRange("Item No.", "No.");
+                        CalcHead_LT.SetRange("Item No.", Rec."No.");
                         if not CalcHead_LT.IsEmpty() then
                             exit;
 
                         CalcHead_LT.Reset();
                         CalcHead_LT.Init();
-                        CalcHead_LT.Season := "BET FN Season";
-                        CalcHead_LT."Item No." := "No.";
+                        CalcHead_LT.Season := Rec."BET FN Season";
+                        CalcHead_LT."Item No." := Rec."No.";
                         CalcHead_LT.Insert(true);
                     end;
                 }
@@ -675,7 +675,7 @@ page 5138689 "BET FN Model List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, Rec."No.", '', '', '');
                         end;
                     }
                     action("Deducer Entries")
@@ -857,7 +857,7 @@ page 5138689 "BET FN Model List"
 
                         trigger OnAction()
                         begin
-                            ShowTimelineFromItem(Rec);
+                            Rec.ShowTimelineFromItem(Rec);
                         end;
                     }
                     separator(Action1117300029)
@@ -885,7 +885,7 @@ page 5138689 "BET FN Model List"
                             ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
                         begin
                             Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter("No.");
+                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
                             ItemAvailabilityMatrix_LP.RunModal();
                         end;
                     }
@@ -1366,14 +1366,14 @@ page 5138689 "BET FN Model List"
                         ItemVar_LT: Record "Item Variant";
                         CreateVariantsView_LP: Page "BET FN Create Variants View";
                     begin
-                        if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then begin
+                        if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
                             ItemVar_LT.Reset();
-                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", "No.");
+                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
                             ItemVar_LT.FilterGroup(2);
                             Page.RunModal(Page::"Item Variants", ItemVar_LT);
                         end else begin
                             Clear(CreateVariantsView_LP);
-                            CreateVariantsView_LP.DefItem("No.");
+                            CreateVariantsView_LP.DefItem(Rec."No.");
                             CreateVariantsView_LP.RunModal();
                         end;
                     end;
@@ -1668,7 +1668,7 @@ page 5138689 "BET FN Model List"
         // Lieferkette
         ProcessChainHeader_LT.Reset();
         ProcessChainHeader_LT.SetCurrentKey("Item No.");
-        ProcessChainHeader_LT.SetRange("Item No.", "No.");
+        ProcessChainHeader_LT.SetRange("Item No.", Rec."No.");
         if ProcessChainHeader_LT.IsEmpty() then begin
             ProcessChainNewVisible_G := true;
             ProcessChainVisible_G := false;

@@ -17,12 +17,12 @@ page 5232680 "BET FN Quality Check Comments"
             repeater(Control5079204)
             {
                 ShowCaption = false;
-                field(Date; Date)
+                field(Date; Rec.Date)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Date.';
                 }
-                field(Comment; Comment)
+                field(Comment; Rec.Comment)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comment.';
@@ -63,16 +63,16 @@ page 5232680 "BET FN Quality Check Comments"
                     QualityCheckCommentLine_LT: Record "BET FN Quality Check Cmt Ln";
                 begin
                     CurrPage.SaveRecord();
-                    if "Line No." = 0 then begin //Page ist noch im Insert-Modus, DS noch nicht gespeichert -> erzwingen
-                        Date := Today();
+                    if Rec."Line No." = 0 then begin //Page ist noch im Insert-Modus, DS noch nicht gespeichert -> erzwingen
+                        Rec.Date := Today();
                         CurrPage.Update(true);
                     end;
                     Commit();
 
                     QualityCheckCommentLine_LT.Reset();
-                    QualityCheckCommentLine_LT.SetFilter("No.", GetFilter("No."));
-                    QualityCheckCommentLine_LT.SetFilter("Document Line No.", GetFilter("Document Line No."));
-                    SalesCommentLineEditor(QualityCheckCommentLine_LT);
+                    QualityCheckCommentLine_LT.SetFilter("No.", Rec.GetFilter("No."));
+                    QualityCheckCommentLine_LT.SetFilter("Document Line No.", Rec.GetFilter("Document Line No."));
+                    Rec.SalesCommentLineEditor(QualityCheckCommentLine_LT);
                     CurrPage.Update();
                 end;
             }

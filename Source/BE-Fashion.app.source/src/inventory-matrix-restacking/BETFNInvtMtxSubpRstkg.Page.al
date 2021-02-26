@@ -24,31 +24,31 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             }
             repeater(Group)
             {
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     StyleExpr = MasterDataStyle_G;
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';
                     StyleExpr = MasterDataStyle_G;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     StyleExpr = MasterDataStyle_G;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     StyleExpr = MasterDataStyle_G;
                 }
-                field("Total Quantity"; "Total Quantity")
+                field("Total Quantity"; Rec."Total Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Quantity.';
@@ -61,7 +61,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                         RestackWholeLine();
                     end;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -72,10 +72,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 1", "Field 1");
+                        CallRestackFromField(Rec."Variant 1", Rec."Field 1");
                     end;
                 }
-                field(RestackingText1; "Restack. Quantity Receive F1" - "Restack. Quantity Deliver F1")
+                field(RestackingText1; Rec."Restack. Quantity Receive F1" - Rec."Restack. Quantity Deliver F1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value1.';
@@ -87,10 +87,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 1");
+                        LookupRestackingLines(Rec."Variant 1");
                     end;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -100,10 +100,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 2", "Field 2");
+                        CallRestackFromField(Rec."Variant 2", Rec."Field 2");
                     end;
                 }
-                field(RestackingText2; "Restack. Quantity Receive F2" - "Restack. Quantity Deliver F2")
+                field(RestackingText2; Rec."Restack. Quantity Receive F2" - Rec."Restack. Quantity Deliver F2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value2.';
@@ -115,10 +115,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 2");
+                        LookupRestackingLines(Rec."Variant 2");
                     end;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -128,10 +128,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 3", "Field 3");
+                        CallRestackFromField(Rec."Variant 3", Rec."Field 3");
                     end;
                 }
-                field(RestackingText3; "Restack. Quantity Receive F3" - "Restack. Quantity Deliver F3")
+                field(RestackingText3; Rec."Restack. Quantity Receive F3" - Rec."Restack. Quantity Deliver F3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value3.';
@@ -143,10 +143,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 3");
+                        LookupRestackingLines(Rec."Variant 3");
                     end;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -156,10 +156,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 4", "Field 4");
+                        CallRestackFromField(Rec."Variant 4", Rec."Field 4");
                     end;
                 }
-                field(RestackingText4; "Restack. Quantity Receive F4" - "Restack. Quantity Deliver F4")
+                field(RestackingText4; Rec."Restack. Quantity Receive F4" - Rec."Restack. Quantity Deliver F4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value4.';
@@ -171,10 +171,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 4");
+                        LookupRestackingLines(Rec."Variant 4");
                     end;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -184,10 +184,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 5", "Field 5");
+                        CallRestackFromField(Rec."Variant 5", Rec."Field 5");
                     end;
                 }
-                field(RestackingText5; "Restack. Quantity Receive F5" - "Restack. Quantity Deliver F5")
+                field(RestackingText5; Rec."Restack. Quantity Receive F5" - Rec."Restack. Quantity Deliver F5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value5.';
@@ -199,10 +199,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 5");
+                        LookupRestackingLines(Rec."Variant 5");
                     end;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -212,10 +212,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 6", "Field 6");
+                        CallRestackFromField(Rec."Variant 6", Rec."Field 6");
                     end;
                 }
-                field(RestackingText6; "Restack. Quantity Receive F6" - "Restack. Quantity Deliver F6")
+                field(RestackingText6; Rec."Restack. Quantity Receive F6" - Rec."Restack. Quantity Deliver F6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value6.';
@@ -227,10 +227,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 6");
+                        LookupRestackingLines(Rec."Variant 6");
                     end;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -240,10 +240,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 7", "Field 7");
+                        CallRestackFromField(Rec."Variant 7", Rec."Field 7");
                     end;
                 }
-                field(RestackingText7; "Restack. Quantity Receive F7" - "Restack. Quantity Deliver F7")
+                field(RestackingText7; Rec."Restack. Quantity Receive F7" - Rec."Restack. Quantity Deliver F7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value7.';
@@ -255,10 +255,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 7");
+                        LookupRestackingLines(Rec."Variant 7");
                     end;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -268,10 +268,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 8", "Field 8");
+                        CallRestackFromField(Rec."Variant 8", Rec."Field 8");
                     end;
                 }
-                field(RestackingText8; "Restack. Quantity Receive F8" - "Restack. Quantity Deliver F8")
+                field(RestackingText8; Rec."Restack. Quantity Receive F8" - Rec."Restack. Quantity Deliver F8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value8.';
@@ -283,10 +283,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 8");
+                        LookupRestackingLines(Rec."Variant 8");
                     end;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -296,10 +296,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 9", "Field 9");
+                        CallRestackFromField(Rec."Variant 9", Rec."Field 9");
                     end;
                 }
-                field(RestackingText9; "Restack. Quantity Receive F9" - "Restack. Quantity Deliver F9")
+                field(RestackingText9; Rec."Restack. Quantity Receive F9" - Rec."Restack. Quantity Deliver F9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value9.';
@@ -311,10 +311,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 9");
+                        LookupRestackingLines(Rec."Variant 9");
                     end;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -324,10 +324,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 10", "Field 10");
+                        CallRestackFromField(Rec."Variant 10", Rec."Field 10");
                     end;
                 }
-                field(RestackingText10; "Restack. Quantity Receive F10" - "Restack. Quantity Deliver F10")
+                field(RestackingText10; Rec."Restack. Quantity Receive F10" - Rec."Restack. Quantity Deliver F10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value10.';
@@ -339,10 +339,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 10");
+                        LookupRestackingLines(Rec."Variant 10");
                     end;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -352,10 +352,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 11", "Field 11");
+                        CallRestackFromField(Rec."Variant 11", Rec."Field 11");
                     end;
                 }
-                field(RestackingText11; "Restack. Quantity Receive F11" - "Restack. Quantity Deliver F11")
+                field(RestackingText11; Rec."Restack. Quantity Receive F11" - Rec."Restack. Quantity Deliver F11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value11.';
@@ -367,10 +367,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 11");
+                        LookupRestackingLines(Rec."Variant 11");
                     end;
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -380,10 +380,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 12", "Field 12");
+                        CallRestackFromField(Rec."Variant 12", Rec."Field 12");
                     end;
                 }
-                field(RestackingText12; "Restack. Quantity Receive F12" - "Restack. Quantity Deliver F12")
+                field(RestackingText12; Rec."Restack. Quantity Receive F12" - Rec."Restack. Quantity Deliver F12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value12.';
@@ -395,10 +395,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 12");
+                        LookupRestackingLines(Rec."Variant 12");
                     end;
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -408,10 +408,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 13", "Field 13");
+                        CallRestackFromField(Rec."Variant 13", Rec."Field 13");
                     end;
                 }
-                field(RestackingText13; "Restack. Quantity Receive F13" - "Restack. Quantity Deliver F13")
+                field(RestackingText13; Rec."Restack. Quantity Receive F13" - Rec."Restack. Quantity Deliver F13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value13.';
@@ -423,10 +423,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 13");
+                        LookupRestackingLines(Rec."Variant 13");
                     end;
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -436,10 +436,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 14", "Field 14");
+                        CallRestackFromField(Rec."Variant 14", Rec."Field 14");
                     end;
                 }
-                field(RestackingText14; "Restack. Quantity Receive F14" - "Restack. Quantity Deliver F14")
+                field(RestackingText14; Rec."Restack. Quantity Receive F14" - Rec."Restack. Quantity Deliver F14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value14.';
@@ -451,10 +451,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 14");
+                        LookupRestackingLines(Rec."Variant 14");
                     end;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -464,10 +464,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 15", "Field 15");
+                        CallRestackFromField(Rec."Variant 15", Rec."Field 15");
                     end;
                 }
-                field(RestackingText15; "Restack. Quantity Receive F15" - "Restack. Quantity Deliver F15")
+                field(RestackingText15; Rec."Restack. Quantity Receive F15" - Rec."Restack. Quantity Deliver F15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value15.';
@@ -479,10 +479,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 15");
+                        LookupRestackingLines(Rec."Variant 15");
                     end;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -492,10 +492,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 16", "Field 16");
+                        CallRestackFromField(Rec."Variant 16", Rec."Field 16");
                     end;
                 }
-                field(RestackingText16; "Restack. Quantity Receive F16" - "Restack. Quantity Deliver F16")
+                field(RestackingText16; Rec."Restack. Quantity Receive F16" - Rec."Restack. Quantity Deliver F16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value16.';
@@ -507,10 +507,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 16");
+                        LookupRestackingLines(Rec."Variant 16");
                     end;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -520,10 +520,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 17", "Field 17");
+                        CallRestackFromField(Rec."Variant 17", Rec."Field 17");
                     end;
                 }
-                field(RestackingText17; "Restack. Quantity Receive F17" - "Restack. Quantity Deliver F17")
+                field(RestackingText17; Rec."Restack. Quantity Receive F17" - Rec."Restack. Quantity Deliver F17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value17.';
@@ -535,10 +535,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 17");
+                        LookupRestackingLines(Rec."Variant 17");
                     end;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -548,10 +548,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 18", "Field 18");
+                        CallRestackFromField(Rec."Variant 18", Rec."Field 18");
                     end;
                 }
-                field(RestackingText18; "Restack. Quantity Receive F18" - "Restack. Quantity Deliver F18")
+                field(RestackingText18; Rec."Restack. Quantity Receive F18" - Rec."Restack. Quantity Deliver F18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value18.';
@@ -563,10 +563,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 18");
+                        LookupRestackingLines(Rec."Variant 18");
                     end;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -576,10 +576,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 19", "Field 19");
+                        CallRestackFromField(Rec."Variant 19", Rec."Field 19");
                     end;
                 }
-                field(RestackingText19; "Restack. Quantity Receive F19" - "Restack. Quantity Deliver F19")
+                field(RestackingText19; Rec."Restack. Quantity Receive F19" - Rec."Restack. Quantity Deliver F19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value19.';
@@ -591,10 +591,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 19");
+                        LookupRestackingLines(Rec."Variant 19");
                     end;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -604,10 +604,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 20", "Field 20");
+                        CallRestackFromField(Rec."Variant 20", Rec."Field 20");
                     end;
                 }
-                field(RestackingText20; "Restack. Quantity Receive F20" - "Restack. Quantity Deliver F20")
+                field(RestackingText20; Rec."Restack. Quantity Receive F20" - Rec."Restack. Quantity Deliver F20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value20.';
@@ -619,10 +619,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 20");
+                        LookupRestackingLines(Rec."Variant 20");
                     end;
                 }
-                field("Field 21"; "Field 21")
+                field("Field 21"; Rec."Field 21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 21.';
@@ -633,10 +633,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 21", "Field 21");
+                        CallRestackFromField(Rec."Variant 21", Rec."Field 21");
                     end;
                 }
-                field(RestackingText21; "Restack. Quantity Receive F21" - "Restack. Quantity Deliver F21")
+                field(RestackingText21; Rec."Restack. Quantity Receive F21" - Rec."Restack. Quantity Deliver F21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value21.';
@@ -648,10 +648,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 21");
+                        LookupRestackingLines(Rec."Variant 21");
                     end;
                 }
-                field("Field 22"; "Field 22")
+                field("Field 22"; Rec."Field 22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 22.';
@@ -661,10 +661,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 22", "Field 22");
+                        CallRestackFromField(Rec."Variant 22", Rec."Field 22");
                     end;
                 }
-                field(RestackingText22; "Restack. Quantity Receive F22" - "Restack. Quantity Deliver F22")
+                field(RestackingText22; Rec."Restack. Quantity Receive F22" - Rec."Restack. Quantity Deliver F22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value22.';
@@ -676,10 +676,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 22");
+                        LookupRestackingLines(Rec."Variant 22");
                     end;
                 }
-                field("Field 23"; "Field 23")
+                field("Field 23"; Rec."Field 23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 23.';
@@ -689,10 +689,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 23", "Field 23");
+                        CallRestackFromField(Rec."Variant 23", Rec."Field 23");
                     end;
                 }
-                field(RestackingText23; "Restack. Quantity Receive F23" - "Restack. Quantity Deliver F23")
+                field(RestackingText23; Rec."Restack. Quantity Receive F23" - Rec."Restack. Quantity Deliver F23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value23.';
@@ -704,10 +704,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 23");
+                        LookupRestackingLines(Rec."Variant 23");
                     end;
                 }
-                field("Field 24"; "Field 24")
+                field("Field 24"; Rec."Field 24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 24.';
@@ -717,10 +717,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 24", "Field 24");
+                        CallRestackFromField(Rec."Variant 24", Rec."Field 24");
                     end;
                 }
-                field(RestackingText24; "Restack. Quantity Receive F24" - "Restack. Quantity Deliver F24")
+                field(RestackingText24; Rec."Restack. Quantity Receive F24" - Rec."Restack. Quantity Deliver F24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value24.';
@@ -732,10 +732,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 24");
+                        LookupRestackingLines(Rec."Variant 24");
                     end;
                 }
-                field("Field 25"; "Field 25")
+                field("Field 25"; Rec."Field 25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 25.';
@@ -745,10 +745,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 25", "Field 25");
+                        CallRestackFromField(Rec."Variant 25", Rec."Field 25");
                     end;
                 }
-                field(RestackingText25; "Restack. Quantity Receive F25" - "Restack. Quantity Deliver F25")
+                field(RestackingText25; Rec."Restack. Quantity Receive F25" - Rec."Restack. Quantity Deliver F25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value25.';
@@ -760,10 +760,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 25");
+                        LookupRestackingLines(Rec."Variant 25");
                     end;
                 }
-                field("Field 26"; "Field 26")
+                field("Field 26"; Rec."Field 26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 26.';
@@ -773,10 +773,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 26", "Field 26");
+                        CallRestackFromField(Rec."Variant 26", Rec."Field 26");
                     end;
                 }
-                field(RestackingText26; "Restack. Quantity Receive F26" - "Restack. Quantity Deliver F26")
+                field(RestackingText26; Rec."Restack. Quantity Receive F26" - Rec."Restack. Quantity Deliver F26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value26.';
@@ -788,10 +788,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 26");
+                        LookupRestackingLines(Rec."Variant 26");
                     end;
                 }
-                field("Field 27"; "Field 27")
+                field("Field 27"; Rec."Field 27")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 27.';
@@ -801,10 +801,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 27", "Field 27");
+                        CallRestackFromField(Rec."Variant 27", Rec."Field 27");
                     end;
                 }
-                field(RestackingText27; "Restack. Quantity Receive F27" - "Restack. Quantity Deliver F27")
+                field(RestackingText27; Rec."Restack. Quantity Receive F27" - Rec."Restack. Quantity Deliver F27")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value27.';
@@ -816,10 +816,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 27");
+                        LookupRestackingLines(Rec."Variant 27");
                     end;
                 }
-                field("Field 28"; "Field 28")
+                field("Field 28"; Rec."Field 28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 28.';
@@ -829,10 +829,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 28", "Field 28");
+                        CallRestackFromField(Rec."Variant 28", Rec."Field 28");
                     end;
                 }
-                field(RestackingText28; "Restack. Quantity Receive F28" - "Restack. Quantity Deliver F28")
+                field(RestackingText28; Rec."Restack. Quantity Receive F28" - Rec."Restack. Quantity Deliver F28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value28.';
@@ -844,10 +844,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 28");
+                        LookupRestackingLines(Rec."Variant 28");
                     end;
                 }
-                field("Field 29"; "Field 29")
+                field("Field 29"; Rec."Field 29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 29.';
@@ -857,10 +857,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 29", "Field 29");
+                        CallRestackFromField(Rec."Variant 29", Rec."Field 29");
                     end;
                 }
-                field(RestackingText29; "Restack. Quantity Receive F29" - "Restack. Quantity Deliver F29")
+                field(RestackingText29; Rec."Restack. Quantity Receive F29" - Rec."Restack. Quantity Deliver F29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value29.';
@@ -872,10 +872,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 29");
+                        LookupRestackingLines(Rec."Variant 29");
                     end;
                 }
-                field("Field 30"; "Field 30")
+                field("Field 30"; Rec."Field 30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 30.';
@@ -885,10 +885,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 30", "Field 30");
+                        CallRestackFromField(Rec."Variant 30", Rec."Field 30");
                     end;
                 }
-                field(RestackingText30; "Restack. Quantity Receive F30" - "Restack. Quantity Deliver F30")
+                field(RestackingText30; Rec."Restack. Quantity Receive F30" - Rec."Restack. Quantity Deliver F30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value30.';
@@ -900,10 +900,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 30");
+                        LookupRestackingLines(Rec."Variant 30");
                     end;
                 }
-                field("Field 31"; "Field 31")
+                field("Field 31"; Rec."Field 31")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 31.';
@@ -914,10 +914,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 31", "Field 31");
+                        CallRestackFromField(Rec."Variant 31", Rec."Field 31");
                     end;
                 }
-                field(RestackingText31; "Restack. Quantity Receive F31" - "Restack. Quantity Deliver F31")
+                field(RestackingText31; Rec."Restack. Quantity Receive F31" - Rec."Restack. Quantity Deliver F31")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value31.';
@@ -929,10 +929,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 31");
+                        LookupRestackingLines(Rec."Variant 31");
                     end;
                 }
-                field("Field 32"; "Field 32")
+                field("Field 32"; Rec."Field 32")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 32.';
@@ -942,10 +942,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 32", "Field 32");
+                        CallRestackFromField(Rec."Variant 32", Rec."Field 32");
                     end;
                 }
-                field(RestackingText32; "Restack. Quantity Receive F32" - "Restack. Quantity Deliver F32")
+                field(RestackingText32; Rec."Restack. Quantity Receive F32" - Rec."Restack. Quantity Deliver F32")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value32.';
@@ -957,10 +957,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 32");
+                        LookupRestackingLines(Rec."Variant 32");
                     end;
                 }
-                field("Field 33"; "Field 33")
+                field("Field 33"; Rec."Field 33")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 33.';
@@ -970,10 +970,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 33", "Field 33");
+                        CallRestackFromField(Rec."Variant 33", Rec."Field 33");
                     end;
                 }
-                field(RestackingText33; "Restack. Quantity Receive F33" - "Restack. Quantity Deliver F33")
+                field(RestackingText33; Rec."Restack. Quantity Receive F33" - Rec."Restack. Quantity Deliver F33")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value33.';
@@ -985,10 +985,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 33");
+                        LookupRestackingLines(Rec."Variant 33");
                     end;
                 }
-                field("Field 34"; "Field 34")
+                field("Field 34"; Rec."Field 34")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 34.';
@@ -998,10 +998,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 34", "Field 34");
+                        CallRestackFromField(Rec."Variant 34", Rec."Field 34");
                     end;
                 }
-                field(RestackingText34; "Restack. Quantity Receive F34" - "Restack. Quantity Deliver F34")
+                field(RestackingText34; Rec."Restack. Quantity Receive F34" - Rec."Restack. Quantity Deliver F34")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value34.';
@@ -1013,10 +1013,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 34");
+                        LookupRestackingLines(Rec."Variant 34");
                     end;
                 }
-                field("Field 35"; "Field 35")
+                field("Field 35"; Rec."Field 35")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 35.';
@@ -1026,10 +1026,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 35", "Field 35");
+                        CallRestackFromField(Rec."Variant 35", Rec."Field 35");
                     end;
                 }
-                field(RestackingText35; "Restack. Quantity Receive F35" - "Restack. Quantity Deliver F35")
+                field(RestackingText35; Rec."Restack. Quantity Receive F35" - Rec."Restack. Quantity Deliver F35")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value35.';
@@ -1041,10 +1041,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 35");
+                        LookupRestackingLines(Rec."Variant 35");
                     end;
                 }
-                field("Field 36"; "Field 36")
+                field("Field 36"; Rec."Field 36")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 36.';
@@ -1054,10 +1054,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 36", "Field 36");
+                        CallRestackFromField(Rec."Variant 36", Rec."Field 36");
                     end;
                 }
-                field(RestackingText36; "Restack. Quantity Receive F36" - "Restack. Quantity Deliver F36")
+                field(RestackingText36; Rec."Restack. Quantity Receive F36" - Rec."Restack. Quantity Deliver F36")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value36.';
@@ -1069,10 +1069,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 36");
+                        LookupRestackingLines(Rec."Variant 36");
                     end;
                 }
-                field("Field 37"; "Field 37")
+                field("Field 37"; Rec."Field 37")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 37.';
@@ -1082,10 +1082,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 37", "Field 37");
+                        CallRestackFromField(Rec."Variant 37", Rec."Field 37");
                     end;
                 }
-                field(RestackingText37; "Restack. Quantity Receive F37" - "Restack. Quantity Deliver F37")
+                field(RestackingText37; Rec."Restack. Quantity Receive F37" - Rec."Restack. Quantity Deliver F37")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value37.';
@@ -1097,10 +1097,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 37");
+                        LookupRestackingLines(Rec."Variant 37");
                     end;
                 }
-                field("Field 38"; "Field 38")
+                field("Field 38"; Rec."Field 38")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 38.';
@@ -1110,10 +1110,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 38", "Field 38");
+                        CallRestackFromField(Rec."Variant 38", Rec."Field 38");
                     end;
                 }
-                field(RestackingText38; "Restack. Quantity Receive F38" - "Restack. Quantity Deliver F38")
+                field(RestackingText38; Rec."Restack. Quantity Receive F38" - Rec."Restack. Quantity Deliver F38")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value38.';
@@ -1125,10 +1125,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 38");
+                        LookupRestackingLines(Rec."Variant 38");
                     end;
                 }
-                field("Field 39"; "Field 39")
+                field("Field 39"; Rec."Field 39")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 39.';
@@ -1138,10 +1138,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 39", "Field 39");
+                        CallRestackFromField(Rec."Variant 39", Rec."Field 39");
                     end;
                 }
-                field(RestackingText39; "Restack. Quantity Receive F39" - "Restack. Quantity Deliver F39")
+                field(RestackingText39; Rec."Restack. Quantity Receive F39" - Rec."Restack. Quantity Deliver F39")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value39.';
@@ -1153,10 +1153,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 39");
+                        LookupRestackingLines(Rec."Variant 39");
                     end;
                 }
-                field("Field 40"; "Field 40")
+                field("Field 40"; Rec."Field 40")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 40.';
@@ -1166,10 +1166,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnAssistEdit()
                     begin
-                        CallRestackFromField("Variant 40", "Field 40");
+                        CallRestackFromField(Rec."Variant 40", Rec."Field 40");
                     end;
                 }
-                field(RestackingText40; "Restack. Quantity Receive F40" - "Restack. Quantity Deliver F40")
+                field(RestackingText40; Rec."Restack. Quantity Receive F40" - Rec."Restack. Quantity Deliver F40")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restacking Value40.';
@@ -1181,7 +1181,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupRestackingLines("Variant 40");
+                        LookupRestackingLines(Rec."Variant 40");
                     end;
                 }
             }
@@ -1245,8 +1245,8 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     trigger OnAfterGetCurrRecord()
     begin
-        InventoryMatrix_GTT.Get("Size Line No.");
-        ShowSize(InventoryMatrix_GTT);
+        TempInventoryMatrix_GTT.Get(Rec."Size Line No.");
+        ShowSize(TempInventoryMatrix_GTT);
         UpdateStatusText();
         FieldTextStyle_G := GetFieldTextStyle();
         TotalTextStyle_G := GetTotalTextStyle();
@@ -1255,7 +1255,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     trigger OnAfterGetRecord()
     begin
-        if "Line Type" = "Line Type"::Inventory then
+        if Rec."Line Type" = Rec."Line Type"::Inventory then
             CalcAllFields();
         FieldTextStyle_G := GetFieldTextStyle();
         TotalTextStyle_G := GetTotalTextStyle();
@@ -1310,12 +1310,12 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     trigger OnOpenPage()
     begin
-        InventoryMatrix_GTT.Copy(Rec, true);
+        TempInventoryMatrix_GTT.Copy(Rec, true);
         SetLineFilter();
     end;
 
     var
-        InventoryMatrix_GTT: Record "BET FN Inventory Matrix Rstkg" temporary;
+        TempInventoryMatrix_GTT: Record "BET FN Inventory Matrix Rstkg" temporary;
         SizeCaption_G: array[100] of Code[30];
         RestackCaption_G: array[100] of Text[30];
         NoOfSizes_G: Integer;
@@ -1580,18 +1580,18 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
     local procedure SetLineFilter()
     begin
         if ShowSizeLine_G then
-            SetFilter("Line Type", '<>%1', "Line Type"::" ")
+            Rec.SetFilter("Line Type", '<>%1', Rec."Line Type"::" ")
         else
-            SetFilter("Line Type", '<>%1&<>%2', "Line Type"::" ", "Line Type"::Size);
+            Rec.SetFilter("Line Type", '<>%1&<>%2', Rec."Line Type"::" ", Rec."Line Type"::Size);
 
-        SetFilter("Location Code", '<>%1', '');
+        Rec.SetFilter("Location Code", '<>%1', '');
     end;
 
     local procedure CallRestackFromField(Variant_P: Code[10]; QuantityField_P: Code[10])
     var
         ErrorText_L: Text[100];
     begin
-        if ("Line Type" = "Line Type"::Inventory) and ("Location Code" <> '') then begin
+        if (Rec."Line Type" = Rec."Line Type"::Inventory) and (Rec."Location Code" <> '') then begin
             ErrorText_L := Restacking(Rec, Variant_P, QuantityField_P, true);
             if ErrorText_L <> '' then
                 Error(ErrorText_L);
@@ -1601,131 +1601,131 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     local procedure CalcAllFields()
     begin
-        CalcFields("Restack. Quantity Deliver F1");
-        CalcFields("Restack. Quantity Receive F1");
-        CalcFields("Restack. Quantity Deliver F2");
-        CalcFields("Restack. Quantity Receive F2");
-        CalcFields("Restack. Quantity Deliver F3");
-        CalcFields("Restack. Quantity Receive F3");
-        CalcFields("Restack. Quantity Deliver F4");
-        CalcFields("Restack. Quantity Receive F4");
-        CalcFields("Restack. Quantity Deliver F5");
-        CalcFields("Restack. Quantity Receive F5");
-        CalcFields("Restack. Quantity Deliver F6");
-        CalcFields("Restack. Quantity Receive F6");
-        CalcFields("Restack. Quantity Deliver F7");
-        CalcFields("Restack. Quantity Receive F7");
-        CalcFields("Restack. Quantity Deliver F8");
-        CalcFields("Restack. Quantity Receive F8");
-        CalcFields("Restack. Quantity Deliver F9");
-        CalcFields("Restack. Quantity Receive F9");
-        CalcFields("Restack. Quantity Deliver F10");
-        CalcFields("Restack. Quantity Receive F10");
-        CalcFields("Restack. Quantity Deliver F11");
-        CalcFields("Restack. Quantity Receive F11");
-        CalcFields("Restack. Quantity Deliver F12");
-        CalcFields("Restack. Quantity Receive F12");
-        CalcFields("Restack. Quantity Deliver F13");
-        CalcFields("Restack. Quantity Receive F13");
-        CalcFields("Restack. Quantity Deliver F14");
-        CalcFields("Restack. Quantity Receive F14");
-        CalcFields("Restack. Quantity Deliver F15");
-        CalcFields("Restack. Quantity Receive F15");
-        CalcFields("Restack. Quantity Deliver F16");
-        CalcFields("Restack. Quantity Receive F16");
-        CalcFields("Restack. Quantity Deliver F17");
-        CalcFields("Restack. Quantity Receive F17");
-        CalcFields("Restack. Quantity Deliver F18");
-        CalcFields("Restack. Quantity Receive F18");
-        CalcFields("Restack. Quantity Deliver F19");
-        CalcFields("Restack. Quantity Receive F19");
-        CalcFields("Restack. Quantity Deliver F20");
-        CalcFields("Restack. Quantity Receive F20");
+        Rec.CalcFields("Restack. Quantity Deliver F1");
+        Rec.CalcFields("Restack. Quantity Receive F1");
+        Rec.CalcFields("Restack. Quantity Deliver F2");
+        Rec.CalcFields("Restack. Quantity Receive F2");
+        Rec.CalcFields("Restack. Quantity Deliver F3");
+        Rec.CalcFields("Restack. Quantity Receive F3");
+        Rec.CalcFields("Restack. Quantity Deliver F4");
+        Rec.CalcFields("Restack. Quantity Receive F4");
+        Rec.CalcFields("Restack. Quantity Deliver F5");
+        Rec.CalcFields("Restack. Quantity Receive F5");
+        Rec.CalcFields("Restack. Quantity Deliver F6");
+        Rec.CalcFields("Restack. Quantity Receive F6");
+        Rec.CalcFields("Restack. Quantity Deliver F7");
+        Rec.CalcFields("Restack. Quantity Receive F7");
+        Rec.CalcFields("Restack. Quantity Deliver F8");
+        Rec.CalcFields("Restack. Quantity Receive F8");
+        Rec.CalcFields("Restack. Quantity Deliver F9");
+        Rec.CalcFields("Restack. Quantity Receive F9");
+        Rec.CalcFields("Restack. Quantity Deliver F10");
+        Rec.CalcFields("Restack. Quantity Receive F10");
+        Rec.CalcFields("Restack. Quantity Deliver F11");
+        Rec.CalcFields("Restack. Quantity Receive F11");
+        Rec.CalcFields("Restack. Quantity Deliver F12");
+        Rec.CalcFields("Restack. Quantity Receive F12");
+        Rec.CalcFields("Restack. Quantity Deliver F13");
+        Rec.CalcFields("Restack. Quantity Receive F13");
+        Rec.CalcFields("Restack. Quantity Deliver F14");
+        Rec.CalcFields("Restack. Quantity Receive F14");
+        Rec.CalcFields("Restack. Quantity Deliver F15");
+        Rec.CalcFields("Restack. Quantity Receive F15");
+        Rec.CalcFields("Restack. Quantity Deliver F16");
+        Rec.CalcFields("Restack. Quantity Receive F16");
+        Rec.CalcFields("Restack. Quantity Deliver F17");
+        Rec.CalcFields("Restack. Quantity Receive F17");
+        Rec.CalcFields("Restack. Quantity Deliver F18");
+        Rec.CalcFields("Restack. Quantity Receive F18");
+        Rec.CalcFields("Restack. Quantity Deliver F19");
+        Rec.CalcFields("Restack. Quantity Receive F19");
+        Rec.CalcFields("Restack. Quantity Deliver F20");
+        Rec.CalcFields("Restack. Quantity Receive F20");
 
         // beterna CLI 19.05.20 #1405...
-        CalcFields("Restack. Quantity Deliver F21");
-        CalcFields("Restack. Quantity Receive F21");
-        CalcFields("Restack. Quantity Deliver F22");
-        CalcFields("Restack. Quantity Receive F22");
-        CalcFields("Restack. Quantity Deliver F23");
-        CalcFields("Restack. Quantity Receive F23");
-        CalcFields("Restack. Quantity Deliver F24");
-        CalcFields("Restack. Quantity Receive F24");
-        CalcFields("Restack. Quantity Deliver F25");
-        CalcFields("Restack. Quantity Receive F25");
-        CalcFields("Restack. Quantity Deliver F26");
-        CalcFields("Restack. Quantity Receive F26");
-        CalcFields("Restack. Quantity Deliver F27");
-        CalcFields("Restack. Quantity Receive F27");
-        CalcFields("Restack. Quantity Deliver F28");
-        CalcFields("Restack. Quantity Receive F28");
-        CalcFields("Restack. Quantity Deliver F29");
-        CalcFields("Restack. Quantity Receive F29");
-        CalcFields("Restack. Quantity Deliver F30");
-        CalcFields("Restack. Quantity Receive F30");
-        CalcFields("Restack. Quantity Deliver F31");
-        CalcFields("Restack. Quantity Receive F31");
-        CalcFields("Restack. Quantity Deliver F32");
-        CalcFields("Restack. Quantity Receive F32");
-        CalcFields("Restack. Quantity Deliver F33");
-        CalcFields("Restack. Quantity Receive F33");
-        CalcFields("Restack. Quantity Deliver F34");
-        CalcFields("Restack. Quantity Receive F34");
-        CalcFields("Restack. Quantity Deliver F35");
-        CalcFields("Restack. Quantity Receive F35");
-        CalcFields("Restack. Quantity Deliver F36");
-        CalcFields("Restack. Quantity Receive F36");
-        CalcFields("Restack. Quantity Deliver F37");
-        CalcFields("Restack. Quantity Receive F37");
-        CalcFields("Restack. Quantity Deliver F38");
-        CalcFields("Restack. Quantity Receive F38");
-        CalcFields("Restack. Quantity Deliver F39");
-        CalcFields("Restack. Quantity Receive F39");
-        CalcFields("Restack. Quantity Deliver F40");
-        CalcFields("Restack. Quantity Receive F40");
+        Rec.CalcFields("Restack. Quantity Deliver F21");
+        Rec.CalcFields("Restack. Quantity Receive F21");
+        Rec.CalcFields("Restack. Quantity Deliver F22");
+        Rec.CalcFields("Restack. Quantity Receive F22");
+        Rec.CalcFields("Restack. Quantity Deliver F23");
+        Rec.CalcFields("Restack. Quantity Receive F23");
+        Rec.CalcFields("Restack. Quantity Deliver F24");
+        Rec.CalcFields("Restack. Quantity Receive F24");
+        Rec.CalcFields("Restack. Quantity Deliver F25");
+        Rec.CalcFields("Restack. Quantity Receive F25");
+        Rec.CalcFields("Restack. Quantity Deliver F26");
+        Rec.CalcFields("Restack. Quantity Receive F26");
+        Rec.CalcFields("Restack. Quantity Deliver F27");
+        Rec.CalcFields("Restack. Quantity Receive F27");
+        Rec.CalcFields("Restack. Quantity Deliver F28");
+        Rec.CalcFields("Restack. Quantity Receive F28");
+        Rec.CalcFields("Restack. Quantity Deliver F29");
+        Rec.CalcFields("Restack. Quantity Receive F29");
+        Rec.CalcFields("Restack. Quantity Deliver F30");
+        Rec.CalcFields("Restack. Quantity Receive F30");
+        Rec.CalcFields("Restack. Quantity Deliver F31");
+        Rec.CalcFields("Restack. Quantity Receive F31");
+        Rec.CalcFields("Restack. Quantity Deliver F32");
+        Rec.CalcFields("Restack. Quantity Receive F32");
+        Rec.CalcFields("Restack. Quantity Deliver F33");
+        Rec.CalcFields("Restack. Quantity Receive F33");
+        Rec.CalcFields("Restack. Quantity Deliver F34");
+        Rec.CalcFields("Restack. Quantity Receive F34");
+        Rec.CalcFields("Restack. Quantity Deliver F35");
+        Rec.CalcFields("Restack. Quantity Receive F35");
+        Rec.CalcFields("Restack. Quantity Deliver F36");
+        Rec.CalcFields("Restack. Quantity Receive F36");
+        Rec.CalcFields("Restack. Quantity Deliver F37");
+        Rec.CalcFields("Restack. Quantity Receive F37");
+        Rec.CalcFields("Restack. Quantity Deliver F38");
+        Rec.CalcFields("Restack. Quantity Receive F38");
+        Rec.CalcFields("Restack. Quantity Deliver F39");
+        Rec.CalcFields("Restack. Quantity Receive F39");
+        Rec.CalcFields("Restack. Quantity Deliver F40");
+        Rec.CalcFields("Restack. Quantity Receive F40");
         // ...beterna CLI 19.05.20
 
-        RestackingTextStyle1_G := GetRestackingTextStyle("Variant 1");
-        RestackingTextStyle2_G := GetRestackingTextStyle("Variant 2");
-        RestackingTextStyle3_G := GetRestackingTextStyle("Variant 3");
-        RestackingTextStyle4_G := GetRestackingTextStyle("Variant 4");
-        RestackingTextStyle5_G := GetRestackingTextStyle("Variant 5");
-        RestackingTextStyle6_G := GetRestackingTextStyle("Variant 6");
-        RestackingTextStyle7_G := GetRestackingTextStyle("Variant 7");
-        RestackingTextStyle8_G := GetRestackingTextStyle("Variant 8");
-        RestackingTextStyle9_G := GetRestackingTextStyle("Variant 9");
-        RestackingTextStyle10_G := GetRestackingTextStyle("Variant 10");
-        RestackingTextStyle11_G := GetRestackingTextStyle("Variant 11");
-        RestackingTextStyle12_G := GetRestackingTextStyle("Variant 12");
-        RestackingTextStyle13_G := GetRestackingTextStyle("Variant 13");
-        RestackingTextStyle14_G := GetRestackingTextStyle("Variant 14");
-        RestackingTextStyle15_G := GetRestackingTextStyle("Variant 15");
-        RestackingTextStyle16_G := GetRestackingTextStyle("Variant 16");
-        RestackingTextStyle17_G := GetRestackingTextStyle("Variant 17");
-        RestackingTextStyle18_G := GetRestackingTextStyle("Variant 18");
-        RestackingTextStyle19_G := GetRestackingTextStyle("Variant 19");
-        RestackingTextStyle20_G := GetRestackingTextStyle("Variant 20");
+        RestackingTextStyle1_G := GetRestackingTextStyle(Rec."Variant 1");
+        RestackingTextStyle2_G := GetRestackingTextStyle(Rec."Variant 2");
+        RestackingTextStyle3_G := GetRestackingTextStyle(Rec."Variant 3");
+        RestackingTextStyle4_G := GetRestackingTextStyle(Rec."Variant 4");
+        RestackingTextStyle5_G := GetRestackingTextStyle(Rec."Variant 5");
+        RestackingTextStyle6_G := GetRestackingTextStyle(Rec."Variant 6");
+        RestackingTextStyle7_G := GetRestackingTextStyle(Rec."Variant 7");
+        RestackingTextStyle8_G := GetRestackingTextStyle(Rec."Variant 8");
+        RestackingTextStyle9_G := GetRestackingTextStyle(Rec."Variant 9");
+        RestackingTextStyle10_G := GetRestackingTextStyle(Rec."Variant 10");
+        RestackingTextStyle11_G := GetRestackingTextStyle(Rec."Variant 11");
+        RestackingTextStyle12_G := GetRestackingTextStyle(Rec."Variant 12");
+        RestackingTextStyle13_G := GetRestackingTextStyle(Rec."Variant 13");
+        RestackingTextStyle14_G := GetRestackingTextStyle(Rec."Variant 14");
+        RestackingTextStyle15_G := GetRestackingTextStyle(Rec."Variant 15");
+        RestackingTextStyle16_G := GetRestackingTextStyle(Rec."Variant 16");
+        RestackingTextStyle17_G := GetRestackingTextStyle(Rec."Variant 17");
+        RestackingTextStyle18_G := GetRestackingTextStyle(Rec."Variant 18");
+        RestackingTextStyle19_G := GetRestackingTextStyle(Rec."Variant 19");
+        RestackingTextStyle20_G := GetRestackingTextStyle(Rec."Variant 20");
         // beterna CLI 19.05.20 #1405...
-        RestackingTextStyle21_G := GetRestackingTextStyle("Variant 21");
-        RestackingTextStyle22_G := GetRestackingTextStyle("Variant 22");
-        RestackingTextStyle23_G := GetRestackingTextStyle("Variant 23");
-        RestackingTextStyle24_G := GetRestackingTextStyle("Variant 24");
-        RestackingTextStyle25_G := GetRestackingTextStyle("Variant 25");
-        RestackingTextStyle26_G := GetRestackingTextStyle("Variant 26");
-        RestackingTextStyle27_G := GetRestackingTextStyle("Variant 27");
-        RestackingTextStyle28_G := GetRestackingTextStyle("Variant 28");
-        RestackingTextStyle29_G := GetRestackingTextStyle("Variant 29");
-        RestackingTextStyle30_G := GetRestackingTextStyle("Variant 30");
-        RestackingTextStyle31_G := GetRestackingTextStyle("Variant 31");
-        RestackingTextStyle32_G := GetRestackingTextStyle("Variant 32");
-        RestackingTextStyle33_G := GetRestackingTextStyle("Variant 33");
-        RestackingTextStyle34_G := GetRestackingTextStyle("Variant 34");
-        RestackingTextStyle35_G := GetRestackingTextStyle("Variant 35");
-        RestackingTextStyle36_G := GetRestackingTextStyle("Variant 36");
-        RestackingTextStyle37_G := GetRestackingTextStyle("Variant 37");
-        RestackingTextStyle38_G := GetRestackingTextStyle("Variant 38");
-        RestackingTextStyle39_G := GetRestackingTextStyle("Variant 39");
-        RestackingTextStyle40_G := GetRestackingTextStyle("Variant 40");
+        RestackingTextStyle21_G := GetRestackingTextStyle(Rec."Variant 21");
+        RestackingTextStyle22_G := GetRestackingTextStyle(Rec."Variant 22");
+        RestackingTextStyle23_G := GetRestackingTextStyle(Rec."Variant 23");
+        RestackingTextStyle24_G := GetRestackingTextStyle(Rec."Variant 24");
+        RestackingTextStyle25_G := GetRestackingTextStyle(Rec."Variant 25");
+        RestackingTextStyle26_G := GetRestackingTextStyle(Rec."Variant 26");
+        RestackingTextStyle27_G := GetRestackingTextStyle(Rec."Variant 27");
+        RestackingTextStyle28_G := GetRestackingTextStyle(Rec."Variant 28");
+        RestackingTextStyle29_G := GetRestackingTextStyle(Rec."Variant 29");
+        RestackingTextStyle30_G := GetRestackingTextStyle(Rec."Variant 30");
+        RestackingTextStyle31_G := GetRestackingTextStyle(Rec."Variant 31");
+        RestackingTextStyle32_G := GetRestackingTextStyle(Rec."Variant 32");
+        RestackingTextStyle33_G := GetRestackingTextStyle(Rec."Variant 33");
+        RestackingTextStyle34_G := GetRestackingTextStyle(Rec."Variant 34");
+        RestackingTextStyle35_G := GetRestackingTextStyle(Rec."Variant 35");
+        RestackingTextStyle36_G := GetRestackingTextStyle(Rec."Variant 36");
+        RestackingTextStyle37_G := GetRestackingTextStyle(Rec."Variant 37");
+        RestackingTextStyle38_G := GetRestackingTextStyle(Rec."Variant 38");
+        RestackingTextStyle39_G := GetRestackingTextStyle(Rec."Variant 39");
+        RestackingTextStyle40_G := GetRestackingTextStyle(Rec."Variant 40");
         // ...beterna CLI 19.05.20
     end;
 
@@ -1736,7 +1736,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         LastRestackingQuantity_L: Integer;
         ErrorText_L: Text;
     begin
-        if ("Line Type" <> "Line Type"::Inventory) or ("Location Code" = '') then
+        if (Rec."Line Type" <> Rec."Line Type"::Inventory) or (Rec."Location Code" = '') then
             exit;
 
         LastRestackingQuantity_L := RestackingQuantity_G;
@@ -1746,20 +1746,20 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
         // beterna CLI 19.05.20 #1405...
         // statt: for i_L := FieldNo("Field 1") to FieldNo("Field 20") do
-        for i_L := FieldNo("Field 1") to FieldNo("Field 40") do
+        for i_L := Rec.FieldNo("Field 1") to Rec.FieldNo("Field 40") do
             // ...beterna CLI 19.05.20
             if Format(MatrixLineRecRef.Field(300 + i_L)) <> '' then begin  //Variante
                 if (RestackingType_G = RestackingType_G::Deliver) then
                     if Format(MatrixLineRecRef.Field(i_L)) <> '' then
                         // beterna CLI 19.05.20 #1405...
                         // statt: ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
-                        ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 40"));
+                        ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = Rec.FieldNo("Field 40"));
                 // ...beterna CLI 19.05.20
 
                 if (RestackingType_G = RestackingType_G::Receive) then
                     // beterna CLI 19.05.20 #1405...
                     // statt: ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
-                    ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 40"));
+                    ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = Rec.FieldNo("Field 40"));
                 // ...beterna CLI 19.05.20
 
 
@@ -2046,7 +2046,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
         if not CollectDelivery_G and (RestackingType_G = RestackingType_G::Deliver) then begin
             InvRestackingLines_LT.Reset();
-            InvRestackingLines_LT.SetRange("Item No.", "Item No.");
+            InvRestackingLines_LT.SetRange("Item No.", Rec."Item No.");
             InvRestackingLines_LT.SetFilter("To Location", '%1', '');
             if not InvRestackingLines_LT.IsEmpty() then
                 RestackingType_G := RestackingType_G::Receive;
@@ -2080,7 +2080,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
         if SplitReceive_G then begin
             InvRestackingLines_LT.Reset();
-            InvRestackingLines_LT.SetRange("Item No.", "Item No.");
+            InvRestackingLines_LT.SetRange("Item No.", Rec."Item No.");
             InvRestackingLines_LT.SetFilter("To Location", '%1', '');
             if (InvRestackingLines_LT.Count() <> 1) then begin
                 SplitReceive_G := false;
@@ -2109,9 +2109,9 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             exit('');
 
         InvRestackingLines_LT.Reset();
-        InvRestackingLines_LT.SetRange("Item No.", "Item No.");
+        InvRestackingLines_LT.SetRange("Item No.", Rec."Item No.");
         InvRestackingLines_LT.SetRange("Variant Code", Variant_P);
-        InvRestackingLines_LT.SetRange("From Location", "Location Code");
+        InvRestackingLines_LT.SetRange("From Location", Rec."Location Code");
         InvRestackingLines_LT.SetRange("To Location", '');
         if not InvRestackingLines_LT.IsEmpty() then
             exit('Attention')
@@ -2121,36 +2121,36 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     local procedure GetFieldTextStyle(): Text
     begin
-        case "Line Type" of
-            "Line Type"::Inventory:
+        case Rec."Line Type" of
+            Rec."Line Type"::Inventory:
                 exit('Strong');
-            "Line Type"::"Purch. Order":
+            Rec."Line Type"::"Purch. Order":
                 exit('Subordinate');
-            "Line Type"::Sale:
+            Rec."Line Type"::Sale:
                 exit('StandardAccent');
         end;
     end;
 
     local procedure GetTotalTextStyle(): Text
     begin
-        case "Line Type" of
-            "Line Type"::Inventory:
+        case Rec."Line Type" of
+            Rec."Line Type"::Inventory:
                 exit('Strong');
-            "Line Type"::"Purch. Order":
+            Rec."Line Type"::"Purch. Order":
                 exit('Subordinate');
-            "Line Type"::Sale:
+            Rec."Line Type"::Sale:
                 exit('StrongAccent');
         end;
     end;
 
     local procedure GetMasterDataTextStyle(): Text
     begin
-        case "Line Type" of
-            "Line Type"::Inventory:
+        case Rec."Line Type" of
+            Rec."Line Type"::Inventory:
                 exit('None');
-            "Line Type"::"Purch. Order":
+            Rec."Line Type"::"Purch. Order":
                 exit('Subordinate');
-            "Line Type"::Sale:
+            Rec."Line Type"::Sale:
                 exit('StandardAccent');
         end;
     end;
@@ -2196,45 +2196,45 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
     procedure LookupRestackingLines(Variant_P: Code[10])
     var
         InventoryRestacking_LT: Record "BET FN Inventory Rstkg Lns";
-        InventoryRestacking_LTT: Record "BET FN Inventory Rstkg Lns" temporary;
+        TempInventoryRestacking_LTT: Record "BET FN Inventory Rstkg Lns" temporary;
     begin
-        InventoryRestacking_LTT.Reset();
-        InventoryRestacking_LTT.DeleteAll();
+        TempInventoryRestacking_LTT.Reset();
+        TempInventoryRestacking_LTT.DeleteAll();
 
         InventoryRestacking_LT.Reset();
         InventoryRestacking_LT.SetCurrentKey("Item No.", "Variant Code", "To Location");
-        InventoryRestacking_LT.SetRange("Item No.", "Item No.");
+        InventoryRestacking_LT.SetRange("Item No.", Rec."Item No.");
         InventoryRestacking_LT.SetRange("Variant Code", Variant_P);
-        InventoryRestacking_LT.SetRange("To Location", "Location Code");
+        InventoryRestacking_LT.SetRange("To Location", Rec."Location Code");
         if InventoryRestacking_LT.FindSet() then
             repeat
-                InventoryRestacking_LTT.Init();
-                InventoryRestacking_LTT := InventoryRestacking_LT;
-                InventoryRestacking_LTT.Insert();
+                TempInventoryRestacking_LTT.Init();
+                TempInventoryRestacking_LTT := InventoryRestacking_LT;
+                TempInventoryRestacking_LTT.Insert();
             until InventoryRestacking_LT.Next() = 0;
 
         InventoryRestacking_LT.Reset();
         InventoryRestacking_LT.SetCurrentKey("Item No.", "Variant Code", "From Location");
-        InventoryRestacking_LT.SetRange("Item No.", "Item No.");
+        InventoryRestacking_LT.SetRange("Item No.", Rec."Item No.");
         InventoryRestacking_LT.SetRange("Variant Code", Variant_P);
-        InventoryRestacking_LT.SetRange("From Location", "Location Code");
+        InventoryRestacking_LT.SetRange("From Location", Rec."Location Code");
         if InventoryRestacking_LT.FindSet() then
             repeat
-                InventoryRestacking_LTT.Init();
-                InventoryRestacking_LTT := InventoryRestacking_LT;
-                InventoryRestacking_LTT.Insert();
+                TempInventoryRestacking_LTT.Init();
+                TempInventoryRestacking_LTT := InventoryRestacking_LT;
+                TempInventoryRestacking_LTT.Insert();
             until InventoryRestacking_LT.Next() = 0;
 
-        Page.RunModal(0, InventoryRestacking_LTT);
+        Page.RunModal(0, TempInventoryRestacking_LTT);
     end;
 
     local procedure ProcessItemTracking()
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
         InvRestackingLines2_LT: Record "BET FN Inventory Rstkg Lns";
-        InvRestackingLines_LTT: Record "BET FN Inventory Rstkg Lns" temporary;
+        TempInvRestackingLines_LTT: Record "BET FN Inventory Rstkg Lns" temporary;
         Item_LT: Record Item;
-        KeepinStockQuantities_LTT: Record "BET FN Keep In Stock Qties" temporary;
+        TempKeepinStockQuantities_LTT: Record "BET FN Keep In Stock Qties" temporary;
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
         EntryNo_L: Integer;
         IdentNo_L: Code[20];
@@ -2247,16 +2247,16 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 Item_LT.Get(InvRestackingLines_LT."Item No.");
                 if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then
                     //Verteilung für Artikelvariante und Lagerort zusammen durchführen (falls Empfang aufgeteilt wurde)
-                    if not KeepinStockQuantities_LTT.Get(InvRestackingLines_LT."Item No.", InvRestackingLines_LT."Variant Code", InvRestackingLines_LT."From Location", 0D) then begin
-                        KeepinStockQuantities_LTT.Init();
-                        KeepinStockQuantities_LTT."Item No." := InvRestackingLines_LT."Item No.";
-                        KeepinStockQuantities_LTT."Variant Code" := InvRestackingLines_LT."Variant Code";
-                        KeepinStockQuantities_LTT."Location Code" := InvRestackingLines_LT."From Location";
-                        KeepinStockQuantities_LTT.Insert();
+                    if not TempKeepinStockQuantities_LTT.Get(InvRestackingLines_LT."Item No.", InvRestackingLines_LT."Variant Code", InvRestackingLines_LT."From Location", 0D) then begin
+                        TempKeepinStockQuantities_LTT.Init();
+                        TempKeepinStockQuantities_LTT."Item No." := InvRestackingLines_LT."Item No.";
+                        TempKeepinStockQuantities_LTT."Variant Code" := InvRestackingLines_LT."Variant Code";
+                        TempKeepinStockQuantities_LTT."Location Code" := InvRestackingLines_LT."From Location";
+                        TempKeepinStockQuantities_LTT.Insert();
 
                         //Hole Bestand je Identnummer
-                        InvRestackingLines_LTT.Reset();
-                        InvRestackingLines_LTT.DeleteAll();
+                        TempInvRestackingLines_LTT.Reset();
+                        TempInvRestackingLines_LTT.DeleteAll();
                         ItemLedgerEntry_LT.Reset();
                         ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
                         ItemLedgerEntry_LT.SetRange("Item No.", InvRestackingLines_LT."Item No.");
@@ -2270,25 +2270,25 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                                     IdentNo_L := ItemLedgerEntry_LT."Serial No."
                                 else
                                     IdentNo_L := ItemLedgerEntry_LT."Lot No.";
-                                InvRestackingLines_LTT.Reset();
-                                InvRestackingLines_LTT.SetRange("Item No.", InvRestackingLines_LT."Item No.");
-                                InvRestackingLines_LTT.SetRange("Ident No.", IdentNo_L);
-                                if InvRestackingLines_LTT.Find('-') then begin
-                                    InvRestackingLines_LTT.Quantity += ItemLedgerEntry_LT."Remaining Quantity";
-                                    InvRestackingLines_LTT.Modify();
+                                TempInvRestackingLines_LTT.Reset();
+                                TempInvRestackingLines_LTT.SetRange("Item No.", InvRestackingLines_LT."Item No.");
+                                TempInvRestackingLines_LTT.SetRange("Ident No.", IdentNo_L);
+                                if TempInvRestackingLines_LTT.Find('-') then begin
+                                    TempInvRestackingLines_LTT.Quantity += ItemLedgerEntry_LT."Remaining Quantity";
+                                    TempInvRestackingLines_LTT.Modify();
                                 end else begin
-                                    InvRestackingLines_LTT := InvRestackingLines_LT;
+                                    TempInvRestackingLines_LTT := InvRestackingLines_LT;
                                     EntryNo_L += 1;
-                                    InvRestackingLines_LTT."Line No." := EntryNo_L;
-                                    InvRestackingLines_LTT."Ident No." := IdentNo_L;
-                                    InvRestackingLines_LTT.Quantity := ItemLedgerEntry_LT."Remaining Quantity";
-                                    InvRestackingLines_LTT.Insert();
+                                    TempInvRestackingLines_LTT."Line No." := EntryNo_L;
+                                    TempInvRestackingLines_LTT."Ident No." := IdentNo_L;
+                                    TempInvRestackingLines_LTT.Quantity := ItemLedgerEntry_LT."Remaining Quantity";
+                                    TempInvRestackingLines_LTT.Insert();
                                 end;
                             until ItemLedgerEntry_LT.Next() = 0;
 
                         //Verarbeite alle Zeilen zu Lagerort Artikelvariante
-                        InvRestackingLines_LTT.Reset();
-                        InvRestackingLines_LTT.FindSet(true, false);
+                        TempInvRestackingLines_LTT.Reset();
+                        TempInvRestackingLines_LTT.FindSet(true, false);
                         repeat
                             InvRestackingLines2_LT.Reset();
                             InvRestackingLines2_LT.SetCurrentKey("Item No.", "Variant Code", "From Location");
@@ -2299,25 +2299,25 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                             if InvRestackingLines2_LT.FindSet(true, false) then
                                 repeat
                                     QtyToShip_L := InvRestackingLines2_LT.Quantity;
-                                    if InvRestackingLines_LTT.Quantity >= QtyToShip_L then begin
-                                        InvRestackingLines2_LT."Ident No." := InvRestackingLines_LTT."Ident No.";
+                                    if TempInvRestackingLines_LTT.Quantity >= QtyToShip_L then begin
+                                        InvRestackingLines2_LT."Ident No." := TempInvRestackingLines_LTT."Ident No.";
                                         InvRestackingLines2_LT.Modify();
-                                        InvRestackingLines_LTT.Quantity := InvRestackingLines_LTT.Quantity - QtyToShip_L;
-                                        InvRestackingLines_LTT.Modify();
+                                        TempInvRestackingLines_LTT.Quantity := TempInvRestackingLines_LTT.Quantity - QtyToShip_L;
+                                        TempInvRestackingLines_LTT.Modify();
                                     end else begin
-                                        InvRestackingLines2_LT."Ident No." := InvRestackingLines_LTT."Ident No.";
-                                        InvRestackingLines2_LT.Quantity := InvRestackingLines_LTT.Quantity;
+                                        InvRestackingLines2_LT."Ident No." := TempInvRestackingLines_LTT."Ident No.";
+                                        InvRestackingLines2_LT.Quantity := TempInvRestackingLines_LTT.Quantity;
                                         InvRestackingLines2_LT.Modify();
-                                        QtyToShip_L := QtyToShip_L - InvRestackingLines_LTT.Quantity;
+                                        QtyToShip_L := QtyToShip_L - TempInvRestackingLines_LTT.Quantity;
                                         InvRestackingLines2_LT."Line No." := 0;
                                         InvRestackingLines2_LT.Quantity := QtyToShip_L;
                                         InvRestackingLines2_LT."Ident No." := '';
                                         InvRestackingLines2_LT.Insert(true);
-                                        InvRestackingLines_LTT.Quantity := 0;
-                                        InvRestackingLines_LTT.Modify();
+                                        TempInvRestackingLines_LTT.Quantity := 0;
+                                        TempInvRestackingLines_LTT.Modify();
                                     end;
-                                until (InvRestackingLines2_LT.Next() = 0) or (InvRestackingLines_LTT.Quantity = 0);
-                        until (InvRestackingLines_LTT.Next() = 0) or InvRestackingLines2_LT.IsEmpty();
+                                until (InvRestackingLines2_LT.Next() = 0) or (TempInvRestackingLines_LTT.Quantity = 0);
+                        until (TempInvRestackingLines_LTT.Next() = 0) or InvRestackingLines2_LT.IsEmpty();
                     end;
             until InvRestackingLines_LT.Next() = 0;
     end;
@@ -2432,7 +2432,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
     [Scope('OnPrem')]
     procedure PrintRegInventoryMatrix(PrintAsMail: Boolean; RegistrationNo_P: Code[20])
     begin
-        PrintRegInventoryMatrix(PrintAsMail, RegistrationNo_P, '');
+        Rec.PrintRegInventoryMatrix(PrintAsMail, RegistrationNo_P, '');
     end;
 
     [Scope('OnPrem')]

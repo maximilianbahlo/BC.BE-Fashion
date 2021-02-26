@@ -2264,10 +2264,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     begin
         //### prüft, ob es zur übergebenen Ebene eine übergeordnete (1) oder untergeordnete (-1) Ebene gibt
 
-        PlanView_PT.FilterGroup := 2;
+        PlanView_PT.FilterGroup(2);
         Evaluate(DocNo_L, PlanView_PT.GetFilter("Planning Document No."));
         Evaluate(Vert_L, PlanView_PT.GetFilter("Planning Document Level"));
-        PlanView_PT.FilterGroup := 0;
+        PlanView_PT.FilterGroup(0);
 
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", DocNo_L);

@@ -19,27 +19,27 @@ page 5407615 "BET FN OLAP Setup List"
             repeater(Control50001)
             {
                 ShowCaption = false;
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("OLEDB User"; "OLEDB User")
+                field("OLEDB User"; Rec."OLEDB User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the OLEDB User.';
                 }
-                field("OLEDB PW"; "OLEDB PW")
+                field("OLEDB PW"; Rec."OLEDB PW")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the OLEDB PW.';
                 }
-                field("Connection Timeout"; "Connection Timeout")
+                field("Connection Timeout"; Rec."Connection Timeout")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Connection Timeout.';
                 }
-                field("Command Timeout"; "Command Timeout")
+                field("Command Timeout"; Rec."Command Timeout")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Command Timeout.';

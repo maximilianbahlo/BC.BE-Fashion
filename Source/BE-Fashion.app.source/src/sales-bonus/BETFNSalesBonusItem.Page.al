@@ -17,84 +17,84 @@ page 5079348 "BET FN Sales Bonus Item"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Item Variant"; "Item Variant")
+                field("Item Variant"; Rec."Item Variant")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant.';
                     Editable = "Item VariantEditable";
                     Visible = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = ColourEditable;
                     Visible = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = "Size RunEditable";
                     Visible = false;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Editable = SizeEditable;
                     Visible = false;
                 }
-                field(Subtype; Subtype)
+                field(Subtype; Rec.Subtype)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Subtype.';
                     Editable = SubtypeEditable;
                 }
-                field("Sub Code"; "Sub Code")
+                field("Sub Code"; Rec."Sub Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sub Code.';
                     Editable = "Sub CodeEditable";
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Date.';
                 }
-                field("Bonus Code"; "Bonus Code")
+                field("Bonus Code"; Rec."Bonus Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bonus Code.';
                 }
-                field("Bonus Type"; "Bonus Type")
+                field("Bonus Type"; Rec."Bonus Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bonus Type.';
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Bonus Amount"; "Bonus Amount")
+                field("Bonus Amount"; Rec."Bonus Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bonus Amount.';
@@ -133,7 +133,7 @@ page 5079348 "BET FN Sales Bonus Item"
 
     local procedure ItemVariantOnBeforeInput()
     begin
-        if Type = Type::Item then
+        if Rec.Type = Rec.Type::Item then
             "Item VariantEditable" := true
         else
             "Item VariantEditable" := false;
@@ -141,7 +141,7 @@ page 5079348 "BET FN Sales Bonus Item"
 
     local procedure ColourOnBeforeInput()
     begin
-        if Type = Type::Item then
+        if Rec.Type = Rec.Type::Item then
             ColourEditable := true
         else
             ColourEditable := false;
@@ -149,7 +149,7 @@ page 5079348 "BET FN Sales Bonus Item"
 
     local procedure SizeRunOnBeforeInput()
     begin
-        if Type = Type::Item then
+        if Rec.Type = Rec.Type::Item then
             "Size RunEditable" := true
         else
             "Size RunEditable" := false;
@@ -157,7 +157,7 @@ page 5079348 "BET FN Sales Bonus Item"
 
     local procedure SizeOnBeforeInput()
     begin
-        if Type = Type::Item then
+        if Rec.Type = Rec.Type::Item then
             SizeEditable := true
         else
             SizeEditable := false;
@@ -165,7 +165,7 @@ page 5079348 "BET FN Sales Bonus Item"
 
     local procedure SubtypeOnBeforeInput()
     begin
-        if Type = Type::Item then
+        if Rec.Type = Rec.Type::Item then
             SubtypeEditable := false
         else
             SubtypeEditable := true;
@@ -173,7 +173,7 @@ page 5079348 "BET FN Sales Bonus Item"
 
     local procedure SubCodeOnBeforeInput()
     begin
-        if Type = Type::Item then
+        if Rec.Type = Rec.Type::Item then
             "Sub CodeEditable" := false
         else
             "Sub CodeEditable" := true;

@@ -20,7 +20,7 @@ page 5232639 "BET FN Advanced Text Mgt Lns"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';

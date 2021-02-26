@@ -34,293 +34,306 @@ page 5079392 "BET FN Sales Order Selctn Lt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = Basic, Suite;
                     Style = Attention;
                     StyleExpr = NoAttention_G;
                     ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
-                field("Prices Including VAT"; "Prices Including VAT")
+                field("Prices Including VAT"; Rec."Prices Including VAT")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Prices Including VAT.';
                 }
-                field("Substitute Order"; "BET FN Substitute Order")
+                field("Substitute Order"; Rec."BET FN Substitute Order")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Substitute Order.';
                 }
-                field("Attached to Block Order No."; "BET FN Attached To Blk Ord No")
+                field("Attached to Block Order No."; Rec."BET FN Attached To Blk Ord No")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Attached to Block Order No.';
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the number of the customer.';
                 }
-                field("Sell-to Customer Name"; "Sell-to Customer Name")
+                field("Sell-to Customer Name"; Rec."Sell-to Customer Name")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the name of the customer.';
                 }
-                field("Order Season"; "BET FN Order Season")
+                field("Order Season"; Rec."BET FN Order Season")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Order Season.';
                 }
-                field("Order Type (variable)"; "BET FN Order Type Variable")
+                field("Order Type (variable)"; Rec."BET FN Order Type Variable")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Order Type (variable).';
                 }
-                field("Order Date"; "Order Date")
+                field("Order Date"; Rec."Order Date")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Order Date.';
                 }
-                field("External Document No."; "External Document No.")
+                field("External Document No."; Rec."External Document No.")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies a document number that refers to the customer''s or vendor''s numbering system.';
                 }
-                field("Sell-to Post Code"; "Sell-to Post Code")
+                field("Sell-to Post Code"; Rec."Sell-to Post Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the postal code of the customer''s main address.';
                     Visible = false;
                 }
-                field("Sell-to Country/Region Code"; "Sell-to Country/Region Code")
+                field("Sell-to Country/Region Code"; Rec."Sell-to Country/Region Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the country/region code of the customer''s main address.';
                     Visible = false;
                 }
-                field("Sell-to Contact"; "Sell-to Contact")
+                field("Sell-to Contact"; Rec."Sell-to Contact")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the name of the contact person at the customer''s main address.';
                     Visible = false;
                 }
-                field("Bill-to Customer No."; "Bill-to Customer No.")
+                field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the number of the customer that you send or sent the invoice or credit memo to.';
                     Visible = false;
                 }
-                field("Bill-to Name"; "Bill-to Name")
+                field("Bill-to Name"; Rec."Bill-to Name")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the name of the customer that you send or sent the invoice or credit memo to.';
                     Visible = false;
                 }
-                field("Bill-to Post Code"; "Bill-to Post Code")
+                field("Bill-to Post Code"; Rec."Bill-to Post Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the postal code of the customer''s billing address.';
                     Visible = false;
                 }
-                field("Bill-to Country/Region Code"; "Bill-to Country/Region Code")
+                field("Bill-to Country/Region Code"; Rec."Bill-to Country/Region Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the country/region code of the customer''s billing address.';
                     Visible = false;
                 }
-                field("Bill-to Contact"; "Bill-to Contact")
+                field("Bill-to Contact"; Rec."Bill-to Contact")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the name of the contact person at the customer''s billing address.';
                     Visible = false;
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.';
                     Visible = false;
                 }
-                field("Ship-to Name"; "Ship-to Name")
+                field("Ship-to Name"; Rec."Ship-to Name")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the name of the customer at the address that the items are shipped to.';
                     Visible = false;
                 }
-                field("Ship-to Post Code"; "Ship-to Post Code")
+                field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the postal code of the address that the items are shipped to.';
                     Visible = false;
                 }
-                field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the country/region code of the address that the items are shipped to.';
                     Visible = false;
                 }
-                field("Ship-to Contact"; "Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the name of the contact person at the address that the items are shipped to.';
                     Visible = false;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the date when the posting of the sales document will be recorded.';
                     Visible = false;
                 }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     ApplicationArea = Dimensions;
                     ToolTip = 'Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
                     Visible = false;
                 }
-                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     ApplicationArea = Dimensions;
                     ToolTip = 'Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
                     Visible = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = Location;
                     ToolTip = 'Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.';
                 }
-                field("Quote No."; "Quote No.")
+                field("Quote No."; Rec."Quote No.")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the number of the sales quote that the sales order was created from. You can track the number to sales quote documents that you have printed, saved, or emailed.';
                     Visible = false;
                 }
-                field("Salesperson Code"; "Salesperson Code")
+                field("Salesperson Code"; Rec."Salesperson Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the name of the salesperson who is assigned to the customer.';
                     Visible = false;
                 }
-                field("Agent No."; "BET FN Agent No")
+                field("Agent No."; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Agent No.';
                 }
-                field("Assigned User ID"; "Assigned User ID")
+                field("Assigned User ID"; Rec."Assigned User ID")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the ID of the user who is responsible for the document.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the currency of amounts on the sales document.';
                     Visible = false;
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the date when the related document was created.';
                 }
-                field("Requested Delivery Date"; "Requested Delivery Date")
+                field("Requested Delivery Date"; Rec."Requested Delivery Date")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the date that the customer has asked for the order to be delivered.';
                     Visible = false;
                 }
-                field("Campaign No."; "Campaign No.")
+                field("Campaign No."; Rec."Campaign No.")
                 {
                     ApplicationArea = RelationshipMgmt;
                     ToolTip = 'Specifies the campaign number the document is linked to.';
                     Visible = false;
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.';
                 }
-                field("Order Quantity"; "BET FN Order Quantity")
+                field("Order Quantity"; Rec."BET FN Order Quantity")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Order Quantity.';
                 }
-                field("Outstanding Order Quantity"; "BET FN Outstanding Order Qty")
+                field("Outstanding Order Quantity"; Rec."BET FN Outstanding Order Qty")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Outstanding Order Quantity.';
                 }
-                field("Net Outstanding Order Amount"; "BET FN Net Outstanding Ord Amt")
+                field("Net Outstanding Order Amount"; Rec."BET FN Net Outstanding Ord Amt")
                 {
                     ApplicationArea = All;
                     BlankZero = true;
+                    ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 }
-                field("Block Order"; "BET FN Block Order")
+                field("Block Order"; Rec."BET FN Block Order")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Block Order.';
                 }
-                field("Payment Terms Code"; "Payment Terms Code")
+                field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.';
                     Visible = false;
                 }
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies when the sales invoice must be paid.';
                     Visible = false;
                 }
-                field("Payment Method Code"; "Payment Method Code")
+                field("Payment Method Code"; Rec."Payment Method Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Payment Method Code.';
                 }
-                field("Payment Discount %"; "Payment Discount %")
+                field("Payment Discount %"; Rec."Payment Discount %")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the payment discount percentage that is granted if the customer pays on or before the date entered in the Pmt. Discount Date field. The discount percentage is specified in the Payment Terms Code field.';
                     Visible = false;
                 }
-                field("Shipment Method Code"; "Shipment Method Code")
+                field("Shipment Method Code"; Rec."Shipment Method Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the delivery conditions of the related shipment, such as free on board (FOB).';
                     Visible = false;
                 }
-                field("Shipping Agent Code"; "Shipping Agent Code")
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the code for the shipping agent who is transporting the items.';
                     Visible = false;
                 }
-                field("Collective Delivery"; "BET FN Collective Delivery")
+                field("Collective Delivery"; Rec."BET FN Collective Delivery")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Collective Delivery.';
                 }
 
-                field("Shipping Agent Service Code"; "Shipping Agent Service Code")
+                field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.';
                     Visible = false;
                 }
-                field("Package Tracking No."; "Package Tracking No.")
+                field("Package Tracking No."; Rec."Package Tracking No.")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the shipping agent''s package number.';
                     Visible = false;
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = Basic, Suite;
                     StyleExpr = ShipDateStyle_G;
                     ToolTip = 'Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.';
                     Visible = false;
                 }
-                field("Shipping Advice"; "Shipping Advice")
+                field("Shipping Advice"; Rec."Shipping Advice")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies if the customer accepts partial shipment of orders.';
                     Visible = false;
                 }
-                field("Completely Shipped"; "Completely Shipped")
+                field("Completely Shipped"; Rec."Completely Shipped")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies whether all the items on the order have been shipped or, in the case of inbound items, completely received.';
                 }
-                field("Job Queue Status"; "Job Queue Status")
+                field("Job Queue Status"; Rec."Job Queue Status")
                 {
                     ApplicationArea = All;
                     Style = Unfavorable;
-                    StyleExpr = "Job Queue Status" = "Job Queue Status"::ERROR;
+                    StyleExpr = Rec."Job Queue Status" = Rec."Job Queue Status"::ERROR;
                     ToolTip = 'Specifies the status of a job queue entry or task that handles the posting of sales orders.';
                     Visible = JobQueueActive;
 
@@ -328,32 +341,32 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                     var
                         JobQueueEntry: Record "Job Queue Entry";
                     begin
-                        if "Job Queue Status" = "Job Queue Status"::" " then
+                        if Rec."Job Queue Status" = Rec."Job Queue Status"::" " then
                             exit;
-                        JobQueueEntry.ShowStatusMsg("Job Queue Entry ID");
+                        JobQueueEntry.ShowStatusMsg(Rec."Job Queue Entry ID");
                     end;
                 }
-                field("Amt. Ship. Not Inv. (LCY) Base"; "Amt. Ship. Not Inv. (LCY) Base")
+                field("Amt. Ship. Not Inv. (LCY) Base"; Rec."Amt. Ship. Not Inv. (LCY) Base")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the sum, in LCY, for items that have been shipped but not yet been invoiced. The amount is calculated as Amount Including VAT x Qty. Shipped Not Invoiced / Quantity.';
                 }
-                field("Amt. Ship. Not Inv. (LCY)"; "Amt. Ship. Not Inv. (LCY)")
+                field("Amt. Ship. Not Inv. (LCY)"; Rec."Amt. Ship. Not Inv. (LCY)")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the sum, in LCY, for items that have been shipped but not yet been invoiced. The amount is calculated as Amount Including VAT x Qty. Shipped Not Invoiced / Quantity.';
                 }
-                field(Amount; Amount)
+                field(Amount; Rec.Amount)
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the sum of amounts in the Line Amount field on the sales order lines.';
                 }
-                field("Amount Including VAT"; "Amount Including VAT")
+                field("Amount Including VAT"; Rec."Amount Including VAT")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the total of the amounts, including VAT, on all the lines on the document.';
                 }
-                field("Posting Description"; "Posting Description")
+                field("Posting Description"; Rec."Posting Description")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies additional posting information for the document. After you post the document, the description can add detail to vendor and customer ledger entries.';
@@ -422,7 +435,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
 
                     trigger OnAction()
                     begin
-                        ShowDocDim();
+                        Rec.ShowDocDim();
                     end;
                 }
                 action(Statistics)
@@ -438,7 +451,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
 
                     trigger OnAction()
                     begin
-                        OpenSalesOrderStatistics();
+                        Rec.OpenSalesOrderStatistics();
                     end;
                 }
                 action(Approvals)
@@ -454,7 +467,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                     var
                         WorkflowsEntriesBuffer: Record "Workflows Entries Buffer";
                     begin
-                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, Database::"Sales Header", "Document Type".AsInteger(), "No.");
+                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(Rec.RecordId(), Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.");
                     end;
                 }
                 action("Co&mments")
@@ -502,7 +515,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                     begin
                         // Fashion BEDAV LT 17.04.15
-                        AvailabilityCalcMgt_LC.ShowSalesInvoicesFromOrder("No.");
+                        AvailabilityCalcMgt_LC.ShowSalesInvoicesFromOrder(Rec."No.");
                     end;
                 }
                 action(PostedSalesPrepmtInvoices)
@@ -531,6 +544,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                     Caption = 'Customer Structure List';
                     Image = Hierarchy;
                     RunObject = Page "BET FN Customer Structure List";
+                    ToolTip = 'Specifies the Customer Structure List.';
                 }
             }
             group(Warehouse)
@@ -640,7 +654,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                     var
                         SalesOrderPlanningForm: Page "Sales Order Planning";
                     begin
-                        SalesOrderPlanningForm.SetSalesOrder("No.");
+                        SalesOrderPlanningForm.SetSalesOrder(Rec."No.");
                         SalesOrderPlanningForm.RunModal();
                     end;
                 }
@@ -656,8 +670,8 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                     var
                         TempOrderPromisingLine: Record "Order Promising Line" temporary;
                     begin
-                        TempOrderPromisingLine.SetRange("Source Type", "Document Type");
-                        TempOrderPromisingLine.SetRange("Source ID", "No.");
+                        TempOrderPromisingLine.SetRange("Source Type", Rec."Document Type");
+                        TempOrderPromisingLine.SetRange("Source ID", Rec."No.");
                         Page.RunModal(Page::"Order Promising Lines", TempOrderPromisingLine);
                     end;
                 }
@@ -720,7 +734,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                         WorkflowWebhookManagement: Codeunit "Workflow Webhook Management";
                     begin
                         ApprovalsMgmt.OnCancelSalesApprovalRequest(Rec);
-                        WorkflowWebhookManagement.FindAndCancel(RecordId());
+                        WorkflowWebhookManagement.FindAndCancel(Rec.RecordId());
                     end;
                 }
             }
@@ -739,10 +753,10 @@ page 5079392 "BET FN Sales Order Selctn Lt"
 
                     trigger OnAction()
                     begin
-                        CreateInvtPutAwayPick();
+                        Rec.CreateInvtPutAwayPick();
 
-                        if not Find('=><') then
-                            Init();
+                        if not Rec.Find('=><') then
+                            Rec.Init();
                     end;
                 }
                 action("Create &Warehouse Shipment")
@@ -759,8 +773,8 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                     begin
                         GetSourceDocOutbound.CreateFromSalesOrder(Rec);
 
-                        if not Find('=><') then
-                            Init();
+                        if not Rec.Find('=><') then
+                            Rec.Init();
                     end;
                 }
             }
@@ -792,9 +806,9 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                             BatchProcessingMgt.SetParameter("Batch Posting Parameter Type"::Ship, true);
 
                             SalesBatchPostMgt.SetBatchProcessor(BatchProcessingMgt);
-                            SalesBatchPostMgt.RunWithUI(SalesHeader, Count, ReadyToPostQst);
+                            SalesBatchPostMgt.RunWithUI(SalesHeader, Rec.Count(), ReadyToPostQst);
                         end else
-                            PostDocument(CODEUNIT::"Sales-Post (Yes/No)");
+                            PostDocument(Codeunit::"Sales-Post (Yes/No)");
                     end;
                 }
                 action(PostAndSend)
@@ -857,7 +871,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
 
                     trigger OnAction()
                     begin
-                        CancelBackgroundPosting();
+                        Rec.CancelBackgroundPosting();
                     end;
                 }
                 action("Preview Posting")
@@ -982,14 +996,14 @@ page 5079392 "BET FN Sales Order Selctn Lt"
         CurrPage.IncomingDocAttachFactBox.Page.LoadDataFromRecord(Rec);
 
         // Contextual Power BI FactBox: send data to filter the report in the FactBox
-        CurrPage."Power BI Report FactBox".Page.SetCurrentListSelection("No.", false, PowerBIVisible);
+        CurrPage."Power BI Report FactBox".Page.SetCurrentListSelection(Rec."No.", false, PowerBIVisible);
     end;
 
     trigger OnAfterGetRecord()
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
     begin
-        NoAttention_G := Status = Status::Open;
+        NoAttention_G := Rec.Status = Rec.Status::Open;
         ShipDateStyle_G := SalesHeaderFunctions_LC.SetShipDateStyle_FN(Rec);
     end;
 
@@ -997,14 +1011,14 @@ page 5079392 "BET FN Sales Order Selctn Lt"
     var
         NextRecNotFound: Boolean;
     begin
-        if not Find(Which) then
+        if not Rec.Find(Which) then
             exit(false);
 
         if ShowHeader() then
             exit(true);
 
         repeat
-            NextRecNotFound := Next() <= 0;
+            NextRecNotFound := Rec.Next() <= 0;
             if ShowHeader() then
                 exit(true);
         until NextRecNotFound;
@@ -1023,7 +1037,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
         NewStepCount: Integer;
     begin
         repeat
-            NewStepCount := Next(Steps);
+            NewStepCount := Rec.Next(Steps);
         until (NewStepCount = 0) or ShowHeader();
 
         exit(NewStepCount);
@@ -1036,18 +1050,18 @@ page 5079392 "BET FN Sales Order Selctn Lt"
         OfficeMgt: Codeunit "Office Management";
     begin
         if UserMgt.GetSalesFilter() <> '' then begin
-            FilterGroup(2);
-            SetRange("Responsibility Center", UserMgt.GetSalesFilter());
-            FilterGroup(0);
+            Rec.FilterGroup(2);
+            Rec.SetRange("Responsibility Center", UserMgt.GetSalesFilter());
+            Rec.FilterGroup(0);
         end;
 
-        SetRange("Date Filter", 0D, WorkDate() - 1);
+        Rec.SetRange("Date Filter", 0D, WorkDate() - 1);
 
         JobQueueActive := SalesSetup.JobQueueActive();
         CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled();
         IsOfficeAddin := OfficeMgt.IsAvailable();
 
-        CopySellToCustomerFilter();
+        Rec.CopySellToCustomerFilter();
     end;
 
     var
@@ -1083,11 +1097,11 @@ page 5079392 "BET FN Sales Order Selctn Lt"
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         WorkflowWebhookManagement: Codeunit "Workflow Webhook Management";
     begin
-        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RecordId());
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId());
 
-        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RecordId());
+        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId());
 
-        WorkflowWebhookManagement.GetCanRequestAndCanCancel(RecordId(), CanRequestApprovalForFlow, CanCancelApprovalForFlow);
+        WorkflowWebhookManagement.GetCanRequestAndCanCancel(Rec.RecordId(), CanRequestApprovalForFlow, CanCancelApprovalForFlow);
     end;
 
     local procedure PostDocument(PostingCodeunitID: Integer)
@@ -1097,7 +1111,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
         if ApplicationAreaMgmtFacade.IsFoundationEnabled() then
             LinesInstructionMgt.SalesCheckAllLinesHaveQuantityAssigned(Rec);
 
-        SendToPosting(PostingCodeunitID);
+        Rec.SendToPosting(PostingCodeunitID);
 
         CurrPage.Update(false);
     end;

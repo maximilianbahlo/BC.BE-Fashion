@@ -20,17 +20,17 @@ page 5079276 "BET FN Redistribution List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Redistribution Date"; "Redistribution Date")
+                field("Redistribution Date"; Rec."Redistribution Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Redistribution Date.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';

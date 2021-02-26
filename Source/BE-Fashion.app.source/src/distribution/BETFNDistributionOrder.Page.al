@@ -20,60 +20,60 @@ page 5079293 "BET FN Distribution Order"
             group(General)
             {
                 Caption = 'General';
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Allocation Type"; "Allocation Type")
+                field("Allocation Type"; Rec."Allocation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation Type.';
                     Editable = false;
                     Importance = Promoted;
                 }
-                field("Item Allocation Type"; "Item Allocation Type")
+                field("Item Allocation Type"; Rec."Item Allocation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Allocation Type.';
                     Editable = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                     Importance = Promoted;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
-                field("Distribute from Location Code"; "Distribute from Location Code")
+                field("Distribute from Location Code"; Rec."Distribute from Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the location code from which will be distributed.';
                     Importance = Promoted;
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                     Editable = false;
                     Importance = Promoted;
                 }
-                field("Contract Quantity"; "Contract Quantity")
+                field("Contract Quantity"; Rec."Contract Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contract Quantity.';
@@ -134,12 +134,12 @@ page 5079293 "BET FN Distribution Order"
                         Salesheader_LT: Record "Sales Header";
                     begin
                         DistributionLine_LT.Reset();
-                        DistributionLine_LT.SetRange("Distribution No.", "No.");
+                        DistributionLine_LT.SetRange("Distribution No.", Rec."No.");
                         DistributionLine_LT.SetRange("Line Type", DistributionLine_LT."Line Type"::Branch);
                         if DistributionLine_LT.Find('-') then
                             repeat
                                 if (DistributionLine_LT."Order No." <> '') and
-                                   Salesheader_LT.Get("Document Type"::Order, DistributionLine_LT."Order No.")
+                                   Salesheader_LT.Get(Rec."Document Type"::Order, DistributionLine_LT."Order No.")
                                 then
                                     Salesheader_LT.Mark(true);
                             until DistributionLine_LT.Next() = 0;
@@ -202,12 +202,12 @@ page 5079293 "BET FN Distribution Order"
                     begin
                         if not Confirm(CancelInputQst) then
                             exit;
-                        CheckIfOrdersCreated(Rec);
-                        case "Item Allocation Type" of
-                            "Item Allocation Type"::Size:
-                                CreateDistributionTypeSize(Rec);
-                            "Item Allocation Type"::Lot:
-                                CreateDistributionTypeLot(Rec);
+                        Rec.CheckIfOrdersCreated(Rec);
+                        case Rec."Item Allocation Type" of
+                            Rec."Item Allocation Type"::Size:
+                                Rec.CreateDistributionTypeSize(Rec);
+                            Rec."Item Allocation Type"::Lot:
+                                Rec.CreateDistributionTypeLot(Rec);
                         end;
                         CurrPage.Update();
                     end;
@@ -227,7 +227,7 @@ page 5079293 "BET FN Distribution Order"
                     begin
                         if not Confirm(CreateOrdersQst, false) then
                             exit;
-                        CreateOrders(Rec);
+                        Rec.CreateOrders(Rec);
                     end;
                 }
             }

@@ -22,94 +22,94 @@ page 5079410 "BET FN Item Category Card FN"
             group(General)
             {
                 Caption = 'General';
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                     Importance = Promoted;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
-                field("Def. Label Type"; "BET FN Def Label Type")
+                field("Def. Label Type"; Rec."BET FN Def Label Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Label Type.';
                 }
-                field("Purchaser Code"; "BET FN Purchaser Code")
+                field("Purchaser Code"; Rec."BET FN Purchaser Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchaser Code.';
                 }
-                field(Division; "BET FN Division")
+                field(Division; Rec."BET FN Division")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Main Waregroup"; "BET FN Main Waregroup")
+                field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                 }
-                field("Manage Colours"; "BET FN Manage Colours")
+                field("Manage Colours"; Rec."BET FN Manage Colours")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the colours are managed.';
                 }
-                field("Manage Dimensions"; "BET FN Manage Dims")
+                field("Manage Dimensions"; Rec."BET FN Manage Dims")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the dimensions are managed.';
                 }
-                field(Ingredient; "BET FN Ingredient")
+                field(Ingredient; Rec."BET FN Ingredient")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the items are ingredients.';
                 }
-                field("Base Unit of Measure"; "BET FN Base Unit Of Measure")
+                field("Base Unit of Measure"; Rec."BET FN Base Unit Of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Base Unit of Measure.';
                 }
-                field("Quantity per Unit Of Measure"; "BET FN Quantity Per Ut Of Meas")
+                field("Quantity per Unit Of Measure"; Rec."BET FN Quantity Per Ut Of Meas")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity per Unit Of Measure.';
                 }
-                field("Def. Calculation %"; "BET FN Def Calculation Pctg")
+                field("Def. Calculation %"; Rec."BET FN Def Calculation Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Calculation %.';
                 }
-                field("Def. Ident No. Type"; "BET FN Def Ident No Type")
+                field("Def. Ident No. Type"; Rec."BET FN Def Ident No Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Ident No. Type.';
                 }
-                field("Def. Size Run"; "BET FN Def Size Run")
+                field("Def. Size Run"; Rec."BET FN Def Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Size Run.';
                 }
-                field("Def. Colour"; "BET FN Def Colour")
+                field("Def. Colour"; Rec."BET FN Def Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Colour.';
                 }
-                field("Def. No. Series"; "BET FN Def No Series")
+                field("Def. No. Series"; Rec."BET FN Def No Series")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default number series.';
                 }
-                field("Price Class Code"; "BET FN Price Class Code")
+                field("Price Class Code"; Rec."BET FN Price Class Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Class Code.';
                 }
-                field("Rounded Prices Code"; "BET FN Rounded Prices Code")
+                field("Rounded Prices Code"; Rec."BET FN Rounded Prices Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Rounded Prices Code.';
@@ -118,25 +118,25 @@ page 5079410 "BET FN Item Category Card FN"
             group(Invoicing)
             {
                 Caption = 'Invoicing';
-                field("Def. Gen. Prod. Posting Group"; "BET FN Def Gen Prod Post Gr")
+                field("Def. Gen. Prod. Posting Group"; Rec."BET FN Def Gen Prod Post Gr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default General Product Posting Group.';
                     Importance = Promoted;
                 }
-                field("Def. VAT Prod. Posting Group"; "BET FN Def VAT Prod Post Gr")
+                field("Def. VAT Prod. Posting Group"; Rec."BET FN Def VAT Prod Post Gr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default VAT Product Posting Group.';
                     Importance = Promoted;
                 }
-                field("Def. Inventory Posting Group"; "BET FN Def Inventory Post Gr")
+                field("Def. Inventory Posting Group"; Rec."BET FN Def Inventory Post Gr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Inventory Posting Group.';
                     Importance = Promoted;
                 }
-                field("Def. VAT Bus. PostingGr.(Pr.)"; "BET FN Def VAT Bus Post Gr Pr")
+                field("Def. VAT Bus. PostingGr.(Pr.)"; Rec."BET FN Def VAT Bus Post Gr Pr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default VAT Business Posting Group (Price).';
@@ -145,12 +145,12 @@ page 5079410 "BET FN Item Category Card FN"
                 group(Consignment)
                 {
                     Caption = 'Konsignation';
-                    field("Retail Con. Def. Gen. P. P. G"; "BET FN Rtl Con Def Gen Prod PG")
+                    field("Retail Con. Def. Gen. P. P. G"; Rec."BET FN Rtl Con Def Gen Prod PG")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the default General Product Posting Group for Retail Consignment.';
                     }
-                    field("Retail Con. Def. Inv. Post. G."; "BET FN Rtl Con Def Inv Prod PG")
+                    field("Retail Con. Def. Inv. Post. G."; Rec."BET FN Rtl Con Def Inv Prod PG")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the default Inventory Posting Group for Retail Consignment.';

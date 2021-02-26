@@ -21,47 +21,47 @@ page 5407853 "BET FN PickgPrpsl Bat Setup Lt"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Active; Active)
+                field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Active.';
                 }
-                field("Processing Type"; "Processing Type")
+                field("Processing Type"; Rec."Processing Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Processing Type.';
                 }
-                field(NextDocumentDate; NextDocumentDate)
+                field(NextDocumentDate; Rec.NextDocumentDate)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the NextDocumentDate.';
                 }
-                field("Last Executing"; "Last Executing")
+                field("Last Executing"; Rec."Last Executing")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Executing.';
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
                 }
-                field(Interval; Interval)
+                field(Interval; Rec.Interval)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Interval.';
                 }
-                field("Create Whse.Ship for till %"; "Create Whse.Ship for till %")
+                field("Create Whse.Ship for till %"; Rec."Create Whse.Ship for till %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if create Whse.Ship for till %.';

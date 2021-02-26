@@ -20,26 +20,26 @@ page 5232709 "BET FN Control Lines IC"
         {
             repeater(Group)
             {
-                field(Company; Company)
+                field(Company; Rec.Company)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Company.';
                 }
-                field("IC Error"; "IC Error")
+                field("IC Error"; Rec."IC Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies No. of IC Errors.';
                     Style = Unfavorable;
                     StyleExpr = TRUE;
                 }
-                field("IC Queue"; "IC Queue")
+                field("IC Queue"; Rec."IC Queue")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies No. of IC Queues.';
                     Style = Unfavorable;
                     StyleExpr = TRUE;
                 }
-                field("IC Handled Transactions"; "IC Handled Transactions")
+                field("IC Handled Transactions"; Rec."IC Handled Transactions")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies No. of Handled IC Transactions.';
@@ -78,7 +78,7 @@ page 5232709 "BET FN Control Lines IC"
 
                 trigger OnAction()
                 begin
-                    CreateICControlLines(Rec, true);
+                    Rec.CreateICControlLines(Rec, true);
                 end;
             }
         }
@@ -97,7 +97,7 @@ page 5232709 "BET FN Control Lines IC"
 
     trigger OnOpenPage()
     begin
-        CreateICControlLines(Rec, true);
+        Rec.CreateICControlLines(Rec, true);
     end;
 }
 

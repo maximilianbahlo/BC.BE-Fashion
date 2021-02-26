@@ -21,17 +21,17 @@ page 5407774 "BET FN EDI Partner Seas Convs"
             repeater(Control5079201)
             {
                 ShowCaption = false;
-                field("EDI Partner Code"; "EDI Partner Code")
+                field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Code.';
                 }
-                field("Season Code (int.)"; "Season Code (int.)")
+                field("Season Code (int.)"; Rec."Season Code (int.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season Code (internal).';
                 }
-                field("EDI Partner Season Code"; "EDI Partner Season Code")
+                field("EDI Partner Season Code"; Rec."EDI Partner Season Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Season Code.';

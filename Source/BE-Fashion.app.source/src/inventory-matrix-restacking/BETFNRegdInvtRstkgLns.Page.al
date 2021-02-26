@@ -18,138 +18,138 @@ page 5407806 "BET FN Regd Invt Rstkg Lns"
         {
             repeater(Group)
             {
-                field("User ID"; "User ID")
+                field("User ID"; Rec."User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the User ID.';
                 }
-                field("Registration No."; "Registration No.")
+                field("Registration No."; Rec."Registration No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Registration No.';
                 }
-                field("Registration Date"; "Registration Date")
+                field("Registration Date"; Rec."Registration Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Registration Date.';
                 }
-                field("Registration Time"; "Registration Time")
+                field("Registration Time"; Rec."Registration Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Registration Time.';
                 }
-                field(Printed; Printed)
+                field(Printed; Rec.Printed)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the line was printed.';
                 }
-                field("First Printing Date"; "First Printing Date")
+                field("First Printing Date"; Rec."First Printing Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the First Printing Date.';
                 }
-                field("First Printing Time"; "First Printing Time")
+                field("First Printing Time"; Rec."First Printing Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the First Printing Time.';
                 }
-                field("From Location"; "From Location")
+                field("From Location"; Rec."From Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the From-Location Code.';
                 }
-                field("To Location"; "To Location")
+                field("To Location"; Rec."To Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the To-Location Code.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field("Vendor Item Form"; "Vendor Item Form")
+                field("Vendor Item Form"; Rec."Vendor Item Form")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item Form.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Ident No."; "Ident No.")
+                field("Ident No."; Rec."Ident No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident No.';
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Remaining Quantity"; "Remaining Quantity")
+                field("Remaining Quantity"; Rec."Remaining Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Remaining Quantity.';
                 }
-                field("Applies-to Entry"; "Applies-to Entry")
+                field("Applies-to Entry"; Rec."Applies-to Entry")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Applies-to Entry No.';
                 }
-                field(Open; Open)
+                field(Open; Rec.Open)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the entry is open.';
                 }
-                field(Positive; Positive)
+                field(Positive; Rec.Positive)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the entry is positive.';
                 }
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
@@ -177,7 +177,7 @@ page 5407806 "BET FN Regd Invt Rstkg Lns"
                 var
                     InvRestackingLine_LT: Record "BET FN Inventory Matrix Rstkg";
                 begin
-                    InvRestackingLine_LT.PrintRegInventoryMatrix(false, "Registration No.", "Group No.");
+                    InvRestackingLine_LT.PrintRegInventoryMatrix(false, Rec."Registration No.", Rec."Group No.");
                 end;
             }
             action("Print (Mail)")
@@ -195,7 +195,7 @@ page 5407806 "BET FN Regd Invt Rstkg Lns"
                 var
                     InvRestackingLine_LT: Record "BET FN Inventory Matrix Rstkg";
                 begin
-                    InvRestackingLine_LT.PrintRegInventoryMatrix(true, "Registration No.", "Group No.");
+                    InvRestackingLine_LT.PrintRegInventoryMatrix(true, Rec."Registration No.", Rec."Group No.");
                 end;
             }
         }

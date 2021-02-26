@@ -96,7 +96,7 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
         GetSourceAdvices: Report "BET FN Get Source Advices";
-        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt";
     begin
         // beterna SKe 24.07.2019
         // [FEATURE] [Purchase] [ADVICE]
@@ -236,7 +236,7 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
         GetSourceAdvices: Report "BET FN Get Source Advices";
-        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt";
         NoOfILE: Integer;
         NoOfWE: Integer;
     begin
@@ -400,7 +400,7 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
         GetSourceAdvices: Report "BET FN Get Source Advices";
-        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt";
         NoOfILE: Integer;
         NoOfWE: Integer;
     begin

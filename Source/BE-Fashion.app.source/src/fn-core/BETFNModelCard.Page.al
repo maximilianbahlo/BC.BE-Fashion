@@ -1,6 +1,7 @@
 /// <summary>
-/// [fn-core]
-/// Modules: 
+/// 
+/// 
+/// Modules: [fn-core]
 /// </summary>
 page 5138671 "BET FN Model Card"
 {
@@ -26,6 +27,7 @@ page 5138671 "BET FN Model Card"
     // beterna MTH 11.09.18 KBS div. Felder eingeblendet
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
 
+    UsageCategory = None;
     Caption = 'Model Card';
     DataCaptionFields = "No.", Description;
     PageType = Card;
@@ -43,7 +45,7 @@ page 5138671 "BET FN Model Card"
                 group(Control5079244)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
@@ -51,29 +53,29 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAssistEdit()
                         begin
-                            if AssistEdit() then
+                            if Rec.AssistEdit() then
                                 CurrPage.Update();
                         end;
                     }
-                    field("No. 2"; "No. 2")
+                    field("No. 2"; Rec."No. 2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No. 2.';
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                         ColumnSpan = 2;
                         Importance = Promoted;
                     }
-                    field("Description 2"; "Description 2")
+                    field("Description 2"; Rec."Description 2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description 2.';
                         ColumnSpan = 2;
                     }
-                    field("Item Type"; "BET FN Item Type")
+                    field("Item Type"; Rec."BET FN Item Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Type.';
@@ -82,7 +84,7 @@ page 5138671 "BET FN Model Card"
                 group(Control5079245)
                 {
                     ShowCaption = false;
-                    field("Search Description"; "Search Description")
+                    field("Search Description"; Rec."Search Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Search Description.';
@@ -90,12 +92,12 @@ page 5138671 "BET FN Model Card"
                         Importance = Promoted;
                     }
                 }
-                field(Blocked; Blocked)
+                field(Blocked; Rec.Blocked)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if model is blocked.';
                 }
-                field("Last Date Modified"; "Last Date Modified")
+                field("Last Date Modified"; Rec."Last Date Modified")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the last modification date.';
@@ -108,12 +110,12 @@ page 5138671 "BET FN Model Card"
                 group(Division)
                 {
                     Caption = 'Division';
-                    field(Control5079233; "BET FN Division")
+                    field(Control5079233; Rec."BET FN Division")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Division.';
                     }
-                    field("Division Description"; "BET FN Division Description")
+                    field("Division Description"; Rec."BET FN Division Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Division Description.';
@@ -123,12 +125,12 @@ page 5138671 "BET FN Model Card"
                 group("Main Waregroup")
                 {
                     Caption = 'Main Waregroup';
-                    field(Control5079230; "BET FN Main Waregroup")
+                    field(Control5079230; Rec."BET FN Main Waregroup")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Main Waregroup.';
                     }
-                    field("Main Waregroup Description"; "BET FN Main Waregroup Desc")
+                    field("Main Waregroup Description"; Rec."BET FN Main Waregroup Desc")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Main Waregroup Description.';
@@ -138,12 +140,12 @@ page 5138671 "BET FN Model Card"
                 group("Item Category")
                 {
                     Caption = 'Item Category';
-                    field("Item Category Code"; "Item Category Code")
+                    field("Item Category Code"; Rec."Item Category Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Category Code.';
                     }
-                    field("Item Category Description"; "BET FN Item Category Desc")
+                    field("Item Category Description"; Rec."BET FN Item Category Desc")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Category Description.';
@@ -154,54 +156,54 @@ page 5138671 "BET FN Model Card"
             group("Main Properties")
             {
                 Caption = 'Main Properties';
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                     Importance = Promoted;
                 }
-                field(Collection; "BET FN Collection")
+                field(Collection; Rec."BET FN Collection")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Collection.';
                 }
-                field("Collection Description"; "BET FN Collection Description")
+                field("Collection Description"; Rec."BET FN Collection Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Collection Description.';
                     Importance = Promoted;
                 }
-                field("Main Material"; "BET FN Main Material")
+                field("Main Material"; Rec."BET FN Main Material")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Material.';
                 }
-                field("Ident Numbers Type"; "BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                 }
-                field("Target Group"; "BET FN Target Group")
+                field("Target Group"; Rec."BET FN Target Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Target Group.';
                 }
-                field("Price Level"; "BET FN Price Level")
+                field("Price Level"; Rec."BET FN Price Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Level.';
                 }
-                field("Set Item"; "BET FN Set Item")
+                field("Set Item"; Rec."BET FN Set Item")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item is a set item.';
                 }
-                field(Ingredient; "BET FN Ingredient")
+                field(Ingredient; Rec."BET FN Ingredient")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item is an ingredient.';
                 }
-                field("Model Status"; "BET FN Model Status")
+                field("Model Status"; Rec."BET FN Model Status")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Model Status.';
@@ -210,14 +212,14 @@ page 5138671 "BET FN Model Card"
                 group(Brand)
                 {
                     Caption = 'Brand';
-                    field(Control5079214; "BET FN Brand")
+                    field(Control5079214; Rec."BET FN Brand")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Brand.';
                         ColumnSpan = 2;
                         Importance = Promoted;
                     }
-                    field("Brand Description"; "BET FN Brand Description")
+                    field("Brand Description"; Rec."BET FN Brand Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Brand Description.';
@@ -227,24 +229,24 @@ page 5138671 "BET FN Model Card"
             group(Invoicing)
             {
                 Caption = 'Invoicing';
-                field("Costing Method"; "Costing Method")
+                field("Costing Method"; Rec."Costing Method")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Costing Method.';
                     Importance = Promoted;
                 }
-                field("Base Unit of Measure"; "Base Unit of Measure")
+                field("Base Unit of Measure"; Rec."Base Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Base Unit of Measure.';
                     Importance = Promoted;
                 }
-                field("Sales Unit of Measure"; "Sales Unit of Measure")
+                field("Sales Unit of Measure"; Rec."Sales Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure for Sales.';
                 }
-                field("Purch. Unit of Measure"; "Purch. Unit of Measure")
+                field("Purch. Unit of Measure"; Rec."Purch. Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure for Purchases.';
@@ -253,28 +255,28 @@ page 5138671 "BET FN Model Card"
             group(Replenishment)
             {
                 Caption = 'Replenishment';
-                field("Replenishment System"; "Replenishment System")
+                field("Replenishment System"; Rec."Replenishment System")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Replenishment System.';
                     Importance = Promoted;
                 }
-                field("Replenishment by"; "BET FN Replenishment By")
+                field("Replenishment by"; Rec."BET FN Replenishment By")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies how the item is Replenished.';
                 }
-                field("NOS Order Limit Quantity"; "BET FN NOS Order Limit Qty")
+                field("NOS Order Limit Quantity"; Rec."BET FN NOS Order Limit Qty")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the NOS Order Limit Quantity.';
                 }
-                field("NOS Pick Quantity"; "BET FN NOS Pick Quantity")
+                field("NOS Pick Quantity"; Rec."BET FN NOS Pick Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the NOS Pick Quantity.';
                 }
-                field("Depository Item"; "BET FN Depository Item")
+                field("Depository Item"; Rec."BET FN Depository Item")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item is a Depository Item.';
@@ -282,28 +284,28 @@ page 5138671 "BET FN Model Card"
                 group(Control5079262)
                 {
                     Caption = 'Production';
-                    field("Production BOM No."; "Production BOM No.")
+                    field("Production BOM No."; Rec."Production BOM No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Production BOM No.';
                     }
-                    field("Providing Unit of Measure"; "BET FN Providing Unit Of Meas")
+                    field("Providing Unit of Measure"; Rec."BET FN Providing Unit Of Meas")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Providing Unit of Measure.';
-                        Editable = "BET FN Ingredient";
+                        Editable = Rec."BET FN Ingredient";
                     }
                 }
                 group(Vendor)
                 {
                     Caption = 'Vendor';
-                    field("Vendor No."; "Vendor No.")
+                    field("Vendor No."; Rec."Vendor No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor No.';
                         ColumnSpan = 1;
                     }
-                    field("Vendor Name"; "BET FN Vendor Name")
+                    field("Vendor Name"; Rec."BET FN Vendor Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Name.';
@@ -311,7 +313,7 @@ page 5138671 "BET FN Model Card"
                         ColumnSpan = 2;
                         Importance = Promoted;
                     }
-                    field("Vendor Item No."; "Vendor Item No.")
+                    field("Vendor Item No."; Rec."Vendor Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Item No.';
@@ -323,30 +325,30 @@ page 5138671 "BET FN Model Card"
             group("Foreign Trade")
             {
                 Caption = 'Foreign Trade';
-                field("Tariff No."; "Tariff No.")
+                field("Tariff No."; Rec."Tariff No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tariff No.';
                     Importance = Promoted;
                 }
-                field("Country/Region of Origin Code"; "Country/Region of Origin Code")
+                field("Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region of Origin Code.';
                     Importance = Promoted;
                 }
-                field("Country/Region Purchased Code"; "Country/Region Purchased Code")
+                field("Country/Region Purchased Code"; Rec."Country/Region Purchased Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region Purchased Code.';
                 }
-                field("Net Weight"; "Net Weight")
+                field("Net Weight"; Rec."Net Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Net Weight.';
                     Importance = Promoted;
                 }
-                field("Gross Weight"; "Gross Weight")
+                field("Gross Weight"; Rec."Gross Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Weight.';
@@ -359,12 +361,12 @@ page 5138671 "BET FN Model Card"
                 group(Control1117300043)
                 {
                     ShowCaption = false;
-                    field("Global Dimension 1 Code"; "Global Dimension 1 Code")
+                    field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Global Dimension 1 Code.';
                     }
-                    field("Global Dimension 2 Code"; "Global Dimension 2 Code")
+                    field("Global Dimension 2 Code"; Rec."Global Dimension 2 Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Global Dimension 2 Code.';
@@ -373,112 +375,112 @@ page 5138671 "BET FN Model Card"
                 group(Control1117300044)
                 {
                     ShowCaption = false;
-                    field(FDim1; "BET FN FDim1")
+                    field(FDim1; Rec."BET FN FDim1")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 1.';
                         Editable = FDim1Editable;
                     }
-                    field("FDim1 Description"; "BET FN FDim1 Description")
+                    field("FDim1 Description"; Rec."BET FN FDim1 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 1 Description.';
                     }
-                    field(FDim2; "BET FN FDim2")
+                    field(FDim2; Rec."BET FN FDim2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 2.';
                         Editable = FDim2Editable;
                     }
-                    field("FDim2 Description"; "BET FN FDim2 Description")
+                    field("FDim2 Description"; Rec."BET FN FDim2 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 2 Description.';
                     }
-                    field(FDim3; "BET FN FDim3")
+                    field(FDim3; Rec."BET FN FDim3")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 3.';
                         Editable = FDim3Editable;
                     }
-                    field("FDim3 Description"; "BET FN FDim3 Description")
+                    field("FDim3 Description"; Rec."BET FN FDim3 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 3 Description.';
                     }
-                    field(FDim4; "BET FN FDim4")
+                    field(FDim4; Rec."BET FN FDim4")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 4.';
                         Editable = FDim4Editable;
                     }
-                    field("FDim4 Description"; "BET FN FDim4 Description")
+                    field("FDim4 Description"; Rec."BET FN FDim4 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 4 Description.';
                     }
-                    field(FDim5; "BET FN FDim5")
+                    field(FDim5; Rec."BET FN FDim5")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 5.';
                         Editable = FDim5Editable;
                     }
-                    field("FDim5 Description"; "BET FN FDim5 Description")
+                    field("FDim5 Description"; Rec."BET FN FDim5 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 5 Description.';
                     }
-                    field(FDim6; "BET FN FDim6")
+                    field(FDim6; Rec."BET FN FDim6")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 6.';
                         Editable = FDim6Editable;
                     }
-                    field("FDim6 Description"; "BET FN FDim6 Description")
+                    field("FDim6 Description"; Rec."BET FN FDim6 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 6 Description.';
                     }
-                    field(FDim7; "BET FN FDim7")
+                    field(FDim7; Rec."BET FN FDim7")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 7.';
                         Editable = FDim7Editable;
                     }
-                    field("FDim7 Description"; "BET FN FDim7 Description")
+                    field("FDim7 Description"; Rec."BET FN FDim7 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 7 Description.';
                     }
-                    field(FDim8; "BET FN FDim8")
+                    field(FDim8; Rec."BET FN FDim8")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 8.';
                         Editable = FDim8Editable;
                     }
-                    field("FDim8 Description"; "BET FN FDim8 Description")
+                    field("FDim8 Description"; Rec."BET FN FDim8 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 8 Description.';
                     }
-                    field(FDim9; "BET FN FDim9")
+                    field(FDim9; Rec."BET FN FDim9")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 9.';
                         Editable = FDim9Editable;
                     }
-                    field("FDim9 Description"; "BET FN FDim9 Description")
+                    field("FDim9 Description"; Rec."BET FN FDim9 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 9 Description.';
                     }
-                    field(FDim10; "BET FN FDim10")
+                    field(FDim10; Rec."BET FN FDim10")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 10.';
                         Editable = FDim10Editable;
                     }
-                    field("FDim10 Description"; "BET FN FDim10 Description")
+                    field("FDim10 Description"; Rec."BET FN FDim10 Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Fashion Dimension 10 Description.';
@@ -594,11 +596,11 @@ page 5138671 "BET FN Model Card"
                     begin
                         ProcessChainHeader_LT.Reset();
                         ProcessChainHeader_LT.SetCurrentKey("Item No.");
-                        ProcessChainHeader_LT.SetRange("Item No.", "No.");
+                        ProcessChainHeader_LT.SetRange("Item No.", Rec."No.");
                         if not ProcessChainHeader_LT.FindFirst() then begin
                             ProcessChainHeader_LT.Init();
                             ProcessChainHeader_LT."No." := '';
-                            ProcessChainHeader_LT."Item No." := "No.";
+                            ProcessChainHeader_LT."Item No." := Rec."No.";
                             ProcessChainHeader_LT.Insert(true);
                         end;
                         Commit();
@@ -656,7 +658,7 @@ page 5138671 "BET FN Model Card"
 
                     trigger OnAction()
                     begin
-                        TestField("BET FN Main Material");
+                        Rec.TestField("BET FN Main Material");
                     end;
                 }
                 action(Material)
@@ -749,11 +751,11 @@ page 5138671 "BET FN Model Card"
                         begin
                             SizeRunsAssi_LT.Reset();
                             SizeRunsAssi_LT.SetCurrentKey("Item No.");
-                            SizeRunsAssi_LT.SetRange("Item No.", "No.");
+                            SizeRunsAssi_LT.SetRange("Item No.", Rec."No.");
                             if not SizeRunsAssi_LT.IsEmpty() then;
 
                             AdmScale_LT.Reset();
-                            AdmScale_LT.SetRange("Item No.", "No.");
+                            AdmScale_LT.SetRange("Item No.", Rec."No.");
                             if AdmScale_LT.IsEmpty() then
                                 AdmScale_LT.CreateAdmeasurement(Rec);
                         end;
@@ -816,14 +818,14 @@ page 5138671 "BET FN Model Card"
                     begin
                         CalcHead_LT.Reset();
                         CalcHead_LT.SetCurrentKey("Item No.", Season);
-                        CalcHead_LT.SetRange("Item No.", "No.");
+                        CalcHead_LT.SetRange("Item No.", Rec."No.");
                         if not CalcHead_LT.IsEmpty() then
                             exit;
 
                         CalcHead_LT.Reset();
                         CalcHead_LT.Init();
-                        CalcHead_LT.Season := "BET FN Season";
-                        CalcHead_LT."Item No." := "No.";
+                        CalcHead_LT.Season := Rec."BET FN Season";
+                        CalcHead_LT."Item No." := Rec."No.";
                         CalcHead_LT.Insert(true);
                     end;
                 }
@@ -943,7 +945,7 @@ page 5138671 "BET FN Model Card"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, Rec."No.", '', '', '');
                         end;
                     }
                     action("Application Worksheet")
@@ -1081,7 +1083,7 @@ page 5138671 "BET FN Model Card"
                             AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";
                         begin
                             Clear(AdvancedInventoryInformation_LP);
-                            AdvancedInventoryInformation_LP.SetItemFilter("No.");
+                            AdvancedInventoryInformation_LP.SetItemFilter(Rec."No.");
                             AdvancedInventoryInformation_LP.Run();
                         end;
                     }
@@ -1165,7 +1167,7 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            ShowTimelineFromItem(Rec);
+                            Rec.ShowTimelineFromItem(Rec);
                         end;
                     }
                     action(Calculated)
@@ -1194,7 +1196,7 @@ page 5138671 "BET FN Model Card"
                             ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
                         begin
                             Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter("No.");
+                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
                             ItemAvailabilityMatrix_LP.RunModal();
                         end;
                     }
@@ -1486,7 +1488,7 @@ page 5138671 "BET FN Model Card"
                         trigger OnAction()
                         begin
                             Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem("No.", true);
+                            CalculateStandardCost_GC.CalcItem(Rec."No.", true);
                         end;
                     }
                     action("Calc. Unit Price")
@@ -1499,7 +1501,7 @@ page 5138671 "BET FN Model Card"
                         trigger OnAction()
                         begin
                             Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcAssemblyItemPrice("No.")
+                            CalculateStandardCost_GC.CalcAssemblyItemPrice(Rec."No.")
                         end;
                     }
                 }
@@ -1541,7 +1543,7 @@ page 5138671 "BET FN Model Card"
                         trigger OnAction()
                         begin
                             Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem("No.", false);
+                            CalculateStandardCost_GC.CalcItem(Rec."No.", false);
                         end;
                     }
                 }
@@ -1873,14 +1875,14 @@ page 5138671 "BET FN Model Card"
                         ItemVar_LT: Record "Item Variant";
                         CreateVariantsView_LP: Page "BET FN Create Variants View";
                     begin
-                        if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then begin
+                        if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
                             ItemVar_LT.Reset();
-                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", "No.");
+                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
                             ItemVar_LT.FilterGroup(2);
                             Page.RunModal(Page::"Item Variants", ItemVar_LT);
                         end else begin
                             Clear(CreateVariantsView_LP);
-                            CreateVariantsView_LP.DefItem("No.");
+                            CreateVariantsView_LP.DefItem(Rec."No.");
                             CreateVariantsView_LP.RunModal();
                         end;
                     end;
@@ -1958,8 +1960,8 @@ page 5138671 "BET FN Model Card"
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
-        "BET FN Ingredient" := false;
-        "BET FN Item Type" := "BET FN Item Type"::Production;
+        Rec."BET FN Ingredient" := false;
+        Rec."BET FN Item Type" := Rec."BET FN Item Type"::Production;
     end;
 
     var
@@ -2093,7 +2095,7 @@ page 5138671 "BET FN Model Card"
         DampenerQtyEnabled: Boolean;
         OverflowLevelEnabled: Boolean;
     begin
-        PlanningGetParam.SetUpPlanningControls("Reordering Policy", "Include Inventory",
+        PlanningGetParam.SetUpPlanningControls(Rec."Reordering Policy".AsInteger(), Rec."Include Inventory",
           TimeBucketEnabled, SafetyLeadTimeEnabled, SafetyStockQtyEnabled,
           ReorderPointEnabled, ReorderQtyEnabled, MaximumInventoryEnabled,
           MinimumOrderQtyEnabled, MaximumOrderQtyEnabled, OrderMultipleEnabled, IncludeInventoryEnabled,
@@ -2124,7 +2126,7 @@ page 5138671 "BET FN Model Card"
         DimEdit_L: array[10] of Boolean;
     begin
         FashionDefDim_LT.FashDimCaptions(DimCaption_G); //BEDAV FD 31.01.17 über CaptionClass des Tabellenfelds
-        FashionDefDim_LT.FashDimNeedInput(Database::"Item Category", "Item Category Code", DimEdit_L);
+        FashionDefDim_LT.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit_L);
 
         FDim1Editable := DimEdit_L[1];
         FDim2Editable := DimEdit_L[2];
@@ -2165,7 +2167,7 @@ page 5138671 "BET FN Model Card"
         // Lieferkette/Prozesskette
         ProcessChainHeader_LT.Reset();
         ProcessChainHeader_LT.SetCurrentKey("Item No.");
-        ProcessChainHeader_LT.SetRange("Item No.", "No.");
+        ProcessChainHeader_LT.SetRange("Item No.", Rec."No.");
         if ProcessChainHeader_LT.IsEmpty() then begin
             ProcessChainNewVisible_G := true;
             ProcessChainVisible_G := false;

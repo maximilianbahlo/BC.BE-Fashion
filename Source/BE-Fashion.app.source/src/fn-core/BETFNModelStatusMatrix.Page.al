@@ -138,9 +138,9 @@ page 5138690 "BET FN Model Status Matrix"
                             TemplateFilter_G := ModProcTempl_LT.Code;
 
                         if TemplateFilter_G <> '' then
-                            SetFilter(Code, TemplateFilter_G)
+                            Rec.SetFilter(Code, TemplateFilter_G)
                         else
-                            SetRange(Code);
+                            Rec.SetRange(Code);
 
                         CurrPage.Update();
                     end;
@@ -148,9 +148,9 @@ page 5138690 "BET FN Model Status Matrix"
                     trigger OnValidate()
                     begin
                         if TemplateFilter_G <> '' then
-                            SetFilter(Code, TemplateFilter_G)
+                            Rec.SetFilter(Code, TemplateFilter_G)
                         else
-                            SetRange(Code);
+                            Rec.SetRange(Code);
 
                         CurrPage.Update(true);
                     end;
@@ -170,9 +170,9 @@ page 5138690 "BET FN Model Status Matrix"
                             TaskFilter_G := ModProcTasks_LT.Code;
 
                         if TaskFilter_G <> '' then
-                            SetRange("Task Code", TaskFilter_G)
+                            Rec.SetRange("Task Code", TaskFilter_G)
                         else
-                            SetRange("Task Code");
+                            Rec.SetRange("Task Code");
 
                         CurrPage.Update();
                     end;
@@ -180,9 +180,9 @@ page 5138690 "BET FN Model Status Matrix"
                     trigger OnValidate()
                     begin
                         if TaskFilter_G <> '' then
-                            SetRange("Task Code", TaskFilter_G)
+                            Rec.SetRange("Task Code", TaskFilter_G)
                         else
-                            SetRange("Task Code");
+                            Rec.SetRange("Task Code");
 
                         CurrPage.Update();
                     end;
@@ -192,22 +192,22 @@ page 5138690 "BET FN Model Status Matrix"
             {
                 Editable = false;
                 FreezeColumn = "Task Description";
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Task Code"; "Task Code")
+                field("Task Code"; Rec."Task Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Task Code.';
                 }
-                field("Task Description"; "Task Description")
+                field("Task Description"; Rec."Task Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Task Description.';
                 }
-                field("Picture 1"; "Picture 1")
+                field("Picture 1"; Rec."Picture 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 1.';
@@ -232,7 +232,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(1);
                     end;
                 }
-                field("Picture 2"; "Picture 2")
+                field("Picture 2"; Rec."Picture 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 2.';
@@ -252,7 +252,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(2);
                     end;
                 }
-                field("Picture 3"; "Picture 3")
+                field("Picture 3"; Rec."Picture 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 3.';
@@ -272,7 +272,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(3);
                     end;
                 }
-                field("Picture 4"; "Picture 4")
+                field("Picture 4"; Rec."Picture 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 4.';
@@ -292,7 +292,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(4);
                     end;
                 }
-                field("Picture 5"; "Picture 5")
+                field("Picture 5"; Rec."Picture 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 5.';
@@ -312,7 +312,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(5);
                     end;
                 }
-                field("Picture 6"; "Picture 6")
+                field("Picture 6"; Rec."Picture 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 6.';
@@ -332,7 +332,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(6);
                     end;
                 }
-                field("Picture 7"; "Picture 7")
+                field("Picture 7"; Rec."Picture 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 7.';
@@ -352,7 +352,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(7);
                     end;
                 }
-                field("Picture 8"; "Picture 8")
+                field("Picture 8"; Rec."Picture 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 8.';
@@ -372,7 +372,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(8);
                     end;
                 }
-                field("Picture 9"; "Picture 9")
+                field("Picture 9"; Rec."Picture 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 9.';
@@ -392,7 +392,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(9);
                     end;
                 }
-                field("Picture 10"; "Picture 10")
+                field("Picture 10"; Rec."Picture 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 10.';
@@ -412,7 +412,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(10);
                     end;
                 }
-                field("Picture 11"; "Picture 11")
+                field("Picture 11"; Rec."Picture 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 11.';
@@ -432,7 +432,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(11);
                     end;
                 }
-                field("Picture 12"; "Picture 12")
+                field("Picture 12"; Rec."Picture 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 12.';
@@ -452,7 +452,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(12);
                     end;
                 }
-                field("Picture 13"; "Picture 13")
+                field("Picture 13"; Rec."Picture 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 13.';
@@ -472,7 +472,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(13);
                     end;
                 }
-                field("Picture 14"; "Picture 14")
+                field("Picture 14"; Rec."Picture 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 14.';
@@ -492,7 +492,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(14);
                     end;
                 }
-                field("Picture 15"; "Picture 15")
+                field("Picture 15"; Rec."Picture 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 15.';
@@ -512,7 +512,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(15);
                     end;
                 }
-                field("Picture 16"; "Picture 16")
+                field("Picture 16"; Rec."Picture 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 16.';
@@ -532,7 +532,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(16);
                     end;
                 }
-                field("Picture 17"; "Picture 17")
+                field("Picture 17"; Rec."Picture 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 17.';
@@ -552,7 +552,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(17);
                     end;
                 }
-                field("Picture 18"; "Picture 18")
+                field("Picture 18"; Rec."Picture 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 18.';
@@ -572,7 +572,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(18);
                     end;
                 }
-                field("Picture 19"; "Picture 19")
+                field("Picture 19"; Rec."Picture 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 19.';
@@ -592,7 +592,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(19);
                     end;
                 }
-                field("Picture 20"; "Picture 20")
+                field("Picture 20"; Rec."Picture 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 20.';
@@ -612,7 +612,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(20);
                     end;
                 }
-                field("Picture 21"; "Picture 21")
+                field("Picture 21"; Rec."Picture 21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 21.';
@@ -632,7 +632,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(21);
                     end;
                 }
-                field("Picture 22"; "Picture 22")
+                field("Picture 22"; Rec."Picture 22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 22.';
@@ -652,7 +652,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(22);
                     end;
                 }
-                field("Picture 23"; "Picture 23")
+                field("Picture 23"; Rec."Picture 23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 23.';
@@ -672,7 +672,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(23);
                     end;
                 }
-                field("Picture 24"; "Picture 24")
+                field("Picture 24"; Rec."Picture 24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 24.';
@@ -692,7 +692,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(24);
                     end;
                 }
-                field("Picture 25"; "Picture 25")
+                field("Picture 25"; Rec."Picture 25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 25.';
@@ -712,7 +712,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(25);
                     end;
                 }
-                field("Picture 26"; "Picture 26")
+                field("Picture 26"; Rec."Picture 26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 26.';
@@ -732,7 +732,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(26);
                     end;
                 }
-                field("Picture 27"; "Picture 27")
+                field("Picture 27"; Rec."Picture 27")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 27.';
@@ -752,7 +752,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(27);
                     end;
                 }
-                field("Picture 28"; "Picture 28")
+                field("Picture 28"; Rec."Picture 28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 28.';
@@ -772,7 +772,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(28);
                     end;
                 }
-                field("Picture 29"; "Picture 29")
+                field("Picture 29"; Rec."Picture 29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 29.';
@@ -792,7 +792,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(29);
                     end;
                 }
-                field("Picture 30"; "Picture 30")
+                field("Picture 30"; Rec."Picture 30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 30.';
@@ -812,7 +812,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(30);
                     end;
                 }
-                field("Picture 31"; "Picture 31")
+                field("Picture 31"; Rec."Picture 31")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 31.';
@@ -832,7 +832,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(31);
                     end;
                 }
-                field("Picture 32"; "Picture 32")
+                field("Picture 32"; Rec."Picture 32")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture 32.';
@@ -1021,9 +1021,9 @@ page 5138690 "BET FN Model Status Matrix"
     trigger OnOpenPage()
     begin
         if TemplateFilter_G <> '' then
-            SetFilter(Code, TemplateFilter_G)
+            Rec.SetFilter(Code, TemplateFilter_G)
         else
-            SetRange(Code);
+            Rec.SetRange(Code);
 
         if ModelFilter_G <> '' then
             MatrixRecord_GT.SetFilter("No.", ModelFilter_G)
@@ -1183,7 +1183,7 @@ page 5138690 "BET FN Model Status Matrix"
 
         ModProcLine_GT.Reset();
         ModProcLine_GT.SetRange("Item No.", MatrixRecords_GT[ColumnID_P]."No.");
-        ModProcLine_GT.SetRange("Task Code", "Task Code");
+        ModProcLine_GT.SetRange("Task Code", Rec."Task Code");
         if ModProcLine_GT.FindFirst() then begin
             case ModProcLine_GT.Status of
                 ModProcLine_GT.Status::Open:
@@ -1249,7 +1249,7 @@ page 5138690 "BET FN Model Status Matrix"
         Clear(ModProcLine_LF);
         ModProcLine_LT.Reset();
         ModProcLine_LT.SetRange("Item No.", MatrixRecords_GT[ColumnID_P]."No.");
-        ModProcLine_LT.SetRange("Task Code", "Task Code");
+        ModProcLine_LT.SetRange("Task Code", Rec."Task Code");
         ModProcLine_LF.LookupMode(true);
         ModProcLine_LF.Editable(false);
         ModProcLine_LF.SetTableView(ModProcLine_LT);

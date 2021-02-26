@@ -17,7 +17,7 @@ page 5407799 "BET FN File Transfer"
         {
             group(Allgemein)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
@@ -28,7 +28,7 @@ page 5407799 "BET FN File Transfer"
                             CurrPage.Update();
                     end;
                 }
-                field("Transfer Type"; "Transfer Type")
+                field("Transfer Type"; Rec."Transfer Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer Type.';
@@ -39,17 +39,17 @@ page 5407799 "BET FN File Transfer"
                         CurrPage.Update();
                     end;
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
@@ -57,24 +57,24 @@ page 5407799 "BET FN File Transfer"
                 group("Remote Server")
                 {
                     Caption = 'Remote Server';
-                    field(Server; Server)
+                    field(Server; Rec.Server)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Server.';
                     }
-                    field(Port; Port)
+                    field(Port; Rec.Port)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Port.';
                         Editable = Editable_G;
                     }
-                    field(Username; Username)
+                    field(Username; Rec.Username)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Username.';
                         Editable = Editable_G;
                     }
-                    field(Password; Password)
+                    field(Password; Rec.Password)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Password.';
@@ -84,56 +84,56 @@ page 5407799 "BET FN File Transfer"
                 group(Settings)
                 {
                     Caption = 'Settings';
-                    field("Sleep Time Between Files"; "Sleep Time Between Files")
+                    field("Sleep Time Between Files"; Rec."Sleep Time Between Files")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Sleep Time Between Files.';
                     }
-                    field("Max. No. of Filetransfers"; "Max. No. of Filetransfers")
+                    field("Max. No. of Filetransfers"; Rec."Max. No. of Filetransfers")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Max. No. of Filetransfers.';
                     }
-                    field("Deactivate MD5 Check"; "Deactivate MD5 Check")
+                    field("Deactivate MD5 Check"; Rec."Deactivate MD5 Check")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if MD5 Check is deactivated.';
                     }
-                    field("COMMIT Before Transfer"; "COMMIT Before Transfer")
+                    field("COMMIT Before Transfer"; Rec."COMMIT Before Transfer")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if COMMIT is executed Before Transfer.';
                     }
-                    field("COMMIT After Transfer"; "COMMIT After Transfer")
+                    field("COMMIT After Transfer"; Rec."COMMIT After Transfer")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if COMMIT is executed After Transfer.';
                     }
-                    field("Source Table No."; "Source Table No.")
+                    field("Source Table No."; Rec."Source Table No.")
                     {
                         ApplicationArea = All;
                         Importance = Additional;
                         ToolTip = 'Set a Source Table No. for a Job Queue Parameter.';
                     }
-                    field("Source Table Name"; "Source Table Name")
+                    field("Source Table Name"; Rec."Source Table Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Source Table Name.';
                         Importance = Additional;
                     }
-                    field("Last Modification User ID"; "Last Modification User ID")
+                    field("Last Modification User ID"; Rec."Last Modification User ID")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Last Modification User ID.';
                         Importance = Additional;
                     }
-                    field("Last Modification Date"; "Last Modification Date")
+                    field("Last Modification Date"; Rec."Last Modification Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Last Modification Date.';
                         Importance = Additional;
                     }
-                    field("Last Modification Time"; "Last Modification Time")
+                    field("Last Modification Time"; Rec."Last Modification Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Last Modification Time.';

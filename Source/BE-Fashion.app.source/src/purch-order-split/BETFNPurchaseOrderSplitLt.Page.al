@@ -25,24 +25,24 @@ page 5407538 "BET FN Purchase Order Split Lt"
             {
                 Editable = false;
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Source Document No."; "Source Document No.")
+                field("Source Document No."; Rec."Source Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document No.';
                     Editable = false;
                 }
-                field("Destination Document No."; "Destination Document No.")
+                field("Destination Document No."; Rec."Destination Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Destination Document No.';
                     Editable = false;
                 }
-                field(Finished; Finished)
+                field(Finished; Rec.Finished)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a new split purchase order has been created.';

@@ -17,23 +17,25 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = Warehouse;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
+                    ToolTip = 'Specifies the Shipment Date.';
                 }
-                field("Total Quantity Outstand. Take"; "BET FN Total Qty Outstd Take")
+                field("Total Quantity Outstand. Take"; Rec."BET FN Total Qty Outstd Take")
                 {
                     ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
+                    ToolTip = 'Specifies the Total Quantity Outstand. Take.';
                 }
-                field("Assigned User ID"; "Assigned User ID")
+                field("Assigned User ID"; Rec."Assigned User ID")
                 {
                     ApplicationArea = Warehouse;
                     StyleExpr = StyleMeAssigned_G;
@@ -74,18 +76,18 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
 
                     trigger OnAction()
                     begin
-                        case Type of
-                            Type::"Put-away":
+                        case Rec.Type of
+                            Rec.Type::"Put-away":
                                 Page.Run(Page::"Warehouse Put-away", Rec);
-                            Type::Pick:
+                            Rec.Type::Pick:
                                 Page.Run(Page::"Warehouse Pick", Rec);
-                            Type::Movement:
+                            Rec.Type::Movement:
                                 Page.Run(Page::"Warehouse Movement", Rec);
-                            Type::"Invt. Put-away":
+                            Rec.Type::"Invt. Put-away":
                                 Page.Run(Page::"Inventory Put-away", Rec);
-                            Type::"Invt. Pick":
+                            Rec.Type::"Invt. Pick":
                                 Page.Run(Page::"Inventory Pick", Rec);
-                            Type::"Invt. Movement":
+                            Rec.Type::"Invt. Movement":
                                 Page.Run(Page::"Inventory Movement", Rec);
                         end;
                     end;
@@ -132,63 +134,64 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.Caption := FormCaption;
+        CurrPage.Caption := FormCaption();
     end;
 
     trigger OnAfterGetRecord()
     begin
-        SetStyle;
+        SetStyle();
     end;
 
     trigger OnFindRecord(Which: Text): Boolean
     begin
-        exit(FindFirstAllowedRec(Which));
+        exit(Rec.FindFirstAllowedRec(Which));
     end;
 
     trigger OnNextRecord(Steps: Integer): Integer
     begin
-        exit(FindNextAllowedRec(Steps));
+        exit(Rec.FindNextAllowedRec(Steps));
     end;
 
     trigger OnOpenPage()
     begin
-        ErrorIfUserIsNotWhseEmployee;
+        Rec.ErrorIfUserIsNotWhseEmployee();
     end;
 
     var
-        Text000: Label 'Warehouse Put-away List';
-        Text001: Label 'Warehouse Pick List';
-        Text002: Label 'Warehouse Movement List';
-        Text003: Label 'Warehouse Activity List';
-        Text004: Label 'Inventory Put-away List';
-        Text005: Label 'Inventory Pick List';
-        Text006: Label 'Inventory Movement List';
         StyleMeAssigned_G: Text;
 
     local procedure FormCaption(): Text[250]
+    var
+        WhsePutawayListLbl: Label 'Warehouse Put-away List';
+        WhsePickListLbl: Label 'Warehouse Pick List';
+        WhseMovementListLbl: Label 'Warehouse Movement List';
+        WhseActivityListLbl: Label 'Warehouse Activity List';
+        InventoryPutawayListLbl: Label 'Inventory Put-away List';
+        InventoryPickListLbl: Label 'Inventory Pick List';
+        InventoryMovementListLbl: Label 'Inventory Movement List';
     begin
-        case Type of
-            Type::"Put-away":
-                exit(Text000);
-            Type::Pick:
-                exit(Text001);
-            Type::Movement:
-                exit(Text002);
-            Type::"Invt. Put-away":
-                exit(Text004);
-            Type::"Invt. Pick":
-                exit(Text005);
-            Type::"Invt. Movement":
-                exit(Text006);
+        case Rec.Type of
+            Rec.Type::"Put-away":
+                exit(WhsePutawayListLbl);
+            Rec.Type::Pick:
+                exit(WhsePickListLbl);
+            Rec.Type::Movement:
+                exit(WhseMovementListLbl);
+            Rec.Type::"Invt. Put-away":
+                exit(InventoryPutawayListLbl);
+            Rec.Type::"Invt. Pick":
+                exit(InventoryPickListLbl);
+            Rec.Type::"Invt. Movement":
+                exit(InventoryMovementListLbl);
             else
-                exit(Text003);
+                exit(WhseActivityListLbl);
         end;
     end;
 
     local procedure SetStyle()
     begin
         StyleMeAssigned_G := '';
-        if "Assigned User ID" <> '' then
+        if Rec."Assigned User ID" <> '' then
             StyleMeAssigned_G := 'Strong'
     end;
 }

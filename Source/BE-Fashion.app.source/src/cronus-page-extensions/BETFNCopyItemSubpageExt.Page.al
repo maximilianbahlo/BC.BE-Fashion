@@ -18,92 +18,92 @@ page 5079231 "BET FN Copy Item Subpage Ext"
         {
             repeater(General)
             {
-                field(Code; Code)
+                field(Code; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Blocked for Purchase"; "BET FN Blocked For Purchase")
+                field("Blocked for Purchase"; Rec."BET FN Blocked For Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Blocked for Purchase.';
                     Visible = false;
                 }
-                field("Colour Description"; "BET FN Colour Description")
+                field("Colour Description"; Rec."BET FN Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                     Visible = false;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Visible = false;
                 }
-                field("Gross Weight"; "BET FN Gross Weight")
+                field("Gross Weight"; Rec."BET FN Gross Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Weight.';
                     Visible = false;
                 }
-                field("Item Id"; "Item Id")
+                field("Item Id"; Rec."Item Id")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Id.';
                     Visible = false;
                 }
-                field("Net Weight"; "BET FN Net Weight")
+                field("Net Weight"; Rec."BET FN Net Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Net Weight.';
                     Visible = false;
                 }
-                field("Sequence Size"; "BET FN Sequence Size")
+                field("Sequence Size"; Rec."BET FN Sequence Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence Size.';
                     Visible = false;
                 }
-                field("Statistic Colour Code"; "BET FN Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
-                field("Tara Weight"; "BET FN Tara Weight")
+                field("Tara Weight"; Rec."BET FN Tara Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tara Weight.';
                     Visible = false;
                 }
-                field(Inventory; "BET FN Inventory")
+                field(Inventory; Rec."BET FN Inventory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory.';

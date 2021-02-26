@@ -16,37 +16,37 @@ page 5232690 "BET FN Type Of Send Documents"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("In Package"; "In Package")
+                field("In Package"; Rec."In Package")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document should be included in the package.';
                 }
-                field(Letter; Letter)
+                field(Letter; Rec.Letter)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document should be sent as a letter.';
                 }
-                field("E-Mail"; "E-Mail")
+                field("E-Mail"; Rec."E-Mail")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document should be sent as an E-Mail.';
                 }
-                field(EDI; EDI)
+                field(EDI; Rec.EDI)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document should be sent as a EDI-Document.';

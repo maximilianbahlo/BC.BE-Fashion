@@ -1,6 +1,7 @@
 /// <summary>
-/// [general-transfer]
-/// Modules: 
+/// 
+/// 
+/// Modules: [general-transfer]
 /// </summary>
 page 5079368 "BET FN Transfer Line Matrix"
 {
@@ -12,24 +13,25 @@ page 5079368 "BET FN Transfer Line Matrix"
     InsertAllowed = false;
     PageType = Worksheet;
     SourceTable = "BET FN Matrix Buffer";
+    UsageCategory = None;
 
     layout
     {
         area(content)
         {
-            field("Item No."; "Item No.")
+            field("Item No."; Rec."Item No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No.';
                 Editable = false;
             }
-            field("Description 3"; "Description 3")
+            field("Description 3"; Rec."Description 3")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Description 3.';
                 Editable = false;
             }
-            field(Description; Description)
+            field(Description; Rec.Description)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Description.';
@@ -38,32 +40,32 @@ page 5079368 "BET FN Transfer Line Matrix"
             repeater(Control5079225)
             {
                 ShowCaption = false;
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                     Caption = 'Colour Description';
                     Editable = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -74,13 +76,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 1", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 1"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 1", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 1"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -92,13 +94,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 2", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 2"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 2", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 2"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -110,13 +112,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 3", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 3"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 3", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 3"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -128,13 +130,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 4", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 4"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 4", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 4"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -146,13 +148,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 5", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 5"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 5", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 5"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -164,13 +166,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 6", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 6"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 6", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 6"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -182,13 +184,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 7", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 7"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 7", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 7"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -200,13 +202,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 8", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 8"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 8", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 8"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -218,13 +220,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 9", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 9"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 9", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 9"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -236,13 +238,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 10", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 10"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 10", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 10"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -254,13 +256,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 11", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 11"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 11", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 11"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -272,13 +274,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 12", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 12"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 12", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 12"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -290,13 +292,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 13", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 13"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 13", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 13"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -308,13 +310,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 14", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 14"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 14", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 14"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -326,13 +328,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 15", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 15"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 15", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 15"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -344,13 +346,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 16", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 16"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 16", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 16"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -362,13 +364,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 17", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 17"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 17", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 17"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -380,13 +382,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 18", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 18"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 18", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 18"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -398,13 +400,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 19", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 19"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 19", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 19"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -416,13 +418,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 20", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 20"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 20", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 20"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 21"; "Field 21")
+                field("Field 21"; Rec."Field 21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 21.';
@@ -434,13 +436,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 21", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 21"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 21", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 21"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 22"; "Field 22")
+                field("Field 22"; Rec."Field 22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 22.';
@@ -452,13 +454,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 22", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 22"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 22", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 22"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 23"; "Field 23")
+                field("Field 23"; Rec."Field 23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 23.';
@@ -470,13 +472,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 23", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 23"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 23", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 23"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 24"; "Field 24")
+                field("Field 24"; Rec."Field 24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 24.';
@@ -488,13 +490,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 24", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 24"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 24", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 24"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 25"; "Field 25")
+                field("Field 25"; Rec."Field 25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 25.';
@@ -506,13 +508,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 25", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 25"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 25", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 25"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 26"; "Field 26")
+                field("Field 26"; Rec."Field 26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 26.';
@@ -524,13 +526,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 26", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 26"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 26", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 26"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 27"; "Field 27")
+                field("Field 27"; Rec."Field 27")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 27.';
@@ -542,13 +544,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 27", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 27"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 27", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 27"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 28"; "Field 28")
+                field("Field 28"; Rec."Field 28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 28.';
@@ -560,13 +562,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 28", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 28"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 28", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 28"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 29"; "Field 29")
+                field("Field 29"; Rec."Field 29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 29.';
@@ -578,13 +580,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 29", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 29"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 29", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 29"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 30"; "Field 30")
+                field("Field 30"; Rec."Field 30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 30.';
@@ -596,13 +598,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 30", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 30"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 30", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 30"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 31"; "Field 31")
+                field("Field 31"; Rec."Field 31")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 31.';
@@ -614,13 +616,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 31", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 31"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 31", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 31"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 32"; "Field 32")
+                field("Field 32"; Rec."Field 32")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 32.';
@@ -632,13 +634,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 32", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 32"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 32", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 32"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 33"; "Field 33")
+                field("Field 33"; Rec."Field 33")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 33.';
@@ -650,13 +652,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 33", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 33"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 33", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 33"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 34"; "Field 34")
+                field("Field 34"; Rec."Field 34")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 34.';
@@ -668,13 +670,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 34", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 34"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 34", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 34"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 35"; "Field 35")
+                field("Field 35"; Rec."Field 35")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 35.';
@@ -686,13 +688,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 35", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 35"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 35", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 35"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 36"; "Field 36")
+                field("Field 36"; Rec."Field 36")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 36.';
@@ -704,13 +706,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 36", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 36"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 36", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 36"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 37"; "Field 37")
+                field("Field 37"; Rec."Field 37")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 37.';
@@ -722,13 +724,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 37", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 37"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 37", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 37"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 38"; "Field 38")
+                field("Field 38"; Rec."Field 38")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 38.';
@@ -740,13 +742,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 38", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 38"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 38", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 38"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 39"; "Field 39")
+                field("Field 39"; Rec."Field 39")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 39.';
@@ -758,13 +760,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 39", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 39"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 39", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 39"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Field 40"; "Field 40")
+                field("Field 40"; Rec."Field 40")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 40.';
@@ -776,13 +778,13 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 40", "Line Type" = "Line Type"::Quantity);
-                        MatrixMgt_GC.CheckInventory(MatrixBufferTemp_GTT, Rec, FieldNo("Field 40"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 40", Rec."Line Type" = Rec."Line Type"::Quantity);
+                        MatrixMgt_GC.CheckInventory(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 40"));
                         ModifyTempRecord();
-                        UpdateTotals(MatrixBufferTemp_GTT, "Entry No. Size");
+                        UpdateTotals(TempMatrixBuffer_GTT, Rec."Entry No. Size");
                     end;
                 }
-                field("Quantity Total"; "Quantity Total")
+                field("Quantity Total"; Rec."Quantity Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the total quantity.';
@@ -835,8 +837,8 @@ page 5079368 "BET FN Transfer Line Matrix"
 
     trigger OnAfterGetCurrRecord()
     begin
-        MatrixBufferTemp_GTT.Get("Entry No. Size");
-        MatrixMgt_GC.UpdateSizeCaptions(SizeCaptions_G, MatrixBufferTemp_GTT);
+        TempMatrixBuffer_GTT.Get(Rec."Entry No. Size");
+        MatrixMgt_GC.UpdateSizeCaptions(SizeCaptions_G, TempMatrixBuffer_GTT);
     end;
 
     trigger OnAfterGetRecord()
@@ -857,9 +859,9 @@ page 5079368 "BET FN Transfer Line Matrix"
     var
         Found_L: Boolean;
     begin
-        MatrixBufferTemp_GTT.Copy(Rec);
-        Found_L := MatrixBufferTemp_GTT.Find(Which);
-        Rec := MatrixBufferTemp_GTT;
+        TempMatrixBuffer_GTT.Copy(Rec);
+        Found_L := TempMatrixBuffer_GTT.Find(Which);
+        Rec := TempMatrixBuffer_GTT;
         exit(Found_L);
     end;
 
@@ -964,22 +966,22 @@ page 5079368 "BET FN Transfer Line Matrix"
     var
         ResultSteps_L: Integer;
     begin
-        MatrixBufferTemp_GTT.Copy(Rec);
-        ResultSteps_L := MatrixBufferTemp_GTT.Next(Steps);
-        Rec := MatrixBufferTemp_GTT;
+        TempMatrixBuffer_GTT.Copy(Rec);
+        ResultSteps_L := TempMatrixBuffer_GTT.Next(Steps);
+        Rec := TempMatrixBuffer_GTT;
         exit(ResultSteps_L);
     end;
 
     trigger OnOpenPage()
     begin
-        MatrixMgt_GC.CreateMatrixFromTransferLine(TransferLine_GT, MatrixBufferTemp_GTT);
+        MatrixMgt_GC.CreateMatrixFromTransferLine(TransferLine_GT, TempMatrixBuffer_GTT);
         SetupMatrixForm();
         DisplaySizes();
         DisbandMatrixFromActionMenü_G := false;//BEDAV SF 18.03.16
     end;
 
     var
-        MatrixBufferTemp_GTT: Record "BET FN Matrix Buffer" temporary;
+        TempMatrixBuffer_GTT: Record "BET FN Matrix Buffer" temporary;
         TransferLine_GT: Record "Transfer Line";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
         SizeCaptions_G: array[40] of Code[30];
@@ -1147,9 +1149,9 @@ page 5079368 "BET FN Transfer Line Matrix"
     [Scope('OnPrem')]
     procedure SetupMatrixForm()
     begin
-        FilterGroup(2);
-        SetFilter("Line Type", '<>%1', "Line Type"::Size);
-        FilterGroup(0);
+        Rec.FilterGroup(2);
+        Rec.SetFilter("Line Type", '<>%1', Rec."Line Type"::Size);
+        Rec.FilterGroup(0);
     end;
 
     [Scope('OnPrem')]
@@ -1166,9 +1168,9 @@ page 5079368 "BET FN Transfer Line Matrix"
 
     local procedure ModifyTempRecord()
     begin
-        MatrixBufferTemp_GTT := Rec;
-        MatrixBufferTemp_GTT."Line Modified" := true;
-        MatrixBufferTemp_GTT.Modify();
+        TempMatrixBuffer_GTT := Rec;
+        TempMatrixBuffer_GTT."Line Modified" := true;
+        TempMatrixBuffer_GTT.Modify();
     end;
 
     [Scope('OnPrem')]
@@ -1192,7 +1194,7 @@ page 5079368 "BET FN Transfer Line Matrix"
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
         IntegerBuffer_L: Integer;
     begin
-        IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(MatrixBufferTemp_GTT);
+        IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(TempMatrixBuffer_GTT);
 
         FieldVisible2_G := IntegerBuffer_L > 1;
         FieldVisible3_G := IntegerBuffer_L > 2;
@@ -1246,126 +1248,126 @@ page 5079368 "BET FN Transfer Line Matrix"
         LineEditable_L := CheckIfLineTypeEditable(Rec);
 
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 1"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 1"));
         FieldEditable1_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 2"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 2"));
         FieldEditable2_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 3"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 3"));
         FieldEditable3_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 4"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 4"));
         FieldEditable4_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 5"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 5"));
         FieldEditable5_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 6"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 6"));
         FieldEditable6_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 7"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 7"));
         FieldEditable7_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 8"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 8"));
         FieldEditable8_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 9"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 9"));
         FieldEditable9_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 10"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 10"));
         FieldEditable10_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 11"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 11"));
         FieldEditable11_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 12"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 12"));
         FieldEditable12_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 13"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 13"));
         FieldEditable13_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 14"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 14"));
         FieldEditable14_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 15"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 15"));
         FieldEditable15_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 16"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 16"));
         FieldEditable16_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 17"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 17"));
         FieldEditable17_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 18"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 18"));
         FieldEditable18_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 19"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 19"));
         FieldEditable19_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 20"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 20"));
         FieldEditable20_G := Editable_L;
 
         //FN ROP 19.06.18...
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 21"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 21"));
         FieldEditable21_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 22"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 22"));
         FieldEditable22_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 23"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 23"));
         FieldEditable23_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 24"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 24"));
         FieldEditable24_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 25"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 25"));
         FieldEditable25_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 26"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 26"));
         FieldEditable26_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 27"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 27"));
         FieldEditable27_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 28"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 28"));
         FieldEditable28_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 29"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 29"));
         FieldEditable29_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 30"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 30"));
         FieldEditable30_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 31"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 31"));
         FieldEditable31_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 32"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 32"));
         FieldEditable32_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 33"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 33"));
         FieldEditable33_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 34"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 34"));
         FieldEditable34_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 35"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 35"));
         FieldEditable35_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 36"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 36"));
         FieldEditable36_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 37"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 37"));
         FieldEditable37_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 38"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 38"));
         FieldEditable38_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 39"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 39"));
         FieldEditable39_G := Editable_L;
         Editable_L := LineEditable_L and
-          MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT, Rec, FieldNo("Field 40"));
+          MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 40"));
         FieldEditable40_G := Editable_L;
         // ...FN ROP 19.06.18
     end;
@@ -1384,10 +1386,10 @@ page 5079368 "BET FN Transfer Line Matrix"
         if AskConfirm_P then
             if not Confirm(DisbandMatrixQst) then
                 exit;
-        MatrixMgt_LC.DisbandMatrixIntoTransferLine(MatrixBufferTemp_GTT, TransferLine_GT);
+        MatrixMgt_LC.DisbandMatrixIntoTransferLine(TempMatrixBuffer_GTT, TransferLine_GT);
 
-        MatrixBufferTemp_GTT.Reset();
-        MatrixBufferTemp_GTT.DeleteAll();
+        TempMatrixBuffer_GTT.Reset();
+        TempMatrixBuffer_GTT.DeleteAll();
     end;
 
     local procedure GetCaptionClassValue(FieldNo_P: Integer): Text

@@ -8,23 +8,23 @@ pageextension 5079206 "BET FN Sales Quote Subpage Ext" extends "Sales Quote Subf
     {
         addafter(Description)
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
 
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -33,7 +33,7 @@ pageextension 5079206 "BET FN Sales Quote Subpage Ext" extends "Sales Quote Subf
 
         addafter("Line Discount %")
         {
-            field("Suggested Retail Price"; "BET FN Suggested Retail Price")
+            field("Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Suggested Retail Price.';
@@ -42,7 +42,7 @@ pageextension 5079206 "BET FN Sales Quote Subpage Ext" extends "Sales Quote Subf
 
         addafter("Allow Item Charge Assignment")
         {
-            field("Shipment Date"; "Shipment Date")
+            field("Shipment Date"; Rec."Shipment Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Date.';

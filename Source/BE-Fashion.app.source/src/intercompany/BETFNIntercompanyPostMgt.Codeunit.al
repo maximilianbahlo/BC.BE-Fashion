@@ -590,7 +590,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
         ICSetup_LT: Record "BET FN Intercompany Setup";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt";
     begin
         if (ICInboxTransaction_PT."BET FN Warehouse Receipt No" <> '') and WhseRcptHeader_LT.Get(ICInboxTransaction_PT."BET FN Warehouse Receipt No") then
             WhseRcptHeader_LT.Delete(true);

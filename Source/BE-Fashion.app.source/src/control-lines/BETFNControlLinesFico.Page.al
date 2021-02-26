@@ -20,27 +20,27 @@ page 5079437 "BET FN Control Lines Fico"
         {
             repeater(Group)
             {
-                field(Company; Company)
+                field(Company; Rec.Company)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Company.';
                 }
-                field("Allow Posting From"; "Allow Posting From")
+                field("Allow Posting From"; Rec."Allow Posting From")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allow Posting From Date.';
                 }
-                field("Allow Posting To"; "Allow Posting To")
+                field("Allow Posting To"; Rec."Allow Posting To")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allow Posting To Date.';
                 }
-                field("Last Open Inv. Period Name"; "Last Open Inv. Period Name")
+                field("Last Open Inv. Period Name"; Rec."Last Open Inv. Period Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Open Inv. Period Name.';
                 }
-                field("Last Open Inv. Period End Date"; "Last Open Inv. Period End Date")
+                field("Last Open Inv. Period End Date"; Rec."Last Open Inv. Period End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Open Inv. Period End Date.';
@@ -79,7 +79,7 @@ page 5079437 "BET FN Control Lines Fico"
 
                 trigger OnAction()
                 begin
-                    CreateFICOControlLines(Rec, true);
+                    Rec.CreateFICOControlLines(Rec, true);
                 end;
             }
         }
@@ -98,7 +98,7 @@ page 5079437 "BET FN Control Lines Fico"
 
     trigger OnOpenPage()
     begin
-        CreateFICOControlLines(Rec, true);
+        Rec.CreateFICOControlLines(Rec, true);
     end;
 }
 

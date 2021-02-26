@@ -8,32 +8,32 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
     {
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
             }
-            field("Serial No."; "Serial No.")
+            field("Serial No."; Rec."Serial No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Serial No.';
             }
-            field("Lot No."; "Lot No.")
+            field("Lot No."; Rec."Lot No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot No.';
@@ -79,7 +79,7 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 var
                     PhysInvRecordingScanform_LP: Page "BET FN Phys Invt Rcdg Barc";
                 begin
-                    PhysInvRecordingScanform_LP.SetFormParameters("Journal Template Name", "Journal Batch Name", true, '', 0, false, '', false);
+                    PhysInvRecordingScanform_LP.SetFormParameters(Rec."Journal Template Name", Rec."Journal Batch Name", true, '', 0, false, '', false);
                     PhysInvRecordingScanform_LP.Run();
                 end;
             }
@@ -120,8 +120,8 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 var
                     ItemJournalBatch_LT: Record "Item Journal Batch";
                 begin
-                    ItemJournalBatch_LT.SetFilter("Journal Template Name", "Journal Template Name");
-                    ItemJournalBatch_LT.SetFilter(Name, "Journal Batch Name");
+                    ItemJournalBatch_LT.SetFilter("Journal Template Name", Rec."Journal Template Name");
+                    ItemJournalBatch_LT.SetFilter(Name, Rec."Journal Batch Name");
                     Report.RunModal(Report::"BET FN Physical Invt Lt FN", true, true, ItemJournalBatch_LT);
                 end;
             }

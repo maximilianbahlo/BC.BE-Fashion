@@ -20,26 +20,26 @@ page 5232608 "BET FN Sales Agent Activities"
             cuegroup("Sales Orders")
             {
                 Caption = 'Sales Orders';
-                field("Sales Orders - All"; "BET FN Sales Orders All")
+                field("Sales Orders - All"; Rec."BET FN Sales Orders All")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                     ToolTip = 'Specifies the value of the Sales Orders - All field';
                 }
-                field("Sales Orders - Overdue"; "BET FN Sales Orders Overdue")
+                field("Sales Orders - Overdue"; Rec."BET FN Sales Orders Overdue")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                     ToolTip = 'Specifies the value of the Sales Orders - Overdue field';
                 }
-                field("Whse.Ship.Prepayment to Create"; "BET FN Whse Shpt Prepmt To Crt")
+                field("Whse.Ship.Prepayment to Create"; Rec."BET FN Whse Shpt Prepmt To Crt")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
                     ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field';
                 }
-                field("Whse.Ship.Prepayment not Payed"; "BET FN Whse Shpt Prepmt NotPyd")
+                field("Whse.Ship.Prepayment not Payed"; Rec."BET FN Whse Shpt Prepmt NotPyd")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
@@ -50,31 +50,31 @@ page 5232608 "BET FN Sales Agent Activities"
             cuegroup(Invoices)
             {
                 Caption = 'Invoices';
-                field("Sales Invoices - All"; "BET FN Sales Invoices All")
+                field("Sales Invoices - All"; Rec."BET FN Sales Invoices All")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Invoice List";
                     ToolTip = 'Specifies the value of the Sales Invoices - All field';
                 }
-                field("Sales Return Orders - Open"; "Sales Return Orders - Open")
+                field("Sales Return Orders - Open"; Rec."Sales Return Orders - Open")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Return Order List";
                     ToolTip = 'Specifies the value of the Sales Return Orders - Open field';
                 }
-                field("Sales Credit Memos - Open"; "Sales Credit Memos - Open")
+                field("Sales Credit Memos - Open"; Rec."Sales Credit Memos - Open")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Credit Memos";
                     ToolTip = 'Specifies the value of the Sales Credit Memos - Open field';
                 }
-                field("Inv. need Freight Cost Check"; "BET FN Invoice Nd Frt Cst Chk")
+                field("Inv. need Freight Cost Check"; Rec."BET FN Invoice Nd Frt Cst Chk")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Invoice List";
                     ToolTip = 'Specifies the value of the Inv. need Freight Cost Check field';
                 }
-                field("Shipped Not Invoiced"; "BET FN Shipped Not Invoiced")
+                field("Shipped Not Invoiced"; Rec."BET FN Shipped Not Invoiced")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Shipments";
@@ -84,14 +84,14 @@ page 5232608 "BET FN Sales Agent Activities"
             cuegroup(Print)
             {
                 Caption = 'Print';
-                field("Posted Invoices to Print"; "BET FN Posted Invoices To Prt")
+                field("Posted Invoices to Print"; Rec."BET FN Posted Invoices To Prt")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Invoices";
                     LookupPageID = "Posted Sales Invoices";
                     ToolTip = 'Specifies the value of the Posted Invoices to Print field';
                 }
-                field("Posted Cr.Memos to Print"; "BET FN Posted Cr Memos To Prt")
+                field("Posted Cr.Memos to Print"; Rec."BET FN Posted Cr Memos To Prt")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Credit Memos";
@@ -102,14 +102,14 @@ page 5232608 "BET FN Sales Agent Activities"
             cuegroup("Quality Checks")
             {
                 Caption = 'Quality Checks';
-                field("Not Relased QC Documents"; "BET FN Not Released QC Docs")
+                field("Not Relased QC Documents"; Rec."BET FN Not Released QC Docs")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Quality Checksum";
                     LookupPageID = "BET FN Quality Checksum";
                     ToolTip = 'Specifies the value of the Not Relased QC Documents field';
                 }
-                field("Not Finished QC Documents"; "BET FN Not Finished QC Docs")
+                field("Not Finished QC Documents"; Rec."BET FN Not Finished QC Docs")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Quality Checksum";
@@ -190,13 +190,13 @@ page 5232608 "BET FN Sales Agent Activities"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
 
-        SetFilter("BET FN Overdue Date Filter", '<%1', WorkDate());
+        Rec.SetFilter("BET FN Overdue Date Filter", '<%1', WorkDate());
     end;
 }
 

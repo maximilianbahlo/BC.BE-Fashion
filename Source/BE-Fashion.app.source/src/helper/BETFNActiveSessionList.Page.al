@@ -29,7 +29,7 @@ page 5407613 "BET FN Active Session List"
                     Caption = 'Session ID';
                     Editable = false;
                 }
-                field("User ID"; "User ID")
+                field("User ID"; Rec."User ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the User ID.';
@@ -44,7 +44,7 @@ page 5407613 "BET FN Active Session List"
 
                     trigger OnValidate()
                     begin
-                        Debugger.EnableSqlTrace("Session ID", IsSQLTracing_G);
+                        Debugger.EnableSqlTrace(Rec."Session ID", IsSQLTracing_G);
                     end;
                 }
                 field("Client Type"; ClientTypeText_G)
@@ -54,21 +54,21 @@ page 5407613 "BET FN Active Session List"
                     Caption = 'Client Type';
                     Editable = false;
                 }
-                field("Login Datetime"; "Login Datetime")
+                field("Login Datetime"; Rec."Login Datetime")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Login Date.';
                     Caption = 'Login Date';
                     Editable = false;
                 }
-                field("Server Computer Name"; "Server Computer Name")
+                field("Server Computer Name"; Rec."Server Computer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Server Computer Name.';
                     Caption = 'Server Computer Name';
                     Editable = false;
                 }
-                field("Server Instance Name"; "Server Instance Name")
+                field("Server Instance Name"; Rec."Server Instance Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Server Instance Name.';
@@ -94,8 +94,8 @@ page 5407613 "BET FN Active Session List"
                 var
                     KillSessionQst: Label 'Would you like to kill the Session? (%1, %2)', Comment = '%1, %2';
                 begin
-                    if Confirm(KillSessionQst, true, "Session ID", "User ID") then
-                        StopSession("Session ID");
+                    if Confirm(KillSessionQst, true, Rec."Session ID", Rec."User ID") then
+                        StopSession(Rec."Session ID");
                 end;
             }
         }
@@ -103,24 +103,24 @@ page 5407613 "BET FN Active Session List"
 
     trigger OnAfterGetRecord()
     begin
-        IsSQLTracing_G := Debugger.EnableSqlTrace("Session ID");
+        IsSQLTracing_G := Debugger.EnableSqlTrace(Rec."Session ID");
 
         // If this is the empty row, clear the Session ID and Client Type
-        if "Session ID" = 0 then begin
+        if Rec."Session ID" = 0 then begin
             SessionIdText_G := '';
             ClientTypeText_G := '';
         end else begin
-            SessionIdText_G := Format("Session ID");
-            ClientTypeText_G := Format("Client Type");
+            SessionIdText_G := Format(Rec."Session ID");
+            ClientTypeText_G := Format(Rec."Client Type");
         end;
     end;
 
     trigger OnFindRecord(Which: Text): Boolean
     begin
         // If the session list is empty, insert an empty row to carry the button state to the client
-        if not Find(Which) then begin
-            Init();
-            "Session ID" := 0;
+        if not Rec.Find(Which) then begin
+            Rec.Init();
+            Rec."Session ID" := 0;
         end;
 
         exit(true);
@@ -128,10 +128,10 @@ page 5407613 "BET FN Active Session List"
 
     trigger OnOpenPage()
     begin
-        FilterGroup(2);
+        Rec.FilterGroup(2);
         //SetFilter("Server Instance ID",'=%1',SERVICEINSTANCEID);
         //SetFilter("Session ID",'<>%1',SESSIONID);
-        FilterGroup(0);
+        Rec.FilterGroup(0);
 
         FullSQLTracingStarted_G := Debugger.EnableSqlTrace(0);
     end;

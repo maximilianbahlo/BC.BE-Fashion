@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "BE-Fashion.app.source"
+		},
+		{
+			"path": "BE-Fashion-Tests.app.source"
+		}
+	],
+	"settings": {
+		"git.ignoreLimitWarning": true
+	}
+}

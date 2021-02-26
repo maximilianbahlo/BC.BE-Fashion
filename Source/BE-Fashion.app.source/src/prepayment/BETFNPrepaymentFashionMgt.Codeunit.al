@@ -278,7 +278,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
     procedure CallCheckAllowDeleteWhseShipmentForLine(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        ExistingPrepaymentsErr: Label 'Whse. Shipment %1 cannot be deleted, because a prepayment invoice exists.';
+        ExistingPrepaymentsErr: Label 'Whse. Shipment %1 cannot be deleted, because a prepayment invoice exists.', Comment = '%1';
     begin
         WarehouseShipmentHeader_LT.Get(WarehouseShipmentLine_PT."No.");
         if not CheckAllowDeleteWhseShipment(WarehouseShipmentHeader_LT) then

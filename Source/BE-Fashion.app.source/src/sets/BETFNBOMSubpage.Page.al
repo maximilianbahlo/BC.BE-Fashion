@@ -17,65 +17,65 @@ page 5079367 "BET FN BOM Subpage"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Parent Variant Code"; "BET FN Parent Variant Code")
+                field("Parent Variant Code"; Rec."BET FN Parent Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Parent Variant Code.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = true;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Quantity per"; "Quantity per")
+                field("Quantity per"; Rec."Quantity per")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity per.';
                 }
-                field("Unit of Measure Code"; "Unit of Measure Code")
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure Code.';
                 }
-                field("Installed in Item No."; "Installed in Item No.")
+                field("Installed in Item No."; Rec."Installed in Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Installed in Item No.';
                 }
-                field(Position; Position)
+                field(Position; Rec.Position)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Position.';
                 }
-                field("Position 2"; "Position 2")
+                field("Position 2"; Rec."Position 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Position 2.';
                     Visible = false;
                 }
-                field("Position 3"; "Position 3")
+                field("Position 3"; Rec."Position 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Position 3.';
                     Visible = false;
                 }
-                field("Machine No."; "Machine No.")
+                field("Machine No."; Rec."Machine No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Machine No.';

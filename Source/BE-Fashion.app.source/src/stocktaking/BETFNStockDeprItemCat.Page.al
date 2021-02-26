@@ -1,6 +1,7 @@
 /// <summary>
-/// [stocktaking]
-/// Modules: 
+/// 
+/// 
+/// Modules: [stocktaking]
 /// </summary>
 page 5079352 "BET FN Stock Depr Item Cat"
 {
@@ -21,46 +22,46 @@ page 5079352 "BET FN Stock Depr Item Cat"
             group(General)
             {
                 Caption = 'General';
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                     Editable = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Editable = false;
                 }
-                field("Stocktaking Date"; "Stocktaking Date")
+                field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Stocktaking Date.';
                     Editable = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Value before Depreciation"; "Value before Depreciation")
+                field("Value before Depreciation"; Rec."Value before Depreciation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Value before Depreciation.';
                 }
-                field("Value after Depreciation"; "Value after Depreciation")
+                field("Value after Depreciation"; Rec."Value after Depreciation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Value after Depreciation.';
                 }
-                field("Depreciation Amount"; "Depreciation Amount")
+                field("Depreciation Amount"; Rec."Depreciation Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Depreciation Amount.';

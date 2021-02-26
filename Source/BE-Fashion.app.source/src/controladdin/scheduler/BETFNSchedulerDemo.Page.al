@@ -56,17 +56,17 @@ page 5079401 "BET FN Scheduler Demo"
 
     actions
     {
-        area(Processing)
-        {
-            action(ActionName)
-            {
-                ApplicationArea = All;
+        // area(Processing)
+        // {
+        //     action(ActionName)
+        //     {
+        //         ApplicationArea = All;
 
-                trigger OnAction()
-                begin
+        //         trigger OnAction()
+        //         begin
 
-                end;
-            }
-        }
+        //         end;
+        //     }
+        // }
     }
 }

@@ -31,30 +31,35 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                     {
                         ApplicationArea = All;
                         Caption = 'Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Vendor Item No."; VendorItemNo_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Vendor Item No.';
+                        ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
                     }
                     field("Item Description"; ItemDescription_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Item Description';
+                        ToolTip = 'Specifies the Item Description.';
                         Editable = false;
                     }
                     field(Vendor; Vendor_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Vendor';
+                        ToolTip = 'Specifies the Vendor.';
                         Editable = false;
                     }
                     field("Order No."; OrderNo_G)
                     {
                         ApplicationArea = All;
-                        Caption = 'Orderno.';
+                        Caption = 'Order No.';
+                        ToolTip = 'Specifies the Order No.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -73,6 +78,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                     {
                         ApplicationArea = All;
                         Caption = 'Colour';
+                        ToolTip = 'Specifies the Colour.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -88,6 +94,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                     {
                         ApplicationArea = All;
                         Caption = 'Size Run';
+                        ToolTip = 'Specifies the Size Run.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -103,6 +110,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                     {
                         ApplicationArea = All;
                         Caption = 'Size';
+                        ToolTip = 'Specifies the Size.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -120,18 +128,21 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                         Caption = 'Quantity';
                         DecimalPlaces = 0 : 2;
                         MinValue = 0;
+                        ToolTip = 'Specifies the Quantity.';
                     }
                     field("Purch. Price"; PurchPrice_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Direct Unit Cost';
                         MinValue = 0;
+                        ToolTip = 'Specifies the Direct Unit Cost.';
                     }
                     field("Gross Sales Price"; GrossSalesPrice_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Gross Sales Price';
                         MinValue = 0;
+                        ToolTip = 'Specifies the Gross Sales Price.';
                     }
                 }
             }

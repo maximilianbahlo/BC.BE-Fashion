@@ -8,7 +8,7 @@ pageextension 5407700 "BET FN Customer Price Grs Ext" extends "Customer Price Gr
     {
         addafter(Description)
         {
-            field("Currency Code"; "BET FN Currency Code")
+            field("Currency Code"; Rec."BET FN Currency Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Currency Code.';

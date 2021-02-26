@@ -25,7 +25,7 @@ page 5138707 "BET FN Fashion Documents"
             repeater(Control1140000)
             {
                 ShowCaption = false;
-                field("Attachment Type"; "Attachment Type")
+                field("Attachment Type"; Rec."Attachment Type")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the attachment type for the fashion document.';
@@ -37,51 +37,51 @@ page 5138707 "BET FN Fashion Documents"
                         AttachmentTypeOnAfterValidate();
                     end;
                 }
-                field("Attachment Type Description"; "Attachment Type Description")
+                field("Attachment Type Description"; Rec."Attachment Type Description")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the attachment type description for the fashion document.';
                 }
-                field("Default Picture"; "Default Picture")
+                field("Default Picture"; Rec."Default Picture")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies if this picture is used as default picture, e.g. on item card.';
                 }
-                field("Use for Factbox Scrolling"; "Use for Factbox Scrolling")
+                field("Use for Factbox Scrolling"; Rec."Use for Factbox Scrolling")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies is picture is used for scrolling from a factbox, e.g. on the item card.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the description of this fashion document.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Visible = ShowColour_G;
                     ToolTip = 'Specifies the colour code where the fashion document is assigned to, e.g. a picture in a specific colour.';
                 }
-                field("Show in Colours Assigned"; "Show in Colours Assigned")
+                field("Show in Colours Assigned"; Rec."Show in Colours Assigned")
                 {
                     ApplicationArea = All;
                     Visible = ShowColour_G;
                     ToolTip = 'Specifies if picture is used on assigned colours as default picture.';
                 }
-                field("Output Sequence"; "Output Sequence")
+                field("Output Sequence"; Rec."Output Sequence")
                 {
                     ApplicationArea = All;
                     Visible = ShowOutputSequence_G;
                     ToolTip = 'Specifies the output seqeuence of the picture, e.g. on reports.';
                 }
-                field("Storage Type"; "Storage Type")
+                field("Storage Type"; Rec."Storage Type")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the storage type of the file. Files can be stored embedded in the database or can be referenced by url.';
                 }
-                field("Storage Pointer"; "Storage Pointer")
+                field("Storage Pointer"; Rec."Storage Pointer")
                 {
                     ApplicationArea = All;
                     Editable = IsExternal_G;
@@ -92,61 +92,61 @@ page 5138707 "BET FN Fashion Documents"
                         CurrPage.SaveRecord();
                     end;
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = false;
                     ToolTip = 'Specifies the file name of the picture.';
                 }
-                field("Read Only"; "Read Only")
+                field("Read Only"; Rec."Read Only")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = false;
                     ToolTip = 'Specifies if fashion document can be edited.';
                 }
-                field("Original File Name"; "Original File Name")
+                field("Original File Name"; Rec."Original File Name")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the original file name of the picture.';
                 }
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the entry no. of the fashion document.';
                     Visible = false;
                     Editable = false;
                 }
-                field("Source Table"; "Source Table")
+                field("Source Table"; Rec."Source Table")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the source table of the fashion document.';
                     Visible = false;
                 }
-                field("Source Field 1"; "Source Field 1")
+                field("Source Field 1"; Rec."Source Field 1")
                 {
                     ApplicationArea = All;
                     CaptionClass = SourceArray_G[1] [2];
                     Visible = Source1Visible_G;
                     ToolTip = 'Specifies the primary key field 1 of the source table.';
                 }
-                field("Source Field 2"; "Source Field 2")
+                field("Source Field 2"; Rec."Source Field 2")
                 {
                     ApplicationArea = All;
                     CaptionClass = SourceArray_G[2] [2];
                     Visible = Source2Visible_G;
                     ToolTip = 'Specifies the primary key field 2 of the source table.';
                 }
-                field("Source Field 3"; "Source Field 3")
+                field("Source Field 3"; Rec."Source Field 3")
                 {
                     ApplicationArea = All;
                     CaptionClass = SourceArray_G[3] [2];
                     Visible = Source3Visible_G;
                     ToolTip = 'Specifies the primary key field 3 of the source table.';
                 }
-                field("Source Field 4"; "Source Field 4")
+                field("Source Field 4"; Rec."Source Field 4")
                 {
                     ApplicationArea = All;
                     CaptionClass = SourceArray_G[4] [2];
@@ -242,18 +242,21 @@ page 5138707 "BET FN Fashion Documents"
 
                 trigger OnAction()
                 var
-                    CameraInteraction_LP: Page "Camera Interaction";
+                    TempBlob: Codeunit "Temp Blob";
+                    CameraInteraction_LP: Page "Camera";
                     InStream_L: InStream;
-                    OutStream_L: OutStream;
                 begin
-                    CameraInteraction_LP.AllowEdit(true);
-                    CameraInteraction_LP.Quality(100);
-                    CameraInteraction_LP.EncodingType('PNG');
+                    CameraInteraction_LP.SetAllowEdit(true);
+                    CameraInteraction_LP.SetQuality(100);
+                    CameraInteraction_LP.SetEncodingType(Enum::"Image Encoding"::PNG);
 
                     CameraInteraction_LP.RunModal();
 
-                    if CameraInteraction_LP.GetPicture(InStream_L) then
-                        Media.ImportStream(InStream_L, 'Camera')
+                    CameraInteraction_LP.GetPicture(TempBlob);
+                    if TempBlob.HasValue() then begin
+                        TempBlob.CreateInStream(InStream_L);
+                        Rec.Media.ImportStream(InStream_L, 'Camera');
+                    end;
                 end;
             }
             action("Upload Camera Dir.")
@@ -272,7 +275,7 @@ page 5138707 "BET FN Fashion Documents"
                     ItemNo_L: Code[20];
                     VendItemNo_L: Code[35];
                 begin
-                    ItemNo_L := "Source Field 1";
+                    ItemNo_L := Rec."Source Field 1";
                     VendItemNo_L := 'Test';
                     Photos_LP.ParamTrans(ItemNo_L, VendItemNo_L, '', true);
                     UserSetup_LT.Get(UserId());
@@ -339,7 +342,7 @@ page 5138707 "BET FN Fashion Documents"
 
     trigger OnAfterGetCurrRecord()
     begin
-        IsExternal_G := "Storage Type" = "Storage Type"::External;
+        IsExternal_G := Rec."Storage Type" = Rec."Storage Type"::External;
     end;
 
     trigger OnInit()
@@ -368,16 +371,16 @@ page 5138707 "BET FN Fashion Documents"
         if TableCaption_G <> '' then
             Caption_G := TableCaption_G + ': ';
 
-        if "Source Field 1" <> '' then
+        if Rec."Source Field 1" <> '' then
             Caption_G := Caption_G + SourceArray_G[1] [2] + ': ' + SourceArray_G[1] [3] + ', ';
 
-        if "Source Field 2" <> '' then
+        if Rec."Source Field 2" <> '' then
             Caption_G := Caption_G + SourceArray_G[2] [2] + ': ' + SourceArray_G[2] [3] + ', ';
 
-        if "Source Field 3" <> '' then
+        if Rec."Source Field 3" <> '' then
             Caption_G := Caption_G + SourceArray_G[3] [2] + ': ' + SourceArray_G[3] [3] + ', ';
 
-        if "Source Field 4" <> '' then
+        if Rec."Source Field 4" <> '' then
             Caption_G := Caption_G + SourceArray_G[4] [2] + ': ' + SourceArray_G[4] [3];
 
         Caption_G := DelChr(Caption_G, '>', ', ');
@@ -387,7 +390,7 @@ page 5138707 "BET FN Fashion Documents"
 
     local procedure AttachmentTypeOnAfterValidate()
     begin
-        CalcFields("Attachment Type Description");
+        Rec.CalcFields("Attachment Type Description");
     end;
 
     [Scope('OnPrem')]
@@ -415,17 +418,17 @@ page 5138707 "BET FN Fashion Documents"
         TableNo_G := RecRef_PRR.Number();
         TableCaption_G := RecRef_PRR.Name();
 
-        SetRange("Source Table", TableNo_G);
+        Rec.SetRange("Source Table", TableNo_G);
         for i := 1 to ArrayLen(SourceArray_G) do
             case i of
                 1:
-                    SetRange("Source Field 1", SourceArray_G[i] [3]);
+                    Rec.SetRange("Source Field 1", SourceArray_G[i] [3]);
                 2:
-                    SetRange("Source Field 2", SourceArray_G[i] [3]);
+                    Rec.SetRange("Source Field 2", SourceArray_G[i] [3]);
                 3:
-                    SetRange("Source Field 3", SourceArray_G[i] [3]);
+                    Rec.SetRange("Source Field 3", SourceArray_G[i] [3]);
                 4:
-                    SetRange("Source Field 4", SourceArray_G[i] [3]);
+                    Rec.SetRange("Source Field 4", SourceArray_G[i] [3]);
             end;
 
         SetVisibility();

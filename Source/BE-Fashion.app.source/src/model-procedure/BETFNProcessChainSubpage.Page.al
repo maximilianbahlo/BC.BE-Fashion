@@ -23,14 +23,14 @@ page 5232648 "BET FN Process Chain Subpage"
         {
             repeater(Group)
             {
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                     StyleExpr = StyleActionDesc_G;
                 }
-                field("Task Code"; "Task Code")
+                field("Task Code"; Rec."Task Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Task Code.';
@@ -38,105 +38,105 @@ page 5232648 "BET FN Process Chain Subpage"
                     StyleExpr = StyleActionDesc_G;
                     Visible = false;
                 }
-                field("Affects Ending Date"; "Affects Ending Date")
+                field("Affects Ending Date"; Rec."Affects Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the affected ending date.';
                     Editable = false;
                 }
-                field("Calculation Condition"; "Calculation Condition")
+                field("Calculation Condition"; Rec."Calculation Condition")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Condition.';
                     Editable = false;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Editable = false;
                     Visible = false;
                 }
-                field(Dependency; Dependency)
+                field(Dependency; Rec.Dependency)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Dependency.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                     StyleExpr = StyleStartDate_G;
                 }
-                field(Duration; Duration)
+                field(Duration; Rec.Duration)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Duration.';
                     Editable = false;
                 }
-                field("Confirmed Date"; "Confirmed Date")
+                field("Confirmed Date"; Rec."Confirmed Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Confirmed Date.';
                     StyleExpr = StyleConfirmedDate_G;
                 }
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Due Date.';
                     Editable = false;
                     StyleExpr = StyleDueDate_G;
                 }
-                field(Responsibility; Responsibility)
+                field(Responsibility; Rec.Responsibility)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Responsibility.';
                     Editable = false;
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                     Editable = true;
                 }
-                field("Sample Type"; "Sample Type")
+                field("Sample Type"; Rec."Sample Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sample Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Kind of receiver"; "Kind of receiver")
+                field("Kind of receiver"; Rec."Kind of receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Kind of receiver.';
                     Editable = false;
                     Visible = false;
                 }
-                field(Receiver; Receiver)
+                field(Receiver; Rec.Receiver)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Receiver Name"; "Receiver Name")
+                field("Receiver Name"; Rec."Receiver Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver Name.';
@@ -196,8 +196,8 @@ page 5232648 "BET FN Process Chain Subpage"
     procedure SetStyleDueDate(): Text
     begin
         // Style von Fälligkeitsdatum
-        if ("Manual Due Date" or "Affects Ending Date") then begin
-            if ("Due Date" > "Start Date") then
+        if (Rec."Manual Due Date" or Rec."Affects Ending Date") then begin
+            if (Rec."Due Date" > Rec."Start Date") then
                 exit('Unfavorable')
             else
                 exit('Favorable');
@@ -241,10 +241,10 @@ page 5232648 "BET FN Process Chain Subpage"
             StyleActionDesc_G := 'StandardAccent';
         end;  */
 
-        if "Manual Start Date" or "Manual Due Date" then
+        if Rec."Manual Start Date" or Rec."Manual Due Date" then
             exit('Strong')
         else
-            if SuccessorExists(Rec) then
+            if Rec.SuccessorExists(Rec) then
                 exit('Standard')
             else
                 exit('Accent');
@@ -255,7 +255,7 @@ page 5232648 "BET FN Process Chain Subpage"
     [Scope('OnPrem')]
     procedure SetStyleConfDate(): Text
     begin
-        if ("Start Date" < xRec."Due Date") then
+        if (Rec."Start Date" < xRec."Due Date") then
             exit('Attention')
         else
             exit('Standard');

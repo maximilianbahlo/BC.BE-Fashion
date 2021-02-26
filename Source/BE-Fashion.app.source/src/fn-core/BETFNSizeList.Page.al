@@ -21,22 +21,22 @@ page 5079204 "BET FN Size List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
                 }
-                field("Transfer To Cash Reg."; "Transfer To Cash Reg.")
+                field("Transfer To Cash Reg."; Rec."Transfer To Cash Reg.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if size is transfered to Cash Register.';

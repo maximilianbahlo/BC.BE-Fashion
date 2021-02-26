@@ -20,30 +20,30 @@ page 5407571 "BET FN Cross Sellg Items Subp"
             repeater(Group)
             {
                 FreezeColumn = "Variant Code";
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
@@ -53,65 +53,65 @@ page 5407571 "BET FN Cross Sellg Items Subp"
                         SetEnableFields();
                     end;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                     Enabled = SetEnableItemColour_G;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Enabled = SetEnableItemSizeRun_G;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Enabled = SetEnableItemSize_G;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                     Enabled = SetEnableItemVariant_G;
                 }
-                field("Cross Item No."; "Cross Item No.")
+                field("Cross Item No."; Rec."Cross Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cross Item No.';
                 }
-                field("Cross Item No. 2"; "Cross Item No. 2")
+                field("Cross Item No. 2"; Rec."Cross Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cross Item No. 2.';
                 }
-                field("Cross Colour Code"; "Cross Colour Code")
+                field("Cross Colour Code"; Rec."Cross Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cross Colour Code.';
                     Enabled = SetEnableCrossItemColour_G;
                 }
-                field("Cross Size Run"; "Cross Size Run")
+                field("Cross Size Run"; Rec."Cross Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cross Size Run.';
                     Enabled = SetEnableCrossItemSizeRun_G;
                 }
-                field("Cross Size"; "Cross Size")
+                field("Cross Size"; Rec."Cross Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cross Size.';
                     Enabled = SetEnableCrossItemSize_G;
                 }
-                field("Cross Variant Code"; "Cross Variant Code")
+                field("Cross Variant Code"; Rec."Cross Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cross Variant Code.';
                     Enabled = SetEnableCrossItemVariant_G;
                 }
-                field("Cross Item Description"; "Cross Item Description")
+                field("Cross Item Description"; Rec."Cross Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cross Item Description.';
@@ -139,7 +139,7 @@ page 5407571 "BET FN Cross Sellg Items Subp"
                         CrossSellingItem_LT: Record "BET FN Cross Selling Item";
                     begin
                         CurrPage.SetSelectionFilter(CrossSellingItem_LT);
-                        CopyDynamicAttributesToItems(CrossSellingItem_LT);
+                        Rec.CopyDynamicAttributesToItems(CrossSellingItem_LT);
                     end;
                 }
                 action("Copy to Channels")
@@ -154,7 +154,7 @@ page 5407571 "BET FN Cross Sellg Items Subp"
                         CrossSellingItem_LT: Record "BET FN Cross Selling Item";
                     begin
                         CurrPage.SetSelectionFilter(CrossSellingItem_LT);
-                        CopyDynamicAttributesToChannel(CrossSellingItem_LT);
+                        Rec.CopyDynamicAttributesToChannel(CrossSellingItem_LT);
                     end;
                 }
             }
@@ -184,9 +184,9 @@ page 5407571 "BET FN Cross Sellg Items Subp"
     [Scope('OnPrem')]
     procedure SetEnableFields()
     begin
-        case Type of
+        case Rec.Type of
 
-            Type::Item:
+            Rec.Type::Item:
                 begin
                     SetEnableCrossItemColour_G := false;
                     SetEnableCrossItemSizeRun_G := false;
@@ -199,7 +199,7 @@ page 5407571 "BET FN Cross Sellg Items Subp"
                     SetEnableItemVariant_G := false;
                 end;
 
-            Type::Colour:
+            Rec.Type::Colour:
                 begin
                     SetEnableCrossItemColour_G := true;
                     SetEnableCrossItemSizeRun_G := false;
@@ -212,7 +212,7 @@ page 5407571 "BET FN Cross Sellg Items Subp"
                     SetEnableItemVariant_G := false;
                 end;
 
-            Type::Size:
+            Rec.Type::Size:
                 begin
                     SetEnableCrossItemColour_G := false;
                     SetEnableCrossItemSizeRun_G := true;
@@ -225,7 +225,7 @@ page 5407571 "BET FN Cross Sellg Items Subp"
                     SetEnableItemVariant_G := false;
                 end;
 
-            Type::"Item Variant":
+            Rec.Type::"Item Variant":
                 begin
                     SetEnableCrossItemColour_G := true;
                     SetEnableCrossItemSizeRun_G := true;

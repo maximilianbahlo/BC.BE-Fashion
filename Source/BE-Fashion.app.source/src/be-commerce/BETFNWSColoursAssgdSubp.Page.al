@@ -19,13 +19,13 @@ page 5407575 "BET FN WS Colours Assgd Subp"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
@@ -42,64 +42,64 @@ page 5407575 "BET FN WS Colours Assgd Subp"
                         LookUpDescription();
                     end;
                 }
-                field(Picture; Picture)
+                field(Picture; Rec.Picture)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                 }
-                field("Webshop Colour"; "Webshop Colour")
+                field("Webshop Colour"; Rec."Webshop Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Colour.';
                 }
-                field("Webshop Colour Description"; "Webshop Colour Description")
+                field("Webshop Colour Description"; Rec."Webshop Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Colour Description.';
                 }
-                field("Nos. Seasons"; "Nos. Seasons")
+                field("Nos. Seasons"; Rec."Nos. Seasons")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of seasons.';
                     Visible = false;
                 }
-                field("Last Season"; "Last Season")
+                field("Last Season"; Rec."Last Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Season.';
                     Visible = false;
                 }
-                field(NOS; NOS)
+                field(NOS; Rec.NOS)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
                 }
-                field("Restocking by"; "Restocking by")
+                field("Restocking by"; Rec."Restocking by")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies how the item will be restocked.';
                 }
-                field("NOS Starting Date"; "NOS Starting Date")
+                field("NOS Starting Date"; Rec."NOS Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the NOS Starting Date.';
                 }
-                field("NOS Ending Date"; "NOS Ending Date")
+                field("NOS Ending Date"; Rec."NOS Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the NOS Ending Date.';
                 }
-                field("RGB Value"; "RGB Value")
+                field("RGB Value"; Rec."RGB Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value.';
@@ -127,7 +127,7 @@ page 5407575 "BET FN WS Colours Assgd Subp"
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
     begin
         Clear(WebshopTextMgt_LC);
-        WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(Database::"BET FN Colours Assigned", "Item No.", "Colour Code", '', '', FieldNo("Colour Description"));
+        WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(Database::"BET FN Colours Assigned", Rec."Item No.", Rec."Colour Code", '', '', Rec.FieldNo("Colour Description"));
     end;
 
     [Scope('OnPrem')]
@@ -136,7 +136,7 @@ page 5407575 "BET FN WS Colours Assgd Subp"
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
     begin
         Clear(WebshopTextMgt_LC);
-        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Colours Assigned", "Item No.", "Colour Code", '', '', false, true, FieldNo("Colour Description"));
+        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Colours Assigned", Rec."Item No.", Rec."Colour Code", '', '', false, true, Rec.FieldNo("Colour Description"));
         CurrPage.Update(false);
     end;
 }

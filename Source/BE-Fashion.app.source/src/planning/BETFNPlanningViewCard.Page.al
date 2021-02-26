@@ -1,9 +1,11 @@
 /// <summary>
-/// [planning]
-/// Modules: 
+/// 
+/// 
+/// Modules: [planning]
 /// </summary>
 page 5138652 "BET FN Planning View Card"
 {
+    UsageCategory = None;
     Caption = 'Planning View Card';
     DataCaptionExpression = '';
     DeleteAllowed = false;
@@ -21,14 +23,14 @@ page 5138652 "BET FN Planning View Card"
                 group(Information)
                 {
                     Caption = 'Information';
-                    field("Planning Document No."; "Planning Document No.")
+                    field("Planning Document No."; Rec."Planning Document No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Planning Document No.';
                         Editable = false;
                         Enabled = false;
                     }
-                    field(Date; Date)
+                    field(Date; Rec.Date)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Date.';
@@ -36,7 +38,7 @@ page 5138652 "BET FN Planning View Card"
                         Editable = false;
                         Enabled = false;
                     }
-                    field("Index 1"; "Index 1" + ' ' + "Description 1")
+                    field("Index 1"; Rec."Index 1" + ' ' + Rec."Description 1")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Index 1.';
@@ -45,7 +47,7 @@ page 5138652 "BET FN Planning View Card"
                         Enabled = false;
                         Visible = Index1Visible_G;
                     }
-                    field("Index 2"; "Index 2" + ' ' + "Description 2")
+                    field("Index 2"; Rec."Index 2" + ' ' + Rec."Description 2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Index 2.';
@@ -54,7 +56,7 @@ page 5138652 "BET FN Planning View Card"
                         Enabled = false;
                         Visible = Index2Visible_G;
                     }
-                    field("Index 3"; "Index 3" + ' ' + "Description 3")
+                    field("Index 3"; Rec."Index 3" + ' ' + Rec."Description 3")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Index 3.';
@@ -63,7 +65,7 @@ page 5138652 "BET FN Planning View Card"
                         Enabled = false;
                         Visible = Index3Visible_G;
                     }
-                    field("Index 4"; "Index 4" + ' ' + "Description 4")
+                    field("Index 4"; Rec."Index 4" + ' ' + Rec."Description 4")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Index 4.';
@@ -72,7 +74,7 @@ page 5138652 "BET FN Planning View Card"
                         Enabled = false;
                         Visible = Index4Visible_G;
                     }
-                    field("Index 5"; "Index 5" + ' ' + "Description 5")
+                    field("Index 5"; Rec."Index 5" + ' ' + Rec."Description 5")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Index 5.';
@@ -81,7 +83,7 @@ page 5138652 "BET FN Planning View Card"
                         Enabled = false;
                         Visible = Index5Visible_G;
                     }
-                    field("Index 6"; "Index 6" + ' ' + "Description 6")
+                    field("Index 6"; Rec."Index 6" + ' ' + Rec."Description 6")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Index 6.';
@@ -263,7 +265,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Sal. Am. incl. Discount", ValueArray_G[15] * Multiplier_G);
+                                Rec.Validate("Plan Sal. Am. incl. Discount", ValueArray_G[15] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -297,7 +299,7 @@ page 5138652 "BET FN Planning View Card"
                             ShowCaption = false;
                             Visible = EmptyFieldsVisible_G;
                         }
-                        field("Plan Calc. Sales incl. Disc. %"; "Plan Calc. Sales incl. Disc. %")
+                        field("Plan Calc. Sales incl. Disc. %"; Rec."Plan Calc. Sales incl. Disc. %")
                         {
                             ApplicationArea = All;
                             DecimalPlaces = 1 : 1;
@@ -311,7 +313,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. Calc. Sales incl. Disc. %"; "Ref. Calc. Sales incl. Disc. %")
+                        field("Ref. Calc. Sales incl. Disc. %"; Rec."Ref. Calc. Sales incl. Disc. %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. Calc. Sales incl. Disc. %.';
@@ -324,7 +326,7 @@ page 5138652 "BET FN Planning View Card"
                     group("Sal. Am. Difference %")
                     {
                         Caption = 'Sal. Am. Difference %';
-                        field("Plan Qty. Sale Diff. %"; "Plan Qty. Sale Diff. %")
+                        field("Plan Qty. Sale Diff. %"; Rec."Plan Qty. Sale Diff. %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan Qty. Sale Diff. %.';
@@ -348,7 +350,7 @@ page 5138652 "BET FN Planning View Card"
                             ShowCaption = false;
                             Visible = EmptyFieldsVisible_G;
                         }
-                        field("Plan Sal. Am. Difference %"; "Plan Sal. Am. Difference %")
+                        field("Plan Sal. Am. Difference %"; Rec."Plan Sal. Am. Difference %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan Sal. Am. Difference %.';
@@ -430,7 +432,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Qty. Sale", ValueArray_G[1] * Multiplier_G);
+                                Rec.Validate("Plan Qty. Sale", ValueArray_G[1] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -455,7 +457,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Sales Amount", ValueArray_G[16] * Multiplier_G);
+                                Rec.Validate("Plan Sales Amount", ValueArray_G[16] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -479,7 +481,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Cost of Sales", ValueArray_G[35] * Multiplier_G);
+                                Rec.Validate("Plan Cost of Sales", ValueArray_G[35] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -492,7 +494,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                         }
-                        field("Plan Calc. Sales %"; "Plan Calc. Sales %")
+                        field("Plan Calc. Sales %"; Rec."Plan Calc. Sales %")
                         {
                             ApplicationArea = All;
                             DecimalPlaces = 1 : 1;
@@ -506,7 +508,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. Calc. Sales %"; "Ref. Calc. Sales %")
+                        field("Ref. Calc. Sales %"; Rec."Ref. Calc. Sales %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. Calc. Sales %.';
@@ -550,7 +552,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Sales Discount", ValueArray_G[18] * Multiplier_G);
+                                Rec.Validate("Plan Sales Discount", ValueArray_G[18] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -627,7 +629,7 @@ page 5138652 "BET FN Planning View Card"
                             ShowCaption = false;
                             Visible = EmptyFieldsVisible_G;
                         }
-                        field("Plan Sales Discount %"; "Plan Sales Discount %")
+                        field("Plan Sales Discount %"; Rec."Plan Sales Discount %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan Sales Discount %.';
@@ -642,7 +644,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. Sales Discount %"; "Ref. Sales Discount %")
+                        field("Ref. Sales Discount %"; Rec."Ref. Sales Discount %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. Sales Discount %.';
@@ -707,7 +709,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Qty. Purchase", ValueArray_G[3] * Multiplier_G);
+                                Rec.Validate("Plan Qty. Purchase", ValueArray_G[3] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -731,7 +733,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Sales Am. Purchase", ValueArray_G[20] * Multiplier_G);
+                                Rec.Validate("Plan Sales Am. Purchase", ValueArray_G[20] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -755,7 +757,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Cost Am. Purchase", ValueArray_G[37] * Multiplier_G);
+                                Rec.Validate("Plan Cost Am. Purchase", ValueArray_G[37] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -768,7 +770,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                         }
-                        field("Plan Calc. Purchase %"; "Plan Calc. Purchase %")
+                        field("Plan Calc. Purchase %"; Rec."Plan Calc. Purchase %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan Calc. Purchase %.';
@@ -782,7 +784,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. Calc. Purchase %"; "Ref. Calc. Purchase %")
+                        field("Ref. Calc. Purchase %"; Rec."Ref. Calc. Purchase %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. Calc. Purchase %.';
@@ -826,7 +828,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Gross Sales Pr. Reduction", ValueArray_G[22] * Multiplier_G);
+                                Rec.Validate("Plan Gross Sales Pr. Reduction", ValueArray_G[22] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -903,7 +905,7 @@ page 5138652 "BET FN Planning View Card"
                             ShowCaption = false;
                             Visible = EmptyFieldsVisible_G;
                         }
-                        field("Plan VK BPA %"; "Plan Gross Sales Pr. Red. %")
+                        field("Plan VK BPA %"; Rec."Plan Gross Sales Pr. Red. %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan VK BPA %.';
@@ -918,7 +920,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. Gross Sales Pr. Red. %"; "Ref. Gross Sales Pr. Red. %")
+                        field("Ref. Gross Sales Pr. Red. %"; Rec."Ref. Gross Sales Pr. Red. %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. Gross Sales Pr. Red. %.';
@@ -983,7 +985,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Qty. Init. Inv.", ValueArray_G[5] * Multiplier_G);
+                                Rec.Validate("Plan Qty. Init. Inv.", ValueArray_G[5] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1007,7 +1009,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Sales Init. Inv.", ValueArray_G[24] * Multiplier_G);
+                                Rec.Validate("Plan Sales Init. Inv.", ValueArray_G[24] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1031,7 +1033,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Cost Init. Inv.", ValueArray_G[39] * Multiplier_G);
+                                Rec.Validate("Plan Cost Init. Inv.", ValueArray_G[39] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1044,7 +1046,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                         }
-                        field("Plan Calc. Init. Inv. %"; "Plan Calc. Init. Inv. %")
+                        field("Plan Calc. Init. Inv. %"; Rec."Plan Calc. Init. Inv. %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan Calc. Init. Inv. %.';
@@ -1058,7 +1060,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. Calc. Init. Inv. %"; "Ref. Calc. Init. Inv. %")
+                        field("Ref. Calc. Init. Inv. %"; Rec."Ref. Calc. Init. Inv. %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. Calc. Init. Inv. %.';
@@ -1082,7 +1084,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Qty. Closing Inv.", ValueArray_G[7] * Multiplier_G);
+                                Rec.Validate("Plan Qty. Closing Inv.", ValueArray_G[7] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1106,7 +1108,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Sales Closing Inv.", ValueArray_G[26] * Multiplier_G);
+                                Rec.Validate("Plan Sales Closing Inv.", ValueArray_G[26] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1130,7 +1132,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Cost Closing Inv.", ValueArray_G[41] * Multiplier_G);
+                                Rec.Validate("Plan Cost Closing Inv.", ValueArray_G[41] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1143,7 +1145,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                         }
-                        field("Plan Calc. Closing Inv. %"; "Plan Calc. Closing Inv. %")
+                        field("Plan Calc. Closing Inv. %"; Rec."Plan Calc. Closing Inv. %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan Calc. Closing Inv. %.';
@@ -1157,7 +1159,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. Calc. Closing Inv. %"; "Ref. Calc. Closing Inv. %")
+                        field("Ref. Calc. Closing Inv. %"; Rec."Ref. Calc. Closing Inv. %")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. Calc. Closing Inv. %.';
@@ -1181,7 +1183,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Qty. Inv. Change", ValueArray_G[9] * Multiplier_G);
+                                Rec.Validate("Plan Qty. Inv. Change", ValueArray_G[9] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1205,7 +1207,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Sales Inv. Change", ValueArray_G[28] * Multiplier_G);
+                                Rec.Validate("Plan Sales Inv. Change", ValueArray_G[28] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1229,7 +1231,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Cost Inv. Change", ValueArray_G[43] * Multiplier_G);
+                                Rec.Validate("Plan Cost Inv. Change", ValueArray_G[43] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1277,7 +1279,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Qty. Avg. Inv.", ValueArray_G[11] * Multiplier_G);
+                                Rec.Validate("Plan Qty. Avg. Inv.", ValueArray_G[11] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1302,7 +1304,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Sales Avg. Inv.", ValueArray_G[30] * Multiplier_G);
+                                Rec.Validate("Plan Sales Avg. Inv.", ValueArray_G[30] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1327,7 +1329,7 @@ page 5138652 "BET FN Planning View Card"
 
                             trigger OnValidate()
                             begin
-                                Validate("Plan Cost Avg. Inv.", ValueArray_G[45] * Multiplier_G);
+                                Rec.Validate("Plan Cost Avg. Inv.", ValueArray_G[45] * Multiplier_G);
                                 CurrPage.Update();
                             end;
                         }
@@ -1389,7 +1391,7 @@ page 5138652 "BET FN Planning View Card"
                             ShowCaption = false;
                             Visible = EmptyFieldsVisible_G;
                         }
-                        field("Plan S.Price Sales"; "Plan S.Price Sales")
+                        field("Plan S.Price Sales"; Rec."Plan S.Price Sales")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan S.Price Sales.';
@@ -1403,7 +1405,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. S.Price Sales"; "Ref. S.Price Sales")
+                        field("Ref. S.Price Sales"; Rec."Ref. S.Price Sales")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. S.Price Sales.';
@@ -1412,7 +1414,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                         }
-                        field("Plan P.Price Sales"; "Plan P.Price Sales")
+                        field("Plan P.Price Sales"; Rec."Plan P.Price Sales")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan P.Price Sales.';
@@ -1426,7 +1428,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. P.Price Sales"; "Ref. P.Price Sales")
+                        field("Ref. P.Price Sales"; Rec."Ref. P.Price Sales")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. P.Price Sales.';
@@ -1459,7 +1461,7 @@ page 5138652 "BET FN Planning View Card"
                             ShowCaption = false;
                             Visible = EmptyFieldsVisible_G;
                         }
-                        field("Plan S.Price incl. Discount"; "Plan S.Price incl. Discount")
+                        field("Plan S.Price incl. Discount"; Rec."Plan S.Price incl. Discount")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan S.Price incl. Discount.';
@@ -1472,7 +1474,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. S.Price incl. Discount"; "Ref. S.Price incl. Discount")
+                        field("Ref. S.Price incl. Discount"; Rec."Ref. S.Price incl. Discount")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. S.Price incl. Discount.';
@@ -1525,7 +1527,7 @@ page 5138652 "BET FN Planning View Card"
                             ShowCaption = false;
                             Visible = EmptyFieldsVisible_G;
                         }
-                        field("Plan S.Price Purchase"; "Plan S.Price Purchase")
+                        field("Plan S.Price Purchase"; Rec."Plan S.Price Purchase")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan S.Price Purchase.';
@@ -1539,7 +1541,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. S.Price Purchase"; "Ref. S.Price Purchase")
+                        field("Ref. S.Price Purchase"; Rec."Ref. S.Price Purchase")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. S.Price Purchase.';
@@ -1548,7 +1550,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                         }
-                        field("Plan P.Price Purchase"; "Plan P.Price Purchase")
+                        field("Plan P.Price Purchase"; Rec."Plan P.Price Purchase")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan P.Price Purchase.';
@@ -1562,7 +1564,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. P.Price Purchase"; "Ref. P.Price Purchase")
+                        field("Ref. P.Price Purchase"; Rec."Ref. P.Price Purchase")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. P.Price Purchase.';
@@ -1595,7 +1597,7 @@ page 5138652 "BET FN Planning View Card"
                             ShowCaption = false;
                             Visible = EmptyFieldsVisible_G;
                         }
-                        field("Plan S.Price Init. Inv."; "Plan S.Price Init. Inv.")
+                        field("Plan S.Price Init. Inv."; Rec."Plan S.Price Init. Inv.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan S.Price Init. Inv.';
@@ -1609,7 +1611,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. S.Price Init. Inv."; "Ref. S.Price Init. Inv.")
+                        field("Ref. S.Price Init. Inv."; Rec."Ref. S.Price Init. Inv.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. S.Price Init. Inv.';
@@ -1618,7 +1620,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                         }
-                        field("Plan P.Price Init. Inv."; "Plan P.Price Init. Inv.")
+                        field("Plan P.Price Init. Inv."; Rec."Plan P.Price Init. Inv.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan P.Price Init. Inv.';
@@ -1632,7 +1634,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. P.Price Init. Inv."; "Ref. P.Price Init. Inv.")
+                        field("Ref. P.Price Init. Inv."; Rec."Ref. P.Price Init. Inv.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. P.Price Init. Inv.';
@@ -1665,7 +1667,7 @@ page 5138652 "BET FN Planning View Card"
                             ShowCaption = false;
                             Visible = EmptyFieldsVisible_G;
                         }
-                        field("Plan S.Price Closing Inv."; "Plan S.Price Closing Inv.")
+                        field("Plan S.Price Closing Inv."; Rec."Plan S.Price Closing Inv.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan S.Price Closing Inv.';
@@ -1678,7 +1680,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. S.Price Closing Inv."; "Ref. S.Price Closing Inv.")
+                        field("Ref. S.Price Closing Inv."; Rec."Ref. S.Price Closing Inv.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. S.Price Closing Inv.';
@@ -1687,7 +1689,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                         }
-                        field("Plan P.Price Closing Inv."; "Plan P.Price Closing Inv.")
+                        field("Plan P.Price Closing Inv."; Rec."Plan P.Price Closing Inv.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Plan P.Price Closing Inv.';
@@ -1700,7 +1702,7 @@ page 5138652 "BET FN Planning View Card"
                                 CurrPage.Update();
                             end;
                         }
-                        field("Ref. P.Price Closing Inv."; "Ref. P.Price Closing Inv.")
+                        field("Ref. P.Price Closing Inv."; Rec."Ref. P.Price Closing Inv.")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Ref. P.Price Closing Inv.';
@@ -1714,7 +1716,7 @@ page 5138652 "BET FN Planning View Card"
                 group(RIT)
                 {
                     Caption = 'RIT';
-                    field("Plan Inv. Turnover"; "Plan Inv. Turnover")
+                    field("Plan Inv. Turnover"; Rec."Plan Inv. Turnover")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Inv. Turnover.';
@@ -1724,7 +1726,7 @@ page 5138652 "BET FN Planning View Card"
                         Editable = false;
                         Enabled = false;
                     }
-                    field("Ref. Inv. Turnover"; "Ref. Inv. Turnover")
+                    field("Ref. Inv. Turnover"; Rec."Ref. Inv. Turnover")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Inv. Turnover.';
@@ -1738,14 +1740,14 @@ page 5138652 "BET FN Planning View Card"
             {
                 Caption = 'Mengen';
                 Visible = false;
-                field("Plan Qty. Closing Inv. %"; "Plan Qty. Closing Inv. %")
+                field("Plan Qty. Closing Inv. %"; Rec."Plan Qty. Closing Inv. %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
-                field("Ref. Qty. Closing Inv. %"; "Ref. Qty. Closing Inv. %")
+                field("Ref. Qty. Closing Inv. %"; Rec."Ref. Qty. Closing Inv. %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ref. Qty. Closing Inv. %.';
@@ -1783,6 +1785,7 @@ page 5138652 "BET FN Planning View Card"
                 Tooltip = 'Calc. RIT';
                 Promoted = true;
                 PromotedCategory = Process;
+                Image = Calculate;
 
                 trigger OnAction()
                 begin
@@ -1838,7 +1841,7 @@ page 5138652 "BET FN Planning View Card"
         end;
 
         //### Abhängigkeiten der Berechnung anzeigen:
-        PlanDoc_LT.Get("Planning Document No.");
+        PlanDoc_LT.Get(Rec."Planning Document No.");
 
         //### LUG fest: EK
         LUGText_G := 'EK';
@@ -1867,12 +1870,12 @@ page 5138652 "BET FN Planning View Card"
 
         //SetInventoryControlsEnabled(CalcWithInventory_G);
 
-        Index1Visible_G := ("Index 1" <> '');
-        Index2Visible_G := ("Index 2" <> '');
-        Index3Visible_G := ("Index 3" <> '');
-        Index4Visible_G := ("Index 4" <> '');
-        Index5Visible_G := ("Index 5" <> '');
-        Index6Visible_G := ("Index 6" <> '');
+        Index1Visible_G := (Rec."Index 1" <> '');
+        Index2Visible_G := (Rec."Index 2" <> '');
+        Index3Visible_G := (Rec."Index 3" <> '');
+        Index4Visible_G := (Rec."Index 4" <> '');
+        Index5Visible_G := (Rec."Index 5" <> '');
+        Index6Visible_G := (Rec."Index 6" <> '');
 
     end;
 
@@ -1912,58 +1915,58 @@ page 5138652 "BET FN Planning View Card"
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
-        PlanFunctions_LC.ShowDim("Planning Document No.", "Planning Document Level", IndexCaption_G);
+        PlanFunctions_LC.ShowDim(Rec."Planning Document No.", Rec."Planning Document Level", IndexCaption_G);
     end;
 
     [Scope('OnPrem')]
     procedure SetSourceExpressions(Tsd_P: Integer)
     begin
         //### Menge
-        ValueArray_G[1] := "Plan Qty. Sale" / Tsd_P;
-        ValueArray_G[2] := "Ref. Qty. Sale" / Tsd_P;
-        ValueArray_G[3] := "Plan Qty. Purchase" / Tsd_P;
-        ValueArray_G[4] := "Ref. Qty. Purchase" / Tsd_P;
-        ValueArray_G[5] := "Plan Qty. Init. Inv." / Tsd_P;
-        ValueArray_G[6] := "Ref. Qty. Init. Inv." / Tsd_P;
-        ValueArray_G[7] := "Plan Qty. Closing Inv." / Tsd_P;
-        ValueArray_G[8] := "Ref. Qty. Closing Inv." / Tsd_P;
-        ValueArray_G[9] := "Plan Qty. Inv. Change" / Tsd_P;
-        ValueArray_G[10] := "Ref. Qty. Inv. Change" / Tsd_P;
-        ValueArray_G[11] := "Plan Qty. Avg. Inv." / Tsd_P;
-        ValueArray_G[12] := "Ref. Qty. Avg. Inv." / Tsd_P;
+        ValueArray_G[1] := Rec."Plan Qty. Sale" / Tsd_P;
+        ValueArray_G[2] := Rec."Ref. Qty. Sale" / Tsd_P;
+        ValueArray_G[3] := Rec."Plan Qty. Purchase" / Tsd_P;
+        ValueArray_G[4] := Rec."Ref. Qty. Purchase" / Tsd_P;
+        ValueArray_G[5] := Rec."Plan Qty. Init. Inv." / Tsd_P;
+        ValueArray_G[6] := Rec."Ref. Qty. Init. Inv." / Tsd_P;
+        ValueArray_G[7] := Rec."Plan Qty. Closing Inv." / Tsd_P;
+        ValueArray_G[8] := Rec."Ref. Qty. Closing Inv." / Tsd_P;
+        ValueArray_G[9] := Rec."Plan Qty. Inv. Change" / Tsd_P;
+        ValueArray_G[10] := Rec."Ref. Qty. Inv. Change" / Tsd_P;
+        ValueArray_G[11] := Rec."Plan Qty. Avg. Inv." / Tsd_P;
+        ValueArray_G[12] := Rec."Ref. Qty. Avg. Inv." / Tsd_P;
 
         //### VK
-        ValueArray_G[15] := "Plan Sal. Am. incl. Discount" / Tsd_P;
-        ValueArray_G[16] := "Plan Sales Amount" / Tsd_P;
-        ValueArray_G[17] := "Ref. Sales Amount" / Tsd_P;
-        ValueArray_G[18] := "Plan Sales Discount" / Tsd_P;
-        ValueArray_G[19] := "Ref. Sales Discount" / Tsd_P;
-        ValueArray_G[20] := "Plan Sales Am. Purchase" / Tsd_P;
-        ValueArray_G[21] := "Ref. Sales Am. Purchase" / Tsd_P;
-        ValueArray_G[22] := "Plan Gross Sales Pr. Reduction" / Tsd_P;
-        ValueArray_G[23] := "Ref. Gross Sales Pr. Reduction" / Tsd_P;
-        ValueArray_G[24] := "Plan Sales Init. Inv." / Tsd_P;
-        ValueArray_G[25] := "Ref. Sales Init. Inv." / Tsd_P;
-        ValueArray_G[26] := "Plan Sales Closing Inv." / Tsd_P;
-        ValueArray_G[27] := "Ref. Sales Closing Inv." / Tsd_P;
-        ValueArray_G[28] := "Plan Sales Inv. Change" / Tsd_P;
-        ValueArray_G[29] := "Ref. Sales Inv. Change" / Tsd_P;
-        ValueArray_G[30] := "Plan Sales Avg. Inv." / Tsd_P;
-        ValueArray_G[31] := "Ref. Sales Avg. Inv." / Tsd_P;
+        ValueArray_G[15] := Rec."Plan Sal. Am. incl. Discount" / Tsd_P;
+        ValueArray_G[16] := Rec."Plan Sales Amount" / Tsd_P;
+        ValueArray_G[17] := Rec."Ref. Sales Amount" / Tsd_P;
+        ValueArray_G[18] := Rec."Plan Sales Discount" / Tsd_P;
+        ValueArray_G[19] := Rec."Ref. Sales Discount" / Tsd_P;
+        ValueArray_G[20] := Rec."Plan Sales Am. Purchase" / Tsd_P;
+        ValueArray_G[21] := Rec."Ref. Sales Am. Purchase" / Tsd_P;
+        ValueArray_G[22] := Rec."Plan Gross Sales Pr. Reduction" / Tsd_P;
+        ValueArray_G[23] := Rec."Ref. Gross Sales Pr. Reduction" / Tsd_P;
+        ValueArray_G[24] := Rec."Plan Sales Init. Inv." / Tsd_P;
+        ValueArray_G[25] := Rec."Ref. Sales Init. Inv." / Tsd_P;
+        ValueArray_G[26] := Rec."Plan Sales Closing Inv." / Tsd_P;
+        ValueArray_G[27] := Rec."Ref. Sales Closing Inv." / Tsd_P;
+        ValueArray_G[28] := Rec."Plan Sales Inv. Change" / Tsd_P;
+        ValueArray_G[29] := Rec."Ref. Sales Inv. Change" / Tsd_P;
+        ValueArray_G[30] := Rec."Plan Sales Avg. Inv." / Tsd_P;
+        ValueArray_G[31] := Rec."Ref. Sales Avg. Inv." / Tsd_P;
 
         //### EK
-        ValueArray_G[35] := "Plan Cost of Sales" / Tsd_P;
-        ValueArray_G[36] := "Ref. Cost of Sales" / Tsd_P;
-        ValueArray_G[37] := "Plan Cost Am. Purchase" / Tsd_P;
-        ValueArray_G[38] := "Ref. Cost Am. Purchase" / Tsd_P;
-        ValueArray_G[39] := "Plan Cost Init. Inv." / Tsd_P;
-        ValueArray_G[40] := "Ref. Cost Init. Inv." / Tsd_P;
-        ValueArray_G[41] := "Plan Cost Closing Inv." / Tsd_P;
-        ValueArray_G[42] := "Ref. Cost Closing Inv." / Tsd_P;
-        ValueArray_G[43] := "Plan Cost Inv. Change" / Tsd_P;
-        ValueArray_G[44] := "Ref. Cost Inv. Change" / Tsd_P;
-        ValueArray_G[45] := "Plan Cost Avg. Inv." / Tsd_P;
-        ValueArray_G[46] := "Ref. Cost Avg. Inv." / Tsd_P;
+        ValueArray_G[35] := Rec."Plan Cost of Sales" / Tsd_P;
+        ValueArray_G[36] := Rec."Ref. Cost of Sales" / Tsd_P;
+        ValueArray_G[37] := Rec."Plan Cost Am. Purchase" / Tsd_P;
+        ValueArray_G[38] := Rec."Ref. Cost Am. Purchase" / Tsd_P;
+        ValueArray_G[39] := Rec."Plan Cost Init. Inv." / Tsd_P;
+        ValueArray_G[40] := Rec."Ref. Cost Init. Inv." / Tsd_P;
+        ValueArray_G[41] := Rec."Plan Cost Closing Inv." / Tsd_P;
+        ValueArray_G[42] := Rec."Ref. Cost Closing Inv." / Tsd_P;
+        ValueArray_G[43] := Rec."Plan Cost Inv. Change" / Tsd_P;
+        ValueArray_G[44] := Rec."Ref. Cost Inv. Change" / Tsd_P;
+        ValueArray_G[45] := Rec."Plan Cost Avg. Inv." / Tsd_P;
+        ValueArray_G[46] := Rec."Ref. Cost Avg. Inv." / Tsd_P;
     end;
 
     [Scope('OnPrem')]
@@ -1973,9 +1976,9 @@ page 5138652 "BET FN Planning View Card"
     begin
         //### Controls:
 
-        FilterGroup := 2;
-        PlanDoc_LT.Get(GetFilter("Planning Document No."));
-        FilterGroup := 0;
+        Rec.FilterGroup(2);
+        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
+        Rec.FilterGroup(0);
 
         SetQuantityEditable(true);
         SetPricesEditable(true);
@@ -2048,11 +2051,11 @@ page 5138652 "BET FN Planning View Card"
     begin
 
 
-        FilterGroup := 2;
-        PlanDoc_LT.Get(GetFilter("Planning Document No."));
-        FilterGroup := 0;
+        Rec.FilterGroup(2);
+        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
+        Rec.FilterGroup(0);
 
-        if PlanningFunctions_LC.CheckActualLine(PlanDoc_LT, Date) then begin
+        if PlanningFunctions_LC.CheckActualLine(PlanDoc_LT, Rec.Date) then begin
             SetQuantityEditable(false);
             SetPricesEditable(false);
             SetSalesValueEditable(false);
@@ -2140,7 +2143,7 @@ page 5138652 "BET FN Planning View Card"
         //### nicht als 'geändert' (rot) anzeigen
         //CurrPage.UPDATE;
 
-        Modify(false);
+        Rec.Modify(false);
         CurrPage.Update(false);
     end;
 }

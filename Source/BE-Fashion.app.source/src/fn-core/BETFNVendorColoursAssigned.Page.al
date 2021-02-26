@@ -18,38 +18,38 @@ page 5407656 "BET FN Vendor Colours Assigned"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Colour Code"; "Vendor Colour Code")
+                field("Vendor Colour Code"; Rec."Vendor Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour Code.';
                 }
-                field("Vendor Colour Description"; "Vendor Colour Description")
+                field("Vendor Colour Description"; Rec."Vendor Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour Description.';

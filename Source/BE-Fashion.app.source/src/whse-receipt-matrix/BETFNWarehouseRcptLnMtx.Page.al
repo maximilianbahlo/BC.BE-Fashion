@@ -22,13 +22,13 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 group(Control1117300027)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
                         Editable = false;
                     }
-                    field("Vendor No."; "BET FN Vendor No")
+                    field("Vendor No."; Rec."BET FN Vendor No")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor No.';
@@ -38,10 +38,9 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Shipment No.';
-                        Caption = 'Vendor Shipment No.';
                         Editable = false;
                     }
-                    field("Vendor Item No."; "BET FN Vendor Item No")
+                    field("Vendor Item No."; Rec."BET FN Vendor Item No")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Item No.';
@@ -51,35 +50,35 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 group(Control1117300028)
                 {
                     ShowCaption = false;
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                         Editable = false;
                         Importance = Promoted;
                     }
-                    field("Size Run"; "BET FN Size Run")
+                    field("Size Run"; Rec."BET FN Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                         Importance = Promoted;
                     }
-                    field(Colour; "BET FN Colour")
+                    field(Colour; Rec."BET FN Colour")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Colour.';
                         Editable = false;
                         Importance = Promoted;
                     }
-                    field("Colour Description"; "BET FN Colour Description")
+                    field("Colour Description"; Rec."BET FN Colour Description")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Colour Description.';
@@ -118,7 +117,7 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                             PurchHeader_LT.SetRange("Document Type", PurchHeader_LT."Document Type"::Order);
                             if Page.RunModal(0, PurchHeader_LT) = Action::LookupOK then begin
                                 DocumentNoFilter_G := PurchHeader_LT."No.";
-                                SetFilter("BET FN Document No Filter", DocumentNoFilter_G);
+                                Rec.SetFilter("BET FN Document No Filter", DocumentNoFilter_G);
                                 UpdateFilters();
                             end;
                         end;
@@ -131,8 +130,8 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     field("Location Filter"; LocationFilter_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
+                        Tooltip = 'Specifies the Location Filter.';
                         Importance = Promoted;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -155,8 +154,8 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     field("Date Filter"; DateFilter_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Date Filter.';
                         Caption = 'Date Filter';
+                        Tooltip = 'Specifies the Date Filter.';
                         Importance = Promoted;
 
                         trigger OnValidate()
@@ -272,9 +271,9 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
 
     trigger OnAfterGetRecord()
     begin
-        Clear("BET FN Location Filter");
-        Clear("BET FN Date Filter");
-        Clear("BET FN Document No Filter");
+        Clear(Rec."BET FN Location Filter");
+        Clear(Rec."BET FN Date Filter");
+        Clear(Rec."BET FN Document No Filter");
     end;
 
     trigger OnOpenPage()
@@ -292,11 +291,11 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     [Scope('OnPrem')]
     procedure SetRecord(DocNo_L: Code[20]; LineNo_L: Integer)
     begin
-        FilterGroup := 2;
-        SetRange("No.", DocNo_L);
-        SetRange("Line No.", LineNo_L);
-        FilterGroup := 0;
-        Find('-');
+        Rec.FilterGroup(2);
+        Rec.SetRange("No.", DocNo_L);
+        Rec.SetRange("Line No.", LineNo_L);
+        Rec.FilterGroup(0);
+        Rec.Find('-');
         WRH_R_G.Get(DocNo_L);
     end;
 
@@ -304,27 +303,27 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     procedure UpdateFilters()
     begin
         CurrPage.SubForm.Page.SetFilters(Rec,
-                                         GetFilter("BET FN Location Filter"),
-                                         GetFilter("BET FN Document No Filter"),
-                                         GetFilter("BET FN Date Filter"));
+                                         Rec.GetFilter("BET FN Location Filter"),
+                                         Rec.GetFilter("BET FN Document No Filter"),
+                                         Rec.GetFilter("BET FN Date Filter"));
         CurrPage.Update();
     end;
 
     local procedure DateFilterGOnAfterValidate()
     begin
-        SetFilter("BET FN Date Filter", DateFilter_G);
+        Rec.SetFilter("BET FN Date Filter", DateFilter_G);
         UpdateFilters();
     end;
 
     local procedure LocationFilterGOnAfterValidate()
     begin
-        SetFilter("BET FN Location Filter", LocationFilter_G);
+        Rec.SetFilter("BET FN Location Filter", LocationFilter_G);
         UpdateFilters();
     end;
 
     local procedure DocumentNoFilterGOnAfterValida()
     begin
-        SetFilter("BET FN Document No Filter", DocumentNoFilter_G);
+        Rec.SetFilter("BET FN Document No Filter", DocumentNoFilter_G);
         UpdateFilters();
     end;
 }

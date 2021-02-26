@@ -8,7 +8,7 @@ pageextension 5407879 "BET FN Purchase Orders Ext" extends "Purchase Orders"
     {
         addafter("No.")
         {
-            field("No. 2"; "BET FN No 2")
+            field("No. 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
@@ -17,32 +17,32 @@ pageextension 5407879 "BET FN Purchase Orders Ext" extends "Purchase Orders"
 
         addafter(Description)
         {
-            field("Variant Code"; "Variant Code")
+            field("Variant Code"; Rec."Variant Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Variant Code.';
             }
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("Location Code"; "Location Code")
+            field("Location Code"; Rec."Location Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Location Code.';

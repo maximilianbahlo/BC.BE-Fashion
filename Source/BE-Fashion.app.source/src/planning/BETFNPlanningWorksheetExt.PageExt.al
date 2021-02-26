@@ -8,17 +8,23 @@ pageextension 5407727 "BET FN Planning Worksheet Ext" extends "Planning Workshee
     {
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
+                Caption = 'Colour';
+                ToolTip = 'Specifies the Colour.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
+                Caption = 'Size Run';
+                ToolTip = 'Specifies the Size Run.';
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
+                Caption = 'Size';
+                ToolTip = 'Specifies the Size.';
             }
         }
     }

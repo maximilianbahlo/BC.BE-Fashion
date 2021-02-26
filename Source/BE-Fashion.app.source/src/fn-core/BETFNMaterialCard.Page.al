@@ -19,29 +19,29 @@ page 5079342 "BET FN Material Card"
             group(General)
             {
                 Caption = 'General';
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                     Importance = Promoted;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
-                field("Class of Material"; "Class of Material")
+                field("Class of Material"; Rec."Class of Material")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Class of Material.';
                 }
-                field("Function"; "Function")
+                field("Function"; Rec."Function")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Function.';
                 }
-                field("Ingredient Content"; "Ingredient Content")
+                field("Ingredient Content"; Rec."Ingredient Content")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ingredient Content.';

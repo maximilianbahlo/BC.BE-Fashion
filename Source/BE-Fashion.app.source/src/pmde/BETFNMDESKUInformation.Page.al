@@ -16,23 +16,34 @@ page 5407720 "BET FN MDE SKU Information"
             {
                 ApplicationArea = All;
             }
-            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
-            // {
+            usercontrol(Button; "BET FN Button")
+            {
+                ApplicationArea = All;
 
-            //     trigger ControlAddInReady()
-            //     begin
-            //         InitXpansionMDE;
-            //     end;
+                trigger OnReady()
+                begin
+                    InitializeButton();
+                end;
 
-            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-            //     begin
-            //         HandleXpansionMDE(nodeID, eventName, value);
-            //     end;
+                trigger OnValidate()
+                begin
+                    ValidateButton();
+                end;
+            }
+            usercontrol(ScanField; "BET FN ScanField")
+            {
+                ApplicationArea = All;
 
-            //     trigger CloseRequested()
-            //     begin
-            //     end;
-            // }
+                trigger OnReady()
+                begin
+                    InitializeScanField();
+                end;
+
+                trigger OnValidate(Value: Text)
+                begin
+                    ValidateScanField(Value);
+                end;
+            }
             field(ScannedValue_G; ScannedValue_G)
             {
                 ApplicationArea = All;
@@ -42,7 +53,7 @@ page 5407720 "BET FN MDE SKU Information"
                 StyleExpr = TRUE;
                 ToolTip = 'Specifies the current scan value.';
             }
-            field("ItemVariant_GT.""Item No."""; ItemVariant_GT."Item No.")
+            field(ItemNo; ItemVariant_GT."Item No.")
             {
                 ApplicationArea = All;
                 Caption = 'Item No.';
@@ -60,7 +71,7 @@ page 5407720 "BET FN MDE SKU Information"
                 Caption = 'Colour';
                 ToolTip = 'Specifies the Item Colour Code.';
             }
-            field("ItemVariant_GT.""Size Run"""; ItemVariant_GT."BET FN Size Run")
+            field(SizeRun; ItemVariant_GT."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Caption = 'Größengang';
@@ -119,8 +130,8 @@ page 5407720 "BET FN MDE SKU Information"
 
                 trigger OnAction()
                 var
-                    MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
                     Item_LT: Record Item;
+                    MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
                 begin
                     MDEPicturePreview_LP.SetItem(Item_GT);
                     MDEPicturePreview_LP.RunModal();
@@ -136,8 +147,6 @@ page 5407720 "BET FN MDE SKU Information"
         WarehouseEmployee_GT: Record "Warehouse Employee";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
-        XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox;
-        NodeID_G: Option GuidingButtonID,ResetButtonID,PutBoxID;
         ScannedValueIs_G: Option Error,"Whse.Document",Bin,EAN,Location,Quantity,Package;
         ErrorOption_G: Option "Ungültiger Wert","Fehler in CU",Lagerort;
         DeactivateScan_G: Boolean;
@@ -145,66 +154,71 @@ page 5407720 "BET FN MDE SKU Information"
         LocationCode_G: Code[10];
         NoValidValueScannedErr: Label 'Invalid value scanned.';
         LocationMustBeChoosedErr: Label 'Select Location.';
-        NoValidValueWasScannedErr: Label 'The value %1 is no valid %2.';
+        NoValidValueWasScannedErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
 
-    local procedure InitXpansionMDE()
-    var
-        ReceiptBook_LTT: Record "BET FN Receipt Book" temporary;
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        GeneralMDE_LC: Codeunit "BET FN MDE General Mgt";
+    local procedure InitializeButton()
     begin
-        // CurrPage.Xpansion.AddElement(
-        //   Format(XpansionElements_G::PushButton),
+        CurrPage.Button.Create();
+        CurrPage.Button.Text('Scanne/Erfasse Lagerort');
+        CurrPage.Button.Width('100%');
         //   Format(NodeID_G::GuidingButtonID),
-        //   '', // Parent
-        //   'value:' + 'Scanne/Erfasse Lagerort' + ',width:100%');
-
-        // CurrPage.Xpansion.AddElement(
-        //   Format(XpansionElements_G::PutBox),
-        //   Format(NodeID_G::PutBoxID),
-        //   '', // Parent
-
-        //   'value:,title:' + MDEInformationMgt_GC.GetMDEScanTitle + ',icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true'
-        //   );
     end;
 
-    local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
-    var
-        BinContent_LTT: Record "Bin Content" temporary;
-        Location_LT: Record Location;
-        HasError_L: Boolean;
-        VariantType_L: Option Service,Product;
+    local procedure ValidateButton()
     begin
-        //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
-        if EventName_P = 'init' then
-            exit;
-
-        case NodeID_P of
-            Format(NodeID_G::GuidingButtonID):
-                NodeID_G := NodeID_G::GuidingButtonID;
-            Format(NodeID_G::ResetButtonID):
-                NodeID_G := NodeID_G::ResetButtonID;
-            Format(NodeID_G::PutBoxID):
-                NodeID_G := NodeID_G::PutBoxID;
+        if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, '') then begin
+            LocationCode_G := WarehouseEmployee_GT."Location Code";
+            UpdatePutBox();
         end;
+        ClearPutBox();
+    end;
 
-        case NodeID_G of
-            NodeID_G::GuidingButtonID:
-                StartNodeGuidingButtonID(Value_P);
-            NodeID_G::PutBoxID:
-                StartNodePutBoxID(EventName_P, Value_P, HasError_L);
+    local procedure InitializeScanField()
+    begin
+        CurrPage.ScanField.Create();
+        CurrPage.ScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
+        //   Format(NodeID_G::PutBoxID),
+        //   icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true' 
+    end;
+
+    local procedure ValidateScanField(Value: Text)
+    var
+        HasError_L: Boolean;
+    begin
+        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+            if Value <> '' then begin
+                HasError_L := StrLen(Value) > 20;
+                if not HasError_L then
+                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value);
+
+                if not (ScannedValueIs_G in [ScannedValueIs_G::EAN, ScannedValueIs_G::Location]) then begin
+                    HasError_L := true;
+                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
+                end;
+
+                if not HasError_L then begin
+                    case ScannedValueIs_G of
+                        ScannedValueIs_G::Location:
+                            ScanLocation(Value, HasError_L);
+                        ScannedValueIs_G::EAN:
+                            ScanEAN(Value, HasError_L);
+                    end;
+                end;
+                if HasError_L then begin
+                    ClearPutBox();
+                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
+                end;
+            end else begin
+                PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
+            end;
+            EAN_GT.CalcFields(Inventory);
         end;
-
         ClearPutBox();
     end;
 
     local procedure ClearPutBox()
     begin
-        // CurrPage.Xpansion.UpdateElement(
-        //      Format(NodeID_G::PutBoxID),
-        //      'init',
-        //      'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
@@ -244,70 +258,10 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure UpdatePutBox()
     begin
-        // CurrPage.Xpansion.UpdateElement(
-        //   Format(NodeID_G::PutBoxID),
-        //   'init',
-        //   'title:Scanne/Erfasse Barcode');
+        CurrPage.ScanField.Text('Scanne/Erfasse Barcode');
     end;
 
-    local procedure "###Node###"()
-    begin
-    end;
-
-    local procedure StartNodeGuidingButtonID(Value_P: Text)
-    begin
-        Clear(Value_P);
-        if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, Value_P) then begin
-            LocationCode_G := WarehouseEmployee_GT."Location Code";
-            UpdatePutBox;
-        end;
-    end;
-
-    local procedure StartNodePutBoxID(EventName_P: Text; Value_P: Text; var HasError_P: Boolean)
-    begin
-        if (not DeactivateScan_G) and (EventName_P in ['change', 'keypress']) then begin
-            if Value_P <> '' then begin
-                HasError_P := StrLen(Value_P) > 20;
-                if not HasError_P then
-                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value_P);
-
-                if not (ScannedValueIs_G in [ScannedValueIs_G::EAN, ScannedValueIs_G::Location]) then begin
-                    HasError_P := true;
-                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
-                end;
-
-                if not HasError_P then begin
-                    case ScannedValueIs_G of
-                        ScannedValueIs_G::Location:
-                            ScanLocation(Value_P, HasError_P);
-                        ScannedValueIs_G::EAN:
-                            ScanEAN(Value_P, HasError_P);
-                    end;
-                end;
-                if HasError_P then begin
-                    ClearPutBox();
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(NoValidValueWasScannedErr, Value_P, MDEInformationMgt_GC.GetEANCaption));
-                end;
-            end else begin
-                PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(NoValidValueWasScannedErr, Value_P, MDEInformationMgt_GC.GetEANCaption));
-            end;
-            EAN_GT.CalcFields(Inventory);
-        end;
-    end;
-
-    local procedure StartNodeToggleSwitch(Value_P: Text)
-    begin
-    end;
-
-    local procedure StartNodeQuantityField(Value_P: Text)
-    var
-        DecimalBuffer_L: Decimal;
-    begin
-    end;
-
-    local procedure "###Scan###"()
-    begin
-    end;
+    #region Scan
 
     local procedure ScanLocation(Value_P: Text; var HasError_P: Boolean)
     var
@@ -318,8 +272,8 @@ page 5407720 "BET FN MDE SKU Information"
             HasError_P := true;
         end else begin
             LocationCode_G := Value_P;
-            ClearItemFields;
-            UpdatePutBox;
+            ClearItemFields();
+            UpdatePutBox();
         end;
     end;
 
@@ -346,5 +300,7 @@ page 5407720 "BET FN MDE SKU Information"
         Clear(ItemVariant_GT);
         Clear(EAN_GT);
     end;
+
+    #endregion
 }
 

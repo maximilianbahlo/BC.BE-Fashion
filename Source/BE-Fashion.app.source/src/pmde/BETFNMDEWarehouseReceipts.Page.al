@@ -26,27 +26,27 @@ page 5407717 "BET FN MDE Warehouse Receipts"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = Warehouse;
                     ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
-                field("Destination Type"; "BET FN Destination Type")
+                field("Destination Type"; Rec."BET FN Destination Type")
                 {
                     Tooltip = 'Specifies the value of the Destination Type field.';
                     ApplicationArea = All;
                 }
-                field("Destination No."; "BET FN Destination No")
+                field("Destination No."; Rec."BET FN Destination No")
                 {
                     Tooltip = 'Specifies the value of the Destination No. field.';
                     ApplicationArea = All;
                 }
-                field("Destination Name"; "BET FN Destination Name")
+                field("Destination Name"; Rec."BET FN Destination Name")
                 {
                     Tooltip = 'Specifies the value of the Destination Name field.';
                     ApplicationArea = All;
                 }
-                field("Total Quantity"; "BET FN Total Quantity")
+                field("Total Quantity"; Rec."BET FN Total Quantity")
                 {
                     Tooltip = 'Specifies the value of the Total Quantity field.';
                     ApplicationArea = All;
@@ -123,17 +123,17 @@ page 5407717 "BET FN MDE Warehouse Receipts"
 
     trigger OnFindRecord(Which: Text): Boolean
     begin
-        exit(FindFirstAllowedRec(Which));
+        exit(Rec.FindFirstAllowedRec(Which));
     end;
 
     trigger OnNextRecord(Steps: Integer): Integer
     begin
-        exit(FindNextAllowedRec(Steps));
+        exit(Rec.FindNextAllowedRec(Steps));
     end;
 
     trigger OnOpenPage()
     begin
-        ErrorIfUserIsNotWhseEmployee;
+        Rec.ErrorIfUserIsNotWhseEmployee();
     end;
 }
 

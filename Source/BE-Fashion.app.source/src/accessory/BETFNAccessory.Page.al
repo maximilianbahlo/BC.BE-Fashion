@@ -2,7 +2,6 @@
 /// [accessory]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5138719 "BET FN Accessory"
 {
     ApplicationArea = All;
@@ -92,6 +91,4 @@ page 5138719 "BET FN Accessory"
         Accessoir_LT.CopyFilters(Rec);
     end;
 }
-
-//#pragma implicitwith restore
 

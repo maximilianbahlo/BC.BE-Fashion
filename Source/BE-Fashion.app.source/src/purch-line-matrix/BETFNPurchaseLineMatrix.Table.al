@@ -2109,58 +2109,60 @@ table 5079330 "BET FN Purchase Line Matrix"
             PurchaseLineFlags_LC.SetWhseAllowOvership(false);
             PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
 
-        end else   // new Line
-            if Quant_P > 0 then
+        end else begin   // new Line
+            if Quant_P > 0 then begin
                 if not DisbandAtCurrPos_P then
                     NewOrderLineNo_G := NewOrderLineNo_G + 10000
                 else
                     NewOrderLineNo_G := NewOrderLineNo_G + 10;
 
-        NewPurchLine_LT.Init();
-        NewPurchLine_LT."Document Type" := MatrixLine_PT."Document Type";
-        NewPurchLine_LT."Document No." := MatrixLine_PT."Document No.";
-        NewPurchLine_LT."Line No." := NewOrderLineNo_G;
-
-        if not NewPurchLine_LT.Insert(true) then
-            repeat
-                NewOrderLineNo_G := NewOrderLineNo_G + 10;
+                NewPurchLine_LT.Init();
+                NewPurchLine_LT."Document Type" := MatrixLine_PT."Document Type";
+                NewPurchLine_LT."Document No." := MatrixLine_PT."Document No.";
                 NewPurchLine_LT."Line No." := NewOrderLineNo_G;
-            until NewPurchLine_LT.Insert(true);
 
-        NewPurchLine_LT.Validate(Type, NewPurchLine_LT.Type::Item);
-        NewPurchLine_LT.Validate("No.", SizeLine_PT."Item No.");
-        NewPurchLine_LT.Validate("BET FN Colour", MatrixLine_PT.Colour);
-        NewPurchLine_LT.Validate("BET FN Size Run", MatrixLine_PT."Size Run");
-        NewPurchLine_LT.Validate("BET FN Size", Size_P);
-        NewPurchLine_LT."BET FN Lot Code" := MatrixLine_PT."Lot Code";
-        NewPurchLine_LT."BET FN Lot Quantity" := MatrixLine_PT."Lot Quantity";
-        NewPurchLine_LT."BET FN Lot Quantity Base" := QuantBase_L;
-        NewPurchLine_LT.Validate(Quantity, Quant_P);
-        NewPurchLine_LT."BET FN Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";  // BEDAV USC 15.10.15
-        NewPurchLine_LT."BET FN Colour Description" := MatrixLine_PT."Colour Description";
-        NewPurchLine_LT."BET FN Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";  // BEDAV USC 15.10.15
-        NewPurchLine_LT."BET FN Vendor Colour Desc" := MatrixLine_PT."Vendor Colour Description";  // BEDAV USC 15.10.15
+                if not NewPurchLine_LT.Insert(true) then
+                    repeat
+                        NewOrderLineNo_G := NewOrderLineNo_G + 10;
+                        NewPurchLine_LT."Line No." := NewOrderLineNo_G;
+                    until NewPurchLine_LT.Insert(true);
 
-        NewPurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
-        NewPurchLine_LT.Validate("BET FN Gross Sales Price LCY", VKPrice_P);
-        NewPurchLine_LT.Validate("BET FN Label Price LCY", LPrice_P);
+                NewPurchLine_LT.Validate(Type, NewPurchLine_LT.Type::Item);
+                NewPurchLine_LT.Validate("No.", SizeLine_PT."Item No.");
+                NewPurchLine_LT.Validate("BET FN Colour", MatrixLine_PT.Colour);
+                NewPurchLine_LT.Validate("BET FN Size Run", MatrixLine_PT."Size Run");
+                NewPurchLine_LT.Validate("BET FN Size", Size_P);
+                NewPurchLine_LT."BET FN Lot Code" := MatrixLine_PT."Lot Code";
+                NewPurchLine_LT."BET FN Lot Quantity" := MatrixLine_PT."Lot Quantity";
+                NewPurchLine_LT."BET FN Lot Quantity Base" := QuantBase_L;
+                NewPurchLine_LT.Validate(Quantity, Quant_P);
+                NewPurchLine_LT."BET FN Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";  // BEDAV USC 15.10.15
+                NewPurchLine_LT."BET FN Colour Description" := MatrixLine_PT."Colour Description";
+                NewPurchLine_LT."BET FN Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";  // BEDAV USC 15.10.15
+                NewPurchLine_LT."BET FN Vendor Colour Desc" := MatrixLine_PT."Vendor Colour Description";  // BEDAV USC 15.10.15
 
-        NewPurchLine_LT."BET FN Brand" := TempOldPurchLine_GT."BET FN Brand";
-        NewPurchLine_LT."BET FN Division" := TempOldPurchLine_GT."BET FN Division";
-        NewPurchLine_LT."BET FN Main Waregroup" := TempOldPurchLine_GT."BET FN Main Waregroup";
-        NewPurchLine_LT."BET FN Campaign No" := TempOldPurchLine_GT."BET FN Campaign No";
-        NewPurchLine_LT."BET FN Order Season" := TempOldPurchLine_GT."BET FN Order Season";
-        if NewPurchLine_LT."BET FN Identification Nos Type" = NewPurchLine_LT."BET FN Identification Nos Type"::EAN then begin
-            ItemIdentifier_LT.Reset();
-            ItemIdentifier_LT.SetCurrentKey("Item No.", "Vendor Colour", "Size Run", Size);
-            ItemIdentifier_LT.SetRange("Item No.", SizeLine_PT."Item No.");
-            ItemIdentifier_LT.SetRange("Colour Code", MatrixLine_PT.Colour);  // BEDAV USC 15.10.15
-            ItemIdentifier_LT.SetRange("Size Run", MatrixLine_PT."Size Run");
-            ItemIdentifier_LT.SetRange(Size, Size_P);
-            if ItemIdentifier_LT.FindFirst() then  // BEDAV USC 15.10.15
-                NewPurchLine_LT."BET FN EAN Code" := ItemIdentifier_LT.Code;
+                NewPurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
+                NewPurchLine_LT.Validate("BET FN Gross Sales Price LCY", VKPrice_P);
+                NewPurchLine_LT.Validate("BET FN Label Price LCY", LPrice_P);
+
+                NewPurchLine_LT."BET FN Brand" := TempOldPurchLine_GT."BET FN Brand";
+                NewPurchLine_LT."BET FN Division" := TempOldPurchLine_GT."BET FN Division";
+                NewPurchLine_LT."BET FN Main Waregroup" := TempOldPurchLine_GT."BET FN Main Waregroup";
+                NewPurchLine_LT."BET FN Campaign No" := TempOldPurchLine_GT."BET FN Campaign No";
+                NewPurchLine_LT."BET FN Order Season" := TempOldPurchLine_GT."BET FN Order Season";
+                if NewPurchLine_LT."BET FN Identification Nos Type" = NewPurchLine_LT."BET FN Identification Nos Type"::EAN then begin
+                    ItemIdentifier_LT.Reset();
+                    ItemIdentifier_LT.SetCurrentKey("Item No.", "Vendor Colour", "Size Run", Size);
+                    ItemIdentifier_LT.SetRange("Item No.", SizeLine_PT."Item No.");
+                    ItemIdentifier_LT.SetRange("Colour Code", MatrixLine_PT.Colour);  // BEDAV USC 15.10.15
+                    ItemIdentifier_LT.SetRange("Size Run", MatrixLine_PT."Size Run");
+                    ItemIdentifier_LT.SetRange(Size, Size_P);
+                    if ItemIdentifier_LT.FindFirst() then  // BEDAV USC 15.10.15
+                        NewPurchLine_LT."BET FN EAN Code" := ItemIdentifier_LT.Code;
+                end;
+                NewPurchLine_LT.Modify();
+            end;
         end;
-        NewPurchLine_LT.Modify();
     end;
 
     [Scope('OnPrem')]

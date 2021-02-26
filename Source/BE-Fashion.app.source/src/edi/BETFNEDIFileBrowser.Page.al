@@ -21,32 +21,32 @@ page 5079441 "BET FN EDI File Browser"
             {
                 Editable = false;
                 ShowCaption = false;
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("Record Key"; "Record Key")
+                field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key.';
                 }
-                field("Message Name"; "Message Name")
+                field("Message Name"; Rec."Message Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Name.';
                 }
-                field("ID Receiver"; "ID Receiver")
+                field("ID Receiver"; Rec."ID Receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver ID.';
                 }
-                field("ID Sender"; "ID Sender")
+                field("ID Sender"; Rec."ID Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender ID.';
                 }
-                field("For Current Company"; "For Current Company")
+                field("For Current Company"; Rec."For Current Company")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the For Current Company.';
@@ -89,7 +89,7 @@ page 5079441 "BET FN EDI File Browser"
                     var
                         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
                     begin
-                        Reset();
+                        Rec.Reset();
                         EDIMgt_LC.UpdateFileBrowser(Rec);
                     end;
                 }
@@ -109,7 +109,7 @@ page 5079441 "BET FN EDI File Browser"
                         CurrPage.SetSelectionFilter(Rec);
                         EDIMgt_LC.InitFileImportFromBrowser(Rec);
                         EDIMgt_LC.UpdateFileBrowser(Rec);
-                        Reset();
+                        Rec.Reset();
                     end;
                 }
             }

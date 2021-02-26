@@ -538,6 +538,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -552,6 +553,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
                         ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to print all sizes.';
 
                         trigger OnValidate()
                         begin
@@ -566,6 +568,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
+                        ToolTip = 'Specifies whether to compress sizes.';
 
                         trigger OnValidate()
                         begin
@@ -579,6 +582,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Specifies whether to print the item picture.';
                     }
                 }
             }

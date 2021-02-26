@@ -246,6 +246,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'From';
+                        ToolTip = 'From.';
 
                         trigger OnValidate()
                         begin
@@ -257,6 +258,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'To';
+                        ToolTip = 'To.';
 
                         trigger OnValidate()
                         begin
@@ -272,6 +274,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'Brand';
+                        ToolTip = 'Specifies the Brand.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -294,6 +297,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'Division';
+                        ToolTip = 'Specifies the Division.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -316,6 +320,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'Item';
+                        ToolTip = 'Specifies the Item.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -338,6 +343,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'Item Category';
+                        ToolTip = 'Specifies the Item Category.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -360,6 +366,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'Location';
+                        ToolTip = 'Specifies the Location.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -382,6 +389,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'Main Waregroup';
+                        ToolTip = 'Specifies the Main Waregroup.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -404,6 +412,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'Season';
+                        ToolTip = 'Specifies the Season.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -426,6 +435,7 @@ report 5407609 "BET FN Brief Info By Mth"
                     {
                         ApplicationArea = All;
                         Caption = 'Vendor';
+                        ToolTip = 'Specifies the Vendor.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var

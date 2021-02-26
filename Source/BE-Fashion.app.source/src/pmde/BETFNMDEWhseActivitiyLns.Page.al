@@ -19,38 +19,39 @@ page 5407727 "BET FN MDE Whse Activitiy Lns"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     Tooltip = 'Specifies the value of the Item No. field.';
                     ApplicationArea = All;
                 }
-                field("Colour+' | '+""Size Run""+' | '+Size"; "BET FN Colour" + ' | ' + "BET FN Size Run" + ' | ' + "BET FN Size")
+                field(ColourSizeRunSize; Rec."BET FN Colour" + ' | ' + Rec."BET FN Size Run" + ' | ' + Rec."BET FN Size")
                 {
                     Tooltip = 'Specifies the Colour, Size Run and Size.';
+                    Caption = 'Colour, Size Run and Size';
                     ApplicationArea = All;
                 }
-                field("Qty. Outstanding"; "Qty. Outstanding")
+                field("Qty. Outstanding"; Rec."Qty. Outstanding")
                 {
                     Tooltip = 'Specifies the value of the Qty. Outstanding field.';
                     ApplicationArea = All;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     Tooltip = 'Specifies the value of the Quantity field.';
                     ApplicationArea = All;
                 }
-                field("Qty. Handled"; "Qty. Handled")
+                field("Qty. Handled"; Rec."Qty. Handled")
                 {
                     Tooltip = 'Specifies the value of the Qty. Handled field.';
                     ApplicationArea = All;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     Tooltip = 'Specifies the value of the Variant Code field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field("Bin Code"; "Bin Code")
+                field("Bin Code"; Rec."Bin Code")
                 {
                     Tooltip = 'Specifies the value of the Bin Code field.';
                     ApplicationArea = All;

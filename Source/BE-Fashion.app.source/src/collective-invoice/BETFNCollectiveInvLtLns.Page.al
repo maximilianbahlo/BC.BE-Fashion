@@ -18,72 +18,72 @@ page 5407842 "BET FN Collective Inv Lt Lns"
         {
             repeater(Group)
             {
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                 }
-                field("Source Document Type"; "Source Document Type")
+                field("Source Document Type"; Rec."Source Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document Type.';
                 }
-                field("Source Document No."; "Source Document No.")
+                field("Source Document No."; Rec."Source Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document No.';
                 }
-                field(Amount; Amount)
+                field(Amount; Rec.Amount)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount.';
                 }
-                field("Tax Amount"; "Tax Amount")
+                field("Tax Amount"; Rec."Tax Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tax Amount.';
                 }
-                field("Source Document Date"; "Source Document Date")
+                field("Source Document Date"; Rec."Source Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document Date.';
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
                 }
-                field("Bill-to Customer No."; "Bill-to Customer No.")
+                field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill-to Customer No.';
                 }
-                field("Amount Including VAT"; "Amount Including VAT")
+                field("Amount Including VAT"; Rec."Amount Including VAT")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount Including VAT.';
                 }
-                field("Association No."; "Association No.")
+                field("Association No."; Rec."Association No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Association No.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                 }
-                field("Head Establishment No."; "Head Establishment No.")
+                field("Head Establishment No."; Rec."Head Establishment No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Head Establishment No.';
                 }
-                field(Canceled; Canceled)
+                field(Canceled; Rec.Canceled)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if document is canceled.';

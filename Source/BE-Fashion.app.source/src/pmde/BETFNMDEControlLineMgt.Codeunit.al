@@ -56,7 +56,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
 
     local procedure DeleteLinesBefore(var MDEControlLine_PT: Record "BET FN MDE Control Line"; InitLines_P: Boolean)
     begin
-        if InitLines_P and MDEControlLine_PT.IsTemporary then begin
+        if InitLines_P and MDEControlLine_PT.IsTemporary() then begin
             MDEControlLine_PT.Reset();
             MDEControlLine_PT.DeleteAll();
         end;
@@ -322,7 +322,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
 
     local procedure CalcTotalPerCompany(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; ComanyName_P: Text; var EntryNo_P: Integer)
     var
-        SaveMDEControlLine_LTT: Record "BET FN MDE Control Line" temporary;
+        TempSaveMDEControlLine_LTT: Record "BET FN MDE Control Line" temporary;
     begin
         //Summe über alle ziehen
         MDEControlLine_PTT.Reset();
@@ -353,35 +353,35 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
                                     "No of.POS Activities(started)",
                                     "No of.POS Activities(nstarted)"
                                     );
-        SaveMDEControlLine_LTT := MDEControlLine_PTT;
+        TempSaveMDEControlLine_LTT := MDEControlLine_PTT;
 
         InitLine(MDEControlLine_PTT, ComanyName_P, 9, EntryNo_P);
-        MDEControlLine_PTT."No.of.Whse.Shipments" := SaveMDEControlLine_LTT."No.of.Whse.Shipments";
-        MDEControlLine_PTT."No.of.Whse.Shipments(open)" := SaveMDEControlLine_LTT."No.of.Whse.Shipments(open)";
-        MDEControlLine_PTT."No.of.Whse.Shipments(Released)" := SaveMDEControlLine_LTT."No.of.Whse.Shipments(Released)";
-        MDEControlLine_PTT."No.of.Whse.Shipments(InPick)" := SaveMDEControlLine_LTT."No.of.Whse.Shipments(InPick)";
-        MDEControlLine_PTT."No.of.Whse.Shipments(PickFin)" := SaveMDEControlLine_LTT."No.of.Whse.Shipments(PickFin)";
+        MDEControlLine_PTT."No.of.Whse.Shipments" := TempSaveMDEControlLine_LTT."No.of.Whse.Shipments";
+        MDEControlLine_PTT."No.of.Whse.Shipments(open)" := TempSaveMDEControlLine_LTT."No.of.Whse.Shipments(open)";
+        MDEControlLine_PTT."No.of.Whse.Shipments(Released)" := TempSaveMDEControlLine_LTT."No.of.Whse.Shipments(Released)";
+        MDEControlLine_PTT."No.of.Whse.Shipments(InPick)" := TempSaveMDEControlLine_LTT."No.of.Whse.Shipments(InPick)";
+        MDEControlLine_PTT."No.of.Whse.Shipments(PickFin)" := TempSaveMDEControlLine_LTT."No.of.Whse.Shipments(PickFin)";
 
-        MDEControlLine_PTT."Qty.Whse.Shipments" := SaveMDEControlLine_LTT."Qty.Whse.Shipments";
-        MDEControlLine_PTT."Qty.Whse.Shipments(open)" := SaveMDEControlLine_LTT."Qty.Whse.Shipments(open)";
-        MDEControlLine_PTT."Qty.Whse.Shipments(Released)" := SaveMDEControlLine_LTT."Qty.Whse.Shipments(Released)";
-        MDEControlLine_PTT."Qty.Whse.Shipments(InPick)" := SaveMDEControlLine_LTT."Qty.Whse.Shipments(InPick)";
-        MDEControlLine_PTT."Qty.Whse.Shipments(PickFin)" := SaveMDEControlLine_LTT."Qty.Whse.Shipments(PickFin)";
+        MDEControlLine_PTT."Qty.Whse.Shipments" := TempSaveMDEControlLine_LTT."Qty.Whse.Shipments";
+        MDEControlLine_PTT."Qty.Whse.Shipments(open)" := TempSaveMDEControlLine_LTT."Qty.Whse.Shipments(open)";
+        MDEControlLine_PTT."Qty.Whse.Shipments(Released)" := TempSaveMDEControlLine_LTT."Qty.Whse.Shipments(Released)";
+        MDEControlLine_PTT."Qty.Whse.Shipments(InPick)" := TempSaveMDEControlLine_LTT."Qty.Whse.Shipments(InPick)";
+        MDEControlLine_PTT."Qty.Whse.Shipments(PickFin)" := TempSaveMDEControlLine_LTT."Qty.Whse.Shipments(PickFin)";
 
-        MDEControlLine_PTT."No of.Whs.Activities" := SaveMDEControlLine_LTT."No of.Whs.Activities";
-        MDEControlLine_PTT."No of.Whs.Activities(not ass)" := SaveMDEControlLine_LTT."No of.Whs.Activities(not ass)";
-        MDEControlLine_PTT."No of.Whs.Activities(started)" := SaveMDEControlLine_LTT."No of.Whs.Activities(started)";
-        MDEControlLine_PTT."No of.Whs.Activities(nstarted)" := SaveMDEControlLine_LTT."No of.Whs.Activities(nstarted)";
+        MDEControlLine_PTT."No of.Whs.Activities" := TempSaveMDEControlLine_LTT."No of.Whs.Activities";
+        MDEControlLine_PTT."No of.Whs.Activities(not ass)" := TempSaveMDEControlLine_LTT."No of.Whs.Activities(not ass)";
+        MDEControlLine_PTT."No of.Whs.Activities(started)" := TempSaveMDEControlLine_LTT."No of.Whs.Activities(started)";
+        MDEControlLine_PTT."No of.Whs.Activities(nstarted)" := TempSaveMDEControlLine_LTT."No of.Whs.Activities(nstarted)";
 
-        MDEControlLine_PTT."Qty.in Whse.Activities" := SaveMDEControlLine_LTT."Qty.in Whse.Activities";
-        MDEControlLine_PTT."Qty.in Whse.Activities(notass)" := SaveMDEControlLine_LTT."Qty.in Whse.Activities(notass)";
-        MDEControlLine_PTT."Qty.inWhse.Activities(started)" := SaveMDEControlLine_LTT."Qty.inWhse.Activities(started)";
-        MDEControlLine_PTT."Qty.inWhse.Activities(nstarted" := SaveMDEControlLine_LTT."Qty.inWhse.Activities(nstarted";
+        MDEControlLine_PTT."Qty.in Whse.Activities" := TempSaveMDEControlLine_LTT."Qty.in Whse.Activities";
+        MDEControlLine_PTT."Qty.in Whse.Activities(notass)" := TempSaveMDEControlLine_LTT."Qty.in Whse.Activities(notass)";
+        MDEControlLine_PTT."Qty.inWhse.Activities(started)" := TempSaveMDEControlLine_LTT."Qty.inWhse.Activities(started)";
+        MDEControlLine_PTT."Qty.inWhse.Activities(nstarted" := TempSaveMDEControlLine_LTT."Qty.inWhse.Activities(nstarted";
 
-        MDEControlLine_PTT."No of.POS Whs.Activities" := SaveMDEControlLine_LTT."No of.POS Whs.Activities";
-        MDEControlLine_PTT."No of.POS Activities(started)" := SaveMDEControlLine_LTT."No of.POS Activities(started)";
-        MDEControlLine_PTT."No of.POS Activities(nstarted)" := SaveMDEControlLine_LTT."No of.POS Activities(nstarted)";
-        MDEControlLine_PTT."No of.POS Activities(not ass)" := SaveMDEControlLine_LTT."No of.POS Activities(not ass)";
+        MDEControlLine_PTT."No of.POS Whs.Activities" := TempSaveMDEControlLine_LTT."No of.POS Whs.Activities";
+        MDEControlLine_PTT."No of.POS Activities(started)" := TempSaveMDEControlLine_LTT."No of.POS Activities(started)";
+        MDEControlLine_PTT."No of.POS Activities(nstarted)" := TempSaveMDEControlLine_LTT."No of.POS Activities(nstarted)";
+        MDEControlLine_PTT."No of.POS Activities(not ass)" := TempSaveMDEControlLine_LTT."No of.POS Activities(not ass)";
         MDEControlLine_PTT.Modify();
     end;
 }

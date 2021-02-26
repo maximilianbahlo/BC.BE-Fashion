@@ -132,12 +132,12 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
                 repeater(Control1117300010)
                 {
                     ShowCaption = false;
-                    field("Code"; Code)
+                    field("Code"; Rec.Code)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Code.';
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
@@ -413,9 +413,9 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
     trigger OnOpenPage()
     begin
         SetColumns(SetWanted_G::First);
-        SetFilter(Code, BranchFilter_G);
+        Rec.SetFilter(Code, BranchFilter_G);
 
-        SetRange("Import deactivate", false);
+        Rec.SetRange("Import deactivate", false);
     end;
 
     var
@@ -499,7 +499,7 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
     begin
         SalesHeader_LT.Reset();
         SalesHeader_LT.SetCurrentKey("BET FN WS Channel Code");
-        SalesHeader_LT.SetRange("BET FN WS Channel Code", Code);
+        SalesHeader_LT.SetRange("BET FN WS Channel Code", Rec.Code);
         SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
         SetDateFilterOrder(ColumnID_P, SalesHeader_LT);
         if not SalesHeader_LT.IsEmpty() then
@@ -515,7 +515,7 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
     begin
         Clear(SalesperChannelStatistic_LQ);
         SalesperChannelStatistic_LQ.SetRange(Document_Type_Filter, SalesperChannelStatistic_LQ.Document_Type_Filter::Order);
-        SalesperChannelStatistic_LQ.SetRange(Webshop_Channel_Code_Filter, Code);
+        SalesperChannelStatistic_LQ.SetRange(Webshop_Channel_Code_Filter, Rec.Code);
         SalesperChannelStatistic_LQ.SetRange(Type_Filter, SalesperChannelStatistic_LQ.Type_Filter::Item);
         if ItemNoFilter_G <> '' then
             SalesperChannelStatistic_LQ.SetFilter(No_Filter, ItemNoFilter_G);
@@ -536,7 +536,7 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
                             SalesHeader_LT.Reset();
                             SalesHeader_LT.SetCurrentKey("BET FN WS Channel Code");
                             SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-                            SalesHeader_LT.SetRange("BET FN WS Channel Code", Code);
+                            SalesHeader_LT.SetRange("BET FN WS Channel Code", Rec.Code);
                             SetDateFilterOrder(ColumnOrdinal_P, SalesHeader_LT);
 
                             MATRIX_CellData_G[ColumnOrdinal_P] += SalesHeader_LT.Count();
@@ -606,7 +606,7 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
         //BEDAV SF 14.03.16 archiv mit berücksichtigen
         Clear(SalesArcperChannelStatistic_LQ);
         SalesArcperChannelStatistic_LQ.SetRange(Document_Type_Filter, SalesArcperChannelStatistic_LQ.Document_Type_Filter::Order);
-        SalesArcperChannelStatistic_LQ.SetRange(Webshop_Channel_Code_Filter, Code);
+        SalesArcperChannelStatistic_LQ.SetRange(Webshop_Channel_Code_Filter, Rec.Code);
         SalesArcperChannelStatistic_LQ.SetRange(Type_Filter, SalesArcperChannelStatistic_LQ.Type_Filter::Item);
         if ItemNoFilter_G <> '' then
             SalesArcperChannelStatistic_LQ.SetFilter(No_Filter, ItemNoFilter_G);
@@ -627,7 +627,7 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
                             SalesHeader_LT.Reset();
                             SalesHeader_LT.SetCurrentKey("BET FN WS Channel Code");
                             SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-                            SalesHeader_LT.SetRange("BET FN WS Channel Code", Code);
+                            SalesHeader_LT.SetRange("BET FN WS Channel Code", Rec.Code);
                             SetDateFilterOrder(ColumnOrdinal_P, SalesHeader_LT);
 
                             MATRIX_CellData_G[ColumnOrdinal_P] += SalesHeader_LT.Count();
@@ -642,7 +642,7 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
         //BEDAV SF 14.03.16
         SalesHeaderArchive_LT.Reset();
         SalesHeaderArchive_LT.SetCurrentKey("BET FN WS Channel Code");
-        SalesHeaderArchive_LT.SetRange("BET FN WS Channel Code", Code);
+        SalesHeaderArchive_LT.SetRange("BET FN WS Channel Code", Rec.Code);
         SalesHeaderArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type"::Order);
         SetDateFilterOrderArchive(ColumnID_P, SalesHeaderArchive_LT);
         if not SalesHeaderArchive_LT.IsEmpty() then

@@ -18,32 +18,32 @@ page 5407591 "BET FN WS Payment IDs"
         {
             repeater(Group)
             {
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Payment ID"; "Payment ID")
+                field("Payment ID"; Rec."Payment ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment ID.';
                 }
-                field("Payment ID necessary"; "Payment ID necessary")
+                field("Payment ID necessary"; Rec."Payment ID necessary")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment ID necessary.';
                 }
-                field("Payment Methode Code"; "Payment Methode Code")
+                field("Payment Methode Code"; Rec."Payment Methode Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Methode Code.';
                 }
-                field("Payment Cost Type"; "Payment Cost Type")
+                field("Payment Cost Type"; Rec."Payment Cost Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Cost Type.';
                 }
-                field("Payment Cost No."; "Payment Cost No.")
+                field("Payment Cost No."; Rec."Payment Cost No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Cost No.';

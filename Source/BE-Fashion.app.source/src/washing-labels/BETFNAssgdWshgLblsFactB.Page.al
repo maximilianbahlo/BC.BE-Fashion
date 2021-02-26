@@ -1,6 +1,7 @@
 /// <summary>
-/// [washing-labels]
-/// Modules: 
+/// 
+/// 
+/// Modules: [washing-labels]
 /// </summary>
 page 5232581 "BET FN Assgd Wshg Lbls FactB"
 {
@@ -19,21 +20,20 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Picture; Picture)
+                field(Picture; Rec.Picture)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture.';
                 }
-                field("Washing Label Type"; "Washing Label Type")
+                field("Washing Label Type"; Rec."Washing Label Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Washing Label Type.';
                 }
-                field("Washing Label Description"; "Washing Label Description")
+                field("Washing Label Description"; Rec."Washing Label Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Washing Label Description.';
-                    Caption = 'Description';
                 }
             }
         }

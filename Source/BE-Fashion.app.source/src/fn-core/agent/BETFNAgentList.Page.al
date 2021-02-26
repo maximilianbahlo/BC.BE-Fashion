@@ -23,52 +23,52 @@ page 5079239 "BET FN Agent List"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Commission %"; "Commission %")
+                field("Commission %"; Rec."Commission %")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Commission % field';
                 }
-                field("Commission Code"; "Commission Code")
+                field("Commission Code"; Rec."Commission Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Commission Code.';
                 }
-                field("No Commission"; "No Commission")
+                field("No Commission"; Rec."No Commission")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if "no commission" is active.';
                 }
-                field("Only Paid Documents"; "Only Paid Documents")
+                field("Only Paid Documents"; Rec."Only Paid Documents")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if "Only Paid Documents" is active.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("No. of Sub Agents"; "No. of Sub Agents")
+                field("No. of Sub Agents"; Rec."No. of Sub Agents")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. of Sub Agents.';
                 }
-                field("Accounting Type"; "Accounting Type")
+                field("Accounting Type"; Rec."Accounting Type")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Accounting Type field';
                 }
-                field("Assigned No."; "Assigned No.")
+                field("Assigned No."; Rec."Assigned No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Assigned No. field';
                 }
-                field("G/L Account Commission"; "G/L Account Commission")
+                field("G/L Account Commission"; Rec."G/L Account Commission")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the G/L Account Commission field';

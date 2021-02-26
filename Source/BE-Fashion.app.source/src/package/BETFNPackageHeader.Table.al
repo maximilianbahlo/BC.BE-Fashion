@@ -727,7 +727,7 @@ table 5079415 "BET FN Package Header"
     end;
 
     [Scope('OnPrem')]
-    procedure GetShippingAgentPackageType(PackageHeader_PT: Record "BET FN Package Header"; var InterfaceType_P: Option)
+    procedure GetShippingAgentPackageType(PackageHeader_PT: Record "BET FN Package Header"; var InterfaceType_P: Enum "BET FN Shipping Agent")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         ShippingAgent_LT: Record "Shipping Agent";

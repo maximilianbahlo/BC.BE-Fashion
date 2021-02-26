@@ -14,14 +14,14 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             begin
                 CustomerSearch_LP.LookupMode(true);
                 if CustomerSearch_LP.RunModal() = Action::LookupOK then
-                    Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
+                    Rec.Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
                 CurrPage.Update(true);
             end;
         }
 
         addfirst("Sell-to")
         {
-            field("Cust. Comment"; "BET FN Customer Comment")
+            field("Cust. Comment"; Rec."BET FN Customer Comment")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customer Comment.';
@@ -34,12 +34,12 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             group("Freight Costs")
             {
                 Caption = 'Freight Costs';
-                field("Need Freight Cost Check"; "BET FN Need Freight Cost Check")
+                field("Need Freight Cost Check"; Rec."BET FN Need Freight Cost Check")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the freight costs need to be checked.';
                 }
-                field("Freight Cost Checked"; "BET FN Freight Cost Checked")
+                field("Freight Cost Checked"; Rec."BET FN Freight Cost Checked")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the freight costs were checked.';
@@ -49,7 +49,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -58,7 +58,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; "BET FN Payment Method Desc")
+            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -67,7 +67,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -79,17 +79,17 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             group(Fashion)
             {
                 Caption = 'Fashion';
-                field("Agent No."; "BET FN Agent No")
+                field("Agent No."; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
                 }
-                field("Valuta Days"; "BET FN Value Date Days")
+                field("Valuta Days"; Rec."BET FN Value Date Days")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Valuta Days.';
                 }
-                field("Valuta Date"; "BET FN Value Date Date")
+                field("Valuta Date"; Rec."BET FN Value Date Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Valuta Date.';
@@ -113,7 +113,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                     begin
                         Clear(SalesLine_LT);
 
-                        Modify(true);
+                        Rec.Modify(true);
                         Barcode_L := Barcode_G;
 
                         BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_G, Rec, Cancel_G, '');
@@ -231,7 +231,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
 
     trigger OnAfterGetRecord()
     begin
-        if "No." <> xRec."No." then
+        if Rec."No." <> xRec."No." then
             Cancel_G := false;
     end;
 

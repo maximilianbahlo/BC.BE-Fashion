@@ -19,52 +19,52 @@ page 5232572 "BET FN Posted Order Cor Lt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("Order Type (variable)"; "Order Type (variable)")
+                field("Order Type (variable)"; Rec."Order Type (variable)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type (variable).';
                 }
-                field("Cancel Reason Code"; "Cancel Reason Code")
+                field("Cancel Reason Code"; Rec."Cancel Reason Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cancel Reason Code.';
                 }
-                field("New Shipment Date"; "New Shipment Date")
+                field("New Shipment Date"; Rec."New Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Shipment Date.';
                 }
-                field("From Order No."; "From Order No.")
+                field("From Order No."; Rec."From Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the From Order No.';
                 }
-                field("To Order No."; "To Order No.")
+                field("To Order No."; Rec."To Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the To Order No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Processing Date"; "Processing Date")
+                field("Processing Date"; Rec."Processing Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Processing Date.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';

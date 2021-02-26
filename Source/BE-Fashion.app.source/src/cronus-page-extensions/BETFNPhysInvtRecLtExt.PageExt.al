@@ -8,32 +8,32 @@ pageextension 5407724 "BET FN Phys Invt Rec Lt Ext" extends "Phys. Inventory Rec
     {
         addafter("Person Recorded")
         {
-            field("Inventory Zone"; "BET FN Inventory Zone")
+            field("Inventory Zone"; Rec."BET FN Inventory Zone")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Inventory Zone.';
             }
-            field("MDE Recording Completed"; "BET FN MDE Recording Completed")
+            field("MDE Recording Completed"; Rec."BET FN MDE Recording Completed")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the MDE Recording is completed.';
             }
-            field("User Recorded"; "BET FN User Recorded")
+            field("User Recorded"; Rec."BET FN User Recorded")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the User.';
             }
-            field("Total Qty. MDE"; "BET FN Total Quantity MDE")
+            field("Total Qty. MDE"; Rec."BET FN Total Quantity MDE")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the total quantity.';
             }
-            field(IsCancelRecording; "BET FN Is Cancel Recording")
+            field(IsCancelRecording; Rec."BET FN Is Cancel Recording")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the Recording is used for Canceling.';
             }
-            field("Cancelled by Recording No."; "BET FN Canceled By Rcdg No")
+            field("Cancelled by Recording No."; Rec."BET FN Canceled By Rcdg No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Recording No that has cancelled the document.';

@@ -19,7 +19,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("No.")
         {
-            field("Order Type (variable)"; "BET FN Order Type Variable")
+            field("Order Type (variable)"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Type (variable).';
@@ -38,7 +38,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 // BEDAV USC 24.07.14..
                 CustomerSearch_LP.LookupMode(true);
                 if CustomerSearch_LP.RunModal() = Action::LookupOK then
-                    Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
+                    Rec.Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
                 CurrPage.Update(true);
                 // ..BEDAV USC 24.07.14
             end;
@@ -52,7 +52,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Sell-to Customer Name")
         {
-            field("Sell-to Customer Name 2"; "Sell-to Customer Name 2")
+            field("Sell-to Customer Name 2"; Rec."Sell-to Customer Name 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Sell-to Customer Name 2.';
@@ -67,22 +67,22 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Document Date")
         {
-            field(Priority; "BET FN Priority")
+            field(Priority; Rec."BET FN Priority")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Priority.';
             }
-            field("Order Season"; "BET FN Order Season")
+            field("Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
             }
-            field("Block Order"; "BET FN Block Order")
+            field("Block Order"; Rec."BET FN Block Order")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the sales order is a Block Order.';
             }
-            field("Per Order one Whs.Shipment"; "BET FN Per Order One Whse Shpt")
+            field("Per Order one Whs.Shipment"; Rec."BET FN Per Order One Whse Shpt")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies that a warehouse shipment contains only lines from a single sales order and not from multiple sales orders.';
@@ -96,7 +96,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -105,7 +105,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; "BET FN Payment Method Desc")
+            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -142,7 +142,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addlast("Invoice Details")
         {
-            field("Customer Price Group"; "Customer Price Group")
+            field("Customer Price Group"; Rec."Customer Price Group")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customer Price Group.';
@@ -151,7 +151,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -160,7 +160,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addfirst(Control82)
         {
-            field("Bill-to Customer No."; "Bill-to Customer No.")
+            field("Bill-to Customer No."; Rec."Bill-to Customer No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bill-to Customer No.';
@@ -175,7 +175,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Bill-to Name")
         {
-            field("Bill-to Name 2"; "Bill-to Name 2")
+            field("Bill-to Name 2"; Rec."Bill-to Name 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bill-to Name 2.';
@@ -190,7 +190,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addlast("Shipping and Billing")
         {
-            field("Collective Delivery"; "BET FN Collective Delivery")
+            field("Collective Delivery"; Rec."BET FN Collective Delivery")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if Collective Delivery is used.';
@@ -198,12 +198,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             group(Transfer)
             {
                 Caption = 'Transfer';
-                field("Transfer Customer"; "BET FN Transfer Customer")
+                field("Transfer Customer"; Rec."BET FN Transfer Customer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the customer is a transfer customer.';
                 }
-                field("Transfer Cust. Location Code"; "BET FN Transfer Cust Loc Code")
+                field("Transfer Cust. Location Code"; Rec."BET FN Transfer Cust Loc Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code of the Transfer Customer.';
@@ -213,7 +213,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addlast("Foreign Trade")
         {
-            field("Language Code"; "Language Code")
+            field("Language Code"; Rec."Language Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Language Code.';
@@ -225,84 +225,84 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             group("Miscal.")
             {
                 Caption = 'Miscal.';
-                field("Customer Type"; "BET FN Customer Type")
+                field("Customer Type"; Rec."BET FN Customer Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Type.';
                 }
-                field("Business Type"; "BET FN Business Type")
+                field("Business Type"; Rec."BET FN Business Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Business Type.';
                 }
-                field("Agent No."; "BET FN Agent No")
+                field("Agent No."; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
                 }
-                field("Option Order"; "BET FN Option Order")
+                field("Option Order"; Rec."BET FN Option Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document is an Option Order.';
                 }
-                field("Option Order End Date"; "BET FN Option Order End Date")
+                field("Option Order End Date"; Rec."BET FN Option Order End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the ending date of the Option Order.';
                 }
-                field("Only One Shipment allowed"; "BET FN Only One Shpt Allowd")
+                field("Only One Shipment allowed"; Rec."BET FN Only One Shpt Allowd")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if only a single sales shipment is allowed for this sales order.';
                 }
-                field("Customer Block Reason Code"; "BET FN Customer Block Rsn Code")
+                field("Customer Block Reason Code"; Rec."BET FN Customer Block Rsn Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Block Reason Code.';
                     Editable = false;
                     Importance = Additional;
                 }
-                field("Customer Block Reason Descript"; "BET FN Customer Block Rsn Desc")
+                field("Customer Block Reason Descript"; Rec."BET FN Customer Block Rsn Desc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Block Reason Description.';
                 }
-                field("Supplier Condition"; "BET FN Supplier Condition")
+                field("Supplier Condition"; Rec."BET FN Supplier Condition")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Supplier Condition.';
                 }
-                field("Discount Type"; "BET FN Discount Type")
+                field("Discount Type"; Rec."BET FN Discount Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Discount Type.';
                 }
-                field("1. Discount %"; "BET FN Discount 1 Pctg")
+                field("1. Discount %"; Rec."BET FN Discount 1 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 1. Discount %.';
                 }
-                field("2. Discount %"; "BET FN Discount 2 Pctg")
+                field("2. Discount %"; Rec."BET FN Discount 2 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 2. Discount %.';
                 }
-                field("3. Discount %"; "BET FN Discount 3 Pctg")
+                field("3. Discount %"; Rec."BET FN Discount 3 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 3. Discount %.';
                 }
-                field("4. Discount %"; "BET FN Discount 4 Pctg")
+                field("4. Discount %"; Rec."BET FN Discount 4 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 4. Discount %.';
                 }
-                field("5. Discount %"; "BET FN Discount 5 Pctg")
+                field("5. Discount %"; Rec."BET FN Discount 5 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 5. Discount %.';
                 }
-                field("Whole Discount %"; "BET FN Whole Discount Pctg")
+                field("Whole Discount %"; Rec."BET FN Whole Discount Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Whole Discount %.';
@@ -338,7 +338,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         if OpenMatrix_G then
                             Cancel_G := false;
 
-                        Modify(true);
+                        Rec.Modify(true);
                         Barcode_L := Barcode_G;
 
                         BarcodeScanMgt_LC.SetOpenMatrix(OpenMatrix_G);
@@ -489,7 +489,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             var
                 AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
             begin
-                AvailabilityCalcMgt_LC.ShowSalesInvoicesFromOrder("No.");
+                AvailabilityCalcMgt_LC.ShowSalesInvoicesFromOrder(Rec."No.");
             end;
         }
 
@@ -512,7 +512,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 var
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
-                    AvailabilityCalcMgt_LC.ShowPostWhsShipFromOrder("No.");
+                    AvailabilityCalcMgt_LC.ShowPostWhsShipFromOrder(Rec."No.");
                 end;
             }
         }
@@ -549,8 +549,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     begin
                         Clear(DistribForm_LP);
                         Clear(DistributionHeader_LT);
-                        DistributionHeader_LT.SetRange("Document Type", "Document Type");
-                        DistributionHeader_LT.SetRange("Document No.", "No.");
+                        DistributionHeader_LT.SetRange("Document Type", Rec."Document Type");
+                        DistributionHeader_LT.SetRange("Document No.", Rec."No.");
                         DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Receivable);
                         DistribForm_LP.SetTableView(DistributionHeader_LT);
                         DistribForm_LP.Editable(false);
@@ -647,7 +647,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     CreatePurchOrderFromSalesOr_LC: Codeunit "BET FN Crt Purch Ord Frm Sales";
                     CreatePurchaseOrderQst: Label 'Should for sales order %1 create purchase orders?', Comment = '%1';
                 begin
-                    if not Confirm(CreatePurchaseOrderQst, false, "No.") then
+                    if not Confirm(CreatePurchaseOrderQst, false, Rec."No.") then
                         exit;
                     CreatePurchOrderFromSalesOr_LC.Run(Rec);
                 end;
@@ -727,8 +727,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         SalesLine_LT: Record "Sales Line";
                     begin
                         SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", "Document Type");
-                        SalesLine_LT.SetRange("Document No.", "No.");
+                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
+                        SalesLine_LT.SetRange("Document No.", Rec."No.");
                         if SalesLine_LT.FindSet(true) then
                             repeat
                                 SalesLine_LT.Validate("Qty. to Ship", SalesLine_LT."Outstanding Quantity");
@@ -749,8 +749,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         SalesLine_LT: Record "Sales Line";
                     begin
                         SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", "Document Type");
-                        SalesLine_LT.SetRange("Document No.", "No.");
+                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
+                        SalesLine_LT.SetRange("Document No.", Rec."No.");
                         if SalesLine_LT.FindSet(true) then
                             repeat
                                 SalesLine_LT.Validate("Qty. to Ship", 0);
@@ -771,8 +771,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         SalesLine_LT: Record "Sales Line";
                     begin
                         SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", "Document Type");
-                        SalesLine_LT.SetRange("Document No.", "No.");
+                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
+                        SalesLine_LT.SetRange("Document No.", Rec."No.");
                         if SalesLine_LT.FindSet(true) then
                             repeat
                                 SalesLine_LT.Validate("Qty. to Invoice", SalesLine_LT."Qty. Shipped Not Invoiced");
@@ -792,8 +792,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         SalesLine_LT: Record "Sales Line";
                     begin
                         SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", "Document Type");
-                        SalesLine_LT.SetRange("Document No.", "No.");
+                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
+                        SalesLine_LT.SetRange("Document No.", Rec."No.");
                         if SalesLine_LT.FindSet(true) then
                             repeat
                                 SalesLine_LT.Validate("Qty. to Invoice", 0);
@@ -813,8 +813,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         SalesLine_LT: Record "Sales Line";
                     begin
                         SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", "Document Type");
-                        SalesLine_LT.SetRange("Document No.", "No.");
+                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
+                        SalesLine_LT.SetRange("Document No.", Rec."No.");
                         if SalesLine_LT.FindSet(true) then
                             repeat
                                 SalesLine_LT.Validate("Qty. to Invoice", SalesLine_LT."Qty. to Ship");
@@ -901,7 +901,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
                         // BEDAV CZ 11.04.16
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", "Document Type".AsInteger(), "No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP", EDIExportHandler_LT, 1, true, 3);
+                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP", EDIExportHandler_LT, 1, true, 3);
                     end;
                 }
             }
@@ -953,7 +953,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
     begin
         // BEDAV SF 17.04.15...
-        Modify(true);
+        Rec.Modify(true);
         SalesHeaderFunctions_LC.InsertSalesLineFromItemNo2_FN(ItemNo2_G, Rec, true);
         Clear(ItemNo2_G);
         CurrPage.Update(false);

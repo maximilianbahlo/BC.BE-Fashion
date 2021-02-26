@@ -19,22 +19,22 @@ page 5079271 "BET FN Redistribution Rank"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Sales Total"; "Sales Total")
+                field("Sales Total"; Rec."Sales Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Total.';
                 }
-                field("Inventory Total"; "Inventory Total")
+                field("Inventory Total"; Rec."Inventory Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Total.';

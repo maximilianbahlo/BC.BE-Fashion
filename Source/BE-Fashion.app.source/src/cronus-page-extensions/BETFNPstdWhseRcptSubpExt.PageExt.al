@@ -8,7 +8,7 @@ pageextension 5407826 "BET FN Pstd Whse Rcpt Subp Ext" extends "Posted Whse. Rec
     {
         addafter("Item No.")
         {
-            field("Item No. 2"; "BET FN Item No 2")
+            field("Item No. 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
@@ -17,42 +17,42 @@ pageextension 5407826 "BET FN Pstd Whse Rcpt Subp Ext" extends "Posted Whse. Rec
 
         addafter("Variant Code")
         {
-            field(Colour; "BET FN Colour")
+            field(Colour; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
                 Editable = false;
             }
-            field("Colour Description"; "BET FN Colour Description")
+            field("Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; "BET FN Size Run")
+            field("Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
                 Editable = false;
             }
-            field(Size; "BET FN Size")
+            field(Size; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
                 Editable = false;
             }
-            field("Serial No."; "Serial No.")
+            field("Serial No."; Rec."Serial No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Serial No.';
                 Caption = 'Serial No.';
             }
-            field("Lot No."; "Lot No.")
+            field("Lot No."; Rec."Lot No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot No.';
                 Caption = 'Lot No.';
             }
-            field("EAN-Code"; "BET FN EAN Code")
+            field("EAN-Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -72,32 +72,32 @@ pageextension 5407826 "BET FN Pstd Whse Rcpt Subp Ext" extends "Posted Whse. Rec
 
         addlast(Control1)
         {
-            field("Direct Unit Cost"; "BET FN Direct Unit Cost")
+            field("Direct Unit Cost"; Rec."BET FN Direct Unit Cost")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Direct Unit Cost.';
             }
-            field("Line Discount %"; "BET FN Line Discount Pctg")
+            field("Line Discount %"; Rec."BET FN Line Discount Pctg")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Line Discount %.';
             }
-            field(Amount; "BET FN Amount")
+            field(Amount; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount.';
             }
-            field("Amount (LCY)"; "BET FN Amount LCY")
+            field("Amount (LCY)"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount (LCY).';
             }
-            field("Qty. to Receive Part QM"; "BET FN Quantity To Rc Part QM")
+            field("Qty. to Receive Part QM"; Rec."BET FN Quantity To Rc Part QM")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Qty. to Receive Part QM".';
             }
-            field("Qty. to Received Part QM"; "BET FN Quantity To Rcd Part QM")
+            field("Qty. to Received Part QM"; Rec."BET FN Quantity To Rcd Part QM")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Qty. to Received Part QM".';

@@ -20,33 +20,33 @@ page 5079214 "BET FN Vendor Colours"
             repeater(Control1117300000)
             {
                 // ShowCaption = false;
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Colour Code"; "Vendor Colour Code")
+                field("Vendor Colour Code"; Rec."Vendor Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour Code.';
                 }
-                field("Vendor Colour Description"; "Vendor Colour Description")
+                field("Vendor Colour Description"; Rec."Vendor Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour Description.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                     Visible = (NOT UseVendorColourInternal_G);
                 }
-                field("Edit Statistic Colour Code"; "Edit Statistic Colour Code")
+                field("Edit Statistic Colour Code"; Rec."Edit Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Edit Statistic Colour Code.';
@@ -57,7 +57,7 @@ page 5079214 "BET FN Vendor Colours"
                         CurrPage.Update(true);
                     end;
                 }
-                field("Statistic Colour Description"; "Statistic Colour Description")
+                field("Statistic Colour Description"; Rec."Statistic Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Description.';

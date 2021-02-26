@@ -18,37 +18,37 @@ page 5079444 "BET FN EDI Size Conversion"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Vendor No. internal"; "Vendor No. internal")
+                field("Vendor No. internal"; Rec."Vendor No. internal")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the internal Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Vendor Size Run"; "Vendor Size Run")
+                field("Vendor Size Run"; Rec."Vendor Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Size Run.';
                 }
-                field("Vendor Size"; "Vendor Size")
+                field("Vendor Size"; Rec."Vendor Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Size.';
                 }
-                field("Size Run (internal)"; "Size Run (internal)")
+                field("Size Run (internal)"; Rec."Size Run (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run (internal).';
                 }
-                field("Size (internal)"; "Size (internal)")
+                field("Size (internal)"; Rec."Size (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size (internal).';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';

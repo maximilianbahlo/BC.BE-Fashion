@@ -8,7 +8,7 @@ pageextension 5407744 "BET FN Posted Purch Invs Ext" extends "Posted Purchase In
     {
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -17,7 +17,7 @@ pageextension 5407744 "BET FN Posted Purch Invs Ext" extends "Posted Purchase In
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; "BET FN Payment Method Desc")
+            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';

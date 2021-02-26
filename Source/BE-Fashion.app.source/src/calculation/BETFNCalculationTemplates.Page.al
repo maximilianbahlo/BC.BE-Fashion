@@ -19,42 +19,42 @@ page 5138676 "BET FN Calculation Templates"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Compare Type"; "Compare Type")
+                field("Compare Type"; Rec."Compare Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Compare Type.';
                 }
-                field("Description Calculation 1"; "Description Calculation 1")
+                field("Description Calculation 1"; Rec."Description Calculation 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 1.';
                 }
-                field("Description Calculation 2"; "Description Calculation 2")
+                field("Description Calculation 2"; Rec."Description Calculation 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 2.';
                 }
-                field("Description Calculation 3"; "Description Calculation 3")
+                field("Description Calculation 3"; Rec."Description Calculation 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 3.';
                 }
-                field("Description Calculation 4"; "Description Calculation 4")
+                field("Description Calculation 4"; Rec."Description Calculation 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 4.';
                 }
-                field("Description Calculation 5"; "Description Calculation 5")
+                field("Description Calculation 5"; Rec."Description Calculation 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Calculation 5.';

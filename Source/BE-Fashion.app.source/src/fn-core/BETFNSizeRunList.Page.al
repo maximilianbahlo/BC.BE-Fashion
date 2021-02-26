@@ -25,29 +25,29 @@ page 5079205 "BET FN Size Run List"
                 Editable = false;
                 FreezeColumn = "No. of Sizes";
                 ShowCaption = false;
-                field("Size Run Group"; "Size Run Group")
+                field("Size Run Group"; Rec."Size Run Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run Group.';
                     Visible = false;
                 }
-                field("Size Run Group Sequence"; "Size Run Group Sequence")
+                field("Size Run Group Sequence"; Rec."Size Run Group Sequence")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run Group Sequence.';
                     Visible = false;
                 }
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("No. of Sizes"; "No. of Sizes")
+                field("No. of Sizes"; Rec."No. of Sizes")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Sizes.';
@@ -454,7 +454,7 @@ page 5079205 "BET FN Size Run List"
         Clear(G_G);
         SizesAssi_GT.Reset();
         SizesAssi_GT.SetCurrentKey("Size Run", Sequence);
-        SizesAssi_GT.SetRange("Size Run", Code);
+        SizesAssi_GT.SetRange("Size Run", Rec.Code);
         i_G := 0;
 
         //FN ROP 07.06.18...

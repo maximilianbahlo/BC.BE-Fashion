@@ -22,356 +22,356 @@ page 5407604 "BET FN Http Setups"
         {
             repeater(Group)
             {
-                field("Code"; "Webshop Channel Code")
+                field("Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the webshop channel code.';
                     Visible = true;
                 }
-                field("Webshop Channel Description"; "Webshop Channel Description")
+                field("Webshop Channel Description"; Rec."Webshop Channel Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the description of the webshop channel.';
                 }
-                field("Max No.of http request channel"; "Max No. of HTTP Requests")
+                field("Max No.of http request channel"; Rec."Max No. of HTTP Requests")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the maximum number of changes that will be processed. Changes for another channel are then processed preferentially.';
                 }
-                field("HTTP Request Url"; "HTTP Request URL")
+                field("HTTP Request Url"; Rec."HTTP Request URL")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the URL that is called via http request.';
                 }
-                field("HTTP Request BasicAuth"; "Basic Auth")
+                field("HTTP Request BasicAuth"; Rec."Basic Auth")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if basic authorization is used for the http request.';
                 }
-                field("HTTP Request User"; "HTTP Request User")
+                field("HTTP Request User"; Rec."HTTP Request User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user that is called for the http request (BasicAuth).';
                 }
-                field("HTTP Request Password"; "HTTP Request Password")
+                field("HTTP Request Password"; Rec."HTTP Request Password")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user that is called for the http request (BasicAuth).';
                     ExtendedDatatype = Masked;
                 }
-                field("Default Windows Auth"; "Default Windows Auth")
+                field("Default Windows Auth"; Rec."Default Windows Auth")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Sets the HttpClient credentials to use the default network credentials for Windows authentication.';
                 }
-                field("Send HTTP Requests"; "Send HTTP Requests")
+                field("Send HTTP Requests"; Rec."Send HTTP Requests")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests are active.';
                 }
-                field("COMMIT Before Sending"; "COMMIT Before Sending")
+                field("COMMIT Before Sending"; Rec."COMMIT Before Sending")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a commit will be executed before and after each http request.';
                 }
-                field("Sleep Time between requests"; "Sleep Time between Requests")
+                field("Sleep Time between requests"; Rec."Sleep Time between Requests")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the sleep time in milliseconds between requests.';
                 }
-                field("Successful Endpoint Response"; "Successful Endpoint Response")
+                field("Successful Endpoint Response"; Rec."Successful Endpoint Response")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the response of the endpoint that identifies a successful http request.';
                 }
-                field("Timeout"; "Timeout")
+                field("Timeout"; Rec."Timeout")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Sets the duration in milliseconds to wait before the request times out.';
                 }
-                field("Activate Item Request"; "Activate Item Request")
+                field("Activate Item Request"; Rec."Activate Item Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
 
                 }
-                field("Update Item Command"; "Update Item Command")
+                field("Update Item Command"; Rec."Update Item Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Item Command LU"; "Update Item Command LU")
+                field("Update Item Command LU"; Rec."Update Item Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
 
-                field("Activate Stock Request"; "Activate Stock Request")
+                field("Activate Stock Request"; Rec."Activate Stock Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Stock Command"; "Update Stock Command")
+                field("Update Stock Command"; Rec."Update Stock Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Stock Command LU"; "Update Stock Command LU")
+                field("Update Stock Command LU"; Rec."Update Stock Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Stock Doc. Request"; "Activate Stock Doc. Request")
+                field("Activate Stock Doc. Request"; Rec."Activate Stock Doc. Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Stock Doc. Command"; "Update Stock Doc. Command")
+                field("Update Stock Doc. Command"; Rec."Update Stock Doc. Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Stock Doc. Command LU"; "Update Stock Doc. Command LU")
+                field("Update Stock Doc. Command LU"; Rec."Update Stock Doc. Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Price Request"; "Activate Price Request")
+                field("Activate Price Request"; Rec."Activate Price Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Price Command"; "Update Price Command")
+                field("Update Price Command"; Rec."Update Price Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Price Command LU"; "Update Price Command LU")
+                field("Update Price Command LU"; Rec."Update Price Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Dyn.Attribute Request"; "Activate Dyn.Attribute Request")
+                field("Activate Dyn.Attribute Request"; Rec."Activate Dyn.Attribute Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Dyn.Attribute Command"; "Update Dyn.Attribute Command")
+                field("Update Dyn.Attribute Command"; Rec."Update Dyn.Attribute Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update DynAttribute Command LU"; "Update DynAttribute Command LU")
+                field("Update DynAttribute Command LU"; Rec."Update DynAttribute Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Freetext Attr.Request"; "Activate Freetext Attr.Request")
+                field("Activate Freetext Attr.Request"; Rec."Activate Freetext Attr.Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Freetext Attr. Command"; "Update Freetext Attr. Command")
+                field("Update Freetext Attr. Command"; Rec."Update Freetext Attr. Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update FreetextAttr.Command LU"; "Update FreetextAttr.Command LU")
+                field("Update FreetextAttr.Command LU"; Rec."Update FreetextAttr.Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Brand Request"; "Activate Brand Request")
+                field("Activate Brand Request"; Rec."Activate Brand Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Brand Command"; "Update Brand Command")
+                field("Update Brand Command"; Rec."Update Brand Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Brand Command LU"; "Update Brand Command LU")
+                field("Update Brand Command LU"; Rec."Update Brand Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate StoreCategory Request"; "Activate ShopCategory Request")
+                field("Activate StoreCategory Request"; Rec."Activate ShopCategory Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Store Category Command"; "Update Shop Category Command")
+                field("Update Store Category Command"; Rec."Update Shop Category Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Store Cat. Command LU"; "Update Shop Cat. Command LU")
+                field("Update Store Cat. Command LU"; Rec."Update Shop Cat. Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Contact Request"; "Activate Contact Request")
+                field("Activate Contact Request"; Rec."Activate Contact Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Contact Command"; "Update Contact Command")
+                field("Update Contact Command"; Rec."Update Contact Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Contact Command LU"; "Update Contact Command LU")
+                field("Update Contact Command LU"; Rec."Update Contact Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Location Request"; "Activate Location Request")
+                field("Activate Location Request"; Rec."Activate Location Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Location Command"; "Update Location Command")
+                field("Update Location Command"; Rec."Update Location Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Location Command LU"; "Update Location Command LU")
+                field("Update Location Command LU"; Rec."Update Location Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Web Doc Process Req."; "Activate Web Doc Process Req.")
+                field("Activate Web Doc Process Req."; Rec."Activate Web Doc Process Req.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Web Doc Process Command"; "Update Web Doc Process Command")
+                field("Update Web Doc Process Command"; Rec."Update Web Doc Process Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Web Doc Process Com. LU"; "Update Web Doc Process Com. LU")
+                field("Update Web Doc Process Com. LU"; Rec."Update Web Doc Process Com. LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Sales Cancel Request"; "Activate Sales Cancel Request")
+                field("Activate Sales Cancel Request"; Rec."Activate Sales Cancel Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Sale Cancel Command"; "Update Sale Cancel Command")
+                field("Update Sale Cancel Command"; Rec."Update Sale Cancel Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Sale Cancel Command LU"; "Update Sale Cancel Command LU")
+                field("Update Sale Cancel Command LU"; Rec."Update Sale Cancel Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate SaleCancReset Request"; "Activate SaleCancReset Request")
+                field("Activate SaleCancReset Request"; Rec."Activate SaleCancReset Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Sale Cancel Res.Command"; "Update Sale Cancel Res.Command")
+                field("Update Sale Cancel Res.Command"; Rec."Update Sale Cancel Res.Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Sale Canc.ResCommand LU"; "Update Sale Canc.ResCommand LU")
+                field("Update Sale Canc.ResCommand LU"; Rec."Update Sale Canc.ResCommand LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Sale Shipped Request"; "Activate Sale Shipped Request")
+                field("Activate Sale Shipped Request"; Rec."Activate Sale Shipped Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Sale Shipped Command"; "Update Sale Shipped Command")
+                field("Update Sale Shipped Command"; Rec."Update Sale Shipped Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Sale Shipped Command LU"; "Update Sale Shipped Command LU")
+                field("Update Sale Shipped Command LU"; Rec."Update Sale Shipped Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Sale Invoiced Request"; "Activate Sale Invoiced Request")
+                field("Activate Sale Invoiced Request"; Rec."Activate Sale Invoiced Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Sale Invoiced Command"; "Update Sale Invoiced Command")
+                field("Update Sale Invoiced Command"; Rec."Update Sale Invoiced Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update SaleInvoiced Command LU"; "Update SaleInvoiced Command LU")
+                field("Update SaleInvoiced Command LU"; Rec."Update SaleInvoiced Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Sale Return Request"; "Activate Sale Return Request")
+                field("Activate Sale Return Request"; Rec."Activate Sale Return Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Sale Return Command"; "Update Sale Return Command")
+                field("Update Sale Return Command"; Rec."Update Sale Return Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Sale Return Command LU"; "Update Sale Return Command LU")
+                field("Update Sale Return Command LU"; Rec."Update Sale Return Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Credit Memo Request"; "Activate Credit Memo Request")
+                field("Activate Credit Memo Request"; Rec."Activate Credit Memo Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update CreditMemo Post Command"; "Update CreditMemo Post Command")
+                field("Update CreditMemo Post Command"; Rec."Update CreditMemo Post Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Cred.MemoPostCommand LU"; "Update Cred.MemoPostCommand LU")
+                field("Update Cred.MemoPostCommand LU"; Rec."Update Cred.MemoPostCommand LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Activate Voucher Request"; "Activate Voucher Request")
+                field("Activate Voucher Request"; Rec."Activate Voucher Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Voucher Command"; "Update Voucher Command")
+                field("Update Voucher Command"; Rec."Update Voucher Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Voucher Command LU"; "Update Voucher Command LU")
+                field("Update Voucher Command LU"; Rec."Update Voucher Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Update Voucher Command LU.';
                 }
-                field("Activate Disc.Reason Request"; "Activate Disc.Reason Request")
+                field("Activate Disc.Reason Request"; Rec."Activate Disc.Reason Request")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if http requests will be send for changes.';
                 }
-                field("Update Discount Reason Command"; "Update Discount Reason Command")
+                field("Update Discount Reason Command"; Rec."Update Discount Reason Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';
                 }
-                field("Update Disc. Reason Command LU"; "Update Disc. Reason Command LU")
+                field("Update Disc. Reason Command LU"; Rec."Update Disc. Reason Command LU")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the http request command that will be used.';

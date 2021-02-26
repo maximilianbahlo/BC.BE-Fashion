@@ -17,77 +17,77 @@ page 5232632 "BET FN Posted Doc Comm Lns"
         {
             repeater(Group)
             {
-                field("Source Document Type"; "Source Document Type")
+                field("Source Document Type"; Rec."Source Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document Type.';
                 }
-                field("Source Document No."; "Source Document No.")
+                field("Source Document No."; Rec."Source Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document No.';
                 }
-                field("Source Document Line No."; "Source Document Line No.")
+                field("Source Document Line No."; Rec."Source Document Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document Line No.';
                 }
-                field("Agent No."; "Agent No.")
+                field("Agent No."; Rec."Agent No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
                 }
-                field("Agent Name"; "Agent Name")
+                field("Agent Name"; Rec."Agent Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent Name.';
                 }
-                field("Main Agent"; "Main Agent")
+                field("Main Agent"; Rec."Main Agent")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Agent.';
                 }
-                field("Posted Document No."; "Posted Document No.")
+                field("Posted Document No."; Rec."Posted Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posted Document No.';
                 }
-                field("Posted Document Line No."; "Posted Document Line No.")
+                field("Posted Document Line No."; Rec."Posted Document Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posted Document Line No.';
                 }
-                field("Commission Code"; "Commission Code")
+                field("Commission Code"; Rec."Commission Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Commission Code.';
                 }
-                field("Commission %"; "Commission %")
+                field("Commission %"; Rec."Commission %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Commission.';
                 }
-                field("Manual Commission"; "Manual Commission")
+                field("Manual Commission"; Rec."Manual Commission")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Manual Commission.';
                 }
-                field("Original Commission %"; "Original Commission %")
+                field("Original Commission %"; Rec."Original Commission %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Original Commission.';
                 }
-                field("Original Commission Code"; "Original Commission Code")
+                field("Original Commission Code"; Rec."Original Commission Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Original Commission Code.';
                 }
-                field("Changed by"; "Changed by")
+                field("Changed by"; Rec."Changed by")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Changed by.';
                 }
-                field("Changing Date"; "Changing Date")
+                field("Changing Date"; Rec."Changing Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Changing Date.';

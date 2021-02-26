@@ -21,75 +21,75 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Editable = false;
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
                     Editable = false;
                 }
-                field("Sell-to Customer Name"; "Sell-to Customer Name")
+                field("Sell-to Customer Name"; Rec."Sell-to Customer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer Name.';
                     Editable = false;
                 }
-                field("Bill-to Customer No."; "Bill-to Customer No.")
+                field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Bill-to Customer Name"; "Bill-to Customer Name")
+                field("Bill-to Customer Name"; Rec."Bill-to Customer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill-to Customer Name.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Agent No."; "Agent No.")
+                field("Agent No."; Rec."Agent No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
                     Editable = false;
                 }
-                field("Agent Name"; "Agent Name")
+                field("Agent Name"; Rec."Agent Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent Name.';
                     Editable = false;
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                     Editable = false;
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                     Editable = false;
                 }
-                field("Order Amount Total"; "Order Amount Total")
+                field("Order Amount Total"; Rec."Order Amount Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Order Amount.';
                     BlankZero = true;
                     Editable = false;
                 }
-                field("Order Quantity Total"; "Order Quantity Total")
+                field("Order Quantity Total"; Rec."Order Quantity Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Order Quantity.';
@@ -97,7 +97,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
-                field("Order Quantity Outstanding"; "Order Quantity Outstanding")
+                field("Order Quantity Outstanding"; Rec."Order Quantity Outstanding")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Order Quantity.';
@@ -105,7 +105,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
-                field("Order Quantity shipped"; "Order Quantity shipped")
+                field("Order Quantity shipped"; Rec."Order Quantity shipped")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the shipped Order Quantity.';
@@ -113,7 +113,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
-                field("Order Quantity invoiced"; "Order Quantity invoiced")
+                field("Order Quantity invoiced"; Rec."Order Quantity invoiced")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the invoiced Order Quantity.';
@@ -121,7 +121,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
-                field("Order Quantity not allocated"; "Order Quantity not allocated")
+                field("Order Quantity not allocated"; Rec."Order Quantity not allocated")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the not allocated Order Quantity.';
@@ -129,7 +129,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
-                field("Quantity in Whs.Shipm."; "Quantity in Whs.Shipm.")
+                field("Quantity in Whs.Shipm."; Rec."Quantity in Whs.Shipm.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Warehouse Shipments.';
@@ -137,7 +137,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
-                field("Quantity in Whs.Shipm. Packed"; "Quantity in Whs.Shipm. Packed")
+                field("Quantity in Whs.Shipm. Packed"; Rec."Quantity in Whs.Shipm. Packed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Packed Quantity in Warehouse Shipments.';
@@ -145,7 +145,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
-                field("Quantity in Whs.Shipm. To Pack"; "Quantity in Whs.Shipm. To Pack")
+                field("Quantity in Whs.Shipm. To Pack"; Rec."Quantity in Whs.Shipm. To Pack")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Warehouse Shipments To Pack.';
@@ -270,8 +270,8 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                         SalesHeader_LT: Record "Sales Header";
                     begin
                         SalesHeader_LT.Reset();
-                        SalesHeader_LT.SetRange("Document Type", "Document Type");
-                        SalesHeader_LT.SetRange("No.", "Document No.");
+                        SalesHeader_LT.SetRange("Document Type", Rec."Document Type");
+                        SalesHeader_LT.SetRange("No.", Rec."Document No.");
                         Page.RunModal(Page::"Sales Order", SalesHeader_LT);
                     end;
                 }
@@ -327,7 +327,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
     var
         SalesHeader_LT: Record "Sales Header";
     begin
-        if SalesHeader_LT.Get("Document Type", "Document No.") then;
+        if SalesHeader_LT.Get(Rec."Document Type", Rec."Document No.") then;
     end;
 
     trigger OnFindRecord(Which: Text): Boolean

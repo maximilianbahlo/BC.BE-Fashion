@@ -16,7 +16,7 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
         {
             repeater(Group)
             {
-                field("Table No."; "Table No.")
+                field("Table No."; Rec."Table No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Table No.';
@@ -34,17 +34,17 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
                     Editable = false;
                     Enabled = false;
                 }
-                field(Sale; Sale)
+                field(Sale; Rec.Sale)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sale.';
                 }
-                field(Purchase; Purchase)
+                field(Purchase; Rec.Purchase)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase.';
                 }
-                field(Service; Service)
+                field(Service; Rec.Service)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Service.';
@@ -95,12 +95,12 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
                     AdvTextMgtTableCatAss_LT: Record "BET FN Adv Txt Mgt Tab Cat";
                     AdvTextMgtTablesCatAss_LP: Page "BET FN Adv Txt Mgt Tabs Assgd";
                 begin
-                    if "Table No." = 0 then
+                    if Rec."Table No." = 0 then
                         exit;
 
                     AdvTextMgtTableCatAss_LT.Reset();
-                    AdvTextMgtTableCatAss_LT.SetRange("Source Table", "Table No.");
-                    AdvTextMgtTablesCatAss_LP.SetSourceTable("Table No.");
+                    AdvTextMgtTableCatAss_LT.SetRange("Source Table", Rec."Table No.");
+                    AdvTextMgtTablesCatAss_LP.SetSourceTable(Rec."Table No.");
                     AdvTextMgtTablesCatAss_LP.ManageColumns();
                     AdvTextMgtTablesCatAss_LP.SetTableView(AdvTextMgtTableCatAss_LT);
                     AdvTextMgtTablesCatAss_LP.RunModal();
@@ -125,7 +125,7 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
         Clear(TableCaption_G);
         Object_LT.Reset();
         Object_LT.SetRange(Type, Object_LT.Type::Table);
-        Object_LT.SetRange(ID, "Table No.");
+        Object_LT.SetRange(ID, Rec."Table No.");
         if Object_LT.FindFirst() then begin
             Object_LT.CalcFields(Caption);
             TableCaption_G := Object_LT.Caption;

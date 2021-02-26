@@ -644,8 +644,8 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     var
         TenantMedia_LT: Record "Tenant Media";
         TenantMediaSet_LT: Record "Tenant Media Set";
-        MimeType_L: Text[100];
         BETFNMediaMgt: Codeunit "BET FN Media Mgt";
+        MimeType_L: Text[100];
     begin
         if IsNullGuid(FashionDocument_PT.Media.MediaId()) then
             exit(false);

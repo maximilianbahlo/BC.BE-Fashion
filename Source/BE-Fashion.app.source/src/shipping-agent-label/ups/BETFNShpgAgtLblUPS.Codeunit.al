@@ -125,17 +125,18 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                                                                      TempSalHeader_GTT."Interface Type");
 
                     if SalMgt_LC.SendHttpRequest(URL_L,
-                                                           RequestText_L,
-                                                           ResponseText_L,
-                                                           '',
-                                                           '',
-                                                           false,
-                                                           HttpMethod_L::POST,
-                                                           TempHeaderValue_LTT,
-                                                           'text/xml; charset=UTF-8', // Content Type
-                                                           false,                     // Show Error
-                                                           false,
-                                                           '') then begin          // Convert CodePage
+                                                RequestText_L,
+                                                ResponseText_L,
+                                                '',
+                                                '',
+                                                false,
+                                                HttpMethod_L::POST,
+                                                TempHeaderValue_LTT,
+                                                'text/xml; charset=UTF-8', // Content Type
+                                                false,                     // Show Error
+                                                false,
+                                                '',
+                                                Enum::"BET FN Shipping Agent"::UPS) then begin          // Convert CodePage
                         if ResponseText_L.Length() = 0 then
                             Error(NoResponseErr, MsgType_P, Mode_L);
                         ResponseFileName_L := SaveResponseToFile(SalSetup_LT, FileNamePart_L, ResponseText_L, MsgType_P, Mode_L);
@@ -159,17 +160,18 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                                                                              TempSalHeader_GTT."Interface Type");
 
                             if SalMgt_LC.SendHttpRequest(URL_L,
-                                                                   RequestText_L,
-                                                                   ResponseText_L,
-                                                                   '',
-                                                                   '',
-                                                                   false,
-                                                                   HttpMethod_L::POST,
-                                                                   TempHeaderValue_LTT,
-                                                                   'text/xml; charset=UTF-8', // Content Type
-                                                                   false,                     // Show Error
-                                                                   false,
-                                                                   '') then begin          // Convert CodePage
+                                                        RequestText_L,
+                                                        ResponseText_L,
+                                                        '',
+                                                        '',
+                                                        false,
+                                                        HttpMethod_L::POST,
+                                                        TempHeaderValue_LTT,
+                                                        'text/xml; charset=UTF-8', // Content Type
+                                                        false,                     // Show Error
+                                                        false,
+                                                        '',
+                                                        Enum::"BET FN Shipping Agent"::UPS) then begin          // Convert CodePage
                                 if ResponseText_L.Length() = 0 then
                                     Error(NoResponseErr, MsgType_P, Mode_L);
                                 ResponseFileName_L := SaveResponseToFile(SalSetup_LT, FileNamePart_L, ResponseText_L, MsgType_P, Mode_L);
@@ -805,23 +807,18 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
     local procedure SaveResponseToFile(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; ResponseText_P: BigText; MsgType_P: Text; Mode_P: Text) FileName_R: Text
     var
-        FileMgt_LC: Codeunit "File Management";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+        TempBlob: Codeunit "Temp Blob";
         XmlDocument_L: XmlDocument;
-        TempFileName_L: Text;
         ErrorMsg_L: Text;
         Window_L: Dialog;
-        File_L: File;
         OutStream_L: OutStream;
         LabelFileName_L: Text;
         InStream_L: InStream;
-        DoArchive_L: Boolean;
         PrintLabelLbl: Label 'Print label %1\', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("UPS Archive Response");
-        if GuiAllowed() then
-            Window_L.Open(StrSubstNo(PrintLabelLbl, Format(TempSalHeader_GTT."Interface Type")) + '#1###############################');
         FileName_R := SalMgt_LC.GetFileName(SalMgt_LC.GetSalUrl(SalSetup_PT."UPS Archive Response"), FileNamePart_P, '', true);
 
         case MsgType_P of
@@ -830,11 +827,7 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
         end;
 
         FileName_R := FileName_R + '.' + GetFileExt();
-        TempFileName_L := TemporaryPath() + FileMgt_LC.GetFileName(FileName_R);
-        File_L.WriteMode(true);
-        File_L.TextMode(true);
-        File_L.Create(TempFileName_L, TextEncoding::UTF8);
-        File_L.CreateOutStream(OutStream_L);
+        TempBlob.CreateOutStream(OutStream_L);
 
         SalMgt_LC.DelFromBigText('ship:', ResponseText_P);
         SalMgt_LC.DelFromBigText('err:', ResponseText_P);
@@ -847,12 +840,14 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
         case MsgType_P of
             'Ship':                                                        // im XML nach Sendungsverfolungsnr. und Label suchen
                 begin
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
                     GetRespValues_Ship(XmlDocument_L, SalSetup_PT, LabelFileName_L, ErrorMsg_L, Mode_P);
                 end;
             'LBRecovery':                                                  // im XML nach Label suchen
                 begin
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
 
@@ -865,7 +860,7 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                 end;
             'Track':
                 begin
-                    File_L.CreateInStream(InStream_L);
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
 
@@ -878,23 +873,6 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                 end;
         end;
 
-        File_L.Close();
-
-        DoArchive_L := SalSetup_PT."Archive Reponse Files";
-        if (ErrorMsg_L = '') and SalSetup_PT."Archive Reponse only Errors" then
-            DoArchive_L := false;
-        if DoArchive_L then begin
-            if GuiAllowed() then begin
-                FileMgt_LC.DownloadToFile(TempFileName_L, FileName_R);
-                Erase(TempFileName_L);
-            end else
-                Rename(TempFileName_L, FileName_R);
-        end else
-            Erase(TempFileName_L);
-
-        if GuiAllowed() then
-            Window_L.Close();
-
         if ErrorMsg_L <> '' then
             Error(ErrorMsg_L);
     end;
@@ -903,9 +881,9 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
     var
         TempSalLine_LTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+        Base64_L: BigText;
         XmlNode_L, XmlNode2_L : XmlNode;
         XmlNodeList_L: XmlNodeList;
-        Base64_L: BigText;
         OutStream_L: OutStream;
         xPath_L: Text;
         xPath2_L: Text;
@@ -918,13 +896,13 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
             xPath_L := '//ShipmentDigest';
             if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
                 TempSalHeader_GTT."UPS Shipment Digest".CreateOutStream(OutStream_L);
-                OutStream_L.WriteText(XmlNode_L.AsXmlText().Value());
+                OutStream_L.WriteText(XmlNode_L.AsXmlElement().InnerText());
                 TempSalHeader_GTT.Modify();
             end else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'ShipmentDigest');
                 xPath_L := '//Description';
                 if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                    ErrorMsg_P := XmlNode_L.AsXmlText().Value();
+                    ErrorMsg_P := XmlNode_L.AsXmlElement().InnerText();
             end;
             exit(ErrorMsg_P = '');
         end;
@@ -938,7 +916,7 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
             xPath_L := '//ShipmentIdentificationNumber';
             if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                TempSalLine_GTT."Response - Shipment Number" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30)
+                TempSalLine_GTT."Response - Shipment Number" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30)
             else
                 Error(NodeNotFoundErr, 'ShipmentIdentificationNumber');
 
@@ -950,18 +928,18 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                         if Loop_L > 1 then begin
                             TempSalLine_LTT.Copy(TempSalLine_GTT, true);
                             TempSalLine_LTT.Next(Loop_L - 1);
-                            TempSalLine_LTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30);
+                            TempSalLine_LTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30);
                             TempSalLine_LTT."Response - Shipment Number" := TempSalLine_GTT."Response - Shipment Number";
                             TempSalLine_LTT.Modify();
                         end else
-                            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30);
+                            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30);
                     end
                 else
                     Message(NodeNotFoundErr, 'TrackingNumber');
             end else
 
                 if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                    TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30)
+                    TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30)
                 else
                     Message(NodeNotFoundErr, 'TrackingNumber');
 
@@ -981,38 +959,30 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                             TempSalLine_LTT.Modify();
 
                             Clear(Base64_L);
-                            Base64_L.AddText(XmlNode_L.AsXmlText().Value());
+                            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
                             SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_LTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
 
                             if TempSalHeader_GTT."Print Label" then begin
                                 if SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::ZPL then
                                     Sleep(2000);   // der Zebradrucker kommt sonst durcheinander
-                                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_LTT."Label Path",
-                                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                                    SalSetup_PT."UPS Label File Type", SalSetup_PT."Interface Type"::UPS, false);
                             end;
                         end else begin
                             TempSalLine_GTT."Label Path" :=
                               LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '_' + TempSalLine_LTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."UPS Label File Type");
 
                             Clear(Base64_L);
-                            Base64_L.AddText(XmlNode_L.AsXmlText().Value());
+                            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
                             SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
-
-                            if TempSalHeader_GTT."Print Label" then
-                                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
-                                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                                    SalSetup_PT."UPS Label File Type", SalSetup_PT."Interface Type"::UPS, false);
 
                             xPath2_L := '//NegotiatedRateCharges/TotalCharge/MonetaryValue'; // ausgehandelte Gesamt-Kosten speichern (bei Mehrpaket alle Kosten auf das erste Paket speichern)
                             if XmlDocument_P.SelectSingleNode(xPath2_L, XmlNode2_L) then
-                                if not Evaluate(TempSalLine_GTT."Total Charge", SalMgt_LC.StrConvUs2Dec(XmlNode2_L.AsXmlText().Value())) then
+                                if not Evaluate(TempSalLine_GTT."Total Charge", SalMgt_LC.StrConvUs2Dec(XmlNode2_L.AsXmlElement().InnerText())) then
                                     TempSalLine_GTT."Total Charge" := 0;
 
                             if TempSalLine_GTT."Total Charge" = 0 then begin
                                 xPath2_L := '//ShipmentCharges/TotalCharges/MonetaryValue';     // normale Gesamt-Kosten speichern (bei Mehrpaket alle Kosten auf das erste Paket speichern)
                                 if XmlDocument_P.SelectSingleNode(xPath2_L, XmlNode2_L) then
-                                    if not Evaluate(TempSalLine_GTT."Total Charge", SalMgt_LC.StrConvUs2Dec(XmlNode2_L.AsXmlText().Value())) then
+                                    if not Evaluate(TempSalLine_GTT."Total Charge", SalMgt_LC.StrConvUs2Dec(XmlNode2_L.AsXmlElement().InnerText())) then
                                         TempSalLine_GTT."Total Charge" := 0;
                             end;
                         end;
@@ -1028,23 +998,18 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                         TempSalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."UPS Label File Type");
 
                     Clear(Base64_L);
-                    Base64_L.AddText(XmlNode_L.AsXmlText().Value());
+                    Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
                     SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
-
-                    if TempSalHeader_GTT."Print Label" then
-                        SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
-                                            SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                            SalSetup_PT."UPS Label File Type", SalSetup_PT."Interface Type"::UPS, false);
 
                     xPath2_L := '//NegotiatedRateCharges/TotalCharge/MonetaryValue'; // ausgehandelte Gesamt-Kosten speichern (bei Mehrpaket alle Kosten auf das erste Paket speichern)
                     if XmlDocument_P.SelectSingleNode(xPath2_L, XmlNode2_L) then
-                        if not Evaluate(TempSalLine_GTT."Total Charge", SalMgt_LC.StrConvUs2Dec(XmlNode2_L.AsXmlText().Value())) then
+                        if not Evaluate(TempSalLine_GTT."Total Charge", SalMgt_LC.StrConvUs2Dec(XmlNode2_L.AsXmlElement().InnerText())) then
                             TempSalLine_GTT."Total Charge" := 0;
 
                     if TempSalLine_GTT."Total Charge" = 0 then begin
                         xPath2_L := '//ShipmentCharges/TotalCharges/MonetaryValue';    // normale Gesamt-Kosten speichern
                         if XmlDocument_P.SelectSingleNode(xPath2_L, XmlNode2_L) then
-                            if not Evaluate(TempSalLine_GTT."Total Charge", SalMgt_LC.StrConvUs2Dec(XmlNode2_L.AsXmlText().Value())) then
+                            if not Evaluate(TempSalLine_GTT."Total Charge", SalMgt_LC.StrConvUs2Dec(XmlNode2_L.AsXmlElement().InnerText())) then
                                 TempSalLine_GTT."Total Charge" := 0;
                     end;
                 end else
@@ -1065,13 +1030,9 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
         xPath_L := '//shipmentNumber[text()=''' + TempSalLine_GTT."Request - Shipment Number" + ''']/following::Labelurl[1]';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
-            TempSalLine_GTT."Label Url" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 250);
+            TempSalLine_GTT."Label Url" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 250);
             TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."UPS Label File Type");
             //  SalMgt_LC.DownloadFile(TempSalLine_GTT."Label Url",TempSalLine_GTT."Label Path");
-            if TempSalHeader_GTT."Print Label" then
-                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
-                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                    SalSetup_PT."UPS Label File Type", SalSetup_PT."Interface Type"::UPS, false);
         end else
             Message(NodeNotFoundErr, 'Labelurl');
         TempSalLine_GTT.Modify();
@@ -1106,42 +1067,42 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
                     xPath_L := 'ActivityLocation/Address/City';
                     if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                        TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                        TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
 
                     xPath_L := 'ActivityLocation/Address/CountryCode';
                     if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                        TempSalTracking_GTT."Tracking Country" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 30);
+                        TempSalTracking_GTT."Tracking Country" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 30);
 
                     xPath_L := 'Status/Type';     // I=In Transit; D=Delivered; X=Exception; P=Pickup; M=Manifest Pickup
                     if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                        TempSalTracking_GTT."Event Code" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 20);
+                        TempSalTracking_GTT."Event Code" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 20);
 
                     xPath_L := 'Status/Description';
                     if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                        TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 250);
+                        TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 250);
 
                     xPath_L := 'Date';
                     if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
                         if not Evaluate(TempSalTracking_GTT."Tracking Date",
-                                        CopyStr(XmlNode2_L.AsXmlText().Value(), 7, 2) + '.' +
-                                        CopyStr(XmlNode2_L.AsXmlText().Value(), 5, 2) + '.' +
-                                        CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 4)) then
+                                        CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 7, 2) + '.' +
+                                        CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 5, 2) + '.' +
+                                        CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 4)) then
                             TempSalTracking_GTT."Tracking Date" := 0D;
 
                     xPath_L := 'Time';
                     if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
                         if not Evaluate(TempSalTracking_GTT."Tracking Time",
-                                        CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 2) + ':' +
-                                        CopyStr(XmlNode2_L.AsXmlText().Value(), 3, 2)) then
+                                        CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 2) + ':' +
+                                        CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 3, 2)) then
                             TempSalTracking_GTT."Tracking Time" := 0T;
 
                     xPath_L := 'ActivityLocation/SignedForByName';
                     if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                        TempSalTracking_GTT."Tracking Recipient" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 50);
+                        TempSalTracking_GTT."Tracking Recipient" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 50);
 
                     xPath_L := 'ActivityLocation/Description';
                     if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                        TempSalTracking_GTT."Tracking Recipient Descr." := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                        TempSalTracking_GTT."Tracking Recipient Descr." := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
 
                     TempSalTracking_GTT.Insert();
 
@@ -1164,11 +1125,11 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
                             xPath_L := 'ActivityLocation/City';
                             if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                                TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                                TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
 
                             xPath_L := 'ActivityLocation/CountryCode';
                             if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                                TempSalTracking_GTT."Tracking Country" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 30);
+                                TempSalTracking_GTT."Tracking Country" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 30);
 
                             //xPath_L := 'Status/Type';     // I=In Transit; D=Delivered; X=Exception; P=Pickup; M=Manifest Pickup
                             //IF SalMgt_LC.FindNode(Node_L,xPath_L,DetailNode_L) THEN
@@ -1176,21 +1137,21 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
                             xPath_L := 'Description';
                             if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                                TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 250);
+                                TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 250);
 
                             xPath_L := 'Date';
                             if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
                                 if not Evaluate(TempSalTracking_GTT."Tracking Date",
-                                                CopyStr(XmlNode2_L.AsXmlText().Value(), 7, 2) + '.' +
-                                                CopyStr(XmlNode2_L.AsXmlText().Value(), 5, 2) + '.' +
-                                                CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 4)) then
+                                                CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 7, 2) + '.' +
+                                                CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 5, 2) + '.' +
+                                                CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 4)) then
                                     TempSalTracking_GTT."Tracking Date" := 0D;
 
                             xPath_L := 'Time';
                             if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
                                 if not Evaluate(TempSalTracking_GTT."Tracking Time",
-                                                CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 2) + ':' +
-                                                CopyStr(XmlNode2_L.AsXmlText().Value(), 3, 2)) then
+                                                CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 2) + ':' +
+                                                CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 3, 2)) then
                                     TempSalTracking_GTT."Tracking Time" := 0T;
 
                             //TempSalTracking_GTT."Tracking Recipient" := DetailNode_L.InnerText;
@@ -1213,11 +1174,11 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
                                 xPath_L := 'ActivityLocation/City';
                                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
 
                                 xPath_L := 'ActivityLocation/CountryCode';
                                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                                    TempSalTracking_GTT."Tracking Country" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 30);
+                                    TempSalTracking_GTT."Tracking Country" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 30);
 
                                 //xPath_L := 'Status/Type';     // I=In Transit; D=Delivered; X=Exception; P=Pickup; M=Manifest Pickup
                                 //IF SalMgt_LC.FindNode(Node_L,xPath_L,DetailNode_L) THEN
@@ -1225,21 +1186,21 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
                                 xPath_L := 'Description';
                                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 250);
+                                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 250);
 
                                 xPath_L := 'Date';
                                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
                                     if not Evaluate(TempSalTracking_GTT."Tracking Date",
-                                                    CopyStr(XmlNode2_L.AsXmlText().Value(), 7, 2) + '.' +
-                                                    CopyStr(XmlNode2_L.AsXmlText().Value(), 5, 2) + '.' +
-                                                    CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 4)) then
+                                                    CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 7, 2) + '.' +
+                                                    CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 5, 2) + '.' +
+                                                    CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 4)) then
                                         TempSalTracking_GTT."Tracking Date" := 0D;
 
                                 xPath_L := 'Time';
                                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
                                     if not Evaluate(TempSalTracking_GTT."Tracking Time",
-                                                    CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 2) + ':' +
-                                                    CopyStr(XmlNode2_L.AsXmlText().Value(), 3, 2)) then
+                                                    CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 2) + ':' +
+                                                    CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 3, 2)) then
                                         TempSalTracking_GTT."Tracking Time" := 0T;
 
                                 //TempSalTracking_GTT."Tracking Recipient" := DetailNode_L.InnerText;
@@ -1553,13 +1514,6 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
     local procedure GetFileExt(): Text
     begin
         exit('xml');
-        /*
-        CASE "UPS File Extension" OF
-         "UPS File Extension"::XML : exit('xml');
-         "UPS File Extension"::TXT : exit('txt');
-        end;
-        */
-
     end;
 
     local procedure GetDate(Date_P: Date): Text

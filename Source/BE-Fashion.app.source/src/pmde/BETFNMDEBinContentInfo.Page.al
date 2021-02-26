@@ -17,22 +17,23 @@ page 5407722 "BET FN MDE Bin Content Info"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current Item No.';
                 }
-                field("Colour+ ' ' +""Colour Description"""; "BET FN Colour" + ' ' + "BET FN Colour Description")
+                field(CurrentColourDescription; Rec."BET FN Colour" + ' ' + Rec."BET FN Colour Description")
                 {
                     ApplicationArea = All;
+                    Caption = 'Current Colour Description';
                     ToolTip = 'Specifies the current colour description.';
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current size run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current size.';
@@ -67,7 +68,7 @@ page 5407722 "BET FN MDE Bin Content Info"
 
     trigger OnAfterGetRecord()
     begin
-        CalcValues;
+        CalcValues();
     end;
 
     trigger OnOpenPage()
@@ -86,29 +87,29 @@ page 5407722 "BET FN MDE Bin Content Info"
         CalcWHSKeydataMgt_LC: Codeunit "BET FN Calc Whse Keydata Mgt";
     begin
         // Fashion WHS...
-        PhysicalInventory_G := CalcWHSKeydataMgt_LC.CalcPhysicalInventory("Item No.",
-                                                                          "Variant Code",
-                                                                          "Location Code",
-                                                                          "Zone Code",
-                                                                          "Bin Code",
+        PhysicalInventory_G := CalcWHSKeydataMgt_LC.CalcPhysicalInventory(Rec."Item No.",
+                                                                          Rec."Variant Code",
+                                                                          Rec."Location Code",
+                                                                          Rec."Zone Code",
+                                                                          Rec."Bin Code",
                                                                           false);
         // ...Fashion WHS
     end;
 
     procedure SetFilterItemVariant(ItemNo_P: Code[20]; Variant_P: Code[10])
     begin
-        SetRange("Item No.", ItemNo_P);
-        SetRange("Variant Code", Variant_P);
+        Rec.SetRange("Item No.", ItemNo_P);
+        Rec.SetRange("Variant Code", Variant_P);
     end;
 
     procedure SetFilterLocation(LocationCode_P: Code[10])
     begin
-        SetRange("Location Code", LocationCode_P);
+        Rec.SetRange("Location Code", LocationCode_P);
     end;
 
     procedure SetFilterBin(BinCode_P: Code[20])
     begin
-        SetRange("Bin Code", BinCode_P);
+        Rec.SetRange("Bin Code", BinCode_P);
     end;
 }
 

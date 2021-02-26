@@ -1144,7 +1144,7 @@ codeunit 92009 "BET FN Intercompany"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt FN";
+        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         // beterna SKe 20.06.2019
@@ -1168,7 +1168,7 @@ codeunit 92009 "BET FN Intercompany"
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
         WarehouseShipmentLine.AutofillQtyToHandle(WarehouseShipmentLine);
 
-        WhsePostShipmentFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostShipmentFN.BETFNSetCreateInvoice(CreateInvoice_P);
         WhsePostShipmentFN.RUN(WarehouseShipmentLine); // FN Buchungsfunktion
     end;
 

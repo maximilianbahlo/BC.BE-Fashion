@@ -4,7 +4,6 @@
 /// </summary>
 page 5232722 "BET FN Fashion Doc Src Tabs"
 {
-
     ApplicationArea = All;
     Caption = 'Fashion Document Source Tables';
     PageType = List;
@@ -17,7 +16,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
         {
             repeater(Group)
             {
-                field("Source Table No."; "Source Table No.")
+                field("Source Table No."; Rec."Source Table No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the table id where fashion documents should be attached.';
@@ -27,29 +26,29 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                         CurrPage.Update();
                     end;
                 }
-                field("Source Table Name"; "Source Table Name")
+                field("Source Table Name"; Rec."Source Table Name")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the name of the source table.';
                     Caption = 'Table Name';
                     Editable = false;
                 }
-                field("Show Colour Code"; "Show Colour Code")
+                field("Show Colour Code"; Rec."Show Colour Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies if the colour code is visible in the fashion document list.';
                 }
-                field("Show Output Sequence"; "Show Output Sequence")
+                field("Show Output Sequence"; Rec."Show Output Sequence")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies if the output sequence is visible in the fashion document list.';
                 }
-                field("Use Media on Source Table"; "Use Media on Source Table")
+                field("Use Media on Source Table"; Rec."Use Media on Source Table")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies if the default image will also be stored on the media field of the item an colours assigned table.';
                 }
-                field("No. of Assigned Att. Types"; "No. of Assigned Att. Types")
+                field("No. of Assigned Att. Types"; Rec."No. of Assigned Att. Types")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the number of assigned attachment types.';
@@ -89,12 +88,12 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                     FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
                     FashionDocTypesAssigned_LP: Page "BET FN Fashion Doc Typ Assgd";
                 begin
-                    if "Source Table No." = 0 then
+                    if Rec."Source Table No." = 0 then
                         exit;
 
                     FashionDocTypesAssigned_LT.Reset();
                     FashionDocTypesAssigned_LT.FilterGroup(2);
-                    FashionDocTypesAssigned_LT.SetRange("Source Table", "Source Table No.");
+                    FashionDocTypesAssigned_LT.SetRange("Source Table", Rec."Source Table No.");
                     FashionDocTypesAssigned_LT.FilterGroup(0);
                     FashionDocTypesAssigned_LP.SetTableView(FashionDocTypesAssigned_LT);
                     FashionDocTypesAssigned_LP.RunModal();
@@ -107,6 +106,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 Caption = 'All Tables';
+                ToolTip = 'Specifies all tables.';
                 RunObject = Page "All Objects";
                 RunPageLink = "Object Type" = CONST(Table);
                 Image = Table;
@@ -118,6 +118,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 Caption = 'All Tables';
+                ToolTip = 'Specifies all tables.';
                 RunObject = Page "Customer List";
                 Image = Table;
             }

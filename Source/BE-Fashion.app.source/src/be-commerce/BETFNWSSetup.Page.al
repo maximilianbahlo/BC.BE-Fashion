@@ -20,27 +20,27 @@ page 5407607 "BET FN WS Setup"
         {
             group(Allgemein)
             {
-                field("Default Webshop Channel"; "Default Webshop Channel")
+                field("Default Webshop Channel"; Rec."Default Webshop Channel")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default webshop channel.';
                 }
-                field("Location Group Webshop"; "Location Group Webshop")
+                field("Location Group Webshop"; Rec."Location Group Webshop")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the location group for the webshop.';
                 }
-                field("Default Webshop Language 1"; "Default Webshop Language 1")
+                field("Default Webshop Language 1"; Rec."Default Webshop Language 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default webshop language 1.';
                 }
-                field("Default Webshop Language 2"; "Default Webshop Language 2")
+                field("Default Webshop Language 2"; Rec."Default Webshop Language 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default webshop language 2.';
                 }
-                field("Level Item Webshop Release"; "Level Item Webshop Release")
+                field("Level Item Webshop Release"; Rec."Level Item Webshop Release")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the level at which items are released for the web shop.';
@@ -49,17 +49,17 @@ page 5407607 "BET FN WS Setup"
             group("Webshop Documents")
             {
                 Caption = 'Webshop Documents';
-                field("Order Type Webshop"; "Order Type Webshop")
+                field("Order Type Webshop"; Rec."Order Type Webshop")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the order type for sales documents.';
                 }
-                field("Webshop Document Nos."; "Webshop Document Nos.")
+                field("Webshop Document Nos."; Rec."Webshop Document Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the webshop document number-series.';
                 }
-                field("Extended Webshop Order Check"; "Extended Webshop Order Check")
+                field("Extended Webshop Order Check"; Rec."Extended Webshop Order Check")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if an extended webshop order check is executed.';
@@ -68,7 +68,7 @@ page 5407607 "BET FN WS Setup"
             group("Webshop Contacts")
             {
                 Caption = 'Webshop Contacts';
-                field("Webshop Contact Nos."; "Webshop Contact Nos.")
+                field("Webshop Contact Nos."; Rec."Webshop Contact Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the webshop contact number-series.';
@@ -96,8 +96,8 @@ page 5407607 "BET FN WS Setup"
 
     trigger OnOpenPage()
     begin
-        if not Get() then
-            Insert();
+        if not Rec.Get() then
+            Rec.Insert();
     end;
 }
 

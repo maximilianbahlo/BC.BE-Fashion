@@ -26,43 +26,43 @@ page 5079201 "BET FN Fashion Documents Pics"
         {
             repeater(Control1140000)
             {
-                field("Attachment Type"; "Attachment Type")
+                field("Attachment Type"; Rec."Attachment Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Attachment Type.';
                 }
-                field("Attachment Type Description"; "Attachment Type Description")
+                field("Attachment Type Description"; Rec."Attachment Type Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Attachment Type Description.';
                     Visible = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                     Visible = ShowColour_G;
                 }
-                field("Storage Type"; "Storage Type")
+                field("Storage Type"; Rec."Storage Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Storage Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Storage Pointer"; "Storage Pointer")
+                field("Storage Pointer"; Rec."Storage Pointer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Storage Pointer.';
                     Editable = false;
                     Visible = true;
                 }
-                field("Original File Name"; "Original File Name")
+                field("Original File Name"; Rec."Original File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Original File Name.';
@@ -135,18 +135,18 @@ page 5079201 "BET FN Fashion Documents Pics"
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LRR: RecordRef;
                 begin
-                    if "Source Table" = 0 then
+                    if Rec."Source Table" = 0 then
                         exit;
 
-                    case "Source Table" of
+                    case Rec."Source Table" of
                         Database::Item:
                             begin
-                                Item_LT.get("Source Field 1");
+                                Item_LT.Get(Rec."Source Field 1");
                                 RecRef_LRR.GetTable(Item_LT);
                             end;
                         Database::"BET FN Colours Assigned":
                             begin
-                                if not ColoursAssigned_LT.get("Source Field 1", "Source Field 2") then
+                                if not ColoursAssigned_LT.Get(Rec."Source Field 1", Rec."Source Field 2") then
                                     exit;
                                 RecRef_LRR.GetTable(ColoursAssigned_LT);
                             end;
@@ -179,7 +179,7 @@ page 5079201 "BET FN Fashion Documents Pics"
 
     trigger OnAfterGetCurrRecord()
     begin
-        IsExternal_G := "Storage Type" = "Storage Type"::External;
+        IsExternal_G := Rec."Storage Type" = Rec."Storage Type"::External;
     end;
 
     trigger OnInit()
@@ -201,16 +201,16 @@ page 5079201 "BET FN Fashion Documents Pics"
         if TableCaption_G <> '' then
             Caption_G := TableCaption_G + ': ';
 
-        if "Source Field 1" <> '' then
+        if Rec."Source Field 1" <> '' then
             Caption_G := Caption_G + SourceArray_G[1] [2] + ': ' + SourceArray_G[1] [3] + ', ';
 
-        if "Source Field 2" <> '' then
+        if Rec."Source Field 2" <> '' then
             Caption_G := Caption_G + SourceArray_G[2] [2] + ': ' + SourceArray_G[2] [3] + ', ';
 
-        if "Source Field 3" <> '' then
+        if Rec."Source Field 3" <> '' then
             Caption_G := Caption_G + SourceArray_G[3] [2] + ': ' + SourceArray_G[3] [3] + ', ';
 
-        if "Source Field 4" <> '' then
+        if Rec."Source Field 4" <> '' then
             Caption_G := Caption_G + SourceArray_G[4] [2] + ': ' + SourceArray_G[4] [3];
 
         Caption_G := DelChr(Caption_G, '>', ', ');

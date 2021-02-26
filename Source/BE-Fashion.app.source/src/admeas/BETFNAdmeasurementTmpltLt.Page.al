@@ -21,22 +21,22 @@ page 5138701 "BET FN Admeasurement Tmplt Lt"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Template Name"; "Template Name")
+                field("Template Name"; Rec."Template Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Template Name.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Gradin Size Run"; "Gradin Size Run")
+                field("Gradin Size Run"; Rec."Gradin Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size Run.';
                 }
-                field("Gradin Reference Size"; "Gradin Reference Size")
+                field("Gradin Reference Size"; Rec."Gradin Reference Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Reference Size.';

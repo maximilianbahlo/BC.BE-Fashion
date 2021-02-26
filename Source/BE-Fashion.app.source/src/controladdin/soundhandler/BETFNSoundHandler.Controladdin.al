@@ -1,5 +1,6 @@
 /// <summary>
 /// Defines a control add-in to play back predefined sounds.
+/// 
 /// Modules: [controladdin]
 /// </summary>
 controladdin "BET FN SoundHandler"

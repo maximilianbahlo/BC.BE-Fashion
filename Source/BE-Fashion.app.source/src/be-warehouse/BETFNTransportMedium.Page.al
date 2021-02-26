@@ -16,17 +16,17 @@ page 5079299 "BET FN Transport Medium"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("In Use in Whse. Act. Header"; "In Use in Whse. Act. Header")
+                field("In Use in Whse. Act. Header"; Rec."In Use in Whse. Act. Header")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Transport Medium is used in Warehouse Activity documents.';

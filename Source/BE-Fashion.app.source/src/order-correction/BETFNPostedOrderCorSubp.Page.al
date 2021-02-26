@@ -19,84 +19,84 @@ page 5232571 "BET FN Posted Order Cor Subp"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("New Shipment Date"; "New Shipment Date")
+                field("New Shipment Date"; Rec."New Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Shipment Date.';
                 }
-                field("Substitute Item No."; "Substitute Item No.")
+                field("Substitute Item No."; Rec."Substitute Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Item No.';
                 }
-                field("Substitute Variant Code"; "Substitute Variant Code")
+                field("Substitute Variant Code"; Rec."Substitute Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Variant Code.';
                     Visible = false;
                 }
-                field("Substitute Colour"; "Substitute Colour")
+                field("Substitute Colour"; Rec."Substitute Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Colour.';
                 }
-                field("Substitute Colour Description"; "Substitute Colour Description")
+                field("Substitute Colour Description"; Rec."Substitute Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Colour Description.';
                 }
-                field("Substitute Size Run"; "Substitute Size Run")
+                field("Substitute Size Run"; Rec."Substitute Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Size Run.';
                 }
-                field("Substitute Size"; "Substitute Size")
+                field("Substitute Size"; Rec."Substitute Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Size.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';

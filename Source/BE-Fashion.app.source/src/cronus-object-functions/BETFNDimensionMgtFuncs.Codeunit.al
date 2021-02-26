@@ -116,7 +116,7 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         // beterna SKe 12.02.2020
         // Create DIM from Location       
         PurchLine_PT.CreateDim(
-                  DimMgt_LC.TypeToTableID3(PurchLine_PT.Type), PurchLine_PT."No.",
+                  DimMgt_LC.TypeToTableID3(PurchLine_PT.Type.AsInteger()), PurchLine_PT."No.",
                   Database::Job, PurchLine_PT."Job No.",
                   Database::"Responsibility Center", PurchLine_PT."Responsibility Center",
                   Database::"Work Center", PurchLine_PT."Work Center No.");

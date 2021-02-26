@@ -18,44 +18,44 @@ page 5138708 "BET FN Model Property"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
-                field("Property Group"; "Property Group")
+                field("Property Group"; Rec."Property Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property Group.';
                     Visible = false;
                 }
-                field("Property Group Description"; "Property Group Description")
+                field("Property Group Description"; Rec."Property Group Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property Group Description.';
                     Visible = false;
                 }
-                field("Property Group Description 2"; "Property Group Description 2")
+                field("Property Group Description 2"; Rec."Property Group Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property Group Description 2.';
                     Visible = false;
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                     Style = Strong;
                     StyleExpr = TypeEmphasize;
                 }
-                field(Property; Property)
+                field(Property; Rec.Property)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property.';
@@ -67,26 +67,26 @@ page 5138708 "BET FN Model Property"
                         PropertyOnAfterValidate();
                     end;
                 }
-                field("Description Property"; "Description Property")
+                field("Description Property"; Rec."Description Property")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Property.';
                     Style = Strong;
                     StyleExpr = "Description PropertyEmphasize";
                 }
-                field("Property Class"; "Property Class")
+                field("Property Class"; Rec."Property Class")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Property Class.';
                     Style = Strong;
                     StyleExpr = "Property ClassEmphasize";
                 }
-                field("Colour Position"; "Colour Position")
+                field("Colour Position"; Rec."Colour Position")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Position.';
                 }
-                field(Value; Value)
+                field(Value; Rec.Value)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Value.';
@@ -98,7 +98,7 @@ page 5138708 "BET FN Model Property"
                         ValueOnAfterValidate();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -110,18 +110,18 @@ page 5138708 "BET FN Model Property"
                         CurrPage.Update();
                     end;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                 }
-                field("Controlling finished"; "Controlling finished")
+                field("Controlling finished"; Rec."Controlling finished")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Controlling is finished.';
                     Visible = false;
                 }
-                field("Finishing Date"; "Finishing Date")
+                field("Finishing Date"; Rec."Finishing Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Finishing Date.';
@@ -168,9 +168,9 @@ page 5138708 "BET FN Model Property"
                     begin
                         ModPropTempl_LT.Reset();
                         if Page.RunModal(Page::"BET FN Property Template", ModPropTempl_LT) = Action::LookupOK then begin
-                            if not Confirm(GettemplateForItemQst, false, ModPropTempl_LT.Code, GetFilter("Item No.")) then
+                            if not Confirm(GettemplateForItemQst, false, ModPropTempl_LT.Code, Rec.GetFilter("Item No.")) then
                                 exit;
-                            GetTemplate(ModPropTempl_LT);
+                            Rec.GetTemplate(ModPropTempl_LT);
                         end;
                     end;
                 }
@@ -189,7 +189,7 @@ page 5138708 "BET FN Model Property"
                     trigger OnAction()
                     begin
                         ModProp_GT.Reset();
-                        ModProp_GT.SetRange(ModProp_GT."Item No.", "Item No.");
+                        ModProp_GT.SetRange(ModProp_GT."Item No.", Rec."Item No.");
                         if ModProp_GT.Find('-') then
                             repeat
                                 if (ModProp_GT.Value = '') and (ModProp_GT.Description = '') and (ModProp_GT."Description 2" = '') then
@@ -221,14 +221,14 @@ page 5138708 "BET FN Model Property"
                     begin
                         Item_LT.Reset();
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
-                            if Item_LT."No." = "Item No." then
+                            if Item_LT."No." = Rec."Item No." then
                                 Error(CopyPropertiesNotAllowedErr);
                             Window_L.Open('Eigenschaftszeile     #1########## @2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\' +
                                          'Eigenschaftstextzeile #3########## @4@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
 
                             a := 0;
                             ModProp_LT.Reset();
-                            ModProp_LT.SetRange("Item No.", "Item No.");
+                            ModProp_LT.SetRange("Item No.", Rec."Item No.");
                             if ModProp_LT.Find('+') then
                                 NextLine_L := ModProp_LT."Line No." + 10000
                             else
@@ -245,7 +245,7 @@ page 5138708 "BET FN Model Property"
                                     a += 1;
                                     Window_L.Update(2, Round(a * 9999 / Count1, 1));
                                     ModProp_LT := ModProp2_LT;
-                                    ModProp_LT."Item No." := "Item No.";
+                                    ModProp_LT."Item No." := Rec."Item No.";
                                     ModProp_LT."Line No." := NextLine_L;
                                     NextLine_L += 10000;
                                     ModProp_LT.Insert();
@@ -286,7 +286,7 @@ page 5138708 "BET FN Model Property"
     local procedure PropertyOnAfterValidate()
     begin
         CurrPage.Update();
-        CalcFields("Description Property");
+        Rec.CalcFields("Description Property");
     end;
 
     local procedure ValueOnAfterValidate()
@@ -296,32 +296,32 @@ page 5138708 "BET FN Model Property"
 
     local procedure TypeOnFormat()
     begin
-        TypeEmphasize := Headline;
+        TypeEmphasize := Rec.Headline;
     end;
 
     local procedure PropertyOnFormat()
     begin
-        PropertyEmphasize := Headline;
+        PropertyEmphasize := Rec.Headline;
     end;
 
     local procedure DescriptionPropertyOnFormat()
     begin
-        "Description PropertyEmphasize" := Headline;
+        "Description PropertyEmphasize" := Rec.Headline;
     end;
 
     local procedure PropertyClassOnFormat()
     begin
-        "Property ClassEmphasize" := Headline;
+        "Property ClassEmphasize" := Rec.Headline;
     end;
 
     local procedure ValueOnFormat()
     begin
-        ValueEmphasize := Headline;
+        ValueEmphasize := Rec.Headline;
     end;
 
     local procedure DescriptionOnFormat()
     begin
-        DescriptionEmphasize := Headline;
+        DescriptionEmphasize := Rec.Headline;
     end;
 }
 

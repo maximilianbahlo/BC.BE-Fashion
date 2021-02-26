@@ -22,52 +22,52 @@ page 5407750 "BET FN EDI Partner List"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("No. of Vendors Assigned"; "No. of Vendors Assigned")
+                field("No. of Vendors Assigned"; Rec."No. of Vendors Assigned")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Vendors Assigned.';
                 }
-                field("No. of Customer Assigned"; "No. of Customer Assigned")
+                field("No. of Customer Assigned"; Rec."No. of Customer Assigned")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Customer Assigned.';
                 }
-                field("Process Type IN PRICAT"; "Process Type IN PRICAT")
+                field("Process Type IN PRICAT"; Rec."Process Type IN PRICAT")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the IN PRICAT Process Type.';
                 }
-                field("Process Type IN ORDRSP"; "Process Type IN ORDRSP")
+                field("Process Type IN ORDRSP"; Rec."Process Type IN ORDRSP")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the IN ORDRSP Process Type.';
                 }
-                field("Process Type IN DESADV"; "Process Type IN DESADV")
+                field("Process Type IN DESADV"; Rec."Process Type IN DESADV")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the IN DESADV Process Type.';
                 }
-                field("Process Type IN INVOIC"; "Process Type IN INVOIC")
+                field("Process Type IN INVOIC"; Rec."Process Type IN INVOIC")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the IN INVOIC Process Type.';
                 }
-                field("Message Sender Type"; "Message Sender Type")
+                field("Message Sender Type"; Rec."Message Sender Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Sender Type.';
                 }
-                field("Message Sender"; "Message Sender")
+                field("Message Sender"; Rec."Message Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Sender.';

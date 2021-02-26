@@ -20,196 +20,196 @@ page 5079233 "BET FN Order Correction Buffer"
         {
             repeater(Group)
             {
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                 }
-                field("Document Table No."; "Document Table No.")
+                field("Document Table No."; Rec."Document Table No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Table No.';
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                     Visible = false;
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Customer Name"; "Customer Name")
+                field("Customer Name"; Rec."Customer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Name.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Source No. Address"; "Source No. Address")
+                field("Source No. Address"; Rec."Source No. Address")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. Address.';
                     Visible = SourceNoAddressVISIBLE_G;
                 }
-                field("Source No. Address 2"; "Source No. Address 2")
+                field("Source No. Address 2"; Rec."Source No. Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. Address 2.';
                     Visible = SourceNoAddressVISIBLE_G;
                 }
-                field("Source No. Address 3"; "Source No. Address 3")
+                field("Source No. Address 3"; Rec."Source No. Address 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. Address 3.';
                     Visible = SourceNoAddressVISIBLE_G;
                 }
-                field("Source No. Address 4"; "Source No. Address 4")
+                field("Source No. Address 4"; Rec."Source No. Address 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. Address 4.';
                     Visible = SourceNoAddressVISIBLE_G;
                 }
-                field("Source No. Address 5"; "Source No. Address 5")
+                field("Source No. Address 5"; Rec."Source No. Address 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. Address 5.';
                     Visible = SourceNoAddressVISIBLE_G;
                 }
-                field("Source No. Address 6"; "Source No. Address 6")
+                field("Source No. Address 6"; Rec."Source No. Address 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. Address 6.';
                     Visible = SourceNoAddressVISIBLE_G;
                 }
-                field("Source No. Address 7"; "Source No. Address 7")
+                field("Source No. Address 7"; Rec."Source No. Address 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. Address 7.';
                     Visible = SourceNoAddressVISIBLE_G;
                 }
-                field("Source No. Address 8"; "Source No. Address 8")
+                field("Source No. Address 8"; Rec."Source No. Address 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No. Address 8.';
                     Visible = SourceNoAddressVISIBLE_G;
                 }
-                field("Substitute Colour Description"; "Substitute Colour Description")
+                field("Substitute Colour Description"; Rec."Substitute Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Colour Description.';
                 }
-                field("New Shipment Date"; "New Shipment Date")
+                field("New Shipment Date"; Rec."New Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Shipment Date.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Affected Quantity"; "Affected Quantity")
+                field("Affected Quantity"; Rec."Affected Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Affected Quantity.';
                 }
-                field("Substitute Item No."; "Substitute Item No.")
+                field("Substitute Item No."; Rec."Substitute Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Item No.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Substitute Variant Code"; "Substitute Variant Code")
+                field("Substitute Variant Code"; Rec."Substitute Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Variant Code.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Substitute Colour"; "Substitute Colour")
+                field("Substitute Colour"; Rec."Substitute Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Colour.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Substitute Size Run"; "Substitute Size Run")
+                field("Substitute Size Run"; Rec."Substitute Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Size Run.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Substitute Size"; "Substitute Size")
+                field("Substitute Size"; Rec."Substitute Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Size.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Substitute Description"; "Substitute Description")
+                field("Substitute Description"; Rec."Substitute Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Description.';
                     Visible = ItemsInfoFieldsVISIBLE_G;
                 }
-                field("Substitute Description 2"; "Substitute Description 2")
+                field("Substitute Description 2"; Rec."Substitute Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Description 2.';
@@ -262,8 +262,8 @@ page 5079233 "BET FN Order Correction Buffer"
     [Scope('OnPrem')]
     procedure ShowFields()
     begin
-        SourceNoAddressVISIBLE_G := "Line Type" = "Line Type"::"Source No.";
-        ItemsInfoFieldsVISIBLE_G := "Line Type" = "Line Type"::"Source No - Item Variant";
+        SourceNoAddressVISIBLE_G := Rec."Line Type" = Rec."Line Type"::"Source No.";
+        ItemsInfoFieldsVISIBLE_G := Rec."Line Type" = Rec."Line Type"::"Source No - Item Variant";
     end;
 }
 

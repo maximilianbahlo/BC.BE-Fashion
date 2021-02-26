@@ -19,32 +19,32 @@ page 5079207 "BET FN Size Run Card"
             group(Options)
             {
                 Caption = 'Options';
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Short Description"; "Short Description")
+                field("Short Description"; Rec."Short Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Short Description.';
                 }
-                field("Size Run Group"; "Size Run Group")
+                field("Size Run Group"; Rec."Size Run Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run Group.';
                 }
-                field("Size Run Group Sequence"; "Size Run Group Sequence")
+                field("Size Run Group Sequence"; Rec."Size Run Group Sequence")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run Group Sequence.';
                 }
-                field("No. of Sizes"; "No. of Sizes")
+                field("No. of Sizes"; Rec."No. of Sizes")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Sizes.';

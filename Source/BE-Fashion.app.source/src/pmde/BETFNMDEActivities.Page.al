@@ -72,6 +72,7 @@ page 5407673 "BET FN MDE Activities"
                         Caption = 'Phys. Inventory';
                         RunObject = Page "BET FN MDE Phys Invt Activ";
                         ToolTip = 'Start an inventory for bin inventory or inventory order.';
+                        Image = TileViolet;
                     }
                     action("Warehouse Neg. Adjustment")
                     {
@@ -80,6 +81,7 @@ page 5407673 "BET FN MDE Activities"
                         RunObject = Page "BET FN MDE Warehouse Cor";
                         RunPageMode = View;
                         ToolTip = 'Record a postive or a negative Warehouse adjustment. ';
+                        Image = TileBlue;
                     }
                     action(Information)
                     {

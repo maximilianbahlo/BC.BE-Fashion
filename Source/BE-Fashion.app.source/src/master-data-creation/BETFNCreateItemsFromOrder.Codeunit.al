@@ -29,8 +29,8 @@ codeunit 5079300 "BET FN Create Items From Order"
         OrderLine_LT: Record "Purchase Line";
     begin
         OrderLine_LT.Reset();
-        OrderLine_LT.SetRange("Document Type", "Document Type");
-        OrderLine_LT.SetRange("Document No.", "No.");
+        OrderLine_LT.SetRange("Document Type", Rec."Document Type");
+        OrderLine_LT.SetRange("Document No.", Rec."No.");
         OrderLine_LT.SetRange(Type, OrderLine_LT.Type::Item);
         if OrderLine_LT.Find('-') then
             repeat

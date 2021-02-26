@@ -18,13 +18,13 @@ page 5079218 "BET FN Bundle Line"
             group(General)
             {
                 Caption = 'General';
-                field("Quantity per Lot"; "Quantity per Lot")
+                field("Quantity per Lot"; Rec."Quantity per Lot")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity per Lot.';
                     Editable = false;
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
@@ -34,19 +34,19 @@ page 5079218 "BET FN Bundle Line"
             repeater(Control1119402000)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Editable = "Item No.Editable";
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
@@ -56,7 +56,7 @@ page 5079218 "BET FN Bundle Line"
                         ColourOnAfterValidate();
                     end;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
@@ -66,18 +66,18 @@ page 5079218 "BET FN Bundle Line"
                         SizeRunOnAfterValidate();
                     end;
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';
                 }
-                field("Qty. per Lot Colour"; "Qty. per Lot Colour")
+                field("Qty. per Lot Colour"; Rec."Qty. per Lot Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity per Lot Colour.';
                     BlankZero = true;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -91,7 +91,7 @@ page 5079218 "BET FN Bundle Line"
                         Field1OnAfterValidate();
                     end;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -105,7 +105,7 @@ page 5079218 "BET FN Bundle Line"
                         Field2OnAfterValidate();
                     end;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -119,7 +119,7 @@ page 5079218 "BET FN Bundle Line"
                         Field3OnAfterValidate();
                     end;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -133,7 +133,7 @@ page 5079218 "BET FN Bundle Line"
                         Field4OnAfterValidate();
                     end;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -147,7 +147,7 @@ page 5079218 "BET FN Bundle Line"
                         Field5OnAfterValidate();
                     end;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -161,7 +161,7 @@ page 5079218 "BET FN Bundle Line"
                         Field6OnAfterValidate();
                     end;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -175,7 +175,7 @@ page 5079218 "BET FN Bundle Line"
                         Field7OnAfterValidate();
                     end;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -189,7 +189,7 @@ page 5079218 "BET FN Bundle Line"
                         Field8OnAfterValidate();
                     end;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -203,7 +203,7 @@ page 5079218 "BET FN Bundle Line"
                         Field9OnAfterValidate();
                     end;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -217,7 +217,7 @@ page 5079218 "BET FN Bundle Line"
                         Field10OnAfterValidate();
                     end;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -225,7 +225,7 @@ page 5079218 "BET FN Bundle Line"
                     Style = Strong;
                     StyleExpr = "Field 11Emphasize";
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -233,7 +233,7 @@ page 5079218 "BET FN Bundle Line"
                     Style = Strong;
                     StyleExpr = "Field 12Emphasize";
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -241,7 +241,7 @@ page 5079218 "BET FN Bundle Line"
                     Style = Strong;
                     StyleExpr = "Field 13Emphasize";
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -254,7 +254,7 @@ page 5079218 "BET FN Bundle Line"
                         Field14OnAfterValidate();
                     end;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -267,7 +267,7 @@ page 5079218 "BET FN Bundle Line"
                         Field15OnAfterValidate();
                     end;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -281,7 +281,7 @@ page 5079218 "BET FN Bundle Line"
                         Field16OnAfterValidate();
                     end;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -295,7 +295,7 @@ page 5079218 "BET FN Bundle Line"
                         Field17OnAfterValidate();
                     end;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -309,7 +309,7 @@ page 5079218 "BET FN Bundle Line"
                         Field18OnAfterValidate();
                     end;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -323,7 +323,7 @@ page 5079218 "BET FN Bundle Line"
                         Field19OnAfterValidate();
                     end;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -374,8 +374,8 @@ page 5079218 "BET FN Bundle Line"
 
                     trigger OnAction()
                     begin
-                        TestField(Status, Status::Open);
-                        CreateBOM(Rec);
+                        Rec.TestField(Status, Rec.Status::Open);
+                        Rec.CreateBOM(Rec);
                     end;
                 }
                 separator(Action1119402060)
@@ -392,7 +392,7 @@ page 5079218 "BET FN Bundle Line"
 
                     trigger OnAction()
                     begin
-                        DeleteBOM(Rec);
+                        Rec.DeleteBOM(Rec);
                     end;
                 }
             }
@@ -401,8 +401,8 @@ page 5079218 "BET FN Bundle Line"
 
     trigger OnAfterGetRecord()
     begin
-        CalcFields("Quantity per Lot");
-        CurrPage.Editable(Status = Status::Open);
+        Rec.CalcFields("Quantity per Lot");
+        CurrPage.Editable(Rec.Status = Rec.Status::Open);
 
         //if IsServiceTier then
         //    SetFieldsEditable();
@@ -566,43 +566,43 @@ page 5079218 "BET FN Bundle Line"
 
     local procedure SetFieldsEditable()
     begin
-        if CheckVariantExists(Rec, FieldNo("Field 1")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 1")) then
             "Field 1Editable" := true
         else
             "Field 1Editable" := false;
-        if CheckVariantExists(Rec, FieldNo("Field 2")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 2")) then
             "Field 2Editable" := true
         else
             "Field 2Editable" := false;
-        if CheckVariantExists(Rec, FieldNo("Field 3")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 3")) then
             "Field 3Editable" := true
         else
             "Field 3Editable" := false;
-        if CheckVariantExists(Rec, FieldNo("Field 4")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 4")) then
             "Field 4Editable" := true
         else
             "Field 4Editable" := false;
-        if CheckVariantExists(Rec, FieldNo("Field 5")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 5")) then
             "Field 5Editable" := true
         else
             "Field 5Editable" := false;
-        if CheckVariantExists(Rec, FieldNo("Field 6")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 6")) then
             "Field 6Editable" := true
         else
             "Field 6Editable" := false;
-        if CheckVariantExists(Rec, FieldNo("Field 7")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 7")) then
             "Field 7Editable" := true
         else
             "Field 7Editable" := false;
-        if CheckVariantExists(Rec, FieldNo("Field 8")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 8")) then
             "Field 8Editable" := true
         else
             "Field 8Editable" := false;
-        if CheckVariantExists(Rec, FieldNo("Field 9")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 9")) then
             "Field 9Editable" := true
         else
             "Field 9Editable" := false;
-        if CheckVariantExists(Rec, FieldNo("Field 10")) then
+        if CheckVariantExists(Rec, Rec.FieldNo("Field 10")) then
             "Field 10Editable" := true
         else
             "Field 10Editable" := false;
@@ -705,126 +705,126 @@ page 5079218 "BET FN Bundle Line"
 
     local procedure ItemNoOnBeforeInput()
     begin
-        "Item No.Editable" := "Line Type" = "Line Type"::Colour;
+        "Item No.Editable" := Rec."Line Type" = Rec."Line Type"::Colour;
     end;
 
     local procedure Field1OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 1Emphasize" := true;
     end;
 
     local procedure Field2OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 2Emphasize" := true;
     end;
 
     local procedure Field3OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 3Emphasize" := true;
     end;
 
     local procedure Field4OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 4Emphasize" := true;
     end;
 
     local procedure Field5OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 5Emphasize" := true;
     end;
 
     local procedure Field6OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 6Emphasize" := true;
     end;
 
     local procedure Field7OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 7Emphasize" := true;
     end;
 
     local procedure Field8OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 8Emphasize" := true;
     end;
 
     local procedure Field9OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 9Emphasize" := true;
     end;
 
     local procedure Field10OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 10Emphasize" := true;
     end;
 
     local procedure Field11OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 11Emphasize" := true;
     end;
 
     local procedure Field12OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 12Emphasize" := true;
     end;
 
     local procedure Field13OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 13Emphasize" := true;
     end;
 
     local procedure Field14OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 14Emphasize" := true;
     end;
 
     local procedure Field15OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 15Emphasize" := true;
     end;
 
     local procedure Field16OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 16Emphasize" := true;
     end;
 
     local procedure Field17OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 17Emphasize" := true;
     end;
 
     local procedure Field18OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 18Emphasize" := true;
     end;
 
     local procedure Field19OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 19Emphasize" := true;
     end;
 
     local procedure Field20OnFormat()
     begin
-        if "Line Type" = "Line Type"::Size then
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 20Emphasize" := true;
     end;
 }

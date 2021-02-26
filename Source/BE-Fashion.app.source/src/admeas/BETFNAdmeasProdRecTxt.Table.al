@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5407731 "BET FN Admeas Prod Rec Txt"
 {
     // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
@@ -89,6 +88,4 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
         end;
     end;
 }
-
-//#pragma implicitwith restore
 

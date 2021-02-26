@@ -23,184 +23,184 @@ page 5079435 "BET FN Distribution Entry List"
             repeater(Control5079234)
             {
                 ShowCaption = false;
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                     Visible = false;
                 }
-                field("Allocation Type"; "Allocation Type")
+                field("Allocation Type"; Rec."Allocation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation Type.';
                     Visible = false;
                 }
-                field("Distribution No."; "Distribution No.")
+                field("Distribution No."; Rec."Distribution No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Distribution No.';
                 }
-                field("Distribution Line Type"; "Distribution Line Type")
+                field("Distribution Line Type"; Rec."Distribution Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Distribution Line Type.';
                 }
-                field("Distribution Line No."; "Distribution Line No.")
+                field("Distribution Line No."; Rec."Distribution Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Distribution Line No.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Distribute from Location Code"; "Distribute from Location Code")
+                field("Distribute from Location Code"; Rec."Distribute from Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the location code from which will be distributed.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field(Ranking; Ranking)
+                field(Ranking; Rec.Ranking)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ranking.';
                     Visible = false;
                 }
-                field("Ranking %"; "Ranking %")
+                field("Ranking %"; Rec."Ranking %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ranking %.';
                     Visible = false;
                 }
-                field("Packing Units"; "Packing Units")
+                field("Packing Units"; Rec."Packing Units")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Packing Units.';
                     Visible = false;
                 }
-                field("Qty. (Distributed)"; "Qty. (Distributed)")
+                field("Qty. (Distributed)"; Rec."Qty. (Distributed)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity (Distributed).';
                     Visible = false;
                 }
-                field("Direct Shipment"; "Direct Shipment")
+                field("Direct Shipment"; Rec."Direct Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Direct Shipment is used.';
                 }
-                field("Purchase Order Created"; "Purchase Order Created")
+                field("Purchase Order Created"; Rec."Purchase Order Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a purchase order was created.';
                 }
-                field("Transfer Order Created"; "Transfer Order Created")
+                field("Transfer Order Created"; Rec."Transfer Order Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the a transfer order was created.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field(Stored; Stored)
+                field(Stored; Rec.Stored)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies "Stored".';
                     Visible = false;
                 }
-                field("Shop Class Code"; "Shop Class Code")
+                field("Shop Class Code"; Rec."Shop Class Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shop Class Code.';
                     Visible = false;
                 }
-                field(Category; Category)
+                field(Category; Rec.Category)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Category.';
                     Visible = false;
                 }
-                field("Initial Distribution"; "Initial Distribution")
+                field("Initial Distribution"; Rec."Initial Distribution")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the distribution was an initial distribution.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subtype.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Origin Order No."; "Origin Order No.")
+                field("Origin Order No."; Rec."Origin Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Origin Order No.';
                 }
-                field("Expected Receipt Date"; "Expected Receipt Date")
+                field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date.';
                     Visible = false;
                 }
-                field("Gross Sales Price (LCY)"; "Gross Sales Price (LCY)")
+                field("Gross Sales Price (LCY)"; Rec."Gross Sales Price (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Sales Price (LCY).';
                     Visible = false;
                 }
-                field("Unit Cost (LCY)"; "Unit Cost (LCY)")
+                field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost (LCY).';
                     Visible = false;
                 }
-                field("Registering Date"; "Registering Date")
+                field("Registering Date"; Rec."Registering Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Registering Date.';
                 }
-                field("Registering Time"; "Registering Time")
+                field("Registering Time"; Rec."Registering Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Registering Time.';

@@ -18,12 +18,12 @@ page 5407693 "BET FN MDE Warehouse Stats Dtl"
             repeater(Control5079208)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the item no..';
                 }
-                field(SKU; "BET FN Colour" + '  ' + "BET FN Colour Description" + '  ' + "BET FN Size Run" + '  ' + "BET FN Size")
+                field(SKU; Rec."BET FN Colour" + '  ' + Rec."BET FN Colour Description" + '  ' + Rec."BET FN Size Run" + '  ' + Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Caption = 'Colour';
@@ -31,25 +31,25 @@ page 5407693 "BET FN MDE Warehouse Stats Dtl"
                     StyleExpr = ColourAttention;
                     ToolTip = 'Specifies the SKU (Colour, Colour Description, Size Run, Size).';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the item variant.';
                     Visible = false;
                 }
-                field("Quantity in Package"; "BET FN Quantity In Package")
+                field("Quantity in Package"; Rec."BET FN Quantity In Package")
                 {
                     ApplicationArea = All;
                     Caption = 'Quantity in Package';
                     DecimalPlaces = 0 : 2;
                     ToolTip = 'Specifies the quantity in package.';
                 }
-                field("Qty. Outstanding"; "Qty. Outstanding")
+                field("Qty. Outstanding"; Rec."Qty. Outstanding")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the outstanding quantity for the warehouse shipment line.';
                 }
-                field("""Qty. Outstanding"" - ""Quantity in Package"""; "Qty. Outstanding" - "BET FN Quantity In Package")
+                field(QuantityToPack; Rec."Qty. Outstanding" - Rec."BET FN Quantity In Package")
                 {
                     ApplicationArea = All;
                     BlankZero = true;
@@ -67,14 +67,14 @@ page 5407693 "BET FN MDE Warehouse Stats Dtl"
 
     trigger OnAfterGetRecord()
     begin
-        SetColourAttention;
+        SetColourAttention();
 
-        CalcFields("BET FN Quantity In Package");
+        Rec.CalcFields("BET FN Quantity In Package");
     end;
 
     trigger OnOpenPage()
     begin
-        SetRange("No.", WarehouseShipmentHeader_GT."No.");
+        Rec.SetRange("No.", WarehouseShipmentHeader_GT."No.");
     end;
 
     var
@@ -91,7 +91,7 @@ page 5407693 "BET FN MDE Warehouse Stats Dtl"
     local procedure SetColourAttention()
     begin
         ColourAttention := false;
-        if "Qty. Outstanding" - "BET FN Quantity In Package" > 0 then
+        if Rec."Qty. Outstanding" - Rec."BET FN Quantity In Package" > 0 then
             ColourAttention := true;
     end;
 }

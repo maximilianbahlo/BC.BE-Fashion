@@ -20,22 +20,22 @@ page 5407775 "BET FN EDI Ptnr Prod Gr Convs"
             repeater(Control5079201)
             {
                 ShowCaption = false;
-                field("EDI Partner Code"; "EDI Partner Code")
+                field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Code.';
                 }
-                field("Allocation Type"; "Allocation Type")
+                field("Allocation Type"; Rec."Allocation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation Type.';
                 }
-                field("Allocation No."; "Allocation No.")
+                field("Allocation No."; Rec."Allocation No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation No.';
                 }
-                field("EDI Partner Product Group"; "EDI Partner Product Group")
+                field("EDI Partner Product Group"; Rec."EDI Partner Product Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Product Group.';

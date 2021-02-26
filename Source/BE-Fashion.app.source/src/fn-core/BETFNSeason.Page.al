@@ -21,37 +21,37 @@ page 5079230 "BET FN Season"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Season To Compare"; "Season To Compare")
+                field("Season To Compare"; Rec."Season To Compare")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season To Compare.';
                 }
-                field("Season Type"; "Season Type")
+                field("Season Type"; Rec."Season Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season Type.';
                 }
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("Reduction %"; "Reduction %")
+                field("Reduction %"; Rec."Reduction %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction %.';

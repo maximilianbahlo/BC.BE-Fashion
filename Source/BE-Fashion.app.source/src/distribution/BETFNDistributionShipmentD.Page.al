@@ -21,47 +21,47 @@ page 5079295 "BET FN Distribution Shipment D"
             {
                 Caption = 'General';
                 Editable = false;
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
                 }
-                field("Sell-to Customer Name"; "Sell-to Customer Name")
+                field("Sell-to Customer Name"; Rec."Sell-to Customer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer Name.';
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
@@ -70,32 +70,32 @@ page 5079295 "BET FN Distribution Shipment D"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Editable = false;
                 }
-                field("Orders created"; "Orders created")
+                field("Orders created"; Rec."Orders created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Orders created.';
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Item Allocation Type"; "Item Allocation Type")
+                field("Item Allocation Type"; Rec."Item Allocation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Allocation Type.';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -138,30 +138,30 @@ page 5079295 "BET FN Distribution Shipment D"
                     EnterFirstErr: Label 'Please enter a %1 in the line first.', Comment = '%1';
                 begin
                     // BEDAV DAN #790 12.12.16..
-                    if "Shipment Date" = 0D then
-                        Error(EnterFirstErr, FieldCaption("Shipment Date"));
+                    if Rec."Shipment Date" = 0D then
+                        Error(EnterFirstErr, Rec.FieldCaption("Shipment Date"));
                     //TESTFIELD("Shipment Date");
                     // ..BEDAV DAN #790 12.12.16
-                    case "Item Allocation Type" of
-                        "Item Allocation Type"::Size, "Item Allocation Type"::Lot:
+                    case Rec."Item Allocation Type" of
+                        Rec."Item Allocation Type"::Size, Rec."Item Allocation Type"::Lot:
                             begin
                                 // Initialisieren des Verteilers, wenn keine Zeilen vorhanden sind
                                 DistributionLine_LT.Reset();
-                                DistributionLine_LT.SetRange("Distribution No.", "No.");
+                                DistributionLine_LT.SetRange("Distribution No.", Rec."No.");
                                 if DistributionLine_LT.IsEmpty() then begin
-                                    case "Item Allocation Type" of
-                                        "Item Allocation Type"::Size:
-                                            CreateDistributionTypeSize(Rec);
-                                        "Item Allocation Type"::Lot:
-                                            CreateDistributionTypeLot(Rec);
+                                    case Rec."Item Allocation Type" of
+                                        Rec."Item Allocation Type"::Size:
+                                            Rec.CreateDistributionTypeSize(Rec);
+                                        Rec."Item Allocation Type"::Lot:
+                                            Rec.CreateDistributionTypeLot(Rec);
                                     end;
                                     Commit();
                                 end;
                                 // Anzeige des Verteilers
                                 DistribHead_LT.Reset();
-                                FilterGroup(2);
-                                DistribHead_LT.SetRange(DistribHead_LT."No.", "No.");
-                                FilterGroup(0);
+                                Rec.FilterGroup(2);
+                                DistribHead_LT.SetRange(DistribHead_LT."No.", Rec."No.");
+                                Rec.FilterGroup(0);
                                 Page.RunModal(Page::"BET FN Distribution Order", DistribHead_LT);
                             end;
                     // "Item Allocation Type"::Branch:
@@ -194,8 +194,8 @@ page 5079295 "BET FN Distribution Shipment D"
 
     trigger OnAfterGetRecord()
     begin
-        if "Item No." <> '' then
-            CalcFields("Sell-to Customer Name", "Item Description", "Colour Description");
+        if Rec."Item No." <> '' then
+            Rec.CalcFields("Sell-to Customer Name", "Item Description", "Colour Description");
     end;
 }
 

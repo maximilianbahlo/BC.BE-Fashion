@@ -18,12 +18,12 @@ page 5407601 "BET FN Http Request Commands"
         {
             repeater(Group)
             {
-                field(Request; Request)
+                field(Request; Rec.Request)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Request.';
                 }
-                field("Request Command"; "Request Command")
+                field("Request Command"; Rec."Request Command")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Request Command.';

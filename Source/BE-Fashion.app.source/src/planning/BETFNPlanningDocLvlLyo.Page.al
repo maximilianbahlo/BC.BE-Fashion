@@ -1,6 +1,7 @@
 /// <summary>
-/// [planning]
-/// Modules: 
+/// 
+/// 
+/// Modules: [planning]
 /// </summary>
 page 5138645 "BET FN Planning Doc Lvl Lyo"
 {
@@ -8,6 +9,7 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
     DataCaptionFields = "Planning Document No.", "Planning Document Level Index";
     PageType = Card;
     SourceTable = "BET FN Planning Document Level";
+    UsageCategory = None;
 
     layout
     {
@@ -28,7 +30,7 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                     begin
                         if GlobalLayout_G then begin
                             if Confirm(TransferGlobalLayoutQst, false) then begin
-                                SetLevelLayoutToGlobal("Planning Document No.");
+                                Rec.SetLevelLayoutToGlobal(Rec."Planning Document No.");
                                 CurrPage.Update();
                             end
                             else
@@ -47,73 +49,73 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Plan Sales Values")
                 {
                     Caption = 'Plan Sales Values';
-                    field("Plan Sales Amount"; "Plan Sales Amount")
+                    field("Plan Sales Amount"; Rec."Plan Sales Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Amount.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sal. Am. incl. Discount"; "Plan Sal. Am. incl. Discount")
+                    field("Plan Sal. Am. incl. Discount"; Rec."Plan Sal. Am. incl. Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sal. Am. incl. Discount.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sales Percentage"; "Plan Sales Percentage")
+                    field("Plan Sales Percentage"; Rec."Plan Sales Percentage")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Percentage.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sales Discount"; "Plan Sales Discount")
+                    field("Plan Sales Discount"; Rec."Plan Sales Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Discount.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sales Discount %"; "Plan Sales Discount %")
+                    field("Plan Sales Discount %"; Rec."Plan Sales Discount %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Discount %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sal. Am. Difference %"; "Plan Sal. Am. Difference %")
+                    field("Plan Sal. Am. Difference %"; Rec."Plan Sal. Am. Difference %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sal. Am. Difference %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sales Init. Inv."; "Plan Sales Init. Inv.")
+                    field("Plan Sales Init. Inv."; Rec."Plan Sales Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sales Closing Inv."; "Plan Sales Closing Inv.")
+                    field("Plan Sales Closing Inv."; Rec."Plan Sales Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Closing Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sales Inv. Change"; "Plan Sales Inv. Change")
+                    field("Plan Sales Inv. Change"; Rec."Plan Sales Inv. Change")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Inv. Change.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Gross Sales Pr. Reduction"; "Plan Gross Sales Pr. Reduction")
+                    field("Plan Gross Sales Pr. Reduction"; Rec."Plan Gross Sales Pr. Reduction")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Gross Sales Pr. Reduction.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sales Am. Purchase"; "Plan Sales Am. Purchase")
+                    field("Plan Sales Am. Purchase"; Rec."Plan Sales Am. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Am. Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Sales Avg. Inv."; "Plan Sales Avg. Inv.")
+                    field("Plan Sales Avg. Inv."; Rec."Plan Sales Avg. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Avg. Inv.';
@@ -123,49 +125,49 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Plan Purchase Values")
                 {
                     Caption = 'Plan Purchase Values';
-                    field("Plan Cost of Sales"; "Plan Cost of Sales")
+                    field("Plan Cost of Sales"; Rec."Plan Cost of Sales")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Cost of Sales.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Cost of Sales %"; "Plan Cost of Sales %")
+                    field("Plan Cost of Sales %"; Rec."Plan Cost of Sales %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Cost of Sales %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Cost Init. Inv."; "Plan Cost Init. Inv.")
+                    field("Plan Cost Init. Inv."; Rec."Plan Cost Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Cost Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Cost Closing Inv."; "Plan Cost Closing Inv.")
+                    field("Plan Cost Closing Inv."; Rec."Plan Cost Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Cost Closing Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Cost Inv. Change"; "Plan Cost Inv. Change")
+                    field("Plan Cost Inv. Change"; Rec."Plan Cost Inv. Change")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Cost Inv. Change.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Cost Am. Purchase"; "Plan Cost Am. Purchase")
+                    field("Plan Cost Am. Purchase"; Rec."Plan Cost Am. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Cost Am. Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Cost Avg. Inv."; "Plan Cost Avg. Inv.")
+                    field("Plan Cost Avg. Inv."; Rec."Plan Cost Avg. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Cost Avg. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Cost Am. Purch. 1-5"; "Plan Cost Am. Purch. 1-5")
+                    field("Plan Cost Am. Purch. 1-5"; Rec."Plan Cost Am. Purch. 1-5")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Cost Am. Purch. 1-5.';
@@ -174,49 +176,49 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Plan Quantities")
                 {
                     Caption = 'Plan Quantities';
-                    field("Plan Qty. Sale"; "Plan Qty. Sale")
+                    field("Plan Qty. Sale"; Rec."Plan Qty. Sale")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Qty. Sale.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Qty. Sale Diff. %"; "Plan Qty. Sale Diff. %")
+                    field("Plan Qty. Sale Diff. %"; Rec."Plan Qty. Sale Diff. %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Qty. Sale Diff. %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Qty. Init. Inv."; "Plan Qty. Init. Inv.")
+                    field("Plan Qty. Init. Inv."; Rec."Plan Qty. Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Qty. Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Qty. Closing Inv."; "Plan Qty. Closing Inv.")
+                    field("Plan Qty. Closing Inv."; Rec."Plan Qty. Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Qty. Closing Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Qty. Inv. Change"; "Plan Qty. Inv. Change")
+                    field("Plan Qty. Inv. Change"; Rec."Plan Qty. Inv. Change")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Qty. Inv. Change.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Qty. Closing Inv. %"; "Plan Qty. Closing Inv. %")
+                    field("Plan Qty. Closing Inv. %"; Rec."Plan Qty. Closing Inv. %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Qty. Closing Inv. %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Qty. Purchase"; "Plan Qty. Purchase")
+                    field("Plan Qty. Purchase"; Rec."Plan Qty. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Qty. Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Qty. Avg. Inv."; "Plan Qty. Avg. Inv.")
+                    field("Plan Qty. Avg. Inv."; Rec."Plan Qty. Avg. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Qty. Avg. Inv.';
@@ -226,55 +228,55 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Plan Avg. Prices")
                 {
                     Caption = 'Plan Avg. Prices';
-                    field("Plan S.Price Sales"; "Plan S.Price Sales")
+                    field("Plan S.Price Sales"; Rec."Plan S.Price Sales")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan S.Price Sales.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan S.Price incl. Discount"; "Plan S.Price incl. Discount")
+                    field("Plan S.Price incl. Discount"; Rec."Plan S.Price incl. Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan S.Price incl. Discount.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan S.Price Purchase"; "Plan S.Price Purchase")
+                    field("Plan S.Price Purchase"; Rec."Plan S.Price Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan S.Price Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan S.Price Init. Inv."; "Plan S.Price Init. Inv.")
+                    field("Plan S.Price Init. Inv."; Rec."Plan S.Price Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan S.Price Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan S.Price Closing Inv."; "Plan S.Price Closing Inv.")
+                    field("Plan S.Price Closing Inv."; Rec."Plan S.Price Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan S.Price Closing Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan P.Price Sales"; "Plan P.Price Sales")
+                    field("Plan P.Price Sales"; Rec."Plan P.Price Sales")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan P.Price Sales.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan P.Price Purchase"; "Plan P.Price Purchase")
+                    field("Plan P.Price Purchase"; Rec."Plan P.Price Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan P.Price Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan P.Price Init. Inv."; "Plan P.Price Init. Inv.")
+                    field("Plan P.Price Init. Inv."; Rec."Plan P.Price Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan P.Price Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan P.Price Closing Inv."; "Plan P.Price Closing Inv.")
+                    field("Plan P.Price Closing Inv."; Rec."Plan P.Price Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan P.Price Closing Inv.';
@@ -284,37 +286,37 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Plan Calculations")
                 {
                     Caption = 'Plan Calculations';
-                    field("Plan Inv. Turnover"; "Plan Inv. Turnover")
+                    field("Plan Inv. Turnover"; Rec."Plan Inv. Turnover")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Inv. Turnover.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Calc. Sales %"; "Plan Calc. Sales %")
+                    field("Plan Calc. Sales %"; Rec."Plan Calc. Sales %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Calc. Sales %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Calc. Sales incl. Disc. %"; "Plan Calc. Sales incl. Disc. %")
+                    field("Plan Calc. Sales incl. Disc. %"; Rec."Plan Calc. Sales incl. Disc. %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Calc. Sales incl. Disc. %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Calc. Purchase %"; "Plan Calc. Purchase %")
+                    field("Plan Calc. Purchase %"; Rec."Plan Calc. Purchase %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Calc. Purchase %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Calc. Init. Inv. %"; "Plan Calc. Init. Inv. %")
+                    field("Plan Calc. Init. Inv. %"; Rec."Plan Calc. Init. Inv. %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Calc. Init. Inv. %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Plan Calc. Closing Inv. %"; "Plan Calc. Closing Inv. %")
+                    field("Plan Calc. Closing Inv. %"; Rec."Plan Calc. Closing Inv. %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Calc. Closing Inv. %.';
@@ -328,67 +330,67 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Reference Sales Values")
                 {
                     Caption = 'Reference Sales Values';
-                    field("Ref. Sales Amount"; "Ref. Sales Amount")
+                    field("Ref. Sales Amount"; Rec."Ref. Sales Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Amount.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Sal. Am. incl. Discount"; "Ref. Sal. Am. incl. Discount")
+                    field("Ref. Sal. Am. incl. Discount"; Rec."Ref. Sal. Am. incl. Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sal. Am. incl. Discount.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Sales Percentage"; "Ref. Sales Percentage")
+                    field("Ref. Sales Percentage"; Rec."Ref. Sales Percentage")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Percentage.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Sales Discount"; "Ref. Sales Discount")
+                    field("Ref. Sales Discount"; Rec."Ref. Sales Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Discount.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Sales Discount %"; "Ref. Sales Discount %")
+                    field("Ref. Sales Discount %"; Rec."Ref. Sales Discount %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Discount %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Sales Init. Inv."; "Ref. Sales Init. Inv.")
+                    field("Ref. Sales Init. Inv."; Rec."Ref. Sales Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Sales Closing Inv."; "Ref. Sales Closing Inv.")
+                    field("Ref. Sales Closing Inv."; Rec."Ref. Sales Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Closing Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Sales Inv. Change"; "Ref. Sales Inv. Change")
+                    field("Ref. Sales Inv. Change"; Rec."Ref. Sales Inv. Change")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Inv. Change.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Gross Sales Pr. Reduction"; "Ref. Gross Sales Pr. Reduction")
+                    field("Ref. Gross Sales Pr. Reduction"; Rec."Ref. Gross Sales Pr. Reduction")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Gross Sales Pr. Reduction.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Sales Am. Purchase"; "Ref. Sales Am. Purchase")
+                    field("Ref. Sales Am. Purchase"; Rec."Ref. Sales Am. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Am. Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Sales Avg. Inv."; "Ref. Sales Avg. Inv.")
+                    field("Ref. Sales Avg. Inv."; Rec."Ref. Sales Avg. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Avg. Inv.';
@@ -398,37 +400,37 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Reference Purchase Values")
                 {
                     Caption = 'Reference Purchase Values';
-                    field("Ref. Cost of Sales"; "Ref. Cost of Sales")
+                    field("Ref. Cost of Sales"; Rec."Ref. Cost of Sales")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Cost of Sales.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Cost Init. Inv."; "Ref. Cost Init. Inv.")
+                    field("Ref. Cost Init. Inv."; Rec."Ref. Cost Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Cost Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Cost Closing Inv."; "Ref. Cost Closing Inv.")
+                    field("Ref. Cost Closing Inv."; Rec."Ref. Cost Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Cost Closing Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Cost Inv. Change"; "Ref. Cost Inv. Change")
+                    field("Ref. Cost Inv. Change"; Rec."Ref. Cost Inv. Change")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Cost Inv. Change.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Cost Val. Purchase"; "Ref. Cost Val. Purchase")
+                    field("Ref. Cost Val. Purchase"; Rec."Ref. Cost Val. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Cost Val. Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Cost Avg. Inv."; "Ref. Cost Avg. Inv.")
+                    field("Ref. Cost Avg. Inv."; Rec."Ref. Cost Avg. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Cost Avg. Inv.';
@@ -438,43 +440,43 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Reference Quantities")
                 {
                     Caption = 'Reference Quantities';
-                    field("Ref. Qty. Sale"; "Ref. Qty. Sale")
+                    field("Ref. Qty. Sale"; Rec."Ref. Qty. Sale")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Qty. Sale.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Qty. Init. Inv."; "Ref. Qty. Init. Inv.")
+                    field("Ref. Qty. Init. Inv."; Rec."Ref. Qty. Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Qty. Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Qty. Closing Inv."; "Ref. Qty. Closing Inv.")
+                    field("Ref. Qty. Closing Inv."; Rec."Ref. Qty. Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Qty. Closing Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Qty. Inv. Change"; "Ref. Qty. Inv. Change")
+                    field("Ref. Qty. Inv. Change"; Rec."Ref. Qty. Inv. Change")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Qty. Inv. Change.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Qty. Closing Inv. %"; "Ref. Qty. Closing Inv. %")
+                    field("Ref. Qty. Closing Inv. %"; Rec."Ref. Qty. Closing Inv. %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Qty. Closing Inv. %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Qty. Purchase"; "Ref. Qty. Purchase")
+                    field("Ref. Qty. Purchase"; Rec."Ref. Qty. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Qty. Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Qty. Avg. Inv."; "Ref. Qty. Avg. Inv.")
+                    field("Ref. Qty. Avg. Inv."; Rec."Ref. Qty. Avg. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Qty. Avg. Inv.';
@@ -484,55 +486,55 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Reference Avg. Prices")
                 {
                     Caption = 'Reference Avg. Prices';
-                    field("Ref. S.Price Sales"; "Ref. S.Price Sales")
+                    field("Ref. S.Price Sales"; Rec."Ref. S.Price Sales")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. S.Price Sales.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. S.Price incl. Discount"; "Ref. S.Price incl. Discount")
+                    field("Ref. S.Price incl. Discount"; Rec."Ref. S.Price incl. Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. S.Price incl. Discount.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. S.Price Purchase"; "Ref. S.Price Purchase")
+                    field("Ref. S.Price Purchase"; Rec."Ref. S.Price Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. S.Price Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. S.Price Init. Inv."; "Ref. S.Price Init. Inv.")
+                    field("Ref. S.Price Init. Inv."; Rec."Ref. S.Price Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. S.Price Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. S.Price Closing Inv."; "Ref. S.Price Closing Inv.")
+                    field("Ref. S.Price Closing Inv."; Rec."Ref. S.Price Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. S.Price Closing Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. P.Price Sales"; "Ref. P.Price Sales")
+                    field("Ref. P.Price Sales"; Rec."Ref. P.Price Sales")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. P.Price Sales.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. P.Price Purchase"; "Ref. P.Price Purchase")
+                    field("Ref. P.Price Purchase"; Rec."Ref. P.Price Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. P.Price Purchase.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. P.Price Init. Inv."; "Ref. P.Price Init. Inv.")
+                    field("Ref. P.Price Init. Inv."; Rec."Ref. P.Price Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. P.Price Init. Inv.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. P.Price Closing Inv."; "Ref. P.Price Closing Inv.")
+                    field("Ref. P.Price Closing Inv."; Rec."Ref. P.Price Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. P.Price Closing Inv.';
@@ -542,37 +544,37 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Reference Calculations")
                 {
                     Caption = 'Reference Calculations';
-                    field("Ref. Inv. Turnover"; "Ref. Inv. Turnover")
+                    field("Ref. Inv. Turnover"; Rec."Ref. Inv. Turnover")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Inv. Turnover.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Calc. Sales %"; "Ref. Calc. Sales %")
+                    field("Ref. Calc. Sales %"; Rec."Ref. Calc. Sales %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Calc. Sales %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Calc. Sales incl. Disc. %"; "Ref. Calc. Sales incl. Disc. %")
+                    field("Ref. Calc. Sales incl. Disc. %"; Rec."Ref. Calc. Sales incl. Disc. %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Calc. Sales incl. Disc. %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Calc. Purchase %"; "Ref. Calc. Purchase %")
+                    field("Ref. Calc. Purchase %"; Rec."Ref. Calc. Purchase %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Calc. Purchase %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Calc. Init. Inv. %"; "Ref. Calc. Init. Inv. %")
+                    field("Ref. Calc. Init. Inv. %"; Rec."Ref. Calc. Init. Inv. %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Calc. Init. Inv. %.';
                         Editable = FieldsEditable_G;
                     }
-                    field("Ref. Calc. Closing Inv. %"; "Ref. Calc. Closing Inv. %")
+                    field("Ref. Calc. Closing Inv. %"; Rec."Ref. Calc. Closing Inv. %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Calc. Closing Inv. %.';
@@ -587,32 +589,32 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Target Sales Values")
                 {
                     Caption = 'Target Sales Values';
-                    field("Plan Target Sales Amount"; "Plan Target Sales Amount")
+                    field("Plan Target Sales Amount"; Rec."Plan Target Sales Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Sales Amount.';
                     }
-                    field("Plan Target Sales Discount"; "Plan Target Sales Discount")
+                    field("Plan Target Sales Discount"; Rec."Plan Target Sales Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Sales Discount.';
                     }
-                    field("Plan Target G.S.P. Reduction"; "Plan Target G.S.P. Reduction")
+                    field("Plan Target G.S.P. Reduction"; Rec."Plan Target G.S.P. Reduction")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target G.S.P. Reduction.';
                     }
-                    field("Plan Target Sal. Am. Purch."; "Plan Target Sal. Am. Purch.")
+                    field("Plan Target Sal. Am. Purch."; Rec."Plan Target Sal. Am. Purch.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Sal. Am. Purch.';
                     }
-                    field("Plan Target Sales Init. Inv."; "Plan Target Sales Init. Inv.")
+                    field("Plan Target Sales Init. Inv."; Rec."Plan Target Sales Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Sales Init. Inv.';
                     }
-                    field("Plan Target Sales Closing Inv."; "Plan Target Sales Closing Inv.")
+                    field("Plan Target Sales Closing Inv."; Rec."Plan Target Sales Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Sales Closing Inv.';
@@ -621,22 +623,22 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Target Purchase Values")
                 {
                     Caption = 'Target Purchase Values';
-                    field("Plan Target Cost of Sales"; "Plan Target Cost of Sales")
+                    field("Plan Target Cost of Sales"; Rec."Plan Target Cost of Sales")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Cost of Sales.';
                     }
-                    field("Plan Target Cost Am. Purch."; "Plan Target Cost Am. Purch.")
+                    field("Plan Target Cost Am. Purch."; Rec."Plan Target Cost Am. Purch.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Cost Am. Purch.';
                     }
-                    field("Plan Target Cost Init. Inv."; "Plan Target Cost Init. Inv.")
+                    field("Plan Target Cost Init. Inv."; Rec."Plan Target Cost Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Cost Init. Inv.';
                     }
-                    field("Plan Target Cost Closing Inv."; "Plan Target Cost Closing Inv.")
+                    field("Plan Target Cost Closing Inv."; Rec."Plan Target Cost Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Cost Closing Inv.';
@@ -645,22 +647,22 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Target Quantity")
                 {
                     Caption = 'Target Quantity';
-                    field("Plan Target Qty. Sale"; "Plan Target Qty. Sale")
+                    field("Plan Target Qty. Sale"; Rec."Plan Target Qty. Sale")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Qty. Sale.';
                     }
-                    field("Plan Target Qty. Purchase"; "Plan Target Qty. Purchase")
+                    field("Plan Target Qty. Purchase"; Rec."Plan Target Qty. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Qty. Purchase.';
                     }
-                    field("Plan Target Qty. Init. Inv."; "Plan Target Qty. Init. Inv.")
+                    field("Plan Target Qty. Init. Inv."; Rec."Plan Target Qty. Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Qty. Init. Inv.';
                     }
-                    field("Plan Target Qty. Closing Inv."; "Plan Target Qty. Closing Inv.")
+                    field("Plan Target Qty. Closing Inv."; Rec."Plan Target Qty. Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Target Qty. Closing Inv.';
@@ -674,32 +676,32 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Actual Sales Values")
                 {
                     Caption = 'Actual Sales Values';
-                    field("Actual Sales Amount"; "Actual Sales Amount")
+                    field("Actual Sales Amount"; Rec."Actual Sales Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Sales Amount.';
                     }
-                    field("Actual Sales Discount"; "Actual Sales Discount")
+                    field("Actual Sales Discount"; Rec."Actual Sales Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Sales Discount.';
                     }
-                    field("Actual Gross Sales Pr. Red."; "Actual Gross Sales Pr. Red.")
+                    field("Actual Gross Sales Pr. Red."; Rec."Actual Gross Sales Pr. Red.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Gross Sales Pr. Red.';
                     }
-                    field("Actual Sales Am. Purchase"; "Actual Sales Am. Purchase")
+                    field("Actual Sales Am. Purchase"; Rec."Actual Sales Am. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Sales Am. Purchase.';
                     }
-                    field("Actual Sales Init. Inv."; "Actual Sales Init. Inv.")
+                    field("Actual Sales Init. Inv."; Rec."Actual Sales Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Sales Init. Inv.';
                     }
-                    field("Actual Sales Closing Inv."; "Actual Sales Closing Inv.")
+                    field("Actual Sales Closing Inv."; Rec."Actual Sales Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Sales Closing Inv.';
@@ -708,22 +710,22 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Actual Purchase Values")
                 {
                     Caption = 'Actual Purchase Values';
-                    field("Actual Cost of Sales"; "Actual Cost of Sales")
+                    field("Actual Cost of Sales"; Rec."Actual Cost of Sales")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Cost of Sales.';
                     }
-                    field("Actual Cost Am. Purchase"; "Actual Cost Am. Purchase")
+                    field("Actual Cost Am. Purchase"; Rec."Actual Cost Am. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Cost Am. Purchase.';
                     }
-                    field("Actual Cost Init. Inv."; "Actual Cost Init. Inv.")
+                    field("Actual Cost Init. Inv."; Rec."Actual Cost Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Cost Init. Inv.';
                     }
-                    field("Actual Cost Closing Inv."; "Actual Cost Closing Inv.")
+                    field("Actual Cost Closing Inv."; Rec."Actual Cost Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Cost Closing Inv.';
@@ -732,22 +734,22 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("Actual Quantity")
                 {
                     Caption = 'Actual Quantity';
-                    field("Actual Qty. Sale"; "Actual Qty. Sale")
+                    field("Actual Qty. Sale"; Rec."Actual Qty. Sale")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Qty. Sale.';
                     }
-                    field("Actual Qty. Purchase"; "Actual Qty. Purchase")
+                    field("Actual Qty. Purchase"; Rec."Actual Qty. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Qty. Purchase.';
                     }
-                    field("Actual Qty. Init. Inv."; "Actual Qty. Init. Inv.")
+                    field("Actual Qty. Init. Inv."; Rec."Actual Qty. Init. Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Qty. Init. Inv.';
                     }
-                    field("Actual Qty. Closing Inv."; "Actual Qty. Closing Inv.")
+                    field("Actual Qty. Closing Inv."; Rec."Actual Qty. Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Actual Qty. Closing Inv.';
@@ -756,23 +758,23 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 group("offene Bestellungen")
                 {
                     Caption = 'offene Bestellungen';
-                    field("Purch. Order Outst. Amt."; "Purch. Order Outst. Amt.")
+                    field("Purch. Order Outst. Amt."; Rec."Purch. Order Outst. Amt.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Purch. Order Outst. Amt.';
                     }
-                    field("Purch. Order Outst. Amt. Net."; "Purch. Order Outst. Amt. Net.")
+                    field("Purch. Order Outst. Amt. Net."; Rec."Purch. Order Outst. Amt. Net.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Purch. Order Outst. Amt. Net.';
                     }
-                    field("Purch. Order Outst. Qty."; "Purch. Order Outst. Qty.")
+                    field("Purch. Order Outst. Qty."; Rec."Purch. Order Outst. Qty.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Purch. Order Outst. Qty.';
                     }
                 }
-                field("Free Purchase Limit"; "Free Purchase Limit")
+                field("Free Purchase Limit"; Rec."Free Purchase Limit")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Free Purchase Limit.';
@@ -792,12 +794,13 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 Tooltip = 'OK';
                 Promoted = true;
                 PromotedCategory = Process;
+                Image = Approval;
 
                 trigger OnAction()
                 var
                     PlanDoc_LT: Record "BET FN Planning Document";
                 begin
-                    if PlanDoc_LT.Get("Planning Document No.") then begin
+                    if PlanDoc_LT.Get(Rec."Planning Document No.") then begin
                         PlanDoc_LT."Use Global Layout" := GlobalLayout_G;
                         PlanDoc_LT.Modify();
                     end;
@@ -829,7 +832,7 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
     var
         PlanDoc_LT: Record "BET FN Planning Document";
     begin
-        if PlanDoc_LT.Get("Planning Document No.") then
+        if PlanDoc_LT.Get(Rec."Planning Document No.") then
             GlobalLayout_G := PlanDoc_LT."Use Global Layout"
         else
             GlobalLayout_G := false;
@@ -844,7 +847,7 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
     var
         PlanDoc_LT: Record "BET FN Planning Document";
     begin
-        if PlanDoc_LT.Get("Planning Document No.") then begin
+        if PlanDoc_LT.Get(Rec."Planning Document No.") then begin
             PlanDoc_LT."Use Global Layout" := GlobalLayout_G;
             PlanDoc_LT.Modify();
         end;
@@ -872,7 +875,7 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
         FR_Doc: FieldRef;
         i: Integer;
     begin
-        PlanDoc_LT.Get("Planning Document No.");
+        PlanDoc_LT.Get(Rec."Planning Document No.");
 
         RR_Level.GetTable(Rec);
         RR_Doc.GetTable(PlanDoc_LT);
@@ -895,7 +898,7 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
         FR_Doc: FieldRef;
         i: Integer;
     begin
-        PlanDoc_LT.Get("Planning Document No.");
+        PlanDoc_LT.Get(Rec."Planning Document No.");
 
         RR_Level.GetTable(Rec);
         RR_Doc.GetTable(PlanDoc_LT);
@@ -912,84 +915,84 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
     procedure AllControlsEmpty(): Boolean
     begin
         if not
-          ("Plan Sales Amount" or
-           "Plan Sal. Am. incl. Discount" or
-           "Plan Sales Discount" or
-           "Plan Sales Discount %" or
-           "Plan Sales Init. Inv." or
-           "Plan Sales Closing Inv." or
-           "Plan Sales Inv. Change" or
-           "Plan Gross Sales Pr. Reduction" or
-           "Plan Sales Am. Purchase" or
-           "Plan Sales Avg. Inv." or
-           "Plan Qty. Sale" or
-           "Plan Qty. Sale Diff. %" or
-           "Plan Qty. Init. Inv." or
-           "Plan Qty. Closing Inv." or
-           "Plan Qty. Inv. Change" or
-           "Plan Qty. Closing Inv. %" or
-           "Plan Qty. Purchase" or
-           "Plan Qty. Avg. Inv." or
-           "Plan Cost of Sales" or
-           "Plan Cost Init. Inv." or
-           "Plan Cost Closing Inv." or
-           "Plan Cost Inv. Change" or
-           "Plan Cost Am. Purchase" or
-           "Plan Cost Avg. Inv." or
-           "Plan S.Price Sales" or
-           "Plan S.Price incl. Discount" or
-           "Plan S.Price Purchase" or
-           "Plan S.Price Init. Inv." or
-           "Plan S.Price Closing Inv." or
-           "Plan P.Price Sales" or
-           "Plan P.Price Purchase" or
-           "Plan P.Price Init. Inv." or
-           "Plan P.Price Closing Inv." or
-           "Plan Inv. Turnover" or
-           "Plan Calc. Sales %" or
-           "Plan Calc. Sales incl. Disc. %" or
-           "Plan Calc. Purchase %" or
-           "Plan Calc. Init. Inv. %" or
-           "Plan Calc. Closing Inv. %" or
+          (Rec."Plan Sales Amount" or
+           Rec."Plan Sal. Am. incl. Discount" or
+           Rec."Plan Sales Discount" or
+           Rec."Plan Sales Discount %" or
+           Rec."Plan Sales Init. Inv." or
+           Rec."Plan Sales Closing Inv." or
+           Rec."Plan Sales Inv. Change" or
+           Rec."Plan Gross Sales Pr. Reduction" or
+           Rec."Plan Sales Am. Purchase" or
+           Rec."Plan Sales Avg. Inv." or
+           Rec."Plan Qty. Sale" or
+           Rec."Plan Qty. Sale Diff. %" or
+           Rec."Plan Qty. Init. Inv." or
+           Rec."Plan Qty. Closing Inv." or
+           Rec."Plan Qty. Inv. Change" or
+           Rec."Plan Qty. Closing Inv. %" or
+           Rec."Plan Qty. Purchase" or
+           Rec."Plan Qty. Avg. Inv." or
+           Rec."Plan Cost of Sales" or
+           Rec."Plan Cost Init. Inv." or
+           Rec."Plan Cost Closing Inv." or
+           Rec."Plan Cost Inv. Change" or
+           Rec."Plan Cost Am. Purchase" or
+           Rec."Plan Cost Avg. Inv." or
+           Rec."Plan S.Price Sales" or
+           Rec."Plan S.Price incl. Discount" or
+           Rec."Plan S.Price Purchase" or
+           Rec."Plan S.Price Init. Inv." or
+           Rec."Plan S.Price Closing Inv." or
+           Rec."Plan P.Price Sales" or
+           Rec."Plan P.Price Purchase" or
+           Rec."Plan P.Price Init. Inv." or
+           Rec."Plan P.Price Closing Inv." or
+           Rec."Plan Inv. Turnover" or
+           Rec."Plan Calc. Sales %" or
+           Rec."Plan Calc. Sales incl. Disc. %" or
+           Rec."Plan Calc. Purchase %" or
+           Rec."Plan Calc. Init. Inv. %" or
+           Rec."Plan Calc. Closing Inv. %" or
            // ### Vgl
-           "Ref. Sales Amount" or
-           "Ref. Sal. Am. incl. Discount" or
-           "Ref. Sales Discount" or
-           "Ref. Sales Discount %" or
-           "Ref. Sales Init. Inv." or
-           "Ref. Sales Closing Inv." or
-           "Ref. Sales Inv. Change" or
-           "Ref. Gross Sales Pr. Reduction" or
-           "Ref. Sales Am. Purchase" or
-           "Ref. Sales Avg. Inv." or
-           "Ref. Qty. Sale" or
-           "Ref. Qty. Init. Inv." or
-           "Ref. Qty. Closing Inv." or
-           "Ref. Qty. Inv. Change" or
-           "Ref. Qty. Closing Inv. %" or
-           "Ref. Qty. Purchase" or
-           "Ref. Qty. Avg. Inv." or
-           "Ref. Cost of Sales" or
-           "Ref. Cost Init. Inv." or
-           "Ref. Cost Closing Inv." or
-           "Ref. Cost Inv. Change" or
-           "Ref. Cost Val. Purchase" or
-           "Ref. Cost Avg. Inv." or
-           "Ref. S.Price Sales" or
-           "Ref. S.Price incl. Discount" or
-           "Ref. S.Price Purchase" or
-           "Ref. S.Price Init. Inv." or
-           "Ref. S.Price Closing Inv." or
-           "Ref. P.Price Sales" or
-           "Ref. P.Price Purchase" or
-           "Ref. P.Price Init. Inv." or
-           "Ref. P.Price Closing Inv." or
-           "Ref. Inv. Turnover" or
-           "Ref. Calc. Sales %" or
-           "Ref. Calc. Sales incl. Disc. %" or
-           "Ref. Calc. Purchase %" or
-           "Ref. Calc. Init. Inv. %" or
-           "Ref. Calc. Closing Inv. %"
+           Rec."Ref. Sales Amount" or
+           Rec."Ref. Sal. Am. incl. Discount" or
+           Rec."Ref. Sales Discount" or
+           Rec."Ref. Sales Discount %" or
+           Rec."Ref. Sales Init. Inv." or
+           Rec."Ref. Sales Closing Inv." or
+           Rec."Ref. Sales Inv. Change" or
+           Rec."Ref. Gross Sales Pr. Reduction" or
+           Rec."Ref. Sales Am. Purchase" or
+           Rec."Ref. Sales Avg. Inv." or
+           Rec."Ref. Qty. Sale" or
+           Rec."Ref. Qty. Init. Inv." or
+           Rec."Ref. Qty. Closing Inv." or
+           Rec."Ref. Qty. Inv. Change" or
+           Rec."Ref. Qty. Closing Inv. %" or
+           Rec."Ref. Qty. Purchase" or
+           Rec."Ref. Qty. Avg. Inv." or
+           Rec."Ref. Cost of Sales" or
+           Rec."Ref. Cost Init. Inv." or
+           Rec."Ref. Cost Closing Inv." or
+           Rec."Ref. Cost Inv. Change" or
+           Rec."Ref. Cost Val. Purchase" or
+           Rec."Ref. Cost Avg. Inv." or
+           Rec."Ref. S.Price Sales" or
+           Rec."Ref. S.Price incl. Discount" or
+           Rec."Ref. S.Price Purchase" or
+           Rec."Ref. S.Price Init. Inv." or
+           Rec."Ref. S.Price Closing Inv." or
+           Rec."Ref. P.Price Sales" or
+           Rec."Ref. P.Price Purchase" or
+           Rec."Ref. P.Price Init. Inv." or
+           Rec."Ref. P.Price Closing Inv." or
+           Rec."Ref. Inv. Turnover" or
+           Rec."Ref. Calc. Sales %" or
+           Rec."Ref. Calc. Sales incl. Disc. %" or
+           Rec."Ref. Calc. Purchase %" or
+           Rec."Ref. Calc. Init. Inv. %" or
+           Rec."Ref. Calc. Closing Inv. %"
            ) then
             exit(true)
         else

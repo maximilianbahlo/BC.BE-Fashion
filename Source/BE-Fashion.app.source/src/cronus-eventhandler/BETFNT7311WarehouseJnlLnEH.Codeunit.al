@@ -34,9 +34,9 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", 'OnAfterValidateEvent', 'Item No.', false, false)]
     local procedure OnAfterValidateItemNo(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     var
+        Item: Record Item;
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
         BETFNWSMgt: Codeunit "BET FN WS Mgt";
-        Item: Record Item;
     begin
         // Get records for following subscribers
         WhseJnlLineFunctions_LC.GetItem(Item, Rec, xRec, CurrFieldNo);

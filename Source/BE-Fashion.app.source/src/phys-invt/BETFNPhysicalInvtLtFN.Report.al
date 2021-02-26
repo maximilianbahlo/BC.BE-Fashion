@@ -280,6 +280,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Quantity (Calculated)';
+                        ToolTip = 'Specifies the calculated Print Quantity.';
                     }
                 }
             }

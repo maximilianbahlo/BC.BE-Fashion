@@ -8,7 +8,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
     {
         addafter("No.")
         {
-            field("Order Type (variable)"; "BET FN Order Type Variable")
+            field("Order Type (variable)"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Type (variable).';
@@ -23,14 +23,14 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             begin
                 CustomerSearch_LP.LookupMode(true);
                 if CustomerSearch_LP.RunModal() = Action::LookupOK then
-                    Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
+                    Rec.Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
                 CurrPage.Update(true);
             end;
         }
 
         addafter("No. of Archived Versions")
         {
-            field("Order Season"; "BET FN Order Season")
+            field("Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
@@ -56,7 +56,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
                             ItemNo2_G := Item_LT."No. 2";
 
-                        Modify(true);
+                        Rec.Modify(true);
                         SalesHeaderFunctions_LC.InsertSalesLineFromItemNo2_FN(ItemNo2_G, Rec, true);
                         Clear(ItemNo2_G);
                         CurrPage.Update(false);
@@ -66,7 +66,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                     var
                         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
                     begin
-                        Modify(true);
+                        Rec.Modify(true);
                         SalesHeaderFunctions_LC.InsertSalesLineFromItemNo2_FN(ItemNo2_G, Rec, true);
                         Clear(ItemNo2_G);
                         CurrPage.Update(false);
@@ -77,7 +77,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -86,7 +86,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter("Tax Area Code")
         {
-            field("Payment Method Description"; "BET FN Payment Method Desc")
+            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -95,7 +95,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter(Control49)
         {
-            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -107,7 +107,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             group(Control5079212)
             {
                 Caption = 'EDI';
-                field("PRICAT Catalog"; "BET FN PRICAT Catalog")
+                field("PRICAT Catalog"; Rec."BET FN PRICAT Catalog")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if this sales quote is used as an PRICAT Catalog.';
@@ -168,7 +168,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                         CreateQuoteAsPRICATCatalog_LR: Report "BET FN Crt Qte As PRICAT Ctlg";
                     begin
                         CreateQuoteAsPRICATCatalog_LR.SetSalesHeader(Rec);
-                        Customer_LT.SetRange("No.", "Sell-to Customer No.");
+                        Customer_LT.SetRange("No.", Rec."Sell-to Customer No.");
                         CreateQuoteAsPRICATCatalog_LR.SetTableView(Customer_LT);
                         CreateQuoteAsPRICATCatalog_LR.Run();
                     end;
@@ -185,7 +185,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", "Document Type".AsInteger(), "No.",
+                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.",
                                         EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
                     end;
                 }

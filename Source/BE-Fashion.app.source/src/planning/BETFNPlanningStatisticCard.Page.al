@@ -123,7 +123,7 @@ page 5138664 "BET FN Planning Statistic Card"
                 group(SalesAmount)
                 {
                     Caption = 'VK';
-                    field("OTB Gross Sales Amount"; "OTB Gross Sales Amount")
+                    field("OTB Gross Sales Amount"; Rec."OTB Gross Sales Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Gross Sales Amount.';
@@ -131,7 +131,7 @@ page 5138664 "BET FN Planning Statistic Card"
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
-                    field("OTB Sales Am. Purchase"; "OTB Sales Am. Purchase")
+                    field("OTB Sales Am. Purchase"; Rec."OTB Sales Am. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Sales Am. Purchase.';
@@ -139,7 +139,7 @@ page 5138664 "BET FN Planning Statistic Card"
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
-                    field("OTB Sales Closing Inv."; "OTB Sales Closing Inv.")
+                    field("OTB Sales Closing Inv."; Rec."OTB Sales Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Sales Closing Inv.';
@@ -147,7 +147,7 @@ page 5138664 "BET FN Planning Statistic Card"
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
-                    field("OTB Gross Sales Pr. Reduction"; "OTB Gross Sales Pr. Reduction")
+                    field("OTB Gross Sales Pr. Reduction"; Rec."OTB Gross Sales Pr. Reduction")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Gross Sales Pr. Reduction.';
@@ -155,7 +155,7 @@ page 5138664 "BET FN Planning Statistic Card"
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
-                    field("OTB Sal. Am. Discount"; "OTB Sal. Am. Discount")
+                    field("OTB Sal. Am. Discount"; Rec."OTB Sal. Am. Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Sal. Am. Discount.';
@@ -167,7 +167,7 @@ page 5138664 "BET FN Planning Statistic Card"
                 group(CostAmount)
                 {
                     Caption = 'EK';
-                    field("OTB Cost Of Sales"; "OTB Cost Of Sales")
+                    field("OTB Cost Of Sales"; Rec."OTB Cost Of Sales")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Cost Of Sales.';
@@ -175,7 +175,7 @@ page 5138664 "BET FN Planning Statistic Card"
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
-                    field("OTB Cost Am. Purchase"; "OTB Cost Am. Purchase")
+                    field("OTB Cost Am. Purchase"; Rec."OTB Cost Am. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Cost Am. Purchase.';
@@ -183,7 +183,7 @@ page 5138664 "BET FN Planning Statistic Card"
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
-                    field("OTB Cost Closing Inv."; "OTB Cost Closing Inv.")
+                    field("OTB Cost Closing Inv."; Rec."OTB Cost Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Cost Closing Inv.';
@@ -195,21 +195,21 @@ page 5138664 "BET FN Planning Statistic Card"
                 group(Quantity)
                 {
                     Caption = 'Planning Entries';
-                    field("OTB Sales Quantity"; "OTB Sales Quantity")
+                    field("OTB Sales Quantity"; Rec."OTB Sales Quantity")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Sales Quantity.';
                         Caption = 'Sale Quantity';
                         Editable = false;
                     }
-                    field("OTB Qty. Purchase"; "OTB Qty. Purchase")
+                    field("OTB Qty. Purchase"; Rec."OTB Qty. Purchase")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Qty. Purchase.';
                         Caption = 'Qty. Purchase';
                         Editable = false;
                     }
-                    field("OTB Qty. Closing Inv."; "OTB Qty. Closing Inv.")
+                    field("OTB Qty. Closing Inv."; Rec."OTB Qty. Closing Inv.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OTB Qty. Closing Inv.';
@@ -315,7 +315,7 @@ page 5138664 "BET FN Planning Statistic Card"
                 group("Order Statistic")
                 {
                     Caption = 'Order Statistic';
-                    field("PSE Outstanding Qty."; "PSE Outstanding Qty.")
+                    field("PSE Outstanding Qty."; Rec."PSE Outstanding Qty.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PSE Outstanding Qty.';
@@ -323,7 +323,7 @@ page 5138664 "BET FN Planning Statistic Card"
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
-                    field("PSE Outst. Gross Sal. Amt."; "PSE Outst. Gross Sal. Amt.")
+                    field("PSE Outst. Gross Sal. Amt."; Rec."PSE Outst. Gross Sal. Amt.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PSE Outst. Gross Sal. Amt.';
@@ -331,7 +331,7 @@ page 5138664 "BET FN Planning Statistic Card"
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
-                    field("PSE Outstanding Amount"; "PSE Outstanding Amount")
+                    field("PSE Outstanding Amount"; Rec."PSE Outstanding Amount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PSE Outstanding Amount.';
@@ -402,16 +402,16 @@ page 5138664 "BET FN Planning Statistic Card"
 
 
 
-        Reset();
-        SetFilter(DateFilter, DateFilter_G);
-        SetFilter(LocFilter, LocFilter_G);
-        SetFilter(ItemCatFilter, ItemCatFilter_G);
-        SetFilter(SeasonFilter, SeasonFilter_G);
-        SetFilter(CountryFilter, CountryFilter_G);
-        SetFilter(DivisFilter, DivisFilter_G);
-        SetFilter(MainWGFilter, MainWGFilter_G);
-        SetFilter(BrandFilter, BrandFilter_G);
-        CalcFields("OTB Sales Quantity"
+        Rec.Reset();
+        Rec.SetFilter(DateFilter, DateFilter_G);
+        Rec.SetFilter(LocFilter, LocFilter_G);
+        Rec.SetFilter(ItemCatFilter, ItemCatFilter_G);
+        Rec.SetFilter(SeasonFilter, SeasonFilter_G);
+        Rec.SetFilter(CountryFilter, CountryFilter_G);
+        Rec.SetFilter(DivisFilter, DivisFilter_G);
+        Rec.SetFilter(MainWGFilter, MainWGFilter_G);
+        Rec.SetFilter(BrandFilter, BrandFilter_G);
+        Rec.CalcFields("OTB Sales Quantity"
                   , "OTB Cost Of Sales"
                   , "OTB Gross Sales Amount"
                   , "OTB Qty. Purchase"

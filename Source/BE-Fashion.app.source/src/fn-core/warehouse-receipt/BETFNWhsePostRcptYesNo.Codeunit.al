@@ -1,9 +1,5 @@
 /// <summary>
-/// [fn-core]
-/// Modules: 
-/// </summary>
-/// <summary>
-/// 
+/// [warehouse-receipt]
 /// Modules: [scancheck] [intercompany]
 /// </summary>
 codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
@@ -25,7 +21,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
     procedure WhsePostReceiptYesNo_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; var HideDialog_P: Boolean; var IsPosted_P: Boolean)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         Selection_L: Integer;
         Ship_L: Boolean;

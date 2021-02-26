@@ -18,17 +18,17 @@ page 5079223 "BET FN Item Oversizes"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Oversize Charge %"; "Oversize Charge %")
+                field("Oversize Charge %"; Rec."Oversize Charge %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Oversize Charge %.';

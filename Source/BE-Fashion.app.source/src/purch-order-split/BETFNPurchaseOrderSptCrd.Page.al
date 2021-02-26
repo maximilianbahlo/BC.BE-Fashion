@@ -21,7 +21,7 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                 group(Control71011)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
@@ -29,41 +29,41 @@ page 5407536 "BET FN Purchase Order Spt Crd"
 
                         trigger OnAssistEdit()
                         begin
-                            if AssistEdit(xRec) then
+                            if Rec.AssistEdit(xRec) then
                                 CurrPage.Update();
                         end;
                     }
-                    field("Source Document No."; "Source Document No.")
+                    field("Source Document No."; Rec."Source Document No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Source Document No.';
                         Editable = false;
                     }
-                    field("Destination Document No."; "Destination Document No.")
+                    field("Destination Document No."; Rec."Destination Document No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Destination Document No.';
                         Editable = false;
                     }
-                    field("Expected Receipt Date"; "Expected Receipt Date")
+                    field("Expected Receipt Date"; Rec."Expected Receipt Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Expected Receipt Date.';
                         Editable = Editable_G;
                     }
-                    field("Lead Time Calculation"; "Lead Time Calculation")
+                    field("Lead Time Calculation"; Rec."Lead Time Calculation")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Lead Time Calculation.';
                         Editable = false;
                     }
-                    field("Shipment Date Ex Work"; "Shipment Date Ex Work")
+                    field("Shipment Date Ex Work"; Rec."Shipment Date Ex Work")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shipment Date Ex Work.';
                         Editable = Editable_G;
                     }
-                    field("Shipment Method Code"; "Shipment Method Code")
+                    field("Shipment Method Code"; Rec."Shipment Method Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shipment Method Code.';
@@ -73,31 +73,31 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                 group(Control71012)
                 {
                     ShowCaption = false;
-                    field("Shipping Agent Code"; "Shipping Agent Code")
+                    field("Shipping Agent Code"; Rec."Shipping Agent Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shipping Agent Code.';
                         Editable = Editable_G;
                     }
-                    field("Shipping Agent Service Code"; "Shipping Agent Service Code")
+                    field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shipping Agent Service Code.';
                         Editable = Editable_G;
                     }
-                    field("Shipping Country/Region Code"; "Shipping Country/Region Code")
+                    field("Shipping Country/Region Code"; Rec."Shipping Country/Region Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shipping Country/Region Code.';
                         Editable = false;
                     }
-                    field("Exit Point"; "Exit Point")
+                    field("Exit Point"; Rec."Exit Point")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Exit Point.';
                         Editable = false;
                     }
-                    field(Finished; Finished)
+                    field(Finished; Rec.Finished)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if a new split purchase order has been created.';
@@ -136,13 +136,13 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                     PurchOrderGeneratedMsg: Label 'The purchase split order %2 was created for purchase order %1.', Comment = '%1 %2';
                     NoSplitQtyInsertedErr: Label 'No split quantities are given.';
                 begin
-                    TestField(Finished, false);
+                    Rec.TestField(Finished, false);
                     if not OrderSplitMgt_LC.CheckSplitQuantities(Rec) then
                         Error(NoSplitQtyInsertedErr);
 
-                    if Confirm(SplitPurchOrderQst, false, "Source Document No.") then
+                    if Confirm(SplitPurchOrderQst, false, Rec."Source Document No.") then
                         if OrderSplitMgt_LC.CreateOrderFromOrderSplitDocument(Rec) then
-                            Message(PurchOrderGeneratedMsg, "Source Document No.", "Destination Document No.");
+                            Message(PurchOrderGeneratedMsg, Rec."Source Document No.", Rec."Destination Document No.");
                 end;
             }
         }
@@ -150,7 +150,7 @@ page 5407536 "BET FN Purchase Order Spt Crd"
 
     trigger OnAfterGetCurrRecord()
     begin
-        Editable_G := not Finished;
+        Editable_G := not Rec.Finished;
     end;
 
     var

@@ -84,7 +84,7 @@ page 5407763 "BET FN EDI Unmapped Info"
         Clear(UnmappedMaterials_G);
         Clear(UnmappedForms_G);
 
-        if "Source Type" = "Source Type"::Vendor then
+        if Rec."Source Type" = Rec."Source Type"::Vendor then
             CalcValues();
     end;
 
@@ -114,31 +114,31 @@ page 5407763 "BET FN EDI Unmapped Info"
     begin
 
         EDIItemCategoryConversion_LT.Reset();
-        EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDIItemCategoryConversion_LT.SetFilter("Item Category Code", '%1', '');
         if not EDIItemCategoryConversion_LT.IsEmpty() then
             UnmappedItemCategory_G := EDIItemCategoryConversion_LT.Count();
 
         EDISizeConversion_LT.Reset();
-        EDISizeConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDISizeConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDISizeConversion_LT.SetFilter("Size (internal)", '%1', '');
         if not EDISizeConversion_LT.IsEmpty() then
             UnmappedSizes_G := EDISizeConversion_LT.Count();
 
         EDISeasonConversion_LT.Reset();
-        EDISeasonConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDISeasonConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDISeasonConversion_LT.SetFilter("Season (internal)", '%1', '');
         if not EDISeasonConversion_LT.IsEmpty() then
             UnmappedSeasons_G := EDISeasonConversion_LT.Count();
 
         EDIBrandConversion_LT.Reset();
-        EDIBrandConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDIBrandConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDIBrandConversion_LT.SetFilter("Brand (internal)", '%1', '');
         if not EDIBrandConversion_LT.IsEmpty() then
             UnmappedBrands_G := EDIBrandConversion_LT.Count();
 
         EDIColourConversion_LT.Reset();
-        EDIColourConversion_LT.SetRange("Vendor No. internal", "Source No.");
+        EDIColourConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
         EDIColourConversion_LT.SetFilter("Colour (internal)", '%1', '');
         if not EDIColourConversion_LT.IsEmpty() then
             UnmappedColours_G := EDIColourConversion_LT.Count();

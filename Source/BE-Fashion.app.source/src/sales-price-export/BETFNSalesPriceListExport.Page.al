@@ -20,95 +20,95 @@ page 5079304 "BET FN Sales Price List Export"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Visible = VariantIsVisible_G;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Visible = SizeRunIsVisible_G;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Visible = SizeIsVisible_G;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Visible = ColourIsVisible_G;
                 }
-                field("EAN-Code"; "EAN-Code")
+                field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EAN-Code.';
                     Visible = EANIsVisible_G;
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                     Visible = ColourTextIsVisible_G;
                 }
-                field("Sequence Size"; "Sequence Size")
+                field("Sequence Size"; Rec."Sequence Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence Size.';
                     Visible = false;
                 }
-                field("Cust. Price Group 1"; "Cust. Price Group 1")
+                field("Cust. Price Group 1"; Rec."Cust. Price Group 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Price Group 1.';
                 }
-                field("Cust. Price Group 1 Currency"; "Cust. Price Group 1 Currency")
+                field("Cust. Price Group 1 Currency"; Rec."Cust. Price Group 1 Currency")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency of Customer Price Group 1.';
                 }
-                field("Cust. Price Group 1 Price"; "Cust. Price Group 1 Price")
+                field("Cust. Price Group 1 Price"; Rec."Cust. Price Group 1 Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price of Customer Price Group 1.';
                 }
-                field("Cust. Price Group 2"; "Cust. Price Group 2")
+                field("Cust. Price Group 2"; Rec."Cust. Price Group 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Price Group 2.';
                 }
-                field("Cust. Price Group 2 Currency"; "Cust. Price Group 2 Currency")
+                field("Cust. Price Group 2 Currency"; Rec."Cust. Price Group 2 Currency")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency of Customer Price Group 2.';
                 }
-                field("Cust. Price Group 2 Price"; "Cust. Price Group 2 Price")
+                field("Cust. Price Group 2 Price"; Rec."Cust. Price Group 2 Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price of Customer Price Group 2.';
@@ -176,7 +176,7 @@ page 5079304 "BET FN Sales Price List Export"
     procedure SetTmpRec(var SalesPriceListeTMP_PT: Record "BET FN Sales Price List Export")
     begin
         SalesPriceListeTMP_PT.Reset();
-        Copy(SalesPriceListeTMP_PT, true);
+        Rec.Copy(SalesPriceListeTMP_PT, true);
     end;
 
     [Scope('OnPrem')]

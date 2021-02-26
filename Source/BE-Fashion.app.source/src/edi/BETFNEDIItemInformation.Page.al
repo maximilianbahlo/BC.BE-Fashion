@@ -12,24 +12,24 @@ page 5407762 "BET FN EDI Item Information"
     {
         area(content)
         {
-            field("Code"; Code)
+            field("Code"; Rec.Code)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Code.';
                 Caption = 'Code';
             }
-            field("Item No."; "Item No.")
+            field("Item No."; Rec."Item No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No.';
                 Visible = false;
             }
-            field("Vendor No."; "Vendor No.")
+            field("Vendor No."; Rec."Vendor No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor No.';
             }
-            field("Vendor Item No."; "Vendor Item No.")
+            field("Vendor Item No."; Rec."Vendor Item No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Item No.';
@@ -76,8 +76,8 @@ page 5407762 "BET FN EDI Item Information"
 
     trigger OnAfterGetRecord()
     begin
-        if ItemVariant_GT.Get("Item No.", "Variant Code") then;
-        if Item_GT.Get("Item No.") then;
+        if ItemVariant_GT.Get(Rec."Item No.", Rec."Variant Code") then;
+        if Item_GT.Get(Rec."Item No.") then;
     end;
 
     var

@@ -16,36 +16,61 @@ page 5407726 "BET FN MDE Picking Stats Info"
             {
                 ApplicationArea = All;
             }
-            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
-            // {
+            usercontrol(Button; "BET FN Button")
+            {
+                ApplicationArea = All;
 
-            //     trigger ControlAddInReady()
-            //     begin
-            //         InitXpansionMDE;
-            //     end;
+                trigger OnReady()
+                begin
+                    InitializeButton();
+                end;
 
-            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-            //     begin
-            //         HandleXpansionMDE(nodeID, eventName, value);
-            //     end;
+                trigger OnValidate()
+                begin
+                    ValidateButton();
+                end;
+            }
+            usercontrol(ScanField; "BET FN ScanField")
+            {
+                ApplicationArea = All;
 
-            //     trigger CloseRequested()
-            //     begin
-            //     end;
-            // }
-            field("WarehouseActivityHeader_GT.""No."""; WarehouseActivityHeader_GT."No.")
+                trigger OnReady()
+                begin
+                    InitializeScanField();
+                end;
+
+                trigger OnValidate(Value: Text)
+                begin
+                    ValidateScanField(Value);
+                end;
+            }
+            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            {
+                ApplicationArea = All;
+
+                trigger OnReady()
+                begin
+                    InitializeToggleSwitch();
+                end;
+
+                trigger OnValidate(Value: Boolean)
+                begin
+                    ValidateToggleSwitch(Value);
+                end;
+            }
+            field(PickingDocument; WarehouseActivityHeader_GT."No.")
             {
                 ApplicationArea = All;
                 Caption = 'Picking Document';
                 ToolTip = 'Specifies the current Warehouse Activity.';
             }
-            field("WarehouseShipmentHeader_GT.""No."""; WarehouseShipmentHeader_GT."No.")
+            field(WhseShipmentNo; WarehouseShipmentHeader_GT."No.")
             {
                 ApplicationArea = All;
                 Caption = 'Whse. Shipment No.';
                 ToolTip = 'Specifies the current Warehouse Shipment.';
             }
-            field("WarehouseActivityHeader_GT.""Picking Type"""; WarehouseActivityHeader_GT."BET FN Picking Type")
+            field(PickingType; WarehouseActivityHeader_GT."BET FN Picking Type")
             {
                 ApplicationArea = All;
                 Caption = 'Picking Type';
@@ -114,11 +139,9 @@ page 5407726 "BET FN MDE Picking Stats Info"
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
-        XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox;
-        NodeID_G: Option GuidingButtonID,ResetButtonID,PutBoxID,ToggleSwitch,PushButton;
         DeactivateScan_G: Boolean;
         LocationCode_G: Code[10];
-        ValueIsNotValidErr: Label '%1 %2 is not valid.';
+        ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1 %2';
         BinContentLbl: Label 'Bin';
         LogisticDocumentLbl: Label 'Logistic Document';
         SwitchDocTypLbl: Label 'Whse.Shipment/Picking';
@@ -129,61 +152,65 @@ page 5407726 "BET FN MDE Picking Stats Info"
         Picked_G: Decimal;
         EmptyLineLbl: Label '';
 
-    local procedure InitXpansionMDE()
+    local procedure InitializeButton()
+    begin
+        CurrPage.Button.Create();
+        CurrPage.Button.Text(LogisticDocumentLbl);
+        CurrPage.Button.Width('100%');
+        // Format(NodeID_G::GuidingButtonID)
+    end;
+
+    local procedure ValidateButton()
+    begin
+        MDEInformationMgt_GC.LookUpLogisticDocument(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT, '', LogisticType_G);
+        CalcValues();
+        ClearPutBox();
+    end;
+
+    local procedure InitializeScanField()
+    begin
+        CurrPage.ScanField.Create();
+        CurrPage.ScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
+        // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true');
+    end;
+
+    local procedure ValidateScanField(Value: Text)
+    begin
+        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+            if Value <> '' then begin
+                if not MDEInformationMgt_GC.LookUpLogisticDocument(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT, Value, LogisticType_G) then
+                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value))
+                else
+                    CalcValues();
+            end;
+        end else begin
+            PlaySound(Enum::"BET FN BET FN AudioType"::Error, '');
+        end;
+        ClearPutBox();
+    end;
+
+    local procedure InitializeToggleSwitch()
     var
         SwitchDocTypLbl: Label 'Whse.Shipment/Picking';
     begin
-        // CurrPage.Xpansion.AddElement(
-        //   Format(XpansionElements_G::PushButton),
-        //   Format(NodeID_G::GuidingButtonID),
-        //   '', // Parent
-        //   'value:' + LogisticDocumentLbl + ',width:100%');
-
-        // CurrPage.Xpansion.AddElement(
-        //   Format(XpansionElements_G::PutBox),
-        //   Format(NodeID_G::PutBoxID),
-        //   '', // Parent
-        //   'value:,title:' + MDEInformationMgt_GC.GetMDEScanTitle + ',icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true');
-
-        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitch), '', 'value:' + SwitchDocTypLbl + ',active:true');
+        CurrPage.ToggleSwitch.Create();
+        CurrPage.ToggleSwitch.Text(SwitchDocTypLbl);
+        CurrPage.ToggleSwitch.State(true);
+        // Format(NodeID_G::ToggleSwitch)    
     end;
 
-    local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
-    var
-        HasError_L: Boolean;
+    local procedure ValidateToggleSwitch(Value: Boolean)
     begin
-        //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
-        if EventName_P = 'init' then
-            exit;
-
-        case NodeID_P of
-            Format(NodeID_G::GuidingButtonID):
-                NodeID_G := NodeID_G::GuidingButtonID;
-            Format(NodeID_G::ResetButtonID):
-                NodeID_G := NodeID_G::ResetButtonID;
-            Format(NodeID_G::PutBoxID):
-                NodeID_G := NodeID_G::PutBoxID;
-            Format(NodeID_G::ToggleSwitch):
-                NodeID_G := NodeID_G::ToggleSwitch;
-        end;
-
-        case NodeID_G of
-            NodeID_G::GuidingButtonID:
-                StartNodeGuidingButtonID(Value_P);
-            NodeID_G::PutBoxID:
-                StartNodePutBoxID(EventName_P, Value_P, HasError_L);
-            NodeID_G::ToggleSwitch:
-                StartNodeToggleSwitch(Value_P);
-        end;
+        if Value then
+            LogisticType_G := LogisticType_G::WarehouseShipment
+        else
+            LogisticType_G := LogisticType_G::WarehouseActivity;
         ClearPutBox();
     end;
 
     local procedure ClearPutBox()
     begin
-        // CurrPage.Xpansion.UpdateElement(
-        //      Format(NodeID_G::PutBoxID),
-        //      'init',
-        //      'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
@@ -212,39 +239,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
         //       'keypressevent',
         //       'true');
         // end;
-    end;
-
-    local procedure "###Node###"()
-    begin
-    end;
-
-    local procedure StartNodeGuidingButtonID(Value_P: Text)
-    begin
-        Clear(Value_P);
-        MDEInformationMgt_GC.LookUpLogisticDocument(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT, Value_P, LogisticType_G);
-        CalcValues;
-    end;
-
-    local procedure StartNodePutBoxID(EventName_P: Text; Value_P: Text; var HasError_P: Boolean)
-    begin
-        if (not DeactivateScan_G) and (EventName_P in ['change', 'keypress']) then begin
-            if Value_P <> '' then begin
-                if not MDEInformationMgt_GC.LookUpLogisticDocument(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT, Value_P, LogisticType_G) then
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value_P))
-                else
-                    CalcValues;
-            end;
-        end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, '');
-        end;
-    end;
-
-    local procedure StartNodeToggleSwitch(Value_P: Text)
-    begin
-        if Value_P = 'True' then
-            LogisticType_G := LogisticType_G::WarehouseShipment;
-        if Value_P = 'False' then
-            LogisticType_G := LogisticType_G::WarehouseActivity;
     end;
 
     local procedure StartNodeQuantityField(Value_P: Text)

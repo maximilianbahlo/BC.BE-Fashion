@@ -21,230 +21,230 @@ page 5407737 "BET FN Regd Whse Activ Rqsts"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Activity Type"; "Activity Type")
+                field("Activity Type"; Rec."Activity Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Activity Type.';
                     Visible = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                     Visible = false;
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subtype.';
                     Visible = false;
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Source Line No."; "Source Line No.")
+                field("Source Line No."; Rec."Source Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Line No.';
                 }
-                field("Source Subline No."; "Source Subline No.")
+                field("Source Subline No."; Rec."Source Subline No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subline No.';
                     Visible = false;
                 }
-                field("Source Document"; "Source Document")
+                field("Source Document"; Rec."Source Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Whse. Replenishment from Zone"; "Whse. Replenishment from Zone")
+                field("Whse. Replenishment from Zone"; Rec."Whse. Replenishment from Zone")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Zone for Warehouse Replenishment.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Zone Code"; "Zone Code")
+                field("Zone Code"; Rec."Zone Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Zone Code.';
                     Visible = false;
                 }
-                field("Bin Code"; "Bin Code")
+                field("Bin Code"; Rec."Bin Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bin Code.';
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                     Visible = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("EAN-Code"; "EAN-Code")
+                field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EAN-Code.';
                 }
-                field("Unit of Measure Code"; "Unit of Measure Code")
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure Code.';
                 }
-                field("Qty. per Unit of Measure"; "Qty. per Unit of Measure")
+                field("Qty. per Unit of Measure"; Rec."Qty. per Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the quantity per Unit of Measure.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Visible = false;
                 }
-                field("Min. Qty."; "Min. Qty.")
+                field("Min. Qty."; Rec."Min. Qty.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the minimum quantity.';
                 }
-                field("Max. Qty."; "Max. Qty.")
+                field("Max. Qty."; Rec."Max. Qty.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the maximum quantity.';
                 }
-                field("Inventory Quantity"; "Inventory Quantity")
+                field("Inventory Quantity"; Rec."Inventory Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Quantity.';
                 }
-                field("Init. Replenisment Quantity"; "Init. Replenisment Quantity")
+                field("Init. Replenisment Quantity"; Rec."Init. Replenisment Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Init. Replenisment Quantity".';
                     Editable = false;
                 }
-                field("Quantity in Transit from Bin"; "Quantity in Transit from Bin")
+                field("Quantity in Transit from Bin"; Rec."Quantity in Transit from Bin")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Quantity in Transit from Bin".';
                 }
-                field("Quantity in Transit to Bin"; "Quantity in Transit to Bin")
+                field("Quantity in Transit to Bin"; Rec."Quantity in Transit to Bin")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Quantity in Transit to Bin".';
                 }
-                field("Quantity in Whse. Act. Req. L."; "Quantity in Whse. Act. Req. L.")
+                field("Quantity in Whse. Act. Req. L."; Rec."Quantity in Whse. Act. Req. L.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Quantity in Whse. Act. Req. L.".';
                 }
-                field("Max. Replenisment Quantity"; "Max. Replenisment Quantity")
+                field("Max. Replenisment Quantity"; Rec."Max. Replenisment Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the maximum replenishment quantity.';
                 }
-                field("Available Inventory From Replenishment Zone"; "Available Inv. From Repl. Zone")
+                field("Available Inventory From Replenishment Zone"; Rec."Available Inv. From Repl. Zone")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the available inventory on the replenishment zone.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Qty. Outstanding"; "Qty. Outstanding")
+                field("Qty. Outstanding"; Rec."Qty. Outstanding")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the outstanding quantity.';
                 }
-                field("Qty. Handled"; "Qty. Handled")
+                field("Qty. Handled"; Rec."Qty. Handled")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the handled quantity.';
                 }
-                field("Canceled Quantity"; "Canceled Quantity")
+                field("Canceled Quantity"; Rec."Canceled Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the canceled quantity.';
                     Editable = false;
                 }
-                field("Create from user"; "Create from user")
+                field("Create from user"; Rec."Create from user")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Create Date"; "Create Date")
+                field("Create Date"; Rec."Create Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creation date.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Create Time"; "Create Time")
+                field("Create Time"; Rec."Create Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creation time.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Manuell created"; "Manuell created")
+                field("Manuell created"; Rec."Manuell created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Document has been created manually.';
@@ -321,12 +321,12 @@ page 5407737 "BET FN Regd Whse Activ Rqsts"
         WarehouseMovementRequestsLbl: Label 'Warehouse Movement Requests';
         WarehouseActivityRequestsLbl: Label 'Warehouse Activity Requests';
     begin
-        case "Activity Type" of
-            "Activity Type"::"Put-away":
+        case Rec."Activity Type" of
+            Rec."Activity Type"::"Put-away":
                 exit(WarehousePutAwayRequestsLbl);
-            "Activity Type"::Pick:
+            Rec."Activity Type"::Pick:
                 exit(WarehousePickRequestsLbl);
-            "Activity Type"::Movement:
+            Rec."Activity Type"::Movement:
                 exit(WarehouseMovementRequestsLbl);
             else
                 exit(WarehouseActivityRequestsLbl);

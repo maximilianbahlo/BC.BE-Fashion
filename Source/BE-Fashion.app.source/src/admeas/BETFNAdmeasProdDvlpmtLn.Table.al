@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
 {
     // BEDAV bg LT 06.11.14
@@ -634,6 +633,3 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         RecRef_L.SetTable(AdmeasureLine_P);
     end;
 }
-
-//#pragma implicitwith restore
-

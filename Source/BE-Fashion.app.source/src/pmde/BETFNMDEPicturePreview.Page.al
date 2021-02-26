@@ -15,27 +15,29 @@ page 5407688 "BET FN MDE Picture Preview"
     {
         area(content)
         {
-            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
-            // {
+            usercontrol(Button; "BET FN Button")
+            {
+                ApplicationArea = All;
 
-            //     trigger ControlAddInReady()
-            //     begin
-            //         InitXpansionMDE();
-            //     end;
+                trigger OnReady()
+                begin
+                    InitializeButton();
+                end;
 
-            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-            //     begin
-            //         //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
-            //         if eventName = 'init' then
-            //             exit;
+                trigger OnValidate()
+                begin
+                    ValidateButton();
+                end;
+            }
+            usercontrol(Picture; "BET FN Picture")
+            {
+                ApplicationArea = All;
 
-            //         HandleXpansionMDE(nodeID, eventName, value);
-            //     end;
-
-            //     trigger CloseRequested()
-            //     begin
-            //     end;
-            // }
+                trigger OnReady()
+                begin
+                    InitializePicture();
+                end;
+            }
         }
     }
 
@@ -44,14 +46,32 @@ page 5407688 "BET FN MDE Picture Preview"
     }
 
     var
-        NextPictureLbl: Label 'Next Picture';
-        PictureNoCountLbl: Label 'Image %1 of %2';
         FashionDocument_GT: Record "BET FN Fashion Document";
-        XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox,TextEditor,NumPad,Image,Video,ExpressionCalculator;
-        NodeID_G: Option ItemPictureID,NextButtonID,LabelID;
+        NextPictureLbl: Label 'Next Picture';
+        PictureNoCountLbl: Label 'Image %1 of %2', Comment = '%1 %2';
         ShowMorePictures_G: Boolean;
         ActualPicture_G: Integer;
         PictureCount_G: Integer;
+
+    local procedure InitializeButton()
+    begin
+
+    end;
+
+    local procedure ValidateButton()
+    begin
+        NextPicture(FashionDocument_GT);
+    end;
+
+    local procedure InitializePicture()
+    begin
+        InitXpansionMDE();
+    end;
+
+    local procedure ValidatePicture()
+    begin
+
+    end;
 
     local procedure InitXpansionMDE()
     var
@@ -61,37 +81,19 @@ page 5407688 "BET FN MDE Picture Preview"
         Width_L: Integer;
         Height_L: Integer;
     begin
-        // if SetFashionDocFromMDEEntry(Rec, FashionDocument_GT) then begin
-        //     GetImage(Base64Img_L, Width_L, Height_L);
-        //     Lenght_L := Base64Img_L.Length;
-        //     if Lenght_L <> 0 then begin
-        //         if ShowMorePictures_G then
-        //             CurrPage.Xpansion.AddElement(
-        //                   Format(XpansionElements_G::PushButton),
-        //                   Format(NodeID_G::NextButtonID),
-        //                   '', // Parent
-        //                   'value:' + NextPictureLbl + '');
-        //         CurrPage.Xpansion.AddElement(
-        //           Format(XpansionElements_G::Image),
-        //           Format(NodeID_G::ItemPictureID),
-        //           '', // Parent
-        //           'url:' + Format(Base64Img_L) + ',width:100%,height:auto,caption:' + StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
-        //     end;
-        // end;
-    end;
+        if SetFashionDocFromMDEEntry(Rec, FashionDocument_GT) then begin
+            GetImage(Base64Img_L, Width_L, Height_L);
+            Lenght_L := Base64Img_L.Length();
+            if Lenght_L <> 0 then begin
+                if ShowMorePictures_G then begin
+                    CurrPage.Button.Create();
+                    CurrPage.Button.Text(NextPictureLbl);
+                    // Format(NodeID_G::NextButtonID)
+                end;
 
-    local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
-    begin
-        case NodeID_P of
-            Format(NodeID_G::NextButtonID):
-                NodeID_G := NodeID_G::NextButtonID;
-            else
-                exit;
-        end;
-
-        case NodeID_G of
-            NodeID_G::NextButtonID:
-                NextPicture(FashionDocument_GT);
+                CurrPage.Picture.Create();
+                // Format(NodeID_G::ItemPictureID),'url:' + Format(Base64Img_L) + ',width:100%,height:auto,caption:' + StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
+            end;
         end;
     end;
 
@@ -106,26 +108,17 @@ page 5407688 "BET FN MDE Picture Preview"
 
     local procedure SetFashionDocFromMDEEntry(var Item_PTT: Record Item temporary; var FashionDocument_PT: Record "BET FN Fashion Document"): Boolean
     var
-        TenantMedia_LT: Record "Tenant Media";
-        TenantMediaSet_LT: Record "Tenant Media Set";
-        FashionDocument_LT: Record "BET FN Fashion Document";
-        FileManagement_LC: Codeunit "File Management";
-        FullPictureFileName_L: Text;
-        OutStream_L: OutStream;
-        PK_L: array[4] of Text;
-        EntryNo_L: Integer;
-        I_L: Integer;
-        Text001_L: Label 'No Item Picture for %1 %2 exists.';
+        NoItemPictureMsg: Label 'No Item Picture for %1 %2 exists.', Comment = '%1 %2';
     begin
         FashionDocument_PT.Reset();
         FashionDocument_PT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Default Picture");
         FashionDocument_PT.SetRange("Source Table", Database::Item);
         FashionDocument_PT.Ascending(false);
         FashionDocument_PT.SetRange("Source Field 1", Item_PTT."No.");
-        PictureCount_G := FashionDocument_PT.Count;
+        PictureCount_G := FashionDocument_PT.Count();
         ShowMorePictures_G := PictureCount_G > 1;
-        if not FashionDocument_PT.FindSet then
-            Message(Text001_L, 'EAN', Item_PTT."No.")
+        if not FashionDocument_PT.FindSet() then
+            Message(NoItemPictureMsg, 'EAN', Item_PTT."No.")
         else
             exit(true);
     end;
@@ -138,12 +131,11 @@ page 5407688 "BET FN MDE Picture Preview"
         Width_L: Integer;
         Height_L: Integer;
     begin
-        if FashionDocument_PT.Next = 0 then begin
+        if FashionDocument_PT.Next() = 0 then
             SetFashionDocFromMDEEntry(Rec, FashionDocument_PT);
-        end;
 
         GetImage(Base64Img_L, Width_L, Height_L);
-        Lenght_L := Base64Img_L.Length;
+        Lenght_L := Base64Img_L.Length();
         if Lenght_L <> 0 then begin
             ActualPicture_G += 1;
             if ActualPicture_G > PictureCount_G then

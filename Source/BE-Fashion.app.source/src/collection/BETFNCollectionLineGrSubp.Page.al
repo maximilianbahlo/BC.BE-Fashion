@@ -17,72 +17,72 @@ page 5138728 "BET FN Collection Line Gr Subp"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Source Typ"; "Source Typ")
+                field("Source Typ"; Rec."Source Typ")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Typ.';
                 }
-                field("Source Code"; "Source Code")
+                field("Source Code"; Rec."Source Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Code.';
                 }
-                field("Source Description"; "Source Description")
+                field("Source Description"; Rec."Source Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Description.';
                 }
-                field("Target Group"; "Target Group")
+                field("Target Group"; Rec."Target Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Target Group.';
                 }
-                field("Price Level"; "Price Level")
+                field("Price Level"; Rec."Price Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Level.';
                 }
-                field("Planed Quantity of Sales"; "Planed Quantity of Sales")
+                field("Planed Quantity of Sales"; Rec."Planed Quantity of Sales")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planed Quantity of Sales.';
                 }
-                field("Unit Cost"; "Unit Cost")
+                field("Unit Cost"; Rec."Unit Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
                 }
-                field("Gross Sales Price"; "Gross Sales Price")
+                field("Gross Sales Price"; Rec."Gross Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Sales Price.';
                 }
-                field("Profit %"; "Profit %")
+                field("Profit %"; Rec."Profit %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Profit %.';
                 }
-                field("Planed Turnover"; "Planed Turnover")
+                field("Planed Turnover"; Rec."Planed Turnover")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planed Turnover.';
                 }
-                field("Nos. Items planned"; "Nos. Items planned")
+                field("Nos. Items planned"; Rec."Nos. Items planned")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Items planned.';
                 }
-                field("Nos. Colours per Item planned"; "Nos. Colours per Item planned")
+                field("Nos. Colours per Item planned"; Rec."Nos. Colours per Item planned")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Colours per Item planned.';
                 }
-                field("Nos. Styles"; "Nos. Styles")
+                field("Nos. Styles"; Rec."Nos. Styles")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Styles.';
@@ -103,70 +103,70 @@ page 5138728 "BET FN Collection Line Gr Subp"
                     Caption = 'Status';
                     ExtendedDatatype = Ratio;
                 }
-                field(FDim1; FDim1)
+                field(FDim1; Rec.FDim1)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 1.';
                     CaptionClass = DimCaption[1];
                     Visible = false;
                 }
-                field(FDim2; FDim2)
+                field(FDim2; Rec.FDim2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 2.';
                     CaptionClass = DimCaption[2];
                     Visible = false;
                 }
-                field(FDim3; FDim3)
+                field(FDim3; Rec.FDim3)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 3.';
                     CaptionClass = DimCaption[3];
                     Visible = false;
                 }
-                field(FDim4; FDim4)
+                field(FDim4; Rec.FDim4)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 4.';
                     CaptionClass = DimCaption[4];
                     Visible = false;
                 }
-                field(FDim5; FDim5)
+                field(FDim5; Rec.FDim5)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 5.';
                     CaptionClass = DimCaption[5];
                     Visible = false;
                 }
-                field(FDim6; FDim6)
+                field(FDim6; Rec.FDim6)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 6.';
                     CaptionClass = DimCaption[6];
                     Visible = false;
                 }
-                field(FDim7; FDim7)
+                field(FDim7; Rec.FDim7)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 7.';
                     CaptionClass = DimCaption[7];
                     Visible = false;
                 }
-                field(FDim8; FDim8)
+                field(FDim8; Rec.FDim8)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 8.';
                     CaptionClass = DimCaption[8];
                     Visible = false;
                 }
-                field(FDim9; FDim9)
+                field(FDim9; Rec.FDim9)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 9.';
                     CaptionClass = DimCaption[9];
                     Visible = false;
                 }
-                field(FDim10; FDim10)
+                field(FDim10; Rec.FDim10)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fashion Dimension 10.';
@@ -202,7 +202,7 @@ page 5138728 "BET FN Collection Line Gr Subp"
 
     trigger OnAfterGetRecord()
     begin
-        CalcCreatedItems(Rec, NosOfItems_G, NosOfReleasedItems_G);
+        Rec.CalcCreatedItems(Rec, NosOfItems_G, NosOfReleasedItems_G);
         if NosOfItems_G <> 0 then
             Value_G := NosOfReleasedItems_G / NosOfItems_G * 10000
         else
@@ -323,7 +323,7 @@ page 5138728 "BET FN Collection Line Gr Subp"
     [Scope('OnPrem')]
     procedure FormCreateItems()
     begin
-        CreateItemDummies(Rec);
+        Rec.CreateItemDummies(Rec);
     end;
 }
 

@@ -23,61 +23,86 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             {
                 ApplicationArea = All;
             }
-            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
-            // {
+            usercontrol(Button; "BET FN Button")
+            {
+                ApplicationArea = All;
 
-            //     trigger ControlAddInReady()
-            //     begin
-            //         InitXpansionMDE();
-            //     end;
+                trigger OnReady()
+                begin
+                    InitializeButton();
+                end;
 
-            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-            //     begin
-            //         HandleXpansionMDE(nodeID, eventName, value, Rec);
-            //     end;
+                trigger OnValidate()
+                begin
+                    ValidateButton();
+                end;
+            }
+            usercontrol(ScanField; "BET FN ScanField")
+            {
+                ApplicationArea = All;
 
-            //     trigger CloseRequested()
-            //     begin
-            //     end;
-            // }
-            field("Location Code"; "Location Code")
+                trigger OnReady()
+                begin
+                    InitializeScanField();
+                end;
+
+                trigger OnValidate(Value: Text)
+                begin
+                    ValidateScanField(Value);
+                end;
+            }
+            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            {
+                ApplicationArea = All;
+
+                trigger OnReady()
+                begin
+                    InitializeToggleSwitch();
+                end;
+
+                trigger OnValidate(Value: Boolean)
+                begin
+                    ValidateToggleSwitch(Value);
+                end;
+            }
+            field("Location Code"; Rec."Location Code")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current Location.';
             }
-            field("Phys. Inventory Order No."; "Phys. Inventory Order No.")
+            field("Phys. Inventory Order No."; Rec."Phys. Inventory Order No.")
             {
                 ApplicationArea = All;
                 Caption = 'Order No.';
                 ToolTip = 'Specifies the current inventory order number.';
             }
-            field("Phys. Inventory Recording No."; "Phys. Inventory Recording No.")
+            field("Phys. Inventory Recording No."; Rec."Phys. Inventory Recording No.")
             {
                 ApplicationArea = All;
                 Caption = 'Recording No.';
                 ToolTip = 'Specifies the current recording no.';
             }
-            field("Item No."; "Item No.")
+            field("Item No."; Rec."Item No.")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current item number.';
             }
-            field(Colour; Colour)
+            field(Colour; Rec.Colour)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current colour of the current Item.';
             }
-            field("Size Run"; "Size Run")
+            field("Size Run"; Rec."Size Run")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current size run.';
             }
-            field(Size; Size)
+            field(Size; Rec.Size)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current size.';
             }
-            field(Quantity; Quantity)
+            field(Quantity; Rec.Quantity)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current quantity.';
@@ -169,106 +194,113 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin
-        Init();
+        Rec.Init();
         MDEPhysInventoryMgt_LC.InitMDEPhysInvt(Rec, false);
-        Insert();
+        Rec.Insert();
     end;
 
     var
-        MDEProcess_GTT: Record "BET FN MDE Process" temporary;
+        TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
         ScanState_G: Option Bin,Item,Location,"Phys.Inventory",Recording;
-        XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox,NumPad;
-        NodeID_G: Option GuidingButtonID,ToggleSwitchID,PutBoxID;
-        RecordingLbl: Label 'Recording';
         Cancel_G: Boolean;
         DeactivateScan_G: Boolean;
-        NodeWasNotImplementedErr: Label 'Node id %1 not implemented.';
+        RecordingLbl: Label 'Recording';
+        NodeWasNotImplementedErr: Label 'Node id %1 not implemented.', Comment = '%1';
         InventoryOrderLbl: Label 'Phys. Inventory Order';
         newRecordingLbl: Label 'New Recording';
         ItemLbl: Label 'Item';
 
-    local procedure InitXpansionMDE()
+    local procedure InitializeButton()
     var
-        CancelLbl: Label 'Cancel Active/Cancel Inactive';
-        LocationLbl: Label 'Location';
         ChooseLocationLbl: Label 'Choose Location';
         WarehouseReceiptLbl: Label 'Whse. Receipt';
-        ChooseWarehouseReceiptLbl: Label 'Choose Whse. Receipt';
     begin
         //Anzeige je Nach Status
-        // if MDEProcess_GTT."Location Code" <> '' then begin
-        //     ScanState_G := ScanState_G::"Phys.Inventory";
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + WarehouseReceiptLbl + ',colour:normal');
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + ChooseWarehouseReceiptLbl + ',scanactive:false');
-        // end else begin
-        //     ScanState_G := ScanState_G::Location;
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + ChooseLocationLbl + ',colour:normal');
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + LocationLbl + ',scanactive:false');
-        // end;
+        if TempMDEProcess_GTT."Location Code" <> '' then begin
+            ScanState_G := ScanState_G::"Phys.Inventory";
 
-        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitchID), '', 'value:' + CancelLbl + ',active:false');
-        // Cancel_G := false;
+            CurrPage.Button.Create();
+            CurrPage.Button.Text(WarehouseReceiptLbl);
+            // Format(NodeID_G::GuidingButtonID)
+        end else begin
+            ScanState_G := ScanState_G::Location;
+
+            CurrPage.Button.Create();
+            CurrPage.Button.Text(ChooseLocationLbl);
+            // Format(NodeID_G::GuidingButtonID)
+        end;
+        Cancel_G := false;
     end;
 
-    local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text; var MDEProcess_PT: Record "BET FN MDE Process")
+    local procedure ValidateButton()
     begin
-        if EventName_P = 'init' then
-            exit;
-
-        case NodeID_P of
-            Format(NodeID_G::GuidingButtonID):
-                NodeID_G := NodeID_G::GuidingButtonID;
-            Format(NodeID_G::ToggleSwitchID):
-                NodeID_G := NodeID_G::ToggleSwitchID;
-            Format(NodeID_G::PutBoxID):
-                NodeID_G := NodeID_G::PutBoxID;
-            else
-                PlaySound(Enum::"BET FN BET FN AudioType"::Error);
-                Error(NodeWasNotImplementedErr);
+        case ScanState_G of
+            ScanState_G::Location:
+                begin
+                    SelectLocation(Rec);
+                    LocationScan(Rec, Rec."Location Code");
+                end;
+            ScanState_G::"Phys.Inventory":
+                begin
+                    SelectPhysInvtOrder(Rec);
+                    PhysInventoryScan(Rec, Rec."Phys. Inventory Order No.");
+                end;
+            ScanState_G::Recording:
+                CreateNewPhysInvtRecording(Rec); //neu Erfassung bleibt stehen, Scanbar wäre eine bestehende erfassung
+            ScanState_G::Item:
+                CreateNewPhysInvtRecording(Rec);
         end;
+    end;
 
-        case NodeID_G of
-            NodeID_G::ToggleSwitchID:
-                begin
-                    case ScanState_G of
-                        ScanState_G::Item:
-                            SwitchToggle(Value_P);
-                    end;
-                end;
+    local procedure InitializeScanField()
+    var
+        ChooseWarehouseReceiptLbl: Label 'Choose Whse. Receipt';
+        LocationLbl: Label 'Location';
+    begin
+        //Anzeige je Nach Status
+        if TempMDEProcess_GTT."Location Code" <> '' then begin
+            ScanState_G := ScanState_G::"Phys.Inventory";
+            CurrPage.ScanField.Create();
+            CurrPage.ScanField.Title(ChooseWarehouseReceiptLbl);
+            // Format(NodeID_G::PutBoxID), '', 'keypressevent:true,scanactive:false');
+        end else begin
+            ScanState_G := ScanState_G::Location;
+            CurrPage.ScanField.Create();
+            CurrPage.ScanField.Title(LocationLbl);
+            // Format(NodeID_G::PutBoxID), '', 'keypressevent:true,scanactive:false');
+        end;
+        Cancel_G := false;
+    end;
 
-            NodeID_G::PutBoxID:
-                begin
-                    case ScanState_G of
-                        ScanState_G::Location:
-                            LocationScan(MDEProcess_PT, Value_P);
-                        ScanState_G::"Phys.Inventory":
-                            PhysInventoryScan(MDEProcess_PT, Value_P);
-                        ScanState_G::Recording:
-                            RecordingScan(MDEProcess_PT, Value_P);
-                        ScanState_G::Item:
-                            ItemScan(MDEProcess_PT, Value_P);
-                    end;
-                end;
+    local procedure ValidateScanField(Value: Text)
+    begin
+        case ScanState_G of
+            ScanState_G::Location:
+                LocationScan(Rec, Value);
+            ScanState_G::"Phys.Inventory":
+                PhysInventoryScan(Rec, Value);
+            ScanState_G::Recording:
+                RecordingScan(Rec, Value);
+            ScanState_G::Item:
+                ItemScan(Rec, Value);
+        end;
+    end;
 
-            NodeID_G::GuidingButtonID:
-                begin
-                    case ScanState_G of
-                        ScanState_G::Location:
-                            begin
-                                SelectLocation(MDEProcess_PT);
-                                LocationScan(MDEProcess_PT, MDEProcess_PT."Location Code");
-                            end;
-                        ScanState_G::"Phys.Inventory":
-                            begin
-                                SelectPhysInvtOrder(MDEProcess_PT);
-                                PhysInventoryScan(MDEProcess_PT, MDEProcess_PT."Phys. Inventory Order No.");
-                            end;
-                        ScanState_G::Recording:
-                            CreateNewPhysInvtRecording(MDEProcess_PT); //neu Erfassung bleibt stehen, Scanbar wäre eine bestehende erfassung
-                        ScanState_G::Item:
-                            CreateNewPhysInvtRecording(MDEProcess_PT);
-                    end;
-                end;
+    local procedure InitializeToggleSwitch()
+    var
+        CancelLbl: Label 'Cancel Active/Cancel Inactive';
+    begin
+        CurrPage.ToggleSwitch.Create();
+        CurrPage.ToggleSwitch.Text(CancelLbl);
+        // Format(NodeID_G::ToggleSwitchID)
+        Cancel_G := false;
+    end;
+
+    local procedure ValidateToggleSwitch(Value: Boolean)
+    begin
+        case ScanState_G of
+            ScanState_G::Item:
+                SwitchToggle(Value);
         end;
     end;
 
@@ -285,13 +317,13 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     begin
         MDEProcess_PT.TestField("Phys. Inventory Order No.");
         MDEProcess_PT.TestField("Phys. Inventory Recording No.");
-        if MDEPhysInventoryMgt_LC.ScannedItemCodeIsValid(MDEProcess_PT, MDEProcess_GTT, Value_P, ErrorMessage_L, Cancel_G) then begin
+        if MDEPhysInventoryMgt_LC.ScannedItemCodeIsValid(MDEProcess_PT, TempMDEProcess_GTT, Value_P, ErrorMessage_L, Cancel_G) then begin
             PlaySound(Enum::"BET FN BET FN AudioType"::Success);
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET FN BET FN AudioType"::Error);
         end;
-        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -301,16 +333,16 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     begin
         if MDEPhysInventoryMgt_LC.LocationCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET FN BET FN AudioType"::Success);
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::GuidingButtonID), 'init', 'value:' + InventoryOrderLbl);
+            CurrPage.Button.Text(InventoryOrderLbl);
 
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + InventoryOrderLbl);
+            CurrPage.ScanField.Text('');
+            CurrPage.ScanField.Title(InventoryOrderLbl);
             ScanState_G := ScanState_G::"Phys.Inventory";
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET FN BET FN AudioType"::Error);
         end;
-        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure PhysInventoryScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -320,16 +352,16 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     begin
         if MDEPhysInventoryMgt_LC.PhysInvOrderCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET FN BET FN AudioType"::Success);
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::GuidingButtonID), 'init', 'value:' + newRecordingLbl);
+            CurrPage.Button.Text(newRecordingLbl);
 
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + RecordingLbl);
+            CurrPage.ScanField.Text('');
+            CurrPage.ScanField.Title(RecordingLbl);
             ScanState_G := ScanState_G::Recording;
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET FN BET FN AudioType"::Error);
         end;
-        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure RecordingScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -339,16 +371,17 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     begin
         if MDEPhysInventoryMgt_LC.PhysInvRecordingCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET FN BET FN AudioType"::Success);
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::GuidingButtonID), 'init', 'value:' + newRecordingLbl);
+            CurrPage.Button.Text(newRecordingLbl);
 
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + ItemLbl);
+            CurrPage.ScanField.Text('');
+            CurrPage.ScanField.Title(ItemLbl);
+
             ScanState_G := ScanState_G::Item;
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET FN BET FN AudioType"::Error);
         end;
-        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure ShowScanResult(var MDEProcess_PT: Record "BET FN MDE Process")
@@ -358,11 +391,11 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         MDEPhysInventoryMgt_LC.ShowPhysInvtRecLines(MDEProcess_PT);
     end;
 
-    local procedure SwitchToggle(Value_P: Text)
+    local procedure SwitchToggle(Value_P: Boolean)
     begin
-        if Value_P = 'True' then
-            Cancel_G := true;
-        if Value_P = 'False' then
+        if Value_P then
+            Cancel_G := true
+        else
             Cancel_G := false;
     end;
 
@@ -371,7 +404,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin
         MDEPhysInventoryMgt_LC.CreateNewPhysInvtRecording(MDEProcess_PT);
-        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitchID), 'init', 'active:false');
+        CurrPage.ToggleSwitch.State(false);
         Cancel_G := false;
         ScanState_G := ScanState_G::Item
     end;
@@ -387,7 +420,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin
-        MDEPhysInventoryMgt_LC.SetQuantity(MDEProcess_PT, MDEProcess_GTT);
+        MDEPhysInventoryMgt_LC.SetQuantity(MDEProcess_PT, TempMDEProcess_GTT);
     end;
 
     local procedure SelectPhysInvtOrder(var MDEProcess_PT: Record "BET FN MDE Process")
@@ -409,7 +442,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
         DeactivateScan_G := true;
-        MDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(MDEProcess_GTT.Quantity);
+        TempMDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(TempMDEProcess_GTT.Quantity);
         DeactivateScan_G := false;
     end;
 }

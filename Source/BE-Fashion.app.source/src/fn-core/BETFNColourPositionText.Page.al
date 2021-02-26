@@ -20,7 +20,7 @@ page 5138681 "BET FN Colour Position Text"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';

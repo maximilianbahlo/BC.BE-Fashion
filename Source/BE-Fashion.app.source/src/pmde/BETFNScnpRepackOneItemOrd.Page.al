@@ -63,7 +63,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
                     trigger OnValidate()
                     begin
-                        EvaluateInput;
+                        EvaluateInput();
                     end;
                 }
                 // usercontrol(FocusHandler; "Beterna.NavAddins.FocusHandler")
@@ -103,14 +103,14 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 group("Shipment Informations")
                 {
                     Caption = 'Shipment Informations';
-                    field("WarehouseShipmentHeader_GT.""No."""; WarehouseShipmentHeader_GT."No.")
+                    field(WhseShipmentNo; WarehouseShipmentHeader_GT."No.")
                     {
                         ApplicationArea = All;
                         Caption = 'Whs. Shipment No.';
                         Editable = false;
                         ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                     }
-                    field("WarehouseShipmentHeader_GT.""Shipping Agent Code"" + '  ' + WarehouseShipmentHeader_GT.""Shipping Agent Name"""; WarehouseShipmentHeader_GT."Shipping Agent Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipping Agent Name")
+                    field(ShipmentAgent; WarehouseShipmentHeader_GT."Shipping Agent Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipping Agent Name")
                     {
                         ApplicationArea = All;
                         Caption = 'Shipment Agent';
@@ -124,7 +124,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         Editable = false;
                         ToolTip = 'Specifies the delivery conditions of the related shipment, such as free on board (FOB).';
                     }
-                    field("Customer_GT.""No."""; Customer_GT."No.")
+                    field(CustomerNo; Customer_GT."No.")
                     {
                         ApplicationArea = All;
                         Caption = 'Customer No.';
@@ -153,49 +153,49 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 group("Ship-to Address")
                 {
                     Caption = 'Ship-to Address';
-                    field("WarehouseShipmentHeader_GT.""Ship-to Name"""; WarehouseShipmentHeader_GT."BET FN Ship To Name")
+                    field(ShipToName; WarehouseShipmentHeader_GT."BET FN Ship To Name")
                     {
                         ApplicationArea = All;
                         Caption = 'Ship-to Name';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
-                    field("WarehouseShipmentHeader_GT.""Ship-to Name 2"""; WarehouseShipmentHeader_GT."BET FN Ship To Name 2")
+                    field(ShipToName2; WarehouseShipmentHeader_GT."BET FN Ship To Name 2")
                     {
                         ApplicationArea = All;
                         Caption = 'Ship-to Name 2';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
-                    field("WarehouseShipmentHeader_GT.""Ship-to Address"""; WarehouseShipmentHeader_GT."BET FN Ship To Address")
+                    field(ShipToAddress; WarehouseShipmentHeader_GT."BET FN Ship To Address")
                     {
                         ApplicationArea = All;
                         Caption = 'Ship-to Address';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
-                    field("WarehouseShipmentHeader_GT.""Ship-to Address 2"""; WarehouseShipmentHeader_GT."BET FN Ship To Address 2")
+                    field(ShipToAddress2; WarehouseShipmentHeader_GT."BET FN Ship To Address 2")
                     {
                         ApplicationArea = All;
                         Caption = 'Ship-to Address 2';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
-                    field("WarehouseShipmentHeader_GT.""Ship-to Post Code"""; WarehouseShipmentHeader_GT."BET FN Ship To Posting Code")
+                    field(ShipToPostCode; WarehouseShipmentHeader_GT."BET FN Ship To Posting Code")
                     {
                         ApplicationArea = All;
                         Caption = 'Ship-to Post Code';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
-                    field("WarehouseShipmentHeader_GT.""Ship-to City"""; WarehouseShipmentHeader_GT."BET FN Ship To City")
+                    field(ShipToCity; WarehouseShipmentHeader_GT."BET FN Ship To City")
                     {
                         ApplicationArea = All;
                         Caption = 'Ship-to City';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
-                    field("WarehouseShipmentHeader_GT.""Ship-to County"""; WarehouseShipmentHeader_GT."BET FN Ship To County")
+                    field(ShipToCounty; WarehouseShipmentHeader_GT."BET FN Ship To County")
                     {
                         ApplicationArea = All;
                         Caption = 'Ship-to County';
@@ -220,7 +220,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         Editable = false;
                         ToolTip = 'Specifies the Package Type of the current Package.';
                     }
-                    field("PackageHeader_GT.""No."""; PackageHeader_GT."No.")
+                    field(PackageNo; PackageHeader_GT."No.")
                     {
                         ApplicationArea = All;
                         Caption = 'Package No.';
@@ -251,17 +251,17 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     trigger OnAfterGetCurrRecord()
     begin
-        InitPackageFilter;
+        InitPackageFilter();
     end;
 
     trigger OnAfterGetRecord()
     begin
-        InitPackageFilter;
+        InitPackageFilter();
     end;
 
     trigger OnOpenPage()
     begin
-        InitOpenPage;
+        InitOpenPage();
     end;
 
     var
@@ -291,32 +291,32 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         Input_G: Text;
         ErrorMsg_G: Text;
         Hint_G: Text;
-        QtyOverInWhsShipmentErr: Label 'Qty. for Shipment %1 exceeded.';
+        QtyOverInWhsShipmentErr: Label 'Qty. for Shipment %1 exceeded.', Comment = '%1';
         ScanAtFirstWhsShipmentErr: Label 'Scan at first a Whse. Shipment.';
-        InvalidValueOnePlaceHolderErr: Label 'Invalid Value. %1';
-        TwoPlaceHolderErr: Label '%1 / %2';
+        InvalidValueOnePlaceHolderErr: Label 'Invalid Value. %1', Comment = '%1';
+        TwoPlaceHolderErr: Label '%1 / %2', Comment = '%1 %2';
         ScanAtFirstPackageTypeErr: Label 'At first scan package type or select package manually.';
         ChooseNoPackageErr: Label 'No package selected';
-        NoItemErr: Label 'Item %1 not found';
-        NoColourErr: Label 'Colour %1 not found';
-        NoSizeErr: Label 'Size %1 not found';
-        SaveWeightMsg: Label 'Weight %1 saved to package %2';
+        NoItemErr: Label 'Item %1 not found', Comment = '%1';
+        NoColourErr: Label 'Colour %1 not found', Comment = '%1';
+        NoSizeErr: Label 'Size %1 not found', Comment = '%1';
+        SaveWeightMsg: Label 'Weight %1 saved to package %2', Comment = '%1 %2';
         ExpectWeightMsg: Label 'Weight expected';
-        ScannedValueTwoPlaceHolderMsg: Label 'Qty. %1 of item %2 scanned into package';
+        ScannedValueTwoPlaceHolderMsg: Label 'Qty. %1 of item %2 scanned into package', Comment = '%1 %2';
         WeightNotNegativeErr: Label 'The weight must not be negative';
         WeightMsg: Label 'Enter the weight';
-        PackageChooseMsg: Label 'Chosen package %1 manually';
-        PackageNoTypErr: Label 'Package %1 has no package type';
-        PackageNoExistsErr: Label 'Package %1 does not exist';
-        NoPackageForWhsShipmentErr: Label 'No packages available for Shipment %1';
+        PackageChooseMsg: Label 'Chosen package %1 manually', Comment = '%1';
+        PackageNoTypErr: Label 'Package %1 has no package type', Comment = '%1';
+        PackageNoExistsErr: Label 'Package %1 does not exist', Comment = '%1';
+        NoPackageForWhsShipmentErr: Label 'No packages available for Shipment %1', Comment = '%1';
         SkipChoosePackageErr: Label 'Manual Package Choice aborted';
-        PackageTypNoExistsErr: Label 'Package type %1 does not exist';
-        NoPackageScanErr: Label 'There was still no package scanned for Whse. Shipment %1.\ Do you want to continue?';
-        NotCompletlyScannedErr: Label 'The Whse. Shipment %1 has not been fully scanned.\\Remaining Qty.: %2\\Do you want to under deliver?';
-        NotValiWeightErr: Label 'No valid weight: %1';
-        PackagesWithoutWeightErr: Label 'There are %1 packets without weight.\ Back to the scanning mask?';
-        FourPlaceHoldersErr: Label 'Field %1 in %2 %3 is not entered.';
-        NotReleasedErr: Label 'Shipment %1 is not released.';
+        PackageTypNoExistsErr: Label 'Package type %1 does not exist', Comment = '%1';
+        NoPackageScanErr: Label 'There was still no package scanned for Whse. Shipment %1.\ Do you want to continue?', Comment = '%1';
+        NotCompletlyScannedErr: Label 'The Whse. Shipment %1 has not been fully scanned.\\Remaining Qty.: %2\\Do you want to under deliver?', Comment = '%1 %2';
+        NotValiWeightErr: Label 'No valid weight: %1', Comment = '%1';
+        PackagesWithoutWeightErr: Label 'There are %1 packets without weight.\ Back to the scanning mask?', Comment = '%1';
+        FourPlaceHoldersErr: Label 'Field %1 in %2 %3 is not entered.', Comment = '%1 %2 %3';
+        NotReleasedErr: Label 'Shipment %1 is not released.', Comment = '%1';
         QtyTotal_G: Decimal;
         QtyTotalPacked_G: Decimal;
         QtyEanPacked_G: Decimal;
@@ -324,22 +324,22 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         QtyTotalToPack_G: Decimal;
         PackageCount_G: Integer;
         RepackContainerMsg: Label 'Repack Container to Package';
-        ScannedContainerLbl: Label 'Container No. %1 scanned';
-        ScannedPackageTypeLbl: Label 'Packagetype %1 scanned';
+        ScannedContainerLbl: Label 'Container No. %1 scanned', Comment = '%1';
+        ScannedPackageTypeLbl: Label 'Packagetype %1 scanned', Comment = '%1';
         ScanContainerNoErr: Label 'Please, scan Containerno. ';
-        NoPackageForContainerErr: Label 'For Containernr %1 dont found a package.';
+        NoPackageForContainerErr: Label 'For Containernr %1 dont found a package.', Comment = '%1';
         ModeWeight_G: Boolean;
         ScanSequenceLbl: Label '1. Scan Container / 2. Scan EAN / 3. Scan Shipping Unit / 4. Scan Weight';
-        EanNotIncludeContainerErr: Label 'EAN %1 not included in Container %2.';
+        EanNotIncludeContainerErr: Label 'EAN %1 not included in Container %2.', Comment = '%1 %2';
         ScanAtFirstEANErr: Label 'Scan at first a EAN Code.';
         PickingCarriageIsEmptyMsg: Label 'Picking Carriage are empty. All piece are shipped.';
-        ShippingAgendMustbeFilledErr: Label 'Shipping Agend must be filled in Whse. Shipment %1.';
+        ShippingAgendMustbeFilledErr: Label 'Shipping Agend must be filled in Whse. Shipment %1.', Comment = '%1';
 
     local procedure InitOpenPage()
     begin
         Information_G := RepackContainerMsg;
         Information2_G := ScanSequenceLbl;
-        InitPackageFilter;
+        InitPackageFilter();
 
         BEWarehouseSetup_GT.Get();
         BEWarehouseSetup_GT.TestField("Scan Code Weight");
@@ -349,11 +349,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
         if OpenShipment_G <> '' then begin
             Input_G := OpenShipment_G;
-            EvaluateInput;
+            EvaluateInput();
         end;
-        if OpenPackage_G <> '' then begin
+        if OpenPackage_G <> '' then
             PackageLookUp(OpenPackage_G);
-        end;
 
         OpenShipment_G := '';
         OpenPackage_G := '';
@@ -368,13 +367,13 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     procedure EvaluateInput()
     var
-        ScanMgt_LC: Codeunit "BET FN General Scan Mgt";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         ShippingUnit_LT: Record "BET FN Shipping Unit";
         EAN_LT: Record "BET FN EAN";
         PackageHeader_LT: Record "BET FN Package Header";
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
+        ScanMgt_LC: Codeunit "BET FN General Scan Mgt";
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
         NewPackageNo_L: Code[20];
@@ -453,13 +452,13 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         exit;
                     end;
 
-                    if not CheckShippingAgent then begin
+                    if not CheckShippingAgent() then begin
                         ClearValues(1);
                         exit;
                     end;
                     EAN_GT := EAN_LT;
                     Hint_G := StrSubstNo(ScannedValueTwoPlaceHolderMsg, Multiplier_G, Item_GT."No.");
-                    UpdateQuantities;
+                    UpdateQuantities();
                     ClearValues(3);
                 end else
                     ClearValues(2);
@@ -503,32 +502,32 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         ClearValues(2);
                         exit;
                     end;
-                    Commit;
+                    Commit();
 
                     case Customer_GT."BET FN Package List" of
                         Customer_GT."BET FN Package List"::Label:                              // auf Etikett
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
-                                PackageHeader_LT.SetRecFilter;
+                                PackageHeader_LT.SetRecFilter();
                                 REPORT.RunModal(5079415, false, false, PackageHeader_LT);
                             end;
 
                         Customer_GT."BET FN Package List"::Document:                         //Auf Papier
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
-                                PackageHeader_LT.SetRecFilter;
+                                PackageHeader_LT.SetRecFilter();
                                 REPORT.RunModal(5079414, false, false, PackageHeader_LT);
                             end;
 
                         Customer_GT."BET FN Package List"::"Label and Document":
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
-                                PackageHeader_LT.SetRecFilter;
+                                PackageHeader_LT.SetRecFilter();
                                 REPORT.RunModal(5079415, true, false, PackageHeader_LT);
 
                                 Clear(PackageHeader_LT);
                                 PackageHeader_LT := NewPackageHeaderG_GT;
-                                PackageHeader_LT.SetRecFilter;
+                                PackageHeader_LT.SetRecFilter();
                                 REPORT.RunModal(5079414, false, false, PackageHeader_LT);
                             end;
                     end;
@@ -539,10 +538,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     Hint_G := StrSubstNo(SaveWeightMsg, Weight_L, NewPackageHeaderG_GT."No.");
 
                     //WA Direkt buchen
-                    DirectShipmentPosting;
+                    DirectShipmentPosting();
 
                     //Meldung wenn Wagen leer
-                    MessageIfPickingCarriageIsEmpty;
+                    MessageIfPickingCarriageIsEmpty();
 
                     ClearValues(4);
 
@@ -593,7 +592,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     exit;
                 end;
             end else
-                PackageHeader_LT.FindFirst;
+                PackageHeader_LT.FindFirst();
             if not PackageHeader_GT.Get(PackageHeader_LT."No.") then begin
                 SetError(StrSubstNo(PackageNoExistsErr, PackageHeader_LT."No."));
                 ClearValues(1);
@@ -617,9 +616,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
     local procedure SetError(ErrorMsg_P: Text)
-    var
-        [RunOnClient]
-        SystemSounds_L: DotNet SystemSounds;
     begin
         ErrorMsg_G := ErrorMsg_P;
 
@@ -655,7 +651,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         SetError(ScanAtFirstEANErr);
                         exit;
                     end;
-                    if not CheckWhseShipment then
+                    if not CheckWhseShipment() then
                         exit(false);
                 end;
             3: // EAN
@@ -680,11 +676,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         exit;
                     end;
 
-                    if not CheckWhseShipment then
+                    if not CheckWhseShipment() then
                         exit(false);
-                    if not CheckPackageType then
+                    if not CheckPackageType() then
                         exit(false);
-                    if not CheckPackage then
+                    if not CheckPackage() then
                         exit(false);
                 end;
             else
@@ -868,7 +864,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
         PackageLine_LT.SetRange("EAN-Code", EAN_PT.Code);
-        if not PackageLine_LT.FindFirst then begin
+        if not PackageLine_LT.FindFirst() then begin
             SetError(StrSubstNo(EanNotIncludeContainerErr, EAN_PT.Code, PackageHeader_PT."No."));
             exit(false);
         end;
@@ -880,8 +876,8 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         WarehouseShipmentHeader_LT.CalcFields("BET FN Shipment Method Desc");
         WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
 
-        GetCustomer;
-        UpdateQuantities;
+        GetCustomer();
+        UpdateQuantities();
 
         exit(true);
     end;
@@ -1007,7 +1003,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
             WarehouseShipmentLine_LT.SetRange("Item No.", EAN_GT."Item No.");
             WarehouseShipmentLine_LT.SetRange("Variant Code", EAN_GT."Variant Code");
-            if WarehouseShipmentLine_LT.FindSet then
+            if WarehouseShipmentLine_LT.FindSet() then
                 repeat
                     WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
                     QtyEanPacked_G += WarehouseShipmentLine_LT."BET FN Quantity In Package";
@@ -1022,15 +1018,15 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     procedure DirectShipmentPosting()
     var
-        WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt FN";
         PackageHeader_LT: Record "BET FN Package Header";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
+        WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         PackWithNoWeight_L: Integer;
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
             PackageHeader_LT.SetCurrentKey("Shipment No.");
             PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
-            if not PackageHeader_LT.FindSet then begin
+            if not PackageHeader_LT.FindSet() then begin
                 SetError(StrSubstNo(NoPackageForWhsShipmentErr, WarehouseShipmentHeader_GT."No."));
                 exit;
             end;
@@ -1050,11 +1046,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             WhseShptLine_LT.FindSet();
 
             Clear(WhsePostShipmentFN_LC);
-            WhsePostShipmentFN_LC.SetCreateInvoice_FN(true);
+            WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
             WhsePostShipmentFN_LC.SetPostingSettings(true);
             WhsePostShipmentFN_LC.SetPrint(true);
             WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
-            WhsePostShipmentFN_LC.GetResultMessage;
+            WhsePostShipmentFN_LC.GetResultMessage();
 
             ClearValues(0);
         end else
@@ -1068,7 +1064,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         UserSetup_LT: Record "User Setup";
         PackWithNoWeight_L: Integer;
     begin
-        UpdateQuantities;
+        UpdateQuantities();
         if PackageCount_G = 0 then begin
             if ShowError_P then begin
                 SetError(StrSubstNo(NoPackageForWhsShipmentErr, WarehouseShipmentHeader_GT."No."));
@@ -1085,7 +1081,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
         PackageHeader_LT.SetCurrentKey("Shipment No.");
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
-        if PackageHeader_LT.FindSet then
+        if PackageHeader_LT.FindSet() then
             repeat
                 if PackageHeader_LT.Weight = 0 then
                     PackWithNoWeight_L += 1;

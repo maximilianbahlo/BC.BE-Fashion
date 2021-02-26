@@ -18,7 +18,7 @@ page 5079262 "BET FN Order Correction Subp"
             repeater(Control5079217)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
@@ -29,7 +29,7 @@ page 5079262 "BET FN Order Correction Subp"
                         CurrPage.Update();
                     end;
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
@@ -40,53 +40,53 @@ page 5079262 "BET FN Order Correction Subp"
                         CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                     Editable = ItemEDITABLE_G;
                     Visible = false;
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                     Editable = ItemEDITABLE_G;
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Editable = ItemEDITABLE_G;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Editable = ItemEDITABLE_G;
                 }
-                field("New Shipment Date"; "New Shipment Date")
+                field("New Shipment Date"; Rec."New Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Shipment Date.';
                     Visible = NewShipmentDateVISIBLE_G;
                 }
-                field("Substitute Item No."; "Substitute Item No.")
+                field("Substitute Item No."; Rec."Substitute Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Item No.';
@@ -98,7 +98,7 @@ page 5079262 "BET FN Order Correction Subp"
                         CurrPage.Update();
                     end;
                 }
-                field("Substitute Item No. 2"; "Substitute Item No. 2")
+                field("Substitute Item No. 2"; Rec."Substitute Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Item No. 2.';
@@ -110,34 +110,34 @@ page 5079262 "BET FN Order Correction Subp"
                         CurrPage.Update();
                     end;
                 }
-                field("Substitute Variant Code"; "Substitute Variant Code")
+                field("Substitute Variant Code"; Rec."Substitute Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Variant Code.';
                     Editable = SubsEDITABLE_G;
                     Visible = false;
                 }
-                field("Substitute Colour"; "Substitute Colour")
+                field("Substitute Colour"; Rec."Substitute Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Colour.';
                     Editable = SubsEDITABLE_G;
                     Visible = SubstFieldsVISIBLE_G;
                 }
-                field("Substitute Colour Description"; "Substitute Colour Description")
+                field("Substitute Colour Description"; Rec."Substitute Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Colour Description.';
                     Visible = SubstFieldsVISIBLE_G;
                 }
-                field("Substitute Size Run"; "Substitute Size Run")
+                field("Substitute Size Run"; Rec."Substitute Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Size Run.';
                     Editable = SubsEDITABLE_G;
                     Visible = SubstFieldsVISIBLE_G;
                 }
-                field("Substitute Size"; "Substitute Size")
+                field("Substitute Size"; Rec."Substitute Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Substitute Size.';
@@ -220,8 +220,8 @@ page 5079262 "BET FN Order Correction Subp"
     var
         Item_LT: Record Item;
     begin
-        ItemEDITABLE_G := Item_LT.Get("Item No.");
-        SubsEDITABLE_G := Item_LT.Get("Substitute Item No.");
+        ItemEDITABLE_G := Item_LT.Get(Rec."Item No.");
+        SubsEDITABLE_G := Item_LT.Get(Rec."Substitute Item No.");
     end;
 
     [Scope('OnPrem')]

@@ -21,12 +21,12 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addafter("Buy-from")
         {
-            field("Order Season"; "BET FN Order Season")
+            field("Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
             }
-            field("Order Type (variable)"; "BET FN Order Type Variable")
+            field("Order Type (variable)"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Type (variable).';
@@ -35,7 +35,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -47,12 +47,12 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             group(Control5079303)
             {
                 ShowCaption = false;
-                field("Shipment Date Ex Work"; "BET FN Shipment Date Ex Work")
+                field("Shipment Date Ex Work"; Rec."BET FN Shipment Date Ex Work")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Shipment Date Ex Work".';
                 }
-                field("Component Providing Date"; "BET FN Component Providing D")
+                field("Component Providing Date"; Rec."BET FN Component Providing D")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Providing Date.';
@@ -76,7 +76,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; "BET FN Payment Method Desc")
+            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -85,7 +85,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -94,7 +94,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addfirst(Control95)
         {
-            field("Pay-to Vendor No."; "Pay-to Vendor No.")
+            field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Pay-to Vendor No.';
@@ -107,19 +107,19 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             group(EDI)
             {
                 Caption = 'EDI';
-                field("EDI Number Order Verification"; "BET FN EDI Number Order Vfyn")
+                field("EDI Number Order Verification"; Rec."BET FN EDI Number Order Vfyn")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "EDI Number Order Verification".';
                     Editable = false;
                 }
-                field("EDI Order No. Vendor"; "BET FN EDI Order No Vendor")
+                field("EDI Order No. Vendor"; Rec."BET FN EDI Order No Vendor")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "EDI Order No. Vendor".';
                     Editable = false;
                 }
-                field("Send as EDI"; "BET FN Send As EDI")
+                field("Send as EDI"; Rec."BET FN Send As EDI")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document is exported as an EDI-document.';
@@ -133,49 +133,49 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 group(Agency)
                 {
                     Caption = 'Agency';
-                    field("Agency No."; "BET FN Agency No")
+                    field("Agency No."; Rec."BET FN Agency No")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency No.';
                         Importance = Promoted;
                     }
-                    field("Agency Name"; "BET FN Agency Name")
+                    field("Agency Name"; Rec."BET FN Agency Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency Name.';
                         Importance = Promoted;
                     }
-                    field("Agency Name 2"; "BET FN Agency Name 2")
+                    field("Agency Name 2"; Rec."BET FN Agency Name 2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency Name 2.';
                     }
-                    field("Agency Address"; "BET FN Agency Address")
+                    field("Agency Address"; Rec."BET FN Agency Address")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency Address.';
                     }
-                    field("Agency Address 2"; "BET FN Agency Address 2")
+                    field("Agency Address 2"; Rec."BET FN Agency Address 2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency Address 2.';
                     }
-                    field("Agency City"; "BET FN Agency City")
+                    field("Agency City"; Rec."BET FN Agency City")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency City.';
                     }
-                    field("Agency Post Code"; "BET FN Agency Posting Code")
+                    field("Agency Post Code"; Rec."BET FN Agency Posting Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency Post Code.';
                     }
-                    field("Agency County"; "BET FN Agency County")
+                    field("Agency County"; Rec."BET FN Agency County")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency County.';
                     }
-                    field("Agency Country/Region Code"; "BET FN Agency Country Rgn Code")
+                    field("Agency Country/Region Code"; Rec."BET FN Agency Country Rgn Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agency Country/Region Code.';
@@ -185,13 +185,13 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 group(Factory)
                 {
                     Caption = 'Factory';
-                    field("Factory No."; "BET FN Factory No")
+                    field("Factory No."; Rec."BET FN Factory No")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Factory No.';
                         Importance = Promoted;
                     }
-                    field("Factory Name"; "BET FN Factory Name")
+                    field("Factory Name"; Rec."BET FN Factory Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Factory Name.';
@@ -202,33 +202,33 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             group("Misc.")
             {
                 Caption = 'Misc.';
-                field("Purchase Type"; "BET FN Purchase Type")
+                field("Purchase Type"; Rec."BET FN Purchase Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Type.';
                     Importance = Promoted;
                 }
-                field("Order Type (fix)"; "BET FN Order Type Fix")
+                field("Order Type (fix)"; Rec."BET FN Order Type Fix")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type (fix).';
                 }
-                field(OrderSeason; "BET FN Order Season")
+                field(OrderSeason; Rec."BET FN Order Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Season.';
                 }
-                field("Supplier Condition"; "BET FN Supplier Condition")
+                field("Supplier Condition"; Rec."BET FN Supplier Condition")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Supplier Condition.';
                 }
-                field("Valuta Days"; "BET FN Value Date Days")
+                field("Valuta Days"; Rec."BET FN Value Date Days")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Valuta Days.';
                 }
-                field("Valuta Date"; "BET FN Value Date Date")
+                field("Valuta Date"; Rec."BET FN Value Date Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Valuta Date.';
@@ -245,68 +245,68 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     Tooltip = 'Specifies the document contains all colours.';
                     Caption = 'All Colours';
                 }
-                field(ShippingagentCode; "BET FN Shipping Agent Code")
+                field(ShippingagentCode; Rec."BET FN Shipping Agent Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Code.';
                 }
-                field("Shipping Agent Service Code"; "BET FN Shipping Agt Serv Code")
+                field("Shipping Agent Service Code"; Rec."BET FN Shipping Agt Serv Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Service Code.';
                 }
-                field("Discount Type"; "BET FN Discount Type")
+                field("Discount Type"; Rec."BET FN Discount Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Discount Type.';
                 }
-                field("1. Discount %"; "BET FN Discount 1 Pctg")
+                field("1. Discount %"; Rec."BET FN Discount 1 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 1. Discount %.';
                 }
-                field("2. Discount %"; "BET FN Discount 2 Pctg")
+                field("2. Discount %"; Rec."BET FN Discount 2 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 2. Discount %.';
                 }
-                field("3. Discount %"; "BET FN Discount 3 Pctg")
+                field("3. Discount %"; Rec."BET FN Discount 3 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 3. Discount %.';
                 }
-                field("4. Discount %"; "BET FN Discount 4 Pctg")
+                field("4. Discount %"; Rec."BET FN Discount 4 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 4. Discount %.';
                 }
-                field("5. Discount %"; "BET FN Discount 5 Pctg")
+                field("5. Discount %"; Rec."BET FN Discount 5 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 5. Discount %.';
                 }
-                field("Total Discount %"; "BET FN Total Discount Pctg")
+                field("Total Discount %"; Rec."BET FN Total Discount Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Discount %.';
                 }
-                field(OrderTypeVariable; "BET FN Order Type Variable")
+                field(OrderTypeVariable; Rec."BET FN Order Type Variable")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type (variable).';
                     Importance = Promoted;
                 }
-                field("Replenishment No."; "BET FN Replenishment No")
+                field("Replenishment No."; Rec."BET FN Replenishment No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Replenishment No.';
                 }
-                field("NOS Order"; "BET FN NOS Order")
+                field("NOS Order"; Rec."BET FN NOS Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the order is a NOS-Order.';
                 }
-                field("Agent No."; "BET FN Agent No")
+                field("Agent No."; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
@@ -316,7 +316,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addlast("Foreign Trade")
         {
-            field("Language Code"; "Language Code")
+            field("Language Code"; Rec."Language Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Language Code.';
@@ -361,8 +361,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     PurchHead_LT: Record "Purchase Header";
                 begin
                     PurchHead_LT.Reset();
-                    PurchHead_LT.SetRange("Document Type", "Document Type");
-                    PurchHead_LT.SetRange("No.", "No.");
+                    PurchHead_LT.SetRange("Document Type", Rec."Document Type");
+                    PurchHead_LT.SetRange("No.", Rec."No.");
                     if PurchHead_LT.FindFirst() then
                         Page.Run(Page::"BET FN OTB Statistic", PurchHead_LT);
                 end;
@@ -420,7 +420,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             var
                 AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
             begin
-                AvailabilityCalcMgt_LC.ShowPurchInvoicesFromOrder("No.");
+                AvailabilityCalcMgt_LC.ShowPurchInvoicesFromOrder(Rec."No.");
             end;
         }
 
@@ -437,7 +437,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 var
                     ApprovalEntries: Page "Approval Entries";
                 begin
-                    ApprovalEntries.Setfilters(Database::"Purchase Header", "Document Type", "No.");
+                    ApprovalEntries.Setfilters(Database::"Purchase Header", Rec."Document Type".AsInteger(), Rec."No.");
                     ApprovalEntries.Run();
                 end;
             }
@@ -622,7 +622,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                 begin
                     // BEDAV CZ 10.03.16
-                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header", "Document Type".AsInteger(), "No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header", Rec."Document Type".AsInteger(), Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
                 end;
             }
 
@@ -639,11 +639,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 begin
                     ProcessChainHeader_LT.Reset();
                     ProcessChainHeader_LT.SetCurrentKey("Assigned Order No.");
-                    ProcessChainHeader_LT.SetRange("Assigned Order No.", "No.");
+                    ProcessChainHeader_LT.SetRange("Assigned Order No.", Rec."No.");
                     if not ProcessChainHeader_LT.FindFirst() then begin
                         ProcessChainHeader_LT.Init();
                         ProcessChainHeader_LT."No." := '';
-                        ProcessChainHeader_LT."Assigned Order No." := "No.";
+                        ProcessChainHeader_LT."Assigned Order No." := Rec."No.";
                         ProcessChainHeader_LT.Insert(true);
                     end;
                     Commit();
@@ -758,8 +758,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                         ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
                         DirectOrderCannotDistributeErr: Label 'Direct order can not distribute %1once more.', Comment = '%1';
                     begin
-                        if "BET FN Direct Order" then
-                            Error(DirectOrderCannotDistributeErr, "No.");
+                        if Rec."BET FN Direct Order" then
+                            Error(DirectOrderCannotDistributeErr, Rec."No.");
 
                         // CurrPage.PurchLines.Page.CreateItem();   // BEDAV MTH 29.06.15 ausk.
                         Clear(ItemDistributionMgt_LC);
@@ -768,7 +768,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                         DistributionHeader_LT.Reset();
                         DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Purchase);
-                        DistributionHeader_LT.SetRange("Source Document No.", "No.");
+                        DistributionHeader_LT.SetRange("Source Document No.", Rec."No.");
                         Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
                     end;
                 }
@@ -795,7 +795,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.PurchLines.Page.SetVendorColourVisible("Buy-from Vendor No.");  // BEDAV USC 05.11.15
+        CurrPage.PurchLines.Page.SetVendorColourVisible(Rec."Buy-from Vendor No.");  // BEDAV USC 05.11.15
     end;
 
     trigger OnOpenPage()

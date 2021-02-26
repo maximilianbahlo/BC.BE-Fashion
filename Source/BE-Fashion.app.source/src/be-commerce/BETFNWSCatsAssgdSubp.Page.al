@@ -15,23 +15,23 @@ page 5407564 "BET FN WS Cats Assgd Subp"
         {
             repeater(Group)
             {
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                     Editable = false;
                 }
-                field("Webshop Category Code"; "Webshop Category Code")
+                field("Webshop Category Code"; Rec."Webshop Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Category Code.';
                 }
-                field("Main Category"; "Main Category")
+                field("Main Category"; Rec."Main Category")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Category.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -42,8 +42,8 @@ page 5407564 "BET FN WS Cats Assgd Subp"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN WS Category",
-                                                                   "Webshop Channel Code",
-                                                                   "Webshop Category Code",
+                                                                   Rec."Webshop Channel Code",
+                                                                   Rec."Webshop Category Code",
                                                                    '',
                                                                    '',
                                                                    true,
@@ -51,7 +51,7 @@ page 5407564 "BET FN WS Cats Assgd Subp"
                                                                    WebshopCategory_LT.FieldNo(Description));
                     end;
                 }
-                field("Webshop Category Path"; "Webshop Category Path")
+                field("Webshop Category Path"; Rec."Webshop Category Path")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Category Path.';
@@ -80,7 +80,7 @@ page 5407564 "BET FN WS Cats Assgd Subp"
                         WebshopCategoryAssigned_LT: Record "BET FN WS Category Assigned";
                     begin
                         CurrPage.SetSelectionFilter(WebshopCategoryAssigned_LT);
-                        CopyCategeorieToItems(WebshopCategoryAssigned_LT);
+                        Rec.CopyCategeorieToItems(WebshopCategoryAssigned_LT);
                     end;
                 }
             }

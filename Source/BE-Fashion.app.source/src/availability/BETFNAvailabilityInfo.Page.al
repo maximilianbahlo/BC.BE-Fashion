@@ -27,20 +27,20 @@ page 5079314 "BET FN Availability Info"
             {
                 FreezeColumn = Text;
                 ShowCaption = false;
-                field(Date; Date)
+                field(Date; Rec.Date)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Date.';
                     Editable = false;
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                     Editable = false;
                     Visible = false;
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Date.';
@@ -53,21 +53,21 @@ page 5079314 "BET FN Availability Info"
                     Tooltip = 'Specifies the CW.';
                     Caption = 'Week';
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';
                     Editable = false;
                     Width = 25;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Width = 5;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -75,7 +75,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible2_G;
                     Width = 5;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -83,7 +83,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible3_G;
                     Width = 5;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -91,7 +91,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible4_G;
                     Width = 5;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -99,7 +99,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible5_G;
                     Width = 5;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -107,7 +107,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible6_G;
                     Width = 5;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -115,7 +115,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible7_G;
                     Width = 5;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -123,7 +123,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible8_G;
                     Width = 5;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -131,7 +131,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible9_G;
                     Width = 5;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -139,7 +139,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible10_G;
                     Width = 5;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -147,7 +147,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible11_G;
                     Width = 5;
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -155,7 +155,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible12_G;
                     Width = 5;
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -163,7 +163,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible13_G;
                     Width = 5;
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -171,7 +171,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible14_G;
                     Width = 5;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -179,7 +179,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible15_G;
                     Width = 5;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -187,7 +187,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible16_G;
                     Width = 5;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -195,7 +195,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible17_G;
                     Width = 5;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -203,7 +203,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible18_G;
                     Width = 5;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -211,7 +211,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible19_G;
                     Width = 5;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -219,7 +219,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible20_G;
                     Width = 5;
                 }
-                field("Field 21"; "Field 21")
+                field("Field 21"; Rec."Field 21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 21.';
@@ -227,7 +227,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible21_G;
                     Width = 5;
                 }
-                field("Field 22"; "Field 22")
+                field("Field 22"; Rec."Field 22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 22.';
@@ -235,7 +235,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible22_G;
                     Width = 5;
                 }
-                field("Field 23"; "Field 23")
+                field("Field 23"; Rec."Field 23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 23.';
@@ -243,7 +243,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible23_G;
                     Width = 5;
                 }
-                field("Field 24"; "Field 24")
+                field("Field 24"; Rec."Field 24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 24.';
@@ -251,7 +251,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible24_G;
                     Width = 5;
                 }
-                field("Field 25"; "Field 25")
+                field("Field 25"; Rec."Field 25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 25.';
@@ -259,7 +259,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible25_G;
                     Width = 5;
                 }
-                field("Field 26"; "Field 26")
+                field("Field 26"; Rec."Field 26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 26.';
@@ -267,7 +267,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible26_G;
                     Width = 5;
                 }
-                field("Field 27"; "Field 27")
+                field("Field 27"; Rec."Field 27")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 27.';
@@ -275,7 +275,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible27_G;
                     Width = 5;
                 }
-                field("Field 28"; "Field 28")
+                field("Field 28"; Rec."Field 28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 28.';
@@ -283,7 +283,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible28_G;
                     Width = 5;
                 }
-                field("Field 29"; "Field 29")
+                field("Field 29"; Rec."Field 29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 29.';
@@ -291,7 +291,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible29_G;
                     Width = 5;
                 }
-                field("Field 30"; "Field 30")
+                field("Field 30"; Rec."Field 30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 30.';
@@ -299,7 +299,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible30_G;
                     Width = 5;
                 }
-                field("Field 31"; "Field 31")
+                field("Field 31"; Rec."Field 31")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 31.';
@@ -307,7 +307,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible31_G;
                     Width = 5;
                 }
-                field("Field 32"; "Field 32")
+                field("Field 32"; Rec."Field 32")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 32.';
@@ -315,7 +315,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible32_G;
                     Width = 5;
                 }
-                field("Field 33"; "Field 33")
+                field("Field 33"; Rec."Field 33")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 33.';
@@ -323,7 +323,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible33_G;
                     Width = 5;
                 }
-                field("Field 34"; "Field 34")
+                field("Field 34"; Rec."Field 34")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 34.';
@@ -331,7 +331,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible34_G;
                     Width = 5;
                 }
-                field("Field 35"; "Field 35")
+                field("Field 35"; Rec."Field 35")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 35.';
@@ -339,7 +339,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible35_G;
                     Width = 5;
                 }
-                field("Field 36"; "Field 36")
+                field("Field 36"; Rec."Field 36")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 36.';
@@ -347,7 +347,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible36_G;
                     Width = 5;
                 }
-                field("Field 37"; "Field 37")
+                field("Field 37"; Rec."Field 37")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 37.';
@@ -355,7 +355,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible37_G;
                     Width = 5;
                 }
-                field("Field 38"; "Field 38")
+                field("Field 38"; Rec."Field 38")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 38.';
@@ -363,7 +363,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible38_G;
                     Width = 5;
                 }
-                field("Field 39"; "Field 39")
+                field("Field 39"; Rec."Field 39")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 39.';
@@ -371,7 +371,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible39_G;
                     Width = 5;
                 }
-                field("Field 40"; "Field 40")
+                field("Field 40"; Rec."Field 40")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 40.';
@@ -379,7 +379,7 @@ page 5079314 "BET FN Availability Info"
                     Visible = FieldVisible40_G;
                     Width = 5;
                 }
-                field("Total Quantity"; "Total Quantity")
+                field("Total Quantity"; Rec."Total Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Quantity.';
@@ -397,60 +397,60 @@ page 5079314 "BET FN Availability Info"
 
     trigger OnAfterGetCurrRecord()
     begin
-        AvailMatrixLineShowTemp_GTT.Reset();
-        AvailMatrixLineShowTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Size);
-        if AvailMatrixLineShowTemp_GTT.FindFirst() then
-            UpdateSizeCaptions(SizeCaptions_G, AvailMatrixLineShowTemp_GTT);
+        TempAvailMatrixLineShow_GTT.Reset();
+        TempAvailMatrixLineShow_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Size);
+        if TempAvailMatrixLineShow_GTT.FindFirst() then
+            UpdateSizeCaptions(SizeCaptions_G, TempAvailMatrixLineShow_GTT);
     end;
 
     trigger OnAfterGetRecord()
     begin
         SetCWText();
-        Field1_OnFormat(Format("Field 1"));
-        Field2_OnFormat(Format("Field 2"));
-        Field3_OnFormat(Format("Field 3"));
-        Field4_OnFormat(Format("Field 4"));
-        Field5_OnFormat(Format("Field 5"));
-        Field6_OnFormat(Format("Field 6"));
-        Field7_OnFormat(Format("Field 7"));
-        Field8_OnFormat(Format("Field 8"));
-        Field9_OnFormat(Format("Field 9"));
-        Field10_OnFormat(Format("Field 10"));
-        Field11_OnFormat(Format("Field 11"));
-        Field12_OnFormat(Format("Field 12"));
-        Field13_OnFormat(Format("Field 13"));
-        Field14_OnFormat(Format("Field 14"));
-        Field15_OnFormat(Format("Field 15"));
-        Field16_OnFormat(Format("Field 16"));
-        Field17_OnFormat(Format("Field 17"));
-        Field18_OnFormat(Format("Field 18"));
-        Field19_OnFormat(Format("Field 19"));
-        Field20_OnFormat(Format("Field 20"));
+        Field1_OnFormat(Format(Rec."Field 1"));
+        Field2_OnFormat(Format(Rec."Field 2"));
+        Field3_OnFormat(Format(Rec."Field 3"));
+        Field4_OnFormat(Format(Rec."Field 4"));
+        Field5_OnFormat(Format(Rec."Field 5"));
+        Field6_OnFormat(Format(Rec."Field 6"));
+        Field7_OnFormat(Format(Rec."Field 7"));
+        Field8_OnFormat(Format(Rec."Field 8"));
+        Field9_OnFormat(Format(Rec."Field 9"));
+        Field10_OnFormat(Format(Rec."Field 10"));
+        Field11_OnFormat(Format(Rec."Field 11"));
+        Field12_OnFormat(Format(Rec."Field 12"));
+        Field13_OnFormat(Format(Rec."Field 13"));
+        Field14_OnFormat(Format(Rec."Field 14"));
+        Field15_OnFormat(Format(Rec."Field 15"));
+        Field16_OnFormat(Format(Rec."Field 16"));
+        Field17_OnFormat(Format(Rec."Field 17"));
+        Field18_OnFormat(Format(Rec."Field 18"));
+        Field19_OnFormat(Format(Rec."Field 19"));
+        Field20_OnFormat(Format(Rec."Field 20"));
 
         //FN ROP 12.06.18...
-        Field21_OnFormat(Format("Field 21"));
-        Field22_OnFormat(Format("Field 22"));
-        Field23_OnFormat(Format("Field 23"));
-        Field24_OnFormat(Format("Field 24"));
-        Field25_OnFormat(Format("Field 25"));
-        Field26_OnFormat(Format("Field 26"));
-        Field27_OnFormat(Format("Field 27"));
-        Field28_OnFormat(Format("Field 28"));
-        Field29_OnFormat(Format("Field 29"));
-        Field30_OnFormat(Format("Field 30"));
-        Field31_OnFormat(Format("Field 31"));
-        Field32_OnFormat(Format("Field 32"));
-        Field33_OnFormat(Format("Field 33"));
-        Field34_OnFormat(Format("Field 34"));
-        Field35_OnFormat(Format("Field 35"));
-        Field36_OnFormat(Format("Field 36"));
-        Field37_OnFormat(Format("Field 37"));
-        Field38_OnFormat(Format("Field 38"));
-        Field39_OnFormat(Format("Field 39"));
-        Field40_OnFormat(Format("Field 40"));
+        Field21_OnFormat(Format(Rec."Field 21"));
+        Field22_OnFormat(Format(Rec."Field 22"));
+        Field23_OnFormat(Format(Rec."Field 23"));
+        Field24_OnFormat(Format(Rec."Field 24"));
+        Field25_OnFormat(Format(Rec."Field 25"));
+        Field26_OnFormat(Format(Rec."Field 26"));
+        Field27_OnFormat(Format(Rec."Field 27"));
+        Field28_OnFormat(Format(Rec."Field 28"));
+        Field29_OnFormat(Format(Rec."Field 29"));
+        Field30_OnFormat(Format(Rec."Field 30"));
+        Field31_OnFormat(Format(Rec."Field 31"));
+        Field32_OnFormat(Format(Rec."Field 32"));
+        Field33_OnFormat(Format(Rec."Field 33"));
+        Field34_OnFormat(Format(Rec."Field 34"));
+        Field35_OnFormat(Format(Rec."Field 35"));
+        Field36_OnFormat(Format(Rec."Field 36"));
+        Field37_OnFormat(Format(Rec."Field 37"));
+        Field38_OnFormat(Format(Rec."Field 38"));
+        Field39_OnFormat(Format(Rec."Field 39"));
+        Field40_OnFormat(Format(Rec."Field 40"));
         // ...FN ROP 12.06.18
 
-        TotalQuantityOnFormat(Format("Total Quantity"));
+        TotalQuantityOnFormat(Format(Rec."Total Quantity"));
     end;
 
     trigger OnInit()
@@ -503,12 +503,12 @@ page 5079314 "BET FN Availability Info"
 
     trigger OnOpenPage()
     begin
-        AvailMatrixLineShowTemp_GTT.Copy(Rec, true);  //beterna DAN 11.05.17
+        TempAvailMatrixLineShow_GTT.Copy(Rec, true);  //beterna DAN 11.05.17
     end;
 
     var
-        AvailMatrixLineShowTemp_GTT: Record "BET FN Availability Matrix Ln" temporary;
-        AvailabilityMatrixLineTemp_GTT: Record "BET FN Availability Matrix Ln" temporary;
+        TempAvailMatrixLineShow_GTT: Record "BET FN Availability Matrix Ln" temporary;
+        TempAvailabilityMatrixLine_GTT: Record "BET FN Availability Matrix Ln" temporary;
         AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
         CWText_G: Text[30];
         SizeCaptions_G: array[40] of Code[30];
@@ -567,22 +567,22 @@ page 5079314 "BET FN Availability Info"
         DecimalBuffer_L: Decimal;
         DecimalBufferShow_L: Decimal;
     begin
-        AvailabilityMatrixLineTemp_GTT.Reset();
-        AvailabilityMatrixLineTemp_GTT.DeleteAll();
+        TempAvailabilityMatrixLine_GTT.Reset();
+        TempAvailabilityMatrixLine_GTT.DeleteAll();
 
-        AvailabilityCalcMgt_LC.InitCalculation(SalesLine_PT, AvailabilityMatrixLineTemp_GTT, IsEditable_P, SizeCode_P);
+        AvailabilityCalcMgt_LC.InitCalculation(SalesLine_PT, TempAvailabilityMatrixLine_GTT, IsEditable_P, SizeCode_P);
 
         if CalledFromExtern_P or (SizeCode_P = '') then begin
             AvailabilityMatrixLine_PT.Reset();
             AvailabilityMatrixLine_PT.DeleteAll();
 
-            AvailabilityMatrixLineTemp_GTT.Reset();
-            if AvailabilityMatrixLineTemp_GTT.Find('-') then
+            TempAvailabilityMatrixLine_GTT.Reset();
+            if TempAvailabilityMatrixLine_GTT.Find('-') then
                 repeat
                     AvailabilityMatrixLine_PT.Init();
-                    AvailabilityMatrixLine_PT.TransferFields(AvailabilityMatrixLineTemp_GTT);
+                    AvailabilityMatrixLine_PT.TransferFields(TempAvailabilityMatrixLine_GTT);
                     AvailabilityMatrixLine_PT.Insert();
-                until AvailabilityMatrixLineTemp_GTT.Next() = 0;
+                until TempAvailabilityMatrixLine_GTT.Next() = 0;
 
         end else begin
             AvailabilityMatrixLine_PT.Reset();
@@ -609,17 +609,17 @@ page 5079314 "BET FN Availability Info"
                     RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
                     FieldRef_LFR := RecRef_LTR.Field(SizeIndex_L);
 
-                    AvailabilityMatrixLineTemp_GTT.Reset();
-                    AvailabilityMatrixLineTemp_GTT.SetRange("Source Type", AvailabilityMatrixLineTemp_GTT."Source Type"::"Sales Order");
-                    AvailabilityMatrixLineTemp_GTT.SetRange("Source Document Type", AvailabilityMatrixLine_PT."Source Document Type");
-                    AvailabilityMatrixLineTemp_GTT.SetRange("Source Document No.", AvailabilityMatrixLine_PT."Source Document No.");
-                    AvailabilityMatrixLineTemp_GTT.SetRange("Item No.", AvailabilityMatrixLine_PT."Item No.");
-                    AvailabilityMatrixLineTemp_GTT.SetRange(Colour, AvailabilityMatrixLine_PT.Colour);
-                    AvailabilityMatrixLineTemp_GTT.SetRange("Size Run", AvailabilityMatrixLine_PT."Size Run");
-                    AvailabilityMatrixLineTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
-                    AvailabilityMatrixLineTemp_GTT.SetRange("Start Date", AvailabilityMatrixLine_PT."Start Date");
-                    if AvailabilityMatrixLineTemp_GTT.FindFirst() then begin
-                        FieldRef_LFR.Value(AvailabilityMatrixLineTemp_GTT."Field 1");
+                    TempAvailabilityMatrixLine_GTT.Reset();
+                    TempAvailabilityMatrixLine_GTT.SetRange("Source Type", TempAvailabilityMatrixLine_GTT."Source Type"::"Sales Order");
+                    TempAvailabilityMatrixLine_GTT.SetRange("Source Document Type", AvailabilityMatrixLine_PT."Source Document Type");
+                    TempAvailabilityMatrixLine_GTT.SetRange("Source Document No.", AvailabilityMatrixLine_PT."Source Document No.");
+                    TempAvailabilityMatrixLine_GTT.SetRange("Item No.", AvailabilityMatrixLine_PT."Item No.");
+                    TempAvailabilityMatrixLine_GTT.SetRange(Colour, AvailabilityMatrixLine_PT.Colour);
+                    TempAvailabilityMatrixLine_GTT.SetRange("Size Run", AvailabilityMatrixLine_PT."Size Run");
+                    TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Available);
+                    TempAvailabilityMatrixLine_GTT.SetRange("Start Date", AvailabilityMatrixLine_PT."Start Date");
+                    if TempAvailabilityMatrixLine_GTT.FindFirst() then begin
+                        FieldRef_LFR.Value(TempAvailabilityMatrixLine_GTT."Field 1");
                         RecRef_LTR.Modify();
                     end else
                         if AvailabilityMatrixLine_PT."Line Type" = AvailabilityMatrixLine_PT."Line Type"::Available then begin
@@ -628,28 +628,28 @@ page 5079314 "BET FN Availability Info"
                         end;
                 until AvailabilityMatrixLine_PT.Next() = 0;
 
-                AvailabilityMatrixLineTemp_GTT.Reset();
-                AvailabilityMatrixLineTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
-                if AvailabilityMatrixLineTemp_GTT.Find('-') then
+                TempAvailabilityMatrixLine_GTT.Reset();
+                TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Available);
+                if TempAvailabilityMatrixLine_GTT.Find('-') then
                     repeat
                         AvailabilityMatrixLine_PT.Reset();
                         AvailabilityMatrixLine_PT.SetRange("Source Type", AvailabilityMatrixLine_PT."Source Type"::"Sales Order");
-                        AvailabilityMatrixLine_PT.SetRange("Source Document Type", AvailabilityMatrixLineTemp_GTT."Source Document Type");
-                        AvailabilityMatrixLine_PT.SetRange("Source Document No.", AvailabilityMatrixLineTemp_GTT."Source Document No.");
-                        AvailabilityMatrixLine_PT.SetRange("Item No.", AvailabilityMatrixLineTemp_GTT."Item No.");
-                        AvailabilityMatrixLine_PT.SetRange(Colour, AvailabilityMatrixLineTemp_GTT.Colour);
-                        AvailabilityMatrixLine_PT.SetRange("Size Run", AvailabilityMatrixLineTemp_GTT."Size Run");
-                        AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type");
-                        AvailabilityMatrixLine_PT.SetRange("Start Date", AvailabilityMatrixLineTemp_GTT."Start Date");
+                        AvailabilityMatrixLine_PT.SetRange("Source Document Type", TempAvailabilityMatrixLine_GTT."Source Document Type");
+                        AvailabilityMatrixLine_PT.SetRange("Source Document No.", TempAvailabilityMatrixLine_GTT."Source Document No.");
+                        AvailabilityMatrixLine_PT.SetRange("Item No.", TempAvailabilityMatrixLine_GTT."Item No.");
+                        AvailabilityMatrixLine_PT.SetRange(Colour, TempAvailabilityMatrixLine_GTT.Colour);
+                        AvailabilityMatrixLine_PT.SetRange("Size Run", TempAvailabilityMatrixLine_GTT."Size Run");
+                        AvailabilityMatrixLine_PT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type");
+                        AvailabilityMatrixLine_PT.SetRange("Start Date", TempAvailabilityMatrixLine_GTT."Start Date");
                         if not AvailabilityMatrixLine_PT.FindFirst() then begin
                             AvailabilityMatrixLine_PT.Init();
-                            AvailabilityMatrixLine_PT.TransferFields(AvailabilityMatrixLineTemp_GTT);
+                            AvailabilityMatrixLine_PT.TransferFields(TempAvailabilityMatrixLine_GTT);
                             while not AvailabilityMatrixLine_PT.Insert() do
                                 AvailabilityMatrixLine_PT."Line No." := AvailabilityMatrixLine_PT."Line No." - 1;
 
                             RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
                             FieldRef_LFR := RecRef_LTR.Field(SizeIndex_L);
-                            FieldRef_LFR.Value(AvailabilityMatrixLineTemp_GTT."Field 1");
+                            FieldRef_LFR.Value(TempAvailabilityMatrixLine_GTT."Field 1");
                             RecRef_LTR.Modify();
 
                             AvailabilityCalcMgt_LC.ModifyTempRecord(AvailabilityMatrixLine_PT, FieldRef_LFR);
@@ -657,52 +657,52 @@ page 5079314 "BET FN Availability Info"
                             AvailabilityMatrixLine_PT."Field 1" := '';
                             AvailabilityMatrixLine_PT.Modify();
                         end;
-                    until AvailabilityMatrixLineTemp_GTT.Next() = 0;
+                    until TempAvailabilityMatrixLine_GTT.Next() = 0;
 
-                AvailabilityMatrixLineTemp_GTT.Reset();
-                AvailabilityMatrixLineTemp_GTT.DeleteAll();
+                TempAvailabilityMatrixLine_GTT.Reset();
+                TempAvailabilityMatrixLine_GTT.DeleteAll();
 
                 AvailabilityMatrixLine_PT.Reset();
                 AvailabilityMatrixLine_PT.Find('-');
                 repeat
-                    AvailabilityMatrixLineTemp_GTT.Init();
-                    AvailabilityMatrixLineTemp_GTT.TransferFields(AvailabilityMatrixLine_PT);
-                    AvailabilityMatrixLineTemp_GTT.Insert();
+                    TempAvailabilityMatrixLine_GTT.Init();
+                    TempAvailabilityMatrixLine_GTT.TransferFields(AvailabilityMatrixLine_PT);
+                    TempAvailabilityMatrixLine_GTT.Insert();
                 until AvailabilityMatrixLine_PT.Next() = 0;
             end;
         end;
 
         if IsEditable_P then
-            CreateAdditionalDateLines(AvailabilityMatrixLineTemp_GTT);
+            CreateAdditionalDateLines(TempAvailabilityMatrixLine_GTT);
 
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
 
-        AvailabilityMatrixLineTemp_GTT.Reset();
-        if AvailabilityMatrixLineTemp_GTT.Find('-') then
+        TempAvailabilityMatrixLine_GTT.Reset();
+        if TempAvailabilityMatrixLine_GTT.Find('-') then
             repeat
-                Init();
-                TransferFields(AvailabilityMatrixLineTemp_GTT);
-                Insert();
-            until AvailabilityMatrixLineTemp_GTT.Next() = 0;
+                Rec.Init();
+                Rec.TransferFields(TempAvailabilityMatrixLine_GTT);
+                Rec.Insert();
+            until TempAvailabilityMatrixLine_GTT.Next() = 0;
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Cumulative Availability" then begin
-            Reset();
-            SetRange("Line Type", "Line Type"::Available);
-            if Find('+') then
+            Rec.Reset();
+            Rec.SetRange("Line Type", Rec."Line Type"::Available);
+            if Rec.Find('+') then
                 repeat
                     RecRefShow_LTR.GetTable(Rec);
 
-                    AvailabilityMatrixLineTemp_GTT.Reset();
-                    AvailabilityMatrixLineTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
-                    AvailabilityMatrixLineTemp_GTT.SetFilter(Date, '<%1', Date);
-                    if AvailabilityMatrixLineTemp_GTT.Find('-') then
+                    TempAvailabilityMatrixLine_GTT.Reset();
+                    TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Available);
+                    TempAvailabilityMatrixLine_GTT.SetFilter(Date, '<%1', Rec.Date);
+                    if TempAvailabilityMatrixLine_GTT.Find('-') then
                         repeat
-                            RecRef_LTR.GetTable(AvailabilityMatrixLineTemp_GTT);
+                            RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
 
                             //FN ROP 11.06.18...
-                            for Index_L := FieldNo("Field 1") to FieldNo("Field 40")
+                            for Index_L := Rec.FieldNo("Field 1") to Rec.FieldNo("Field 40")
                             //FOR Index_L := FIELDNO("Field 1") TO FIELDNO("Field 20")
                             // ...FN ROP 11.06.18
                             do begin
@@ -717,14 +717,14 @@ page 5079314 "BET FN Availability Info"
                                 end;
                             end;
 
-                            FieldRef_LFR := RecRefShow_LTR.Field(FieldNo("Total Quantity"));
+                            FieldRef_LFR := RecRefShow_LTR.Field(Rec.FieldNo("Total Quantity"));
                             if not Evaluate(DecimalBufferShow_L, Format(FieldRef_LFR.Value())) then
                                 DecimalBufferShow_L := 0;
 
-                            FieldRef_LFR.Value(DecimalBufferShow_L + AvailabilityMatrixLineTemp_GTT."Total Quantity");
-                        until AvailabilityMatrixLineTemp_GTT.Next() = 0;
+                            FieldRef_LFR.Value(DecimalBufferShow_L + TempAvailabilityMatrixLine_GTT."Total Quantity");
+                        until TempAvailabilityMatrixLine_GTT.Next() = 0;
                     RecRefShow_LTR.Modify();
-                until Next(-1) = 0;
+                until Rec.Next(-1) = 0;
         end;
 
         if not CalledFromExtern_P then begin
@@ -736,11 +736,11 @@ page 5079314 "BET FN Availability Info"
     [Scope('OnPrem')]
     procedure ClearAvailabilityInfo()
     begin
-        AvailabilityMatrixLineTemp_GTT.Reset();
-        AvailabilityMatrixLineTemp_GTT.DeleteAll();
+        TempAvailabilityMatrixLine_GTT.Reset();
+        TempAvailabilityMatrixLine_GTT.DeleteAll();
 
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
 
         CurrPage.Update();
     end;
@@ -762,10 +762,10 @@ page 5079314 "BET FN Availability Info"
     var
         CWTxt: Label 'CW %1', Comment = '%1';
     begin
-        if Date = 0D then
+        if Rec.Date = 0D then
             CWText_G := ''
         else
-            CWText_G := StrSubstNo(CWTxt, Date2DWY(Date, 2));
+            CWText_G := StrSubstNo(CWTxt, Date2DWY(Rec.Date, 2));
     end;
 
     [Scope('OnPrem')]
@@ -777,43 +777,43 @@ page 5079314 "BET FN Availability Info"
         AvailMatrixLineShow_PT.Reset();
         AvailMatrixLineShow_PT.DeleteAll();
 
-        AvailabilityMatrixLineTemp_GTT.Reset();
-        if AvailabilityMatrixLineTemp_GTT.Find('-') then
+        TempAvailabilityMatrixLine_GTT.Reset();
+        if TempAvailabilityMatrixLine_GTT.Find('-') then
             repeat
                 AvailabilityMatrixLine_PT.Init();
-                AvailabilityMatrixLine_PT.TransferFields(AvailabilityMatrixLineTemp_GTT);
+                AvailabilityMatrixLine_PT.TransferFields(TempAvailabilityMatrixLine_GTT);
                 AvailabilityMatrixLine_PT.Insert();
-            until AvailabilityMatrixLineTemp_GTT.Next() = 0;
+            until TempAvailabilityMatrixLine_GTT.Next() = 0;
 
-        Reset();
-        if Find('-') then
+        Rec.Reset();
+        if Rec.Find('-') then
             repeat
                 AvailMatrixLineShow_PT.Init();
                 AvailMatrixLineShow_PT.TransferFields(Rec);
                 AvailMatrixLineShow_PT.Insert();
-            until Next() = 0;
+            until Rec.Next() = 0;
     end;
 
     [Scope('OnPrem')]
     procedure DisplaySizes()
     var
-        MatrixBufferTemp_LTT: Record "BET FN Matrix Buffer" temporary;
+        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
         IntegerBuffer_L: Integer;
     begin
-        AvailabilityMatrixLineTemp_GTT.Reset();
-        AvailabilityMatrixLineTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Size);
-        if AvailabilityMatrixLineTemp_GTT.Find('-') then
+        TempAvailabilityMatrixLine_GTT.Reset();
+        TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Size);
+        if TempAvailabilityMatrixLine_GTT.Find('-') then
             repeat
-                MatrixBufferTemp_LTT.Init();
-                MatrixBufferTemp_LTT."Entry No." := AvailabilityMatrixLineTemp_GTT."Line No.";
-                MatrixBufferTemp_LTT."Item No." := AvailabilityMatrixLineTemp_GTT."Item No.";
-                MatrixBufferTemp_LTT."Size Run" := AvailabilityMatrixLineTemp_GTT."Size Run";
-                MatrixBufferTemp_LTT.Insert();
-            until AvailabilityMatrixLineTemp_GTT.Next() = 0;
-        AvailabilityMatrixLineTemp_GTT.Reset();
+                TempMatrixBuffer_LTT.Init();
+                TempMatrixBuffer_LTT."Entry No." := TempAvailabilityMatrixLine_GTT."Line No.";
+                TempMatrixBuffer_LTT."Item No." := TempAvailabilityMatrixLine_GTT."Item No.";
+                TempMatrixBuffer_LTT."Size Run" := TempAvailabilityMatrixLine_GTT."Size Run";
+                TempMatrixBuffer_LTT.Insert();
+            until TempAvailabilityMatrixLine_GTT.Next() = 0;
+        TempAvailabilityMatrixLine_GTT.Reset();
 
-        IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(MatrixBufferTemp_LTT);
+        IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(TempMatrixBuffer_LTT);
 
         // beterna CLI 17.10.2018...
         //"Total QuantityVisible" := IntegerBuffer_L > 1;
@@ -868,7 +868,7 @@ page 5079314 "BET FN Availability Info"
     var
         Item_LT: Record Item;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        AvailMatrixLineTemp_LTT: Record "BET FN Availability Matrix Ln" temporary;
+        TempAvailMatrixLine_LTT: Record "BET FN Availability Matrix Ln" temporary;
         ToDate_L: Date;
         MinDate_L: Date;
         NextDate_L: Date;
@@ -880,33 +880,33 @@ page 5079314 "BET FN Availability Info"
         AvailMatrixLine_PT.SetRange("Line Type", AvailMatrixLine_PT."Line Type"::"To ship");
         if AvailMatrixLine_PT.Find('-') then
             repeat
-                AvailMatrixLineTemp_LTT.Init();
-                AvailMatrixLineTemp_LTT.TransferFields(AvailMatrixLine_PT);
-                AvailMatrixLineTemp_LTT.Insert();
+                TempAvailMatrixLine_LTT.Init();
+                TempAvailMatrixLine_LTT.TransferFields(AvailMatrixLine_PT);
+                TempAvailMatrixLine_LTT.Insert();
             until AvailMatrixLine_PT.Next() = 0;
 
-        AvailMatrixLineTemp_LTT.Reset();
-        if AvailMatrixLineTemp_LTT.Find('-') then begin
-            MaxDate_L := CalcDate('<+6M>', AvailMatrixLineTemp_LTT.Date);
+        TempAvailMatrixLine_LTT.Reset();
+        if TempAvailMatrixLine_LTT.Find('-') then begin
+            MaxDate_L := CalcDate('<+6M>', TempAvailMatrixLine_LTT.Date);
             repeat
-                NextLineNo_L := AvailMatrixLineTemp_LTT."Line No." + 1000;
+                NextLineNo_L := TempAvailMatrixLine_LTT."Line No." + 1000;
 
-                CreateSpacer(AvailMatrixLine_PT, AvailMatrixLineTemp_LTT, NextLineNo_L);
+                CreateSpacer(AvailMatrixLine_PT, TempAvailMatrixLine_LTT, NextLineNo_L);
 
                 AvailMatrixLine_PT.Reset();
                 AvailMatrixLine_PT.SetRange("Line Type", AvailMatrixLine_PT."Line Type"::Available);
-                AvailMatrixLine_PT.SetFilter(Date, '>%1', AvailMatrixLineTemp_LTT.Date);
+                AvailMatrixLine_PT.SetFilter(Date, '>%1', TempAvailMatrixLine_LTT.Date);
                 if AvailMatrixLine_PT.FindFirst() then
                     ToDate_L := AvailMatrixLine_PT.Date
                 else
                     ToDate_L := MaxDate_L;
 
-                MinDate_L := CalcDate('<-CM + 2M>', AvailMatrixLineTemp_LTT.Date);
+                MinDate_L := CalcDate('<-CM + 2M>', TempAvailMatrixLine_LTT.Date);
                 if ToDate_L > MinDate_L then begin
-                    NextDate_L := CalcDate('<-CM + 1M>', AvailMatrixLineTemp_LTT.Date);
+                    NextDate_L := CalcDate('<-CM + 1M>', TempAvailMatrixLine_LTT.Date);
                     repeat
                         AvailMatrixLine_PT.Init();
-                        AvailMatrixLine_PT.TransferFields(AvailMatrixLineTemp_LTT);
+                        AvailMatrixLine_PT.TransferFields(TempAvailMatrixLine_LTT);
                         AvailMatrixLine_PT.Date := NextDate_L;
                         AvailMatrixLine_PT."Start Date" := NextDate_L;
                         AvailMatrixLine_PT."End Date" := CalcDate('<CM>', NextDate_L);
@@ -920,31 +920,31 @@ page 5079314 "BET FN Availability Info"
 
                     until NextDate_L >= ToDate_L;
                 end;
-            until AvailMatrixLineTemp_LTT.Next() = 0;
+            until TempAvailMatrixLine_LTT.Next() = 0;
         end else begin
             AvailMatrixLine_PT.Reset();
             AvailMatrixLine_PT.SetRange("Line Type", AvailMatrixLine_PT."Line Type"::Order);
             AvailMatrixLine_PT.FindFirst();
 
-            AvailMatrixLineTemp_LTT.Init();
-            AvailMatrixLineTemp_LTT.TransferFields(AvailMatrixLine_PT);
-            AvailMatrixLineTemp_LTT.Insert();
+            TempAvailMatrixLine_LTT.Init();
+            TempAvailMatrixLine_LTT.TransferFields(AvailMatrixLine_PT);
+            TempAvailMatrixLine_LTT.Insert();
 
-            NextLineNo_L := AvailMatrixLineTemp_LTT."Line No." + 1000;
+            NextLineNo_L := TempAvailMatrixLine_LTT."Line No." + 1000;
 
-            ToDate_L := CalcDate('<+6M>', AvailMatrixLineTemp_LTT.Date);
+            ToDate_L := CalcDate('<+6M>', TempAvailMatrixLine_LTT.Date);
 
-            MinDate_L := CalcDate('<-CM + 2M>', AvailMatrixLineTemp_LTT.Date);
+            MinDate_L := CalcDate('<-CM + 2M>', TempAvailMatrixLine_LTT.Date);
             if ToDate_L > MinDate_L then begin
-                NextDate_L := CalcDate('<-CM + 1M>', AvailMatrixLineTemp_LTT.Date);
+                NextDate_L := CalcDate('<-CM + 1M>', TempAvailMatrixLine_LTT.Date);
                 repeat
                     AvailMatrixLine_PT.Init();
-                    AvailMatrixLine_PT."Source Type" := AvailMatrixLineTemp_LTT."Source Type";
-                    AvailMatrixLine_PT."Source Document Type" := AvailMatrixLineTemp_LTT."Source Document Type";
-                    AvailMatrixLine_PT."Source Document No." := AvailMatrixLineTemp_LTT."Source Document No.";
-                    AvailMatrixLine_PT."Item No." := AvailMatrixLineTemp_LTT."Item No.";
-                    AvailMatrixLine_PT."Size Run" := AvailMatrixLineTemp_LTT."Size Run";
-                    AvailMatrixLine_PT.Colour := AvailMatrixLineTemp_LTT.Colour;
+                    AvailMatrixLine_PT."Source Type" := TempAvailMatrixLine_LTT."Source Type";
+                    AvailMatrixLine_PT."Source Document Type" := TempAvailMatrixLine_LTT."Source Document Type";
+                    AvailMatrixLine_PT."Source Document No." := TempAvailMatrixLine_LTT."Source Document No.";
+                    AvailMatrixLine_PT."Item No." := TempAvailMatrixLine_LTT."Item No.";
+                    AvailMatrixLine_PT."Size Run" := TempAvailMatrixLine_LTT."Size Run";
+                    AvailMatrixLine_PT.Colour := TempAvailMatrixLine_LTT.Colour;
                     AvailMatrixLine_PT."Line Type" := AvailMatrixLine_PT."Line Type"::"To ship";
 
                     AvailMatrixLine_PT.Date := NextDate_L;
@@ -989,247 +989,247 @@ page 5079314 "BET FN Availability Info"
 
     local procedure Field1_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field2_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field3_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field4_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field5_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field6_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field7_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field8_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field9_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field10_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field11_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field12_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field13_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field14_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field15_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field16_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field17_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field18_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field19_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field20_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field21_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field22_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field23_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field24_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field25_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field26_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field27_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field28_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field29_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field30_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field31_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field32_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field33_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field34_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field35_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field36_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field37_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field38_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field39_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure Field40_OnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
     local procedure TotalQuantityOnFormat(Text: Text[1024])
     begin
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 
@@ -1244,7 +1244,7 @@ page 5079314 "BET FN Availability Info"
 
     local procedure GetDataCaptionExpr(): Text
     begin
-        exit("Size Run" + ' ' + Colour);
+        exit(Rec."Size Run" + ' ' + Rec.Colour);
     end;
 }
 

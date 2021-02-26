@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5407729 "BET FN Admeas Prod Rcdg Hdr"
 {
     // beterna FD 25.07.17  - Übertragung Toleranz
@@ -259,6 +258,3 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         AdmeasProdRecordingHeader_PT.Modify();
     end;
 }
-
-//#pragma implicitwith restore
-

@@ -24,22 +24,22 @@ page 5407682 "BET FN Scan Check"
                 group(Control5079219)
                 {
                     ShowCaption = false;
-                    field("Scan Field"; "Scan Field")
+                    field("Scan Field"; Rec."Scan Field")
                     {
                         Tooltip = 'Specifies the value of the Scan Field field.';
                         ApplicationArea = All;
 
                         trigger OnValidate()
                         var
-                            Barcode_L: Code[20];
                             ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
+                            Barcode_L: Code[20];
                         begin
-                            Barcode_L := "Scan Field";
+                            Barcode_L := Rec."Scan Field";
 
                             Clear(ScanCheckMgt_LC);
                             ScanCheckMgt_LC.ControlScan(Barcode_L, Cancel_G, Qty_G, Rec);
 
-                            Clear("Scan Field");
+                            Clear(Rec."Scan Field");
                             Cancel_G := false;
                             CurrPage.Update(false);
                         end;
@@ -53,8 +53,8 @@ page 5407682 "BET FN Scan Check"
 
                         trigger OnValidate()
                         var
-                            Barcode_L: Code[20];
                             ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
+                            Barcode_L: Code[20];
                         begin
                             if Barcode_G = '' then
                                 exit;
@@ -79,7 +79,7 @@ page 5407682 "BET FN Scan Check"
                         Caption = 'Cancel';
                         QuickEntry = false;
                     }
-                    field("Add new Lines allowed"; "Add new Lines allowed")
+                    field("Add new Lines allowed"; Rec."Add new Lines allowed")
                     {
                         Tooltip = 'Specifies the value of the Add new Lines allowed field.';
                         ApplicationArea = All;
@@ -88,7 +88,7 @@ page 5407682 "BET FN Scan Check"
 
                         trigger OnValidate()
                         begin
-                            CurrPage.SaveRecord;
+                            CurrPage.SaveRecord();
                         end;
                     }
                 }
@@ -118,7 +118,7 @@ page 5407682 "BET FN Scan Check"
                 group(Control50008)
                 {
                     ShowCaption = false;
-                    field("Document No."; "Document No.")
+                    field("Document No."; Rec."Document No.")
                     {
                         Tooltip = 'Specifies the value of the Document No. field.';
                         ApplicationArea = All;
@@ -130,7 +130,7 @@ page 5407682 "BET FN Scan Check"
                         Caption = 'Source Document';
                         Importance = Promoted;
                     }
-                    field("Source No."; "Source No.")
+                    field("Source No."; Rec."Source No.")
                     {
                         Tooltip = 'Specifies the value of the Source No. field.';
                         ApplicationArea = All;
@@ -168,19 +168,19 @@ page 5407682 "BET FN Scan Check"
                         Importance = Promoted;
                         Visible = InfoField4Vis_G;
                     }
-                    field("Source Type"; "Source Type")
+                    field("Source Type"; Rec."Source Type")
                     {
                         Tooltip = 'Specifies the value of the Source Type field.';
                         ApplicationArea = All;
                         Visible = false;
                     }
-                    field("Source Subtype"; "Source Subtype")
+                    field("Source Subtype"; Rec."Source Subtype")
                     {
                         Tooltip = 'Specifies the value of the Source Subtype field.';
                         ApplicationArea = All;
                         Visible = false;
                     }
-                    field("Source Batch Name"; "Source Batch Name")
+                    field("Source Batch Name"; Rec."Source Batch Name")
                     {
                         Tooltip = 'Specifies the value of the Source Batch Name field.';
                         ApplicationArea = All;
@@ -190,47 +190,47 @@ page 5407682 "BET FN Scan Check"
                 group(Control50009)
                 {
                     ShowCaption = false;
-                    field("Creation Date"; "Creation Date")
+                    field("Creation Date"; Rec."Creation Date")
                     {
                         Tooltip = 'Specifies the value of the Creation Date field.';
                         ApplicationArea = All;
                     }
-                    field("Creation User"; "Creation User")
+                    field("Creation User"; Rec."Creation User")
                     {
                         Tooltip = 'Specifies the value of the Creation User field.';
                         ApplicationArea = All;
                     }
-                    field("Scan Finished"; "Scan Finished")
+                    field("Scan Finished"; Rec."Scan Finished")
                     {
                         Tooltip = 'Specifies the value of the Finished field.';
                         ApplicationArea = All;
                     }
-                    field("Scan Finished Date"; "Scan Finished Date")
+                    field("Scan Finished Date"; Rec."Scan Finished Date")
                     {
                         Tooltip = 'Specifies the value of the Finished Date field.';
                         ApplicationArea = All;
                     }
-                    field("Scan Finished User"; "Scan Finished User")
+                    field("Scan Finished User"; Rec."Scan Finished User")
                     {
                         Tooltip = 'Specifies the value of the Finished User field.';
                         ApplicationArea = All;
                     }
-                    field("Approval needed"; "Approval needed")
+                    field("Approval needed"; Rec."Approval needed")
                     {
                         Tooltip = 'Specifies the value of the Approval needed field.';
                         ApplicationArea = All;
                     }
-                    field("Approval Reason"; "Approval Reason")
+                    field("Approval Reason"; Rec."Approval Reason")
                     {
                         Tooltip = 'Specifies the value of the Approval Reason field.';
                         ApplicationArea = All;
                     }
-                    field("Document is approved"; "Document is approved")
+                    field("Document is approved"; Rec."Document is approved")
                     {
                         Tooltip = 'Specifies the value of the Document is approved field.';
                         ApplicationArea = All;
                     }
-                    field("Document Posted"; "Document Posted")
+                    field("Document Posted"; Rec."Document Posted")
                     {
                         Tooltip = 'Specifies the value of the Document Posted field.';
                         ApplicationArea = All;
@@ -239,22 +239,22 @@ page 5407682 "BET FN Scan Check"
                 group(Control5079226)
                 {
                     ShowCaption = false;
-                    field("No. of Difference Lines"; "No. of Difference Lines")
+                    field("No. of Difference Lines"; Rec."No. of Difference Lines")
                     {
                         Tooltip = 'Specifies the value of the No. of Difference Lines field.';
                         ApplicationArea = All;
                     }
-                    field("Qty. Expected"; "Qty. Expected")
+                    field("Qty. Expected"; Rec."Qty. Expected")
                     {
                         Tooltip = 'Specifies the value of the Qty. Expected field.';
                         ApplicationArea = All;
                     }
-                    field("Qty. Recorded"; "Qty. Recorded")
+                    field("Qty. Recorded"; Rec."Qty. Recorded")
                     {
                         Tooltip = 'Specifies the value of the Qty. Recorded field.';
                         ApplicationArea = All;
                     }
-                    field("Qty. Difference"; "Qty. Difference")
+                    field("Qty. Difference"; Rec."Qty. Difference")
                     {
                         Tooltip = 'Specifies the value of the Qty. Difference field.';
                         ApplicationArea = All;
@@ -305,8 +305,8 @@ page 5407682 "BET FN Scan Check"
 
                 trigger OnAction()
                 begin
-                    "Add new Lines allowed" := not "Add new Lines allowed";
-                    Modify;
+                    Rec."Add new Lines allowed" := not Rec."Add new Lines allowed";
+                    Rec.Modify();
                 end;
             }
             action(CompleteConfirm)
@@ -326,7 +326,7 @@ page 5407682 "BET FN Scan Check"
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
                     ScanCheckMgt_LC.StartCompleteConfirmation(Rec, true);
-                    CurrPage.Update;
+                    CurrPage.Update();
                 end;
             }
             action(FinishScan)
@@ -390,9 +390,9 @@ page 5407682 "BET FN Scan Check"
 
     trigger OnAfterGetRecord()
     begin
-        if xNo_G <> "Document No." then begin
-            CurrPage.SubPage.Page.UpdateSubFilter("Source Type");
-            xNo_G := "Document No.";
+        if xNo_G <> Rec."Document No." then begin
+            CurrPage.SubPage.Page.UpdateSubFilter(Rec."Source Type");
+            xNo_G := Rec."Document No.";
             SetGlobals(Rec);
         end;
     end;
@@ -400,7 +400,7 @@ page 5407682 "BET FN Scan Check"
     trigger OnOpenPage()
     begin
         Qty_G := 1;
-        if "Document No." <> '' then
+        if Rec."Document No." <> '' then
             SetGlobals(Rec);
     end;
 
@@ -443,14 +443,14 @@ page 5407682 "BET FN Scan Check"
             AddNewLineVis_G := ScanCheckSourceTable_LT."Allow unknown SKU" in [ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalNo, ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalYes];
             if (ScanCheckSourceTable_LT."Info Field No. 1" <> 0) then begin
                 RecordRef_LRR.Open(ScanCheckHeader_PT."Source Type");
-                RecordRef_LRR.FindFirst;
+                RecordRef_LRR.FindFirst();
                 KeyRef_LKR := RecordRef_LRR.KeyIndex(1);
                 case KeyRef_LKR.FieldCount of
                     1:
                         begin
                             FieldRef_LFR := KeyRef_LKR.FieldIndex(1);
                             FieldRef_LFR.SetRange(ScanCheckHeader_PT."Source No.");
-                            if RecordRef_LRR.FindFirst then
+                            if RecordRef_LRR.FindFirst() then
                                 RecFound_L := true;
                         end;
                     2:
@@ -459,7 +459,7 @@ page 5407682 "BET FN Scan Check"
                             FieldRef_LFR.SetRange(ScanCheckHeader_PT."Source Subtype");
                             FieldRef_LFR := KeyRef_LKR.FieldIndex(2);
                             FieldRef_LFR.SetRange(ScanCheckHeader_PT."Source No.");
-                            if RecordRef_LRR.FindFirst then
+                            if RecordRef_LRR.FindFirst() then
                                 RecFound_L := true;
                         end;
                 end;

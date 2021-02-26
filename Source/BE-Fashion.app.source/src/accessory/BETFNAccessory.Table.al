@@ -2,7 +2,6 @@
 /// [accessory]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 table 5138701 "BET FN Accessory"
 {
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
@@ -117,6 +116,4 @@ table 5138701 "BET FN Accessory"
         Error(RenameNotAllowedErr);
     end;
 }
-
-//#pragma implicitwith restore
 

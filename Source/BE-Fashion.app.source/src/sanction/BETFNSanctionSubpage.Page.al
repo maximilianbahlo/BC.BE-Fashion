@@ -19,21 +19,21 @@ page 5407666 "BET FN Sanction Subpage"
                 IndentationColumn = "Description (Engl.)Indent";
                 IndentationControls = Description;
                 ShowCaption = false;
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Style = Strong;
                     StyleExpr = "Description (Engl.)Emphasize";
                 }
-                field(Fault; Fault)
+                field(Fault; Rec.Fault)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fault.';
@@ -42,24 +42,24 @@ page 5407666 "BET FN Sanction Subpage"
                     var
                         SanctionTask_LT: Record "BET FN Sanction Task";
                     begin
-                        if SanctionTask_LT.Get("Task No.") then;
-                        QuantityEditable_G := Fault and (SanctionTask_LT."Base Quantity" = 0);
+                        if SanctionTask_LT.Get(Rec."Task No.") then;
+                        QuantityEditable_G := Rec.Fault and (SanctionTask_LT."Base Quantity" = 0);
                     end;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                     Editable = QuantityEditable_G;
                     HideValue = QuantityHideValue;
                 }
-                field("Unit Price (LCY)"; "Unit Price (LCY)")
+                field("Unit Price (LCY)"; Rec."Unit Price (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price (LCY).';
                     HideValue = "Unit Price (LCY)HideValue";
                 }
-                field("Amount (LCY)"; "Amount (LCY)")
+                field("Amount (LCY)"; Rec."Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount (LCY).';
@@ -80,8 +80,8 @@ page 5407666 "BET FN Sanction Subpage"
         "Total (LCY)HideValue" := false;
         "Unit Price (LCY)HideValue" := false;
         QuantityHideValue := false;
-        if SanctionTask_LT.Get("Task No.") then;
-        QuantityEditable_G := Fault and (SanctionTask_LT."Base Quantity" = 0);
+        if SanctionTask_LT.Get(Rec."Task No.") then;
+        QuantityEditable_G := Rec.Fault and (SanctionTask_LT."Base Quantity" = 0);
         DescriptionIndent := 0;
         DescriptionOnFormat();
         DescriptionEnglOnFormat();
@@ -110,29 +110,29 @@ page 5407666 "BET FN Sanction Subpage"
 
     local procedure DescriptionOnFormat()
     begin
-        DescriptionEmphasize := Type = Type::Headline;
-        DescriptionIndent := Indentation;
+        DescriptionEmphasize := Rec.Type = Rec.Type::Headline;
+        DescriptionIndent := Rec.Indentation;
     end;
 
     local procedure DescriptionEnglOnFormat()
     begin
-        "Description (Engl.)Emphasize" := Type = Type::Headline;
-        "Description (Engl.)Indent" := Indentation;
+        "Description (Engl.)Emphasize" := Rec.Type = Rec.Type::Headline;
+        "Description (Engl.)Indent" := Rec.Indentation;
     end;
 
     local procedure QuantityOnFormat()
     begin
-        QuantityHideValue := Type = Type::Headline;
+        QuantityHideValue := Rec.Type = Rec.Type::Headline;
     end;
 
     local procedure UnitPriceLCYOnFormat()
     begin
-        "Unit Price (LCY)HideValue" := Type = Type::Headline;
+        "Unit Price (LCY)HideValue" := Rec.Type = Rec.Type::Headline;
     end;
 
     local procedure TotalLCYOnFormat()
     begin
-        "Total (LCY)HideValue" := Type = Type::Headline;
+        "Total (LCY)HideValue" := Rec.Type = Rec.Type::Headline;
     end;
 }
 

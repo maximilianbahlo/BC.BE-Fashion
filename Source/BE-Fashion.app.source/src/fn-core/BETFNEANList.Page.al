@@ -22,12 +22,12 @@ page 5079221 "BET FN EAN List"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
@@ -38,49 +38,49 @@ page 5079221 "BET FN EAN List"
                     Tooltip = 'Specifies the Description.';
                     Caption = 'Description';
                 }
-                field("EAN Type"; "EAN Type")
+                field("EAN Type"; Rec."EAN Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EAN Type.';
                 }
-                field("Lot Code"; "Lot Code")
+                field("Lot Code"; Rec."Lot Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Code.';
                     Visible = false;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                 }
-                field("Vendor Colour"; "Vendor Colour")
+                field("Vendor Colour"; Rec."Vendor Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour.';
                 }
-                field("Vendor Colour Desription"; "Vendor Colour Desription")
+                field("Vendor Colour Desription"; Rec."Vendor Colour Desription")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description of the Vendor Colour.';
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
@@ -92,7 +92,7 @@ page 5079221 "BET FN EAN List"
                     Caption = 'Season';
                     Editable = false;
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
@@ -153,7 +153,7 @@ page 5079221 "BET FN EAN List"
 
     trigger OnAfterGetRecord()
     begin
-        if not Item_GT.Get("Item No.") then
+        if not Item_GT.Get(Rec."Item No.") then
             Clear(Item_GT);
     end;
 

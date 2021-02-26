@@ -1,6 +1,7 @@
 /// <summary>
-/// [general-sales]
-/// Modules: 
+/// 
+/// 
+/// Modules: [general-sales]
 /// </summary>
 page 5079313 "BET FN Sales Line Matrix 2"
 {
@@ -21,6 +22,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
     PageType = ListPlus;
     SourceTable = "BET FN Matrix Buffer";
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {
@@ -77,21 +79,21 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 {
                     Caption = 'Erfassung';
                     FreezeColumn = "Line Type";
-                    field(ItemNo; "Item No.")
+                    field(ItemNo; Rec."Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Editable = false;
                         Visible = ItemNoVisible;
                     }
-                    field(ItemDescription; Description)
+                    field(ItemDescription; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Description.';
                         Editable = false;
                         Visible = ItemDescriptionVisible;
                     }
-                    field(Colour; Colour)
+                    field(Colour; Rec.Colour)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Colour.';
@@ -108,7 +110,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
                             MatrixMgt_GC.CheckIfColourIsToCreate(Rec);
                         end;
                     }
-                    field("Description 2"; "Description 2")
+                    field("Description 2"; Rec."Description 2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Colour Description.';
@@ -116,45 +118,45 @@ page 5079313 "BET FN Sales Line Matrix 2"
                         Editable = false;
                         Width = 15;
                     }
-                    field("Size Run"; "Size Run")
+                    field("Size Run"; Rec."Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                     }
-                    field("Location Code"; "Location Code")
+                    field("Location Code"; Rec."Location Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Location Code.';
                         Editable = false;
                     }
-                    field("Delivery Date"; "Delivery Date")
+                    field("Delivery Date"; Rec."Delivery Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Delivery Date.';
                         Editable = false;
                     }
-                    field(Price; Price)
+                    field(Price; Rec.Price)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Price.';
                         Editable = false;
                         Visible = false;
                     }
-                    field("Discount %"; "Discount %")
+                    field("Discount %"; Rec."Discount %")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Discount %.';
                         Editable = false;
                         Visible = false;
                     }
-                    field("Line Type"; "Line Type")
+                    field("Line Type"; Rec."Line Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Line Type.';
                         Editable = false;
                     }
-                    field("Field 1"; "Field 1")
+                    field("Field 1"; Rec."Field 1")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 1.';
@@ -166,11 +168,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 1", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 1"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 1", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 1"));
                         end;
                     }
-                    field("Field 2"; "Field 2")
+                    field("Field 2"; Rec."Field 2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 2.';
@@ -183,11 +185,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 2", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 2"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 2", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 2"));
                         end;
                     }
-                    field("Field 3"; "Field 3")
+                    field("Field 3"; Rec."Field 3")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 3.';
@@ -200,11 +202,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 3", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 3"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 3", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 3"));
                         end;
                     }
-                    field("Field 4"; "Field 4")
+                    field("Field 4"; Rec."Field 4")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 4.';
@@ -217,11 +219,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 4", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 4"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 4", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 4"));
                         end;
                     }
-                    field("Field 5"; "Field 5")
+                    field("Field 5"; Rec."Field 5")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 5.';
@@ -234,11 +236,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 5", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 5"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 5", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 5"));
                         end;
                     }
-                    field("Field 6"; "Field 6")
+                    field("Field 6"; Rec."Field 6")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 6.';
@@ -251,11 +253,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 6", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 6"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 6", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 6"));
                         end;
                     }
-                    field("Field 7"; "Field 7")
+                    field("Field 7"; Rec."Field 7")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 7.';
@@ -268,11 +270,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 7", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 7"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 7", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 7"));
                         end;
                     }
-                    field("Field 8"; "Field 8")
+                    field("Field 8"; Rec."Field 8")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 8.';
@@ -285,11 +287,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 8", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 8"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 8", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 8"));
                         end;
                     }
-                    field("Field 9"; "Field 9")
+                    field("Field 9"; Rec."Field 9")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 9.';
@@ -302,11 +304,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 9", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 9"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 9", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 9"));
                         end;
                     }
-                    field("Field 10"; "Field 10")
+                    field("Field 10"; Rec."Field 10")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 10.';
@@ -319,11 +321,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 10", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 10"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 10", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 10"));
                         end;
                     }
-                    field("Field 11"; "Field 11")
+                    field("Field 11"; Rec."Field 11")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 11.';
@@ -336,11 +338,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 11", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 11"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 11", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 11"));
                         end;
                     }
-                    field("Field 12"; "Field 12")
+                    field("Field 12"; Rec."Field 12")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 12.';
@@ -353,11 +355,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 12", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 12"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 12", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 12"));
                         end;
                     }
-                    field("Field 13"; "Field 13")
+                    field("Field 13"; Rec."Field 13")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 13.';
@@ -370,11 +372,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 13", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 13"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 13", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 13"));
                         end;
                     }
-                    field("Field 14"; "Field 14")
+                    field("Field 14"; Rec."Field 14")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 14.';
@@ -387,11 +389,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 14", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 14"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 14", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 14"));
                         end;
                     }
-                    field("Field 15"; "Field 15")
+                    field("Field 15"; Rec."Field 15")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 15.';
@@ -404,11 +406,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 15", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 15"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 15", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 15"));
                         end;
                     }
-                    field("Field 16"; "Field 16")
+                    field("Field 16"; Rec."Field 16")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 16.';
@@ -421,11 +423,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 16", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 16"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 16", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 16"));
                         end;
                     }
-                    field("Field 17"; "Field 17")
+                    field("Field 17"; Rec."Field 17")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 17.';
@@ -438,11 +440,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 17", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 17"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 17", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 17"));
                         end;
                     }
-                    field("Field 18"; "Field 18")
+                    field("Field 18"; Rec."Field 18")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 18.';
@@ -455,11 +457,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 18", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 18"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 18", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 18"));
                         end;
                     }
-                    field("Field 19"; "Field 19")
+                    field("Field 19"; Rec."Field 19")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 19.';
@@ -472,11 +474,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 19", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 19"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 19", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 19"));
                         end;
                     }
-                    field("Field 20"; "Field 20")
+                    field("Field 20"; Rec."Field 20")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 20.';
@@ -489,11 +491,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 20", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 20"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 20", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 20"));
                         end;
                     }
-                    field("Field 21"; "Field 21")
+                    field("Field 21"; Rec."Field 21")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 21.';
@@ -506,11 +508,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 21", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 21"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 21", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 21"));
                         end;
                     }
-                    field("Field 22"; "Field 22")
+                    field("Field 22"; Rec."Field 22")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 22.';
@@ -523,11 +525,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 22", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 22"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 22", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 22"));
                         end;
                     }
-                    field("Field 23"; "Field 23")
+                    field("Field 23"; Rec."Field 23")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 23.';
@@ -540,11 +542,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 23", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 23"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 23", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 23"));
                         end;
                     }
-                    field("Field 24"; "Field 24")
+                    field("Field 24"; Rec."Field 24")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 24.';
@@ -557,11 +559,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 24", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 24"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 24", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 24"));
                         end;
                     }
-                    field("Field 25"; "Field 25")
+                    field("Field 25"; Rec."Field 25")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 25.';
@@ -574,11 +576,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 25", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 25"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 25", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 25"));
                         end;
                     }
-                    field("Field 26"; "Field 26")
+                    field("Field 26"; Rec."Field 26")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 26.';
@@ -591,11 +593,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 26", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 26"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 26", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 26"));
                         end;
                     }
-                    field("Field 27"; "Field 27")
+                    field("Field 27"; Rec."Field 27")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 27.';
@@ -608,11 +610,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 27", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 27"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 27", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 27"));
                         end;
                     }
-                    field("Field 28"; "Field 28")
+                    field("Field 28"; Rec."Field 28")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 28.';
@@ -625,11 +627,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 28", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 28"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 28", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 28"));
                         end;
                     }
-                    field("Field 29"; "Field 29")
+                    field("Field 29"; Rec."Field 29")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 29.';
@@ -642,11 +644,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 29", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 29"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 29", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 29"));
                         end;
                     }
-                    field("Field 30"; "Field 30")
+                    field("Field 30"; Rec."Field 30")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 30.';
@@ -659,11 +661,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 30", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 30"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 30", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 30"));
                         end;
                     }
-                    field("Field 31"; "Field 31")
+                    field("Field 31"; Rec."Field 31")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 31.';
@@ -676,11 +678,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 31", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 31"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 31", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 31"));
                         end;
                     }
-                    field("Field 32"; "Field 32")
+                    field("Field 32"; Rec."Field 32")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 32.';
@@ -693,11 +695,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 32", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 32"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 32", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 32"));
                         end;
                     }
-                    field("Field 33"; "Field 33")
+                    field("Field 33"; Rec."Field 33")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 33.';
@@ -710,11 +712,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 33", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 33"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 33", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 33"));
                         end;
                     }
-                    field("Field 34"; "Field 34")
+                    field("Field 34"; Rec."Field 34")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 34.';
@@ -727,11 +729,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 34", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 34"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 34", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 34"));
                         end;
                     }
-                    field("Field 35"; "Field 35")
+                    field("Field 35"; Rec."Field 35")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 35.';
@@ -744,11 +746,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 35", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 35"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 35", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 35"));
                         end;
                     }
-                    field("Field 36"; "Field 36")
+                    field("Field 36"; Rec."Field 36")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 36.';
@@ -761,11 +763,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 36", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 36"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 36", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 36"));
                         end;
                     }
-                    field("Field 37"; "Field 37")
+                    field("Field 37"; Rec."Field 37")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 37.';
@@ -778,11 +780,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 37", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 37"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 37", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 37"));
                         end;
                     }
-                    field("Field 38"; "Field 38")
+                    field("Field 38"; Rec."Field 38")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 38.';
@@ -795,11 +797,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 38", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 38"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 38", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 38"));
                         end;
                     }
-                    field("Field 39"; "Field 39")
+                    field("Field 39"; Rec."Field 39")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 39.';
@@ -812,11 +814,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 39", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 39"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 39", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 39"));
                         end;
                     }
-                    field("Field 40"; "Field 40")
+                    field("Field 40"; Rec."Field 40")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Field 40.';
@@ -829,11 +831,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                         trigger OnValidate()
                         begin
-                            MatrixMgt_GC.FormatValue("Field 40", "Line Type" = "Line Type"::Quantity);
-                            FieldOnAfterValidate(FieldNo("Field 40"));
+                            MatrixMgt_GC.FormatValue(Rec."Field 40", Rec."Line Type" = Rec."Line Type"::Quantity);
+                            FieldOnAfterValidate(Rec.FieldNo("Field 40"));
                         end;
                     }
-                    field("Quantity Total"; "Quantity Total")
+                    field("Quantity Total"; Rec."Quantity Total")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the total quantity.';
@@ -843,7 +845,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
                         StyleExpr = QuantityTotalEmphasize_G;
                         Visible = QuantityTotalVisible_G;
                     }
-                    field("Amount Total"; "Amount Total")
+                    field("Amount Total"; Rec."Amount Total")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Amount Total.';
@@ -900,13 +902,13 @@ page 5079313 "BET FN Sales Line Matrix 2"
                     AvailabilityEditing_LP: Page "BET FN Availability Editing";
                 begin
                     //TODO: Andere Page anpassen
-                    if "Line Type" = "Line Type"::Quantity then begin
-                        AvailabilityEditing_LP.SetFormParameters(SalesLine_GT, Rec, MatrixBufferForProcesses_GTT);
+                    if Rec."Line Type" = Rec."Line Type"::Quantity then begin
+                        AvailabilityEditing_LP.SetFormParameters(SalesLine_GT, Rec, TempMatrixBufferForProcesses_GTT);
                         AvailabilityEditing_LP.SetSuspendAvailCheck(SuspendAvailCheck_G);
                         AvailabilityEditing_LP.RunModal();
 
                         if AvailabilityEditing_LP.GetHasChanged() then
-                            AvailabilityEditing_LP.GetUpdatedMatrixBuffer(MatrixBufferForProcesses_GTT);
+                            AvailabilityEditing_LP.GetUpdatedMatrixBuffer(TempMatrixBufferForProcesses_GTT);
                     end;
                 end;
             }
@@ -965,18 +967,18 @@ page 5079313 "BET FN Sales Line Matrix 2"
     trigger OnAfterGetCurrRecord()
     begin
         //TODO: Optimierung prüfen, nur bei Wechsel des Größengangs notwendig (andere Entry No. Size)
-        MatrixBufferForProcesses_GTT.Get("Entry No. Size");
-        MatrixMgt_GC.UpdateSizeCaptions(SizeCaptions_G, MatrixBufferForProcesses_GTT);
+        TempMatrixBufferForProcesses_GTT.Get(Rec."Entry No. Size");
+        MatrixMgt_GC.UpdateSizeCaptions(SizeCaptions_G, TempMatrixBufferForProcesses_GTT);
 
-        if GetPosition() <> MatrixBuffer_GT.GetPosition() then begin
-            if (("Item No." <> MatrixBuffer_GT."Item No.") or (Colour <> MatrixBuffer_GT.Colour) or
+        if Rec.GetPosition() <> MatrixBuffer_GT.GetPosition() then begin
+            if ((Rec."Item No." <> MatrixBuffer_GT."Item No.") or (Rec.Colour <> MatrixBuffer_GT.Colour) or
                 // beterna THK 07.07.17...
-                ("Location Code" <> MatrixBuffer_GT."Location Code") or
+                (Rec."Location Code" <> MatrixBuffer_GT."Location Code") or
                 // ...beterna THK 07.07.17
-                ("Size Run" <> MatrixBuffer_GT."Size Run")) and not IsWithoutAvailability() then
+                (Rec."Size Run" <> MatrixBuffer_GT."Size Run")) and not IsWithoutAvailability() then
                 CallAvailabilityInfo('', Rec, SalesLine_GT, false);
             MatrixBuffer_GT := Rec;
-            MatrixBuffer_GT.SetPosition(GetPosition());
+            MatrixBuffer_GT.SetPosition(Rec.GetPosition());
         end;
     end;
 
@@ -1101,7 +1103,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         if CurrPage.Editable() then
             // beterna DAN 05.05.2017 ActiveFieldNo_G nicht verwendbar
             //MatrixMgt_GC.SetUpNewPurchMatrixLine(Rec,xRec,MatrixBufferTemp_GTT,ActiveFieldNo_G);
-            MatrixMgt_GC.SetUpNewPurchMatrixLine(Rec, xRec, MatrixBufferForProcesses_GTT, 0);
+            MatrixMgt_GC.SetUpNewPurchMatrixLine(Rec, xRec, TempMatrixBufferForProcesses_GTT, 0);
         // ..beterna DAN 05.05.2017
     end;
 
@@ -1113,8 +1115,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
         else
             MatrixMgt_GC.CreateMatrixFromSalesLine(SalesLine_GT, Rec, IsCompleteDocument_G, ShowAllColours_G);
 
-        Reset();  // beterna DAN 09.08.17
-        MatrixBufferForProcesses_GTT.Copy(Rec, true);  //beterna DAN 05.05.17 temp. Tabelle für Prozesse/Prüfungen etc.
+        Rec.Reset();  // beterna DAN 09.08.17
+        TempMatrixBufferForProcesses_GTT.Copy(Rec, true);  //beterna DAN 05.05.17 temp. Tabelle für Prozesse/Prüfungen etc.
         SetupMatrixForm();
         DisplaySizes();
 
@@ -1122,11 +1124,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
     end;
 
     var
-        MatrixBufferForProcesses_GTT: Record "BET FN Matrix Buffer" temporary;
+        TempMatrixBufferForProcesses_GTT: Record "BET FN Matrix Buffer" temporary;
         SalesHeader_GT: Record "Sales Header";
         SalesLine_GT: Record "Sales Line";
         MatrixBuffer_GT: Record "BET FN Matrix Buffer";
-        AvailabilityMatrixLineTemp_GTT: Record "BET FN Availability Matrix Ln" temporary;
+        TempAvailabilityMatrixLine_GTT: Record "BET FN Availability Matrix Ln" temporary;
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
         SizeCaptions_G: array[40] of Code[30];
         IsCompleteDocument_G: Boolean;
@@ -1316,9 +1318,9 @@ page 5079313 "BET FN Sales Line Matrix 2"
     [Scope('OnPrem')]
     procedure SetupMatrixForm()
     begin
-        FilterGroup(2);
-        SetFilter("Line Type", '<>%1', "Line Type"::Size);
-        FilterGroup(0);
+        Rec.FilterGroup(2);
+        Rec.SetFilter("Line Type", '<>%1', Rec."Line Type"::Size);
+        Rec.FilterGroup(0);
 
         SalesHeader_GT.Get(SalesLine_GT."Document Type", SalesLine_GT."Document No.");
         CurrPage.Editable(SalesHeader_GT.Status = SalesHeader_GT.Status::Open);
@@ -1361,7 +1363,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         MatrixMgt_LC.CreateTotals(MatrixBuffer_PT, EntryNoSize_P);
 
         // beterna DAN 05.05.17 nur so funktioniert TAB und ENTER
-        Get("Entry No.");
+        Rec.Get(Rec."Entry No.");
         //CurrPage.Update(false);
         // ..beterna DAN 05.05.17
     end;
@@ -1425,15 +1427,15 @@ page 5079313 "BET FN Sales Line Matrix 2"
     [Scope('OnPrem')]
     procedure CallDeleteQuantitiesForDate()
     var
-        IntegerTemp_LTT: Record "Integer" temporary;
+        TempInteger_LTT: Record "Integer" temporary;
     begin
-        MatrixMgt_GC.DeleteQuantitiesForShpmtDate(MatrixBufferForProcesses_GTT, "Delivery Date", "Delivery Date 2", IntegerTemp_LTT);
+        MatrixMgt_GC.DeleteQuantitiesForShpmtDate(TempMatrixBufferForProcesses_GTT, Rec."Delivery Date", Rec."Delivery Date 2", TempInteger_LTT);
 
-        IntegerTemp_LTT.Reset();
-        if IntegerTemp_LTT.Find('-') then
+        TempInteger_LTT.Reset();
+        if TempInteger_LTT.Find('-') then
             repeat
-                UpdateTotals(MatrixBufferForProcesses_GTT, IntegerTemp_LTT.Number);
-            until IntegerTemp_LTT.Next() = 0;
+                UpdateTotals(TempMatrixBufferForProcesses_GTT, TempInteger_LTT.Number);
+            until TempInteger_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -1462,27 +1464,27 @@ page 5079313 "BET FN Sales Line Matrix 2"
             SalesLine_LT := SalesLine_PT;
             SalesLine_LT."BET FN Colour" := MatrixBuffer_PT.Colour;
             SalesLine_LT."BET FN Size Run" := MatrixBuffer_PT."Size Run";
-            SalesLine_LT."Shipment Date" := AvailabilityCalcMgt_LC.GetFirstShpmtDateFromSlsMatrix(MatrixBuffer_PT, MatrixBufferForProcesses_GTT);
+            SalesLine_LT."Shipment Date" := AvailabilityCalcMgt_LC.GetFirstShpmtDateFromSlsMatrix(MatrixBuffer_PT, TempMatrixBufferForProcesses_GTT);
             SalesLine_LT."Location Code" := MatrixBuffer_PT."Location Code";  // beterna THK 07.07.17
             SalesLine_PT."Shipment Date" := SalesLine_LT."Shipment Date";
 
             if not CalledFromSalesLine_P then
-                CurrPage.SubForm.Page.CreateAvailabilityInfo(SalesLine_LT, AvailabilityMatrixLineTemp_GTT, SizeCode_P, false, false)
+                CurrPage.SubForm.Page.CreateAvailabilityInfo(SalesLine_LT, TempAvailabilityMatrixLine_GTT, SizeCode_P, false, false)
             else
-                AvailabilityInformation_LP.CreateAvailabilityInfo(SalesLine_LT, AvailabilityMatrixLineTemp_GTT, SizeCode_P, true, false);
+                AvailabilityInformation_LP.CreateAvailabilityInfo(SalesLine_LT, TempAvailabilityMatrixLine_GTT, SizeCode_P, true, false);
 
         end else begin
             CurrPage.SubForm.Page.ClearAvailabilityInfo();
 
-            AvailabilityMatrixLineTemp_GTT.Reset();
-            AvailabilityMatrixLineTemp_GTT.DeleteAll();
+            TempAvailabilityMatrixLine_GTT.Reset();
+            TempAvailabilityMatrixLine_GTT.DeleteAll();
         end;
     end;
 
     [Scope('OnPrem')]
     procedure CheckAvailability(FieldNo_P: Integer; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; SalesLine_PT: Record "Sales Line"; CalledFromSalesLine_P: Boolean; CurrentMatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
-        AvailMatrixLineCheckTemp_LTT: Record "BET FN Availability Matrix Ln" temporary;
+        TempAvailMatrixLineCheck_LTT: Record "BET FN Availability Matrix Ln" temporary;
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
         CurrInputDec_L: Decimal;
@@ -1524,27 +1526,27 @@ page 5079313 "BET FN Sales Line Matrix 2"
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
         if MatrixBuffer_PT.Find('-') then begin
             repeat
-                AvailabilityMatrixLineTemp_GTT.Reset();
-                AvailabilityMatrixLineTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
-                AvailabilityMatrixLineTemp_GTT.SetFilter(Date, '..%1', MatrixBuffer_PT."Delivery Date");
-                if AvailabilityMatrixLineTemp_GTT.FindLast() and
-                   (not AvailMatrixLineCheckTemp_LTT.Get(AvailabilityMatrixLineTemp_GTT."Source Type",
-                   AvailabilityMatrixLineTemp_GTT."Source Document Type", AvailabilityMatrixLineTemp_GTT."Source Document No.",
-                   AvailabilityMatrixLineTemp_GTT."Item No.", AvailabilityMatrixLineTemp_GTT."Size Run",
-                   AvailabilityMatrixLineTemp_GTT.Colour, AvailabilityMatrixLineTemp_GTT."Line No."))
+                TempAvailabilityMatrixLine_GTT.Reset();
+                TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Available);
+                TempAvailabilityMatrixLine_GTT.SetFilter(Date, '..%1', MatrixBuffer_PT."Delivery Date");
+                if TempAvailabilityMatrixLine_GTT.FindLast() and
+                   (not TempAvailMatrixLineCheck_LTT.Get(TempAvailabilityMatrixLine_GTT."Source Type",
+                   TempAvailabilityMatrixLine_GTT."Source Document Type", TempAvailabilityMatrixLine_GTT."Source Document No.",
+                   TempAvailabilityMatrixLine_GTT."Item No.", TempAvailabilityMatrixLine_GTT."Size Run",
+                   TempAvailabilityMatrixLine_GTT.Colour, TempAvailabilityMatrixLine_GTT."Line No."))
                 then begin
-                    RecRef_LTR.GetTable(AvailabilityMatrixLineTemp_GTT);
+                    RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
                     //FN ROP 11.06.18...
-                    FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1")));
+                    FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - TempAvailabilityMatrixLine_GTT.FieldNo("Field 1")));
                     //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
                     // ...FN ROP 11.06.18
                     if not Evaluate(InputDec_L, Format(FieldRef_LFR.Value())) then
                         InputDec_L := 0;
                     MaxInput_L := MaxInput_L + InputDec_L;
 
-                    AvailMatrixLineCheckTemp_LTT.Init();
-                    AvailMatrixLineCheckTemp_LTT.TransferFields(AvailabilityMatrixLineTemp_GTT);
-                    AvailMatrixLineCheckTemp_LTT.Insert();
+                    TempAvailMatrixLineCheck_LTT.Init();
+                    TempAvailMatrixLineCheck_LTT.TransferFields(TempAvailabilityMatrixLine_GTT);
+                    TempAvailMatrixLineCheck_LTT.Insert();
                 end;
                 RecRef_LTR.GetTable(MatrixBuffer_PT);
                 FieldRef_LFR := RecRef_LTR.Field(FieldNo_P);
@@ -1557,18 +1559,18 @@ page 5079313 "BET FN Sales Line Matrix 2"
             PrevShpmtDate_L := MatrixBuffer_PT."Delivery Date";
         end;
 
-        AvailabilityMatrixLineTemp_GTT.Reset();
-        AvailabilityMatrixLineTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
+        TempAvailabilityMatrixLine_GTT.Reset();
+        TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Available);
 
         if PrevShpmtDate_L = 0D then
-            AvailabilityMatrixLineTemp_GTT.SetFilter(Date, '..%1', CurrentMatrixBuffer_PT."Delivery Date")
+            TempAvailabilityMatrixLine_GTT.SetFilter(Date, '..%1', CurrentMatrixBuffer_PT."Delivery Date")
         else
-            AvailabilityMatrixLineTemp_GTT.SetFilter(Date, '>%1&<=%2', PrevShpmtDate_L, CurrentMatrixBuffer_PT."Delivery Date");
+            TempAvailabilityMatrixLine_GTT.SetFilter(Date, '>%1&<=%2', PrevShpmtDate_L, CurrentMatrixBuffer_PT."Delivery Date");
 
-        if AvailabilityMatrixLineTemp_GTT.FindLast() then begin
-            RecRef_LTR.GetTable(AvailabilityMatrixLineTemp_GTT);
+        if TempAvailabilityMatrixLine_GTT.FindLast() then begin
+            RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
             //FN ROP 11.06.18...
-            FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1")));
+            FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - TempAvailabilityMatrixLine_GTT.FieldNo("Field 1")));
             //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
             // ...FN ROP 11.06.18
 
@@ -1589,14 +1591,14 @@ page 5079313 "BET FN Sales Line Matrix 2"
         MatrixBuffer_PT.SetRange("Location Code", CurrentMatrixBuffer_PT."Location Code");  // beterna THK 07.07.17
         if MatrixBuffer_PT.Find('-') then begin
             repeat
-                AvailabilityMatrixLineTemp_GTT.Reset();
-                AvailabilityMatrixLineTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
-                AvailabilityMatrixLineTemp_GTT.SetFilter(Date, '..%1', MatrixBuffer_PT."Delivery Date");
-                if AvailabilityMatrixLineTemp_GTT.FindLast() then begin
-                    RecRef_LTR.GetTable(AvailabilityMatrixLineTemp_GTT);
+                TempAvailabilityMatrixLine_GTT.Reset();
+                TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Available);
+                TempAvailabilityMatrixLine_GTT.SetFilter(Date, '..%1', MatrixBuffer_PT."Delivery Date");
+                if TempAvailabilityMatrixLine_GTT.FindLast() then begin
+                    RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
 
                     //FN ROP 11.06.18...
-                    FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1")));
+                    FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - TempAvailabilityMatrixLine_GTT.FieldNo("Field 1")));
                     //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
                     // ...FN ROP 11.06.18
 
@@ -1617,15 +1619,15 @@ page 5079313 "BET FN Sales Line Matrix 2"
                         BlockedAvail_L := BlockedAvail_L + (TempDec_L - InputDec_L);
             until MatrixBuffer_PT.Next() = 0;
 
-            AvailabilityMatrixLineTemp_GTT.Reset();
-            AvailabilityMatrixLineTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
-            AvailabilityMatrixLineTemp_GTT.SetFilter(Date, '%1..', MatrixBuffer_PT."Delivery Date");
-            if AvailabilityMatrixLineTemp_GTT.Find('+') then
+            TempAvailabilityMatrixLine_GTT.Reset();
+            TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Available);
+            TempAvailabilityMatrixLine_GTT.SetFilter(Date, '%1..', MatrixBuffer_PT."Delivery Date");
+            if TempAvailabilityMatrixLine_GTT.Find('+') then
                 repeat
-                    RecRef_LTR.GetTable(AvailabilityMatrixLineTemp_GTT);
+                    RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
 
                     //FN ROP 11.06.18...
-                    FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1")));
+                    FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - TempAvailabilityMatrixLine_GTT.FieldNo("Field 1")));
                     //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
                     // ...FN ROP 11.06.18
 
@@ -1634,7 +1636,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
                     if BlockedAvail_L >= 0 then
                         BlockedAvail_L := BlockedAvail_L + InputDec_L;
 
-                until AvailabilityMatrixLineTemp_GTT.Next() = 0;
+                until TempAvailabilityMatrixLine_GTT.Next() = 0;
         end;
 
         IsAvailCheck_G := true;
@@ -1779,14 +1781,14 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 exit(false);
         end;
 
-        SalesLine_PT."Shipment Date" := AvailabilityCalcMgt_LC.GetFirstShpmtDateFromSlsMatrix(MatrixBuffer_PT, MatrixBufferForProcesses_GTT);
+        SalesLine_PT."Shipment Date" := AvailabilityCalcMgt_LC.GetFirstShpmtDateFromSlsMatrix(MatrixBuffer_PT, TempMatrixBufferForProcesses_GTT);
 
         AvailabilityEditing_LP.SetSuspendAvailCheck(SuspendAvailCheck_G);
-        AvailabilityEditing_LP.SetFormParameters(SalesLine_PT, MatrixBuffer_PT, MatrixBufferForProcesses_GTT);
+        AvailabilityEditing_LP.SetFormParameters(SalesLine_PT, MatrixBuffer_PT, TempMatrixBufferForProcesses_GTT);
         AvailabilityEditing_LP.RunModal();
 
         if AvailabilityEditing_LP.GetHasChanged() then
-            AvailabilityEditing_LP.GetUpdatedMatrixBuffer(MatrixBufferForProcesses_GTT);
+            AvailabilityEditing_LP.GetUpdatedMatrixBuffer(TempMatrixBufferForProcesses_GTT);
 
         exit(AvailabilityEditing_LP.GetHasChanged());
     end;
@@ -1803,8 +1805,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
     [Scope('OnPrem')]
     procedure SetMatrixBuffer(var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     begin
-        Copy(MatrixBuffer_PT, true);
-        MatrixBufferForProcesses_GTT.Copy(MatrixBuffer_PT, true);
+        Rec.Copy(MatrixBuffer_PT, true);
+        TempMatrixBufferForProcesses_GTT.Copy(MatrixBuffer_PT, true);
         //Todo: Prüfen Funktionalität über CU311 - nur dort wird diese Funktion verwendet
         // MatrixBuffer_PT.Reset();
         // IF MatrixBuffer_PT.Find('-') then begin
@@ -1867,87 +1869,87 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
         LineEditable_L := CheckIfLineTypeEditable(Rec);
         if LineEditable_L then begin
-            FieldEditable1_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 1"));
+            FieldEditable1_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 1"));
             if MaxSizes_G > 1 then
-                FieldEditable2_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 2"));
+                FieldEditable2_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 2"));
             if MaxSizes_G > 2 then
-                FieldEditable3_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 3"));
+                FieldEditable3_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 3"));
             if MaxSizes_G > 3 then
-                FieldEditable4_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 4"));
+                FieldEditable4_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 4"));
             if MaxSizes_G > 4 then
-                FieldEditable5_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 5"));
+                FieldEditable5_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 5"));
             if MaxSizes_G > 5 then
-                FieldEditable6_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 6"));
+                FieldEditable6_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 6"));
             if MaxSizes_G > 6 then
-                FieldEditable7_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 7"));
+                FieldEditable7_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 7"));
             if MaxSizes_G > 7 then
-                FieldEditable8_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 8"));
+                FieldEditable8_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 8"));
             if MaxSizes_G > 8 then
-                FieldEditable9_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 9"));
+                FieldEditable9_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 9"));
             if MaxSizes_G > 9 then
-                FieldEditable10_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 10"));
+                FieldEditable10_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 10"));
             if MaxSizes_G > 10 then
-                FieldEditable11_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 11"));
+                FieldEditable11_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 11"));
             if MaxSizes_G > 11 then
-                FieldEditable12_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 12"));
+                FieldEditable12_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 12"));
             if MaxSizes_G > 12 then
-                FieldEditable13_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 13"));
+                FieldEditable13_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 13"));
             if MaxSizes_G > 13 then
-                FieldEditable14_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 14"));
+                FieldEditable14_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 14"));
             if MaxSizes_G > 14 then
-                FieldEditable15_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 15"));
+                FieldEditable15_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 15"));
             if MaxSizes_G > 15 then
-                FieldEditable16_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 16"));
+                FieldEditable16_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 16"));
             if MaxSizes_G > 16 then
-                FieldEditable17_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 17"));
+                FieldEditable17_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 17"));
             if MaxSizes_G > 17 then
-                FieldEditable18_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 18"));
+                FieldEditable18_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 18"));
             if MaxSizes_G > 18 then
-                FieldEditable19_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 19"));
+                FieldEditable19_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 19"));
             if MaxSizes_G > 19 then
-                FieldEditable20_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 20"));
+                FieldEditable20_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 20"));
 
             //FN ROP 11.06.18...
             if MaxSizes_G > 20 then
-                FieldEditable21_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 21"));
+                FieldEditable21_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 21"));
             if MaxSizes_G > 21 then
-                FieldEditable22_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 22"));
+                FieldEditable22_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 22"));
             if MaxSizes_G > 22 then
-                FieldEditable23_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 23"));
+                FieldEditable23_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 23"));
             if MaxSizes_G > 23 then
-                FieldEditable24_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 24"));
+                FieldEditable24_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 24"));
             if MaxSizes_G > 24 then
-                FieldEditable25_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 25"));
+                FieldEditable25_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 25"));
             if MaxSizes_G > 25 then
-                FieldEditable26_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 26"));
+                FieldEditable26_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 26"));
             if MaxSizes_G > 26 then
-                FieldEditable27_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 27"));
+                FieldEditable27_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 27"));
             if MaxSizes_G > 27 then
-                FieldEditable28_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 28"));
+                FieldEditable28_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 28"));
             if MaxSizes_G > 28 then
-                FieldEditable29_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 29"));
+                FieldEditable29_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 29"));
             if MaxSizes_G > 29 then
-                FieldEditable30_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 30"));
+                FieldEditable30_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 30"));
             if MaxSizes_G > 30 then
-                FieldEditable31_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 31"));
+                FieldEditable31_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 31"));
             if MaxSizes_G > 31 then
-                FieldEditable32_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 32"));
+                FieldEditable32_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 32"));
             if MaxSizes_G > 32 then
-                FieldEditable33_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 33"));
+                FieldEditable33_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 33"));
             if MaxSizes_G > 33 then
-                FieldEditable34_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 34"));
+                FieldEditable34_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 34"));
             if MaxSizes_G > 34 then
-                FieldEditable35_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 35"));
+                FieldEditable35_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 35"));
             if MaxSizes_G > 35 then
-                FieldEditable36_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 36"));
+                FieldEditable36_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 36"));
             if MaxSizes_G > 36 then
-                FieldEditable37_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 37"));
+                FieldEditable37_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 37"));
             if MaxSizes_G > 37 then
-                FieldEditable38_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 38"));
+                FieldEditable38_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 38"));
             if MaxSizes_G > 38 then
-                FieldEditable39_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 39"));
+                FieldEditable39_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 39"));
             if MaxSizes_G > 39 then
-                FieldEditable40_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferForProcesses_GTT, Rec, FieldNo("Field 40"));
+                FieldEditable40_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 40"));
             // ...FN ROP 11.06.18
         end;
     end;
@@ -1955,11 +1957,11 @@ page 5079313 "BET FN Sales Line Matrix 2"
     local procedure FieldOnAfterValidate(FieldNo_P: Integer)
     begin
         // beterna DAN 05.05.17 notwendig, damit Process temp. Tabelle die Änderung kennt
-        "Line Modified" := true;
-        Modify();
+        Rec."Line Modified" := true;
+        Rec.Modify();
         // ..beterna DAN 05.05.17
-        CheckAvailability(FieldNo_P, MatrixBufferForProcesses_GTT, SalesLine_GT, false, Rec);
-        UpdateTotals(MatrixBufferForProcesses_GTT, "Entry No. Size");
+        CheckAvailability(FieldNo_P, TempMatrixBufferForProcesses_GTT, SalesLine_GT, false, Rec);
+        UpdateTotals(TempMatrixBufferForProcesses_GTT, Rec."Entry No. Size");
     end;
 
     local procedure FieldsFormat()
@@ -1996,9 +1998,9 @@ page 5079313 "BET FN Sales Line Matrix 2"
             if not Confirm(DisbandMatrixQst) then
                 exit(false);
 
-        if MatrixMgt_LC.DisbandMatrixIntoSalesLine(MatrixBufferForProcesses_GTT, SalesLine_GT) then begin
-            MatrixBufferForProcesses_GTT.Reset();
-            MatrixBufferForProcesses_GTT.DeleteAll();
+        if MatrixMgt_LC.DisbandMatrixIntoSalesLine(TempMatrixBufferForProcesses_GTT, SalesLine_GT) then begin
+            TempMatrixBufferForProcesses_GTT.Reset();
+            TempMatrixBufferForProcesses_GTT.DeleteAll();
             CurrPage.Editable(false);
         end;
         exit(true);

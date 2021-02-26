@@ -19,62 +19,62 @@ page 5138658 "BET FN Planning Levels"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Index Code"; "Index Code")
+                field("Index Code"; Rec."Index Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Index Code.';
                 }
-                field("Index Description"; "Index Description")
+                field("Index Description"; Rec."Index Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Index Description.';
                 }
-                field(Activated; Activated)
+                field(Activated; Rec.Activated)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Activated.';
                 }
-                field("Description in Document"; "Description in Document")
+                field("Description in Document"; Rec."Description in Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description in Document.';
                 }
-                field("Index Table No."; "Index Table No.")
+                field("Index Table No."; Rec."Index Table No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Index Table No.';
                 }
-                field("Assigned to Index"; "Assigned to Index")
+                field("Assigned to Index"; Rec."Assigned to Index")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Assigned to Index.';
                 }
-                field("Assigned to Index Field No."; "Assigned to Index Field No.")
+                field("Assigned to Index Field No."; Rec."Assigned to Index Field No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Assigned to Index Field No.';
                 }
-                field("Primary Key Field No."; "Primary Key Field No.")
+                field("Primary Key Field No."; Rec."Primary Key Field No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Primary Key Field No.';
                 }
-                field("Description Field No."; "Description Field No.")
+                field("Description Field No."; Rec."Description Field No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description Field No.';
                 }
-                field("Planning Statistic Field"; "Planning Statistic Field")
+                field("Planning Statistic Field"; Rec."Planning Statistic Field")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Planning Statistic Field.';
                 }
-                field("Fash. Stat. Entry Field"; "Fash. Stat. Entry Field")
+                field("Fash. Stat. Entry Field"; Rec."Fash. Stat. Entry Field")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fash. Stat. Entry Field.';
                 }
-                field("Export Field No."; "Export Field No.")
+                field("Export Field No."; Rec."Export Field No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Export Field No.';

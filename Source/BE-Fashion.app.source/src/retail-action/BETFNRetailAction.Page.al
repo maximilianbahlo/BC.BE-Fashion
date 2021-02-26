@@ -22,27 +22,27 @@ page 5079257 "BET FN Retail Action"
                 group(Control5079207)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                     }
-                    field("Starting Date"; "Starting Date")
+                    field("Starting Date"; Rec."Starting Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Starting Date.';
                     }
-                    field("Ending Date"; "Ending Date")
+                    field("Ending Date"; Rec."Ending Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ending Date.';
                     }
-                    field("Salesperson Code"; "Salesperson Code")
+                    field("Salesperson Code"; Rec."Salesperson Code")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Salesperson Code.';
@@ -52,32 +52,32 @@ page 5079257 "BET FN Retail Action"
                 group(Control5079208)
                 {
                     ShowCaption = false;
-                    field(Matchcode; "BET FN Matchcode")
+                    field(Matchcode; Rec."BET FN Matchcode")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Matchcode.';
                     }
-                    field("Items included"; "BET FN Items Included")
+                    field("Items included"; Rec."BET FN Items Included")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Items included.';
                     }
-                    field("Action Price Type"; "BET FN Action Price Type")
+                    field("Action Price Type"; Rec."BET FN Action Price Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Action Price Type.';
                     }
-                    field("Action Reduction %"; "BET FN Action Reduction Pctg")
+                    field("Action Reduction %"; Rec."BET FN Action Reduction Pctg")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Action Reduction %.';
                     }
-                    field("Rounded Prices"; "BET FN Rounded Prices")
+                    field("Rounded Prices"; Rec."BET FN Rounded Prices")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Rounded Prices.';
                     }
-                    field(Status; "BET FN Status")
+                    field(Status; Rec."BET FN Status")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Status.';
@@ -92,32 +92,32 @@ page 5079257 "BET FN Retail Action"
             group(Advertisement)
             {
                 Caption = 'Advertisement';
-                field("Advertising medium"; "BET FN Advertising Medium")
+                field("Advertising medium"; Rec."BET FN Advertising Medium")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Advertising medium.';
                 }
-                field("Editorial Date"; "BET FN Editorial Date")
+                field("Editorial Date"; Rec."BET FN Editorial Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Editorial Date.';
                 }
-                field(Circulation; "BET FN Circulation")
+                field(Circulation; Rec."BET FN Circulation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Circulation.';
                 }
-                field("Marketing Costs"; "BET FN Marketing Costs")
+                field("Marketing Costs"; Rec."BET FN Marketing Costs")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Marketing Costs.';
                 }
-                field("Action Type"; "BET FN Action Type")
+                field("Action Type"; Rec."BET FN Action Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Action Type.';
                 }
-                field("Price relevant"; "BET FN Price Relevant")
+                field("Price relevant"; Rec."BET FN Price Relevant")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price relevant.';
@@ -217,8 +217,8 @@ page 5079257 "BET FN Retail Action"
                         // beterna FD 05.09.18
                         Clear(CampLocations_LF);
                         CampLocationSchedule_LT.Reset();
-                        CampLocationSchedule_LT.SetRange("Campaign No.", "No.");
-                        CampLocations_LF.SetCampaignNo("No.");
+                        CampLocationSchedule_LT.SetRange("Campaign No.", Rec."No.");
+                        CampLocations_LF.SetCampaignNo(Rec."No.");
                         CampLocations_LF.SetTableView(CampLocationSchedule_LT);
                         CampLocations_LF.RunModal();
                     end;
@@ -251,7 +251,7 @@ page 5079257 "BET FN Retail Action"
                             DefaultDimMultiple: Page "Default Dimensions-Multiple";
                         begin
                             CurrPage.SetSelectionFilter(Campaign);
-                            DefaultDimMultiple.SetMultiRecord(Campaign, FieldNo("No."));
+                            DefaultDimMultiple.SetMultiRecord(Campaign, Rec.FieldNo("No."));
                             DefaultDimMultiple.RunModal();
                         end;
                     }
@@ -353,7 +353,7 @@ page 5079257 "BET FN Retail Action"
                     begin
                         // beterna FD 05.09.18
                         Campaign_GT.Reset();
-                        if Campaign_GT.Get("No.") then begin
+                        if Campaign_GT.Get(Rec."No.") then begin
                             Campaign_GT.SetRecFilter();
                             Clear(GetRetailActionItems_LR);
                             GetRetailActionItems_LR.SetTableView(Campaign_GT);

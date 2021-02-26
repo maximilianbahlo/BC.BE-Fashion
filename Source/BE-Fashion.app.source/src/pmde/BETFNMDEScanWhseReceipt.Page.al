@@ -24,26 +24,48 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             {
                 ApplicationArea = All;
             }
-            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
-            // {
+            usercontrol(Button; "BET FN Button")
+            {
+                ApplicationArea = All;
 
-            //     trigger ControlAddInReady()
-            //     begin
-            //         InitXpansionMDE;
-            //     end;
+                trigger OnReady()
+                begin
+                    InitializeButton();
+                end;
 
-            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-            //     begin
-            //         //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
-            //         if eventName = 'init' then
-            //             exit;
-            //         HandleXpansionMDE(nodeID, eventName, value);
-            //     end;
+                trigger OnValidate()
+                begin
+                    ValidateButton();
+                end;
+            }
+            usercontrol(ScanField; "BET FN ScanField")
+            {
+                ApplicationArea = All;
 
-            //     trigger CloseRequested()
-            //     begin
-            //     end;
-            // }
+                trigger OnReady()
+                begin
+                    InitializeScanField();
+                end;
+
+                trigger OnValidate(Value: Text)
+                begin
+                    ValidateScanField(Value);
+                end;
+            }
+            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            {
+                ApplicationArea = All;
+
+                trigger OnReady()
+                begin
+                    InitializeToggleSwitch();
+                end;
+
+                trigger OnValidate(Value: Boolean)
+                begin
+                    ValidateToggleSwitch(Value);
+                end;
+            }
             field(Location; FirstLine_G)
             {
                 ApplicationArea = All;
@@ -51,7 +73,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 Editable = false;
                 ToolTip = 'Specifies the current Location and Whse. Receipt No.';
             }
-            field(Qty; MDEProcess_GTT.Quantity)
+            field(Qty; TempMDEProcess_GTT.Quantity)
             {
                 ApplicationArea = All;
                 Caption = 'Quantity';
@@ -61,29 +83,29 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
                 trigger OnAssistEdit()
                 begin
-                    SetScanFactor;
+                    SetScanFactor();
                 end;
 
                 trigger OnDrillDown()
                 begin
-                    SetScanFactor;
+                    SetScanFactor();
                 end;
             }
-            field(LastScanEan; MDEProcess_GTT."Last Scan Text")
+            field(LastScanEan; TempMDEProcess_GTT."Last Scan Text")
             {
                 ApplicationArea = All;
                 Caption = 'Last Scan (EAN | Quantity)';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
-            field(LastScanItem; MDEProcess_GTT."Last Scan Text 2")
+            field(LastScanItem; TempMDEProcess_GTT."Last Scan Text 2")
             {
                 ApplicationArea = All;
                 Caption = 'Last Item';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
-            field(LastScanQty; MDEProcess_GTT."Last Scan Text 3")
+            field(LastScanQty; TempMDEProcess_GTT."Last Scan Text 3")
             {
                 ApplicationArea = All;
                 Caption = 'Quantity Last Item';
@@ -108,10 +130,10 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
                 trigger OnAction()
                 var
-                    MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
                     Item_LT: Record Item;
+                    MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
                 begin
-                    Item_LT.Get(MDEProcess_GTT."Last Item No. Scanned");
+                    Item_LT.Get(TempMDEProcess_GTT."Last Item No. Scanned");
                     MDEPicturePreview_LP.SetItem(Item_LT);
                     MDEPicturePreview_LP.RunModal();
                 end;
@@ -129,14 +151,14 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 var
                     MDEWhseReceiptProcessMgt_LC: Codeunit "BET FN MDE Whse Rcpt Procs Mgt";
                 begin
-                    MDEWhseReceiptProcessMgt_LC.ShowWhsereceiptStatistic(MDEProcess_GTT);
+                    MDEWhseReceiptProcessMgt_LC.ShowWhsereceiptStatistic(TempMDEProcess_GTT);
                 end;
             }
         }
     }
 
     var
-        MDEProcess_GTT: Record "BET FN MDE Process" temporary;
+        TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
         WarehouseEmployee_GT: Record "Warehouse Employee";
         WarehouseReceiptHeader_GT: Record "Warehouse Receipt Header";
         ScanCheckHeader_GT: Record "BET FN Scan Check Header";
@@ -145,14 +167,12 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         MDEPostDocuments_GC: Codeunit "BET FN MDE Post Documents";
         ErrorOption_G: Option "Ungültiger Wert",Lagerort,"Fehler in CU",Wareneingang;
         ScannedValueIs_G: Option Fehler,WAH,Bin,EAN,Lagerort,Quantity,Paket,Wareneingang;
-        XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox;
-        NodeID_G: Option GuidingButtonID,ResetButtonID,PutBoxID,ToggleSwitch,QuantityField;
         DeactivateScan_G: Boolean;
-        ValueIsNotValidErr: Label 'The value %1 is no valid %2.';
-        EnterADecimalErr: Label 'Put a decimal number.';
-        ScanValueNotImplementedErr: Label 'Scan Value %1 not implemented.';
-        NodeValueNotImplementedErr: Label 'Node id %1 not implemented.';
         FirstLine_G: Text;
+        ValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
+        EnterADecimalErr: Label 'Put a decimal number.';
+        ScanValueNotImplementedErr: Label 'Scan Value %1 not implemented.', Comment = '%1';
+        NodeValueNotImplementedErr: Label 'Node id %1 not implemented.', Comment = '%1';
         RecordWhseReceiptLbl: Label 'Record Whs. Receipt';
         ScanLocationLbl: Label 'Scan/Record Location';
         ActivateCancelLbl: Label 'Cancel Activate/Cancel Deactivate';
@@ -162,76 +182,133 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
         DeactivateScan_G := true;
-        MDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(MDEProcess_GTT.Quantity);
+        TempMDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(TempMDEProcess_GTT.Quantity);
         DeactivateScan_G := false;
     end;
 
-    local procedure InitXpansionMDE()
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+    local procedure InitializeButton()
     begin
-        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + RecordWhseReceiptLbl + ',width:100%');
-        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'value:,title:' + ScanLocationLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
-        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitch), '', 'value:' + ActivateCancelLbl + ',active:false,disabled:false');
+        CurrPage.Button.Create();
+        CurrPage.Button.Text(RecordWhseReceiptLbl);
+        CurrPage.Button.Width('100%');
+        // Format(NodeID_G::GuidingButtonID)
     end;
 
-    local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
+    local procedure ValidateButton()
     var
-        MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
-        MDEWhseReceiptProcessMgt_LC: Codeunit "BET FN MDE Whse Rcpt Procs Mgt";
-        DecimalBuffer_L: Decimal;
-        HasError_L: Boolean;
-        FirstLineCap_L: Label '%1 %2 (%3 | %4)';
+        FirstLineCapLbl: Label '%1 %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
     begin
         // bei deaktiviertem Scanner kein Event
         if DeactivateScan_G then
             exit;
 
-        // Welches Event wurde ausgelöst?
-        case NodeID_P of
-            Format(NodeID_G::GuidingButtonID):
-                NodeID_G := NodeID_G::GuidingButtonID;
-            Format(NodeID_G::ResetButtonID):
-                NodeID_G := NodeID_G::ResetButtonID;
-            Format(NodeID_G::PutBoxID):
-                NodeID_G := NodeID_G::PutBoxID;
-            Format(NodeID_G::ToggleSwitch):
-                NodeID_G := NodeID_G::ToggleSwitch;
-            Format(NodeID_G::QuantityField):
-                NodeID_G := NodeID_G::QuantityField;
-            else begin
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, NodeValueNotImplementedErr);
-                    Error(NodeValueNotImplementedErr);
+        if TempMDEProcess_GTT."Location Code" = '' then begin
+            if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, '') then begin
+                TempMDEProcess_GTT."Location Code" := WarehouseEmployee_GT."Location Code";
+            end;
+        end else begin
+            Clear(WarehouseReceiptHeader_GT);
+            TempMDEProcess_GTT."Whse. Receipt No." := '';
+            if MDEGeneralMgt_GC.LookUpWhseReceiptHeader(WarehouseReceiptHeader_GT, '', TempMDEProcess_GTT."Location Code") then begin
+                TempMDEProcess_GTT."Whse. Receipt No." := WarehouseReceiptHeader_GT."No.";
+                TempMDEProcess_GTT."Bin Code" := WarehouseReceiptHeader_GT."Bin Code";
+                MDEWhseReceiptProcessMgt_GC.InitMDEProcessForReceipt(TempMDEProcess_GTT);
+            end;
+        end;
+        UpdatePutBox();
+
+        UpdateStatistic();
+
+        FirstLine_G := StrSubstNo(FirstLineCapLbl, WarehouseEmployee_GT."Location Code", WarehouseReceiptHeader_GT."No.", ScanCheckHeader_GT."Qty. Recorded", ScanCheckHeader_GT."Qty. Expected");
+        ClearPutBox();
+    end;
+
+    local procedure InitializeScanField()
+    begin
+        CurrPage.ScanField.Create();
+        CurrPage.ScanField.Title(ScanLocationLbl);
+        CurrPage.ScanField.Disable();
+        // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+    end;
+
+    local procedure ValidateScanField(Value: Text)
+    var
+        FirstLineCapLbl: Label '%1 %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
+        HasError_L: Boolean;
+    begin
+        // bei deaktiviertem Scanner kein Event
+        if DeactivateScan_G then
+            exit;
+
+        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+            if Value <> '' then begin
+                HasError_L := StrLen(Value) > 20;
+                if not HasError_L then
+                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value);
+                if not (ScannedValueIs_G in [ScannedValueIs_G::EAN, ScannedValueIs_G::Lagerort, ScannedValueIs_G::Quantity, ScannedValueIs_G::Wareneingang]) then begin // beterna SFI 30.06.20
+                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
+                    HasError_L := true;
                 end;
+
+                if not HasError_L then begin
+                    case ScannedValueIs_G of
+                        ScannedValueIs_G::Lagerort:
+                            ScanLocation(TempMDEProcess_GTT, WarehouseEmployee_GT, HasError_L, Value);
+                        ScannedValueIs_G::Wareneingang:
+                            ScanWhseReceipt(TempMDEProcess_GTT, WarehouseReceiptHeader_GT, HasError_L, Value);
+                        ScannedValueIs_G::Quantity:
+                            ScanQuantity(TempMDEProcess_GTT, Value);
+                        ScannedValueIs_G::EAN:
+                            ScanEAN(TempMDEProcess_GTT, WarehouseReceiptHeader_GT, HasError_L, ErrorOption_G, Value);
+                        else begin
+                                if Value <> '' then begin
+                                    ClearPutBox();
+                                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value));
+                                end;
+                            end;
+                    end;
+                end;
+                if HasError_L then begin
+                    ClearPutBox();
+                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
+                end;
+            end;
+        end else begin
+            PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
         end;
 
-        case NodeID_G of
-            //GuidingButtonID
-            NodeID_G::GuidingButtonID:
-                StartNodeGuidingButtonID(MDEProcess_GTT, WarehouseEmployee_GT, WarehouseReceiptHeader_GT, Value_P);
-            //PutBoxID
-            NodeID_G::PutBoxID:
-                StartNodePutBoxID(EventName_P, Value_P, HasError_L);
-            //ToggleSwitch
-            NodeID_G::ToggleSwitch:
-                StartNodeToggleSwitch(Value_P);
-            //QuantityField
-            NodeID_G::QuantityField:
-                StartNodeQuantityField(Value_P);
-        end;
+        UpdateStatistic();
 
-        UpdateStatistic;
+        FirstLine_G := StrSubstNo(FirstLineCapLbl, WarehouseEmployee_GT."Location Code", WarehouseReceiptHeader_GT."No.", ScanCheckHeader_GT."Qty. Recorded", ScanCheckHeader_GT."Qty. Expected");
+        ClearPutBox();
+    end;
 
-        FirstLine_G := StrSubstNo(FirstLineCap_L, WarehouseEmployee_GT."Location Code", WarehouseReceiptHeader_GT."No.", ScanCheckHeader_GT."Qty. Recorded", ScanCheckHeader_GT."Qty. Expected");
+    local procedure InitializeToggleSwitch()
+    begin
+        CurrPage.ToggleSwitch.Create();
+        CurrPage.ToggleSwitch.Text(ActivateCancelLbl);
+        // Format(NodeID_G::ToggleSwitch)
+    end;
+
+    local procedure ValidateToggleSwitch(Value: Boolean)
+    var
+        FirstLineCapLbl: Label '%1 %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
+    begin
+        // bei deaktiviertem Scanner kein Event
+        if DeactivateScan_G then
+            exit;
+
+        TempMDEProcess_GTT."Is Cancel" := not TempMDEProcess_GTT."Is Cancel";
+
+        UpdateStatistic();
+
+        FirstLine_G := StrSubstNo(FirstLineCapLbl, WarehouseEmployee_GT."Location Code", WarehouseReceiptHeader_GT."No.", ScanCheckHeader_GT."Qty. Recorded", ScanCheckHeader_GT."Qty. Expected");
         ClearPutBox();
     end;
 
     local procedure ClearPutBox()
     begin
-        // CurrPage.Xpansion.UpdateElement(
-        //      Format(NodeID_G::PutBoxID),
-        //      'init',
-        //      'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
@@ -282,19 +359,9 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     begin
         case true of
             WarehouseReceiptHeader_GT."No." = '':
-                begin
-                    // CurrPage.Xpansion.UpdateElement(
-                    //   Format(NodeID_G::PutBoxID),
-                    //   'init',
-                    //   'title:Scanne/Erfasse Wareneingang');
-                end;
-
-            else begin
-                    // CurrPage.Xpansion.UpdateElement(
-                    //   Format(NodeID_G::PutBoxID),
-                    //   'init',
-                    //   'title:Scanne/Menge/Barcode');
-                end;
+                CurrPage.ScanField.Title('Scanne/Erfasse Wareneingang');
+            else
+                CurrPage.ScanField.Title('Scanne/Menge/Barcode');
         end;
     end;
 
@@ -313,87 +380,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         ScanCheckHeader_GT.CalcFields("Qty. Expected", "Qty. Recorded");
     end;
 
-    local procedure "##Start Nodes###"()
-    begin
-    end;
-
-    local procedure StartNodeGuidingButtonID(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var WarehouseEmployee_PT: Record "Warehouse Employee"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; Value_P: Text)
-    begin
-        Clear(Value_P);
-        if MDEProcess_PTT."Location Code" = '' then begin
-            if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_PT, Value_P) then begin
-                MDEProcess_PTT."Location Code" := WarehouseEmployee_PT."Location Code";
-            end;
-        end else begin
-            Clear(WarehouseReceiptHeader_PT);
-            MDEProcess_GTT."Whse. Receipt No." := '';
-            if MDEGeneralMgt_GC.LookUpWhseReceiptHeader(WarehouseReceiptHeader_PT, Value_P, MDEProcess_PTT."Location Code") then begin
-                MDEProcess_PTT."Whse. Receipt No." := WarehouseReceiptHeader_PT."No.";
-                MDEProcess_PTT."Bin Code" := WarehouseReceiptHeader_PT."Bin Code";
-                MDEWhseReceiptProcessMgt_GC.InitMDEProcessForReceipt(MDEProcess_PTT);
-            end;
-        end;
-        UpdatePutBox;
-    end;
-
-    local procedure StartNodePutBoxID(EventName_P: Text; Value_P: Text; var HasError_P: Boolean)
-    begin
-        if (not DeactivateScan_G) and (EventName_P in ['change', 'keypress']) then begin
-            if Value_P <> '' then begin
-                HasError_P := StrLen(Value_P) > 20;
-                if not HasError_P then
-                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value_P);
-                if not (ScannedValueIs_G in [ScannedValueIs_G::EAN, ScannedValueIs_G::Lagerort, ScannedValueIs_G::Quantity, ScannedValueIs_G::Wareneingang]) then begin // beterna SFI 30.06.20
-                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
-                    HasError_P := true;
-                end;
-
-                if not HasError_P then begin
-                    case ScannedValueIs_G of
-                        ScannedValueIs_G::Lagerort:
-                            ScanLocation(MDEProcess_GTT, WarehouseEmployee_GT, HasError_P, Value_P);
-                        ScannedValueIs_G::Wareneingang:
-                            ScanWhseReceipt(MDEProcess_GTT, WarehouseReceiptHeader_GT, HasError_P, Value_P);
-                        ScannedValueIs_G::Quantity:
-                            ScanQuantity(MDEProcess_GTT, Value_P);
-                        ScannedValueIs_G::EAN:
-                            ScanEAN(MDEProcess_GTT, WarehouseReceiptHeader_GT, HasError_P, ErrorOption_G, Value_P);
-                        else begin
-                                if Value_P <> '' then begin
-                                    ClearPutBox();
-                                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value_P));
-                                end;
-                            end;
-                    end;
-                end;
-                if HasError_P then begin
-                    ClearPutBox();
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, Value_P, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption));
-                end;
-            end;
-        end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(ValueIsNotValidErr, Value_P, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption));
-        end;
-    end;
-
-    local procedure StartNodeToggleSwitch(Value_P: Text)
-    begin
-        MDEProcess_GTT."Is Cancel" := not MDEProcess_GTT."Is Cancel";
-    end;
-
-    local procedure StartNodeQuantityField(Value_P: Text)
-    var
-        DecimalBuffer_L: Decimal;
-    begin
-        if not Evaluate(DecimalBuffer_L, Value_P) then
-            Error(EnterADecimalErr);
-        MDEProcess_GTT.Quantity := DecimalBuffer_L;
-        CurrPage.FocusHandler.Focus(Format(NodeID_G::PutBoxID));
-    end;
-
-    local procedure "##Scan Process###"()
-    begin
-    end;
+    #region Scan Process
 
     local procedure ScanLocation(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var WarehouseEmployee_PT: Record "Warehouse Employee"; var HasError_P: Boolean; Value_P: Text)
     begin
@@ -402,14 +389,14 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         if not HasError_P then begin
             MDEProcess_PTT."Location Code" := WarehouseEmployee_PT."Location Code";
             MDEProcess_PTT."Whse. Receipt No." := '';
-            UpdatePutBox;
+            UpdatePutBox();
         end;
     end;
 
     local procedure ScanWhseReceipt(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var HasError_P: Boolean; Value_P: Text)
     begin
-        MDEProcess_GTT.TestField("Location Code");
-        if not MDEGeneralMgt_GC.LookUpWhseReceiptHeader(WarehouseReceiptHeader_GT, Value_P, MDEProcess_GTT."Location Code") then
+        TempMDEProcess_GTT.TestField("Location Code");
+        if not MDEGeneralMgt_GC.LookUpWhseReceiptHeader(WarehouseReceiptHeader_GT, Value_P, TempMDEProcess_GTT."Location Code") then
             HasError_P := true;
         if not HasError_P then begin
             MDEProcess_PTT."Whse. Receipt No." := WarehouseReceiptHeader_PT."No.";
@@ -434,15 +421,19 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         end;
         if not HasError_P then begin
             MDEProcess_PTT."Scan Input" := Value_P;
-            if not MDEPostDocuments_GC.Run(MDEProcess_GTT) then begin
+            if not MDEPostDocuments_GC.Run(TempMDEProcess_GTT) then begin
                 HasError_P := true;
                 ErrorOption_P := ErrorOption_P::"Fehler in CU";
             end;
 
         end;
         if not MDEProcess_PTT."Is Cancel" then begin
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitch), 'init', 'value:Storno Aktiviert/Storno Deaktiviert,active:false,disabled:false');
+            CurrPage.ToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+            CurrPage.ToggleSwitch.Enable();
+            CurrPage.ToggleSwitch.State(false);
         end;
     end;
+
+    #endregion
 }
 

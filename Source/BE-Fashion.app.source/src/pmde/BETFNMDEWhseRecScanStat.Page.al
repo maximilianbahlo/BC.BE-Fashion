@@ -19,32 +19,32 @@ page 5407686 "BET FN MDE Whse Rec Scan Stat"
         {
             repeater(Group)
             {
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Item No..';
                 }
-                field("Qty. Recorded"; "Qty. Recorded")
+                field("Qty. Recorded"; Rec."Qty. Recorded")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current recorded quantity for this item.';
                 }
-                field("Qty. Expected"; "Qty. Expected")
+                field("Qty. Expected"; Rec."Qty. Expected")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the expected quantity for this item.';
                 }
-                field("Qty. Difference"; "Qty. Difference")
+                field("Qty. Difference"; Rec."Qty. Difference")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the difference quantity for this item.';
                 }
-                field("Variant Text"; "Variant Text")
+                field("Variant Text"; Rec."Variant Text")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current Variant (colour, size run, size) for this item.';
                 }
-                field("EAN-Code"; "EAN-Code")
+                field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current EAN for this item.';

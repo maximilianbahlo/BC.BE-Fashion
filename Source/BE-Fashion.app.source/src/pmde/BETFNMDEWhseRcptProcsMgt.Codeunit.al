@@ -13,16 +13,16 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
     begin
         //Steuerung TEMP extern
         MDEProcess_PT.Type := MDEProcess_PT.Type::"Scan Whse. Receipt";
-        MDEProcess_PT.Quantity := GetInitQuantity;
+        MDEProcess_PT.Quantity := GetInitQuantity();
     end;
 
 
     procedure ShowWhsereceiptStatistic(var MDEProcess_PTT: Record "BET FN MDE Process" temporary)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
+        ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         MDEWhseRecScanStat_LP: Page "BET FN MDE Whse Rec Scan Stat";
     begin
         if not WarehouseReceiptHeader_LT.Get(MDEProcess_PTT."Whse. Receipt No.") then
@@ -33,7 +33,7 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         MDEWhseRecScanStat_LP.SetTableView(ScanCheckLine_LT);
         //Page.RUNMODAL(0,ScanCheckLine_LT);
-        MDEWhseRecScanStat_LP.RunModal;
+        MDEWhseRecScanStat_LP.RunModal();
     end;
 
     local procedure GetInitQuantity(): Decimal

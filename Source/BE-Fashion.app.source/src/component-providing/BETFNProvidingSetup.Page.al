@@ -19,32 +19,32 @@ page 5407830 "BET FN Providing Setup"
             group(Allgemein)
             {
                 Caption = 'General';
-                field("Component Providing active"; "Component Providing active")
+                field("Component Providing active"; Rec."Component Providing active")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Providing active.';
                 }
-                field("Prod. Component Location Code"; "Prod. Component Location Code")
+                field("Prod. Component Location Code"; Rec."Prod. Component Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prod. Component Location Code.';
                 }
-                field("Purch. Component Order Type"; "Purch. Component Order Type")
+                field("Purch. Component Order Type"; Rec."Purch. Component Order Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purch. Component Order Type.';
                 }
-                field("Component Providing Nos."; "Component Providing Nos.")
+                field("Component Providing Nos."; Rec."Component Providing Nos.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Providing number-series.';
                 }
-                field("Comp. neg.Adj. GenB.Post. Grp."; "Comp. neg.Adj. GenB.Post. Grp.")
+                field("Comp. neg.Adj. GenB.Post. Grp."; Rec."Comp. neg.Adj. GenB.Post. Grp.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comp. neg.Adj. GenB.Post. Grp.';
                 }
-                field("Comp. neg.Adj. Reason Code"; "Comp. neg.Adj. Reason Code")
+                field("Comp. neg.Adj. Reason Code"; Rec."Comp. neg.Adj. Reason Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comp. neg.Adj. Reason Code.';
@@ -59,9 +59,9 @@ page 5407830 "BET FN Providing Setup"
 
     trigger OnOpenPage()
     begin
-        if not Get() then begin
-            Init();
-            Insert();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 }

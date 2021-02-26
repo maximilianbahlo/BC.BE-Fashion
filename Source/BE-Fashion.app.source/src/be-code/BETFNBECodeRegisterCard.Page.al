@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 5079407 "BET FN BE-Code Register Card"
 {
     ApplicationArea = All;
@@ -158,6 +157,3 @@ page 5079407 "BET FN BE-Code Register Card"
         }
     }
 }
-
-#pragma implicitwith restore
-

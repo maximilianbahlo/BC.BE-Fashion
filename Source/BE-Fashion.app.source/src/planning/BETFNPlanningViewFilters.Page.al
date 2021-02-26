@@ -345,10 +345,10 @@ page 5138650 "BET FN Planning View Filters"
         EvaluatePlanningDocumentNoErr: Label 'Error during Evaluate "Planning Document No.".';
         EvaluatePlanningDocumentLevelErr: Label 'Error while evaluate "Planning Document Level vert.".';
     begin
-        FilterGroup := 2;
-        if not Evaluate(DocNo_L, GetFilter("Planning Document No.")) then
+        Rec.FilterGroup(2);
+        if not Evaluate(DocNo_L, Rec.GetFilter("Planning Document No.")) then
             Error(EvaluatePlanningDocumentNoErr);
-        if not Evaluate(Vert_L, GetFilter("Planning Document Level")) then
+        if not Evaluate(Vert_L, Rec.GetFilter("Planning Document Level")) then
             Error(EvaluatePlanningDocumentLevelErr);
 
         PlanDocLevelBuffer_GT.Reset();
@@ -383,7 +383,7 @@ page 5138650 "BET FN Planning View Filters"
 
         GetIndex();
         SetFilters();
-        FilterGroup := 0;
+        Rec.FilterGroup(0);
     end;
 
     var

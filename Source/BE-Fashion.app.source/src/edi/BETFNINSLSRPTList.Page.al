@@ -24,168 +24,168 @@ page 5079469 "BET FN IN SLSRPT List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field("Document created"; "Document created")
+                field("Document created"; Rec."Document created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Document has been created.';
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Document Creation Date"; "Document Creation Date")
+                field("Document Creation Date"; Rec."Document Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Creation Date.';
                 }
-                field("Document Creation Time"; "Document Creation Time")
+                field("Document Creation Time"; Rec."Document Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Creation Time.';
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field("EDI Partner Code"; "EDI Partner Code")
+                field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Code.';
                 }
-                field("Document Date (internal)"; "Document Date (internal)")
+                field("Document Date (internal)"; Rec."Document Date (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date (internal).';
                 }
-                field("Sales Period Beginning (int.)"; "Sales Period Beginning (int.)")
+                field("Sales Period Beginning (int.)"; Rec."Sales Period Beginning (int.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Period Beginning (internal).';
                 }
-                field("Sales Period End (internal)"; "Sales Period End (internal)")
+                field("Sales Period End (internal)"; Rec."Sales Period End (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Period End (internal).';
                 }
-                field("Bill-to Customer No."; "Bill-to Customer No.")
+                field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill-to Customer No.';
                 }
-                field("Currency Code (internal)"; "Currency Code (internal)")
+                field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code (internal).';
                 }
-                field("Record Key"; "Record Key")
+                field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key.';
                 }
-                field("Message Name"; "Message Name")
+                field("Message Name"; Rec."Message Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Name.';
                 }
-                field("Message Version"; "Message Version")
+                field("Message Version"; Rec."Message Version")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Version.';
                 }
-                field("Message Release"; "Message Release")
+                field("Message Release"; Rec."Message Release")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Release.';
                 }
-                field("ID Receiver"; "ID Receiver")
+                field("ID Receiver"; Rec."ID Receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver ID.';
                 }
-                field("ID Sender"; "ID Sender")
+                field("ID Sender"; Rec."ID Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender ID.';
                 }
-                field("Record Key 2"; "Record Key 2")
+                field("Record Key 2"; Rec."Record Key 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key 2.';
                 }
-                field("Salesreport No."; "Salesreport No.")
+                field("Salesreport No."; Rec."Salesreport No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Salesreport No.';
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date.';
                 }
-                field("Sales Period Beginning"; "Sales Period Beginning")
+                field("Sales Period Beginning"; Rec."Sales Period Beginning")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Period Beginning.';
                 }
-                field("Sales Period End"; "Sales Period End")
+                field("Sales Period End"; Rec."Sales Period End")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Period End.';
                 }
-                field("GLN Sender/Seller"; "GLN Sender/Seller")
+                field("GLN Sender/Seller"; Rec."GLN Sender/Seller")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Sender/Seller.';
                 }
-                field("GLN Receiver/Supplier"; "GLN Receiver/Supplier")
+                field("GLN Receiver/Supplier"; Rec."GLN Receiver/Supplier")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Receiver/Supplier.';
                     Visible = false;
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                 }
-                field("Purchasing Department"; "Purchasing Department")
+                field("Purchasing Department"; Rec."Purchasing Department")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchasing Department.';
@@ -230,7 +230,7 @@ page 5079469 "BET FN IN SLSRPT List"
                 begin
                     INSLSRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
-                    if Confirm(CheckInSlsrptDocQst, false, INSLSRPTHeader_LT.Count(), "No.") then
+                    if Confirm(CheckInSlsrptDocQst, false, INSLSRPTHeader_LT.Count(), Rec."No.") then
                         INSLSRPTMgt_LC.BatchCheckINSLSRPT(INSLSRPTHeader_LT);
                 end;
             }
@@ -252,7 +252,7 @@ page 5079469 "BET FN IN SLSRPT List"
                 begin
                     INSLSRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
-                    if Confirm(ProcessInSlsrptDocQst, false, INSLSRPTHeader_LT.Count(), "No.") then
+                    if Confirm(ProcessInSlsrptDocQst, false, INSLSRPTHeader_LT.Count(), Rec."No.") then
                         INSLSRPTMgt_LC.BatchProcessInSLSRPT(INSLSRPTHeader_LT, false);
                 end;
             }

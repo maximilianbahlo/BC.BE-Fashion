@@ -16,27 +16,27 @@ page 5079317 "BET FN Shop Class Assgd"
         {
             repeater(Group)
             {
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Item Category Description"; "Item Category Description")
+                field("Item Category Description"; Rec."Item Category Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Description.';
                 }
-                field("Shop Class Code"; "Shop Class Code")
+                field("Shop Class Code"; Rec."Shop Class Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shop Class Code.';
                 }
-                field("Location Active"; "Location Active")
+                field("Location Active"; Rec."Location Active")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the location is active.';
@@ -62,7 +62,7 @@ page 5079317 "BET FN Shop Class Assgd"
 
                 trigger OnAction()
                 begin
-                    CalcTurnoverDistribution(GetFilter("Location Code"), GetFilter("Item Category Code"));
+                    Rec.CalcTurnoverDistribution(Rec.GetFilter("Location Code"), Rec.GetFilter("Item Category Code"));
                 end;
             }
         }

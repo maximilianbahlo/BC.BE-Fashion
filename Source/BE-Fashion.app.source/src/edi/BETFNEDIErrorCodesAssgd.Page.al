@@ -17,18 +17,18 @@ page 5407756 "BET FN EDI Error Codes Assgd"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field("Error Code"; "Error Code")
+                field("Error Code"; Rec."Error Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Code.';
                     Visible = false;
                 }
-                field("Error Description"; "Error Description")
+                field("Error Description"; Rec."Error Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Description.';

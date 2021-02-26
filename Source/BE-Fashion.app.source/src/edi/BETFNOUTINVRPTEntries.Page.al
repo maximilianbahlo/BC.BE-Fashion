@@ -17,157 +17,157 @@ page 5407772 "BET FN OUT INVRPT Entries"
         {
             repeater(Group)
             {
-                field("OUT Document No."; "OUT Document No.")
+                field("OUT Document No."; Rec."OUT Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the OUT Document No.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
-                field("Transfer-from Code"; "Transfer-from Code")
+                field("Transfer-from Code"; Rec."Transfer-from Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-from Code.';
                 }
-                field("Transfer-to Code"; "Transfer-to Code")
+                field("Transfer-to Code"; Rec."Transfer-to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-to Code.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field(EAN; EAN)
+                field(EAN; Rec.EAN)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EAN.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                 }
-                field("Retail Consigment Type"; "Retail Consigment Type")
+                field("Retail Consigment Type"; Rec."Retail Consigment Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Retail Consigment Type.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("EDI Partner Code"; "EDI Partner Code")
+                field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Code.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field(Division; Division)
+                field(Division; Rec.Division)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Main Waregroup"; "Main Waregroup")
+                field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("EDI Export Document Created"; "EDI Export Document Created")
+                field("EDI Export Document Created"; Rec."EDI Export Document Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Export Document Created.';
                 }
-                field("EDI Export Document No."; "EDI Export Document No.")
+                field("EDI Export Document No."; Rec."EDI Export Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Export Document No.';
                 }
-                field("OUT Document Created"; "OUT Document Created")
+                field("OUT Document Created"; Rec."OUT Document Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if OUT-Document is created.';
                 }
-                field("OUT Document Creation Date"; "OUT Document Creation Date")
+                field("OUT Document Creation Date"; Rec."OUT Document Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the OUT-Document Creation Date.';
                 }
-                field("OUT Document Exported"; "OUT Document Exported")
+                field("OUT Document Exported"; Rec."OUT Document Exported")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if OUT-Document is exported.';
                 }
-                field("OUT INVRPT Type"; "OUT INVRPT Type")
+                field("OUT INVRPT Type"; Rec."OUT INVRPT Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the OUT INVRPT Type.';
                 }
-                field("OUT INVRPT Document Type"; "OUT INVRPT Document Type")
+                field("OUT INVRPT Document Type"; Rec."OUT INVRPT Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the OUT INVRPT Document Type.';
                 }
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field("Item Ledger Entry No."; "Item Ledger Entry No.")
+                field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
-                field("Value Entry No."; "Value Entry No.")
+                field("Value Entry No."; Rec."Value Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Value Entry No.';
@@ -182,9 +182,9 @@ page 5407772 "BET FN OUT INVRPT Entries"
 
     trigger OnOpenPage()
     begin
-        FilterGroup(2);
-        SetRange("EDI Export Entry Type", "EDI Export Entry Type"::"OUT INVRPT");
-        FilterGroup(0);
+        Rec.FilterGroup(2);
+        Rec.SetRange("EDI Export Entry Type", Rec."EDI Export Entry Type"::"OUT INVRPT");
+        Rec.FilterGroup(0);
     end;
 }
 

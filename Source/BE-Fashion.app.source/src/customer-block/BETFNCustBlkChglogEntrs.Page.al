@@ -20,52 +20,52 @@ page 5232580 "BET FN Cust Blk Chglog Entrs"
         {
             repeater(Group)
             {
-                field("Entry No."; "Entry No.")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subtype.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Customer No."; "Customer No.")
+                field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer No.';
                 }
-                field("Bill-To Customer No."; "Bill-To Customer No.")
+                field("Bill-To Customer No."; Rec."Bill-To Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill-To Customer No.';
                 }
-                field("Old Value"; "Old Value")
+                field("Old Value"; Rec."Old Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Old Value.';
                 }
-                field("New Value"; "New Value")
+                field("New Value"; Rec."New Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Value.';
                 }
-                field("Changed By User"; "Changed By User")
+                field("Changed By User"; Rec."Changed By User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the changing user.';
                 }
-                field("Changed At Datetime"; "Changed At Datetime")
+                field("Changed At Datetime"; Rec."Changed At Datetime")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the changing timestamp.';

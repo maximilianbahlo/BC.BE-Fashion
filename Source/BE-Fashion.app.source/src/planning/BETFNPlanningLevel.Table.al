@@ -72,9 +72,9 @@ table 5138641 "BET FN Planning Level"
                 Field_LT: Record "Field";
             begin
                 Field_LT.Reset();
-                Field_LT.FilterGroup := 2;
+                Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, "Index Table No.");
-                Field_LT.FilterGroup := 0;
+                Field_LT.FilterGroup(0);
                 if Page.RunModal(6521, Field_LT) = Action::LookupOK then
                     Validate("Primary Key Field No.", Field_LT."No.");
             end;
@@ -90,9 +90,9 @@ table 5138641 "BET FN Planning Level"
                 Field_LT: Record "Field";
             begin
                 Field_LT.Reset();
-                Field_LT.FilterGroup := 2;
+                Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, "Index Table No.");
-                Field_LT.FilterGroup := 0;
+                Field_LT.FilterGroup(0);
                 if Page.RunModal(6521, Field_LT) = Action::LookupOK then
                     Validate("Description Field No.", Field_LT."No.");
             end;
@@ -108,9 +108,9 @@ table 5138641 "BET FN Planning Level"
                 Field_LT: Record "Field";
             begin
                 Field_LT.Reset();
-                Field_LT.FilterGroup := 2;
+                Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, Database::"BET FN Planning Statistic");
-                Field_LT.FilterGroup := 0;
+                Field_LT.FilterGroup(0);
                 if Page.RunModal(6521, Field_LT) = Action::LookupOK then
                     Validate("Planning Statistic Field", Field_LT."No.");
             end;
@@ -131,9 +131,9 @@ table 5138641 "BET FN Planning Level"
                 Field_LT: Record "Field";
             begin
                 Field_LT.Reset();
-                Field_LT.FilterGroup := 2;
+                Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, Database::"BET FN Planning Entry (DWH)");
-                Field_LT.FilterGroup := 0;
+                Field_LT.FilterGroup(0);
                 if Page.RunModal(6521, Field_LT) = Action::LookupOK then
                     Validate("Export Field No.", Field_LT."No.");
             end;
@@ -149,9 +149,9 @@ table 5138641 "BET FN Planning Level"
                 Field_LT: Record "Field";
             begin
                 Field_LT.Reset();
-                Field_LT.FilterGroup := 2;
+                Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, Database::"BET FN Fashion Statistic Entry");
-                Field_LT.FilterGroup := 0;
+                Field_LT.FilterGroup(0);
                 if Page.RunModal(6521, Field_LT) = Action::LookupOK then
                     Validate("Fash. Stat. Entry Field", Field_LT."No.");
             end;

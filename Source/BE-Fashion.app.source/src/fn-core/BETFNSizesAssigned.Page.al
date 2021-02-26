@@ -19,24 +19,24 @@ page 5079208 "BET FN Sizes Assigned"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                     Visible = false;
                 }
-                field(Size; Size)
+                field(Size; Rec.Size)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Print Size"; "Print Size")
+                field("Print Size"; Rec."Print Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size that is printed on reports.';
                     Visible = false;
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the sequence of the size in the size run.';

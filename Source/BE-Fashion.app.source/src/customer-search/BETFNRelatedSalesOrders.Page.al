@@ -21,42 +21,42 @@ page 5407523 "BET FN Related Sales Orders"
         {
             repeater(Group)
             {
-                field("Order No."; "Order No.")
+                field("Order No."; Rec."Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order No.';
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
                 }
-                field("Sell-to Name"; "Sell-to Name")
+                field("Sell-to Name"; Rec."Sell-to Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Name.';
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity")
+                field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity.';
                 }
-                field("Outstanding Amount"; "Outstanding Amount")
+                field("Outstanding Amount"; Rec."Outstanding Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Amount.';
                 }
-                field("Qty. shipped"; "Qty. shipped")
+                field("Qty. shipped"; Rec."Qty. shipped")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipped Quantity.';
                 }
-                field("First Delivery Date"; "First Delivery Date")
+                field("First Delivery Date"; Rec."First Delivery Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the First Delivery Date.';
                 }
-                field("Last Delivery Date"; "Last Delivery Date")
+                field("Last Delivery Date"; Rec."Last Delivery Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Delivery Date.';
@@ -105,7 +105,7 @@ page 5407523 "BET FN Related Sales Orders"
     var
         SalesHeader_LT: Record "Sales Header";
     begin
-        if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, "Order No.") then begin
+        if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, Rec."Order No.") then begin
             SalesHeader_LT.SetRecFilter();
             Page.Run(Page::"Sales Order", SalesHeader_LT);
         end;

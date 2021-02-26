@@ -24,69 +24,69 @@ page 5079499 "BET FN EDI Event Journal"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field("Event Type"; "Event Type")
+                field("Event Type"; Rec."Event Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event Type.';
                 }
-                field("Event Date"; "Event Date")
+                field("Event Date"; Rec."Event Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event Date.';
                 }
-                field("Event Time"; "Event Time")
+                field("Event Time"; Rec."Event Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event Time.';
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("File Date"; "File Date")
+                field("File Date"; Rec."File Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Date.';
                 }
-                field("File Time"; "File Time")
+                field("File Time"; Rec."File Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Time.';
                 }
-                field("Start Time"; "Start Time")
+                field("Start Time"; Rec."Start Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Time.';
                     Visible = false;
                 }
-                field("End Time"; "End Time")
+                field("End Time"; Rec."End Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Time.';
                     Visible = false;
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                 }
-                field(Finished; Finished)
+                field(Finished; Rec.Finished)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the process is finished.';
                 }
-                field("Finished By"; "Finished By")
+                field("Finished By"; Rec."Finished By")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user that has finished the process.';
@@ -190,90 +190,90 @@ page 5079499 "BET FN EDI Event Journal"
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
     begin
         // BEDAV OL CZ 21.01.15
-        case "Document Type" of
-            "Document Type"::"IN PRICAT":
+        case Rec."Document Type" of
+            Rec."Document Type"::"IN PRICAT":
                 begin
                     INPRICATHeader_LT.Reset();
-                    INPRICATHeader_LT.SetRange("Event No.", "Event No.");
+                    INPRICATHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INPRICATHeader_LT);
                 end;
-            "Document Type"::"IN ORDERS":
+            Rec."Document Type"::"IN ORDERS":
                 begin
                     INORDERSHeader_LT.Reset();
-                    INORDERSHeader_LT.SetRange("Event No.", "Event No.");
+                    INORDERSHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INORDERSHeader_LT);
                 end;
-            "Document Type"::"IN ORDRSP":
+            Rec."Document Type"::"IN ORDRSP":
                 begin
                     INORDRSPHeader_LT.Reset();
-                    INORDRSPHeader_LT.SetRange("Event No.", "Event No.");
+                    INORDRSPHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INORDRSPHeader_LT);
                 end;
-            "Document Type"::"IN DESADV":
+            Rec."Document Type"::"IN DESADV":
                 begin
                     INDESADVHeader_LT.Reset();
-                    INDESADVHeader_LT.SetRange("Event No.", "Event No.");
+                    INDESADVHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INDESADVHeader_LT);
                 end;
-            "Document Type"::"IN SLSRPT":
+            Rec."Document Type"::"IN SLSRPT":
                 begin
                     INSLSRPTHeader_LT.Reset();
-                    INSLSRPTHeader_LT.SetRange("Event No.", "Event No.");
+                    INSLSRPTHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INSLSRPTHeader_LT);
                 end;
-            "Document Type"::"IN INVRPT":
+            Rec."Document Type"::"IN INVRPT":
                 begin
                     ININVRPTHeader_LT.Reset();
-                    ININVRPTHeader_LT.SetRange("Event No.", "Event No.");
+                    ININVRPTHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, ININVRPTHeader_LT);
                 end;
-            "Document Type"::"IN INVOIC":
+            Rec."Document Type"::"IN INVOIC":
                 begin
                     ININVOICHeader_LT.Reset();
-                    ININVOICHeader_LT.SetRange("Event No.", "Event No.");
+                    ININVOICHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, ININVOICHeader_LT);
                 end;
 
-            "Document Type"::"OUT PRICAT":
+            Rec."Document Type"::"OUT PRICAT":
                 begin
                     OUTPRICATHeader_LT.Reset();
-                    OUTPRICATHeader_LT.SetRange("Event No.", "Event No.");
+                    OUTPRICATHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, OUTPRICATHeader_LT);
                 end;
-            "Document Type"::"OUT ORDERS":
+            Rec."Document Type"::"OUT ORDERS":
                 begin
                     OUTORDERSHeader_LT.Reset();
-                    OUTORDERSHeader_LT.SetRange("Event No.", "Event No.");
+                    OUTORDERSHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, OUTORDERSHeader_LT);
                 end;
-            "Document Type"::"OUT ORDRSP":
+            Rec."Document Type"::"OUT ORDRSP":
                 begin
                     OUTORDRSPHeader_LT.Reset();
-                    OUTORDRSPHeader_LT.SetRange("Event No.", "Event No.");
+                    OUTORDRSPHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, OUTORDRSPHeader_LT);
                 end;
-            "Document Type"::"OUT DESADV":
+            Rec."Document Type"::"OUT DESADV":
                 begin
                     OUTDESADVHeader_LT.Reset();
-                    OUTDESADVHeader_LT.SetRange("Event No.", "Event No.");
+                    OUTDESADVHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, OUTDESADVHeader_LT);
                 end;
-            "Document Type"::"OUT SLSRPT":
+            Rec."Document Type"::"OUT SLSRPT":
                 begin
                     OUTSLSRPTHeader_LT.Reset();
-                    OUTSLSRPTHeader_LT.SetRange("Event No.", "Event No.");
+                    OUTSLSRPTHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, OUTSLSRPTHeader_LT);
                 end;
-            "Document Type"::"OUT INVRPT":
+            Rec."Document Type"::"OUT INVRPT":
                 begin
                     OUTINVRPTHeader_LT.Reset();
-                    OUTINVRPTHeader_LT.SetRange("Event No.", "Event No.");
+                    OUTINVRPTHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, OUTINVRPTHeader_LT);
                 end;
-            "Document Type"::"OUT INVOIC":
+            Rec."Document Type"::"OUT INVOIC":
                 begin
                     OUTINVOICHeader_LT.Reset();
-                    OUTINVOICHeader_LT.SetRange("Event No.", "Event No.");
+                    OUTINVOICHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, OUTINVOICHeader_LT);
                 end;
         end;
@@ -288,30 +288,30 @@ page 5079499 "BET FN EDI Event Journal"
         ININVOICHeaderArchive_LT: Record "BET FN IN INVOIC Header Arch";
         INORDERSHeaderArchive_LT: Record "BET FN IN ORDERS Header Arch";
     begin
-        case "Document Type" of
-            "Document Type"::"IN PRICAT":
+        case Rec."Document Type" of
+            Rec."Document Type"::"IN PRICAT":
                 begin
                     INPRICATLineArchive_LT.Reset();
-                    INPRICATLineArchive_LT.SetRange("Event No.", "Event No.");
+                    INPRICATLineArchive_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INPRICATLineArchive_LT);
                 end;
-            "Document Type"::"IN ORDRSP":
+            Rec."Document Type"::"IN ORDRSP":
                 begin
                     INORDRSPHeaderArchive_LT.Reset();
-                    INORDRSPHeaderArchive_LT.SetRange("Event No.", "Event No.");
+                    INORDRSPHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INORDRSPHeaderArchive_LT);
                 end;
-            "Document Type"::"IN DESADV":
+            Rec."Document Type"::"IN DESADV":
                 begin
                     INDESADVHeaderArchive_LT.Reset();
-                    INDESADVHeaderArchive_LT.SetRange("Event No.", "Event No.");
+                    INDESADVHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INDESADVHeaderArchive_LT);
                 end;
             // BEDAV BL 27.05.2016 ...
-            "Document Type"::"IN ORDERS":
+            Rec."Document Type"::"IN ORDERS":
                 begin
                     INORDERSHeaderArchive_LT.Reset();
-                    INORDERSHeaderArchive_LT.SetRange("Event No.", "Event No.");
+                    INORDERSHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INORDERSHeaderArchive_LT);
                 end;
             // ... BEDAV BL 27.05.2016
@@ -329,10 +329,10 @@ page 5079499 "BET FN EDI Event Journal"
                   Page.RunModal(0,ININVRPTHeaderArchive_LT);
                 end;
             */
-            "Document Type"::"IN INVOIC":
+            Rec."Document Type"::"IN INVOIC":
                 begin
                     ININVOICHeaderArchive_LT.Reset();
-                    ININVOICHeaderArchive_LT.SetRange("Event No.", "Event No.");
+                    ININVOICHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, ININVOICHeaderArchive_LT);
                 end;
         end;

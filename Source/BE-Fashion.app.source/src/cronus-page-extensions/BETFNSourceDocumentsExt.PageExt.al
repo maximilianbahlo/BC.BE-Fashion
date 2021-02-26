@@ -28,45 +28,45 @@ pageextension 5079217 "BET FN Source Documents Ext" extends "Source Documents"
                     ServiceHeader: Record "Service Header";
                     AdviceHeader_LT: Record "BET FN Advice Header";
                 begin
-                    case "Source Document" of
-                        "Source Document"::"Purchase Order":
+                    case Rec."Source Document" of
+                        Rec."Source Document"::"Purchase Order":
                             begin
-                                PurchHeader.Get("Source Subtype", "Source No.");
+                                PurchHeader.Get(Rec."Source Subtype", Rec."Source No.");
                                 Page.Run(Page::"Purchase Order", PurchHeader);
                             end;
-                        "Source Document"::"Purchase Return Order":
+                        Rec."Source Document"::"Purchase Return Order":
                             begin
-                                PurchHeader.Get("Source Subtype", "Source No.");
+                                PurchHeader.Get(Rec."Source Subtype", Rec."Source No.");
                                 Page.Run(Page::"Purchase Return Order", PurchHeader);
                             end;
-                        "Source Document"::"Sales Order":
+                        Rec."Source Document"::"Sales Order":
                             begin
-                                SalesHeader.Get("Source Subtype", "Source No.");
+                                SalesHeader.Get(Rec."Source Subtype", Rec."Source No.");
                                 Page.Run(Page::"Sales Order", SalesHeader);
                             end;
-                        "Source Document"::"Sales Return Order":
+                        Rec."Source Document"::"Sales Return Order":
                             begin
-                                SalesHeader.Get("Source Subtype", "Source No.");
+                                SalesHeader.Get(Rec."Source Subtype", Rec."Source No.");
                                 Page.Run(Page::"Sales Return Order", SalesHeader);
                             end;
-                        "Source Document"::"Inbound Transfer", "Source Document"::"Outbound Transfer":
+                        Rec."Source Document"::"Inbound Transfer", Rec."Source Document"::"Outbound Transfer":
                             begin
-                                TransHeader.Get("Source No.");
+                                TransHeader.Get(Rec."Source No.");
                                 Page.Run(Page::"Transfer Order", TransHeader);
                             end;
-                        "Source Document"::"Prod. Consumption", "Source Document"::"Prod. Output":
+                        Rec."Source Document"::"Prod. Consumption", Rec."Source Document"::"Prod. Output":
                             begin
-                                ProdOrder.Get("Source Subtype", "Source No.");
+                                ProdOrder.Get(Rec."Source Subtype", Rec."Source No.");
                                 Page.Run(Page::"Released Production Order", ProdOrder);
                             end;
-                        "Source Document"::"Service Order":
+                        Rec."Source Document"::"Service Order":
                             begin
-                                ServiceHeader.Get("Source Subtype", "Source No.");
+                                ServiceHeader.Get(Rec."Source Subtype", Rec."Source No.");
                                 Page.Run(Page::"Service Order", ServiceHeader);
                             end;
-                        "Source Document"::Advice:
+                        Rec."Source Document"::Advice:
                             begin
-                                AdviceHeader_LT.Get("Source No.");
+                                AdviceHeader_LT.Get(Rec."Source No.");
                                 Page.Run(Page::"BET FN Advice", AdviceHeader_LT);
                                 exit;
                             end;

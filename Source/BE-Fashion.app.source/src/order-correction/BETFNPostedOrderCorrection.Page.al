@@ -20,77 +20,77 @@ page 5232570 "BET FN Posted Order Correction"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Cancel Reason Code"; "Cancel Reason Code")
+                field("Cancel Reason Code"; Rec."Cancel Reason Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cancel Reason Code.';
                 }
-                field("New Shipment Date"; "New Shipment Date")
+                field("New Shipment Date"; Rec."New Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Shipment Date.';
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Customer Filter"; "Customer Filter")
+                field("Customer Filter"; Rec."Customer Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Filter.';
                 }
-                field("Shipment Date Filter"; "Shipment Date Filter")
+                field("Shipment Date Filter"; Rec."Shipment Date Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date Filter.';
                 }
-                field("Order Season"; "Order Season")
+                field("Order Season"; Rec."Order Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Season.';
                 }
-                field("Order Type (variable)"; "Order Type (variable)")
+                field("Order Type (variable)"; Rec."Order Type (variable)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type (variable).';
                 }
-                field("From Order No."; "From Order No.")
+                field("From Order No."; Rec."From Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the From Order No.';
                 }
-                field("To Order No."; "To Order No.")
+                field("To Order No."; Rec."To Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the To Order No.';
                 }
-                field("Location Filter"; "Location Filter")
+                field("Location Filter"; Rec."Location Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Filter.';
                 }
-                field("Agent Filter"; "Agent Filter")
+                field("Agent Filter"; Rec."Agent Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent Filter.';
                 }
-                field("By Substitute Save Price/Disc"; "By Substitute Save Price/Disc")
+                field("By Substitute Save Price/Disc"; Rec."By Substitute Save Price/Disc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the By Substitute Save Price/Disc.';

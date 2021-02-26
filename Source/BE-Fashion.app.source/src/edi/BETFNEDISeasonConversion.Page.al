@@ -17,22 +17,22 @@ page 5079446 "BET FN EDI Season Conversion"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Vendor No. internal"; "Vendor No. internal")
+                field("Vendor No. internal"; Rec."Vendor No. internal")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the internal Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Vendor Season"; "Vendor Season")
+                field("Vendor Season"; Rec."Vendor Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Season.';
                 }
-                field("Season (internal)"; "Season (internal)")
+                field("Season (internal)"; Rec."Season (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season (internal).';

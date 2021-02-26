@@ -22,70 +22,70 @@ page 5232578 "BET FN Model Assigned Colours"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                 }
-                field("Nos. Seasons"; "Nos. Seasons")
+                field("Nos. Seasons"; Rec."Nos. Seasons")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Seasons.';
                     Visible = false;
                 }
-                field("Last Season"; "Last Season")
+                field("Last Season"; Rec."Last Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Season.';
                     Visible = false;
                 }
-                field(NOS; NOS)
+                field(NOS; Rec.NOS)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the colour is defined as a "never out of stock"-colour.';
                 }
-                field("Restocking by"; "Restocking by")
+                field("Restocking by"; Rec."Restocking by")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Restocking by-Option.';
                 }
-                field(Picture; Picture)
+                field(Picture; Rec.Picture)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture.';
                 }
-                field("RGB Value"; "RGB Value")
+                field("RGB Value"; Rec."RGB Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value.';
                 }
-                field("RGB Value (Red)"; "RGB Value (Red)")
+                field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Red).';
                 }
-                field("RGB Value (Green)"; "RGB Value (Green)")
+                field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Green).';
                 }
-                field("RGB Value (Blue)"; "RGB Value (Blue)")
+                field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Blue).';
@@ -180,9 +180,9 @@ page 5232578 "BET FN Model Assigned Colours"
                     var
                         DeletePictureQst: Label 'Do you want to delete the picture of item %1, assigned colour %2?', Comment = '%1 %2';
                     begin
-                        if Picture.HasValue() then
-                            if Confirm(DeletePictureQst, false, "Item No.", "Colour Code") then begin
-                                Clear(Picture);
+                        if Rec.Picture.HasValue() then
+                            if Confirm(DeletePictureQst, false, Rec."Item No.", Rec."Colour Code") then begin
+                                Clear(Rec.Picture);
                                 CurrPage.SaveRecord();
                             end;
                     end;

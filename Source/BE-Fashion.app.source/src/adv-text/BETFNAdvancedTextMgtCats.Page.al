@@ -2,7 +2,6 @@
 /// [adv-text]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5232641 "BET FN Advanced Text Mgt Cats"
 {
     ApplicationArea = All;
@@ -46,6 +45,3 @@ page 5232641 "BET FN Advanced Text Mgt Cats"
     {
     }
 }
-
-//#pragma implicitwith restore
-

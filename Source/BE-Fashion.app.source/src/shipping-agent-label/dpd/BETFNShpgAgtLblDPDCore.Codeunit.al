@@ -120,17 +120,18 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
                                                               GetFileExt(SalSetup_LT),
                                                               TempSalHeader_GTT."Interface Type"::"DPD Core");
             if SalMgt_LC.SendHttpRequest(URL_L,
-                                                        RequestText_L,
-                                                        ResponseText_L,
-                                                        '',
-                                                        '',
-                                                        false,
-                                                        HttpMethod_L::POST,
-                                                        TempHeaderValue_LTT,
-                                                        'application/soap+xml;charset=UTF-8',
-                                                        false,                 // Show Error
-                                                        false,
-                                                        '') then begin      // Convert CodePage
+                                        RequestText_L,
+                                        ResponseText_L,
+                                        '',
+                                        '',
+                                        false,
+                                        HttpMethod_L::POST,
+                                        TempHeaderValue_LTT,
+                                        'application/soap+xml;charset=UTF-8',
+                                        false,                 // Show Error
+                                        false,
+                                        '',
+                                        Enum::"BET FN Shipping Agent"::"DPD Core") then begin      // Convert CodePage
                 if ResponseText_L.Length() = 0 then
                     Error(NoResponseErr, MsgType_P);
                 SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P, ResponseText_L, MsgType_P);
@@ -173,7 +174,8 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
                                                 'application/soap+xml;charset=UTF-8',
                                                 false,                 // Show Error
                                                 false,
-                                                '') then begin      // Convert CodePage
+                                                '',
+                                                Enum::"BET FN Shipping Agent"::"DPD Core") then begin      // Convert CodePage
                         if ResponseText_L.Length() = 0 then
                             Error(NoResponseErr, MsgType_P);
                         SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P, ResponseText_L, MsgType_P);
@@ -376,7 +378,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'sender');                                                                   // Consignment sender's address, collection request customer's address or pickup information customer's address.
         NameBuffer_L[1] := TempSalHeader_GTT."From Name";
         NameBuffer_L[2] := TempSalHeader_GTT."From Name 2";
-        SplitText(NameBuffer_L[1], NameBuffer_L[2], 35);
+        BETFNShpgAgtLblMgt.SplitText(NameBuffer_L[1], NameBuffer_L[2], 35);
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'name1', NameBuffer_L[1]);                         // Name of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
         if NameBuffer_L[2] <> '' then
             BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'name2', NameBuffer_L[2]);                       // optional - max. 35 Zeichen
@@ -404,7 +406,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'recipient');                                        // Address of the recipient. For parcel shop delivery address of the real recipient.
         NameBuffer_L[1] := TempSalHeader_GTT."To Name";
         NameBuffer_L[2] := TempSalHeader_GTT."To Name 2";
-        SplitText(NameBuffer_L[1], NameBuffer_L[2], 35);
+        BETFNShpgAgtLblMgt.SplitText(NameBuffer_L[1], NameBuffer_L[2], 35);
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'name1', NameBuffer_L[1]);                         // Name of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
         if NameBuffer_L[2] <> '' then
             BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'name2', NameBuffer_L[2]);                       // optional - max. 35 Zeichen
@@ -555,7 +557,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
             BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'collectionRequestAddress');                         //Contains pickup address information for collection requests.
             NameBuffer_L[1] := TempSalHeader_GTT."From Name";
             NameBuffer_L[2] := TempSalHeader_GTT."From Name 2";
-            SplitText(NameBuffer_L[1], NameBuffer_L[2], 35);
+            BETFNShpgAgtLblMgt.SplitText(NameBuffer_L[1], NameBuffer_L[2], 35);
             BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'name1', NameBuffer_L[1]);                         // Name of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
             if NameBuffer_L[2] <> '' then
                 BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'name2', NameBuffer_L[2]);                       // optional - max. 35 Zeichen
@@ -664,10 +666,8 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
     var
         FileMgt_LC: Codeunit "File Management";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+        TempBlob: Codeunit "Temp Blob";
         XmlDocument_L: XmlDocument;
-        TempFileName_L: Text;
-        Window_L: Dialog;
-        File_L: File;
         OutStream_L: OutStream;
         LabelFileName_L: Text;
         InStream_L: InStream;
@@ -677,8 +677,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
     begin
         FileName_R := '';
         SalSetup_PT.TestField("DPD Core Archive Response");
-        if GuiAllowed() then
-            Window_L.Open(StrSubstNo(PrintLabelLbl, Format(TempSalHeader_GTT."Interface Type")) + '#1###############################');
         FileName_R := SalMgt_LC.GetFileName(SalMgt_LC.GetSalUrl(SalSetup_PT."DPD Core Archive Response"), FileNamePart_P, '', true);
 
         case MsgType_P of
@@ -687,56 +685,35 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         end;
 
         FileName_R := FileName_R + '.' + GetFileExt(SalSetup_PT);
-        TempFileName_L := TemporaryPath() + FileMgt_LC.GetFileName(FileName_R);
-        File_L.WriteMode(true);
-        File_L.TextMode(true);
-        File_L.Create(TempFileName_L, TextEncoding::UTF8);
-        File_L.CreateOutStream(OutStream_L);
+        TempBlob.CreateOutStream(OutStream_L);
 
         SalMgt_LC.DelFromBigText('soapenv:', ResponseText_P);
         SalMgt_LC.DelFromBigText(' xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"', ResponseText_P);
         ResponseText_P.Write(OutStream_L);
 
         case MsgType_P of
-            'storeOrders':                                                        // im XML nach Sendungsverfolungsnr. und Label suchen
+            'storeOrders': // im XML nach Sendungsverfolungsnr. und Label suchen
                 begin
-                    File_L.CreateInStream(InStream_L);
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
                     GetRespValues_storeOrders(XmlDocument_L, SalSetup_PT, LabelFileName_L, ErrorMsg_L);
                 end;
-            'getAuth':                                                           // im XML nach Token suchen
+            'getAuth': // im XML nach Token suchen
                 begin
-                    File_L.CreateInStream(InStream_L);
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
                     GetRespValues_getAuth(XmlDocument_L, LabelFileName_L, ErrorMsg_L);
                 end;
             'getTrackingData':
                 begin
-                    File_L.CreateInStream(InStream_L);
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
                     GetRespValues_getTrackingData(XmlDocument_L, ErrorMsg_L);
                 end;
         end;
-
-        File_L.Close();
-
-        DoArchive_L := SalSetup_PT."Archive Reponse Files";
-        if (ErrorMsg_L = '') and SalSetup_PT."Archive Reponse only Errors" then
-            DoArchive_L := false;
-        if DoArchive_L then begin
-            if GuiAllowed() then begin
-                FileMgt_LC.DownloadToFile(TempFileName_L, FileName_R);
-                Erase(TempFileName_L);
-            end else
-                Rename(TempFileName_L, FileName_R);
-        end else
-            Erase(TempFileName_L);
-
-        if GuiAllowed() then
-            Window_L.Close();
 
         if ErrorMsg_L <> '' then
             Error(ErrorMsg_L);
@@ -746,9 +723,9 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
     var
         TempSalLine_LTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+        Base64_L: BigText;
         XmlNode_L: XmlNode;
         XmlNodeList_L: XmlNodeList;
-        Base64_L: BigText;
         xPath_L: Text;
         Loop_L: Integer;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
@@ -758,12 +735,12 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         if TempSalHeader_GTT.Pickup then begin
             xPath_L := '//dpdReference';
             if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30)
+                TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30)
             else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'dpdReference');
                 xPath_L := '//message';
                 if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                    ErrorMsg_P := XmlNode_L.AsXmlText().Value();
+                    ErrorMsg_P := XmlNode_L.AsXmlElement().InnerText();
                 exit(ErrorMsg_P = '');
             end;
         end else begin
@@ -776,22 +753,22 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
                         if Loop_L > 1 then begin
                             TempSalLine_LTT.Copy(TempSalLine_GTT, true);
                             TempSalLine_LTT.Next(Loop_L - 1);
-                            TempSalLine_LTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30);
+                            TempSalLine_LTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30);
                             TempSalLine_LTT."Response - Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
                             TempSalLine_LTT.Modify();
                         end else
-                            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30);
+                            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30);
                     end
                 else
                     Message(NodeNotFoundErr, 'parcelLabelNumber');
             end else
                 if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                    TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 30)
+                    TempSalLine_GTT."Response - Tracking-ID" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 30)
                 else begin
                     ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'parcelLabelNumber');
                     xPath_L := '//message';
                     if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                        ErrorMsg_P := XmlNode_L.AsXmlText().Value();
+                        ErrorMsg_P := XmlNode_L.AsXmlElement().InnerText();
                     exit(ErrorMsg_P = '');
                 end;
 
@@ -800,18 +777,14 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
                 TempSalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."DPD Core Label File Type");
 
                 Clear(Base64_L);
-                Base64_L.AddText(XmlNode_L.AsXmlText().Value());
+                Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
                 SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
 
-                if TempSalHeader_GTT."Print Label" then
-                    SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
-                                        SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
-                                        SalSetup_PT."DPD Core Label File Type", SalSetup_PT."Interface Type"::"DPD Core", false);
             end else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'parcellabelsPDF');
                 xPath_L := '//message';
                 if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then
-                    ErrorMsg_P := XmlNode_L.AsXmlText().Value();
+                    ErrorMsg_P := XmlNode_L.AsXmlElement().InnerText();
                 exit(ErrorMsg_P = '');
             end;
         end;
@@ -834,10 +807,10 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         xPath_L := '//authToken';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
             if SalSetup_LT."DPD Core Test Mode" then begin
-                SalSetup_LT."DPD Core Test Token" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 50);
+                SalSetup_LT."DPD Core Test Token" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 50);
                 SalSetup_LT."DPD Core Test Token Date" := Today();
             end else begin
-                SalSetup_LT."DPD Core Token" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 50);
+                SalSetup_LT."DPD Core Token" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 50);
                 SalSetup_LT."DPD Core Token Date" := Today();
             end;
         end else begin
@@ -848,9 +821,9 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         xPath_L := '//depot';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
             if SalSetup_LT."DPD Core Test Mode" then
-                SalSetup_LT."DPD Core Test Sending Depot" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 4)
+                SalSetup_LT."DPD Core Test Sending Depot" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 4)
             else
-                SalSetup_LT."DPD Core Sending Depot" := CopyStr(XmlNode_L.AsXmlText().Value(), 1, 4);
+                SalSetup_LT."DPD Core Sending Depot" := CopyStr(XmlNode_L.AsXmlElement().InnerText(), 1, 4);
         end else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'depot');
             exit(false);
@@ -874,7 +847,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
         xPath_L := '//statusInfo/status[text()=''ACCEPTED'']/following-sibling::statusHasBeenReached';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
-            if LowerCase(XmlNode_L.AsXmlText().Value()) = 'true' then begin
+            if LowerCase(XmlNode_L.AsXmlElement().InnerText()) = 'true' then begin
                 LineNo_L += 1;
                 TempSalTracking_GTT.Init();
                 TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
@@ -886,19 +859,19 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 250);
 
                 xPath_L := 'following-sibling::date/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then begin
-                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlText().Value(), '/', '.'), 1, 10)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlElement().InnerText(), '/', '.'), 1, 10)) then
                         TempSalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlText().Value(), 13, 5)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 13, 5)) then
                         TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
                 //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
 
                 TempSalTracking_GTT.Insert();
@@ -909,7 +882,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
         xPath_L := '//statusInfo/status[text()=''AT_SENDING_DEPOT'']/following-sibling::statusHasBeenReached';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
-            if LowerCase(XmlNode_L.AsXmlText().Value()) = 'true' then begin
+            if LowerCase(XmlNode_L.AsXmlElement().InnerText()) = 'true' then begin
                 LineNo_L += 1;
                 TempSalTracking_GTT.Init();
                 TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
@@ -921,19 +894,19 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 250);
 
                 xPath_L := 'following-sibling::date/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then begin
-                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlText().Value(), '/', '.'), 1, 10)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlElement().InnerText(), '/', '.'), 1, 10)) then
                         TempSalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlText().Value(), 13, 5)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 13, 5)) then
                         TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
                 //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
                 TempSalTracking_GTT.Insert();
             end;
@@ -943,7 +916,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
         xPath_L := '//statusInfo/status[text()=''ON_THE_ROAD'']/following-sibling::statusHasBeenReached';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
-            if LowerCase(XmlNode_L.AsXmlText().Value()) = 'true' then begin
+            if LowerCase(XmlNode_L.AsXmlElement().InnerText()) = 'true' then begin
                 LineNo_L += 1;
                 TempSalTracking_GTT.Init();
                 TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
@@ -955,19 +928,19 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
 
                 xPath_L := 'following-sibling::date/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then begin
-                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlText().Value(), '/', '.'), 1, 10)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlElement().InnerText(), '/', '.'), 1, 10)) then
                         TempSalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlText().Value(), 13, 5)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 13, 5)) then
                         TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
                 //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
                 TempSalTracking_GTT.Insert();
             end;
@@ -977,7 +950,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
         xPath_L := '//statusInfo/status[text()=''AT_DELIVERY_DEPOT'']/following-sibling::statusHasBeenReached';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
-            if LowerCase(XmlNode_L.AsXmlText().Value()) = 'true' then begin
+            if LowerCase(XmlNode_L.AsXmlElement().InnerText()) = 'true' then begin
                 LineNo_L += 1;
                 TempSalTracking_GTT.Init();
                 TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
@@ -989,19 +962,19 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 250);
 
                 xPath_L := 'following-sibling::date/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then begin
-                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlText().Value(), '/', '.'), 1, 10)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlElement().InnerText(), '/', '.'), 1, 10)) then
                         TempSalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlText().Value(), 13, 5)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 13, 5)) then
                         TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
                 //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
                 TempSalTracking_GTT.Insert();
             end;
@@ -1011,7 +984,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
         xPath_L := '//statusInfo/status[text()=''DELIVERED'']/following-sibling::statusHasBeenReached';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
-            if LowerCase(XmlNode_L.AsXmlText().Value()) = 'true' then begin
+            if LowerCase(XmlNode_L.AsXmlElement().InnerText()) = 'true' then begin
                 LineNo_L += 1;
                 TempSalTracking_GTT.Init();
                 TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
@@ -1023,19 +996,19 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 250);
 
                 xPath_L := 'following-sibling::date/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then begin
-                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlText().Value(), '/', '.'), 1, 10)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(XmlNode2_L.AsXmlElement().InnerText(), '/', '.'), 1, 10)) then
                         TempSalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlText().Value(), 13, 5)) then
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 13, 5)) then
                         TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if XmlNode_L.SelectSingleNode(xPath_L, XmlNode2_L) then
-                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlText().Value(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 100);
                 //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
                 TempSalTracking_GTT.Insert();
             end;
@@ -1117,12 +1090,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
     local procedure GetFileExt(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"): Text
     begin
         exit('xml');
-        /*
-        CASE "DPD File Extension" OF
-         "DPD File Extension"::XML : exit('xml');
-         "DPD File Extension"::TXT : exit('txt');
-        end;
-        */
     end;
 
     local procedure GetDate(Date_P: Date): Text[250]
@@ -1146,13 +1113,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
     local procedure GetDeci(Decimal_P: Decimal): Text[250]
     begin
         exit(CopyStr(DelChr(Format(Round(Decimal_P, 0.01, '='), 0, '<Integer><Decimals,3>'), '=', ',.'), 1, 250));
-    end;
-
-    local procedure SplitText(var Text1_P: Text; var Text2_P: Text; NewMaxLen_P: Integer)
-    var
-        ShipAgLabelMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-    begin
-        ShipAgLabelMgt_LC.SplitText(Text1_P, Text2_P, NewMaxLen_P);
     end;
 
     local procedure GetWeekDay(Date_P: Date): Text[1]

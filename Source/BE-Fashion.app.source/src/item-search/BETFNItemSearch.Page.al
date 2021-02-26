@@ -335,61 +335,61 @@ page 5407520 "BET FN Item Search"
             {
                 Editable = false;
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("No. 2"; "No. 2")
+                field("No. 2"; Rec."No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No. 2.';
                     Visible = false;
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field(Brand; Brand)
+                field(Brand; Rec.Brand)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                     Visible = false;
                 }
-                field("Division Code"; "Division Code")
+                field("Division Code"; Rec."Division Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division Code.';
                     Visible = false;
                 }
-                field("Main Waregroup Code"; "Main Waregroup Code")
+                field("Main Waregroup Code"; Rec."Main Waregroup Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup Code.';
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                 }
-                field("Item Category Description"; "Item Category Description")
+                field("Item Category Description"; Rec."Item Category Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Description.';
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
@@ -477,7 +477,7 @@ page 5407520 "BET FN Item Search"
                     Item_LT: Record Item;
                     ItemFunctions_LC: Codeunit "BET FN Item Functions";
                 begin
-                    if Item_LT.Get("Item No.") then
+                    if Item_LT.Get(Rec."Item No.") then
                         ItemFunctions_LC.OpenItemDetailsPage(Item_LT);
                 end;
             }
@@ -493,14 +493,14 @@ page 5407520 "BET FN Item Search"
                     InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                 begin
                     Clear(InventoryMatrix_LP);
-                    InventoryMatrix_LP.SetItemNoFilter("Item No.");
+                    InventoryMatrix_LP.SetItemNoFilter(Rec."Item No.");
                     InventoryMatrix_LP.SetSkipSales(true);
                     InventoryMatrix_LP.SetSkipPurchases(true);
                     InventoryMatrix_LP.SetOnlyItemWithInv(true);
-                    if GetFilter("Colour Filter") <> '' then
-                        InventoryMatrix_LP.SetColourFilter(GetFilter("Colour Filter"));
-                    if GetFilter("Size Run Filter") <> '' then
-                        InventoryMatrix_LP.SetSizeRunFilter(GetFilter("Size Run Filter"));
+                    if Rec.GetFilter("Colour Filter") <> '' then
+                        InventoryMatrix_LP.SetColourFilter(Rec.GetFilter("Colour Filter"));
+                    if Rec.GetFilter("Size Run Filter") <> '' then
+                        InventoryMatrix_LP.SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
                     InventoryMatrix_LP.RunModal();
                 end;
             }
@@ -516,11 +516,11 @@ page 5407520 "BET FN Item Search"
                     AvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
                 begin
                     Clear(AvailabilityMatrix_LP);
-                    AvailabilityMatrix_LP.SetItemNoFilter("Item No.");
-                    if GetFilter("Colour Filter") <> '' then
-                        AvailabilityMatrix_LP.SetColourFilter(GetFilter("Colour Filter"));
-                    if GetFilter("Size Run Filter") <> '' then
-                        AvailabilityMatrix_LP.SetSizeRunFilter(GetFilter("Size Run Filter"));
+                    AvailabilityMatrix_LP.SetItemNoFilter(Rec."Item No.");
+                    if Rec.GetFilter("Colour Filter") <> '' then
+                        AvailabilityMatrix_LP.SetColourFilter(Rec.GetFilter("Colour Filter"));
+                    if Rec.GetFilter("Size Run Filter") <> '' then
+                        AvailabilityMatrix_LP.SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
                     AvailabilityMatrix_LP.Run();
                 end;
             }
@@ -595,8 +595,8 @@ page 5407520 "BET FN Item Search"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
 
         Clear(NoOfItems_G);
         MaxNoOfEntries_G := 50;
@@ -619,22 +619,22 @@ page 5407520 "BET FN Item Search"
 
     local procedure CopyFiltersFromPage()
     begin
-        SetFlowFilters(FieldNo("Item No. Filter"), ItemSearch_GT."Item No. Filter");
-        SetFlowFilters(FieldNo("Item Description Filter"), ItemSearch_GT."Item Description Filter");
-        SetFlowFilters(FieldNo("Brand Filter"), ItemSearch_GT."Brand Filter");
-        SetFlowFilters(FieldNo("Vendor Item No. Filter"), ItemSearch_GT."Vendor Item No. Filter");
-        SetFlowFilters(FieldNo("Vendor No. Filter"), ItemSearch_GT."Vendor No. Filter");
-        SetFlowFilters(FieldNo("Customer No. Filter"), ItemSearch_GT."Customer No. Filter");
-        SetFlowFilters(FieldNo("Main Waregroup Filter"), ItemSearch_GT."Main Waregroup Filter");
-        SetFlowFilters(FieldNo("Item Category Filter"), ItemSearch_GT."Item Category Filter");
-        SetFlowFilters(FieldNo("Location Filter"), ItemSearch_GT."Location Filter");
+        SetFlowFilters(Rec.FieldNo("Item No. Filter"), ItemSearch_GT."Item No. Filter");
+        SetFlowFilters(Rec.FieldNo("Item Description Filter"), ItemSearch_GT."Item Description Filter");
+        SetFlowFilters(Rec.FieldNo("Brand Filter"), ItemSearch_GT."Brand Filter");
+        SetFlowFilters(Rec.FieldNo("Vendor Item No. Filter"), ItemSearch_GT."Vendor Item No. Filter");
+        SetFlowFilters(Rec.FieldNo("Vendor No. Filter"), ItemSearch_GT."Vendor No. Filter");
+        SetFlowFilters(Rec.FieldNo("Customer No. Filter"), ItemSearch_GT."Customer No. Filter");
+        SetFlowFilters(Rec.FieldNo("Main Waregroup Filter"), ItemSearch_GT."Main Waregroup Filter");
+        SetFlowFilters(Rec.FieldNo("Item Category Filter"), ItemSearch_GT."Item Category Filter");
+        SetFlowFilters(Rec.FieldNo("Location Filter"), ItemSearch_GT."Location Filter");
         if ItemSearch_GT."Sales Price Filter" <> 0 then
-            SetFlowFilters(FieldNo("Sales Price Filter"), Format(ItemSearch_GT."Sales Price Filter"));
-        SetFlowFilters(FieldNo("Colour Filter"), ItemSearch_GT."Colour Filter");
-        SetFlowFilters(FieldNo("Size Run Filter"), ItemSearch_GT."Size Run Filter");
-        SetFlowFilters(FieldNo("Size Filter"), ItemSearch_GT."Size Filter");
-        SetFlowFilters(FieldNo("Purchase Order No. Filter"), ItemSearch_GT."Purchase Order No. Filter");
-        SetFlowFilters(FieldNo("Sales Order No. Filter"), ItemSearch_GT."Sales Order No. Filter");
+            SetFlowFilters(Rec.FieldNo("Sales Price Filter"), Format(ItemSearch_GT."Sales Price Filter"));
+        SetFlowFilters(Rec.FieldNo("Colour Filter"), ItemSearch_GT."Colour Filter");
+        SetFlowFilters(Rec.FieldNo("Size Run Filter"), ItemSearch_GT."Size Run Filter");
+        SetFlowFilters(Rec.FieldNo("Size Filter"), ItemSearch_GT."Size Filter");
+        SetFlowFilters(Rec.FieldNo("Purchase Order No. Filter"), ItemSearch_GT."Purchase Order No. Filter");
+        SetFlowFilters(Rec.FieldNo("Sales Order No. Filter"), ItemSearch_GT."Sales Order No. Filter");
     end;
 
     local procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
@@ -650,8 +650,8 @@ page 5407520 "BET FN Item Search"
 
     local procedure ReleaseFilters()
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
         Clear(ItemSearch_GT);
         CurrPage.Update();
     end;
@@ -662,10 +662,10 @@ page 5407520 "BET FN Item Search"
         BETFNItemSearchMgt.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
         BETFNItemSearchMgt.SetOnlyWithInventory(OnlyWithInventory_G);
         BETFNItemSearchMgt.ItemSearch(Rec);
-        NoOfItems_G := Count();
+        NoOfItems_G := Rec.Count();
 
-        Reset();
-        if FindFirst() then;
+        Rec.Reset();
+        if Rec.FindFirst() then;
         CurrPage.Update(false);
     end;
 
@@ -708,7 +708,7 @@ page 5407520 "BET FN Item Search"
     [Scope('OnPrem')]
     procedure GetSelectedItemNo(): Code[20]
     begin
-        exit("Item No.");
+        exit(Rec."Item No.");
     end;
 }
 

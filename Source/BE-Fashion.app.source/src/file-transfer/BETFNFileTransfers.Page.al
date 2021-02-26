@@ -19,53 +19,53 @@ page 5407798 "BET FN File Transfers"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Transfer Type"; "Transfer Type")
+                field("Transfer Type"; Rec."Transfer Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer Type.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Server; Server)
+                field(Server; Rec.Server)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Server.';
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
                 }
-                field("COMMIT Before Transfer"; "COMMIT Before Transfer")
+                field("COMMIT Before Transfer"; Rec."COMMIT Before Transfer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if COMMIT is executed Before Transfer.';
                 }
-                field("COMMIT After Transfer"; "COMMIT After Transfer")
+                field("COMMIT After Transfer"; Rec."COMMIT After Transfer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if COMMIT is executed After Transfer.';
                 }
-                field("Source Table No."; "Source Table No.")
+                field("Source Table No."; Rec."Source Table No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Table No.';
                     Visible = false;
                 }
-                field("Source Table Name"; "Source Table Name")
+                field("Source Table Name"; Rec."Source Table Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Table Name.';

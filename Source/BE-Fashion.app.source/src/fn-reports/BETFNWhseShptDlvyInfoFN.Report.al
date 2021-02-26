@@ -459,6 +459,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
+                        ToolTip = 'Specifies the number of copies.';
                     }
                 }
             }

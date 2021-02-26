@@ -22,27 +22,27 @@ page 5407524 "BET FN Related Customers"
             repeater(Control5079204)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Customer No."; "Customer No.")
+                field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer No.';
                 }
-                field("Customer Name"; "Customer Name")
+                field("Customer Name"; Rec."Customer Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Name.';
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity")
+                field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity.';
                 }
-                field("Outstanding Amount"; "Outstanding Amount")
+                field("Outstanding Amount"; Rec."Outstanding Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Amount.';
@@ -78,8 +78,8 @@ page 5407524 "BET FN Related Customers"
     [Scope('OnPrem')]
     procedure DeleteTempTable()
     begin
-        Reset();
-        DeleteAll();
+        Rec.Reset();
+        Rec.DeleteAll();
         CurrPage.Update(false);
     end;
 

@@ -128,7 +128,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
     procedure CreateManuallyQualityCheckDocument(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt";
         CreateNewQualityCheckDocumentQst: Label 'Do you want to create an new Quality Check Document?\Continue?';
         QualityCheckWasCreatedMsg: Label 'Quality Check Document was created.';
         NoQmLinesFoundErr: Label 'No QM lines were found.';
@@ -148,7 +148,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 
         //UA Erstellen und umbuchen
         Clear(WhsePostReceiptFN_LC);
-        WhsePostReceiptFN_LC.Transfer2Quality_FN(PostedWhseReceiptHeader_PT."No.");
+        WhsePostReceiptFN_LC.BETFNTransfer2Quality(PostedWhseReceiptHeader_PT."No.");
 
         //QS Beleg erstellen
         CreateQualityCheckDocumentFromPostedWhseReceipt(PostedWhseReceiptHeader_PT);

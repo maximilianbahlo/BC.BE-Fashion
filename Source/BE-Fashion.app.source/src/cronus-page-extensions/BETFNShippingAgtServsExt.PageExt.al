@@ -8,115 +8,115 @@ pageextension 5079214 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent Se
     {
         addafter(CustomizedCalendar)
         {
-            field("DHL ProductCode"; "BET FN DHL Product Code")
+            field("DHL ProductCode"; Rec."BET FN DHL Product Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL interface. Please refer to the official documentation.';
                 Visible = ShowDhlBoth_G;
             }
-            field("DHL allow partially delivery"; "BET FN DHL Allowance Part Dlvy")
+            field("DHL allow partially delivery"; Rec."BET FN DHL Allowance Part Dlvy")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowDhlIntra_G;
             }
-            field("DHL Multipack"; "BET FN DHL Multipack")
+            field("DHL Multipack"; Rec."BET FN DHL Multipack")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowDhlIntra_G;
             }
-            field("DHL Teilnahme"; "BET FN DHL Participation")
+            field("DHL Teilnahme"; Rec."BET FN DHL Participation")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowDhlVers_G;
             }
-            field("DHL Go Green"; "BET FN DHL Go Green")
+            field("DHL Go Green"; Rec."BET FN DHL Go Green")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowDhlVers_G;
             }
-            field("DHL Notification"; "BET FN DHL Notification")
+            field("DHL Notification"; Rec."BET FN DHL Notification")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowDhlVers_G;
             }
-            field("DHL Return Label"; "BET FN DHL Return Label")
+            field("DHL Return Label"; Rec."BET FN DHL Return Label")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowDhlVers_G;
             }
-            field("DHL Export Doc."; "BET FN DHL Export Document")
+            field("DHL Export Doc."; Rec."BET FN DHL Export Document")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowDhlVers_G;
             }
-            field("DHL Notice of non Deliverabil."; "BET FN DHL Notice Of Non Dlvby")
+            field("DHL Notice of non Deliverabil."; Rec."BET FN DHL Notice Of Non Dlvby")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowDhlVers_G;
             }
-            field("DHL Add. Insurance"; "BET FN DHL Additional Insur")
+            field("DHL Add. Insurance"; Rec."BET FN DHL Additional Insur")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowDhlVers_G;
             }
-            field("Insurance Amount"; "BET FN Insurance Amount")
+            field("Insurance Amount"; Rec."BET FN Insurance Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DHL-interface. Please refer to the official documentation.';
                 Visible = ShowInsuranceAmt_G;
             }
-            field("UPS Service Code"; "BET FN UPS Service Code")
+            field("UPS Service Code"; Rec."BET FN UPS Service Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the UPS-interface. Please refer to the official documentation.';
                 Visible = ShowUps_G;
             }
-            field("UPS Multipack"; "BET FN UPS Multipack")
+            field("UPS Multipack"; Rec."BET FN UPS Multipack")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the UPS-interface. Please refer to the official documentation.';
                 Visible = ShowUps_G;
             }
-            field("UPS Return Shipment"; "BET FN UPS Return Shipment")
+            field("UPS Return Shipment"; Rec."BET FN UPS Return Shipment")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the UPS-interface. Please refer to the official documentation.';
                 Visible = ShowUps_G;
             }
-            field("UPS Ret. Ship. Code"; "BET FN UPS Return Shpt Code")
+            field("UPS Ret. Ship. Code"; Rec."BET FN UPS Return Shpt Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the UPS-interface. Please refer to the official documentation.';
                 Visible = ShowUps_G;
             }
-            field("DPD Ship. Service"; "BET FN DPD Shipping Service")
+            field("DPD Ship. Service"; Rec."BET FN DPD Shipping Service")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DPD-interface. Please refer to the official documentation.';
                 Visible = ShowDpd_G;
             }
-            field("PCH ServiceGroupID"; "BET FN PCH Service Group ID")
+            field("PCH ServiceGroupID"; Rec."BET FN PCH Service Group ID")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DPD-interface. Please refer to the official documentation.';
                 Visible = ShowPCH_G;
             }
-            field("PCH Basic Sevice Code"; "BET FN PCH Basic Service Code")
+            field("PCH Basic Sevice Code"; Rec."BET FN PCH Basic Service Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DPD-interface. Please refer to the official documentation.';
                 Visible = ShowPCH_G;
             }
-            field("PCH Retoure"; "BET FN PCH Return")
+            field("PCH Retoure"; Rec."BET FN PCH Return")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies a parameter for the DPD-interface. Please refer to the official documentation..';
@@ -139,10 +139,10 @@ pageextension 5079214 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent Se
     var
         ShippingAgent_LT: Record "Shipping Agent";
     begin
-        if not ShippingAgent_LT.Get("Shipping Agent Code") then begin
+        if not ShippingAgent_LT.Get(Rec."Shipping Agent Code") then begin
             Clear(ShippingAgent_LT);
-            if GetFilter("Shipping Agent Code") <> '' then
-                ShippingAgent_LT.Code := GetFilter("Shipping Agent Code");
+            if Rec.GetFilter("Shipping Agent Code") <> '' then
+                ShippingAgent_LT.Code := Rec.GetFilter("Shipping Agent Code");
         end;
         ShowDhlIntra_G := ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::"DHL Intraship";
         ShowDhlVers_G := ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::"DHL Shipping";

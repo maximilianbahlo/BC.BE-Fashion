@@ -16,17 +16,17 @@ page 5407752 "BET FN GLN List"
         {
             repeater(Group)
             {
-                field(GLN; GLN)
+                field(GLN; Rec.GLN)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN.';
                 }
-                field("No. of GLN Participants"; "No. of GLN Participants")
+                field("No. of GLN Participants"; Rec."No. of GLN Participants")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of GLN Participants.';
                 }
-                field("Alternative Export Path"; "Alternative Export Path")
+                field("Alternative Export Path"; Rec."Alternative Export Path")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Alternative Export Path.';

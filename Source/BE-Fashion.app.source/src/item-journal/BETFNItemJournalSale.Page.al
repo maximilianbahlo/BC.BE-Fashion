@@ -41,148 +41,148 @@ page 5079404 "BET FN Item Journal Sale"
             repeater(Control5079251)
             {
                 ShowCaption = false;
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date.';
                     Visible = false;
                 }
-                field("Entry Type"; "Entry Type")
+                field("Entry Type"; Rec."Entry Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry Type.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Visible = true;
                 }
-                field("Cash Register No."; "BET FN Cash Register No")
+                field("Cash Register No."; Rec."BET FN Cash Register No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cash Register No.';
                 }
-                field("Sale Time"; "BET FN Sale Time")
+                field("Sale Time"; Rec."BET FN Sale Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sale Time.';
                 }
-                field("Salespers./Purch. Code"; "Salespers./Purch. Code")
+                field("Salespers./Purch. Code"; Rec."Salespers./Purch. Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Salesperson Code or the Purchaser Code.';
                     Visible = false;
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("External Document No."; "External Document No.")
+                field("External Document No."; Rec."External Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the External Document No.';
                     Visible = false;
                 }
-                field("Serial No."; "Serial No.")
+                field("Serial No."; Rec."Serial No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Serial No.';
                 }
-                field("Lot No."; "Lot No.")
+                field("Lot No."; Rec."Lot No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot No.';
                 }
-                field("EAN-Code"; "BET FN EAN Code")
+                field("EAN-Code"; Rec."BET FN EAN Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EAN-Code.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
 
                     trigger OnValidate()
                     begin
-                        ItemJnlMgt_GC.GetItem("Item No.", ItemDescription_G);
-                        ShowShortcutDimCode(ShortcutDimCode_G);
+                        ItemJnlMgt_GC.GetItem(Rec."Item No.", ItemDescription_G);
+                        Rec.ShowShortcutDimCode(ShortcutDimCode_G);
                     end;
                 }
-                field("Ident Numbers Type"; "BET FN Identification Nos Type")
+                field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Variant Code.';
                 }
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Unit Amount"; "Unit Amount")
+                field("Unit Amount"; Rec."Unit Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Amount.';
                 }
-                field("Gross Sales Price (LCY)"; "BET FN Gross Sales Price LCY")
+                field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Sales Price (LCY).';
                 }
-                field("Label Price (LCY)"; "BET FN Label Price LCY")
+                field("Label Price (LCY)"; Rec."BET FN Label Price LCY")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Label Price (LCY).';
                 }
-                field("Realized Gross Sales Price (L."; "BET FN Real Gs Sales Pr LCY")
+                field("Realized Gross Sales Price (L."; Rec."BET FN Real Gs Sales Pr LCY")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Realized Gross Sales Price (LCY).';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shortcut Dimension 1 Code.';
                     Visible = false;
                 }
-                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shortcut Dimension 2 Code.';
@@ -197,12 +197,12 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupShortcutDimCode(3, ShortcutDimCode_G[3]);
+                        Rec.LookupShortcutDimCode(3, ShortcutDimCode_G[3]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        ValidateShortcutDimCode(3, ShortcutDimCode_G[3]);
+                        Rec.ValidateShortcutDimCode(3, ShortcutDimCode_G[3]);
                     end;
                 }
                 field("ShortcutDimCode_G[4]"; ShortcutDimCode_G[4])
@@ -214,12 +214,12 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupShortcutDimCode(4, ShortcutDimCode_G[4]);
+                        Rec.LookupShortcutDimCode(4, ShortcutDimCode_G[4]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        ValidateShortcutDimCode(4, ShortcutDimCode_G[4]);
+                        Rec.ValidateShortcutDimCode(4, ShortcutDimCode_G[4]);
                     end;
                 }
                 field("ShortcutDimCode_G[5]"; ShortcutDimCode_G[5])
@@ -231,12 +231,12 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupShortcutDimCode(5, ShortcutDimCode_G[5]);
+                        Rec.LookupShortcutDimCode(5, ShortcutDimCode_G[5]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        ValidateShortcutDimCode(5, ShortcutDimCode_G[5]);
+                        Rec.ValidateShortcutDimCode(5, ShortcutDimCode_G[5]);
                     end;
                 }
                 field("ShortcutDimCode_G[6]"; ShortcutDimCode_G[6])
@@ -248,12 +248,12 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupShortcutDimCode(6, ShortcutDimCode_G[6]);
+                        Rec.LookupShortcutDimCode(6, ShortcutDimCode_G[6]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        ValidateShortcutDimCode(6, ShortcutDimCode_G[6]);
+                        Rec.ValidateShortcutDimCode(6, ShortcutDimCode_G[6]);
                     end;
                 }
                 field("ShortcutDimCode_G[7]"; ShortcutDimCode_G[7])
@@ -265,12 +265,12 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupShortcutDimCode(7, ShortcutDimCode_G[7]);
+                        Rec.LookupShortcutDimCode(7, ShortcutDimCode_G[7]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        ValidateShortcutDimCode(7, ShortcutDimCode_G[7]);
+                        Rec.ValidateShortcutDimCode(7, ShortcutDimCode_G[7]);
                     end;
                 }
                 field("ShortcutDimCode_G[8]"; ShortcutDimCode_G[8])
@@ -282,82 +282,82 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        LookupShortcutDimCode(8, ShortcutDimCode_G[8]);
+                        Rec.LookupShortcutDimCode(8, ShortcutDimCode_G[8]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        ValidateShortcutDimCode(8, ShortcutDimCode_G[8]);
+                        Rec.ValidateShortcutDimCode(8, ShortcutDimCode_G[8]);
                     end;
                 }
-                field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
+                field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the General Business Posting Group.';
                     Visible = false;
                 }
-                field("Gen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+                field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the General Product Posting Group.';
                     Visible = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Unit of Measure Code"; "Unit of Measure Code")
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure Code.';
                 }
-                field(Amount; Amount)
+                field(Amount; Rec.Amount)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount.';
                 }
-                field("Indirect Cost %"; "Indirect Cost %")
+                field("Indirect Cost %"; Rec."Indirect Cost %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Indirect Cost %.';
                     Visible = false;
                 }
-                field("Unit Cost"; "Unit Cost")
+                field("Unit Cost"; Rec."Unit Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Cost.';
                 }
-                field("Applies-to Entry"; "Applies-to Entry")
+                field("Applies-to Entry"; Rec."Applies-to Entry")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Applies-to Entry.';
                 }
-                field("Applies-from Entry"; "Applies-from Entry")
+                field("Applies-from Entry"; Rec."Applies-from Entry")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Applies-from Entry.';
                     Visible = false;
                 }
-                field("Transaction Type"; "Transaction Type")
+                field("Transaction Type"; Rec."Transaction Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transaction Type.';
                     Visible = false;
                 }
-                field("Transport Method"; "Transport Method")
+                field("Transport Method"; Rec."Transport Method")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transport Method.';
                     Visible = false;
                 }
-                field("Country/Region Code"; "Country/Region Code")
+                field("Country/Region Code"; Rec."Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region Code.';
                     Visible = false;
                 }
-                field("Reason Code"; "Reason Code")
+                field("Reason Code"; Rec."Reason Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reason Code.';
@@ -410,7 +410,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnAction()
                     begin
-                        ShowDimensions();
+                        Rec.ShowDimensions();
                         CurrPage.SaveRecord();
                     end;
                 }
@@ -423,7 +423,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnAction()
                     begin
-                        OpenItemTrackingLines(false);
+                        Rec.OpenItemTrackingLines(false);
                     end;
                 }
             }
@@ -577,7 +577,7 @@ page 5079404 "BET FN Item Journal Sale"
                     trigger OnAction()
                     begin
                         Codeunit.Run(Codeunit::"Item Jnl.-Post", Rec);
-                        CurrentJnlBatchName_G := GetRangeMax("Journal Batch Name");
+                        CurrentJnlBatchName_G := Rec.GetRangeMax("Journal Batch Name");
                         CurrPage.Update(false);
                     end;
                 }
@@ -595,7 +595,7 @@ page 5079404 "BET FN Item Journal Sale"
                     trigger OnAction()
                     begin
                         Codeunit.Run(Codeunit::"Item Jnl.-Post+Print", Rec);
-                        CurrentJnlBatchName_G := GetRangeMax("Journal Batch Name");
+                        CurrentJnlBatchName_G := Rec.GetRangeMax("Journal Batch Name");
                         CurrPage.Update(false);
                     end;
                 }
@@ -605,25 +605,25 @@ page 5079404 "BET FN Item Journal Sale"
 
     trigger OnAfterGetCurrRecord()
     begin
-        ItemJnlMgt_GC.GetItem("Item No.", ItemDescription_G);
+        ItemJnlMgt_GC.GetItem(Rec."Item No.", ItemDescription_G);
     end;
 
     trigger OnAfterGetRecord()
     begin
-        ShowShortcutDimCode(ShortcutDimCode_G);
+        Rec.ShowShortcutDimCode(ShortcutDimCode_G);
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     var
         ItemTypeForbiddenErr: Label 'You cannot use entry type %1 in this journal.', Comment = '%1';
     begin
-        if "Entry Type".AsInteger() > "Entry Type"::"Negative Adjmt.".AsInteger() then
-            Error(ItemTypeForbiddenErr, "Entry Type");
+        if Rec."Entry Type".AsInteger() > Rec."Entry Type"::"Negative Adjmt.".AsInteger() then
+            Error(ItemTypeForbiddenErr, Rec."Entry Type");
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        SetUpNewLine(xRec);
+        Rec.SetUpNewLine(xRec);
         Clear(ShortcutDimCode_G);
     end;
 

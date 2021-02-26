@@ -13,47 +13,47 @@ page 5232725 "BET FN Pickg Prpsl Line FactB"
     {
         area(content)
         {
-            field("Item No."; "Item No.")
+            field("Item No."; Rec."Item No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No.';
             }
-            field("Item No. 2"; "Item No. 2")
+            field("Item No. 2"; Rec."Item No. 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
             }
-            field("Colour Code"; "Colour Code")
+            field("Colour Code"; Rec."Colour Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Code.';
             }
-            field("Size Run Code"; "Size Run Code")
+            field("Size Run Code"; Rec."Size Run Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run Code.';
             }
-            field(Size; Size)
+            field(Size; Rec.Size)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field(Quantity; Quantity)
+            field(Quantity; Rec.Quantity)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Quantity.';
             }
-            field("Source Quantity"; "Source Quantity")
+            field("Source Quantity"; Rec."Source Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Quantity.';
             }
-            field("Outst. Qty. in Whse. Shipment"; "Outst. Qty. in Whse. Shipment")
+            field("Outst. Qty. in Whse. Shipment"; Rec."Outst. Qty. in Whse. Shipment")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Outstanding Quantity in Warehouse Shipment.';
             }
-            field("Qty. not allocated"; "Qty. not allocated")
+            field("Qty. not allocated"; Rec."Qty. not allocated")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the quantity that is not allocated.';
@@ -79,8 +79,8 @@ page 5232725 "BET FN Pickg Prpsl Line FactB"
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
     begin
         AllocateableQty_G := 0;
-        if PickingProposalHeader_LT.Get("Document No.") then
-            AllocateableQty_G := PickingProposalMgt_LC.GetMaxQuantityToAllocate("Location Code", "Item No.", "Variant Code");
+        if PickingProposalHeader_LT.Get(Rec."Document No.") then
+            AllocateableQty_G := PickingProposalMgt_LC.GetMaxQuantityToAllocate(Rec."Location Code", Rec."Item No.", Rec."Variant Code");
     end;
 
     var

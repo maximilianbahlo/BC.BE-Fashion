@@ -22,55 +22,55 @@ page 5232564 "BET FN Get Purchase Receipts"
             repeater(Control1119402000)
             {
                 ShowCaption = false;
-                field("Pick To Invoice"; "BET FN Pick To Invoice")
+                field("Pick To Invoice"; Rec."BET FN Pick To Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if document is selected for the invoice.';
                     Editable = true;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Editable = false;
                 }
-                field("Order No."; "Order No.")
+                field("Order No."; Rec."Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order No.';
                     Editable = false;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Editable = false;
                 }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.")
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from Vendor No.';
                     Editable = false;
                 }
-                field("Vendor Shipment No."; "Vendor Shipment No.")
+                field("Vendor Shipment No."; Rec."Vendor Shipment No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Shipment No.';
                     Editable = false;
                 }
-                field("Vendor Order No."; "Vendor Order No.")
+                field("Vendor Order No."; Rec."Vendor Order No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Order No.';
                     Editable = false;
                 }
-                field("Whse. Receipt No."; "BET FN Warehouse Receipt No")
+                field("Whse. Receipt No."; Rec."BET FN Warehouse Receipt No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Whse. Receipt No.';
                     Editable = false;
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
@@ -78,65 +78,65 @@ page 5232564 "BET FN Get Purchase Receipts"
                     Style = Attention;
                     StyleExpr = "Currency CodeAttention";
                 }
-                field("Currency Factor"; "Currency Factor")
+                field("Currency Factor"; Rec."Currency Factor")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Factor.';
                     Editable = false;
                 }
-                field("Pay-to Vendor No."; "Pay-to Vendor No.")
+                field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Pay-to Vendor No.';
                     Editable = false;
                 }
-                field("Pay-to Name"; "Pay-to Name")
+                field("Pay-to Name"; Rec."Pay-to Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Pay-to Name.';
                     Editable = false;
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Code.';
                     Editable = false;
                 }
-                field("Order Date"; "Order Date")
+                field("Order Date"; Rec."Order Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Date.';
                     Editable = false;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
-                field("Expected Receipt Date"; "Expected Receipt Date")
+                field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                 }
-                field("Posting Description"; "Posting Description")
+                field("Posting Description"; Rec."Posting Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Posting Description.';
                     Editable = false;
                 }
-                field("Qty. Rcd. Not Invoiced"; "BET FN Quantity Rcd Not Invd")
+                field("Qty. Rcd. Not Invoiced"; Rec."BET FN Quantity Rcd Not Invd")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity that is received but not invoiced.';
                 }
-                field("Quantity in Invoice"; "BET FN Quantity In Invoice")
+                field("Quantity in Invoice"; Rec."BET FN Quantity In Invoice")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the quantity that is alreade contained in an invoice.';
                 }
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Due Date.';
@@ -144,19 +144,19 @@ page 5232564 "BET FN Get Purchase Receipts"
                     Style = Attention;
                     StyleExpr = "Due DateAttention";
                 }
-                field("Payment Discount %"; "Payment Discount %")
+                field("Payment Discount %"; Rec."Payment Discount %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Payment Discount %.';
                     Editable = false;
                 }
-                field("Pmt. Discount Date"; "Pmt. Discount Date")
+                field("Pmt. Discount Date"; Rec."Pmt. Discount Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Pmt. Discount Date.';
                     Editable = false;
                 }
-                field("Purchaser Code"; "Purchaser Code")
+                field("Purchaser Code"; Rec."Purchaser Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchaser Code.';
@@ -242,7 +242,7 @@ page 5232564 "BET FN Get Purchase Receipts"
 
                 trigger OnAction()
                 begin
-                    Navigate();
+                    Rec.Navigate();
                 end;
             }
         }
@@ -403,7 +403,7 @@ page 5232564 "BET FN Get Purchase Receipts"
 
     local procedure DueDateOnFormat()
     begin
-        if "Due Date" < WorkDate() then
+        if Rec."Due Date" < WorkDate() then
             "Due DateAttention" := true;
     end;
 }

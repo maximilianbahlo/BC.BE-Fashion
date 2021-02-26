@@ -50,6 +50,7 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
                     {
                         ApplicationArea = All;
                         Caption = 'From Location filter';
+                        ToolTip = 'Specifies the From Location Filter.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -65,10 +66,12 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
                     {
                         ApplicationArea = All;
                         Caption = 'Ignore Colours';
+                        ToolTip = 'Specifies whether to ignore colours.';
                     }
                     field(DeleteExistingKeepInStockQty; DeleteExistingKeepInStockQty_G)
                     {
                         ApplicationArea = All;
+                        ToolTip = 'Specifies whether to delete keep in stock quantities at the beginning for item selection.';
                         Caption = 'For item selection delete keep in stock quantities at beginning.';
                     }
                 }

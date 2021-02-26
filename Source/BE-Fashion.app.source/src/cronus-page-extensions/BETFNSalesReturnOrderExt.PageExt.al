@@ -25,7 +25,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
                             ItemNo2_G := Item_LT."No. 2";
 
-                        Modify(true);
+                        Rec.Modify(true);
                         SalesHeaderFunctions_LC.InsertSalesLineFromItemNo2_FN(ItemNo2_G, Rec, true);
                         Clear(ItemNo2_G);
                         CurrPage.Update(false);
@@ -35,7 +35,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     var
                         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
                     begin
-                        Modify(true);
+                        Rec.Modify(true);
                         SalesHeaderFunctions_LC.InsertSalesLineFromItemNo2_FN(ItemNo2_G, Rec, true);
                         Clear(ItemNo2_G);
                         CurrPage.Update(false);
@@ -46,7 +46,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
         addafter("Shipment Date")
         {
-            field("Last Tracking ID"; "BET FN Last Tracking ID")
+            field("Last Tracking ID"; Rec."BET FN Last Tracking ID")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Last Tracking ID.';
@@ -62,7 +62,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             begin
                 CustomerSearch_LP.LookupMode(true);
                 if CustomerSearch_LP.RunModal() = Action::LookupOK then
-                    Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
+                    Rec.Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
                 CurrPage.Update(true);
             end;
         }
@@ -87,7 +87,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     begin
                         Clear(SalesLine_LT);
 
-                        Modify(true);
+                        Rec.Modify(true);
                         Barcode_L := Barcode_G;
 
                         BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_G, Rec, Cancel_G, ReturnReason_G);
@@ -253,7 +253,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
                     Clear(AvailabilityCalcMgt_LC);
-                    AvailabilityCalcMgt_LC.ShowSalesCrMemoFromReturnOrder("No.");
+                    AvailabilityCalcMgt_LC.ShowSalesCrMemoFromReturnOrder(Rec."No.");
                 end;
             }
         }
@@ -286,7 +286,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
     trigger OnAfterGetRecord()
     begin
-        if "No." <> xRec."No." then begin
+        if Rec."No." <> xRec."No." then begin
             ReturnReason_G := '';
             ReturnReasonText_G := '';
             Cancel_G := false;

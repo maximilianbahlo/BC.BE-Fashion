@@ -14,18 +14,18 @@ page 5407758 "BET FN EDI Error Code FactBox"
         {
             repeater(Group)
             {
-                field("Error Code"; "Error Code")
+                field("Error Code"; Rec."Error Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Code.';
                     Visible = false;
                 }
-                field("Error Description"; "Error Description")
+                field("Error Description"; Rec."Error Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Description.';
                 }
-                field("Field Caption"; "Field Caption")
+                field("Field Caption"; Rec."Field Caption")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field Caption.';

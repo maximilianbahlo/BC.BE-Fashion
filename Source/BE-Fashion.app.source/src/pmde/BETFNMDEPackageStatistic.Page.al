@@ -23,14 +23,14 @@ page 5407694 "BET FN MDE Package Statistic"
             group(InfoFrame)
             {
                 Caption = 'Information';
-                field("PackageHeader_GT.""No."""; PackageHeader_GT."No.")
+                field(PackageNo; PackageHeader_GT."No.")
                 {
                     ApplicationArea = All;
                     Caption = 'Package No.';
                     Editable = false;
                     ToolTip = 'Specifies the Packagenumber.';
                 }
-                field("PackageHeader_GT.""Picking Container Picture"""; PackageHeader_GT."Picking Container Picture")
+                field(PictureForContainer; PackageHeader_GT."Picking Container Picture")
                 {
                     ApplicationArea = All;
                     Caption = 'Picture';
@@ -79,7 +79,7 @@ page 5407694 "BET FN MDE Package Statistic"
                     Editable = false;
                     ToolTip = 'Specifies the total quantity no. of Package in Whs. Shipment.';
                 }
-                field("PackageHeader_GT.""Tracking ID"""; PackageHeader_GT."Tracking ID")
+                field(TrackingID; PackageHeader_GT."Tracking ID")
                 {
                     ApplicationArea = All;
                     Caption = 'Tracking ID';
@@ -110,7 +110,7 @@ page 5407694 "BET FN MDE Package Statistic"
                 begin
                     ScanformPackStatisticDet_LF.SetPackageHeader(PackageHeader_GT);
                     ScanformPackStatisticDet_LF.CreateLines(PackageHeader_GT);
-                    ScanformPackStatisticDet_LF.RunModal;
+                    ScanformPackStatisticDet_LF.RunModal();
                 end;
             }
         }
@@ -170,7 +170,7 @@ page 5407694 "BET FN MDE Package Statistic"
         TotalPQuantity_G := 0;
 
         PackageHeader2_GT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
-        if PackageHeader2_GT.FindSet then begin
+        if PackageHeader2_GT.FindSet() then begin
             repeat
                 NumberOfPackage_G := NumberOfPackage_G + 1;
                 TotalWeight_G := TotalWeight_G + PackageHeader2_GT.Weight;

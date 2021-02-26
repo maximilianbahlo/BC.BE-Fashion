@@ -27,28 +27,28 @@ page 5407780 "BET FN IN INVRPT Archive"
                 group(Control5079200)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
                     }
-                    field("Version No."; "Version No.")
+                    field("Version No."; Rec."Version No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Version No.';
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                     }
-                    field("Has Error"; "Has Error")
+                    field("Has Error"; Rec."Has Error")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the document has an error.';
                         Editable = false;
                     }
-                    field("Error Text"; "Error Text")
+                    field("Error Text"; Rec."Error Text")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Error Text.';
@@ -57,22 +57,22 @@ page 5407780 "BET FN IN INVRPT Archive"
                 group(Control5079203)
                 {
                     ShowCaption = false;
-                    field("Manual Archived"; "Manual Archived")
+                    field("Manual Archived"; Rec."Manual Archived")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the document was manually archived.';
                     }
-                    field("Time Archived"; "Time Archived")
+                    field("Time Archived"; Rec."Time Archived")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Archive Time.';
                     }
-                    field("Date Archived"; "Date Archived")
+                    field("Date Archived"; Rec."Date Archived")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Archive Date.';
                     }
-                    field("Archived By"; "Archived By")
+                    field("Archived By"; Rec."Archived By")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the user that has archived the document.';
@@ -81,19 +81,19 @@ page 5407780 "BET FN IN INVRPT Archive"
                 group(Control5079201)
                 {
                     ShowCaption = false;
-                    field("Document created"; "Document created")
+                    field("Document created"; Rec."Document created")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if the Document has been created.';
                         Editable = false;
                     }
-                    field("Document Creation Date"; "Document Creation Date")
+                    field("Document Creation Date"; Rec."Document Creation Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Document Creation Date.';
                         Editable = false;
                     }
-                    field("Document Creation Time"; "Document Creation Time")
+                    field("Document Creation Time"; Rec."Document Creation Time")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Document Creation Time.';
@@ -103,36 +103,36 @@ page 5407780 "BET FN IN INVRPT Archive"
                 group(Control5079202)
                 {
                     ShowCaption = false;
-                    field("Record Key"; "Record Key")
+                    field("Record Key"; Rec."Record Key")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Record Key.';
                         Editable = false;
                     }
-                    field("Message Name"; "Message Name")
+                    field("Message Name"; Rec."Message Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Message Name.';
                         Editable = false;
                     }
-                    field("Message Version"; "Message Version")
+                    field("Message Version"; Rec."Message Version")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Message Version.';
                         Editable = false;
                     }
-                    field("Message Release"; "Message Release")
+                    field("Message Release"; Rec."Message Release")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Message Release.';
                         Editable = false;
                     }
-                    field("ID Receiver"; "ID Receiver")
+                    field("ID Receiver"; Rec."ID Receiver")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Receiver ID.';
                     }
-                    field("ID Sender"; "ID Sender")
+                    field("ID Sender"; Rec."ID Sender")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Sender ID.';
@@ -148,93 +148,93 @@ page 5407780 "BET FN IN INVRPT Archive"
             group("Header Data")
             {
                 Caption = 'Header Data';
-                field("Record Key 2"; "Record Key 2")
+                field("Record Key 2"; Rec."Record Key 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key 2.';
                     Editable = false;
                 }
-                field("Inventory Report No."; "Inventory Report No.")
+                field("Inventory Report No."; Rec."Inventory Report No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Report No.';
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date.';
                 }
-                field("Inventory Report Date"; "Inventory Report Date")
+                field("Inventory Report Date"; Rec."Inventory Report Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Report Date.';
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                     Visible = false;
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Date.';
                     Visible = false;
                 }
-                field("GLN Seller"; "GLN Seller")
+                field("GLN Seller"; Rec."GLN Seller")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Seller.';
                 }
-                field("GLN Supplier"; "GLN Supplier")
+                field("GLN Supplier"; Rec."GLN Supplier")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Supplier.';
                     Visible = false;
                 }
-                field("GLN Reporter"; "GLN Reporter")
+                field("GLN Reporter"; Rec."GLN Reporter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Reporter.';
                 }
-                field("Purchasing Department"; "Purchasing Department")
+                field("Purchasing Department"; Rec."Purchasing Department")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchasing Department.';
                     Visible = false;
                 }
-                field("GLN Location"; "GLN Location")
+                field("GLN Location"; Rec."GLN Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Location.';
                 }
-                field("Report Document Type"; "Report Document Type")
+                field("Report Document Type"; Rec."Report Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Report Document Type.';
                 }
-                field("GLN Sender Location"; "GLN Sender Location")
+                field("GLN Sender Location"; Rec."GLN Sender Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Sender Location.';
                 }
-                field("GLN Receiver Location"; "GLN Receiver Location")
+                field("GLN Receiver Location"; Rec."GLN Receiver Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the GLN Receiver Location.';
                 }
-                field("Transfer Date"; "Transfer Date")
+                field("Transfer Date"; Rec."Transfer Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer Date.';
                 }
-                field("Department of Branch Inv. Rep."; "Department of Branch Inv. Rep.")
+                field("Department of Branch Inv. Rep."; Rec."Department of Branch Inv. Rep.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Department of Branch Inv. Rep.';
                     Visible = false;
                 }
-                field("Department of Receiving Branch"; "Department of Receiving Branch")
+                field("Department of Receiving Branch"; Rec."Department of Receiving Branch")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Department of Receiving Branch.';
@@ -244,57 +244,57 @@ page 5407780 "BET FN IN INVRPT Archive"
             group("Internal Fields")
             {
                 Caption = 'Internal Fields';
-                field("EDI Partner Code"; "EDI Partner Code")
+                field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Code.';
                 }
-                field("Document Date (internal)"; "Document Date (internal)")
+                field("Document Date (internal)"; Rec."Document Date (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Date (internal).';
                 }
-                field("Inventory Report Date (int.)"; "Inventory Report Date (int.)")
+                field("Inventory Report Date (int.)"; Rec."Inventory Report Date (int.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory Report Date (internal).';
                 }
-                field("Sell-to Customer No."; "Sell-to Customer No.")
+                field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
                 }
-                field("Bill-to Customer No."; "Bill-to Customer No.")
+                field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill-to Customer No.';
                 }
-                field("Currency Code (internal)"; "Currency Code (internal)")
+                field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code (internal).';
                 }
-                field("Location Code (internal)"; "Location Code (internal)")
+                field("Location Code (internal)"; Rec."Location Code (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code (internal).';
                 }
-                field("Transfer-From Loc. Code (int.)"; "Transfer-From Loc. Code (int.)")
+                field("Transfer-From Loc. Code (int.)"; Rec."Transfer-From Loc. Code (int.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-From Loc. Code (internal).';
                 }
-                field("Transfer-To Loc. Code (int.)"; "Transfer-To Loc. Code (int.)")
+                field("Transfer-To Loc. Code (int.)"; Rec."Transfer-To Loc. Code (int.)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-To Loc. Code (internal).';
                 }
-                field("Transfer Date (internal)"; "Transfer Date (internal)")
+                field("Transfer Date (internal)"; Rec."Transfer Date (internal)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer Date (internal).';
                 }
-                field("New Posting Date"; "New Posting Date")
+                field("New Posting Date"; Rec."New Posting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Posting Date.';
@@ -303,77 +303,77 @@ page 5407780 "BET FN IN INVRPT Archive"
             group(Processing)
             {
                 Caption = 'Processing';
-                field("Process Inventory"; "Process Inventory")
+                field("Process Inventory"; Rec."Process Inventory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Process Inventory.';
                 }
-                field("Transit Location Code Branch"; "Transit Location Code Branch")
+                field("Transit Location Code Branch"; Rec."Transit Location Code Branch")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transit Location Code Branch.';
                 }
-                field("Transit Location Code Central"; "Transit Location Code Central")
+                field("Transit Location Code Central"; Rec."Transit Location Code Central")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transit Location Code Central.';
                 }
-                field("Multiple INVRPTs allowed"; "Multiple INVRPTs allowed")
+                field("Multiple INVRPTs allowed"; Rec."Multiple INVRPTs allowed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Multiple INVRPTs allowed.';
                 }
-                field("Allow Lines without Phys. Inv"; "Allow Lines without Phys. Inv")
+                field("Allow Lines without Phys. Inv"; Rec."Allow Lines without Phys. Inv")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allow Lines without Phys. Inv.';
                 }
-                field("Process Transfer"; "Process Transfer")
+                field("Process Transfer"; Rec."Process Transfer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Process Transfer.';
                 }
-                field("Process Transit Transfer"; "Process Transit Transfer")
+                field("Process Transit Transfer"; Rec."Process Transit Transfer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Process Transit Transfer.';
                 }
-                field("Process Inventory Correction"; "Process Inventory Correction")
+                field("Process Inventory Correction"; Rec."Process Inventory Correction")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Process Inventory Correction.';
                 }
-                field("Process Returned Quantity"; "Process Returned Quantity")
+                field("Process Returned Quantity"; Rec."Process Returned Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Process Returned Quantity.';
                 }
-                field("Process Inventory Withdraw"; "Process Inventory Withdraw")
+                field("Process Inventory Withdraw"; Rec."Process Inventory Withdraw")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Process Inventory Withdraw.';
                 }
-                field("Post INVRPT Correction as Sale"; "Post INVRPT Correction as Sale")
+                field("Post INVRPT Correction as Sale"; Rec."Post INVRPT Correction as Sale")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Post INVRPT Correction as Sale.';
                 }
-                field("Post INVRPT Returned Qty Imm."; "Post INVRPT Returned Qty Imm.")
+                field("Post INVRPT Returned Qty Imm."; Rec."Post INVRPT Returned Qty Imm.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Post INVRPT Returned Qty Imm.';
                 }
-                field("Post INVRPT Inventory Imm."; "Post INVRPT Inventory Imm.")
+                field("Post INVRPT Inventory Imm."; Rec."Post INVRPT Inventory Imm.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Post INVRPT Inventory Imm.';
                 }
-                field("Return Order Mandatory"; "Return Order Mandatory")
+                field("Return Order Mandatory"; Rec."Return Order Mandatory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a return order is mandatory.';
                 }
-                field("Return Order for Invt. Withdr."; "Return Order for Invt. Withdr.")
+                field("Return Order for Invt. Withdr."; Rec."Return Order for Invt. Withdr.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Return Order for Invt. Withdr.';
@@ -383,25 +383,25 @@ page 5407780 "BET FN IN INVRPT Archive"
             {
                 Caption = 'File Information';
                 Editable = false;
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                     Editable = false;
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                     Editable = false;
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                     Editable = false;
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
@@ -532,7 +532,7 @@ page 5407780 "BET FN IN INVRPT Archive"
     var
         NavigateForm: Page Navigate;
     begin
-        NavigateForm.SetDoc(0D, "No.");
+        NavigateForm.SetDoc(0D, Rec."No.");
         NavigateForm.Run();
     end;
 }

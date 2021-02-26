@@ -16,49 +16,49 @@ page 5407776 "BET FN Customer Block Reasons"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("No. of Customers"; "No. of Customers")
+                field("No. of Customers"; Rec."No. of Customers")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Customers.';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field(Disabled; Disabled)
+                field(Disabled; Rec.Disabled)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the customer block reason is disabled.';
                 }
-                field(Default; Default)
+                field(Default; Rec.Default)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if this is the default Customer Block Reason.';
                 }
-                field("Block Order"; "Block Order")
+                field("Block Order"; Rec."Block Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the creation of an order is blocked.';
                 }
-                field("Block Allocation"; "Block Allocation")
+                field("Block Allocation"; Rec."Block Allocation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the creation of an allocation is blocked.';
                 }
-                field("Block Shipment"; "Block Shipment")
+                field("Block Shipment"; Rec."Block Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the posting of a Shipment is blocked.';
                 }
-                field("Customer Block"; "Customer Block")
+                field("Customer Block"; Rec."Customer Block")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the customer is blocked.';

@@ -8,7 +8,7 @@ page 5407540 "BET FN Transfer Order Stats"
 
     ApplicationArea = All;
     UsageCategory = Lists;
-    Caption = 'Transfer Order Statistik';
+    Caption = 'Transfer Order Statistic';
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
@@ -21,186 +21,186 @@ page 5407540 "BET FN Transfer Order Stats"
         {
             repeater(Group)
             {
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
-                field("Transfer-from Code"; "Transfer-from Code")
+                field("Transfer-from Code"; Rec."Transfer-from Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-from Code.';
                 }
-                field("Transfer-from Name"; "Transfer-from Name")
+                field("Transfer-from Name"; Rec."Transfer-from Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-from Name.';
                     Visible = false;
                 }
-                field("Transfer-from Name 2"; "Transfer-from Name 2")
+                field("Transfer-from Name 2"; Rec."Transfer-from Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-from Name 2.';
                     Visible = false;
                 }
-                field("Transfer-from Address"; "Transfer-from Address")
+                field("Transfer-from Address"; Rec."Transfer-from Address")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-from Address.';
                     Visible = false;
                 }
-                field("Transfer-from Address 2"; "Transfer-from Address 2")
+                field("Transfer-from Address 2"; Rec."Transfer-from Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-from Address 2.';
                     Visible = false;
                 }
-                field("Transfer-from Post Code"; "Transfer-from Post Code")
+                field("Transfer-from Post Code"; Rec."Transfer-from Post Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-from Post Code.';
                     Visible = false;
                 }
-                field("Transfer-from City"; "Transfer-from City")
+                field("Transfer-from City"; Rec."Transfer-from City")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-from City.';
                 }
-                field("Trsf.-from Country/Region Code"; "Trsf.-from Country/Region Code")
+                field("Trsf.-from Country/Region Code"; Rec."Trsf.-from Country/Region Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Trsf.-from Country/Region Code.';
+                    Tooltip = 'Specifies the Transfer-from Country/Region Code.';
                 }
-                field("Transfer-to Code"; "Transfer-to Code")
+                field("Transfer-to Code"; Rec."Transfer-to Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-to Code.';
                 }
-                field("Transfer-to Name"; "Transfer-to Name")
+                field("Transfer-to Name"; Rec."Transfer-to Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-to Name.';
                     Visible = false;
                 }
-                field("Transfer-to Name 2"; "Transfer-to Name 2")
+                field("Transfer-to Name 2"; Rec."Transfer-to Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-to Name 2.';
                     Visible = false;
                 }
-                field("Transfer-to Address"; "Transfer-to Address")
+                field("Transfer-to Address"; Rec."Transfer-to Address")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-to Address.';
                     Visible = false;
                 }
-                field("Transfer-to Address 2"; "Transfer-to Address 2")
+                field("Transfer-to Address 2"; Rec."Transfer-to Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-to Address 2.';
                     Visible = false;
                 }
-                field("Transfer-to Post Code"; "Transfer-to Post Code")
+                field("Transfer-to Post Code"; Rec."Transfer-to Post Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-to Post Code.';
                     Visible = false;
                 }
-                field("Transfer-to City"; "Transfer-to City")
+                field("Transfer-to City"; Rec."Transfer-to City")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-to City.';
                 }
-                field("Trsf.-to Country/Region Code"; "Trsf.-to Country/Region Code")
+                field("Trsf.-to Country/Region Code"; Rec."Trsf.-to Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer-to Country/Region Code.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                     Visible = false;
                 }
-                field("Order Season"; "Order Season")
+                field("Order Season"; Rec."Order Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Season.';
                     Visible = false;
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
                 }
-                field("Item Description 2"; "Item Description 2")
+                field("Item Description 2"; Rec."Item Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description 2.';
                     Visible = false;
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Colour; Colour)
+                field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                 }
-                field("Receipt Date"; "Receipt Date")
+                field("Receipt Date"; Rec."Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receipt Date.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity")
+                field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity.';
                 }
-                field("Quantity Shipped Col"; "Quantity Shipped")
+                field("Quantity Shipped Col"; Rec."Quantity Shipped")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipped Quantity.';
                 }
-                field("Quantity Received"; "Quantity Received")
+                field("Quantity Received"; Rec."Quantity Received")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the received quantity.';
                 }
-                field("Quantity in Whs. Shipment"; "Quantity in Whs. Shipment")
+                field("Quantity in Whs. Shipment"; Rec."Quantity in Whs. Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Warehouse Shipment.';
                 }
-                field("Quantity in Whs. Receipt"; "Quantity in Whs. Receipt")
+                field("Quantity in Whs. Receipt"; Rec."Quantity in Whs. Receipt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity in Warehouse Receipts.';
@@ -322,7 +322,7 @@ page 5407540 "BET FN Transfer Order Stats"
 
                     trigger OnAction()
                     begin
-                        OpenReleatedTransferDocument(Rec);
+                        Rec.OpenReleatedTransferDocument(Rec);
                     end;
                 }
                 action("Transfer Order Lines")
@@ -337,7 +337,7 @@ page 5407540 "BET FN Transfer Order Stats"
 
                     trigger OnAction()
                     begin
-                        OpenReleatedTransferLines(Rec);
+                        Rec.OpenReleatedTransferLines(Rec);
                     end;
                 }
             }
@@ -371,7 +371,7 @@ page 5407540 "BET FN Transfer Order Stats"
 
     trigger OnOpenPage()
     begin
-        Reset();
+        Rec.Reset();
     end;
 
     var
@@ -393,10 +393,10 @@ page 5407540 "BET FN Transfer Order Stats"
     begin
         TempTransferOrderStatistic_GTT.CalcSums(Quantity, "Outstanding Quantity", "Quantity Shipped", "Quantity Received");
 
-        QuantityTotal_G := Quantity;
-        QuantityOutstanding_G := "Outstanding Quantity";
-        QuantityShipped_G := "Quantity Shipped";
-        QuantityReceived_G := "Quantity Received";
+        QuantityTotal_G := Rec.Quantity;
+        QuantityOutstanding_G := Rec."Outstanding Quantity";
+        QuantityShipped_G := Rec."Quantity Shipped";
+        QuantityReceived_G := Rec."Quantity Received";
     end;
 }
 

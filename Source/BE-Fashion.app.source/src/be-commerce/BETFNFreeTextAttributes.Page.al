@@ -19,12 +19,12 @@ page 5407569 "BET FN Free Text Attributes"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -34,18 +34,18 @@ page 5407569 "BET FN Free Text Attributes"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Free Text Attribute",
-                                                                   Code,
+                                                                   Rec.Code,
                                                                    '',
                                                                    '',
                                                                    '',
                                                                    false,
                                                                    true,
-                                                                   FieldNo(Description));
+                                                                   Rec.FieldNo(Description));
 
                         CurrPage.Update(false);
                     end;
                 }
-                field("Sort Order"; "Sort Order")
+                field("Sort Order"; Rec."Sort Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sort Order.';
@@ -90,13 +90,13 @@ page 5407569 "BET FN Free Text Attributes"
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
                         WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Free Text Attribute",
-                                                                   Code,
+                                                                   Rec.Code,
                                                                    '',
                                                                    '',
                                                                    '',
                                                                    false,
                                                                    true,
-                                                                   FieldNo(Description));
+                                                                   Rec.FieldNo(Description));
                         CurrPage.Update(false);
                     end;
                 }

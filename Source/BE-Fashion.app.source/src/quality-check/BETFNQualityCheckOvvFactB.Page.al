@@ -15,22 +15,22 @@ page 5232678 "BET FN Quality Check Ovv FactB"
         {
             repeater(Group)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Tech. Status Comment"; "Tech. Status Comment")
+                field("Tech. Status Comment"; Rec."Tech. Status Comment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tech. Status Comment.';

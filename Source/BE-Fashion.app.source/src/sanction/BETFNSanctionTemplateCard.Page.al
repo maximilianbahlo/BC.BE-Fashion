@@ -16,23 +16,23 @@ page 5407668 "BET FN Sanction Template Card"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
-                        if AssistEdit() then
+                        if Rec.AssistEdit() then
                             CurrPage.Update();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Default Template"; "Default Template")
+                field("Default Template"; Rec."Default Template")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Template.';

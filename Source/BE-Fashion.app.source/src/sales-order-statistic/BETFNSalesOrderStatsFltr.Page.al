@@ -37,7 +37,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                             else
                                 DocumentNoFilter_G := DocumentNoFilter_G + '|' + SalesHeader_LT."No.";
 
-                        SetFilter("Document No. Filter", DocumentNoFilter_G);
+                        Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -132,7 +132,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                             else
                                 OrderTypeFilter_G := OrderTypeFilter_G + '|' + OrderType_LT.Code;
 
-                        SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
+                        Rec.SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -157,7 +157,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                             else
                                 OrderSeasonFilter_G := OrderSeasonFilter_G + '|' + Season_LT.Code;
 
-                        SetFilter("Order Season Filter", OrderSeasonFilter_G);
+                        Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -182,7 +182,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                             else
                                 AgentFilter_G := AgentFilter_G + '|' + Agent_LT.Code;
 
-                        SetFilter("Agent Filter", AgentFilter_G);
+                        Rec.SetFilter("Agent Filter", AgentFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -207,7 +207,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                             else
                                 BrandFilter_G := BrandFilter_G + '|' + Brand_LT.Code;
 
-                        SetFilter("Brand Filter", BrandFilter_G);
+                        Rec.SetFilter("Brand Filter", BrandFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -256,7 +256,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
                         // beterna CLI 06.09.19... #1338
                         // SetFilter("Order Type (var.) Filter",CancelReasonFilter_G);
-                        SetFilter("Cancel Reason Filter", CancelReasonFilter_G);
+                        Rec.SetFilter("Cancel Reason Filter", CancelReasonFilter_G);
                         // ...beterna CLI 06.09.19
                     end;
 
@@ -326,7 +326,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
     trigger OnOpenPage()
     begin
-        Reset();
+        Rec.Reset();
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -367,65 +367,65 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
     local procedure CustomerNoFilterGOnAfterValida()
     begin
-        SetFilter("Sell-to Customer No. Filter", CustomerNoFilter_G);
+        Rec.SetFilter("Sell-to Customer No. Filter", CustomerNoFilter_G);
     end;
 
     local procedure LocationCodeFilterGOnAfterVali()
     begin
-        SetFilter("Location Code Filter", LocationCodeFilter_G);
+        Rec.SetFilter("Location Code Filter", LocationCodeFilter_G);
     end;
 
     local procedure OrderTypeFilterGOnAfterValidat()
     begin
-        SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
+        Rec.SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
     end;
 
     local procedure WhsShipmentDateFilterGOnAfterV()
     begin
-        SetFilter("Whs. Shipment Date Filter", WhsShipmentDateFilter_G);
+        Rec.SetFilter("Whs. Shipment Date Filter", WhsShipmentDateFilter_G);
     end;
 
     local procedure AgentFilterGOnAfterValidate()
     begin
-        SetFilter("Agent Filter", AgentFilter_G);
+        Rec.SetFilter("Agent Filter", AgentFilter_G);
     end;
 
     local procedure OrderSeasonFilterGOnAfterValid()
     begin
-        SetFilter("Order Season Filter", OrderSeasonFilter_G);
+        Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
     end;
 
     local procedure DocumentNoFilterGOnAfterValida()
     begin
-        SetFilter("Document No. Filter", DocumentNoFilter_G);
+        Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
     end;
 
     local procedure ItemNoFilterGOnAfterValidate()
     begin
-        SetFilter("Item No. Filter", ItemNoFilter_G);
+        Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
     end;
 
     local procedure BrandFilterGOnAfterValidate()
     begin
-        SetFilter("Brand Filter", BrandFilter_G);
+        Rec.SetFilter("Brand Filter", BrandFilter_G);
     end;
 
     local procedure LatestWhsShipmentDateFilterGOn()
     begin
-        SetFilter("LatestWhs. Shipment DateFilter", LatestWhsShipmentDateFilter_G);
+        Rec.SetFilter("LatestWhs. Shipment DateFilter", LatestWhsShipmentDateFilter_G);
     end;
 
     local procedure CancelReasonFilterGOnAfterVali()
     begin
-        SetFilter("Cancel Reason Filter", CancelReasonFilter_G);
+        Rec.SetFilter("Cancel Reason Filter", CancelReasonFilter_G);
     end;
 
     local procedure StatusFilterGOnAfterValidate()
     begin
         if Format(StatusFilter_G) <> ' ' then
-            SetFilter("Status Filter", '%1', StatusFilter_G)
+            Rec.SetFilter("Status Filter", '%1', StatusFilter_G)
         else
-            SetRange("Status Filter");
+            Rec.SetRange("Status Filter");
     end;
 }
 

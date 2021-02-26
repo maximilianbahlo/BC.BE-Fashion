@@ -21,7 +21,7 @@ page 5138682 "BET FN Colour Position Mtx Txt"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';

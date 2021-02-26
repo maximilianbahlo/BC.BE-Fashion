@@ -1,12 +1,14 @@
 /// <summary>
-/// [price-management]
-/// Modules: 
+/// 
+/// 
+/// Modules: [price-management]
 /// </summary>
 page 5232625 "BET FN Price Mgt Matrix"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
+    UsageCategory = None;
     Caption = 'Price Management Matrix';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -34,14 +36,14 @@ page 5232625 "BET FN Price Mgt Matrix"
                 Editable = Editable2_G;
                 FreezeColumn = Price;
                 ShowCaption = false;
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Editable = false;
                     StyleExpr = StyleVar_G;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
@@ -50,7 +52,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field(Price; Price)
+                field(Price; Rec.Price)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price.';
@@ -60,11 +62,11 @@ page 5232625 "BET FN Price Mgt Matrix"
                     begin
                         Clear(PriceManagementMgt_GC);
                         PriceManagementMgt_GC.UpdateSizePricesFromColourPrice(Rec);
-                        if xRec.Price <> Price then
-                            "Line Modified" := true;
+                        if xRec.Price <> Rec.Price then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -75,12 +77,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 1", false);
-                        if xRec."Field 1" <> "Field 1" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 1", false);
+                        if xRec."Field 1" <> Rec."Field 1" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -91,12 +93,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 2", false);
-                        if xRec."Field 2" <> "Field 2" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 2", false);
+                        if xRec."Field 2" <> Rec."Field 2" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -107,12 +109,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 3", false);
-                        if xRec."Field 3" <> "Field 3" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 3", false);
+                        if xRec."Field 3" <> Rec."Field 3" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -123,12 +125,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 4", false);
-                        if xRec."Field 4" <> "Field 4" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 4", false);
+                        if xRec."Field 4" <> Rec."Field 4" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -139,12 +141,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 5", false);
-                        if xRec."Field 5" <> "Field 5" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 5", false);
+                        if xRec."Field 5" <> Rec."Field 5" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -155,12 +157,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 6", false);
-                        if xRec."Field 6" <> "Field 6" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 6", false);
+                        if xRec."Field 6" <> Rec."Field 6" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -171,12 +173,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 7", false);
-                        if xRec."Field 7" <> "Field 7" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 7", false);
+                        if xRec."Field 7" <> Rec."Field 7" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -187,12 +189,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 8", false);
-                        if xRec."Field 8" <> "Field 8" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 8", false);
+                        if xRec."Field 8" <> Rec."Field 8" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -203,12 +205,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 9", false);
-                        if xRec."Field 9" <> "Field 9" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 9", false);
+                        if xRec."Field 9" <> Rec."Field 9" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -219,12 +221,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 10", false);
-                        if xRec."Field 10" <> "Field 10" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 10", false);
+                        if xRec."Field 10" <> Rec."Field 10" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -235,12 +237,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 11", false);
-                        if xRec."Field 11" <> "Field 11" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 11", false);
+                        if xRec."Field 11" <> Rec."Field 11" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -251,12 +253,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 12", false);
-                        if xRec."Field 12" <> "Field 12" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 12", false);
+                        if xRec."Field 12" <> Rec."Field 12" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -267,12 +269,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 13", false);
-                        if xRec."Field 13" <> "Field 13" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 13", false);
+                        if xRec."Field 13" <> Rec."Field 13" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -283,12 +285,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 14", false);
-                        if xRec."Field 14" <> "Field 14" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 14", false);
+                        if xRec."Field 14" <> Rec."Field 14" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -299,12 +301,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 15", false);
-                        if xRec."Field 15" <> "Field 15" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 15", false);
+                        if xRec."Field 15" <> Rec."Field 15" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -315,12 +317,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 16", false);
-                        if xRec."Field 16" <> "Field 16" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 16", false);
+                        if xRec."Field 16" <> Rec."Field 16" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -331,12 +333,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 17", false);
-                        if xRec."Field 17" <> "Field 17" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 17", false);
+                        if xRec."Field 17" <> Rec."Field 17" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -347,12 +349,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 18", false);
-                        if xRec."Field 18" <> "Field 18" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 18", false);
+                        if xRec."Field 18" <> Rec."Field 18" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -363,12 +365,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 19", false);
-                        if xRec."Field 19" <> "Field 19" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 19", false);
+                        if xRec."Field 19" <> Rec."Field 19" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -379,12 +381,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 20", false);
-                        if xRec."Field 20" <> "Field 20" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 20", false);
+                        if xRec."Field 20" <> Rec."Field 20" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 21"; "Field 21")
+                field("Field 21"; Rec."Field 21")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 21.';
@@ -395,12 +397,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 21", false);
-                        if xRec."Field 21" <> "Field 21" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 21", false);
+                        if xRec."Field 21" <> Rec."Field 21" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 22"; "Field 22")
+                field("Field 22"; Rec."Field 22")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 22.';
@@ -411,12 +413,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 22", false);
-                        if xRec."Field 22" <> "Field 22" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 22", false);
+                        if xRec."Field 22" <> Rec."Field 22" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 23"; "Field 23")
+                field("Field 23"; Rec."Field 23")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 23.';
@@ -427,12 +429,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 23", false);
-                        if xRec."Field 23" <> "Field 23" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 23", false);
+                        if xRec."Field 23" <> Rec."Field 23" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 24"; "Field 24")
+                field("Field 24"; Rec."Field 24")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 24.';
@@ -443,12 +445,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 24", false);
-                        if xRec."Field 24" <> "Field 24" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 24", false);
+                        if xRec."Field 24" <> Rec."Field 24" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 25"; "Field 25")
+                field("Field 25"; Rec."Field 25")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 25.';
@@ -459,12 +461,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 25", false);
-                        if xRec."Field 25" <> "Field 25" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 25", false);
+                        if xRec."Field 25" <> Rec."Field 25" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 26"; "Field 26")
+                field("Field 26"; Rec."Field 26")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 26.';
@@ -475,12 +477,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 26", false);
-                        if xRec."Field 26" <> "Field 26" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 26", false);
+                        if xRec."Field 26" <> Rec."Field 26" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 27"; "Field 2")
+                field("Field 27"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 27.';
@@ -491,12 +493,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 27", false);
-                        if xRec."Field 27" <> "Field 27" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 27", false);
+                        if xRec."Field 27" <> Rec."Field 27" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 28"; "Field 28")
+                field("Field 28"; Rec."Field 28")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 28.';
@@ -507,12 +509,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 28", false);
-                        if xRec."Field 28" <> "Field 28" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 28", false);
+                        if xRec."Field 28" <> Rec."Field 28" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 29"; "Field 29")
+                field("Field 29"; Rec."Field 29")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 29.';
@@ -523,12 +525,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 29", false);
-                        if xRec."Field 29" <> "Field 29" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 29", false);
+                        if xRec."Field 29" <> Rec."Field 29" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 30"; "Field 30")
+                field("Field 30"; Rec."Field 30")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 30.';
@@ -539,12 +541,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 30", false);
-                        if xRec."Field 30" <> "Field 30" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 30", false);
+                        if xRec."Field 30" <> Rec."Field 30" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 31"; "Field 31")
+                field("Field 31"; Rec."Field 31")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 31.';
@@ -555,12 +557,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 31", false);
-                        if xRec."Field 31" <> "Field 31" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 31", false);
+                        if xRec."Field 31" <> Rec."Field 31" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 32"; "Field 32")
+                field("Field 32"; Rec."Field 32")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 32.';
@@ -571,12 +573,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 32", false);
-                        if xRec."Field 32" <> "Field 32" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 32", false);
+                        if xRec."Field 32" <> Rec."Field 32" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 33"; "Field 33")
+                field("Field 33"; Rec."Field 33")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 33.';
@@ -587,12 +589,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 33", false);
-                        if xRec."Field 33" <> "Field 33" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 33", false);
+                        if xRec."Field 33" <> Rec."Field 33" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 34"; "Field 34")
+                field("Field 34"; Rec."Field 34")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 34.';
@@ -603,12 +605,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 34", false);
-                        if xRec."Field 34" <> "Field 34" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 34", false);
+                        if xRec."Field 34" <> Rec."Field 34" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 35"; "Field 35")
+                field("Field 35"; Rec."Field 35")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 35.';
@@ -619,12 +621,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 35", false);
-                        if xRec."Field 35" <> "Field 35" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 35", false);
+                        if xRec."Field 35" <> Rec."Field 35" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 36"; "Field 36")
+                field("Field 36"; Rec."Field 36")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 36.';
@@ -635,12 +637,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 36", false);
-                        if xRec."Field 36" <> "Field 36" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 36", false);
+                        if xRec."Field 36" <> Rec."Field 36" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 37"; "Field 37")
+                field("Field 37"; Rec."Field 37")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 37.';
@@ -651,12 +653,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 37", false);
-                        if xRec."Field 37" <> "Field 37" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 37", false);
+                        if xRec."Field 37" <> Rec."Field 37" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 38"; "Field 38")
+                field("Field 38"; Rec."Field 38")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 38.';
@@ -667,12 +669,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 38", false);
-                        if xRec."Field 38" <> "Field 38" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 38", false);
+                        if xRec."Field 38" <> Rec."Field 38" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 39"; "Field 39")
+                field("Field 39"; Rec."Field 39")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 39.';
@@ -683,12 +685,12 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 39", false);
-                        if xRec."Field 39" <> "Field 39" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 39", false);
+                        if xRec."Field 39" <> Rec."Field 39" then
+                            Rec."Line Modified" := true;
                     end;
                 }
-                field("Field 40"; "Field 40")
+                field("Field 40"; Rec."Field 40")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 40.';
@@ -699,9 +701,9 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue("Field 40", false);
-                        if xRec."Field 40" <> "Field 40" then
-                            "Line Modified" := true;
+                        MatrixMgt_GC.FormatValue(Rec."Field 40", false);
+                        if xRec."Field 40" <> Rec."Field 40" then
+                            Rec."Line Modified" := true;
                     end;
                 }
             }
@@ -747,7 +749,7 @@ page 5232625 "BET FN Price Mgt Matrix"
 
     trigger OnAfterGetRecord()
     begin
-        Editable2_G := ("Source Subtype" = 1) and (PriceManagement_GT.Status = PriceManagement_GT.Status::Open);
+        Editable2_G := (Rec."Source Subtype" = 1) and (PriceManagement_GT.Status = PriceManagement_GT.Status::Open);
 
         SetStyleExpr();
     end;
@@ -823,8 +825,8 @@ page 5232625 "BET FN Price Mgt Matrix"
             PriceManagement_GT.Get(PriceManagementLine_GT."Document No.");
             Clear(PriceManagementMgt_GC);
             PriceManagementMgt_GC.CalcPriceMatrix(PriceMgtLine_PT, Rec);
-            Reset();
-            FindSet();
+            Rec.Reset();
+            Rec.FindSet();
         end else
             Error(NoDetailLinesErr, PriceMgtLine_PT."Document No.", PriceMgtLine_PT."Line No.");
     end;
@@ -843,16 +845,16 @@ page 5232625 "BET FN Price Mgt Matrix"
         Clear(PriceManagementMgt_GC);
         SizesAssigned_LT.Reset();
         SizesAssigned_LT.SetCurrentKey("Size Run", Sequence, Size);
-        SizesAssigned_LT.SetRange("Size Run", "Size Run");
+        SizesAssigned_LT.SetRange("Size Run", Rec."Size Run");
         if SizesAssigned_LT.FindSet() then begin
             Clear(RecRef_LTR);
             Clear(FieldRef_L);
             Clear(Counter_L);
-            FieldNo_L := FieldNo("Field 1");
+            FieldNo_L := Rec.FieldNo("Field 1");
             Counter_L := 1;
             repeat
                 SizeCaption_G[Counter_L] := '11,' + '' + ',' + '1' + ',' + SizesAssigned_LT.Size;
-                if "Source Subtype" = 1 then   // neue Preiszeile
+                if Rec."Source Subtype" = 1 then   // neue Preiszeile
                     SetEditable(Counter_L, PriceManagementMgt_GC.CheckIfOldPriceExist(Rec, FieldNo_L));
                 Counter_L := Counter_L + 1;
                 FieldNo_L := FieldNo_L + 1;
@@ -860,7 +862,7 @@ page 5232625 "BET FN Price Mgt Matrix"
 
             // beterna CLI 19.05.20 #1405...
             // statt: for FieldNo_L := (FIELDNO("Field 1") + Counter_L) to (FIELDNO("Field 20") + 1) do begin
-            for FieldNo_L := (FIELDNO("Field 1") + Counter_L) to (FIELDNO("Field 40") + 1) do begin
+            for FieldNo_L := (Rec.FieldNo("Field 1") + Counter_L) to (Rec.FieldNo("Field 40") + 1) do begin
                 // ...beterna CLI 19.05.20
                 SizeCaption_G[Counter_L] := '11,' + '' + ',' + '1' + ',' + ' ';
                 SetEditable(Counter_L, false);
@@ -963,7 +965,7 @@ page 5232625 "BET FN Price Mgt Matrix"
     [Scope('OnPrem')]
     procedure SetStyleExpr()
     begin
-        case "Source Subtype" of
+        case Rec."Source Subtype" of
             0:  // alte Preiszeile
                 begin
                     StyleVar_G := 'Attention';

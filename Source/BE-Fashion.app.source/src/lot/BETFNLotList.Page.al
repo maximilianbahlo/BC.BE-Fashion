@@ -22,47 +22,47 @@ page 5079213 "BET FN Lot List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Lot Code"; "Lot Code")
+                field("Lot Code"; Rec."Lot Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Code.';
                 }
-                field("Lot Description"; "Lot Description")
+                field("Lot Description"; Rec."Lot Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Description.';
                 }
-                field("Size Run Group"; "Size Run Group")
+                field("Size Run Group"; Rec."Size Run Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run Group.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field("Shop Class Code"; "Shop Class Code")
+                field("Shop Class Code"; Rec."Shop Class Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shop Class Code.';
                 }
-                field("Lot Type"; "Lot Type")
+                field("Lot Type"; Rec."Lot Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot Type.';
                 }
-                field("No. of Colours"; "No. of Colours")
+                field("No. of Colours"; Rec."No. of Colours")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Colours.';
                 }
-                field("Total Quantity (Base)"; "Total Quantity (Base)")
+                field("Total Quantity (Base)"; Rec."Total Quantity (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Quantity (Base).';

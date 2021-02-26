@@ -18,53 +18,65 @@ page 5232575 "BET FN Sales Prices ListPart"
         {
             repeater(Group)
             {
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Starting Date.';
                 }
-                field("Ending Date"; "Ending Date")
+                field("Ending Date"; Rec."Ending Date")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Ending Date.';
                 }
-                field("Sales Type"; "Sales Type")
+                field("Sales Type"; Rec."Sales Type")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Sales Type.';
                 }
-                field("Sales Code"; "Sales Code")
+                field("Sales Code"; Rec."Sales Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Sales Code.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Currency Code.';
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Variant Code.';
                 }
-                field("Colour Code"; "BET FN Colour Code")
+                field("Colour Code"; Rec."BET FN Colour Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Colour Code.';
                 }
-                field("Colour Desription"; "BET FN Colour Description")
+                field("Colour Desription"; Rec."BET FN Colour Description")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Colour Description.';
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Size Run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Size.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Unit Price.';
                 }
-                field("Price Includes VAT"; "Price Includes VAT")
+                field("Price Includes VAT"; Rec."Price Includes VAT")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies whether the price includes VAT.';
                 }
             }
         }

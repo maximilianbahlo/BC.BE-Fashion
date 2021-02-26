@@ -21,14 +21,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group(Menge)
                     {
                         Caption = 'Menge';
-                        field("NAV Inventory Quantity"; "NAV Inventory Quantity")
+                        field("NAV Inventory Quantity"; Rec."NAV Inventory Quantity")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Inventory Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtQuantity_G;
                         }
-                        field("BI Inventory Quantity"; "BI Inventory Quantity")
+                        field("BI Inventory Quantity"; Rec."BI Inventory Quantity")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Inventory Quantity';
@@ -39,14 +39,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group("Wert EP")
                     {
                         Caption = 'Wert EP';
-                        field("NAV Inventory Cost Amount"; "NAV Inventory Cost Amount")
+                        field("NAV Inventory Cost Amount"; Rec."NAV Inventory Cost Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Inventory Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtCostAmount_G;
                         }
-                        field("BI Inventory Cost Amount"; "BI Inventory Cost Amount")
+                        field("BI Inventory Cost Amount"; Rec."BI Inventory Cost Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Inventory Cost Amount';
@@ -57,14 +57,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group("Wert VK")
                     {
                         Caption = 'Wert VK';
-                        field("NAV Inventory Gross Amount"; "NAV Inventory Gross Amount")
+                        field("NAV Inventory Gross Amount"; Rec."NAV Inventory Gross Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Inventory Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtGrossValue_G;
                         }
-                        field("BI Inventory Gross Amount"; "BI Inventory Gross Amount")
+                        field("BI Inventory Gross Amount"; Rec."BI Inventory Gross Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Inventory Gross Value';
@@ -75,14 +75,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group(Spanne)
                     {
                         Caption = 'Spanne';
-                        field("NAV Inventory Margin Sale"; "NAV Inventory Margin Sale")
+                        field("NAV Inventory Margin Sale"; Rec."NAV Inventory Margin Sale")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Inventory Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtMargin_G;
                         }
-                        field("BI Inventory Margin Sale"; "BI Inventory Margin Sale")
+                        field("BI Inventory Margin Sale"; Rec."BI Inventory Margin Sale")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Inventory Margin Sale';
@@ -101,14 +101,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group(Control5079237)
                     {
                         Caption = 'Menge';
-                        field("NAV Order Quantity"; "NAV Order Quantity")
+                        field("NAV Order Quantity"; Rec."NAV Order Quantity")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Order Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderQuantity_G;
                         }
-                        field("BI Order Quantity"; "BI Order Quantity")
+                        field("BI Order Quantity"; Rec."BI Order Quantity")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Order Quantity';
@@ -119,14 +119,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group(Control5079240)
                     {
                         Caption = 'Wert EP';
-                        field("NAV Order Cost Amount"; "NAV Order Cost Amount")
+                        field("NAV Order Cost Amount"; Rec."NAV Order Cost Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Order Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderCostAmount_G;
                         }
-                        field("BI Order Cost Amount"; "BI Order Cost Amount")
+                        field("BI Order Cost Amount"; Rec."BI Order Cost Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Order Cost Amount';
@@ -137,14 +137,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group(Control5079241)
                     {
                         Caption = 'Wert VK';
-                        field("NAV Order Gross Amount"; "NAV Order Gross Amount")
+                        field("NAV Order Gross Amount"; Rec."NAV Order Gross Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Order Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderGrossValue_G;
                         }
-                        field("BI Order Gross Amount"; "BI Order Gross Amount")
+                        field("BI Order Gross Amount"; Rec."BI Order Gross Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Order Gross Value';
@@ -155,14 +155,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group(Control5079242)
                     {
                         Caption = 'Spanne';
-                        field("NAV Order Margin Sale"; "NAV Order Margin Sale")
+                        field("NAV Order Margin Sale"; Rec."NAV Order Margin Sale")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Order Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderMargin_G;
                         }
-                        field("BI Order Margin Sale"; "BI Order Margin Sale")
+                        field("BI Order Margin Sale"; Rec."BI Order Margin Sale")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Order Margin Sale';
@@ -181,14 +181,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group("Summe Rabatt und Abschriften")
                     {
                         Caption = 'Summe Rabatt und Abschriften';
-                        field("NAV Disc Amt Gross Incl Deduce"; "NAV Disc Amt Gross Incl Deduce")
+                        field("NAV Disc Amt Gross Incl Deduce"; Rec."NAV Disc Amt Gross Incl Deduce")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Disc Amt Gross Incl Deduce';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossInclDeduce_G;
                         }
-                        field("BI Disc Amt Gross Incl Deduce"; "BI Disc Amt Gross Incl Deduce")
+                        field("BI Disc Amt Gross Incl Deduce"; Rec."BI Disc Amt Gross Incl Deduce")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Disc Amt Gross Incl Deduce';
@@ -199,14 +199,14 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group("Abschriften % zu Verkauf Wert VK")
                     {
                         Caption = 'Abschriften % zu Verkauf Wert VK';
-                        field("NAV Deducer Amt Expected Rate"; "NAV Deducer Amt Expected Rate")
+                        field("NAV Deducer Amt Expected Rate"; Rec."NAV Deducer Amt Expected Rate")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Deducer Amt Expected Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDeducerAmtExpectedRate_G;
                         }
-                        field("BI Deducer Amt Expected Rate"; "BI Deducer Amt Expected Rate")
+                        field("BI Deducer Amt Expected Rate"; Rec."BI Deducer Amt Expected Rate")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Deducer Amt Expected Rate';
@@ -217,17 +217,19 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group("Rabatt % zu Verkauf Wert VK")
                     {
                         Caption = 'Rabatt % zu Verkauf Wert VK';
-                        field("NAV Disc Amt Gross Rate"; "NAV Disc Amt Gross Rate")
+                        field("NAV Disc Amt Gross Rate"; Rec."NAV Disc Amt Gross Rate")
                         {
                             ApplicationArea = All;
-                            Caption = 'NAV Disc Amt Gross Rate';
+                            Caption = 'NAV Discount Amount Gross Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossRate_G;
+                            ToolTip = 'Specifies the NAV Discount Amount Gross Rate.';
                         }
-                        field("BI Disc Amt Gross Rate"; "BI Disc Amt Gross Rate")
+                        field("BI Disc Amt Gross Rate"; Rec."BI Disc Amt Gross Rate")
                         {
                             ApplicationArea = All;
-                            Caption = 'BI Disc Amt Gross Rate';
+                            Caption = 'BI Discount Amount Gross Rate';
+                            ToolTip = 'Specifies the BI Discount Amount Gross Rate.';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossRate_G;
                         }
@@ -235,17 +237,19 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group(Rohertrag)
                     {
                         Caption = 'Rohertrag';
-                        field("NAV Sale Gross Profit"; "NAV Sale Gross Profit")
+                        field("NAV Sale Gross Profit"; Rec."NAV Sale Gross Profit")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Gross Profit';
+                            ToolTip = 'Specifies the NAV Gross Profit.';
                             Style = Unfavorable;
                             StyleExpr = ErrorGrossProfit_G;
                         }
-                        field("BI Sale Gross Profit"; "BI Sale Gross Profit")
+                        field("BI Sale Gross Profit"; Rec."BI Sale Gross Profit")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Gross Profit';
+                            ToolTip = 'Specifies the BI Gross Profit.';
                             Style = Unfavorable;
                             StyleExpr = ErrorGrossProfit_G;
                         }
@@ -253,29 +257,33 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     group(AVQ)
                     {
                         Caption = 'AVQ';
-                        field("NAV Sale Rate Cost Amount"; "NAV Sale Rate Cost Amount")
+                        field("NAV Sale Rate Cost Amount"; Rec."NAV Sale Rate Cost Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV Gross Profit Rate';
+                            ToolTip = 'Specifies the NAV Gross Profit Rate.';
                         }
-                        field("BI Sale Rate Cost Amount"; "BI Sale Rate Cost Amount")
+                        field("BI Sale Rate Cost Amount"; Rec."BI Sale Rate Cost Amount")
                         {
                             ApplicationArea = All;
                             Caption = 'BI Gross Profit Rate';
+                            ToolTip = 'Specifies the BI Gross Profit Rate.';
                         }
                     }
                     group(LUG)
                     {
                         Caption = 'LUG';
-                        field("NAV LUG"; "NAV LUG")
+                        field("NAV LUG"; Rec."NAV LUG")
                         {
                             ApplicationArea = All;
                             Caption = 'NAV LUG';
+                            ToolTip = 'Specifies the NAV LUG.';
                         }
-                        field("BI LUG"; "BI LUG")
+                        field("BI LUG"; Rec."BI LUG")
                         {
                             ApplicationArea = All;
                             Caption = 'BI LUG';
+                            ToolTip = 'Specifies the BI LUG.';
                         }
                     }
                 }
@@ -308,18 +316,18 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
 
     local procedure SetStyle()
     begin
-        ErrorInvtQuantity_G := Round("NAV Inventory Quantity") <> Round("BI Inventory Quantity");
-        ErrorInvtCostAmount_G := Round("NAV Inventory Cost Amount") <> Round("BI Inventory Cost Amount");
-        ErrorInvtGrossValue_G := Round("NAV Inventory Gross Amount") <> Round("BI Inventory Gross Amount");
-        ErrorInvtMargin_G := Round("NAV Inventory Margin Sale") <> Round("BI Inventory Margin Sale");
-        ErrorOrderQuantity_G := Round("NAV Order Quantity") <> Round("BI Order Quantity");
-        ErrorOrderCostAmount_G := Round("NAV Order Cost Amount") <> Round("BI Order Cost Amount");
-        ErrorOrderGrossValue_G := Round("NAV Order Gross Amount") <> Round("BI Order Gross Amount");
-        ErrorOrderMargin_G := Round("NAV Order Margin Sale") <> Round("BI Order Margin Sale");
-        ErrorDiscAmtGrossInclDeduce_G := Round("NAV Disc Amt Gross Incl Deduce") <> Round("BI Disc Amt Gross Incl Deduce");
-        ErrorDeducerAmtExpectedRate_G := Round("NAV Deducer Amt Expected Rate") <> Round("BI Deducer Amt Expected Rate");
-        ErrorDiscAmtGrossRate_G := Round("NAV Disc Amt Gross Rate") <> Round("BI Disc Amt Gross Rate");
-        ErrorGrossProfit_G := Round("NAV Sale Gross Profit") <> Round("BI Sale Gross Profit");
+        ErrorInvtQuantity_G := Round(Rec."NAV Inventory Quantity") <> Round(Rec."BI Inventory Quantity");
+        ErrorInvtCostAmount_G := Round(Rec."NAV Inventory Cost Amount") <> Round(Rec."BI Inventory Cost Amount");
+        ErrorInvtGrossValue_G := Round(Rec."NAV Inventory Gross Amount") <> Round(Rec."BI Inventory Gross Amount");
+        ErrorInvtMargin_G := Round(Rec."NAV Inventory Margin Sale") <> Round(Rec."BI Inventory Margin Sale");
+        ErrorOrderQuantity_G := Round(Rec."NAV Order Quantity") <> Round(Rec."BI Order Quantity");
+        ErrorOrderCostAmount_G := Round(Rec."NAV Order Cost Amount") <> Round(Rec."BI Order Cost Amount");
+        ErrorOrderGrossValue_G := Round(Rec."NAV Order Gross Amount") <> Round(Rec."BI Order Gross Amount");
+        ErrorOrderMargin_G := Round(Rec."NAV Order Margin Sale") <> Round(Rec."BI Order Margin Sale");
+        ErrorDiscAmtGrossInclDeduce_G := Round(Rec."NAV Disc Amt Gross Incl Deduce") <> Round(Rec."BI Disc Amt Gross Incl Deduce");
+        ErrorDeducerAmtExpectedRate_G := Round(Rec."NAV Deducer Amt Expected Rate") <> Round(Rec."BI Deducer Amt Expected Rate");
+        ErrorDiscAmtGrossRate_G := Round(Rec."NAV Disc Amt Gross Rate") <> Round(Rec."BI Disc Amt Gross Rate");
+        ErrorGrossProfit_G := Round(Rec."NAV Sale Gross Profit") <> Round(Rec."BI Sale Gross Profit");
     end;
 }
 

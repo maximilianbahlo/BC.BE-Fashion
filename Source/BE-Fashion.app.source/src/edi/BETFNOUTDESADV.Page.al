@@ -21,82 +21,82 @@ page 5079496 "BET FN OUT DESADV"
             group(General)
             {
                 Caption = 'General';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Creation Date"; "Creation Date")
+                field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
                 }
-                field("Creation Time"; "Creation Time")
+                field("Creation Time"; Rec."Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Time.';
                 }
-                field("File created"; "File created")
+                field("File created"; Rec."File created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File created.';
                 }
-                field("File Creation Date"; "File Creation Date")
+                field("File Creation Date"; Rec."File Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Creation Date.';
                 }
-                field("File Creation Time"; "File Creation Time")
+                field("File Creation Time"; Rec."File Creation Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Creation Time.';
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
                 }
-                field("Source Subtype"; "Source Subtype")
+                field("Source Subtype"; Rec."Source Subtype")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Subtype.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Record Key"; "Record Key")
+                field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Record Key.';
                 }
-                field("Message Name"; "Message Name")
+                field("Message Name"; Rec."Message Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Name.';
                 }
-                field("ID Receiver"; "ID Receiver")
+                field("ID Receiver"; Rec."ID Receiver")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Receiver ID.';
                 }
-                field("ID Sender"; "ID Sender")
+                field("ID Sender"; Rec."ID Sender")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sender ID.';
@@ -145,7 +145,7 @@ page 5079496 "BET FN OUT DESADV"
                         OUTDESADVMgt_LC: Codeunit "BET FN OUT DESADV Mgt";
                         ExportOutDesadvToFileQst: Label 'Should OUT DESADV %1 be exported to file?', Comment = '%1';
                     begin
-                        if Confirm(ExportOutDesadvToFileQst, false, "No.") then begin
+                        if Confirm(ExportOutDesadvToFileQst, false, Rec."No.") then begin
                             OUTDESADVMgt_LC.AddDESADVToGlobalTempRec(Rec);
                             OUTDESADVMgt_LC.ExportGlobalTempRecToFile(true);
                         end;

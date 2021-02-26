@@ -18,12 +18,12 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     Tooltip = 'Specifies the value of the Colour Code field.';
                     ApplicationArea = All;
                 }
-                field(ColourValue; Picture)
+                field(ColourValue; Rec.Picture)
                 {
                     Tooltip = 'Specifies the value of the ColourValue field.';
                     ApplicationArea = All;
@@ -31,12 +31,12 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     Tooltip = 'Specifies the value of the Colour Description field.';
                     ApplicationArea = All;
                 }
-                field("Item Description"; "Item Description")
+                field("Item Description"; Rec."Item Description")
                 {
                     Tooltip = 'Specifies the value of the Item Description field.';
                     ApplicationArea = All;
@@ -66,7 +66,7 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                     begin
                         if BomNo_G = '' then
                             exit;
-                        ProdBOMMatrixConsumption_LP.SetHeaderInfos(BomNo_G, "Item No.", "Colour Code");
+                        ProdBOMMatrixConsumption_LP.SetHeaderInfos(BomNo_G, Rec."Item No.", Rec."Colour Code");
                         ProdBOMMatrixConsumption_LP.RunModal();
                     end;
                 }
@@ -88,7 +88,7 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                     begin
                         if not Confirm(CopyConsumptionToOtherColourQst) then
                             exit;
-                        ProdBOMMgt_LC.CopyConsumptionToOtherColour(BomNo_G, "Item No.", "Colour Code", false);
+                        ProdBOMMgt_LC.CopyConsumptionToOtherColour(BomNo_G, Rec."Item No.", Rec."Colour Code", false);
                     end;
                 }
                 action("Copy quantities to &all colours")
@@ -106,7 +106,7 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                         if not Confirm(CopyConsumptionToAllOtherColoursQst) then
                             exit;
 
-                        ProdBOMMgt_LC.CopyConsumptionToOtherColour(BomNo_G, "Item No.", "Colour Code", true);
+                        ProdBOMMgt_LC.CopyConsumptionToOtherColour(BomNo_G, Rec."Item No.", Rec."Colour Code", true);
                     end;
                 }
             }
@@ -123,7 +123,7 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
 
     local procedure I39OnFormat()
     begin
-        if "RGB Value" <> 0 then;
+        if Rec."RGB Value" <> 0 then;
     end;
 
     [Scope('OnPrem')]

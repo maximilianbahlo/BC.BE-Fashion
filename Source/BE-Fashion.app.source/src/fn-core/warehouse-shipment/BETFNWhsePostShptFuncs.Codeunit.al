@@ -1,22 +1,20 @@
 /// <summary>
-/// [cronus-object-functions]
+/// [warehouse-shipment]
 /// Modules: 
 /// </summary>
 codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 {
-    // beterna SKe 10.05.2019 - erstellt.
-
 
     trigger OnRun()
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBeforePosting(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         WhseShptHeader_LT: Record "Warehouse Shipment Header";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
         WhseShipmentMustBeReleasedBeforePrintingErr: Label 'Warehouse Shipment ''%1'' must be released before posting.', Comment = '%1';
     begin
         // beterna SKe 10.05.2019
@@ -28,25 +26,27 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         if FashionSetup_LT."Check Whse. Ship Ship. Agent" then
             WhseShptHeader_LT.TestField("Shipping Agent Code");
 
-        // WA-Sperre für Debitor prüfen
+        // [customer-block] WA-Sperre für Debitor prüfen
         CustomerBlockReasonMgt_LC.CheckCustomerBlockedOnBeforePostWhseShpt(WhseShptHeader_LT);
 
-        // Restmenge vs. Paketmenge prüfen
+        // [package] Restmenge vs. Paketmenge prüfen
         CheckQty_FN(WhseShptHeader_LT);
 
-        // Prüfen, ob Etikettendruckauftrag erstellt wurde
-        CheckPrintJobWhsShipment(WhseShptHeader_LT);
+        // [label-print-job] Prüfen, ob Etikettendruckauftrag erstellt wurde
+        BETFNLabelPrintJobMgt.CheckPrintJobWhsShipment(WhseShptHeader_LT);
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Prüfen, ob Menge im Paket kleiner als Restmenge ist.
+    /// [package]
+    /// </summary>
+    /// <param name="WhsShipHeader_PT"></param>
     procedure CheckQty_FN(WhsShipHeader_PT: Record "Warehouse Shipment Header")
     var
         PackageLine_LT: Record "BET FN Package Line";
         QuantityWhseShipmentQst: Label 'Attention: Quantity in Warehouse Shipment %1, Quantity in Package %2. Post anyway?', Comment = '%1 %2';
         CancelledByUserErr: Label 'Cancelled by User.';
     begin
-        // beterna SKe 10.05.2019 aus CU 5763
-        // Prüfen, ob Menge im Paket kleiner als Restmenge ist
         WhsShipHeader_PT.CalcFields("BET FN Total Quantity Outstd");
         PackageLine_LT.Reset();
         PackageLine_LT.SetCurrentKey("Shipment No.");
@@ -61,7 +61,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
                 Error(CancelledByUserErr);
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// aus CU 5763.
+    /// </summary>
+    /// <param name="WhseShpmtLine_PT"></param>
     procedure PreparePosting_FN(var WhseShpmtLine_PT: Record "Warehouse Shipment Line")
     var
         WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
@@ -70,7 +73,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
         PostWhseFromPackage_L: Boolean;
     begin
-        // beterna SKe 10.05.2019 aus CU 5763
         // - "Zu liefern" mit 0 o. Paketmenge initialisieren
         // - Frachtkosten berechnen
         WhseShpmtHeader_LT.Get(WhseShpmtLine_PT."No.");
@@ -105,16 +107,18 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             until WhsShipLine_LT.Next() = 0;
         end;
 
-        // Frachkosten berechnen
+        // [freight-costs] Frachkosten berechnen
         Clear(WhseFreightCostMgt_LC);
         WhseFreightCostMgt_LC.CalculateFreightFromWhseDocument(Database::"Warehouse Shipment Header", WhseShpmtHeader_LT."No."); // BEDAV SF 01.03.16
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
+    /// </summary>
+    /// <param name="PostedWhseShipmentHeader_PT"></param>
+    /// <param name="WhseShptHeader_PT"></param>
     procedure FillFNFieldsInCreatePostedShptHeader(var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; WhseShptHeader_PT: Record "Warehouse Shipment Header")
     begin
-        // beterna SKe 10.05.2019
-        // FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
         PostedWhseShipmentHeader_PT."BET FN Allocation Document No" := WhseShptHeader_PT."BET FN Allocation Document No";
         PostedWhseShipmentHeader_PT."BET FN Source Type" := WhseShptHeader_PT."BET FN Source Type";
         PostedWhseShipmentHeader_PT."BET FN Source Subtype" := WhseShptHeader_PT."BET FN Source Subtype";
@@ -143,7 +147,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         // ...BEDAV LT 30.10.14
 
         // BEDAV SF 15.03.16...
-        // FN Prepayment
+        // [prepayment]
         PostedWhseShipmentHeader_PT."BET FN Prepayment Necessary" := WhseShptHeader_PT."BET FN Prepayment Necessary";
         PostedWhseShipmentHeader_PT."BET FN Prepayment Invoice Pstd" := WhseShptHeader_PT."BET FN Prepayment Invoice Pstd";
         PostedWhseShipmentHeader_PT."BET FN Prepayment Cr Memo Pstd" := WhseShptHeader_PT."BET FN Prepayment Cr Memo Pstd";
@@ -152,7 +156,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN Advance Prepayments At" := WhseShptHeader_PT."BET FN Advance Prepayments At";
         // ...BEDAV SF 15.03.16
 
-        // FN SAL
+        // [shipping-label]
         PostedWhseShipmentHeader_PT."BET FN Last Tracking ID" := WhseShptHeader_PT."BET FN Last Tracking ID";
 
         // [pmde]
@@ -168,11 +172,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     begin
         // beterna SKe 10.05.2019
         // FN-Funktionalität nach WA-Buchung
-
-        //  IF CreateInvoice_G then begin
-        //    PostedWhseShpmtHeader_LT.Get(WhseShptHeader."Shipping No.");
-        //    CreateInvoiceFromPstdWhseSh_FN(PostedWhseShpmtHeader_LT);
-        //  END
 
         // [intercompany]
         if WarehouseShipmentHeader_PT."BET FN Source Type" = Database::"Sales Line" then  // BEDAV CLI 05.10.15 Ticket #544
@@ -192,13 +191,15 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         CheckDESADV_FN(PostedWhseShpmtHeader_LT);
     end;
 
+    /// <summary>
+    /// Pakete archivieren
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT"></param>
     local procedure ArchivePackages(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         PackageHeader_LT: Record "BET FN Package Header";
         PackageHeaderArchiv_LT: Record "BET FN Package Header Archive";
     begin
-        // beterna SKe 10.05.2019
-        // Pakete archivieren
         PackageHeader_LT.Reset();
         PackageHeader_LT.SetCurrentKey("Shipment No.");
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
@@ -210,13 +211,15 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             until PackageHeader_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// OUT DESADV, OUT PRICAT Export
+    /// </summary>
+    /// <param name="PostedWhseShpmtHeader_PT"></param>
     local procedure CheckDESADV_FN(PostedWhseShpmtHeader_PT: Record "Posted Whse. Shipment Header")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     begin
-        // Fashion BEDAV BL 11.04.2016
-        // OUT DESADV, OUT PRICAT Export
         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, PostedWhseShpmtHeader_PT."No.",
                                                     EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",
                                                     EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 3); //3: Whse. Shipment Post
@@ -226,21 +229,94 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
                                                     EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 3); //3: Whse. Shipment Post
     end;
 
-    local procedure CheckPrintJobWhsShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
-    var
-        Location_LT: Record Location;
-        LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
-        DocNotFoundQst: Label 'No label print job found for warehouse shipment %1. Should the warehouse shipment be posted?', Comment = '%1';
-        DocNotFoundErr: Label 'No label print job found for warehouse shipment %1.', Comment = '%1';
+    procedure FillFNFieldsInPostedWhseShptLine(var PostedWhseShptLine_PT: Record "Posted Whse. Shipment Line"; WhseShptLine_PT: Record "Warehouse Shipment Line")
     begin
-        Location_LT.Reset();
-        Location_LT.Get(WarehouseShipmentHeader_PT."Location Code");
-        if not Location_LT."BET FN Chk PJ Exist Whse Shpt" then
-            exit;
+        // beterna SKe 12.05.2020
+        PostedWhseShptLine_PT."BET FN Unit Price" := WhseShptLine_PT."BET FN Unit Price";
+        PostedWhseShptLine_PT."BET FN Line Discount Pctg" := WhseShptLine_PT."BET FN Line Discount Pctg";
+        PostedWhseShptLine_PT."BET FN Amount" := WhseShptLine_PT."BET FN Amount Quantity To Ship";
+        PostedWhseShptLine_PT."BET FN Amount LCY" := WhseShptLine_PT."BET FN Amount LCY Qty To Shp";
+    end;
 
-        if not LabelPrintJobMgt_LC.CheckIfPrintJobExists(Database::"Warehouse Shipment Header", 0, WarehouseShipmentHeader_PT."No.") then
-            if not Confirm(DocNotFoundQst, false, WarehouseShipmentHeader_PT."No.") then
-                Error(DocNotFoundErr, WarehouseShipmentHeader_PT."No.");
+    /// <summary>
+    /// Delete warehouse shipment lines (optional keine WA Teillieferung).
+    /// </summary>
+    /// <param name="WhseShptHeaderParam_PT"></param>
+    procedure DeleteWhseShptLines(var WhseShptHeaderParam_PT: Record "Warehouse Shipment Header")
+    var
+        WhsShpLineDelete_LT: Record "Warehouse Shipment Line";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+    begin
+        FashionSetup_LT.Get();
+        WhsShpLineDelete_LT.Reset();
+        WhsShpLineDelete_LT.SetRange("No.", WhseShptHeaderParam_PT."No.");
+        WhsShpLineDelete_LT.SetRange("Source No.", '');
+        if not WhsShpLineDelete_LT.IsEmpty() then
+            WhsShpLineDelete_LT.DeleteAll();
+        if FashionSetup_LT."Complete Whse. Shipment" then begin
+            WhsShpLineDelete_LT.SetRange("Source No.");
+            WhsShpLineDelete_LT.SetRange("Qty. to Ship", 0);
+            if not WhsShpLineDelete_LT.IsEmpty() then
+                WhsShpLineDelete_LT.DeleteAll();
+        end;
+    end;
+
+    /// <summary>
+    /// // Set DeleteWhseShptLine
+    /// </summary>
+    /// <param name="WhseShptLine_PT"></param>
+    /// <param name="DeleteWhseShptLine_P"></param>
+    procedure SetDeleteWhseShptLine(WhseShptLine_PT: Record "Warehouse Shipment Line"; var DeleteWhseShptLine_P: Boolean)
+    var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+    begin
+        FashionSetup_LT.Get();
+        DeleteWhseShptLine_P := (WhseShptLine_PT."Qty. Outstanding" = WhseShptLine_PT."Qty. to Ship") or (FashionSetup_LT."Complete Whse. Shipment");
+    end;
+
+    procedure FillWhseShpmtLineFields(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
+    var
+        SalesLine_LT: Record "Sales Line";
+        WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
+    begin
+        // beterna SKe 11.05.2020
+        if (WarehouseShipmentLine_PT."Destination Type" = WarehouseShipmentLine_PT."Destination Type"::Customer) then begin
+            SalesLine_LT.Get(WarehouseShipmentLine_PT."Source Subtype", WarehouseShipmentLine_PT."Source No.", WarehouseShipmentLine_PT."Source Line No.");
+            WhseShptLineFunctions_LC.FillWhseShpmtLineFields_FN(WarehouseShipmentLine_PT, SalesLine_LT);
+        end;
+    end;
+
+    /// <summary>
+    /// Option wird durch FN nicht unterstützt.
+    /// </summary>
+    procedure BETFNShowErrorForWhseSetup()
+    var
+        WarehouseSetup_LT: Record "Warehouse Setup";
+        OptionNotSupportedErr: Label 'Option ''%1'' for ''%2'' in ''%3'' is not supported. Please change the setup to .%4''.', Comment = '%1 %2 %3 %4';
+    begin
+        Error(OptionNotSupportedErr, Format(WarehouseSetup_LT."Shipment Posting Policy"::"Posting errors are not processed"),
+                        WarehouseSetup_LT.FieldCaption("Shipment Posting Policy"),
+                        WarehouseSetup_LT.TableCaption(),
+                        Format(WarehouseSetup_LT."Shipment Posting Policy"::"Stop and show the first posting error"));
+    end;
+
+    /// <summary>
+    /// Fill FN fields on warehouse journal line.
+    /// </summary>
+    /// <param name="WhseJnlLine"></param>
+    /// <param name="PostedWhseShptLine"></param>
+    procedure FillFNFieldsOnWarehouseJournalLine(var WhseJnlLine: Record "Warehouse Journal Line"; PostedWhseShptLine: Record "Posted Whse. Shipment Line")
+    var
+        Item_LT: Record Item;
+    begin
+        WhseJnlLine."BET FN EAN" := PostedWhseShptLine."BET FN EAN Code";
+        WhseJnlLine."BET FN Size Run" := PostedWhseShptLine."BET FN Size Run";
+        WhseJnlLine."BET FN Size" := PostedWhseShptLine."BET FN Size";
+        WhseJnlLine."BET FN Colour" := PostedWhseShptLine."BET FN Colour";
+        WhseJnlLine."BET FN Item Category Code" := PostedWhseShptLine."BET FN Item Category Code";
+        Item_LT.Get(PostedWhseShptLine."Item No.");
+        WhseJnlLine."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
+        WhseJnlLine."BET FN Item No 2" := Item_LT."No. 2";
     end;
 }
 

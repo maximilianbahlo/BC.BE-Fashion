@@ -16,17 +16,17 @@ page 5407754 "BET FN EDI Error Codes"
         {
             repeater(Group)
             {
-                field("Error Code"; "Error Code")
+                field("Error Code"; Rec."Error Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Code.';
                 }
-                field("Message Type"; "Message Type")
+                field("Message Type"; Rec."Message Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Message Type.';
                 }
-                field("Error Description"; "Error Description")
+                field("Error Description"; Rec."Error Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Description.';
@@ -76,7 +76,7 @@ page 5407754 "BET FN EDI Error Codes"
 
                 trigger OnAction()
                 begin
-                    CreateEdiErrorCodes();
+                    Rec.CreateEdiErrorCodes();
                 end;
             }
         }

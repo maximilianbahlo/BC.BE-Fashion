@@ -19,38 +19,38 @@ page 5079443 "BET FN EDI Item Category Conv"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Vendor No. internal"; "Vendor No. internal")
+                field("Vendor No. internal"; Rec."Vendor No. internal")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the internal Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Vendor Item Category Code"; "Vendor Item Category Code")
+                field("Vendor Item Category Code"; Rec."Vendor Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item Category Code.';
                 }
-                field("BTE Item Category Code"; "BTE Item Category Code")
+                field("BTE Item Category Code"; Rec."BTE Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the BTE Item Category Code.';
                 }
-                field("MODA Item Category Code"; "MODA Item Category Code")
+                field("MODA Item Category Code"; Rec."MODA Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the MODA Item Category Code.';
                 }
-                field("BTE Item Category Text"; "BTE Item Category Text")
+                field("BTE Item Category Text"; Rec."BTE Item Category Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the BTE Item Category Text.';
                     Editable = false;
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';

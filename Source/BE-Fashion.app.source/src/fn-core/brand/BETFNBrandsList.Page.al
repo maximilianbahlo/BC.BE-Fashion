@@ -21,23 +21,23 @@ page 5079226 "BET FN Brands List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Code.';
                 }
-                field(Picture2; Picture2)
+                field(Picture2; Rec.Picture2)
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the Picture.';
                 }
-                field("Own Brand"; "Own Brand")
+                field("Own Brand"; Rec."Own Brand")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies if the brand is a home brand.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Description.';

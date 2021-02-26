@@ -19,40 +19,40 @@ page 5079248 "BET FN Gratification Lns Subp"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Visible = false;
                 }
-                field("Contact No."; "Contact No.")
+                field("Contact No."; Rec."Contact No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact No.';
                 }
-                field(Name; Name)
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Name.';
                 }
-                field(City; City)
+                field(City; Rec.City)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the City.';
                     Visible = false;
                 }
-                field("No. of Detail Lines"; "No. of Detail Lines")
+                field("No. of Detail Lines"; Rec."No. of Detail Lines")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Detail Lines.';
                     BlankZero = true;
                 }
-                field("Sales (LCY)"; "Sales (LCY)")
+                field("Sales (LCY)"; Rec."Sales (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales (LCY).';
                 }
-                field("Gratification %"; "Gratification %")
+                field("Gratification %"; Rec."Gratification %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gratification %.';
@@ -63,7 +63,7 @@ page 5079248 "BET FN Gratification Lns Subp"
                         CurrPage.Update();
                     end;
                 }
-                field("Gratification Amount (LCY)"; "Gratification Amount (LCY)")
+                field("Gratification Amount (LCY)"; Rec."Gratification Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gratification Amount (LCY).';
@@ -74,23 +74,23 @@ page 5079248 "BET FN Gratification Lns Subp"
                         CurrPage.Update();
                     end;
                 }
-                field("Calculated Gratification %"; "Calculated Gratification %")
+                field("Calculated Gratification %"; Rec."Calculated Gratification %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculated Gratification %.';
                 }
-                field("Calculated Grat. Amount (LCY)"; "Calculated Grat. Amount (LCY)")
+                field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
                 }
-                field("Given Gratification (Expected)"; "Given Gratification (Expected)")
+                field("Given Gratification (Expected)"; Rec."Given Gratification (Expected)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Given Gratification (Expected).';
                     Editable = false;
                 }
-                field("Given Gratification (Actual)"; "Given Gratification (Actual)")
+                field("Given Gratification (Actual)"; Rec."Given Gratification (Actual)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Given Gratification (Actual).';
@@ -130,7 +130,7 @@ page 5079248 "BET FN Gratification Lns Subp"
                 var
                     GratificationLine_LT: Record "BET FN Gratification Line";
                 begin
-                    TestField(Status, Status::Open);
+                    Rec.TestField(Status, Rec.Status::Open);
 
                     GratificationLine_LT.Reset();
                     CurrPage.SetSelectionFilter(GratificationLine_LT);

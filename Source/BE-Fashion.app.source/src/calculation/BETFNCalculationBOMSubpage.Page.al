@@ -18,27 +18,27 @@ page 5138678 "BET FN Calculation BOM Subpage"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("Component No."; "Component No.")
+                field("Component No."; Rec."Component No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Unit of Measure"; "Unit of Measure")
+                field("Unit of Measure"; Rec."Unit of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit of Measure.';
                 }
-                field(Currency; Currency)
+                field(Currency; Rec.Currency)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency.';
@@ -49,7 +49,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                         CurrencyOnAfterValidate();
                     end;
                 }
-                field("Currency Factor"; "Currency Factor")
+                field("Currency Factor"; Rec."Currency Factor")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Factor.';
@@ -61,7 +61,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                         CurrencyFactorOnAfterValidate();
                     end;
                 }
-                field("Using 1"; "Using 1")
+                field("Using 1"; Rec."Using 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Using 1.';
@@ -72,7 +72,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                         Using1OnAfterValidate();
                     end;
                 }
-                field("Price 1"; "Price 1")
+                field("Price 1"; Rec."Price 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price 1.';
@@ -83,7 +83,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                         Price1OnAfterValidate();
                     end;
                 }
-                field("Amount 1"; "Amount 1")
+                field("Amount 1"; Rec."Amount 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount 1.';
@@ -91,7 +91,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                     Editable = false;
                     Visible = false;
                 }
-                field("Amount (LCY) 1"; "Amount (LCY) 1")
+                field("Amount (LCY) 1"; Rec."Amount (LCY) 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount (LCY) 1.';
@@ -100,19 +100,19 @@ page 5138678 "BET FN Calculation BOM Subpage"
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Using 2"; "Using 2")
+                field("Using 2"; Rec."Using 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Using 2.';
                     BlankZero = true;
                 }
-                field("Price 2"; "Price 2")
+                field("Price 2"; Rec."Price 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price 2.';
                     BlankZero = true;
                 }
-                field("Amount 2"; "Amount 2")
+                field("Amount 2"; Rec."Amount 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount 2.';
@@ -120,7 +120,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                     Editable = false;
                     Visible = false;
                 }
-                field("Amount (LCY) 2"; "Amount (LCY) 2")
+                field("Amount (LCY) 2"; Rec."Amount (LCY) 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount (LCY) 2.';
@@ -128,19 +128,19 @@ page 5138678 "BET FN Calculation BOM Subpage"
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Using 3"; "Using 3")
+                field("Using 3"; Rec."Using 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Using 3.';
                     BlankZero = true;
                 }
-                field("Price 3"; "Price 3")
+                field("Price 3"; Rec."Price 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price 3.';
                     BlankZero = true;
                 }
-                field("Amount 3"; "Amount 3")
+                field("Amount 3"; Rec."Amount 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount 3.';
@@ -148,7 +148,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                     Editable = false;
                     Visible = false;
                 }
-                field("Amount (LCY) 3"; "Amount (LCY) 3")
+                field("Amount (LCY) 3"; Rec."Amount (LCY) 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount (LCY) 3.';

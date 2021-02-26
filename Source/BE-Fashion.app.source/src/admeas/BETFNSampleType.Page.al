@@ -2,7 +2,6 @@
 /// [admeas]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 page 5138717 "BET FN Sample Type"
 {
     ApplicationArea = All;
@@ -59,6 +58,3 @@ page 5138717 "BET FN Sample Type"
     {
     }
 }
-
-//#pragma implicitwith restore
-

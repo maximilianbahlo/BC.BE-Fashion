@@ -21,13 +21,13 @@ page 5407578 "BET FN WS Colours Assigned"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Colour Code"; "Colour Code")
+                field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
@@ -44,54 +44,54 @@ page 5407578 "BET FN WS Colours Assigned"
                         LookUpDescription();
                     end;
                 }
-                field(Picture; Picture)
+                field(Picture; Rec.Picture)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture.';
                 }
-                field("Colour Description"; "Colour Description")
+                field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Statistic Colour Code"; "Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                 }
-                field("Nos. Seasons"; "Nos. Seasons")
+                field("Nos. Seasons"; Rec."Nos. Seasons")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of seasons.';
                     Visible = false;
                 }
-                field("Last Season"; "Last Season")
+                field("Last Season"; Rec."Last Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Season.';
                     Visible = false;
                 }
-                field(NOS; NOS)
+                field(NOS; Rec.NOS)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the colour is a NOS colour.';
                 }
-                field("Restocking by"; "Restocking by")
+                field("Restocking by"; Rec."Restocking by")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the restocking option.';
                 }
-                field("NOS Starting Date"; "NOS Starting Date")
+                field("NOS Starting Date"; Rec."NOS Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the NOS Starting Date.';
                 }
-                field("NOS Ending Date"; "NOS Ending Date")
+                field("NOS Ending Date"; Rec."NOS Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the NOS Ending Date.';
                 }
-                field("RGB Value"; "RGB Value")
+                field("RGB Value"; Rec."RGB Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB Value.';
@@ -168,7 +168,7 @@ page 5407578 "BET FN WS Colours Assigned"
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
     begin
         Clear(WebshopTextMgt_LC);
-        WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(Database::"BET FN Colours Assigned", "Item No.", "Colour Code", '', '', FieldNo("Webshop Colour Description"));
+        WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(Database::"BET FN Colours Assigned", Rec."Item No.", Rec."Colour Code", '', '', Rec.FieldNo("Webshop Colour Description"));
     end;
 
     [Scope('OnPrem')]
@@ -177,7 +177,7 @@ page 5407578 "BET FN WS Colours Assigned"
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
     begin
         Clear(WebshopTextMgt_LC);
-        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Colours Assigned", "Item No.", "Colour Code", '', '', false, true, FieldNo("Webshop Colour Description"));
+        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"BET FN Colours Assigned", Rec."Item No.", Rec."Colour Code", '', '', false, true, Rec.FieldNo("Webshop Colour Description"));
         CurrPage.Update(false);
     end;
 }

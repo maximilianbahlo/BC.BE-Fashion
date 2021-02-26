@@ -18,37 +18,37 @@ page 5407669 "BET FN Sanction Template Subp"
                 IndentationColumn = "Description (Engl.)Indent";
                 IndentationControls = Description;
                 ShowCaption = false;
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field("Task No."; "Task No.")
+                field("Task No."; Rec."Task No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Task No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
                     Style = Strong;
                     StyleExpr = "Description (Engl.)Emphasize";
                 }
-                field("Base Quantity"; "Base Quantity")
+                field("Base Quantity"; Rec."Base Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Base Quantity.';
                     HideValue = "Base QuantityHideValue";
                 }
-                field("Unit Price (LCY)"; "Unit Price (LCY)")
+                field("Unit Price (LCY)"; Rec."Unit Price (LCY)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price (LCY).';
@@ -130,24 +130,24 @@ page 5407669 "BET FN Sanction Template Subp"
 
     local procedure DescriptionOnFormat()
     begin
-        DescriptionEmphasize := Type = Type::Headline;
-        DescriptionIndent := Indentation;
+        DescriptionEmphasize := Rec.Type = Rec.Type::Headline;
+        DescriptionIndent := Rec.Indentation;
     end;
 
     local procedure DescriptionEnglOnFormat()
     begin
-        "Description (Engl.)Emphasize" := Type = Type::Headline;
-        "Description (Engl.)Indent" := Indentation;
+        "Description (Engl.)Emphasize" := Rec.Type = Rec.Type::Headline;
+        "Description (Engl.)Indent" := Rec.Indentation;
     end;
 
     local procedure BaseQuantityOnFormat()
     begin
-        "Base QuantityHideValue" := Type = Type::Headline;
+        "Base QuantityHideValue" := Rec.Type = Rec.Type::Headline;
     end;
 
     local procedure UnitPriceLCYOnFormat()
     begin
-        "Unit Price (LCY)HideValue" := Type = Type::Headline;
+        "Unit Price (LCY)HideValue" := Rec.Type = Rec.Type::Headline;
     end;
 }
 

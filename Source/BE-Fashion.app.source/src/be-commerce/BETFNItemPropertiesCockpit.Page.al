@@ -25,88 +25,88 @@ page 5407598 "BET FN Item Properties Cockpit"
         {
             repeater(Group)
             {
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Item No. 2"; "Item No. 2")
+                field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     Enabled = false;
                 }
-                field("No. of Colours"; "No. of Colours")
+                field("No. of Colours"; Rec."No. of Colours")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Colours.';
                 }
-                field("No. of Variants"; "No. of Variants")
+                field("No. of Variants"; Rec."No. of Variants")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Variants.';
                 }
-                field("No. of Webshop Variants"; "No. of Webshop Variants")
+                field("No. of Webshop Variants"; Rec."No. of Webshop Variants")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Webshop Variants.';
                 }
-                field("No. of Released Item Variants"; "No. of Released Item Variants")
+                field("No. of Released Item Variants"; Rec."No. of Released Item Variants")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Released Item Variants.';
                 }
-                field("No. of Meta Titles"; "No. of Meta Titles")
+                field("No. of Meta Titles"; Rec."No. of Meta Titles")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Meta Titles.';
                 }
-                field("No. of Short Descriptions"; "No. of Short Descriptions")
+                field("No. of Short Descriptions"; Rec."No. of Short Descriptions")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Short Descriptions.';
                 }
-                field("No. of Long Descriptions"; "No. of Long Descriptions")
+                field("No. of Long Descriptions"; Rec."No. of Long Descriptions")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Long Descriptions.';
                 }
-                field("No. of Webshop Categories"; "No. of Webshop Categories")
+                field("No. of Webshop Categories"; Rec."No. of Webshop Categories")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Webshop Categories.';
                 }
-                field("No. of Free Text Attributes"; "No. of Free Text Attributes")
+                field("No. of Free Text Attributes"; Rec."No. of Free Text Attributes")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Free Text Attributes.';
                 }
-                field("No. of Dynamic Attributes"; "No. of Dynamic Attributes")
+                field("No. of Dynamic Attributes"; Rec."No. of Dynamic Attributes")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Dynamic Attributes.';
                 }
-                field("No. of Item Cross Sellings"; "No. of Item Cross Sellings")
+                field("No. of Item Cross Sellings"; Rec."No. of Item Cross Sellings")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Item Cross Sellings.';
                 }
-                field("No. of Item Prices"; "No. of Item Prices")
+                field("No. of Item Prices"; Rec."No. of Item Prices")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Item Prices.';
                 }
-                field("No. of Attachments"; "No. of Attachments")
+                field("No. of Attachments"; Rec."No. of Attachments")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Attachments.';
                 }
-                field("No. of Errors"; "No. of Errors")
+                field("No. of Errors"; Rec."No. of Errors")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Errors.';
@@ -151,7 +151,7 @@ page 5407598 "BET FN Item Properties Cockpit"
         if ItemPropertiesCheckBuffer_PTT.FindSet() then
             repeat
                 Rec := ItemPropertiesCheckBuffer_PTT;
-                Insert();
+                Rec.Insert();
             until ItemPropertiesCheckBuffer_PTT.Next() = 0;
     end;
 }

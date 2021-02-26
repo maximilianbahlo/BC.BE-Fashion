@@ -18,22 +18,22 @@ pageextension 5407705 "BET FN IC Inbox Transacs Ext" extends "IC Inbox Transacti
 
         addafter("Line Action")
         {
-            field("Has Error"; "BET FN Has Error")
+            field("Has Error"; Rec."BET FN Has Error")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the IC Inbox Transaction has an Error.';
             }
-            field("Error Date"; "BET FN Error Date")
+            field("Error Date"; Rec."BET FN Error Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Error Date.';
             }
-            field("Error Time"; "BET FN Error Time")
+            field("Error Time"; Rec."BET FN Error Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Error Time.';
             }
-            field(Park; "BET FN Park")
+            field(Park; Rec."BET FN Park")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the IC Inbox Transaction is suspended.';

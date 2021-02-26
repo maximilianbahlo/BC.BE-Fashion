@@ -541,6 +541,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -556,6 +557,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print all sizes';
+                        ToolTip = 'Specifies whether to print all sizes.';
                         Enabled = PrintMatrix_G;
 
                         trigger OnValidate()
@@ -570,6 +572,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
+                        ToolTip = 'Specifies whether to compress sizes.';
                         Enabled = PrintMatrix_G;
 
                         trigger OnValidate()
@@ -584,6 +587,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Specifies whether to print the item picture.';
                     }
                 }
             }

@@ -17,47 +17,47 @@ page 5079269 "BET FN Warehouse Add Cst"
         {
             repeater(Group)
             {
-                field("Warehouse Shipment No."; "Warehouse Shipment No.")
+                field("Warehouse Shipment No."; Rec."Warehouse Shipment No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Warehouse Shipment No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
-                field(Resource; Resource)
+                field(Resource; Rec.Resource)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Resource.';
                 }
-                field("Resource Description"; "Resource Description")
+                field("Resource Description"; Rec."Resource Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Resource Description.';
                 }
-                field("Is Freight"; "Is Freight")
+                field("Is Freight"; Rec."Is Freight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Is Freight.';
                     Editable = false;
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
                 }
-                field("Source Type"; "Source Type")
+                field("Source Type"; Rec."Source Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Type.';
@@ -86,7 +86,7 @@ page 5079269 "BET FN Warehouse Add Cst"
                     //Zum Testen!!!
                     //Fkt. wird in C5763 aufgerufen
                     Clear(WhseFreightCostMgt_LC);
-                    WhseFreightCostMgt_LC.CalculateFreightFromWhseDocument(Database::"Warehouse Shipment Header", "Warehouse Shipment No.");
+                    WhseFreightCostMgt_LC.CalculateFreightFromWhseDocument(Database::"Warehouse Shipment Header", Rec."Warehouse Shipment No.");
                 end;
             }
         }

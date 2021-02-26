@@ -18,77 +18,77 @@ page 5407608 "BET FN WS Contact"
         {
             group(Allgemein)
             {
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Has Error"; "Has Error")
+                field("Has Error"; Rec."Has Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document has an error.';
                 }
-                field("Error Text"; "Error Text")
+                field("Error Text"; Rec."Error Text")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Text.';
                 }
-                field("Contact Created"; "Contact Created")
+                field("Contact Created"; Rec."Contact Created")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact Created.';
                 }
-                field("Contact Modified"; "Contact Modified")
+                field("Contact Modified"; Rec."Contact Modified")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact Modified.';
                 }
-                field("Contact Processing Date"; "Contact Processing Date")
+                field("Contact Processing Date"; Rec."Contact Processing Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact Processing Date.';
                 }
-                field("Import Date"; "Import Date")
+                field("Import Date"; Rec."Import Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Date.';
                 }
-                field("File Name"; "File Name")
+                field("File Name"; Rec."File Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("Contact Processing Time"; "Contact Processing Time")
+                field("Contact Processing Time"; Rec."Contact Processing Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact Processing Time.';
                 }
-                field("Import Time"; "Import Time")
+                field("Import Time"; Rec."Import Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Import Time.';
                 }
-                field("Event No."; "Event No.")
+                field("Event No."; Rec."Event No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event No.';
                 }
-                field(Warning; Warning)
+                field(Warning; Rec.Warning)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Warning.';
                 }
-                field(Skip; Skip)
+                field(Skip; Rec.Skip)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if contact will be skipped.';
                 }
-                field("Error Notification sent"; "Error Notification sent")
+                field("Error Notification sent"; Rec."Error Notification sent")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if an Error Notification was sent.';
@@ -96,102 +96,102 @@ page 5407608 "BET FN WS Contact"
             }
             group("Original Daten")
             {
-                field(contactNo; contactNo)
+                field(contactNo; Rec.contactNo)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactNo.';
                 }
-                field(contactname; contactname)
+                field(contactname; Rec.contactname)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactname.';
                 }
-                field(contactName2; contactName2)
+                field(contactName2; Rec.contactName2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactName2.';
                 }
-                field(contactAddress; contactAddress)
+                field(contactAddress; Rec.contactAddress)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactAddress.';
                 }
-                field(contactAddress2; contactAddress2)
+                field(contactAddress2; Rec.contactAddress2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactAddress2.';
                 }
-                field(contactCity; contactCity)
+                field(contactCity; Rec.contactCity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactCity.';
                 }
-                field(currencyCode; currencyCode)
+                field(currencyCode; Rec.currencyCode)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the currencyCode.';
                 }
-                field(languageCode; languageCode)
+                field(languageCode; Rec.languageCode)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the languageCode.';
                 }
-                field(phoneNo; phoneNo)
+                field(phoneNo; Rec.phoneNo)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the phone no.';
                 }
-                field(iso_contactCountry; iso_contactCountry)
+                field(iso_contactCountry; Rec.iso_contactCountry)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the iso_contactCountry.';
                 }
-                field(postCode; postCode)
+                field(postCode; Rec.postCode)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the postCode.';
                 }
-                field(contactCounty; contactCounty)
+                field(contactCounty; Rec.contactCounty)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactCounty.';
                 }
-                field(contactEmail; contactEmail)
+                field(contactEmail; Rec.contactEmail)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactEmail.';
                 }
-                field(firstName; firstName)
+                field(firstName; Rec.firstName)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the firstName.';
                 }
-                field(contactSurname; contactSurname)
+                field(contactSurname; Rec.contactSurname)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactSurname.';
                 }
-                field(contactSalutation; contactSalutation)
+                field(contactSalutation; Rec.contactSalutation)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactSalutation.';
                 }
-                field(contactHouseNo; contactHouseNo)
+                field(contactHouseNo; Rec.contactHouseNo)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the contactHouseNo.';
                 }
-                field(newsletter; newsletter)
+                field(newsletter; Rec.newsletter)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the newsletter.';
                 }
-                field(companyName; companyName)
+                field(companyName; Rec.companyName)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the companyName.';
                 }
-                field(webshopChannel; webshopChannel)
+                field(webshopChannel; Rec.webshopChannel)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the webshopChannel.';
@@ -200,37 +200,37 @@ page 5407608 "BET FN WS Contact"
             group("Umgewandelte Daten")
             {
                 Editable = false;
-                field("Contact No."; "Contact No.")
+                field("Contact No."; Rec."Contact No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Contact No.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                 }
-                field("Language Code"; "Language Code")
+                field("Language Code"; Rec."Language Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Language Code.';
                 }
-                field("Country/Region Code"; "Country/Region Code")
+                field("Country/Region Code"; Rec."Country/Region Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Country/Region Code.';
                 }
-                field("Post Code"; "Post Code")
+                field("Post Code"; Rec."Post Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Post Code.';
                 }
-                field("Saluation Code"; "Saluation Code")
+                field("Saluation Code"; Rec."Saluation Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Saluation Code.';
                 }
-                field("Webshop Channel Code"; "Webshop Channel Code")
+                field("Webshop Channel Code"; Rec."Webshop Channel Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';

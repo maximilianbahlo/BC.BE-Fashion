@@ -205,8 +205,8 @@ table 5232722 "BET FN Fashion Document"
             trigger OnValidate()
             var
                 FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
-                FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                 BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+                FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                 FileuploadSupportBlobOnlyErr: Label 'The storage type of this attachment type is defined as embedded. It cannot be used because a storage pointer exists.';
                 EmbeddedFileExistsErr: Label 'The storage type of this attachment type is defined as external. It cannot be used because an embedded file exists.';
             begin

@@ -5,7 +5,7 @@
 page 5407703 "BET FN MDE Phys Inventory Bin"
 {
     Caption = 'Physical Inventory';
-    DataCaptionExpression = Text001_G;
+    DataCaptionExpression = BinLbl;
     Editable = false;
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Location';
@@ -21,59 +21,84 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             {
                 ApplicationArea = All;
             }
-            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
-            // {
+            usercontrol(Button; "BET FN Button")
+            {
+                ApplicationArea = All;
 
-            //     trigger ControlAddInReady()
-            //     begin
-            //         InitXpansionMDE();
-            //     end;
+                trigger OnReady()
+                begin
+                    InitializeButton();
+                end;
 
-            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-            //     begin
-            //         HandleXpansionMDE(nodeID, eventName, value, Rec);
-            //     end;
+                trigger OnValidate()
+                begin
+                    ValidateButton();
+                end;
+            }
+            usercontrol(ScanField; "BET FN ScanField")
+            {
+                ApplicationArea = All;
 
-            //     trigger CloseRequested()
-            //     begin
-            //     end;
-            // }
-            field("Location Code"; "Location Code")
+                trigger OnReady()
+                begin
+                    InitializeScanField();
+                end;
+
+                trigger OnValidate(Value: Text)
+                begin
+                    ValidateScanField(Value);
+                end;
+            }
+            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            {
+                ApplicationArea = All;
+
+                trigger OnReady()
+                begin
+                    InitializeToggleSwitch();
+                end;
+
+                trigger OnValidate(Value: Boolean)
+                begin
+                    ValidateToggleSwitch(Value);
+                end;
+            }
+            field("Location Code"; Rec."Location Code")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Location in the Process.';
             }
-            field("Zone Code"; "Zone Code")
+            field("Zone Code"; Rec."Zone Code")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Zone in the Location.';
             }
-            field("Bin Code"; "Bin Code")
+            field("Bin Code"; Rec."Bin Code")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Bin in the Location.';
             }
-            field("Item No."; "Item No.")
+            field("Item No."; Rec."Item No.")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Item Number.';
             }
-            field(Colour; Colour)
+            field(Colour; Rec.Colour)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Colour of the Item.';
             }
-            field("Size Run"; "Size Run")
+            field("Size Run"; Rec."Size Run")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Size Run of the Item.';
             }
-            field(Size; Size)
+            field(Size; Rec.Size)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Size from the Item.';
             }
-            field(Quantity; Quantity)
+            field(Quantity; Rec.Quantity)
             {
                 ApplicationArea = All;
                 Caption = 'Quantity';
@@ -83,20 +108,20 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
 
                 trigger OnAssistEdit()
                 begin
-                    SetScanFactor;
+                    SetScanFactor();
                 end;
 
                 trigger OnDrillDown()
                 begin
-                    SetScanFactor;
+                    SetScanFactor();
                 end;
             }
-            field("Total Quantity Expected"; "Total Quantity Expected")
+            field("Total Quantity Expected"; Rec."Total Quantity Expected")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the expected Quantity of the SKU.';
             }
-            field("Total Quantity"; "Total Quantity")
+            field("Total Quantity"; Rec."Total Quantity")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the total scanned quantity.';
@@ -172,112 +197,119 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin
-        Init();
+        Rec.Init();
         MDEPhysInventoryMgt_LC.InitMDEPhysInvt(Rec, true);
-        Insert();
+        Rec.Insert();
 
-        MDEProcess_GTT.Reset();
-        MDEProcess_GTT.DeleteAll();
+        TempMDEProcess_GTT.Reset();
+        TempMDEProcess_GTT.DeleteAll();
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     begin
-        CheckBeforeClose;
+        CheckBeforeClose();
     end;
 
     var
-        MDEProcess_GTT: Record "BET FN MDE Process" temporary;
+        TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
         ScanState_G: Option Bin,Item,Location;
-        XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox,NumPad;
-        NodeID_G: Option GuidingButtonID,ToggleSwitchID,PutBoxID;
-        Text001_G: Label 'Bin';
+        BinLbl: Label 'Bin';
         Cancel_G: Boolean;
         DeactivateScan_G: Boolean;
         ConfirmBeforeCloseQst: Label 'The Invetory was not registered.\Do you really want to close, because the Scan results will be  lost.';
         CanceldbyUserErr: Label 'Canceld by User.';
 
-    local procedure InitXpansionMDE()
+    local procedure InitializeButton()
     var
-        Text001_L: Label 'Register';
-        Text002_L: Label 'Bin';
-        Text003_L: Label 'Cancel Active/Cancel Inactive';
-        Text004_L: Label 'Location';
-        Text005_L: Label 'Choose Location';
+        RegisterLbl: Label 'Register';
+        ChooseLocationLbl: Label 'Choose Location';
     begin
         //Anzeige je Nach Status
-        // if MDEProcess_GTT."Location Code" <> '' then begin
-        //     ScanState_G := ScanState_G::Bin;
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + Text001_L + ',colour:normal');
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + Text002_L + ',scanactive:false,focus:true');
-        // end else begin
-        //     ScanState_G := ScanState_G::Location;
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + Text005_L + ',colour:normal');
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + Text004_L + ',scanactive:false,focus:true');
-        // end;
+        if TempMDEProcess_GTT."Location Code" <> '' then begin
+            ScanState_G := ScanState_G::Bin;
 
-        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitchID), '', 'value:' + Text003_L + ',active:false');
-        // Cancel_G := false;
+            CurrPage.Button.Create();
+            CurrPage.Button.Text(RegisterLbl);
+            // Format(NodeID_G::GuidingButtonID)
+        end else begin
+            ScanState_G := ScanState_G::Location;
+
+            CurrPage.Button.Create();
+            CurrPage.Button.Text(ChooseLocationLbl);
+            // Format(NodeID_G::GuidingButtonID)
+        end;
+        Cancel_G := false;
     end;
 
-    local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text; var MDEProcess_PT: Record "BET FN MDE Process")
+    local procedure ValidateButton()
     var
-        Text001_L: Label 'Node id %1 not implemented.';
-        Text002_L: Label 'No items scanned.';
+        NoItemsScannedErr: Label 'No items scanned.';
     begin
-        if EventName_P = 'init' then
-            exit;
-
-        case NodeID_P of
-            Format(NodeID_G::GuidingButtonID):
-                NodeID_G := NodeID_G::GuidingButtonID;
-            Format(NodeID_G::ToggleSwitchID):
-                NodeID_G := NodeID_G::ToggleSwitchID;
-            Format(NodeID_G::PutBoxID):
-                NodeID_G := NodeID_G::PutBoxID;
-            else
-                PlaySound(Enum::"BET FN BET FN AudioType"::Error);
-                Error(Text001_L);
+        case ScanState_G of
+            ScanState_G::Location:
+                begin
+                    SelectLocation(Rec);
+                    LocationScan(Rec, Rec."Location Code");
+                end;
+            ScanState_G::Bin:
+                Error(NoItemsScannedErr);
+            ScanState_G::Item:
+                RegisterItems(Rec);
         end;
+    end;
 
-        case NodeID_G of
-            NodeID_G::ToggleSwitchID:
-                begin
-                    case ScanState_G of
-                        ScanState_G::Location:
-                            SwitchToggle(Value_P);
-                        ScanState_G::Bin:
-                            SwitchToggle(Value_P);
-                        ScanState_G::Item:
-                            SwitchToggle(Value_P);
-                    end;
-                end;
+    local procedure InitializeScanField()
+    var
+        LocationLbl: Label 'Location';
+    begin
+        //Anzeige je Nach Status
+        if TempMDEProcess_GTT."Location Code" <> '' then begin
+            ScanState_G := ScanState_G::Bin;
 
-            NodeID_G::PutBoxID:
-                begin
-                    case ScanState_G of
-                        ScanState_G::Location:
-                            LocationScan(MDEProcess_PT, Value_P);
-                        ScanState_G::Bin:
-                            BinScan(MDEProcess_PT, Value_P);
-                        ScanState_G::Item:
-                            ItemScan(MDEProcess_PT, Value_P);
-                    end;
-                end;
+            CurrPage.ScanField.Create();
+            CurrPage.ScanField.Title(BinLbl);
+            // Format(NodeID_G::PutBoxID), '', 'keypressevent:true,scanactive:false,focus:true');
+        end else begin
+            ScanState_G := ScanState_G::Location;
 
-            NodeID_G::GuidingButtonID:
-                begin
-                    case ScanState_G of
-                        ScanState_G::Location:
-                            begin
-                                SelectLocation(MDEProcess_PT);
-                                LocationScan(MDEProcess_PT, MDEProcess_PT."Location Code");
-                            end;
-                        ScanState_G::Bin:
-                            Error(Text002_L);
-                        ScanState_G::Item:
-                            RegisterItems(MDEProcess_PT);
-                    end;
-                end;
+            CurrPage.ScanField.Create();
+            CurrPage.ScanField.Title(LocationLbl);
+            // Format(NodeID_G::PutBoxID), keypressevent:true,scanactive:false,focus:true');
+        end;
+        Cancel_G := false;
+    end;
+
+    local procedure ValidateScanField(Value: Text)
+    begin
+        case ScanState_G of
+            ScanState_G::Location:
+                LocationScan(Rec, Value);
+            ScanState_G::Bin:
+                BinScan(Rec, Value);
+            ScanState_G::Item:
+                ItemScan(Rec, Value);
+        end;
+    end;
+
+    local procedure InitializeToggleSwitch()
+    var
+        CancelActiveInactiveLbl: Label 'Cancel Active/Cancel Inactive';
+    begin
+        CurrPage.ToggleSwitch.Create();
+        CurrPage.ToggleSwitch.Text(CancelActiveInactiveLbl);
+        // Format(NodeID_G::ToggleSwitchID)
+        Cancel_G := false;
+    end;
+
+    local procedure ValidateToggleSwitch(Value: Boolean)
+    begin
+        case ScanState_G of
+            ScanState_G::Location:
+                SwitchToggle(Value);
+            ScanState_G::Bin:
+                SwitchToggle(Value);
+            ScanState_G::Item:
+                SwitchToggle(Value);
         end;
     end;
 
@@ -291,13 +323,12 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
         ErrorMessage_L: Text;
-        Text001_L: Label 'To Bin';
-        Text002_L: Label 'Item';
+        ItemLbl: Label 'Item';
     begin
         if MDEPhysInventoryMgt_LC.BinCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET FN BET FN AudioType"::Success);
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + Text002_L);
+            CurrPage.ScanField.Text('');
+            CurrPage.ScanField.Title(ItemLbl);
             ScanState_G := ScanState_G::Item;
         end else begin
             Message(ErrorMessage_L);
@@ -310,71 +341,69 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
         ErrorMessage_L: Text;
     begin
-        if MDEPhysInventoryMgt_LC.ScannedItemCodeIsValid(MDEProcess_PT, MDEProcess_GTT, Value_P, ErrorMessage_L, Cancel_G) then begin
+        if MDEPhysInventoryMgt_LC.ScannedItemCodeIsValid(MDEProcess_PT, TempMDEProcess_GTT, Value_P, ErrorMessage_L, Cancel_G) then begin
             PlaySound(Enum::"BET FN BET FN AudioType"::Success);
             UpdateTotals(MDEProcess_PT);
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET FN BET FN AudioType"::Error);
         end;
-        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
         ErrorMessage_L: Text;
-        Text002_L: Label 'Bin';
-        Text001_L: Label 'Register';
+        RegisterLbl: Label 'Register';
     begin
         if MDEPhysInventoryMgt_LC.LocationCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET FN BET FN AudioType"::Success);
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::GuidingButtonID), 'init', 'value:' + Text001_L);
+            CurrPage.Button.Text(RegisterLbl);
 
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + Text002_L);
+            CurrPage.ScanField.Text('');
+            CurrPage.ScanField.Title(BinLbl);
             ScanState_G := ScanState_G::Bin;
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET FN BET FN AudioType"::Error);
         end;
-        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        CurrPage.ScanField.Text('');
     end;
 
     local procedure ShowScanResult(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin
-        MDEPhysInventoryMgt_LC.ShowScanBuffer(MDEProcess_GTT);
+        MDEPhysInventoryMgt_LC.ShowScanBuffer(TempMDEProcess_GTT);
     end;
 
-    local procedure SwitchToggle(Value_P: Text)
+    local procedure SwitchToggle(Value_P: Boolean)
     begin
-        if Value_P = 'True' then
-            Cancel_G := true;
-        if Value_P = 'False' then
+        if Value_P then
+            Cancel_G := true
+        else
             Cancel_G := false;
     end;
 
     local procedure UpdateTotals(var MDEProcess_PT: Record "BET FN MDE Process")
     begin
-        MDEProcess_GTT.Reset();
-        MDEProcess_GTT.CalcSums(Quantity);
-        MDEProcess_PT."Total Quantity" := MDEProcess_GTT.Quantity;
+        TempMDEProcess_GTT.Reset();
+        TempMDEProcess_GTT.CalcSums(Quantity);
+        MDEProcess_PT."Total Quantity" := TempMDEProcess_GTT.Quantity;
         MDEProcess_PT.Modify();
     end;
 
     local procedure RegisterItems(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
-        Text001_L: Label 'Bin';
-        Text002_L: Label 'Physical Inventory is registered.';
+        PhysInvtRegisteredMsg: Label 'Physical Inventory is registered.';
     begin
-        if MDEPhysInventoryMgt_LC.RegisterWhsePhysInvt(MDEProcess_PT, MDEProcess_GTT) then begin
-            Message(Text002_L);
+        if MDEPhysInventoryMgt_LC.RegisterWhsePhysInvt(MDEProcess_PT, TempMDEProcess_GTT) then begin
+            Message(PhysInvtRegisteredMsg);
             ScanState_G := ScanState_G::Bin;
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + Text001_L);
-            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitchID), 'init', 'active:false');
+            CurrPage.ScanField.Title(BinLbl);
+            CurrPage.ToggleSwitch.State(false);
             Cancel_G := false;
         end;
     end;
@@ -390,7 +419,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin
-        MDEPhysInventoryMgt_LC.SetQuantity(MDEProcess_PT, MDEProcess_GTT);
+        MDEPhysInventoryMgt_LC.SetQuantity(MDEProcess_PT, TempMDEProcess_GTT);
         UpdateTotals(MDEProcess_PT);
     end;
 
@@ -399,14 +428,14 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
         DeactivateScan_G := true;
-        MDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(MDEProcess_GTT.Quantity);
+        TempMDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(TempMDEProcess_GTT.Quantity);
         DeactivateScan_G := false;
-        UpdateTotals(MDEProcess_GTT);
+        UpdateTotals(TempMDEProcess_GTT);
     end;
 
     local procedure CheckBeforeClose()
     begin
-        if MDEProcess_GTT.Count > 0 then
+        if TempMDEProcess_GTT.Count() > 0 then
             if not Confirm(ConfirmBeforeCloseQst) then
                 Error(CanceldbyUserErr);
     end;

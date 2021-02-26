@@ -67,13 +67,13 @@ table 5232712 "BET FN Shipping Agent Trkg No"
                                                                                                     "No." = FIELD("Source No."))
             ELSE
             IF ("Source Document" = CONST("Sales Return Order")) "Sales Header"."No." WHERE("Document Type" = CONST("Return Order"),
-                                                                                                                                                                                        "No." = FIELD("Source No."))
+                                                                                            "No." = FIELD("Source No."))
             ELSE
             IF ("Source Document" = CONST("Purchase Order")) "Purchase Header"."No." WHERE("Document Type" = CONST(Order),
-                                                                                                                                                                                                                                                                           "No." = FIELD("Source No."))
+                                                                                           "No." = FIELD("Source No."))
             ELSE
             IF ("Source Document" = CONST("Purchase Return Order")) "Purchase Header"."No." WHERE("Document Type" = CONST("Return Order"),
-                                                                                                                                                                                                                                                                                                                                                                     "No." = FIELD("Source No."))
+                                                                                                  "No." = FIELD("Source No."))
             ELSE
             IF ("Source Document" = CONST("Inbound Transfer")) "Transfer Header"."No." WHERE("No." = FIELD("Source No."))
             ELSE

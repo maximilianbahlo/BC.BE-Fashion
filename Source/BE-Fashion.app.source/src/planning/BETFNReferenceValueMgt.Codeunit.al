@@ -1448,12 +1448,12 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         IF Round(SumArray_G[1][2][1], 0.01) <> 0 THEN
           SumArray_G[4][3][1] := SumArray_G[4][4][1] / SumArray_G[1][2][1] * 100;
         
-        PlanView_LT.FILTERGROUP := 0;
+        PlanView_LT.FilterGroup(0);
         
         
         
         //### 3. Summenzeile für ursprüngliche Planwerte:
-        FILTERGROUP := 2;
+        FilterGroup(2);
         PlanStat_LT.Reset();
         PlanStat_LT.SetRange("Planning Document No.", GetFilter("Planning Document No."));
         
@@ -1545,7 +1545,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         
         CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[11], CubeSumArray_G[10], SumEB_EK);
         
-        FILTERGROUP := 0;
+        FilterGroup(0);
         */
 
     end;

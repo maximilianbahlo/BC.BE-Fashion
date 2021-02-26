@@ -163,23 +163,23 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 repeater(Control1117300010)
                 {
                     ShowCaption = false;
-                    field("Code"; Code)
+                    field("Code"; Rec.Code)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Code.';
                     }
-                    field(Name; Name)
+                    field(Name; Rec.Name)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Name.';
                     }
-                    field(Address; Address)
+                    field(Address; Rec.Address)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Address.';
                         Visible = false;
                     }
-                    field(City; City)
+                    field(City; Rec.City)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the City.';
@@ -539,7 +539,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         DateFilter_G := Format(FirstMonth_L) + '..' + Format(LastMonth_L);
 
         SetColumns(SetWanted_G::First);
-        SetFilter(Code, BranchFilter_G);
+        Rec.SetFilter(Code, BranchFilter_G);
 
         PeriodType_G := PeriodType_G::Day;
         SetColumns(SetWanted_G::First);
@@ -604,18 +604,18 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         CalcValuesLbl: Label 'Calc. Values: ';
         Index_L: Integer;
     begin
-        if FindSet() then begin
+        if Rec.FindSet() then begin
             Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(Count(), CalcValuesLbl);
+            DialogMgt_LC.OpenDialog(Rec.Count(), CalcValuesLbl);
             repeat
                 DialogMgt_LC.UpdateDialog(0);
                 for Index_L := 1 to CurrSetLength_G do
                     MATRIXOnAfterGetRecord(Index_L);
-            until Next() = 0;
+            until Rec.Next() = 0;
             DialogMgt_LC.CloseDialog();
         end;
 
-        if FindFirst() then;
+        if Rec.FindFirst() then;
     end;
 
     [Scope('OnPrem')]
@@ -656,13 +656,13 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         ValueEntry_LT: Record "Value Entry";
         Location_LT: Record Location;
     begin
-        Location_LT.Get(Code);
+        Location_LT.Get(Rec.Code);
 
         Location_LT.TestField("BET FN Attached To Company", CompanyName());
 
         ValueEntry_LT.Reset();
         ValueEntry_LT.SetCurrentKey("Location Code", "Item Ledger Entry Type", "Posting Date", "Item No.", "BET FN Item Category Code");
-        ValueEntry_LT.SetRange("Location Code", Code);
+        ValueEntry_LT.SetRange("Location Code", Rec.Code);
         ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);
         SetDateFilter(ColumnID, ValueEntry_LT);
         ValueEntry_LT.SetFilter("Item No.", ItemNoFilter_G);
@@ -676,7 +676,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         Location_LT: Record Location;
         StockValueEntry_LT: Record "BET FN Stock Value Entry";
     begin
-        Location_LT.Get(Code);
+        Location_LT.Get(Rec.Code);
 
         MATRIX_CellData_G[ColumnOrdinal_P] := 0;
         if not StartCalculation_G then
@@ -686,7 +686,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         ValueEntry_LT.Reset();
         ValueEntry_LT.SetCurrentKey("Location Code", "Item Ledger Entry Type", "Posting Date", "Item No.", "BET FN Item Category Code");
         ValueEntry_LT.ChangeCompany(Location_LT."BET FN Attached To Company");
-        ValueEntry_LT.SetRange("Location Code", Code);
+        ValueEntry_LT.SetRange("Location Code", Rec.Code);
         if Type_G in [0] then
             ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale)
         else
@@ -792,7 +792,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
         // VK - Lagerwert
         StockValueEntry_LT.Reset();
-        StockValueEntry_LT.SetRange("Location Code", Code);
+        StockValueEntry_LT.SetRange("Location Code", Rec.Code);
         StockValueEntry_LT.ChangeCompany(Location_LT."BET FN Attached To Company");
         StockValueEntry_LT.SetFilter("Posting Date", ValueEntry_LT.GetFilter("Posting Date"));
         if Type_G in [0] then
@@ -864,7 +864,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
     [Scope('OnPrem')]
     procedure SetBranchFilter()
     begin
-        SetFilter(Code, BranchFilter_G);
+        Rec.SetFilter(Code, BranchFilter_G);
     end;
 }
 

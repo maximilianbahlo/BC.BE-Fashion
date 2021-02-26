@@ -21,7 +21,7 @@ page 5232576 "BET FN Model Picture"
     {
         area(content)
         {
-            field(Picture; "BET FN Preview Picture")
+            field(Picture; Rec."BET FN Preview Picture")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Picture.';
@@ -44,7 +44,7 @@ page 5232576 "BET FN Model Picture"
         Clear(TempBlob_GC);
         RecRef_LTR.GetTable(Rec);
         FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR);
-        "BET FN Preview Picture".CreateOutStream(OutStream_L);
+        Rec."BET FN Preview Picture".CreateOutStream(OutStream_L);
         TempBlob_GC.CreateInStream(InStream_L);
         CopyStream(OutStream_L, InStream_L);
     end;
@@ -55,7 +55,7 @@ page 5232576 "BET FN Model Picture"
     [Scope('OnPrem')]
     procedure SetItemFilter(ItemNo_P: Code[20])
     begin
-        SetRange("No.", ItemNo_P);
+        Rec.SetRange("No.", ItemNo_P);
         CurrPage.Update(false);
     end;
 }

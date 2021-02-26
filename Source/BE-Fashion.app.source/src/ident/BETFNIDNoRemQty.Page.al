@@ -21,13 +21,13 @@ page 5079234 "BET FN ID No Rem Qty"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Lot No."; "Lot No.")
+                field("Lot No."; Rec."Lot No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident No.';
                     Caption = 'Ident No.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
@@ -38,32 +38,32 @@ page 5079234 "BET FN ID No Rem Qty"
                     Tooltip = 'Specifies the Location Name.';
                     Caption = 'Name';
                 }
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field("Cost Amount (Actual)"; "Cost Amount (Actual)")
+                field("Cost Amount (Actual)"; Rec."Cost Amount (Actual)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cost Amount (Actual).';
                 }
-                field("Remaining Quantity"; "Remaining Quantity")
+                field("Remaining Quantity"; Rec."Remaining Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Remaining Quantity.';
                 }
-                field("Gross Sales Price (LCY)"; "BET FN Gross Sales Price LCY")
+                field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gross Sales Price (LCY).';
@@ -91,7 +91,7 @@ page 5079234 "BET FN ID No Rem Qty"
 
     trigger OnAfterGetRecord()
     begin
-        if Location_GT.Get("Location Code") then
+        if Location_GT.Get(Rec."Location Code") then
             LocName_G := Location_GT.Name
         else
             LocName_G := '';

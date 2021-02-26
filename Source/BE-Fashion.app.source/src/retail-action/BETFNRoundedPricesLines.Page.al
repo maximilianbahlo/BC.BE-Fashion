@@ -17,24 +17,24 @@ page 5079236 "BET FN Rounded Prices Lines"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Rounded Price Code"; "Rounded Price Code")
+                field("Rounded Price Code"; Rec."Rounded Price Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Rounded Price Code.';
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
-                field("Price To"; "Price To")
+                field("Price To"; Rec."Price To")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price To.';
                 }
-                field("Price On Label"; "Price On Label")
+                field("Price On Label"; Rec."Price On Label")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price On Label.';

@@ -778,7 +778,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt FN";
+        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
@@ -794,7 +794,7 @@ codeunit 92020 "BET FN Transfer Customer"
 
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        WhsePostShipmentFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostShipmentFN.BETFNSetCreateInvoice(CreateInvoice_P);
         WhsePostShipmentFN.Run(WarehouseShipmentLine);
     end;
 
@@ -807,7 +807,7 @@ codeunit 92020 "BET FN Transfer Customer"
     local procedure ReceiveWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt";
     begin
         WarehouseReceiptLine.SetRange("Source No.", DocumentNo);
         if LineNo_P > 0 then

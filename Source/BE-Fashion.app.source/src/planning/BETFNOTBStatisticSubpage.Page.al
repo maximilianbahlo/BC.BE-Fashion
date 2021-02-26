@@ -19,7 +19,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field(LevelControl1; Level1)
+                field(LevelControl1; Rec.Level1)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the LevelControl1.';
@@ -31,10 +31,10 @@ page 5138635 "BET FN OTB Statistic Subpage"
                         PlanLevel_LT: Record "BET FN Planning Level";
                     begin
                         if PlanLevel_LT.Get(LevelText_G[1]) then
-                            OpenForm(PlanLevel_LT."Index Table No.", Level1);
+                            OpenForm(PlanLevel_LT."Index Table No.", Rec.Level1);
                     end;
                 }
-                field(LevelControl2; Level2)
+                field(LevelControl2; Rec.Level2)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the LevelControl2.';
@@ -46,10 +46,10 @@ page 5138635 "BET FN OTB Statistic Subpage"
                         PlanLevel_LT: Record "BET FN Planning Level";
                     begin
                         if PlanLevel_LT.Get(LevelText_G[2]) then
-                            OpenForm(PlanLevel_LT."Index Table No.", Level2);
+                            OpenForm(PlanLevel_LT."Index Table No.", Rec.Level2);
                     end;
                 }
-                field(LevelControl3; Level3)
+                field(LevelControl3; Rec.Level3)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the LevelControl3.';
@@ -61,10 +61,10 @@ page 5138635 "BET FN OTB Statistic Subpage"
                         PlanLevel_LT: Record "BET FN Planning Level";
                     begin
                         if PlanLevel_LT.Get(LevelText_G[3]) then
-                            OpenForm(PlanLevel_LT."Index Table No.", Level3);
+                            OpenForm(PlanLevel_LT."Index Table No.", Rec.Level3);
                     end;
                 }
-                field(LevelControl4; Level4)
+                field(LevelControl4; Rec.Level4)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the LevelControl4.';
@@ -76,24 +76,24 @@ page 5138635 "BET FN OTB Statistic Subpage"
                         PlanLevel_LT: Record "BET FN Planning Level";
                     begin
                         if PlanLevel_LT.Get(LevelText_G[4]) then
-                            OpenForm(PlanLevel_LT."Index Table No.", Level4);
+                            OpenForm(PlanLevel_LT."Index Table No.", Rec.Level4);
                     end;
                 }
-                field("Limit Plan Purchase"; "Limit Plan Purchase")
+                field("Limit Plan Purchase"; Rec."Limit Plan Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Plan Purchase.';
                     Caption = 'Limit Plan\Purchase';
                     DecimalPlaces = 0 : 0;
                 }
-                field("Limit Act. Purchase"; "Limit Act. Purchase")
+                field("Limit Act. Purchase"; Rec."Limit Act. Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Act. Purchase.';
                     Caption = 'Limit Actual\Purchase';
                     DecimalPlaces = 0 : 0;
                 }
-                field("This Order Purchase"; "This Order Purchase")
+                field("This Order Purchase"; Rec."This Order Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the This Order Purchase.';
@@ -102,7 +102,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     Style = Unfavorable;
                     StyleExpr = ThisOrderPurchaseAttention_G;
                 }
-                field("Limit Rest Purchase"; "Limit Rest Purchase")
+                field("Limit Rest Purchase"; Rec."Limit Rest Purchase")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Rest Purchase.';
@@ -111,7 +111,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Limit Plan Quantity"; "Limit Plan Quantity")
+                field("Limit Plan Quantity"; Rec."Limit Plan Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Plan Quantity.';
@@ -119,7 +119,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
-                field("Limit Act. Quantity"; "Limit Act. Quantity")
+                field("Limit Act. Quantity"; Rec."Limit Act. Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Act. Quantity.';
@@ -127,7 +127,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
-                field("This Order Quantity"; "This Order Quantity")
+                field("This Order Quantity"; Rec."This Order Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the This Order Quantity.';
@@ -136,7 +136,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     StyleExpr = ThisOrderQuantityAttention_G;
                     Visible = false;
                 }
-                field("Limit Rest Quantity"; "Limit Rest Quantity")
+                field("Limit Rest Quantity"; Rec."Limit Rest Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Rest Quantity.';
@@ -146,7 +146,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     StyleExpr = TRUE;
                     Visible = false;
                 }
-                field("Limit Plan Sale"; "Limit Plan Sale")
+                field("Limit Plan Sale"; Rec."Limit Plan Sale")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Plan Sale.';
@@ -154,7 +154,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
-                field("Limit Act. Sale"; "Limit Act. Sale")
+                field("Limit Act. Sale"; Rec."Limit Act. Sale")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Act. Sale.';
@@ -162,7 +162,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
-                field("This Order Sale"; "This Order Sale")
+                field("This Order Sale"; Rec."This Order Sale")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the This Order Sale.';
@@ -172,7 +172,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     StyleExpr = ThisOrderSaleAttention_G;
                     Visible = false;
                 }
-                field("Limit Rest Sale"; "Limit Rest Sale")
+                field("Limit Rest Sale"; Rec."Limit Rest Sale")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Rest Sale.';
@@ -182,7 +182,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     StyleExpr = TRUE;
                     Visible = false;
                 }
-                field("Limit Plan Calc."; "Limit Plan Calc.")
+                field("Limit Plan Calc."; Rec."Limit Plan Calc.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Plan Calc.';
@@ -190,7 +190,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
-                field("Limit Act. Calc."; "Limit Act. Calc.")
+                field("Limit Act. Calc."; Rec."Limit Act. Calc.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Act. Calc.';
@@ -198,7 +198,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
-                field("This Order Calc."; "This Order Calc.")
+                field("This Order Calc."; Rec."This Order Calc.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the This Order Calc.';
@@ -206,7 +206,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
-                field("Limit Rest Calc."; "Limit Rest Calc.")
+                field("Limit Rest Calc."; Rec."Limit Rest Calc.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Limit Rest Calc.';
@@ -361,14 +361,14 @@ page 5138635 "BET FN OTB Statistic Subpage"
     local procedure ThisOrderPurchaseOnFormat()
     begin
         ThisOrderPurchaseAttention_G := false;
-        if (PurchaseHeader_GT.Status = PurchaseHeader_GT.Status::Open) and ("Limit Rest Purchase" < 0) then
+        if (PurchaseHeader_GT.Status = PurchaseHeader_GT.Status::Open) and (Rec."Limit Rest Purchase" < 0) then
             ThisOrderPurchaseAttention_G := true;
     end;
 
     local procedure ThisOrderQuantityOnFormat()
     begin
         // todo...
-        if "Limit Rest Quantity" < "This Order Quantity" then
+        if Rec."Limit Rest Quantity" < Rec."This Order Quantity" then
             ThisOrderQuantityAttention_G := true
         else
             ThisOrderQuantityAttention_G := false;
@@ -377,7 +377,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
     local procedure ThisOrderSaleOnFormat()
     begin
         // todo...
-        if "Limit Rest Sale" < "This Order Sale" then
+        if Rec."Limit Rest Sale" < Rec."This Order Sale" then
             ThisOrderSaleAttention_G := true
         else
             ThisOrderSaleAttention_G := false;

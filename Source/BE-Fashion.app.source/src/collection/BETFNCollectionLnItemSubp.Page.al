@@ -15,30 +15,30 @@ page 5138729 "BET FN Collection Ln Item Subp"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Division; "BET FN Division")
+                field(Division; Rec."BET FN Division")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                     Visible = false;
                 }
-                field("Main Waregroup"; "BET FN Main Waregroup")
+                field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                     Visible = false;
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
-                field("Model Status"; "BET FN Model Status")
+                field("Model Status"; Rec."BET FN Model Status")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Model Status.';
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
@@ -50,29 +50,29 @@ page 5138729 "BET FN Collection Ln Item Subp"
                         Page.Run(0, Rec);
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
                 }
-                field("Target Group"; "BET FN Target Group")
+                field("Target Group"; Rec."BET FN Target Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Target Group.';
                     Editable = false;
                 }
-                field("Price Level"; "BET FN Price Level")
+                field("Price Level"; Rec."BET FN Price Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Level.';
                     Editable = false;
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Price.';
@@ -220,7 +220,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
     begin
         Item_LT.Reset();
         Item_LT.SetCurrentKey(Item_LT."BET FN Collection");
-        Item_LT.SetRange(Item_LT."BET FN Collection", "BET FN Collection");
+        Item_LT.SetRange(Item_LT."BET FN Collection", Rec."BET FN Collection");
         Item_LT := Rec;
         if Item_LT.Find() then
             Page.RunModal(Page::"BET FN Model Card", Item_LT);
@@ -228,18 +228,18 @@ page 5138729 "BET FN Collection Ln Item Subp"
 
     local procedure NoOnFormat()
     begin
-        case "BET FN Model Status" of
-            "BET FN Model Status"::Sale:
+        case Rec."BET FN Model Status" of
+            Rec."BET FN Model Status"::Sale:
                 begin
                     "No.Emphasize" := false;
                     "No.Attention" := false;
                 end;
-            "BET FN Model Status"::Preparation:
+            Rec."BET FN Model Status"::Preparation:
                 begin
                     "No.Emphasize" := true;
                     "No.Attention" := true;
                 end;
-            "BET FN Model Status"::Production:
+            Rec."BET FN Model Status"::Production:
                 "No.Emphasize" := true;
         end;
     end;

@@ -1,5 +1,6 @@
 /// <summary>
 /// Creates a field for entering 1D scan data.
+/// 
 /// Modules: [controladdin]
 /// </summary>
 controladdin "BET FN ScanField"

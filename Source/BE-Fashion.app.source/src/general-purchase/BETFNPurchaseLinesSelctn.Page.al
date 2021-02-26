@@ -1,6 +1,7 @@
 /// <summary>
-/// [general-purchase]
-/// Modules: 
+/// 
+/// 
+/// Modules: [general-purchase]
 /// </summary>
 page 5232542 "BET FN Purchase Lines Selctn"
 {
@@ -9,6 +10,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
     // beterna MTH 20.11.17 - Optimierung SetValuesFromWhseReceiptLine
     //                      - Aufruf von Bestellung zum Holen von Anfrage-Zeilen (aus Schortmann)
 
+    ApplicationArea = All;
     Caption = 'Purchase Lines Selection';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -203,36 +205,36 @@ page 5232542 "BET FN Purchase Lines Selctn"
             {
                 Editable = false;
                 ShowCaption = false;
-                field("Document Type"; "Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
                 }
-                field("Document No."; "Document No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Style = Attention;
                     StyleExpr = "Document No.Attention";
                 }
-                field(Status; "BET FN Status")
+                field(Status; Rec."BET FN Status")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Code.';
                     Visible = false;
                 }
-                field("Vendor Order No."; "BET FN Vendor Order No")
+                field("Vendor Order No."; Rec."BET FN Vendor Order No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Order No.';
                     Visible = false;
                 }
-                field("Whse. Outstanding Qty. (Base)"; "Whse. Outstanding Qty. (Base)")
+                field("Whse. Outstanding Qty. (Base)"; Rec."Whse. Outstanding Qty. (Base)")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Whse. Outstanding Qty. (Base).';
@@ -240,45 +242,45 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Style = Unfavorable;
                     StyleExpr = TRUE;
                 }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.")
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from Vendor No.';
                     Caption = 'Buy-from Vendor No.';
                 }
-                field(Brand; "BET FN Brand")
+                field(Brand; Rec."BET FN Brand")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Brand.';
                     Style = Attention;
                     StyleExpr = BrandAttention;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                     Visible = false;
                 }
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                     Caption = 'No.';
                     Visible = false;
                 }
-                field("Variant Code"; "Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Variant Code.';
                     Visible = false;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Item No.';
@@ -286,7 +288,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Style = Strong;
                     StyleExpr = "Vendor Item No.Emphasize";
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Code.';
@@ -294,45 +296,45 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Style = Strong;
                     StyleExpr = "Item Category CodeEmphasize";
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
-                field("Statistic Colour Code"; "BET FN Statistic Colour Code")
+                field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
                 }
-                field(Colour; "BET FN Colour")
+                field(Colour; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour.';
                 }
-                field("Colour Description"; "BET FN Colour Description")
+                field("Colour Description"; Rec."BET FN Colour Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
                 }
-                field("Size Run"; "BET FN Size Run")
+                field("Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Size; "BET FN Size")
+                field(Size; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                 }
-                field(Quantity; Quantity)
+                field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity.';
                     BlankZero = true;
                 }
-                field("Outstanding Quantity"; "Outstanding Quantity")
+                field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Outstanding Quantity.';
@@ -340,7 +342,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
@@ -353,12 +355,12 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Tooltip = 'Specifies the Location Name.';
                     Caption = 'Location Name';
                 }
-                field("Direct Unit Cost"; "Direct Unit Cost")
+                field("Direct Unit Cost"; Rec."Direct Unit Cost")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Direct Unit Cost.';
                 }
-                field("Expected Receipt Date"; "Expected Receipt Date")
+                field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date.';
@@ -388,19 +390,19 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     var
                         PurchaseHeader_LT: Record "Purchase Header";
                     begin
-                        PurchaseHeader_LT.Get("Document Type", "Document No.");
-                        case "Document Type" of
-                            "Document Type"::Quote:
+                        PurchaseHeader_LT.Get(Rec."Document Type", Rec."Document No.");
+                        case Rec."Document Type" of
+                            Rec."Document Type"::Quote:
                                 Page.Run(Page::"Purchase Quote", PurchaseHeader_LT);
-                            "Document Type"::Order:
+                            Rec."Document Type"::Order:
                                 Page.Run(Page::"Purchase Order", PurchaseHeader_LT);
-                            "Document Type"::Invoice:
+                            Rec."Document Type"::Invoice:
                                 Page.Run(Page::"Purchase Invoice", PurchaseHeader_LT);
-                            "Document Type"::"Return Order":
+                            Rec."Document Type"::"Return Order":
                                 Page.Run(Page::"Purchase Return Order", PurchaseHeader_LT);
-                            "Document Type"::"Credit Memo":
+                            Rec."Document Type"::"Credit Memo":
                                 Page.Run(Page::"Purchase Credit Memo", PurchaseHeader_LT);
-                            "Document Type"::"Blanket Order":
+                            Rec."Document Type"::"Blanket Order":
                                 Page.Run(Page::"Blanket Purchase Order", PurchaseHeader_LT);
                         end;
                     end;
@@ -581,81 +583,81 @@ page 5232542 "BET FN Purchase Lines Selctn"
     [Scope('OnPrem')]
     procedure SetRecFilters()
     begin
-        Reset();
-        SetCurrentKey("Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type);
+        Rec.Reset();
+        Rec.SetCurrentKey("Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type);
 
         if VendorNoFilter_G <> '' then
-            SetFilter("Buy-from Vendor No.", VendorNoFilter_G)
+            Rec.SetFilter("Buy-from Vendor No.", VendorNoFilter_G)
         else
-            SetRange("Buy-from Vendor No.");
+            Rec.SetRange("Buy-from Vendor No.");
 
         if LocationFilter_G <> '' then begin
-            SetFilter("Location Code", LocationFilter_G);
-            LocationFilter_G := GetFilter("Location Code");
+            Rec.SetFilter("Location Code", LocationFilter_G);
+            LocationFilter_G := Rec.GetFilter("Location Code");
         end else
-            SetRange("Location Code");
+            Rec.SetRange("Location Code");
 
-        SetRange("Document Type", "Document Type"::Order);
+        Rec.SetRange("Document Type", Rec."Document Type"::Order);
         if DocumentNoFilter_G <> '' then
-            SetFilter("Document No.", DocumentNoFilter_G)
+            Rec.SetFilter("Document No.", DocumentNoFilter_G)
         else
-            SetRange("Document No.");
+            Rec.SetRange("Document No.");
 
         if PositiveOutstQuantities_G then
-            SetFilter("Outstanding Quantity", '>0')
+            Rec.SetFilter("Outstanding Quantity", '>0')
         else
-            SetRange("Outstanding Quantity");
+            Rec.SetRange("Outstanding Quantity");
 
         if VendorOrderNoFilter_G <> '' then begin
-            SetFilter("BET FN Vendor Order No", VendorOrderNoFilter_G);
-            VendorOrderNoFilter_G := GetFilter("BET FN Vendor Order No");
+            Rec.SetFilter("BET FN Vendor Order No", VendorOrderNoFilter_G);
+            VendorOrderNoFilter_G := Rec.GetFilter("BET FN Vendor Order No");
         end else
-            SetRange("BET FN Vendor Order No");
+            Rec.SetRange("BET FN Vendor Order No");
 
         if OrderDateFilter_G <> '' then begin
-            SetFilter("Order Date", OrderDateFilter_G);
-            OrderDateFilter_G := GetFilter("Order Date");
+            Rec.SetFilter("Order Date", OrderDateFilter_G);
+            OrderDateFilter_G := Rec.GetFilter("Order Date");
         end else
-            SetRange("Order Date");
+            Rec.SetRange("Order Date");
 
         if ExceptedReceiptDate1Filter_G <> '' then begin
-            SetFilter("Expected Receipt Date", ExceptedReceiptDate1Filter_G);
-            ExceptedReceiptDate1Filter_G := GetFilter("Expected Receipt Date");
+            Rec.SetFilter("Expected Receipt Date", ExceptedReceiptDate1Filter_G);
+            ExceptedReceiptDate1Filter_G := Rec.GetFilter("Expected Receipt Date");
         end else
-            SetRange("Expected Receipt Date");
+            Rec.SetRange("Expected Receipt Date");
 
         if VendorItemNoFilter_G <> '' then begin
-            SetFilter("Vendor Item No.", VendorItemNoFilter_G);
-            VendorItemNoFilter_G := GetFilter("Vendor Item No.");
+            Rec.SetFilter("Vendor Item No.", VendorItemNoFilter_G);
+            VendorItemNoFilter_G := Rec.GetFilter("Vendor Item No.");
         end else
-            SetRange("Vendor Item No.");
+            Rec.SetRange("Vendor Item No.");
 
         if ColourFilter_G <> '' then begin
-            SetFilter("BET FN Colour", ColourFilter_G);
-            ColourFilter_G := GetFilter("BET FN Colour");
+            Rec.SetFilter("BET FN Colour", ColourFilter_G);
+            ColourFilter_G := Rec.GetFilter("BET FN Colour");
         end else
-            SetRange("BET FN Colour");
+            Rec.SetRange("BET FN Colour");
 
         if SizeFilter_G <> '' then begin
-            SetFilter("BET FN Size", SizeFilter_G);
-            SizeFilter_G := GetFilter("BET FN Size");
+            Rec.SetFilter("BET FN Size", SizeFilter_G);
+            SizeFilter_G := Rec.GetFilter("BET FN Size");
         end else
-            SetRange("BET FN Size");
+            Rec.SetRange("BET FN Size");
 
         if ItemCategoryFilter_G <> '' then begin
-            SetFilter("Item Category Code", ItemCategoryFilter_G);
-            ItemCategoryFilter_G := GetFilter("Item Category Code");
+            Rec.SetFilter("Item Category Code", ItemCategoryFilter_G);
+            ItemCategoryFilter_G := Rec.GetFilter("Item Category Code");
         end else
-            SetRange("Item Category Code");
+            Rec.SetRange("Item Category Code");
 
         //beterna MTH 20.11.17...
         if IsCalledFromPurchaseOrder_G then begin
-            SetRange("BET FN Size", '');
-            SetRange("Document Type", "Document Type"::Quote);
+            Rec.SetRange("BET FN Size", '');
+            Rec.SetRange("Document Type", Rec."Document Type"::Quote);
         end else
-            SetRange("Document Type");
+            Rec.SetRange("Document Type");
         //...beterna MTH 20.11.17
-        FilterText_G := GetFilters();
+        FilterText_G := Rec.GetFilters();
 
         CurrPage.Update(false);
     end;
@@ -664,38 +666,38 @@ page 5232542 "BET FN Purchase Lines Selctn"
     procedure ResetLines()
     begin
         FilterText_G := NoFilterActiveTxt;
-        Reset();
-        SetCurrentKey("Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type);
+        Rec.Reset();
+        Rec.SetCurrentKey("Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type);
         if VendorNoFilter_G <> '' then begin
-            SetFilter("Buy-from Vendor No.", VendorNoFilter_G);
-            VendorNoFilter_G := GetFilter("Buy-from Vendor No.");
+            Rec.SetFilter("Buy-from Vendor No.", VendorNoFilter_G);
+            VendorNoFilter_G := Rec.GetFilter("Buy-from Vendor No.");
         end else
-            SetRange("Buy-from Vendor No.");
+            Rec.SetRange("Buy-from Vendor No.");
         if LocationFilter_G <> '' then begin
-            SetFilter("Location Code", LocationFilter_G);
-            LocationFilter_G := GetFilter("Location Code");
+            Rec.SetFilter("Location Code", LocationFilter_G);
+            LocationFilter_G := Rec.GetFilter("Location Code");
         end else
-            SetRange("Location Code");
-        SetRange("Document Type", "Document Type"::Order);
+            Rec.SetRange("Location Code");
+        Rec.SetRange("Document Type", Rec."Document Type"::Order);
         if DocumentNoFilter_G <> '' then
-            SetFilter("Document No.", DocumentNoFilter_G)
+            Rec.SetFilter("Document No.", DocumentNoFilter_G)
         else
-            SetRange("Document No.");
+            Rec.SetRange("Document No.");
         if PositiveOutstQuantities_G then
-            SetFilter("Outstanding Quantity", '>0')
+            Rec.SetFilter("Outstanding Quantity", '>0')
         else
-            SetRange("Outstanding Quantity");
+            Rec.SetRange("Outstanding Quantity");
 
         if VendorItemNoFilter_G <> '' then begin
-            SetFilter("Vendor Item No.", VendorItemNoFilter_G);
-            VendorItemNoFilter_G := GetFilter("Vendor Item No.");
+            Rec.SetFilter("Vendor Item No.", VendorItemNoFilter_G);
+            VendorItemNoFilter_G := Rec.GetFilter("Vendor Item No.");
         end else
-            SetRange("Vendor Item No.");
+            Rec.SetRange("Vendor Item No.");
 
         //beterna MTH 20.11.17...
         if IsCalledFromPurchaseOrder_G then begin
-            SetRange("BET FN Size", '');
-            SetRange("Document Type", "Document Type"::Quote);
+            Rec.SetRange("BET FN Size", '');
+            Rec.SetRange("Document Type", Rec."Document Type"::Quote);
         end;
         //...beterna MTH 20.11.17
 
@@ -726,7 +728,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
     begin
         LocationName_G := '';
 
-        if Location_LT.Get("Location Code") then
+        if Location_LT.Get(Rec."Location Code") then
             LocationName_G := Location_LT.Name;
     end;
 
@@ -929,7 +931,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
     var
         PurchHead_LT: Record "Purchase Header";
     begin
-        if PurchHead_LT.Get("Document Type", "Document No.") then
+        if PurchHead_LT.Get(Rec."Document Type", Rec."Document No.") then
             if PurchHead_LT.Status = PurchHead_LT.Status::Open then
                 "Document No.Attention" := true
     end;
@@ -939,8 +941,8 @@ page 5232542 "BET FN Purchase Lines Selctn"
         BrandsAssi_LT: Record "BET FN Brands Assigned";
     begin
         BrandsAssi_LT.Reset();
-        BrandsAssi_LT.SetRange(BrandsAssi_LT."Vendor No.", "Buy-from Vendor No.");
-        BrandsAssi_LT.SetRange(BrandsAssi_LT."Brand Code", "BET FN Brand");
+        BrandsAssi_LT.SetRange(BrandsAssi_LT."Vendor No.", Rec."Buy-from Vendor No.");
+        BrandsAssi_LT.SetRange(BrandsAssi_LT."Brand Code", Rec."BET FN Brand");
         if BrandsAssi_LT.IsEmpty() then
             BrandAttention := true
         else
@@ -964,10 +966,10 @@ page 5232542 "BET FN Purchase Lines Selctn"
 
     local procedure ExpectedReceiptDateOnFormat()
     begin
-        if IsForeColourRed("Expected Receipt Date") then
+        if IsForeColourRed(Rec."Expected Receipt Date") then
             "Expected Receipt DateAttention" := true
         else
-            if IsForeColourBlue("Expected Receipt Date") then;
+            if IsForeColourBlue(Rec."Expected Receipt Date") then;
     end;
 
     local procedure FilterTextGOnFormat()

@@ -20,41 +20,41 @@ page 5232705 "BET FN Control Lines Job Queue"
         {
             repeater(Group)
             {
-                field(Company; Company)
+                field(Company; Rec.Company)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Company.';
                 }
-                field("JobQueue Total"; "JobQueue Total")
+                field("JobQueue Total"; Rec."JobQueue Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of total Job Queues.';
                 }
-                field("JobQueue Ready"; "JobQueue Ready")
+                field("JobQueue Ready"; Rec."JobQueue Ready")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of ready Job Queues.';
                     Style = Favorable;
                     StyleExpr = TRUE;
                 }
-                field("JobQueue In Process"; "JobQueue In Process")
+                field("JobQueue In Process"; Rec."JobQueue In Process")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Job Queues In Process.';
                 }
-                field("JobQueue Error"; "JobQueue Error")
+                field("JobQueue Error"; Rec."JobQueue Error")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies No. of Job Queues with error.';
                     Style = Unfavorable;
                     StyleExpr = TRUE;
                 }
-                field("JobQueue On Hold"; "JobQueue On Hold")
+                field("JobQueue On Hold"; Rec."JobQueue On Hold")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Job Queues on fold.';
                 }
-                field("JobQueue Finished"; "JobQueue Finished")
+                field("JobQueue Finished"; Rec."JobQueue Finished")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Job Queues finished.';
@@ -91,7 +91,7 @@ page 5232705 "BET FN Control Lines Job Queue"
 
                 trigger OnAction()
                 begin
-                    CreateJobQueueControlLines(Rec, true);
+                    Rec.CreateJobQueueControlLines(Rec, true);
                     CurrPage.Update(false);
                 end;
             }
@@ -123,7 +123,7 @@ page 5232705 "BET FN Control Lines Job Queue"
 
     trigger OnOpenPage()
     begin
-        CreateJobQueueControlLines(Rec, true);
+        Rec.CreateJobQueueControlLines(Rec, true);
     end;
 }
 

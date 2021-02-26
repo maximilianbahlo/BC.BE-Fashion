@@ -33,342 +33,342 @@ page 5079302 "BET FN Item Selection List"
             repeater(Control1)
             {
                 Caption = 'Item';
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the number of the item.';
                 }
-                field("No. 2"; "No. 2")
+                field("No. 2"; Rec."No. 2")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the No. 2 of the item.';
                     Visible = false;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies a description of the item.';
                 }
-                field(Type; Type)
+                field(Type; Rec.Type)
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies if the item card represents a physical inventory unit (Inventory), a labor time unit (Service), or a physical unit that is not tracked in inventory (Non-Inventory).';
                     Visible = IsFoundationEnabled;
                 }
-                field(InventoryField; Inventory)
+                field(InventoryField; Rec.Inventory)
                 {
                     ApplicationArea = Invoicing, Basic, Suite;
                     HideValue = IsNonInventoriable;
                     ToolTip = 'Specifies how many units, such as pieces, boxes, or cans, of the item are in inventory.';
                 }
-                field("Created From Nonstock Item"; "Created From Nonstock Item")
+                field("Created From Nonstock Item"; Rec."Created From Nonstock Item")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies that the item was created from a catalog item.';
                     Visible = false;
                 }
-                field("Substitutes Exist"; "Substitutes Exist")
+                field("Substitutes Exist"; Rec."Substitutes Exist")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies that a substitute exists for this item.';
                 }
-                field("Stockkeeping Unit Exists"; "Stockkeeping Unit Exists")
+                field("Stockkeeping Unit Exists"; Rec."Stockkeeping Unit Exists")
                 {
                     ApplicationArea = Warehouse;
                     ToolTip = 'Specifies that a stockkeeping unit exists for this item.';
                     Visible = false;
                 }
-                field("Assembly BOM"; "Assembly BOM")
+                field("Assembly BOM"; Rec."Assembly BOM")
                 {
                     AccessByPermission = TableData "BOM Component" = R;
                     ApplicationArea = Assembly;
                     ToolTip = 'Specifies if the item is an assembly BOM.';
                 }
-                field("Production BOM No."; "Production BOM No.")
+                field("Production BOM No."; Rec."Production BOM No.")
                 {
                     ApplicationArea = Manufacturing;
                     ToolTip = 'Specifies the number of the production BOM that the item represents.';
                 }
-                field("Routing No."; "Routing No.")
+                field("Routing No."; Rec."Routing No.")
                 {
                     ApplicationArea = Manufacturing;
                     ToolTip = 'Specifies the number of the production routing that the item is used in.';
                 }
-                field("Base Unit of Measure"; "Base Unit of Measure")
+                field("Base Unit of Measure"; Rec."Base Unit of Measure")
                 {
                     ApplicationArea = Invoicing, Basic, Suite;
                     ToolTip = 'Specifies the base unit used to measure the item, such as piece, box, or pallet. The base unit of measure also serves as the conversion basis for alternate units of measure.';
                 }
-                field("Shelf No."; "Shelf No.")
+                field("Shelf No."; Rec."Shelf No.")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies where to find the item in the warehouse. This is informational only.';
                     Visible = false;
                 }
-                field("Costing Method"; "Costing Method")
+                field("Costing Method"; Rec."Costing Method")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies how the item''s cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.';
                     Visible = false;
                 }
-                field("Cost is Adjusted"; "Cost is Adjusted")
+                field("Cost is Adjusted"; Rec."Cost is Adjusted")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies whether the item''s unit cost has been adjusted, either automatically or manually.';
                 }
-                field("Standard Cost"; "Standard Cost")
+                field("Standard Cost"; Rec."Standard Cost")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the unit cost that is used as an estimation to be adjusted with variances later. It is typically used in assembly and production where costs can vary.';
                     Visible = false;
                 }
-                field("Unit Cost"; "Unit Cost")
+                field("Unit Cost"; Rec."Unit Cost")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the cost per unit of the item.';
                 }
-                field("Last Direct Cost"; "Last Direct Cost")
+                field("Last Direct Cost"; Rec."Last Direct Cost")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the most recent direct unit cost that was paid for the item.';
                     Visible = false;
                 }
-                field("Price/Profit Calculation"; "Price/Profit Calculation")
+                field("Price/Profit Calculation"; Rec."Price/Profit Calculation")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the relationship between the Unit Cost, Unit Price, and Profit Percentage fields associated with this item.';
                     Visible = false;
                 }
-                field("Profit %"; "Profit %")
+                field("Profit %"; Rec."Profit %")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the profit margin that you want to sell the item at. You can enter a profit percentage manually or have it entered according to the Price/Profit Calculation field';
                     Visible = false;
                 }
-                field("Unit Price"; "Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = Invoicing, Basic, Suite;
                     ToolTip = 'Specifies the price for one unit of the item, in LCY.';
                 }
-                field("Inventory Posting Group"; "Inventory Posting Group")
+                field("Inventory Posting Group"; Rec."Inventory Posting Group")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.';
                     Visible = false;
                 }
-                field("Gen. Prod. Posting Group"; "Gen. Prod. Posting Group")
+                field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the item''s product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.';
                     Visible = false;
                 }
-                field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
+                field("VAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
                 {
                     ApplicationArea = VAT;
                     ToolTip = 'Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.';
                     Visible = false;
                 }
-                field("Item Disc. Group"; "Item Disc. Group")
+                field("Item Disc. Group"; Rec."Item Disc. Group")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies an item group code that can be used as a criterion to grant a discount when the item is sold to a certain customer.';
                     Visible = false;
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the vendor code of who supplies this item by default.';
                 }
-                field("Vendor Name"; "BET FN Vendor Name")
+                field("Vendor Name"; Rec."BET FN Vendor Name")
                 {
                     Tooltip = 'Specifies the Vendor Name.';
                     ApplicationArea = All;
                 }
-                field("Vendor Item No."; "Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the number that the vendor uses for this item.';
                     Visible = false;
                 }
-                field("Tariff No."; "Tariff No.")
+                field("Tariff No."; Rec."Tariff No.")
                 {
                     ApplicationArea = BasicEU;
                     ToolTip = 'Specifies a code for the item''s tariff number.';
                     Visible = false;
                 }
-                field("Search Description"; "Search Description")
+                field("Search Description"; Rec."Search Description")
                 {
                     ApplicationArea = Advanced;
                     ToolTip = 'Specifies a search description that you use to find the item in lists.';
                 }
-                field("Overhead Rate"; "Overhead Rate")
+                field("Overhead Rate"; Rec."Overhead Rate")
                 {
                     ApplicationArea = Manufacturing;
                     ToolTip = 'Specifies the item''s indirect cost as an absolute amount.';
                     Visible = false;
                 }
-                field("Indirect Cost %"; "Indirect Cost %")
+                field("Indirect Cost %"; Rec."Indirect Cost %")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the percentage of the item''s last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.';
                     Visible = false;
                 }
-                field("Item Category Code"; "Item Category Code")
+                field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the category that the item belongs to. Item categories also contain any assigned item attributes.';
                     Visible = false;
                 }
-                field("Item Category Description"; "BET FN Item Category Desc")
+                field("Item Category Description"; Rec."BET FN Item Category Desc")
                 {
                     Tooltip = 'Specifies the Item Category Description.';
                     ApplicationArea = All;
                 }
-                field("Country/Region of Origin Code"; "Country/Region of Origin Code")
+                field("Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
                 {
                     Tooltip = 'Specifies the Country/Region of Origin Code.';
                     ApplicationArea = All;
                 }
-                field("Country/Region Purchased Code"; "Country/Region Purchased Code")
+                field("Country/Region Purchased Code"; Rec."Country/Region Purchased Code")
                 {
                     Tooltip = 'Specifies the Country/Region Purchased Code.';
                     ApplicationArea = All;
                 }
-                field("Gross Weight"; "Gross Weight")
+                field("Gross Weight"; Rec."Gross Weight")
                 {
                     Tooltip = 'Specifies the Gross Weight.';
                     ApplicationArea = All;
                 }
-                field("Net Weight"; "Net Weight")
+                field("Net Weight"; Rec."Net Weight")
                 {
                     Tooltip = 'Specifies the Net Weight.';
                     ApplicationArea = All;
                 }
-                field("No Check Unit Cost necessary"; "BET FN No Check Unit Cost Nec")
+                field("No Check Unit Cost necessary"; Rec."BET FN No Check Unit Cost Nec")
                 {
                     Tooltip = 'Specifies if a check of the unit cost is necessary.';
                     ApplicationArea = All;
                 }
-                field(Blocked; Blocked)
+                field(Blocked; Rec.Blocked)
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies that transactions with the item cannot be posted, for example, because the item is in quarantine.';
                     Visible = false;
                 }
-                field("Last Date Modified"; "Last Date Modified")
+                field("Last Date Modified"; Rec."Last Date Modified")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies when the item card was last modified.';
                     Visible = false;
                 }
-                field("Sales Unit of Measure"; "Sales Unit of Measure")
+                field("Sales Unit of Measure"; Rec."Sales Unit of Measure")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the unit of measure code used when you sell the item.';
                     Visible = false;
                 }
-                field("Replenishment System"; "Replenishment System")
+                field("Replenishment System"; Rec."Replenishment System")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the type of supply order created by the planning system when the item needs to be replenished.';
                     Visible = false;
                 }
-                field("Purch. Unit of Measure"; "Purch. Unit of Measure")
+                field("Purch. Unit of Measure"; Rec."Purch. Unit of Measure")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the unit of measure code used when you purchase the item.';
                     Visible = false;
                 }
-                field("Lead Time Calculation"; "Lead Time Calculation")
+                field("Lead Time Calculation"; Rec."Lead Time Calculation")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies a date formula for the amount of time it takes to replenish the item.';
                     Visible = false;
                 }
-                field("Manufacturing Policy"; "Manufacturing Policy")
+                field("Manufacturing Policy"; Rec."Manufacturing Policy")
                 {
                     ApplicationArea = Manufacturing;
                     ToolTip = 'Specifies if additional orders for any related components are calculated.';
                     Visible = false;
                 }
-                field("Flushing Method"; "Flushing Method")
+                field("Flushing Method"; Rec."Flushing Method")
                 {
                     ApplicationArea = Manufacturing;
                     ToolTip = 'Specifies how consumption of the item (component) is calculated and handled in production processes. Manual: Enter and post consumption in the consumption journal manually. Forward: Automatically posts consumption according to the production order component lines when the first operation starts. Backward: Automatically calculates and posts consumption according to the production order component lines when the production order is finished. Pick + Forward / Pick + Backward: Variations with warehousing.';
                     Visible = false;
                 }
-                field("Assembly Policy"; "Assembly Policy")
+                field("Assembly Policy"; Rec."Assembly Policy")
                 {
                     ApplicationArea = Assembly;
                     ToolTip = 'Specifies which default order flow is used to supply this assembly item.';
                     Visible = false;
                 }
-                field("Item Tracking Code"; "Item Tracking Code")
+                field("Item Tracking Code"; Rec."Item Tracking Code")
                 {
                     ApplicationArea = ItemTracking;
                     ToolTip = 'Specifies how items are tracked in the supply chain.';
                     Visible = false;
                 }
-                field("Default Deferral Template Code"; "Default Deferral Template Code")
+                field("Default Deferral Template Code"; Rec."Default Deferral Template Code")
                 {
                     ApplicationArea = Suite;
                     Caption = 'Default Deferral Template';
                     Importance = Additional;
                     ToolTip = 'Specifies the default template that governs how to defer revenues and expenses to the periods when they occurred.';
                 }
-                field("Description 2"; "Description 2")
+                field("Description 2"; Rec."Description 2")
                 {
                     Tooltip = 'Specifies the Description 2.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field("Model Status"; "BET FN Model Status")
+                field("Model Status"; Rec."BET FN Model Status")
                 {
                     Tooltip = 'Specifies the Model Status.';
                     ApplicationArea = All;
                     Visible = false;
                 }
-                field(Division; "BET FN Division")
+                field(Division; Rec."BET FN Division")
                 {
                     Tooltip = 'Specifies the Division.';
                     ApplicationArea = All;
                 }
-                field("Division Description"; "BET FN Division Description")
+                field("Division Description"; Rec."BET FN Division Description")
                 {
                     Tooltip = 'Specifies the Division Description.';
                     ApplicationArea = All;
                 }
-                field("Main Waregroup"; "BET FN Main Waregroup")
+                field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
                     Tooltip = 'Specifies the Main Waregroup.';
                     ApplicationArea = All;
                 }
-                field("Main Waregroup Description"; "BET FN Main Waregroup Desc")
+                field("Main Waregroup Description"; Rec."BET FN Main Waregroup Desc")
                 {
                     Tooltip = 'Specifies the Main Waregroup Description.';
                     ApplicationArea = All;
                 }
-                field(Brand; "BET FN Brand")
+                field(Brand; Rec."BET FN Brand")
                 {
                     Tooltip = 'Specifies the Brand.';
                     ApplicationArea = All;
                 }
-                field("Brand Description"; "BET FN Brand Description")
+                field("Brand Description"; Rec."BET FN Brand Description")
                 {
                     Tooltip = 'Specifies the Brand Description.';
                     ApplicationArea = All;
                 }
-                field(Collection; "BET FN Collection")
+                field(Collection; Rec."BET FN Collection")
                 {
                     Tooltip = 'Specifies the Collection.';
                     ApplicationArea = All;
                 }
-                field("Collection Description"; "BET FN Collection Description")
+                field("Collection Description"; Rec."BET FN Collection Description")
                 {
                     Tooltip = 'Specifies the Collection Description.';
                     ApplicationArea = All;
                 }
-                field(Season; "BET FN Season")
+                field(Season; Rec."BET FN Season")
                 {
                     Tooltip = 'Specifies the Season.';
                     ApplicationArea = All;
@@ -496,8 +496,8 @@ page 5079302 "BET FN Item Selection List"
 
                     trigger OnAction()
                     begin
-                        case "BET FN Item Type" of
-                            "BET FN Item Type"::Production:
+                        case Rec."BET FN Item Type" of
+                            Rec."BET FN Item Type"::Production:
                                 Page.Run(Page::"BET FN Model Card", Rec);
                             else
                                 Page.Run(Page::"Item Card", Rec);
@@ -531,7 +531,7 @@ page 5079302 "BET FN Item Selection List"
                     begin
                         Page.RunModal(Page::"Item Attribute Value Editor", Rec);
                         CurrPage.SaveRecord();
-                        CurrPage.ItemAttributesFactBox.Page.LoadItemAttributesData("No.");
+                        CurrPage.ItemAttributesFactBox.Page.LoadItemAttributesData(Rec."No.");
                     end;
                 }
                 action(FilterByAttributes)
@@ -571,13 +571,13 @@ page 5079302 "BET FN Item Selection List"
                         FilterText := ItemAttributeManagement.GetItemNoFilterText(TempItemFilteredFromAttributes, ParameterCount);
 
                         if ParameterCount < TypeHelper.GetMaxNumberOfParametersInSQLQuery() - 100 then begin
-                            FilterGroup(0);
-                            MarkedOnly(false);
-                            SetFilter("No.", FilterText);
+                            Rec.FilterGroup(0);
+                            Rec.MarkedOnly(false);
+                            Rec.SetFilter("No.", FilterText);
                         end else begin
                             RunOnTempRec := true;
-                            ClearMarks();
-                            Reset();
+                            Rec.ClearMarks();
+                            Rec.Reset();
                         end;
                     end;
                 }
@@ -727,7 +727,7 @@ page 5079302 "BET FN Item Selection List"
                             AdjustInventory: Page "Adjust Inventory";
                         begin
                             Commit();
-                            AdjustInventory.SetItem("No.");
+                            AdjustInventory.SetItem(Rec."No.");
                             AdjustInventory.RunModal();
                         end;
                     }
@@ -762,7 +762,7 @@ page 5079302 "BET FN Item Selection List"
                             DefaultDimMultiple: Page "Default Dimensions-Multiple";
                         begin
                             CurrPage.SetSelectionFilter(Item);
-                            DefaultDimMultiple.SetMultiRecord(Item, FieldNo("No."));
+                            DefaultDimMultiple.SetMultiRecord(Item, Rec.FieldNo("No."));
                             DefaultDimMultiple.RunModal();
                         end;
                     }
@@ -885,7 +885,7 @@ page 5079302 "BET FN Item Selection List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, Rec."No.", '', '', '');
                         end;
                     }
                     action("&Warehouse Entries")
@@ -1042,7 +1042,7 @@ page 5079302 "BET FN Item Selection List"
                         WorkflowWebhookManagement: Codeunit "Workflow Webhook Management";
                     begin
                         ApprovalsMgmt.OnCancelItemApprovalRequest(Rec);
-                        WorkflowWebhookManagement.FindAndCancel(RecordId());
+                        WorkflowWebhookManagement.FindAndCancel(Rec.RecordId());
                     end;
                 }
             }
@@ -1094,7 +1094,7 @@ page 5079302 "BET FN Item Selection List"
                     var
                         Item: Record Item;
                     begin
-                        Item.SetRange("No.", "No.");
+                        Item.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"Create Stockkeeping Unit", true, false, Item);
                     end;
                 }
@@ -1588,7 +1588,7 @@ page 5079302 "BET FN Item Selection List"
 
                     trigger OnAction()
                     begin
-                        ApprovalsMgmt.OpenApprovalEntriesPage(RecordId());
+                        ApprovalsMgmt.OpenApprovalEntriesPage(Rec.RecordId());
                     end;
                 }
             }
@@ -1629,7 +1629,7 @@ page 5079302 "BET FN Item Selection List"
                             InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                         begin
                             Clear(InventoryMatrix_LP);
-                            InventoryMatrix_LP.SetItemNoFilter("No.");
+                            InventoryMatrix_LP.SetItemNoFilter(Rec."No.");
                             InventoryMatrix_LP.RunModal();
                         end;
                     }
@@ -1647,7 +1647,7 @@ page 5079302 "BET FN Item Selection List"
                             AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";
                         begin
                             Clear(AdvancedInventoryInformation_LP);
-                            AdvancedInventoryInformation_LP.SetItemFilter("No.");
+                            AdvancedInventoryInformation_LP.SetItemFilter(Rec."No.");
                             AdvancedInventoryInformation_LP.Run();
                         end;
                     }
@@ -1731,7 +1731,7 @@ page 5079302 "BET FN Item Selection List"
 
                         trigger OnAction()
                         begin
-                            ShowTimelineFromItem(Rec);
+                            Rec.ShowTimelineFromItem(Rec);
                         end;
                     }
                     action(Calculated)
@@ -1758,7 +1758,7 @@ page 5079302 "BET FN Item Selection List"
                             ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
                         begin
                             Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter("No.");
+                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
                             ItemAvailabilityMatrix_LP.RunModal();
                         end;
                     }
@@ -1779,7 +1779,7 @@ page 5079302 "BET FN Item Selection List"
                     var
                         CRMIntegrationManagement: Codeunit "CRM Integration Management";
                     begin
-                        CRMIntegrationManagement.ShowCRMEntityFromRecordID(RecordId());
+                        CRMIntegrationManagement.ShowCRMEntityFromRecordID(Rec.RecordId());
                     end;
                 }
                 action(CRMSynchronizeNow)
@@ -1824,7 +1824,7 @@ page 5079302 "BET FN Item Selection List"
                         var
                             CRMIntegrationManagement: Codeunit "CRM Integration Management";
                         begin
-                            CRMIntegrationManagement.DefineCoupling(RecordId());
+                            CRMIntegrationManagement.DefineCoupling(Rec.RecordId());
                         end;
                     }
                     action(DeleteCRMCoupling)
@@ -1840,7 +1840,7 @@ page 5079302 "BET FN Item Selection List"
                         var
                             CRMCouplingManagement: Codeunit "CRM Coupling Management";
                         begin
-                            CRMCouplingManagement.RemoveCoupling(RecordId());
+                            CRMCouplingManagement.RemoveCoupling(Rec.RecordId());
                         end;
                     }
                 }
@@ -1855,7 +1855,7 @@ page 5079302 "BET FN Item Selection List"
                     var
                         CRMIntegrationManagement: Codeunit "CRM Integration Management";
                     begin
-                        CRMIntegrationManagement.ShowLog(RecordId());
+                        CRMIntegrationManagement.ShowLog(Rec.RecordId());
                     end;
                 }
             }
@@ -1927,7 +1927,7 @@ page 5079302 "BET FN Item Selection List"
 
                         trigger OnAction()
                         begin
-                            CalculateStdCost.CalcItem("No.", true);
+                            CalculateStdCost.CalcItem(Rec."No.", true);
                         end;
                     }
                     action("Calc. Unit Price")
@@ -1940,7 +1940,7 @@ page 5079302 "BET FN Item Selection List"
 
                         trigger OnAction()
                         begin
-                            CalculateStdCost.CalcAssemblyItemPrice("No.");
+                            CalculateStdCost.CalcAssemblyItemPrice(Rec."No.");
                         end;
                     }
                 }
@@ -1983,7 +1983,7 @@ page 5079302 "BET FN Item Selection List"
 
                         trigger OnAction()
                         begin
-                            CalculateStdCost.CalcItem("No.", false);
+                            CalculateStdCost.CalcItem(Rec."No.", false);
                         end;
                     }
                     action(Action5079235)
@@ -2018,7 +2018,7 @@ page 5079302 "BET FN Item Selection List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, Rec."No.", '', '', '');
                         end;
                     }
                     action(Action5079230)
@@ -2354,7 +2354,7 @@ page 5079302 "BET FN Item Selection List"
                         ResourceSkill: Record "Resource Skill";
                     begin
                         Clear(SkilledResourceList);
-                        SkilledResourceList.Initialize(ResourceSkill.Type::Item, "No.", Description);
+                        SkilledResourceList.Initialize(ResourceSkill.Type::Item, Rec."No.", Rec.Description);
                         SkilledResourceList.RunModal();
                     end;
                 }
@@ -2368,19 +2368,19 @@ page 5079302 "BET FN Item Selection List"
         WorkflowWebhookManagement: Codeunit "Workflow Webhook Management";
     begin
         if CRMIntegrationEnabled then
-            CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RecordId());
+            CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(Rec.RecordId());
 
-        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RecordId());
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId());
 
-        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RecordId());
-        CurrPage.ItemAttributesFactBox.Page.LoadItemAttributesData("No.");
+        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId());
+        CurrPage.ItemAttributesFactBox.Page.LoadItemAttributesData(Rec."No.");
 
-        WorkflowWebhookManagement.GetCanRequestAndCanCancel(RecordId(), CanRequestApprovalForFlow, CanCancelApprovalForFlow);
+        WorkflowWebhookManagement.GetCanRequestAndCanCancel(Rec.RecordId(), CanRequestApprovalForFlow, CanCancelApprovalForFlow);
 
         SetWorkflowManagementEnabledState();
 
         // Contextual Power BI FactBox: send data to filter the report in the FactBox
-        CurrPage."Power BI Report FactBox".Page.SetCurrentListSelection("No.", false, PowerBIVisible);
+        CurrPage."Power BI Report FactBox".Page.SetCurrentListSelection(Rec."No.", false, PowerBIVisible);
     end;
 
     trigger OnAfterGetRecord()
@@ -2399,7 +2399,7 @@ page 5079302 "BET FN Item Selection List"
                 Rec := TempItemFilteredFromAttributes;
             exit(Found);
         end;
-        exit(Find(Which));
+        exit(Rec.Find(Which));
     end;
 
     trigger OnInit()
@@ -2418,7 +2418,7 @@ page 5079302 "BET FN Item Selection List"
                 Rec := TempItemFilteredFromAttributes;
             exit(ResultSteps);
         end;
-        exit(Next(Steps));
+        exit(Rec.Next(Steps));
     end;
 
     trigger OnOpenPage()
@@ -2514,8 +2514,8 @@ page 5079302 "BET FN Item Selection List"
 
     local procedure EnableControls()
     begin
-        IsNonInventoriable := IsNonInventoriableType();
-        IsInventoriable := IsInventoriableType();
+        IsNonInventoriable := Rec.IsNonInventoriableType();
+        IsInventoriable := Rec.IsInventoriableType();
     end;
 
     local procedure SetWorkflowManagementEnabledState()
@@ -2531,12 +2531,12 @@ page 5079302 "BET FN Item Selection List"
 
     local procedure ClearAttributesFilter()
     begin
-        ClearMarks();
-        MarkedOnly(false);
+        Rec.ClearMarks();
+        Rec.MarkedOnly(false);
         TempFilterItemAttributesBuffer.Reset();
         TempFilterItemAttributesBuffer.DeleteAll();
-        FilterGroup(0);
-        SetRange("No.");
+        Rec.FilterGroup(0);
+        Rec.SetRange("No.");
     end;
 
     procedure SetTempFilteredItemRec(var Item: Record Item)

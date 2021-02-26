@@ -18,47 +18,47 @@ page 5407663 "BET FN BI Test Tool List"
         {
             repeater(Group)
             {
-                field("Request ID"; "Request ID")
+                field("Request ID"; Rec."Request ID")
                 {
                     ApplicationArea = All;
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                 }
-                field("Show Errors Only"; "Show Errors Only")
+                field("Show Errors Only"; Rec."Show Errors Only")
                 {
                     ApplicationArea = All;
                 }
-                field("Item Filter"; "Item Filter")
+                field("Item Filter"; Rec."Item Filter")
                 {
                     ApplicationArea = All;
                 }
-                field("Location Filter"; "Location Filter")
+                field("Location Filter"; Rec."Location Filter")
                 {
                     ApplicationArea = All;
                 }
-                field("Brand Filter"; "Brand Filter")
+                field("Brand Filter"; Rec."Brand Filter")
                 {
                     ApplicationArea = All;
                 }
-                field("Season Filter"; "Season Filter")
+                field("Season Filter"; Rec."Season Filter")
                 {
                     ApplicationArea = All;
                 }
-                field("Item Category Filter"; "Item Category Filter")
+                field("Item Category Filter"; Rec."Item Category Filter")
                 {
                     ApplicationArea = All;
                 }
-                field("Main Waregroup Filter"; "Main Waregroup Filter")
+                field("Main Waregroup Filter"; Rec."Main Waregroup Filter")
                 {
                     ApplicationArea = All;
                 }
-                field("Division Filter"; "Division Filter")
+                field("Division Filter"; Rec."Division Filter")
                 {
                     ApplicationArea = All;
                 }

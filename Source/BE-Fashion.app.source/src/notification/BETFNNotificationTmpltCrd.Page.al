@@ -17,17 +17,17 @@ page 5407546 "BET FN Notification Tmplt Crd"
         {
             group(Allgemein)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("No. of Receipents"; "No. of Receipents")
+                field("No. of Receipents"; Rec."No. of Receipents")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Receipents.';

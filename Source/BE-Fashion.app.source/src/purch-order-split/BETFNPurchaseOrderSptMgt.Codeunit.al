@@ -435,7 +435,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         DstPurchaseLine.FindSet();
         repeat
             PurchCommentLine.CopyLineComments(SrcPurchaseHeader."Document Type".AsInteger(), DstPurchaseHeader."Document Type".AsInteger(), DstPurchaseLine."BET FN Attached To Order No", DstPurchaseLine."Document No.", DstPurchaseLine."BET FN Assigned Order Line No", DstPurchaseLine."Line No.");
-        until DstPurchaseLine.next = 0;
+        until DstPurchaseLine.Next() = 0;
     end;
 
     local procedure CreateOrderSplitDocument(PurchaseHeader_PT: Record "Purchase Header"; var PurchaseOrderSplitEntry_PTT: Record "BET FN Purchase Order Spt Ent" temporary)

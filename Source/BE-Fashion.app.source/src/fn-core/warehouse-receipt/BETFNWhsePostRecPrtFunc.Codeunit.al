@@ -1,9 +1,5 @@
 /// <summary>
-/// [fn-core]
-/// Modules: 
-/// </summary>
-/// <summary>
-/// 
+/// [warehouse-receipt]
 /// Modules: [scancheck] [intercompany]
 /// </summary>
 codeunit 5138665 "BET FN Whse Post Rec Prt Func"
@@ -22,7 +18,7 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WhseActivHeader_LT: Record "Warehouse Activity Header";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt FN";
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         Selection_L: Integer;
         PrintedDocuments_L: Integer;

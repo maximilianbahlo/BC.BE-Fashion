@@ -34,7 +34,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             else
                                 DocumentNoFilter_G := DocumentNoFilter_G + '|' + PurchaseHeader_LT."No.";
 
-                        SetFilter("Document No. Filter", DocumentNoFilter_G);
+                        Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -99,14 +99,14 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                         ColoursAssigned_LT: Record "BET FN Colours Assigned";
                     begin
                         ColoursAssigned_LT.Reset();
-                        ColoursAssigned_LT.SetFilter("Item No.", GetFilter("Item No. Filter"));
+                        ColoursAssigned_LT.SetFilter("Item No.", Rec.GetFilter("Item No. Filter"));
                         if Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK then
                             if ColourFilter_G = '' then
                                 ColourFilter_G := ColoursAssigned_LT."Colour Code"
                             else
                                 ColourFilter_G := ColourFilter_G + '|' + ColoursAssigned_LT."Colour Code";
 
-                        SetFilter("Colour Filter", ColourFilter_G);
+                        Rec.SetFilter("Colour Filter", ColourFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -126,14 +126,14 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                     begin
                         SizeRunsAssigned_LT.Reset();
                         SizeRunsAssigned_LT.SetCurrentKey("Item No.");
-                        SizeRunsAssigned_LT.SetFilter("Item No.", GetFilter("Item No. Filter"));
+                        SizeRunsAssigned_LT.SetFilter("Item No.", Rec.GetFilter("Item No. Filter"));
                         if Page.RunModal(0, SizeRunsAssigned_LT) = Action::LookupOK then
                             if SizeRunFilter_G = '' then
                                 SizeRunFilter_G := SizeRunsAssigned_LT."Size Run"
                             else
                                 SizeRunFilter_G := SizeRunFilter_G + '|' + SizeRunsAssigned_LT."Size Run";
 
-                        SetFilter("Size Run Filter", SizeRunFilter_G);
+                        Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -182,7 +182,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             else
                                 OrderTypeFilter_G := OrderTypeFilter_G + '|' + OrderType_LT.Code;
 
-                        SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
+                        Rec.SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -207,7 +207,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             else
                                 OrderSeasonFilter_G := OrderSeasonFilter_G + '|' + Season_LT.Code;
 
-                        SetFilter("Order Season Filter", OrderSeasonFilter_G);
+                        Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -232,7 +232,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             else
                                 BrandFilter_G := BrandFilter_G + '|' + Brand_LT.Code;
 
-                        SetFilter("Brand Filter", BrandFilter_G);
+                        Rec.SetFilter("Brand Filter", BrandFilter_G);
                     end;
 
                     trigger OnValidate()
@@ -301,7 +301,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
 
     trigger OnOpenPage()
     begin
-        Reset();
+        Rec.Reset();
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -338,60 +338,60 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
 
     local procedure LocationCodeFilterGOnAfterVali()
     begin
-        SetFilter("Location Code Filter", LocationCodeFilter_G);
+        Rec.SetFilter("Location Code Filter", LocationCodeFilter_G);
     end;
 
     local procedure OrderTypeFilterGOnAfterValidat()
     begin
-        SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
+        Rec.SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
     end;
 
     local procedure OrderSeasonFilterGOnAfterValid()
     begin
-        SetFilter("Order Season Filter", OrderSeasonFilter_G);
+        Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
     end;
 
     local procedure DocumentNoFilterGOnAfterValida()
     begin
-        SetFilter("Document No. Filter", DocumentNoFilter_G);
+        Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
     end;
 
     local procedure ItemNoFilterGOnAfterValidate()
     begin
-        SetFilter("Item No. Filter", ItemNoFilter_G);
+        Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
     end;
 
     local procedure BrandFilterGOnAfterValidate()
     begin
-        SetFilter("Brand Filter", BrandFilter_G);
+        Rec.SetFilter("Brand Filter", BrandFilter_G);
     end;
 
     local procedure VendorNoFilterGOnAfterValidate()
     begin
-        SetFilter("Buy-from Vendor No. Filter", VendorNoFilter_G);
+        Rec.SetFilter("Buy-from Vendor No. Filter", VendorNoFilter_G);
     end;
 
     local procedure ExpWhsReceiptDateFilterGOnAfte()
     begin
-        SetFilter("Exp. Whs. Receipt Date Filter", ExpWhsReceiptDateFilter_G);
+        Rec.SetFilter("Exp. Whs. Receipt Date Filter", ExpWhsReceiptDateFilter_G);
     end;
 
     local procedure ColourFilterGOnAfterValidate()
     begin
-        SetFilter("Colour Filter", ColourFilter_G);
+        Rec.SetFilter("Colour Filter", ColourFilter_G);
     end;
 
     local procedure SizeRunFilterGOnAfterValidate()
     begin
-        SetFilter("Size Run Filter", SizeRunFilter_G);
+        Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
     end;
 
     local procedure StatusFilterGOnAfterValidate()
     begin
         if Format(StatusFilter_G) <> ' ' then
-            SetFilter("Status Filter", '%1', StatusFilter_G)
+            Rec.SetFilter("Status Filter", '%1', StatusFilter_G)
         else
-            SetRange("Status Filter");
+            Rec.SetRange("Status Filter");
     end;
 }
 

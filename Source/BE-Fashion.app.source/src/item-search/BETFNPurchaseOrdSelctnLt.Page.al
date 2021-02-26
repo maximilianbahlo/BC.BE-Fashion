@@ -32,288 +32,288 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = Suite;
                     Style = Attention;
                     StyleExpr = NoAttention_G;
                     ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
-                field("Buy-from Vendor No."; "Buy-from Vendor No.")
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the name of the vendor who delivered the items.';
                 }
-                field("Order Address Code"; "Order Address Code")
+                field("Order Address Code"; Rec."Order Address Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the order address of the related vendor.';
                     Visible = false;
                 }
-                field("Buy-from Vendor Name"; "Buy-from Vendor Name")
+                field("Buy-from Vendor Name"; Rec."Buy-from Vendor Name")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the name of the vendor who delivered the items.';
                 }
-                field("Vendor Authorization No."; "Vendor Authorization No.")
+                field("Vendor Authorization No."; Rec."Vendor Authorization No.")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the compensation agreement identification number, sometimes referred to as the RMA No. (Returns Materials Authorization).';
                 }
-                field("Buy-from Vendor Name 2"; "Buy-from Vendor Name 2")
+                field("Buy-from Vendor Name 2"; Rec."Buy-from Vendor Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from Vendor Name 2.';
                     Visible = false;
                 }
-                field("Buy-from Address"; "Buy-from Address")
+                field("Buy-from Address"; Rec."Buy-from Address")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from Address.';
                     Visible = false;
                 }
-                field("Buy-from Address 2"; "Buy-from Address 2")
+                field("Buy-from Address 2"; Rec."Buy-from Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from Address 2.';
                     Visible = false;
                 }
-                field("Buy-from City"; "Buy-from City")
+                field("Buy-from City"; Rec."Buy-from City")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from City.';
                     Visible = false;
                 }
-                field("Buy-from Post Code"; "Buy-from Post Code")
+                field("Buy-from Post Code"; Rec."Buy-from Post Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the post code of the vendor who delivered the items.';
                     Visible = false;
                 }
-                field("Buy-from County"; "Buy-from County")
+                field("Buy-from County"; Rec."Buy-from County")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from County.';
                     Visible = false;
                 }
-                field("Buy-from Country/Region Code"; "Buy-from Country/Region Code")
+                field("Buy-from Country/Region Code"; Rec."Buy-from Country/Region Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the city of the vendor who delivered the items.';
                     Visible = false;
                 }
-                field("Order Date"; "Order Date")
+                field("Order Date"; Rec."Order Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Date.';
                 }
-                field("Order Season"; "BET FN Order Season")
+                field("Order Season"; Rec."BET FN Order Season")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Season.';
                 }
-                field("Order Type (variable)"; "BET FN Order Type Variable")
+                field("Order Type (variable)"; Rec."BET FN Order Type Variable")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type (variable).';
                 }
-                field("Expected Receipt Date"; "Expected Receipt Date")
+                field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date.';
                     StyleExpr = ExpRecptDateStyle_G;
                 }
-                field("Buy-from Contact"; "Buy-from Contact")
+                field("Buy-from Contact"; Rec."Buy-from Contact")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the name of the contact person at the vendor who delivered the items.';
                     Visible = false;
                 }
-                field("Pay-to Vendor No."; "Pay-to Vendor No.")
+                field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the number of the vendor that you received the invoice from.';
                     Visible = false;
                 }
-                field("Pay-to Name"; "Pay-to Name")
+                field("Pay-to Name"; Rec."Pay-to Name")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the name of the vendor who you received the invoice from.';
                     Visible = false;
                 }
-                field("Pay-to Post Code"; "Pay-to Post Code")
+                field("Pay-to Post Code"; Rec."Pay-to Post Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the post code of the vendor that you received the invoice from.';
                     Visible = false;
                 }
-                field("Pay-to Country/Region Code"; "Pay-to Country/Region Code")
+                field("Pay-to Country/Region Code"; Rec."Pay-to Country/Region Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the country/region code of the address.';
                     Visible = false;
                 }
-                field("Pay-to Contact"; "Pay-to Contact")
+                field("Pay-to Contact"; Rec."Pay-to Contact")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the name of the person to contact about an invoice from this vendor.';
                     Visible = false;
                 }
-                field("Ship-to Code"; "Ship-to Code")
+                field("Ship-to Code"; Rec."Ship-to Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.';
                     Visible = false;
                 }
-                field("Ship-to Name"; "Ship-to Name")
+                field("Ship-to Name"; Rec."Ship-to Name")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the name of the customer at the address that the items are shipped to.';
                     Visible = false;
                 }
-                field("Ship-to Post Code"; "Ship-to Post Code")
+                field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the postal code of the address that the items are shipped to.';
                     Visible = false;
                 }
-                field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the country/region code of the address that the items are shipped to.';
                     Visible = false;
                 }
-                field("Ship-to Contact"; "Ship-to Contact")
+                field("Ship-to Contact"; Rec."Ship-to Contact")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the name of the contact person at the address that the items are shipped to.';
                     Visible = false;
                 }
-                field("Agency No."; "BET FN Agency No")
+                field("Agency No."; Rec."BET FN Agency No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agency No.';
                     Visible = false;
                 }
-                field("Agency Name"; "BET FN Agency Name")
+                field("Agency Name"; Rec."BET FN Agency Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agency Name.';
                     Visible = false;
                 }
-                field("Factory No."; "BET FN Factory No")
+                field("Factory No."; Rec."BET FN Factory No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Factory No.';
                     Visible = false;
                 }
-                field("Factory Name"; "BET FN Factory Name")
+                field("Factory Name"; Rec."BET FN Factory Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Factory Name.';
                     Visible = false;
                 }
-                field("Posting Date"; "Posting Date")
+                field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the date when the posting of the purchase document will be recorded.';
                     Visible = false;
                 }
-                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     ApplicationArea = Dimensions;
                     ToolTip = 'Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
                     Visible = false;
                 }
-                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
                     ApplicationArea = Dimensions;
                     ToolTip = 'Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
                     Visible = false;
                 }
-                field("Total Quantity Items"; "BET FN Total Quantity Items")
+                field("Total Quantity Items"; Rec."BET FN Total Quantity Items")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the total quantity of items in the purchase order.';
                 }
-                field("Total Outst. Quantity Items"; "BET FN Total Outstd Qty Items")
+                field("Total Outst. Quantity Items"; Rec."BET FN Total Outstd Qty Items")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Outstanding Quantity of Items.';
                 }
-                field("Location Code"; "Location Code")
+                field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = Location;
                     ToolTip = 'Specifies a code for the location where you want the items to be placed when they are received.';
                 }
-                field("Purchaser Code"; "Purchaser Code")
+                field("Purchaser Code"; Rec."Purchaser Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies which purchaser is assigned to the vendor.';
                     Visible = false;
                 }
-                field("Assigned User ID"; "Assigned User ID")
+                field("Assigned User ID"; Rec."Assigned User ID")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the ID of the user who is responsible for the document.';
                 }
-                field("Currency Code"; "Currency Code")
+                field("Currency Code"; Rec."Currency Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the code of the currency of the amounts on the purchase lines.';
                     Visible = false;
                 }
-                field("Document Date"; "Document Date")
+                field("Document Date"; Rec."Document Date")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the date when the related document was created.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies whether the record is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.';
                 }
-                field("Payment Terms Code"; "Payment Terms Code")
+                field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.';
                     Visible = false;
                 }
-                field("Due Date"; "Due Date")
+                field("Due Date"; Rec."Due Date")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies when the purchase invoice is due for payment.';
                     Visible = false;
                 }
-                field("Payment Discount %"; "Payment Discount %")
+                field("Payment Discount %"; Rec."Payment Discount %")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.';
                     Visible = false;
                 }
-                field("Payment Method Code"; "Payment Method Code")
+                field("Payment Method Code"; Rec."Payment Method Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies how to make payment, such as with bank transfer, cash, or check.';
                     Visible = false;
                 }
-                field("Shipment Method Code"; "Shipment Method Code")
+                field("Shipment Method Code"; Rec."Shipment Method Code")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the delivery conditions of the related shipment, such as free on board (FOB).';
                     Visible = false;
                 }
-                field("Requested Receipt Date"; "Requested Receipt Date")
+                field("Requested Receipt Date"; Rec."Requested Receipt Date")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the date that you want the vendor to deliver to the ship-to address. The value in the field is used to calculate the latest date you can order the items to have them delivered on the requested receipt date. If you do not need delivery on a specific date, you can leave the field blank.';
                     Visible = false;
                 }
-                field("Job Queue Status"; "Job Queue Status")
+                field("Job Queue Status"; Rec."Job Queue Status")
                 {
                     ApplicationArea = Suite;
                     Style = Unfavorable;
-                    StyleExpr = "Job Queue Status" = "Job Queue Status"::ERROR;
+                    StyleExpr = Rec."Job Queue Status" = Rec."Job Queue Status"::ERROR;
                     ToolTip = 'Specifies the status of a job queue entry that handles the posting of purchase orders.';
                     Visible = JobQueueActive;
 
@@ -321,44 +321,44 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
                     var
                         JobQueueEntry: Record "Job Queue Entry";
                     begin
-                        if "Job Queue Status" = "Job Queue Status"::" " then
+                        if Rec."Job Queue Status" = Rec."Job Queue Status"::" " then
                             exit;
-                        JobQueueEntry.ShowStatusMsg("Job Queue Entry ID");
+                        JobQueueEntry.ShowStatusMsg(Rec."Job Queue Entry ID");
                     end;
                 }
-                field("Replenishment No."; "BET FN Replenishment No")
+                field("Replenishment No."; Rec."BET FN Replenishment No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Replenishment No.';
                 }
-                field("NOS Order"; "BET FN NOS Order")
+                field("NOS Order"; Rec."BET FN NOS Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the order is a NOS-Order.';
                 }
-                field("Amount Received Not Invoiced excl. VAT (LCY)"; "A. Rcd. Not Inv. Ex. VAT (LCY)")
+                field("Amount Received Not Invoiced excl. VAT (LCY)"; Rec."A. Rcd. Not Inv. Ex. VAT (LCY)")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the amount excluding VAT for the items on the order that have been received but are not yet invoiced.';
                     Visible = false;
                 }
-                field("Amount Received Not Invoiced (LCY)"; "Amt. Rcd. Not Invoiced (LCY)")
+                field("Amount Received Not Invoiced (LCY)"; Rec."Amt. Rcd. Not Invoiced (LCY)")
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the sum, in LCY, for items that have been received but have not yet been invoiced. The value in the Amt. Rcd. Not Invoiced (LCY) field is used for entries in the Purchase Line table of document type Order to calculate and update the contents of this field.';
                     Visible = false;
                 }
-                field(Amount; Amount)
+                field(Amount; Rec.Amount)
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the sum of amounts in the Line Amount field on the purchase order lines.';
                 }
-                field("Amount Including VAT"; "Amount Including VAT")
+                field("Amount Including VAT"; Rec."Amount Including VAT")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the total of the amounts, including VAT, on all the lines on the document.';
                 }
-                field("Posting Description"; "Posting Description")
+                field("Posting Description"; Rec."Posting Description")
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies additional posting information for the document. After you post the document, the description can add detail to vendor and customer ledger entries.';
@@ -415,7 +415,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
 
                     trigger OnAction()
                     begin
-                        ShowDocDim();
+                        Rec.ShowDocDim();
                     end;
                 }
                 action(Statistics)
@@ -431,7 +431,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
 
                     trigger OnAction()
                     begin
-                        OpenPurchaseOrderStatistics();
+                        Rec.OpenPurchaseOrderStatistics();
                     end;
                 }
                 action(Approvals)
@@ -448,7 +448,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
                     var
                         WorkflowsEntriesBuffer: Record "Workflows Entries Buffer";
                     begin
-                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, Database::"Purchase Header", "Document Type".AsInteger(), "No.");
+                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(Rec.RecordId(), Database::"Purchase Header", Rec."Document Type".AsInteger(), Rec."No.");
                     end;
                 }
                 action("Co&mments")
@@ -497,7 +497,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
                         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                     begin
                         // Fashion LT 17.04.15
-                        AvailabilityCalcMgt_LC.ShowPurchInvoicesFromOrder("No.");
+                        AvailabilityCalcMgt_LC.ShowPurchInvoicesFromOrder(Rec."No.");
                     end;
                 }
                 action(PostedPurchasePrepmtInvoices)
@@ -704,7 +704,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
                         WorkflowWebhookManagement: Codeunit "Workflow Webhook Management";
                     begin
                         ApprovalsMgmt.OnCancelPurchaseApprovalRequest(Rec);
-                        WorkflowWebhookManagement.FindAndCancel(RecordId());
+                        WorkflowWebhookManagement.FindAndCancel(Rec.RecordId());
                     end;
                 }
             }
@@ -727,8 +727,8 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
                     begin
                         GetSourceDocInbound.CreateFromPurchOrder(Rec);
 
-                        if not Find('=><') then
-                            Init();
+                        if not Rec.Find('=><') then
+                            Rec.Init();
                     end;
                 }
                 action("Create Inventor&y Put-away/Pick")
@@ -743,10 +743,10 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
 
                     trigger OnAction()
                     begin
-                        CreateInvtPutAwayPick();
+                        Rec.CreateInvtPutAwayPick();
 
-                        if not Find('=><') then
-                            Init();
+                        if not Rec.Find('=><') then
+                            Rec.Init();
                     end;
                 }
             }
@@ -787,7 +787,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
                         ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
                         LinesInstructionMgt: Codeunit "Lines Instruction Mgt.";
                     begin
-                        if ApplicationAreaMgmtFacade.IsFoundationEnabled then
+                        if ApplicationAreaMgmtFacade.IsFoundationEnabled() then
                             LinesInstructionMgt.PurchaseCheckAllLinesHaveQuantityAssigned(Rec);
 
                         CurrPage.SetSelectionFilter(PurchaseHeader);
@@ -797,9 +797,9 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
                             BatchProcessingMgt.SetParameter("Batch Posting Parameter Type"::Receive, true);
 
                             PurchaseBatchPostMgt.SetBatchProcessor(BatchProcessingMgt);
-                            PurchaseBatchPostMgt.RunWithUI(PurchaseHeader, Count, ReadyToPostQst);
+                            PurchaseBatchPostMgt.RunWithUI(PurchaseHeader, Rec.Count, ReadyToPostQst);
                         end else
-                            SendToPosting(CODEUNIT::"Purch.-Post (Yes/No)");
+                            Rec.SendToPosting(Codeunit::"Purch.-Post (Yes/No)");
                     end;
                 }
                 action(Preview)
@@ -833,7 +833,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
 
                     trigger OnAction()
                     begin
-                        SendToPosting(Codeunit::"Purch.-Post + Print");
+                        Rec.SendToPosting(Codeunit::"Purch.-Post + Print");
                     end;
                 }
                 action(PostBatch)
@@ -868,14 +868,14 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
 
                     trigger OnAction()
                     begin
-                        CancelBackgroundPosting();
+                        Rec.CancelBackgroundPosting();
                     end;
                 }
                 action("OTB Statistic")
                 {
                     ApplicationArea = All;
                     Caption = 'OTB Statistic';
-                    Description = 'FN';
+                    ToolTip = 'Specifies the OTB Statistic.';
                     Image = CalculatePlan;
                     Visible = false;
 
@@ -884,8 +884,8 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
                         PurchHead_LT: Record "Purchase Header";
                     begin
                         PurchHead_LT.Reset();
-                        PurchHead_LT.SetRange("Document Type", "Document Type");
-                        PurchHead_LT.SetRange("No.", "No.");
+                        PurchHead_LT.SetRange("Document Type", Rec."Document Type");
+                        PurchHead_LT.SetRange("No.", Rec."No.");
                         if PurchHead_LT.Find('-') then
                             Page.Run(Page::"BET FN OTB Statistic", PurchHead_LT);
                     end;
@@ -904,7 +904,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
     var
         PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
     begin
-        NoAttention_G := Status = Status::Open;
+        NoAttention_G := Rec.Status = Rec.Status::Open;
         ExpRecptDateStyle_G := PurchaseHeaderFunctions_LC.SetExpRecptDateStyle_FN(Rec);
     end;
 
@@ -912,14 +912,14 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
     var
         NextRecNotFound: Boolean;
     begin
-        if not Find(Which) then
+        if not Rec.Find(Which) then
             exit(false);
 
         if ShowHeader() then
             exit(true);
 
         repeat
-            NextRecNotFound := Next() <= 0;
+            NextRecNotFound := Rec.Next() <= 0;
             if ShowHeader() then
                 exit(true);
         until NextRecNotFound;
@@ -932,7 +932,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
         NewStepCount: Integer;
     begin
         repeat
-            NewStepCount := Next(Steps);
+            NewStepCount := Rec.Next(Steps);
         until (NewStepCount = 0) or ShowHeader();
 
         exit(NewStepCount);
@@ -942,16 +942,16 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
     begin
-        if GetFilter(Receive) <> '' then
-            FilterPartialReceived();
-        if GetFilter(Invoice) <> '' then
-            FilterPartialInvoiced();
+        if Rec.GetFilter(Receive) <> '' then
+            Rec.FilterPartialReceived();
+        if Rec.GetFilter(Invoice) <> '' then
+            Rec.FilterPartialInvoiced();
 
-        SetSecurityFilterOnRespCenter();
+        Rec.SetSecurityFilterOnRespCenter();
 
         JobQueueActive := PurchasesPayablesSetup.JobQueueActive();
 
-        CopyBuyFromVendorFilter();
+        Rec.CopyBuyFromVendorFilter();
     end;
 
     var
@@ -972,11 +972,11 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         WorkflowWebhookManagement: Codeunit "Workflow Webhook Management";
     begin
-        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RecordId());
+        OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId());
 
-        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RecordId());
+        CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(Rec.RecordId());
 
-        WorkflowWebhookManagement.GetCanRequestAndCanCancel(RecordId(), CanRequestApprovalForFlow, CanCancelApprovalForFlow);
+        WorkflowWebhookManagement.GetCanRequestAndCanCancel(Rec.RecordId(), CanRequestApprovalForFlow, CanCancelApprovalForFlow);
     end;
 
     procedure SkipShowingLinesWithoutVAT()

@@ -17,31 +17,31 @@ page 5232675 "BET FN Quality Check Typ Crits"
         {
             repeater(Group)
             {
-                field("Quality Check Type"; "Quality Check Type")
+                field("Quality Check Type"; Rec."Quality Check Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Type.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Line No."; "Line No.")
+                field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
-                field("Quality Check Criteria"; "Quality Check Criteria")
+                field("Quality Check Criteria"; Rec."Quality Check Criteria")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Criteria.';
                 }
-                field("Quality Check Criteria Desc."; "Quality Check Criteria Desc.")
+                field("Quality Check Criteria Desc."; Rec."Quality Check Criteria Desc.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Criteria Desc.';
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';

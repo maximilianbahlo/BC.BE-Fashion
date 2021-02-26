@@ -17,22 +17,22 @@ page 5079266 "BET FN Shop Classification"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
                 }
-                field("Default Turnover Distrib. %"; "Default Turnover Distrib. %")
+                field("Default Turnover Distrib. %"; Rec."Default Turnover Distrib. %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Turnover Distrib. %.';
@@ -40,7 +40,7 @@ page 5079266 "BET FN Shop Classification"
                     Enabled = (NOT ShareVisible_G);
                     Visible = (NOT ShareVisible_G);
                 }
-                field("Share of Branches %"; "Share of Branches %")
+                field("Share of Branches %"; Rec."Share of Branches %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Share of Branches %.';
@@ -53,7 +53,7 @@ page 5079266 "BET FN Shop Classification"
                         CurrPage.Update();
                     end;
                 }
-                field("Share Total %"; "Share Total %")
+                field("Share Total %"; Rec."Share Total %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Share Total %.';
@@ -80,7 +80,7 @@ page 5079266 "BET FN Shop Classification"
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     begin
-        TestShare();
+        Rec.TestShare();
     end;
 
     var

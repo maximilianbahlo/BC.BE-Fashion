@@ -17,33 +17,33 @@ page 5407834 "BET FN Component Providing Crd"
         {
             group(Allgemein)
             {
-                Editable = NOT "Providing Registered";
-                field("No."; "No.")
+                Editable = not Rec."Providing Registered";
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
-                        AssistEdit();
+                        Rec.AssistEdit();
                     end;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                 }
-                field("Vendor Component Location Code"; "Vendor Component Location Code")
+                field("Vendor Component Location Code"; Rec."Vendor Component Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Component Location Code.';
@@ -52,19 +52,19 @@ page 5407834 "BET FN Component Providing Crd"
                 group(Control5079206)
                 {
                     ShowCaption = false;
-                    field("Shipment Date"; "Shipment Date")
+                    field("Shipment Date"; Rec."Shipment Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shipment Date.';
                     }
-                    field("Initial Shipment Date"; "Initial Shipment Date")
+                    field("Initial Shipment Date"; Rec."Initial Shipment Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Initial Shipment Date.';
                         Editable = false;
                     }
                 }
-                field("Providing Registered"; "Providing Registered")
+                field("Providing Registered"; Rec."Providing Registered")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the providing is registered.';
@@ -74,7 +74,7 @@ page 5407834 "BET FN Component Providing Crd"
             part(Control5079214; "BET FN Component Prov Subp")
             {
                 ApplicationArea = All;
-                Editable = NOT "Providing Registered";
+                Editable = not Rec."Providing Registered";
                 SubPageLink = "Document No." = FIELD("No.");
             }
         }

@@ -22,7 +22,7 @@ page 5079261 "BET FN Order Correction"
                 group(Control5079225)
                 {
                     ShowCaption = false;
-                    field("No."; "No.")
+                    field("No."; Rec."No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
@@ -30,11 +30,11 @@ page 5079261 "BET FN Order Correction"
 
                         trigger OnAssistEdit()
                         begin
-                            if AssistEdit(xRec) then
+                            if Rec.AssistEdit(xRec) then
                                 CurrPage.Update();
                         end;
                     }
-                    field(Type; Type)
+                    field(Type; Rec.Type)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Type.';
@@ -42,15 +42,15 @@ page 5079261 "BET FN Order Correction"
 
                         trigger OnValidate()
                         begin
-                            if Type = Type::"New Shipment Date" then
-                                "Cancel Reason Code" := ''
+                            if Rec.Type = Rec.Type::"New Shipment Date" then
+                                Rec."Cancel Reason Code" := ''
                             else
-                                "New Shipment Date" := 0D;
+                                Rec."New Shipment Date" := 0D;
                             EnableFields();
                             CurrPage.Update();
                         end;
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
@@ -61,14 +61,14 @@ page 5079261 "BET FN Order Correction"
                         Description = 'beterna CLI 08.11.2018';
                         ShowCaption = false;
                         Visible = CancelReasonCodeVISIBLE_G;
-                        field("Cancel Reason Code"; "Cancel Reason Code")
+                        field("Cancel Reason Code"; Rec."Cancel Reason Code")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Cancel Reason Code.';
 
                             trigger OnValidate()
                             begin
-                                CalcFields("Cancel Reason Description");
+                                Rec.CalcFields("Cancel Reason Description");
                             end;
                         }
                     }
@@ -77,7 +77,7 @@ page 5079261 "BET FN Order Correction"
                         Description = 'beterna CLI 08.11.2018';
                         ShowCaption = false;
                         Visible = CancelReasonDescVISIBLE_G;
-                        field("Cancel Reason Description"; "Cancel Reason Description")
+                        field("Cancel Reason Description"; Rec."Cancel Reason Description")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the Cancel Reason Description.';
@@ -88,7 +88,7 @@ page 5079261 "BET FN Order Correction"
                         Description = 'beterna CLI 08.11.2018';
                         ShowCaption = false;
                         Visible = NewShipmentDateVISIBLE_G;
-                        field("New Shipment Date"; "New Shipment Date")
+                        field("New Shipment Date"; Rec."New Shipment Date")
                         {
                             ApplicationArea = All;
                             Tooltip = 'Specifies the New Shipment Date.';
@@ -98,24 +98,24 @@ page 5079261 "BET FN Order Correction"
                 group(Control5079237)
                 {
                     ShowCaption = false;
-                    field("Processing Date"; "Processing Date")
+                    field("Processing Date"; Rec."Processing Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Processing Date.';
                         Editable = false;
                     }
-                    field("Shipment Date Filter"; "Shipment Date Filter")
+                    field("Shipment Date Filter"; Rec."Shipment Date Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shipment Date Filter.';
                         Caption = 'Shipment Date Filter';
                     }
-                    field("Order Type (variable)"; "Order Type (variable)")
+                    field("Order Type (variable)"; Rec."Order Type (variable)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Order Type (variable).';
                     }
-                    field("By Substitute Save Price/Disc"; "By Substitute Save Price/Disc")
+                    field("By Substitute Save Price/Disc"; Rec."By Substitute Save Price/Disc")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the By Substitute Save Price/Disc.';
@@ -124,42 +124,42 @@ page 5079261 "BET FN Order Correction"
                 group(Control5079215)
                 {
                     ShowCaption = false;
-                    field("Process Sales Orders"; "Process Sales Orders")
+                    field("Process Sales Orders"; Rec."Process Sales Orders")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Process Sales Orders.';
                     }
-                    field("From Order No."; "From Order No.")
+                    field("From Order No."; Rec."From Order No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the From Order No.';
                     }
-                    field("To Order No."; "To Order No.")
+                    field("To Order No."; Rec."To Order No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the To Order No.';
                     }
-                    field("Customer Filter"; "Customer Filter")
+                    field("Customer Filter"; Rec."Customer Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Customer Filter.';
                     }
-                    field("Location Filter"; "Location Filter")
+                    field("Location Filter"; Rec."Location Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Location Filter.';
                     }
-                    field("Agent Filter"; "Agent Filter")
+                    field("Agent Filter"; Rec."Agent Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Agent Filter.';
                     }
-                    field("Order Season"; "Order Season")
+                    field("Order Season"; Rec."Order Season")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Order Season.';
                     }
-                    field(Status; Status)
+                    field(Status; Rec.Status)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Status.';
@@ -309,7 +309,7 @@ page 5079261 "BET FN Order Correction"
 
     trigger OnAfterGetRecord()
     begin
-        CalcFields("Cancel Reason Description");
+        Rec.CalcFields("Cancel Reason Description");
         EnableFields();
     end;
 
@@ -330,20 +330,20 @@ page 5079261 "BET FN Order Correction"
     [Scope('OnPrem')]
     procedure EnableFields()
     begin
-        case Type of
-            Type::"New Shipment Date":
+        case Rec.Type of
+            Rec.Type::"New Shipment Date":
                 begin
                     NewShipmentDateVISIBLE_G := true;
                     CancelReasonCodeVISIBLE_G := false;
                     CancelReasonDescVISIBLE_G := false;
                 end;
-            Type::Cancel:
+            Rec.Type::Cancel:
                 begin
                     NewShipmentDateVISIBLE_G := false;
                     CancelReasonCodeVISIBLE_G := true;
                     CancelReasonDescVISIBLE_G := true;
                 end;
-            Type::Substitute:
+            Rec.Type::Substitute:
                 begin
                     NewShipmentDateVISIBLE_G := false;
                     CancelReasonCodeVISIBLE_G := true;
@@ -357,7 +357,7 @@ page 5079261 "BET FN Order Correction"
 
     local procedure CustomerFilterGOnAfterValidate()
     begin
-        SetFilter("Customer Filter", CustomerFilter_G);
+        Rec.SetFilter("Customer Filter", CustomerFilter_G);
         CurrPage.Update();
     end;
 

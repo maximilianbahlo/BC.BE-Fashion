@@ -1,12 +1,15 @@
 /// <summary>
-/// [availability]
-/// Modules: 
+/// 
+/// 
+/// Modules: [availability]
 /// </summary>
 page 5079457 "BET FN Availability Editing"
 {
     // beterna DAN 11.05.17 #811 Umstellung auf echte temporäre Page + Optimierung
     // beterna TK 11.06.19 Size Caption auf 40 gestellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Availability Editing';
     DeleteAllowed = false;
@@ -56,42 +59,42 @@ page 5079457 "BET FN Availability Editing"
                 group(Control50002)
                 {
                     ShowCaption = false;
-                    field("Item No."; "Item No.")
+                    field("Item No."; Rec."Item No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
-                    field(Description; Description)
+                    field(Description; Rec.Description)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description.';
                         Caption = 'Description';
                         Editable = false;
                     }
-                    field("Size Run"; "Size Run")
+                    field("Size Run"; Rec."Size Run")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size Run.';
                         Caption = 'Size Run Code';
                         Editable = false;
                     }
-                    field(Colour; Colour)
+                    field(Colour; Rec.Colour)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Colour.';
                         Caption = 'Colour Code';
                         Editable = false;
                     }
-                    field("Description 2"; "Description 2")
+                    field("Description 2"; Rec."Description 2")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description 2.';
                         Caption = 'Description 2';
                         Editable = false;
                     }
-                    field("Description 3"; "Description 3")
+                    field("Description 3"; Rec."Description 3")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Description 3.';
@@ -116,7 +119,7 @@ page 5079457 "BET FN Availability Editing"
             }
             repeater(TableBox)
             {
-                field(Date; Date)
+                field(Date; Rec.Date)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Date.';
@@ -124,14 +127,14 @@ page 5079457 "BET FN Availability Editing"
                     Style = Strong;
                     StyleExpr = DateEmphasize;
                 }
-                field("Start Date"; "Start Date")
+                field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date.';
                     Editable = false;
                     Visible = false;
                 }
-                field("End Date"; "End Date")
+                field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Date.';
@@ -147,13 +150,13 @@ page 5079457 "BET FN Availability Editing"
                     Style = Strong;
                     StyleExpr = CWTextEmphasize;
                 }
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Text.';
                     Editable = false;
                 }
-                field("Field 1"; "Field 1")
+                field("Field 1"; Rec."Field 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 1.';
@@ -164,18 +167,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 1", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 1", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 1" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 1"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 1"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 1" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 1"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 1"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 1"), "Field 1");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 1"), Rec."Field 1");
                     end;
                 }
-                field("Field 2"; "Field 2")
+                field("Field 2"; Rec."Field 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 2.';
@@ -187,18 +190,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 2", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 2", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 2" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 2"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 2"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 2" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 2"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 2"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 2"), "Field 2");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 2"), Rec."Field 2");
                     end;
                 }
-                field("Field 3"; "Field 3")
+                field("Field 3"; Rec."Field 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 3.';
@@ -210,18 +213,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 3", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 3", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 3" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 3"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 3"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 3" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 3"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 3"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 3"), "Field 3");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 3"), Rec."Field 3");
                     end;
                 }
-                field("Field 4"; "Field 4")
+                field("Field 4"; Rec."Field 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 4.';
@@ -233,18 +236,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 4", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 4", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 4" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 4"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 4"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 4" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 4"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 4"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 4"), "Field 4");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 4"), Rec."Field 4");
                     end;
                 }
-                field("Field 5"; "Field 5")
+                field("Field 5"; Rec."Field 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 5.';
@@ -256,18 +259,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 5", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 5", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 5" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 5"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 5"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 5" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 5"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 5"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 5"), "Field 5");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 5"), Rec."Field 5");
                     end;
                 }
-                field("Field 6"; "Field 6")
+                field("Field 6"; Rec."Field 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 6.';
@@ -279,18 +282,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 6", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 6", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 6" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 6"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 6"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 6" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 6"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 6"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 6"), "Field 6");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 6"), Rec."Field 6");
                     end;
                 }
-                field("Field 7"; "Field 7")
+                field("Field 7"; Rec."Field 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 7.';
@@ -302,18 +305,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 7", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 7", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 7" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 7"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 7"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 7" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 7"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 7"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 7"), "Field 7");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 7"), Rec."Field 7");
                     end;
                 }
-                field("Field 8"; "Field 8")
+                field("Field 8"; Rec."Field 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 8.';
@@ -325,18 +328,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 8", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 8", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 8" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 8"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 8"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 8" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 8"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 8"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 8"), "Field 8");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 8"), Rec."Field 8");
                     end;
                 }
-                field("Field 9"; "Field 9")
+                field("Field 9"; Rec."Field 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 9.';
@@ -348,18 +351,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 9", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 9", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 9" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 9"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 9"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 9" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 9"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 9"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 9"), "Field 9");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 9"), Rec."Field 9");
                     end;
                 }
-                field("Field 10"; "Field 10")
+                field("Field 10"; Rec."Field 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 10.';
@@ -371,18 +374,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 10", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 10", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 10" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 10"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 10"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 10" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 10"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 10"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 10"), "Field 10");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 10"), Rec."Field 10");
                     end;
                 }
-                field("Field 11"; "Field 11")
+                field("Field 11"; Rec."Field 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 11.';
@@ -394,18 +397,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 11", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 11", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 11" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 11"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 11"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 11" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 11"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 11"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 11"), "Field 11");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 11"), Rec."Field 11");
                     end;
                 }
-                field("Field 12"; "Field 12")
+                field("Field 12"; Rec."Field 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 12.';
@@ -417,18 +420,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 12", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 12", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 12" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 12"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 12"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 12" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 12"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 12"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 12"), "Field 12");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 12"), Rec."Field 12");
                     end;
                 }
-                field("Field 13"; "Field 13")
+                field("Field 13"; Rec."Field 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 13.';
@@ -440,18 +443,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 13", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 13", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 13" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 13"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 13"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 13" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 13"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 13"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 13"), "Field 13");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 13"), Rec."Field 13");
                     end;
                 }
-                field("Field 14"; "Field 14")
+                field("Field 14"; Rec."Field 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 14.';
@@ -463,18 +466,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 14", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 14", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 14" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 14"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 14"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 14" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 14"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 14"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 14"), "Field 14");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 14"), Rec."Field 14");
                     end;
                 }
-                field("Field 15"; "Field 15")
+                field("Field 15"; Rec."Field 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 15.';
@@ -486,18 +489,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 15", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 15", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 15" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 15"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 15"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 15" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 15"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 15"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 15"), "Field 15");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 15"), Rec."Field 15");
                     end;
                 }
-                field("Field 16"; "Field 16")
+                field("Field 16"; Rec."Field 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 16.';
@@ -509,18 +512,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 16", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 16", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 16" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 16"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 16"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 16" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 16"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 16"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 16"), "Field 16");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 16"), Rec."Field 16");
                     end;
                 }
-                field("Field 17"; "Field 17")
+                field("Field 17"; Rec."Field 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 17.';
@@ -532,18 +535,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 17", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 17", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 17" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 17"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 17"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 17" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 17"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 17"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 17"), "Field 17");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 17"), Rec."Field 17");
                     end;
                 }
-                field("Field 18"; "Field 18")
+                field("Field 18"; Rec."Field 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 18.';
@@ -555,18 +558,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 18", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 18", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 18" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 18"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 18"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 18" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 18"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 18"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 18"), "Field 18");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 18"), Rec."Field 18");
                     end;
                 }
-                field("Field 19"; "Field 19")
+                field("Field 19"; Rec."Field 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 19.';
@@ -578,18 +581,18 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 19", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 19", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 19" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 19"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 19"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 19" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 19"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 19"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 19"), "Field 19");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 19"), Rec."Field 19");
                     end;
                 }
-                field("Field 20"; "Field 20")
+                field("Field 20"; Rec."Field 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Field 20.';
@@ -601,15 +604,15 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue("Field 20", true);
+                        MatrixMgt_GC.FormatValue(Rec."Field 20", true);
 
-                        if "Line Type" = "Line Type"::"To ship" then begin
-                            "Field 20" := CheckAvailability(Rec, AvailabilityMatrixLineTemp_GTT, FieldNo("Field 20"));
-                            UpdateRemQuantity(xRec, Rec, AvailMatrixLineShowTemp_GTT, FieldNo("Field 20"));
+                        if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
+                            Rec."Field 20" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 20"));
+                            UpdateRemQuantity(xRec, Rec, TempAvailMatrixLineShow_GTT, Rec.FieldNo("Field 20"));
                         end;
 
                         ModifyTempRecord();
-                        FieldOnAfterValidate(FieldNo("Field 20"), "Field 20");
+                        FieldOnAfterValidate(Rec.FieldNo("Field 20"), Rec."Field 20");
                     end;
                 }
                 field("Total Quantity Text"; TotalQuantityText)
@@ -618,13 +621,13 @@ page 5079457 "BET FN Availability Editing"
                     Tooltip = 'Specifies the Total Quantity Text.';
                     //The property BlankZero is only supported on fields of type BigInteger, Boolean, Integer, Decimal, Duration, Enum, and Option.
                     //BlankZero = true;
-                    CaptionClass = FieldCaption("Total Quantity");
+                    CaptionClass = Rec.FieldCaption("Total Quantity");
                     Caption = 'Total';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = "Total QuantityEmphasize";
                 }
-                field("Amount Total"; "Amount Total")
+                field("Amount Total"; Rec."Amount Total")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount Total.';
@@ -662,7 +665,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnAction()
                     begin
-                        SetCompleteShipmentDate(AvailabilityMatrixLineTemp_GTT, AvailMatrixLineShowTemp_GTT);
+                        SetCompleteShipmentDate(TempAvailabilityMatrixLine_GTT, TempAvailMatrixLineShow_GTT);
                     end;
                 }
                 action(Transfer)
@@ -691,10 +694,10 @@ page 5079457 "BET FN Availability Editing"
     var
         AvailabilityInformation_LP: Page "BET FN Availability Info";
     begin
-        AvailMatrixLineShowTemp_GTT.Reset();
-        AvailMatrixLineShowTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Size);
-        if AvailMatrixLineShowTemp_GTT.FindFirst() then
-            AvailabilityInformation_LP.UpdateSizeCaptions(SizeCaptions_G, AvailMatrixLineShowTemp_GTT);
+        TempAvailMatrixLineShow_GTT.Reset();
+        TempAvailMatrixLineShow_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Size);
+        if TempAvailMatrixLineShow_GTT.FindFirst() then
+            AvailabilityInformation_LP.UpdateSizeCaptions(SizeCaptions_G, TempAvailMatrixLineShow_GTT);
     end;
 
     trigger OnAfterGetRecord()
@@ -705,7 +708,7 @@ page 5079457 "BET FN Availability Editing"
         DateOnFormat();
         CWTextGOnFormat();
         SizeFieldFormat_G := GetSizeFieldFormat();
-        TotalQuantityText := Format("Total Quantity");
+        TotalQuantityText := Format(Rec."Total Quantity");
         TotalQuantityTextOnFormat(TotalQuantityText);
         AmountTotalOnFormat();
     end;
@@ -759,7 +762,7 @@ page 5079457 "BET FN Availability Editing"
         OrderType_LT: Record "BET FN Order Type";
         UserSetup_LT: Record "User Setup";
     begin
-        AvailMatrixLineShowTemp_GTT.Copy(Rec, true);  //beterna DAN 11.05.17
+        TempAvailMatrixLineShow_GTT.Copy(Rec, true);  //beterna DAN 11.05.17
 
         UpdateAvailability();
         DisplaySizes();
@@ -767,7 +770,7 @@ page 5079457 "BET FN Availability Editing"
         UserSetup_LT.Get(UserId());
         FashionSetup_GT.Get();
 
-        MatrixBufferTemp_GTT.TestField("Source Type", Database::"Sales Line");
+        TempMatrixBuffer_GTT.TestField("Source Type", Database::"Sales Line");
 
         SalesHeader_GT.Get(SalesLine_GT."Document Type", SalesLine_GT."Document No.");
         if OrderType_LT.Get(OrderType_LT.Type::Sale, SalesHeader_GT."BET FN Order Type Variable") then
@@ -781,10 +784,10 @@ page 5079457 "BET FN Availability Editing"
     end;
 
     var
-        AvailabilityMatrixLineTemp_GTT: Record "BET FN Availability Matrix Ln" temporary;
-        AvailMatrixLineShowTemp_GTT: Record "BET FN Availability Matrix Ln" temporary;
+        TempAvailabilityMatrixLine_GTT: Record "BET FN Availability Matrix Ln" temporary;
+        TempAvailMatrixLineShow_GTT: Record "BET FN Availability Matrix Ln" temporary;
         SalesLine_GT: Record "Sales Line";
-        MatrixBufferTemp_GTT: Record "BET FN Matrix Buffer" temporary;
+        TempMatrixBuffer_GTT: Record "BET FN Matrix Buffer" temporary;
         FashionSetup_GT: Record "BET FN Fashion Setup";
         SalesHeader_GT: Record "Sales Header";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
@@ -903,10 +906,10 @@ page 5079457 "BET FN Availability Editing"
     var
         CWTxt: Label 'CW %1.', Comment = '%1';
     begin
-        if Date = 0D then
+        if Rec.Date = 0D then
             CWText_G := ''
         else
-            CWText_G := StrSubstNo(CWTxt, Date2DWY(Date, 2));
+            CWText_G := StrSubstNo(CWTxt, Date2DWY(Rec.Date, 2));
     end;
 
     [Scope('OnPrem')]
@@ -921,9 +924,9 @@ page 5079457 "BET FN Availability Editing"
         MatrixBuffer_PT.Reset();
         if MatrixBuffer_PT.Find('-') then
             repeat
-                MatrixBufferTemp_GTT.Init();
-                MatrixBufferTemp_GTT.TransferFields(MatrixBuffer_PT);
-                MatrixBufferTemp_GTT.Insert();
+                TempMatrixBuffer_GTT.Init();
+                TempMatrixBuffer_GTT.TransferFields(MatrixBuffer_PT);
+                TempMatrixBuffer_GTT.Insert();
             until MatrixBuffer_PT.Next() = 0;
     end;
 
@@ -932,14 +935,14 @@ page 5079457 "BET FN Availability Editing"
         // AvailMatrixLineShowTemp_GTT := Rec;
         // AvailMatrixLineShowTemp_GTT."Line Modified" := TRUE;
         // AvailMatrixLineShowTemp_GTT.Modify();
-        "Line Modified" := true;
-        Modify();
+        Rec."Line Modified" := true;
+        Rec.Modify();
 
-        AvailabilityMatrixLineTemp_GTT.Get("Source Type", "Source Document Type", "Source Document No.", "Item No.", "Size Run",
-          Colour, "Line No.");
-        AvailabilityMatrixLineTemp_GTT := Rec;
-        AvailabilityMatrixLineTemp_GTT."Line Modified" := true;
-        AvailabilityMatrixLineTemp_GTT.Modify();
+        TempAvailabilityMatrixLine_GTT.Get(Rec."Source Type", Rec."Source Document Type", Rec."Source Document No.", Rec."Item No.", Rec."Size Run",
+          Rec.Colour, Rec."Line No.");
+        TempAvailabilityMatrixLine_GTT := Rec;
+        TempAvailabilityMatrixLine_GTT."Line Modified" := true;
+        TempAvailabilityMatrixLine_GTT.Modify();
     end;
 
     [Scope('OnPrem')]
@@ -1182,23 +1185,23 @@ page 5079457 "BET FN Availability Editing"
     [Scope('OnPrem')]
     procedure DisplaySizes()
     var
-        MatrixBufferTemp_LTT: Record "BET FN Matrix Buffer" temporary;
+        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
         IntegerBuffer_L: Integer;
     begin
-        AvailabilityMatrixLineTemp_GTT.Reset();
-        AvailabilityMatrixLineTemp_GTT.SetRange("Line Type", AvailabilityMatrixLineTemp_GTT."Line Type"::Size);
-        if AvailabilityMatrixLineTemp_GTT.Find('-') then
+        TempAvailabilityMatrixLine_GTT.Reset();
+        TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Size);
+        if TempAvailabilityMatrixLine_GTT.Find('-') then
             repeat
-                MatrixBufferTemp_LTT.Init();
-                MatrixBufferTemp_LTT."Entry No." := AvailabilityMatrixLineTemp_GTT."Line No.";
-                MatrixBufferTemp_LTT."Item No." := AvailabilityMatrixLineTemp_GTT."Item No.";
-                MatrixBufferTemp_LTT."Size Run" := AvailabilityMatrixLineTemp_GTT."Size Run";
-                MatrixBufferTemp_LTT.Insert();
-            until AvailabilityMatrixLineTemp_GTT.Next() = 0;
-        AvailabilityMatrixLineTemp_GTT.Reset();
+                TempMatrixBuffer_LTT.Init();
+                TempMatrixBuffer_LTT."Entry No." := TempAvailabilityMatrixLine_GTT."Line No.";
+                TempMatrixBuffer_LTT."Item No." := TempAvailabilityMatrixLine_GTT."Item No.";
+                TempMatrixBuffer_LTT."Size Run" := TempAvailabilityMatrixLine_GTT."Size Run";
+                TempMatrixBuffer_LTT.Insert();
+            until TempAvailabilityMatrixLine_GTT.Next() = 0;
+        TempAvailabilityMatrixLine_GTT.Reset();
 
-        IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(MatrixBufferTemp_LTT);
+        IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(TempMatrixBuffer_LTT);
 
         "Total QuantityVisible" := IntegerBuffer_L > 1;
         "Field 2Visible" := IntegerBuffer_L > 1;
@@ -1382,7 +1385,7 @@ page 5079457 "BET FN Availability Editing"
 
             for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
                 FieldRefAvail_LFR := RecRefAvail_LTR.Field(Index_L - 801);
-                DistributeOrderQuantity(AvailabilityMatrixLine_PT, AvailabilityMatrixLineTemp_GTT, AvailMatrixLineShowTemp_GTT,
+                DistributeOrderQuantity(AvailabilityMatrixLine_PT, TempAvailabilityMatrixLine_GTT, TempAvailMatrixLineShow_GTT,
                   Index_L - 801, Format(FieldRefAvail_LFR.Value()));
             end;
         end;
@@ -1390,13 +1393,13 @@ page 5079457 "BET FN Availability Editing"
         AvailabilityMatrixLine_PT.Reset();
         AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::Order);
         if AvailabilityMatrixLine_PT.FindFirst() then
-            UpdateTotals(AvailabilityMatrixLine_PT, AvailMatrixLineShowTemp_GTT);
+            UpdateTotals(AvailabilityMatrixLine_PT, TempAvailMatrixLineShow_GTT);
 
         AvailabilityMatrixLine_PT.Reset();
         AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::"To ship");
         if AvailabilityMatrixLine_PT.Find('-') then
             repeat
-                UpdateTotals(AvailabilityMatrixLine_PT, AvailMatrixLineShowTemp_GTT);
+                UpdateTotals(AvailabilityMatrixLine_PT, TempAvailMatrixLineShow_GTT);
             until AvailabilityMatrixLine_PT.Next() = 0;
     end;
 
@@ -1405,7 +1408,7 @@ page 5079457 "BET FN Availability Editing"
     var
         SalesHeader_LT: Record "Sales Header";
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        MatrixBufferTemp_LTT: Record "BET FN Matrix Buffer" temporary;
+        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         RecRefAvail_LTR: RecordRef;
         RecRefSales_LTR: RecordRef;
         FieldRefAvail_LFR: FieldRef;
@@ -1522,18 +1525,18 @@ page 5079457 "BET FN Availability Editing"
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Size);
         if MatrixBuffer_PT.Find('-') then
             repeat
-                MatrixBufferTemp_LTT.Init();
-                MatrixBufferTemp_LTT.TransferFields(MatrixBuffer_PT);
-                MatrixBufferTemp_LTT.Insert();
+                TempMatrixBuffer_LTT.Init();
+                TempMatrixBuffer_LTT.TransferFields(MatrixBuffer_PT);
+                TempMatrixBuffer_LTT.Insert();
             until MatrixBuffer_PT.Next() = 0;
 
         MatrixBuffer_PT.Reset();
 
-        MatrixBufferTemp_LTT.Reset();
-        if MatrixBufferTemp_LTT.Find('-') then
+        TempMatrixBuffer_LTT.Reset();
+        if TempMatrixBuffer_LTT.Find('-') then
             repeat
-                MatrixMgt_GC.CreateTotals(MatrixBuffer_PT, MatrixBufferTemp_LTT."Entry No.");
-            until MatrixBufferTemp_LTT.Next() = 0;
+                MatrixMgt_GC.CreateTotals(MatrixBuffer_PT, TempMatrixBuffer_LTT."Entry No.");
+            until TempMatrixBuffer_LTT.Next() = 0;
 
         HasChanged_G := true;
     end;
@@ -1544,13 +1547,13 @@ page 5079457 "BET FN Availability Editing"
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.DeleteAll();
 
-        MatrixBufferTemp_GTT.Reset();
-        if MatrixBufferTemp_GTT.Find('-') then
+        TempMatrixBuffer_GTT.Reset();
+        if TempMatrixBuffer_GTT.Find('-') then
             repeat
                 MatrixBuffer_PT.Init();
-                MatrixBuffer_PT.TransferFields(MatrixBufferTemp_GTT);
+                MatrixBuffer_PT.TransferFields(TempMatrixBuffer_GTT);
                 MatrixBuffer_PT.Insert();
-            until MatrixBufferTemp_GTT.Next() = 0;
+            until TempMatrixBuffer_GTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -1646,7 +1649,7 @@ page 5079457 "BET FN Availability Editing"
         if AvailabilityMatrixLine_PT.Find('-') then
             repeat
                 RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
-                for Index_L := AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1") to AvailabilityMatrixLineTemp_GTT.FieldNo("Field 20") do begin
+                for Index_L := TempAvailabilityMatrixLine_GTT.FieldNo("Field 1") to TempAvailabilityMatrixLine_GTT.FieldNo("Field 20") do begin
                     FieldRef_LFR := RecRef_LTR.Field(Index_L);
                     FieldRef_LFR.Value('');
                 end;
@@ -1663,7 +1666,7 @@ page 5079457 "BET FN Availability Editing"
         AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::Remaining);
         AvailabilityMatrixLine_PT.FindFirst();
         RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
-        for Index_L := AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1") to AvailabilityMatrixLineTemp_GTT.FieldNo("Field 20") do begin
+        for Index_L := TempAvailabilityMatrixLine_GTT.FieldNo("Field 1") to TempAvailabilityMatrixLine_GTT.FieldNo("Field 20") do begin
             FieldRef_LFR := RecRef_LTR.Field(Index_L);
             FieldRef_LFR.Value(Format(RecRefOrder_LTR.Field(Index_L)));
         end;
@@ -1675,7 +1678,7 @@ page 5079457 "BET FN Availability Editing"
         if AvailMatrixLineShow_PT.Find('-') then
             repeat
                 RecRef_LTR.GetTable(AvailMatrixLineShow_PT);
-                for Index_L := AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1") to AvailabilityMatrixLineTemp_GTT.FieldNo("Field 20") do begin
+                for Index_L := TempAvailabilityMatrixLine_GTT.FieldNo("Field 1") to TempAvailabilityMatrixLine_GTT.FieldNo("Field 20") do begin
                     FieldRef_LFR := RecRef_LTR.Field(Index_L);
                     FieldRef_LFR.Value('');
                 end;
@@ -1692,7 +1695,7 @@ page 5079457 "BET FN Availability Editing"
         AvailMatrixLineShow_PT.SetRange("Line Type", AvailMatrixLineShow_PT."Line Type"::Remaining);
         AvailMatrixLineShow_PT.FindFirst();
         RecRef_LTR.GetTable(AvailMatrixLineShow_PT);
-        for Index_L := AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1") to AvailabilityMatrixLineTemp_GTT.FieldNo("Field 20") do begin
+        for Index_L := TempAvailabilityMatrixLine_GTT.FieldNo("Field 1") to TempAvailabilityMatrixLine_GTT.FieldNo("Field 20") do begin
             FieldRef_LFR := RecRef_LTR.Field(Index_L);
             FieldRef_LFR.Value(Format(RecRefOrder_LTR.Field(Index_L)));
         end;
@@ -1728,7 +1731,7 @@ page 5079457 "BET FN Availability Editing"
         if AvailMatrixLineShow_PT.Find('-') then
             repeat
                 RecRefAvail_LTR.GetTable(AvailMatrixLineShow_PT);
-                for Index_L := AvailMatrixLineShowTemp_GTT.FieldNo("Field 1") to AvailMatrixLineShowTemp_GTT.FieldNo("Field 20") do begin
+                for Index_L := TempAvailMatrixLineShow_GTT.FieldNo("Field 1") to TempAvailMatrixLineShow_GTT.FieldNo("Field 20") do begin
                     if not Evaluate(DecimalBufferOrder_L, Format(RecRefOrder_LTR.Field(Index_L))) then
                         DecimalBufferOrder_L := 0;
 
@@ -1736,9 +1739,9 @@ page 5079457 "BET FN Availability Editing"
                         DecimalBufferAvail_L := 0;
 
                     if DecimalBufferAvail_L < DecimalBufferOrder_L then
-                        Index_L := AvailMatrixLineShowTemp_GTT.FieldNo("Field 20")
+                        Index_L := TempAvailMatrixLineShow_GTT.FieldNo("Field 20")
                     else
-                        if Index_L = AvailMatrixLineShowTemp_GTT.FieldNo("Field 20") then
+                        if Index_L = TempAvailMatrixLineShow_GTT.FieldNo("Field 20") then
                             CompletShipmentDateFound_L := true;
                 end;
             until (AvailMatrixLineShow_PT.Next() = 0) or CompletShipmentDateFound_L;
@@ -1751,13 +1754,13 @@ page 5079457 "BET FN Availability Editing"
         AvailMatrixLineShow_PT.Reset();
         AvailMatrixLineShow_PT.SetRange("Line Type", AvailMatrixLineShow_PT."Line Type"::"To ship");
 
-        if not Evaluate(DateBuffer_L, Format(RecRefAvail_LTR.Field(AvailMatrixLineShowTemp_GTT.FieldNo(Date)))) then
+        if not Evaluate(DateBuffer_L, Format(RecRefAvail_LTR.Field(TempAvailMatrixLineShow_GTT.FieldNo(Date)))) then
             DateBuffer_L := 0D;
 
         AvailMatrixLineShow_PT.SetRange(Date, DateBuffer_L);
         if AvailMatrixLineShow_PT.FindFirst() then begin
             RecRefToShip_LTR.GetTable(AvailMatrixLineShow_PT);
-            for Index_L := AvailMatrixLineShowTemp_GTT.FieldNo("Field 1") to AvailMatrixLineShowTemp_GTT.FieldNo("Field 20") do begin
+            for Index_L := TempAvailMatrixLineShow_GTT.FieldNo("Field 1") to TempAvailMatrixLineShow_GTT.FieldNo("Field 20") do begin
                 FieldRef_LFR := RecRefToShip_LTR.Field(Index_L);
                 FieldRef_LFR.Value(Format(RecRefOrder_LTR.Field(Index_L)));
             end;
@@ -1769,7 +1772,7 @@ page 5079457 "BET FN Availability Editing"
         AvailMatrixLineShow_PT.Reset();
         AvailMatrixLineShow_PT.SetRange("Line Type", AvailMatrixLineShow_PT."Line Type"::"To ship");
 
-        if not Evaluate(DateBuffer_L, Format(RecRefAvail_LTR.Field(AvailMatrixLineShowTemp_GTT.FieldNo(Date)))) then
+        if not Evaluate(DateBuffer_L, Format(RecRefAvail_LTR.Field(TempAvailMatrixLineShow_GTT.FieldNo(Date)))) then
             DateBuffer_L := 0D;
 
         AvailMatrixLineShow_PT.SetRange(Date, DateBuffer_L);
@@ -1786,12 +1789,12 @@ page 5079457 "BET FN Availability Editing"
         AvailMatrixLineShow_PT.SetRange("Line Type", AvailMatrixLineShow_PT."Line Type"::Remaining);
         if AvailMatrixLineShow_PT.FindFirst() then begin
             RecRefRemaining_LTR.GetTable(AvailMatrixLineShow_PT);
-            for Index_L := AvailMatrixLineShowTemp_GTT.FieldNo("Field 1") to AvailMatrixLineShowTemp_GTT.FieldNo("Field 20") do begin
+            for Index_L := TempAvailMatrixLineShow_GTT.FieldNo("Field 1") to TempAvailMatrixLineShow_GTT.FieldNo("Field 20") do begin
                 FieldRef_LFR := RecRefRemaining_LTR.Field(Index_L);
                 FieldRef_LFR.Value('');
             end;
 
-            FieldRef_LFR := RecRefRemaining_LTR.Field(AvailMatrixLineShowTemp_GTT.FieldNo("Total Quantity"));
+            FieldRef_LFR := RecRefRemaining_LTR.Field(TempAvailMatrixLineShow_GTT.FieldNo("Total Quantity"));
             FieldRef_LFR.Value(0);
 
             RecRefRemaining_LTR.Modify();
@@ -1813,9 +1816,9 @@ page 5079457 "BET FN Availability Editing"
     procedure FilterAdditionalDateLines()
     begin
         if ShowAdditionalDateLines_G then
-            SetRange("Additional Date Line")
+            Rec.SetRange("Additional Date Line")
         else
-            SetRange("Additional Date Line", false);
+            Rec.SetRange("Additional Date Line", false);
     end;
 
     [Scope('OnPrem')]
@@ -1827,18 +1830,18 @@ page 5079457 "BET FN Availability Editing"
     [Scope('OnPrem')]
     procedure CallDisband()
     begin
-        DisbandIntoMatrixBuffer(SalesLine_GT, AvailMatrixLineShowTemp_GTT, MatrixBufferTemp_GTT);
+        DisbandIntoMatrixBuffer(SalesLine_GT, TempAvailMatrixLineShow_GTT, TempMatrixBuffer_GTT);
     end;
 
     [Scope('OnPrem')]
     procedure UpdateAvailability()
     var
-        AvailMatrixLineParamTemp_LTT: Record "BET FN Availability Matrix Ln" temporary;
+        TempAvailMatrixLineParam_LTT: Record "BET FN Availability Matrix Ln" temporary;
         AvailabilityInformation_LP: Page "BET FN Availability Info";
     begin
-        AvailabilityInformation_LP.CreateAvailabilityInfo(SalesLine_GT, AvailMatrixLineParamTemp_LTT, '', true, true);
-        AvailabilityInformation_LP.GetGlobalRecords(AvailabilityMatrixLineTemp_GTT, AvailMatrixLineShowTemp_GTT);
-        SetOrderQuantities(SalesLine_GT, MatrixBufferTemp_GTT, AvailMatrixLineShowTemp_GTT, AvailabilityMatrixLineTemp_GTT);
+        AvailabilityInformation_LP.CreateAvailabilityInfo(SalesLine_GT, TempAvailMatrixLineParam_LTT, '', true, true);
+        AvailabilityInformation_LP.GetGlobalRecords(TempAvailabilityMatrixLine_GTT, TempAvailMatrixLineShow_GTT);
+        SetOrderQuantities(SalesLine_GT, TempMatrixBuffer_GTT, TempAvailMatrixLineShow_GTT, TempAvailabilityMatrixLine_GTT);
     end;
 
     local procedure SetFieldsEditable()
@@ -1848,55 +1851,55 @@ page 5079457 "BET FN Availability Editing"
     begin
         LineEditable_L := IsEditable(Rec);
 
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 1"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 1"));
         "Field 1Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 2"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 2"));
         "Field 2Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 3"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 3"));
         "Field 3Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 4"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 4"));
         "Field 4Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 5"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 5"));
         "Field 5Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 6"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 6"));
         "Field 6Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 7"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 7"));
         "Field 7Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 8"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 8"));
         "Field 8Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 9"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 9"));
         "Field 9Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 10"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 10"));
         "Field 10Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 11"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 11"));
         "Field 11Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 12"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 12"));
         "Field 12Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 13"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 13"));
         "Field 13Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 14"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 14"));
         "Field 14Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 15"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 15"));
         "Field 15Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 16"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 16"));
         "Field 16Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 17"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 17"));
         "Field 17Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 18"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 18"));
         "Field 18Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 19"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 19"));
         "Field 19Editable" := Editable_L;
-        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(AvailMatrixLineShowTemp_GTT, Rec, FieldNo("Field 20"));
+        Editable_L := LineEditable_L and AvailabilityCalcMgt_GC.CheckIfVariantExists(TempAvailMatrixLineShow_GTT, Rec, Rec.FieldNo("Field 20"));
         "Field 20Editable" := Editable_L;
     end;
 
     local procedure FieldOnAfterValidate(FieldNo_P: Integer; FieldValue_P: Code[10])
     begin
-        if "Line Type" = "Line Type"::Order then
-            DistributeOrderQuantity(Rec, AvailabilityMatrixLineTemp_GTT, AvailMatrixLineShowTemp_GTT, FieldNo_P, FieldValue_P);
+        if Rec."Line Type" = Rec."Line Type"::Order then
+            DistributeOrderQuantity(Rec, TempAvailabilityMatrixLine_GTT, TempAvailMatrixLineShow_GTT, FieldNo_P, FieldValue_P);
 
-        UpdateTotals(Rec, AvailMatrixLineShowTemp_GTT);
-        Get("Source Type", "Source Document Type", "Source Document No.", "Item No.", "Size Run", Colour, "Line No.");
+        UpdateTotals(Rec, TempAvailMatrixLineShow_GTT);
+        Rec.Get(Rec."Source Type", Rec."Source Document Type", Rec."Source Document No.", Rec."Item No.", Rec."Size Run", Rec.Colour, Rec."Line No.");
         CurrPage.Update(false);
     end;
 
@@ -1904,7 +1907,7 @@ page 5079457 "BET FN Availability Editing"
     begin
         DateEmphasize := IsBold(Rec);
 
-        if "Additional Date Line" then;
+        if Rec."Additional Date Line" then;
     end;
 
     local procedure CWTextGOnFormat()
@@ -1918,12 +1921,12 @@ page 5079457 "BET FN Availability Editing"
         //     // BOLD
         // end;
 
-        case "Line Type" of
-            "Line Type"::"To ship":
+        case Rec."Line Type" of
+            Rec."Line Type"::"To ship":
                 exit('StandardAccent');
-            "Line Type"::Order:
+            Rec."Line Type"::Order:
                 exit('Ambiguous');
-            "Line Type"::Remaining:
+            Rec."Line Type"::Remaining:
                 exit('Subordinate');
         end;
     end;
@@ -1939,7 +1942,7 @@ page 5079457 "BET FN Availability Editing"
         if IsRed(Rec) then
             "Total QuantityAttention" := true;
 
-        if "Line Type" = "Line Type"::Available then
+        if Rec."Line Type" = Rec."Line Type"::Available then
             AvailabilityCalcMgt_GC.SetFullAvail(Text);
     end;
 

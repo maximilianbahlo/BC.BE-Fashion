@@ -19,43 +19,43 @@ page 5079289 "BET FN Retail Action List"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Salesperson Code"; "Salesperson Code")
+                field("Salesperson Code"; Rec."Salesperson Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Salesperson Code.';
                     Caption = 'Purchaser Code';
                 }
-                field("Status Code"; "Status Code")
+                field("Status Code"; Rec."Status Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status Code.';
                 }
-                field("Starting Date"; "Starting Date")
+                field("Starting Date"; Rec."Starting Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
-                field("Ending Date"; "Ending Date")
+                field("Ending Date"; Rec."Ending Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("Action Type"; "BET FN Action Type")
+                field("Action Type"; Rec."BET FN Action Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Action Type.';
                 }
-                field("Price relevant"; "BET FN Price Relevant")
+                field("Price relevant"; Rec."BET FN Price Relevant")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price relevant.';
@@ -158,7 +158,7 @@ page 5079289 "BET FN Retail Action List"
                             DefaultDimMultiple: Page "Default Dimensions-Multiple";
                         begin
                             CurrPage.SetSelectionFilter(Campaign);
-                            DefaultDimMultiple.SetMultiRecord(Campaign, FieldNo("No."));
+                            DefaultDimMultiple.SetMultiRecord(Campaign, Rec.FieldNo("No."));
                             DefaultDimMultiple.RunModal();
                         end;
                     }

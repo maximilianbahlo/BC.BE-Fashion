@@ -1,4 +1,3 @@
-#pragma implicitwith disable
 page 5079415 "BET FN BE-Code Setup"
 {
     ApplicationArea = All;
@@ -152,6 +151,3 @@ page 5079415 "BET FN BE-Code Setup"
             Password_G := BETFNBECodeFunctions.DecryptValue(Rec.Password);
     end;
 }
-
-#pragma implicitwith restore
-

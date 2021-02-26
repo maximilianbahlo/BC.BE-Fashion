@@ -18,19 +18,19 @@ page 5407793 "BET FN Factories Assigned"
         {
             repeater(Group)
             {
-                field("Vendor No."; "Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
-                field("Vendor Name"; "Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
-                field("Factory No."; "Factory No.")
+                field("Factory No."; Rec."Factory No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Factory No.';
@@ -40,17 +40,17 @@ page 5407793 "BET FN Factories Assigned"
                         CurrPage.Update();
                     end;
                 }
-                field("Factory Name"; "Factory Name")
+                field("Factory Name"; Rec."Factory Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Factory Name.';
                 }
-                field(Default; Default)
+                field(Default; Rec.Default)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies default factory.';
                 }
-                field(Certified; Certified)
+                field(Certified; Rec.Certified)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the factory is certified.';

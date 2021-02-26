@@ -18,37 +18,37 @@ page 5079240 "BET FN Price Classification"
             repeater(Control1)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("No. of Price Ranges"; "No. of Price Ranges")
+                field("No. of Price Ranges"; Rec."No. of Price Ranges")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Price Ranges.';
                 }
-                field("No. of Low"; "No. of Low")
+                field("No. of Low"; Rec."No. of Low")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Low price classes.';
                 }
-                field("No. of Normal"; "No. of Normal")
+                field("No. of Normal"; Rec."No. of Normal")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Normal price classes.';
                 }
-                field("No. of High"; "No. of High")
+                field("No. of High"; Rec."No. of High")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of High price classes.';
                 }
-                field("No. of Exclusiv"; "No. of Exclusiv")
+                field("No. of Exclusiv"; Rec."No. of Exclusiv")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Exclusiv price classes.';

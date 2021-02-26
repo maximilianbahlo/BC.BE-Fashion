@@ -19,7 +19,7 @@ page 5138674 "BET FN Calculation Lines Subp"
             repeater(Control1000000000)
             {
                 ShowCaption = false;
-                field("Row No."; "Row No.")
+                field("Row No."; Rec."Row No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Row No.';
@@ -27,7 +27,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                     Style = Strong;
                     StyleExpr = "Row No.Emphasize";
                 }
-                field("Row Description"; "Row Description")
+                field("Row Description"; Rec."Row Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Row Description.';
@@ -35,7 +35,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                     Style = Strong;
                     StyleExpr = "Row DescriptionEmphasize";
                 }
-                field(Totaling; Totaling)
+                field(Totaling; Rec.Totaling)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Totaling.';
@@ -43,14 +43,14 @@ page 5138674 "BET FN Calculation Lines Subp"
                     Style = Strong;
                     StyleExpr = TotalingEmphasize;
                 }
-                field("Comment from Template"; "Comment from Template")
+                field("Comment from Template"; Rec."Comment from Template")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comment from Template.';
                     Caption = 'Comment from template';
                     Visible = false;
                 }
-                field("Calculation 1"; "Calculation 1")
+                field("Calculation 1"; Rec."Calculation 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation 1.';
@@ -65,7 +65,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                         Calculation1OnAfterValidate();
                     end;
                 }
-                field("Calculation 2"; "Calculation 2")
+                field("Calculation 2"; Rec."Calculation 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation 2.';
@@ -80,7 +80,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                         Calculation2OnAfterValidate();
                     end;
                 }
-                field("Calculation 3"; "Calculation 3")
+                field("Calculation 3"; Rec."Calculation 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation 3.';
@@ -95,7 +95,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                         Calculation3OnAfterValidate();
                     end;
                 }
-                field("Calculation 4"; "Calculation 4")
+                field("Calculation 4"; Rec."Calculation 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation 4.';
@@ -111,7 +111,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                         Calculation4OnAfterValidate();
                     end;
                 }
-                field("Calculation 5"; "Calculation 5")
+                field("Calculation 5"; Rec."Calculation 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation 5.';
@@ -127,21 +127,21 @@ page 5138674 "BET FN Calculation Lines Subp"
                         Calculation5OnAfterValidate();
                     end;
                 }
-                field(Uncalculated; Uncalculated)
+                field(Uncalculated; Rec.Uncalculated)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Uncalculated.';
                     Caption = 'Warning';
                     Editable = false;
                 }
-                field("Line Type"; "Line Type")
+                field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Style = Strong;
                     StyleExpr = "Line TypeEmphasize";
                 }
-                field("Amount / %"; "Amount / %")
+                field("Amount / %"; Rec."Amount / %")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Amount / %.';
@@ -150,7 +150,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                     Style = Strong;
                     StyleExpr = "Amount / %Emphasize";
                 }
-                field(Currency; Currency)
+                field(Currency; Rec.Currency)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency.';
@@ -161,7 +161,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                         CurrencyOnAfterValidate();
                     end;
                 }
-                field("Currency Factor"; "Currency Factor")
+                field("Currency Factor"; Rec."Currency Factor")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Currency Factor.';
@@ -173,45 +173,45 @@ page 5138674 "BET FN Calculation Lines Subp"
                         CurrencyFactorOnAfterValidate();
                     end;
                 }
-                field("Target Value"; "Target Value")
+                field("Target Value"; Rec."Target Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Target Value.';
                     BlankZero = true;
                 }
-                field("Target Value Comment"; "Target Value Comment")
+                field("Target Value Comment"; Rec."Target Value Comment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Target Value Comment.';
                     Style = Strong;
                     StyleExpr = "Target Value CommentEmphasize";
                 }
-                field("Sales Type"; "Sales Type")
+                field("Sales Type"; Rec."Sales Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Type.';
                 }
-                field("Sales Code"; "Sales Code")
+                field("Sales Code"; Rec."Sales Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Code.';
                 }
-                field("For Calc.List is Purch Price"; "For Calc.List is Purch Price")
+                field("For Calc.List is Purch Price"; Rec."For Calc.List is Purch Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the For Calc.List is Purch Price.';
                 }
-                field("For Calc.List is Sales Price"; "For Calc.List is Sales Price")
+                field("For Calc.List is Sales Price"; Rec."For Calc.List is Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the For Calc.List is Sales Price.';
                 }
-                field("For Calc.List is GrSales Price"; "For Calc.List is GrSales Price")
+                field("For Calc.List is GrSales Price"; Rec."For Calc.List is GrSales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the For Calc.List is GrSales Price.';
                 }
-                field("For Calc.List is Margin"; "For Calc.List is Margin")
+                field("For Calc.List is Margin"; Rec."For Calc.List is Margin")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the For Calc.List is Margin.';
@@ -226,9 +226,9 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     trigger OnAfterGetRecord()
     begin
-        if "Line Type" in ["Line Type"::"Manueller Betrag",
-          "Line Type"::"Manuelle %",
-          "Line Type"::Ausgangswert]
+        if Rec."Line Type" in [Rec."Line Type"::"Manueller Betrag",
+          Rec."Line Type"::"Manuelle %",
+          Rec."Line Type"::Ausgangswert]
         then begin
             "Calculation 1Editable" := true;
             "Calculation 2Editable" := true;
@@ -322,7 +322,7 @@ page 5138674 "BET FN Calculation Lines Subp"
     var
         CalcHeader_LT: Record "BET FN Calculation Header";
     begin
-        if CalcHeader_LT.Get("No.") then begin
+        if CalcHeader_LT.Get(Rec."No.") then begin
             CalculationCaption[1] := '12,' + CalcHeader_LT."Description Calculation 1" + ',1';
             CalculationCaption[2] := '12,' + CalcHeader_LT."Description Calculation 2" + ',1';
             CalculationCaption[3] := '12,' + CalcHeader_LT."Description Calculation 3" + ',1';
@@ -335,7 +335,7 @@ page 5138674 "BET FN Calculation Lines Subp"
     var
         CalculationMgt_LC: Codeunit "BET FN Calculation Mgt";
     begin
-        Get("No.", "Line No.");
+        Rec.Get(Rec."No.", Rec."Line No.");
         CalculationMgt_LC.SetUncalculated(Rec, false);
     end;
 
@@ -344,7 +344,7 @@ page 5138674 "BET FN Calculation Lines Subp"
         CalculationHeader_LT: Record "BET FN Calculation Header";
     begin
         xRec := Rec;
-        if CalculationHeader_LT.Get("No.") then
+        if CalculationHeader_LT.Get(Rec."No.") then
             if CalculationHeader_LT.Status = CalculationHeader_LT.Status::Preparation then
                 CurrPage.Editable(true)
             else
@@ -388,17 +388,17 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure RowNoOnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Ergebnis Betrag", "Line Type"::"Ergebnis %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Ergebnis Betrag", Rec."Line Type"::"Ergebnis %"] then
             "Row No.Emphasize" := true
         else
             "Row No.Emphasize" := false;
 
-        case "Line Type" of
-            "Line Type"::"Manueller Betrag":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manueller Betrag":
                 "Row No.Attention" := true;
-            "Line Type"::"Manuelle %":
+            Rec."Line Type"::"Manuelle %":
                 "Row No.Attention" := true;
-            "Line Type"::Ausgangswert:
+            Rec."Line Type"::Ausgangswert:
                 ;
             else
                 "Row No.Attention" := false;
@@ -407,17 +407,17 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure RowDescriptionOnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Ergebnis Betrag", "Line Type"::"Ergebnis %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Ergebnis Betrag", Rec."Line Type"::"Ergebnis %"] then
             "Row DescriptionEmphasize" := true
         else
             "Row DescriptionEmphasize" := false;
 
-        case "Line Type" of
-            "Line Type"::"Manueller Betrag":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manueller Betrag":
                 "Row DescriptionAttention" := true;
-            "Line Type"::"Manuelle %":
+            Rec."Line Type"::"Manuelle %":
                 "Row DescriptionAttention" := true;
-            "Line Type"::Ausgangswert:
+            Rec."Line Type"::Ausgangswert:
                 ;
             else
                 "Row DescriptionAttention" := false;
@@ -426,12 +426,12 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure TotalingOnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Ergebnis Betrag", "Line Type"::"Ergebnis %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Ergebnis Betrag", Rec."Line Type"::"Ergebnis %"] then
             TotalingEmphasize := true
         else
             TotalingEmphasize := false;
 
-        if "Line Type" in ["Line Type"::"Manueller Betrag", "Line Type"::"Manuelle %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Manueller Betrag", Rec."Line Type"::"Manuelle %"] then
             TotalingAttention := true
         else
             TotalingAttention := false;
@@ -439,12 +439,12 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure Calculation1OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manueller Betrag":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manueller Betrag":
                 "Calculation 1Attention" := true;
-            "Line Type"::"Manuelle %":
+            Rec."Line Type"::"Manuelle %":
                 "Calculation 1Attention" := true;
-            "Line Type"::Ausgangswert:
+            Rec."Line Type"::Ausgangswert:
                 ;
             else
                 "Calculation 1Attention" := false;
@@ -453,12 +453,12 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure Calculation2OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manueller Betrag":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manueller Betrag":
                 "Calculation 2Attention" := true;
-            "Line Type"::"Manuelle %":
+            Rec."Line Type"::"Manuelle %":
                 "Calculation 2Attention" := true;
-            "Line Type"::Ausgangswert:
+            Rec."Line Type"::Ausgangswert:
                 ;
             else
                 "Calculation 2Attention" := false;
@@ -467,12 +467,12 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure Calculation3OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manueller Betrag":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manueller Betrag":
                 "Calculation 3Attention" := true;
-            "Line Type"::"Manuelle %":
+            Rec."Line Type"::"Manuelle %":
                 "Calculation 3Attention" := true;
-            "Line Type"::Ausgangswert:
+            Rec."Line Type"::Ausgangswert:
                 ;
             else
                 "Calculation 3Attention" := false;
@@ -481,12 +481,12 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure Calculation4OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manueller Betrag":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manueller Betrag":
                 "Calculation 4Attention" := true;
-            "Line Type"::"Manuelle %":
+            Rec."Line Type"::"Manuelle %":
                 "Calculation 4Attention" := true;
-            "Line Type"::Ausgangswert:
+            Rec."Line Type"::Ausgangswert:
                 ;
             else
                 "Calculation 4Attention" := false;
@@ -495,12 +495,12 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure Calculation5OnFormat()
     begin
-        case "Line Type" of
-            "Line Type"::"Manueller Betrag":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manueller Betrag":
                 "Calculation 5Attention" := true;
-            "Line Type"::"Manuelle %":
+            Rec."Line Type"::"Manuelle %":
                 "Calculation 5Attention" := true;
-            "Line Type"::Ausgangswert:
+            Rec."Line Type"::Ausgangswert:
                 ;
             else
                 "Calculation 5Attention" := false;
@@ -509,17 +509,17 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure LineTypeOnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Ergebnis Betrag", "Line Type"::"Ergebnis %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Ergebnis Betrag", Rec."Line Type"::"Ergebnis %"] then
             "Line TypeEmphasize" := true
         else
             "Line TypeEmphasize" := false;
 
-        case "Line Type" of
-            "Line Type"::"Manueller Betrag":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manueller Betrag":
                 "Line TypeAttention" := true;
-            "Line Type"::"Manuelle %":
+            Rec."Line Type"::"Manuelle %":
                 "Line TypeAttention" := true;
-            "Line Type"::Ausgangswert:
+            Rec."Line Type"::Ausgangswert:
                 ;
             else
                 "Line TypeAttention" := false;
@@ -528,17 +528,17 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     local procedure Amount37OnFormat()
     begin
-        if "Line Type" in ["Line Type"::"Ergebnis Betrag", "Line Type"::"Ergebnis %"] then
+        if Rec."Line Type" in [Rec."Line Type"::"Ergebnis Betrag", Rec."Line Type"::"Ergebnis %"] then
             "Amount / %Emphasize" := true
         else
             "Amount / %Emphasize" := false;
 
-        case "Line Type" of
-            "Line Type"::"Manueller Betrag":
+        case Rec."Line Type" of
+            Rec."Line Type"::"Manueller Betrag":
                 "Amount / %Attention" := true;
-            "Line Type"::"Manuelle %":
+            Rec."Line Type"::"Manuelle %":
                 "Amount / %Attention" := true;
-            "Line Type"::Ausgangswert:
+            Rec."Line Type"::Ausgangswert:
                 ;
             else
                 "Amount / %Attention" := false;

@@ -17,13 +17,13 @@ page 5232729 "BET FN Sales Area Mgt Activs"
             cuegroup(Distribution)
             {
                 Caption = 'Distribution';
-                field("Distribution - All"; "Distribution - All")
+                field("Distribution - All"; Rec."Distribution - All")
                 {
                     Tooltip = 'Specifies the value of the Distribution - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Item Distribution List";
                 }
-                field("Distribution - Open"; "Distribution - Open")
+                field("Distribution - Open"; Rec."Distribution - Open")
                 {
                     Tooltip = 'Specifies the value of the Distribution - Open field.';
                     ApplicationArea = All;
@@ -33,31 +33,31 @@ page 5232729 "BET FN Sales Area Mgt Activs"
             cuegroup(Replenishment)
             {
                 Caption = 'Replenishment';
-                field("Replenishment - From Location"; "Replenishment - From Location")
+                field("Replenishment - From Location"; Rec."Replenishment - From Location")
                 {
                     Tooltip = 'Specifies the value of the Replenishment - From Location field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Replenishment List";
                 }
-                field("Replenishment - Reorder"; "Replenishment - Reorder")
+                field("Replenishment - Reorder"; Rec."Replenishment - Reorder")
                 {
                     Tooltip = 'Specifies the value of the Replenishment - Reorder field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Replenishment List";
                 }
-                field("NOS Items"; "NOS Items")
+                field("NOS Items"; Rec."NOS Items")
                 {
                     Tooltip = 'Specifies the value of the NOS Items field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Item List";
                 }
-                field("NOS-Item-Colours"; "NOS-Item-Colours")
+                field("NOS-Item-Colours"; Rec."NOS-Item-Colours")
                 {
                     Tooltip = 'Specifies the value of the NOS-Item-Colours field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Assigned Colours";
                 }
-                field("NOS-Locations"; "NOS-Locations")
+                field("NOS-Locations"; Rec."NOS-Locations")
                 {
                     Tooltip = 'Specifies the value of the NOS-Locations field.';
                     ApplicationArea = All;
@@ -67,19 +67,19 @@ page 5232729 "BET FN Sales Area Mgt Activs"
             cuegroup("Price Management")
             {
                 Caption = 'Price Management';
-                field("Price Management - Open"; "Price Management - Open")
+                field("Price Management - Open"; Rec."Price Management - Open")
                 {
                     Tooltip = 'Specifies the value of the Price Management - Open field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Price Mgt List";
                 }
-                field("Price Management - Released"; "Price Management - Released")
+                field("Price Management - Released"; Rec."Price Management - Released")
                 {
                     Tooltip = 'Specifies the value of the Price Management - Released field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Price Mgt List";
                 }
-                field("Price Management - Posted"; "Price Management - Posted")
+                field("Price Management - Posted"; Rec."Price Management - Posted")
                 {
                     Tooltip = 'Specifies the value of the Price Management - Posted field.';
                     ApplicationArea = All;
@@ -89,14 +89,14 @@ page 5232729 "BET FN Sales Area Mgt Activs"
             cuegroup("Label Print Jobs")
             {
                 Caption = 'Label Print Jobs';
-                field("Label Print Jobs - All"; "Label Print Jobs - All")
+                field("Label Print Jobs - All"; Rec."Label Print Jobs - All")
                 {
                     Tooltip = 'Specifies the value of the Label Print Jobs - All field.';
                     ApplicationArea = All;
                     Caption = 'All';
                     DrillDownPageID = "BET FN Label Print Jobs";
                 }
-                field("Label Print Jobs - To Print"; "Label Print Jobs - To Print")
+                field("Label Print Jobs - To Print"; Rec."Label Print Jobs - To Print")
                 {
                     Tooltip = 'Specifies the value of the Label Print Jobs - To Print field.';
                     ApplicationArea = All;
@@ -158,10 +158,10 @@ page 5232729 "BET FN Sales Area Mgt Activs"
 
     trigger OnOpenPage()
     begin
-        Reset();
-        if not Get() then begin
-            Init();
-            Insert();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
         end;
     end;
 

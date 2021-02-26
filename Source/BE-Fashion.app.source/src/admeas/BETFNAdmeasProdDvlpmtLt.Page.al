@@ -22,42 +22,42 @@ page 5138694 "BET FN Admeas Prod Dvlpmt Lt"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("No."; "No.")
+                field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Admeasurement Scale No."; "Admeasurement Scale No.")
+                field("Admeasurement Scale No."; Rec."Admeasurement Scale No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Admeasurement Scale No.';
                 }
-                field("Gradin Size Run"; "Gradin Size Run")
+                field("Gradin Size Run"; Rec."Gradin Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size Run.';
                 }
-                field("Gradin Reference Size"; "Gradin Reference Size")
+                field("Gradin Reference Size"; Rec."Gradin Reference Size")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Reference Size.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';

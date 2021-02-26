@@ -2,7 +2,6 @@
 /// [adv-inv-inf]
 /// Modules: 
 /// </summary>
-//#pragma implicitwith disable
 codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 {
     // beterna ROP 13.06.18 - #1141 Anp. Fkt. InsertVariants, InsertEmptyLine, InsertQuantityInformation, InsertTheoreticalInventoryLine, InsertTotalLine
@@ -2470,6 +2469,3 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             until AdvancedInventoryInformation_RTT.Next() = 0;
     end;
 }
-
-//#pragma implicitwith restore
-
