@@ -25,15 +25,17 @@ codeunit 5138710 "BET FN BOM Component Functions"
         case true of
             // Component Item
             CalledByFieldNo_P in [BOMComponent_PT.FieldNo("Variant Code")]:
-                if BOMComponent_PT."Variant Code" <> '' then begin
-                    ItemVariant_LT.Get(BOMComponent_PT."No.", BOMComponent_PT."Variant Code");
-                    BOMComponent_PT."BET FN Component Size Run" := ItemVariant_LT."BET FN Size Run";
-                    BOMComponent_PT."BET FN Component Size" := ItemVariant_LT."BET FN Size";
-                    BOMComponent_PT."BET FN Component Colour" := ItemVariant_LT."BET FN Colour";
-                end else begin
-                    BOMComponent_PT.Validate("BET FN Component Size Run", '');
-                    BOMComponent_PT.Validate("BET FN Component Size", '');
-                    BOMComponent_PT.Validate("BET FN Component Colour", '');
+                begin
+                    if BOMComponent_PT."Variant Code" <> '' then begin
+                        ItemVariant_LT.Get(BOMComponent_PT."No.", BOMComponent_PT."Variant Code");
+                        BOMComponent_PT."BET FN Component Size Run" := ItemVariant_LT."BET FN Size Run";
+                        BOMComponent_PT."BET FN Component Size" := ItemVariant_LT."BET FN Size";
+                        BOMComponent_PT."BET FN Component Colour" := ItemVariant_LT."BET FN Colour";
+                    end else begin
+                        BOMComponent_PT.Validate("BET FN Component Size Run", '');
+                        BOMComponent_PT.Validate("BET FN Component Size", '');
+                        BOMComponent_PT.Validate("BET FN Component Colour", '');
+                    end;
                 end;
             (CalledByFieldNo_P = BOMComponent_PT.FieldNo("BET FN Component Size Run")) or
             (CalledByFieldNo_P = BOMComponent_PT.FieldNo("BET FN Component Size")) or
@@ -52,26 +54,29 @@ codeunit 5138710 "BET FN BOM Component Functions"
                         if BOMComponent_PT."Variant Code" <> '' then
                             BOMComponent_PT.Validate("Variant Code", '');
 
-                    if CalledByFieldNo_P = BOMComponent_PT.FieldNo("BET FN Component Colour") then
-                        if BOMComponent_PT."BET FN Component Colour" <> '' then
+                    if CalledByFieldNo_P = BOMComponent_PT.FieldNo("BET FN Component Colour") then begin
+                        if BOMComponent_PT."BET FN Component Colour" <> '' then begin
                             ColoursAssigned_LT.Get(BOMComponent_PT."No.", BOMComponent_PT."BET FN Component Colour");
-                    // BOMComponent_PT."Colour Description" := ColoursAssigned_LT."Colour Text";
-                    // end else begin
-                    //     // BOMComponent_PT."Colour Description" := '';
-                    // end;
+                            // BOMComponent_PT."Colour Description" := ColoursAssigned_LT."Colour Text";
+                        end else begin
+                            // BOMComponent_PT."Colour Description" := '';
+                        end;
+                    end;
                 end;
 
             // Source Item
             CalledByFieldNo_P in [BOMComponent_PT.FieldNo("BET FN Parent Variant Code")]:
-                if BOMComponent_PT."BET FN Parent Variant Code" <> '' then begin
-                    ItemVariant_LT.Get(BOMComponent_PT."Parent Item No.", BOMComponent_PT."BET FN Parent Variant Code");
-                    BOMComponent_PT."BET FN Parent Size Run" := ItemVariant_LT."BET FN Size Run";
-                    BOMComponent_PT."BET FN Parent Size" := ItemVariant_LT."BET FN Size";
-                    BOMComponent_PT."BET FN Parent Colour" := ItemVariant_LT."BET FN Colour";
-                end else begin
-                    BOMComponent_PT.Validate("BET FN Parent Size Run", '');
-                    BOMComponent_PT.Validate("BET FN Parent Size", '');
-                    BOMComponent_PT.Validate("BET FN Parent Colour", '');
+                begin
+                    if BOMComponent_PT."BET FN Parent Variant Code" <> '' then begin
+                        ItemVariant_LT.Get(BOMComponent_PT."Parent Item No.", BOMComponent_PT."BET FN Parent Variant Code");
+                        BOMComponent_PT."BET FN Parent Size Run" := ItemVariant_LT."BET FN Size Run";
+                        BOMComponent_PT."BET FN Parent Size" := ItemVariant_LT."BET FN Size";
+                        BOMComponent_PT."BET FN Parent Colour" := ItemVariant_LT."BET FN Colour";
+                    end else begin
+                        BOMComponent_PT.Validate("BET FN Parent Size Run", '');
+                        BOMComponent_PT.Validate("BET FN Parent Size", '');
+                        BOMComponent_PT.Validate("BET FN Parent Colour", '');
+                    end;
                 end;
             (CalledByFieldNo_P = BOMComponent_PT.FieldNo("BET FN Parent Size Run")) or
             (CalledByFieldNo_P = BOMComponent_PT.FieldNo("BET FN Parent Size")) or
@@ -90,13 +95,14 @@ codeunit 5138710 "BET FN BOM Component Functions"
                         if BOMComponent_PT."BET FN Parent Variant Code" <> '' then
                             BOMComponent_PT.Validate("BET FN Parent Variant Code", '');
 
-                    if CalledByFieldNo_P = BOMComponent_PT.FieldNo("BET FN Parent Colour") then
-                        if BOMComponent_PT."BET FN Parent Colour" <> '' then
+                    if CalledByFieldNo_P = BOMComponent_PT.FieldNo("BET FN Parent Colour") then begin
+                        if BOMComponent_PT."BET FN Parent Colour" <> '' then begin
                             ColoursAssigned_LT.Get(BOMComponent_PT."Parent Item No.", BOMComponent_PT."BET FN Parent Colour");
-                    //     // BOMComponent_PT."Parent Colour Description" := ColoursAssigned_LT."Colour Text";
-                    // end else begin
-                    //     // BOMComponent_PT."Parent Colour Description" := '';
-                    // end;
+                            // BOMComponent_PT."Parent Colour Description" := ColoursAssigned_LT."Colour Text";
+                        end else begin
+                            // BOMComponent_PT."Parent Colour Description" := '';
+                        end;
+                    end;
                 end;
         end;
     end;
@@ -123,11 +129,12 @@ codeunit 5138710 "BET FN BOM Component Functions"
                   ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
                   ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
                   ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
-        end else
+        end else begin
             if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
                 exit(true)
             else
                 exit(false);
+        end;
     end;
 
     [Scope('OnPrem')]

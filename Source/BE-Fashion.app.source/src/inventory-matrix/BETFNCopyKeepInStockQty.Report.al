@@ -29,9 +29,10 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
 
             trigger OnPreDataItem()
             begin
-                if LocationFilter_G = '' then
+                if LocationFilter_G = '' then begin
                     if not Confirm(CopyWithoutLocationFilterQst) then
                         Error(CancelledByUserErr);
+                end
             end;
         }
     }
@@ -58,8 +59,9 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
                         begin
                             LocationFilter_G := '';
                             Location_LT.Reset();
-                            if Page.RunModal(0, Location_LT) = Action::LookupOK then
+                            if Page.RunModal(0, Location_LT) = Action::LookupOK then begin
                                 LocationFilter_G := Location_LT.Code;
+                            end;
                         end;
                     }
                     field(IgnoreColours; IgnoreColours_P)
@@ -101,12 +103,13 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
     begin
         TempInventoryMatrixRec_GTT := InventoryMatrixRec_PT;
         InventoryMatrix_PT.Reset();
-        if InventoryMatrix_PT.Find('-') then
+        if InventoryMatrix_PT.Find('-') then begin
             repeat
                 TempInventoryMatrix_GTT.Init();
                 TempInventoryMatrix_GTT.TransferFields(InventoryMatrix_PT);
                 TempInventoryMatrix_GTT.Insert();
             until InventoryMatrix_PT.Next() = 0;
+        end;
     end;
 }
 

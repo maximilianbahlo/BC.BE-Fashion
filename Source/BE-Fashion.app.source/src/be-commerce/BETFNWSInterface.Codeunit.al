@@ -93,14 +93,17 @@ codeunit 5407542 "BET FN WS Interface"
         WebshopItemSelection_LT.SetRange("Webshop Channel Code", WebshopChannel_P);
         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
         WebshopItemSelection_LT.SetRange("Webshop Item", true);
-        if ChangedSince_P <> 0DT then
-            WebshopItemSelection_LT.SetFilter("Last Stock Change at", '>=%1', ChangedSince_P)
-        else
-            if ItemNo_P <> '' then
-                WebshopItemSelection_LT.SetRange(WebshopItemSelection_LT."Source Code 1", ItemNo_P)
-            else
-                if Incremental_P then
+        if ChangedSince_P <> 0DT then begin
+            WebshopItemSelection_LT.SetFilter("Last Stock Change at", '>=%1', ChangedSince_P);
+        end else begin
+            if ItemNo_P <> '' then begin
+                WebshopItemSelection_LT.SetRange(WebshopItemSelection_LT."Source Code 1", ItemNo_P);
+            end else begin
+                if Incremental_P then begin
                     WebshopItemSelection_LT.SetRange("Inventory Sent to Webshop", false);
+                end;
+            end;
+        end;
 
         InventoryExport_PX.SetCalledFromWebservice(true);
         InventoryExport_PX.SetWebshopChannel(WebshopChannel_P);
@@ -161,14 +164,17 @@ codeunit 5407542 "BET FN WS Interface"
         WebshopItemSelection_LT.SetRange("Webshop Channel Code", WebshopChannel_P);
         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
         WebshopItemSelection_LT.SetRange("Webshop Item", true);
-        if ChangedSince_P <> 0DT then
-            WebshopItemSelection_LT.SetFilter("Last Sales Price Change at", '>=%1', ChangedSince_P)
-        else
-            if ItemNo_P <> '' then
-                WebshopItemSelection_LT.SetRange(WebshopItemSelection_LT."Source Code 1", ItemNo_P)
-            else
-                if Incremental_P then
+        if ChangedSince_P <> 0DT then begin
+            WebshopItemSelection_LT.SetFilter("Last Sales Price Change at", '>=%1', ChangedSince_P);
+        end else begin
+            if ItemNo_P <> '' then begin
+                WebshopItemSelection_LT.SetRange(WebshopItemSelection_LT."Source Code 1", ItemNo_P);
+            end else begin
+                if Incremental_P then begin
                     WebshopItemSelection_LT.SetRange("Sales Prices Sent to Webshop", false);
+                end;
+            end;
+        end;
 
         PriceExport_PX.SetCalledFromWebservice(true);
         PriceExport_PX.SetWebshopChannel(WebshopChannel_P);
@@ -324,11 +330,13 @@ codeunit 5407542 "BET FN WS Interface"
         //...BEDAV bg SF 23.04.15
 
         Contact_LT.Reset();
-        if ContactNo_P <> '' then
+        if ContactNo_P <> '' then begin
             Contact_LT.SetRange("No.", ContactNo_P);
-        // else
-        // if Incremental_P then;
-        // todo Contact_LT.SetRange("Sent to Webshop",FALSE);
+        end else begin
+            if Incremental_P then begin
+                // todo Contact_LT.SETRANGE("Sent to Webshop",FALSE);
+            end;
+        end;
         ContactExport_PX.SetWebshopChannel(WebshopChannel_P);
         ContactExport_PX.SetTableView(Contact_LT);
     end;
@@ -500,7 +508,7 @@ codeunit 5407542 "BET FN WS Interface"
         Clear(Contact_LT);
         Contact_LT.SetCurrentKey("Search E-Mail");
         Contact_LT.SetRange("Search E-Mail", UpperCase(EMail_P));
-        if Contact_LT.FindFirst() then
+        if Contact_LT.FindFirst() then begin
             if Contact_LT.Next() = 0 then begin
                 Errortext_P := '';
                 WebshopEventJournal_LT.Filter := WebshopContact_LT.GetFilters();
@@ -514,6 +522,7 @@ codeunit 5407542 "BET FN WS Interface"
 
                 exit('');
             end;
+        end;
 
         Errortext_P := NoInfoFoundErr;
         WebshopEventJournal_LT.Filter := WebshopContact_LT.GetFilters();

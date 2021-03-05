@@ -27,7 +27,7 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
 
         if (Rec."BET FN Vendor Type" <> xRec."BET FN Vendor Type") and
                (xRec."BET FN Vendor Type" <> xRec."BET FN Vendor Type"::Vendor)
-            then
+            then begin
             case xRec."BET FN Vendor Type" of
                 xRec."BET FN Vendor Type"::Agency:
                     begin
@@ -46,6 +46,7 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
                             Error(CannotBeChangedErr, Rec.FieldCaption(Rec."BET FN Vendor Type"), FactoriesAssigned_LT.TableCaption());
                     end;
             end;
+        end;
     end;
 
     [Scope('OnPrem')]

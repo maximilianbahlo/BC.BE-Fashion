@@ -178,9 +178,10 @@ table 5079292 "BET FN Distribution Line Sale"
             var
                 ProposalNoExistsErr: Label 'Proposal No. not exists.';
             begin
-                if "Qty. Proposal" <> 0 then
+                if "Qty. Proposal" <> 0 then begin
                     if not CheckQtyProposal(Rec) then
                         Error(ProposalNoExistsErr);
+                end;
                 Validate("Numbers Of Qty. Proposal", 1);
             end;
         }
@@ -841,154 +842,154 @@ table 5079292 "BET FN Distribution Line Sale"
         LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Lot);
         LotLine_LT.SetRange("Attached to", BranchLine_PT."Attached to");
         if LotLine_LT.Find('-') then begin
-            if Evaluate(LM_L, LotLine_LT."Field 1") then
-                BranchLine_PT."Field 1" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 1") then begin
+                BranchLine_PT."Field 1" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 1" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 2") then
-                BranchLine_PT."Field 2" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 2") then begin
+                BranchLine_PT."Field 2" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 2" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 3") then
-                BranchLine_PT."Field 3" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 3") then begin
+                BranchLine_PT."Field 3" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 3" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 4") then
-                BranchLine_PT."Field 4" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 4") then begin
+                BranchLine_PT."Field 4" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 4" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 5") then
-                BranchLine_PT."Field 5" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 5") then begin
+                BranchLine_PT."Field 5" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 5" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 6") then
-                BranchLine_PT."Field 6" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 6") then begin
+                BranchLine_PT."Field 6" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 6" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 7") then
-                BranchLine_PT."Field 7" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 7") then begin
+                BranchLine_PT."Field 7" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 7" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 8") then
-                BranchLine_PT."Field 8" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 8") then begin
+                BranchLine_PT."Field 8" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 8" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 9") then
-                BranchLine_PT."Field 9" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 9") then begin
+                BranchLine_PT."Field 9" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 9" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 10") then
-                BranchLine_PT."Field 10" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 10") then begin
+                BranchLine_PT."Field 10" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 10" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 11") then
-                BranchLine_PT."Field 11" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 11") then begin
+                BranchLine_PT."Field 11" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 11" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 12") then
-                BranchLine_PT."Field 12" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 12") then begin
+                BranchLine_PT."Field 12" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 12" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 13") then
-                BranchLine_PT."Field 13" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 13") then begin
+                BranchLine_PT."Field 13" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 13" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 14") then
-                BranchLine_PT."Field 14" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 14") then begin
+                BranchLine_PT."Field 14" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 14" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 15") then
-                BranchLine_PT."Field 15" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 15") then begin
+                BranchLine_PT."Field 15" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 15" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 16") then
-                BranchLine_PT."Field 16" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 16") then begin
+                BranchLine_PT."Field 16" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 16" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 17") then
-                BranchLine_PT."Field 17" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 17") then begin
+                BranchLine_PT."Field 17" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 17" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 18") then
-                BranchLine_PT."Field 18" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 18") then begin
+                BranchLine_PT."Field 18" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 18" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 19") then
-                BranchLine_PT."Field 19" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 19") then begin
+                BranchLine_PT."Field 19" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 19" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 20") then
-                BranchLine_PT."Field 20" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 20") then begin
+                BranchLine_PT."Field 20" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 20" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 21") then
-                BranchLine_PT."Field 21" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 21") then begin
+                BranchLine_PT."Field 21" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 21" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 22") then
-                BranchLine_PT."Field 22" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 22") then begin
+                BranchLine_PT."Field 22" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 22" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 23") then
-                BranchLine_PT."Field 23" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 23") then begin
+                BranchLine_PT."Field 23" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 23" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 24") then
-                BranchLine_PT."Field 24" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 24") then begin
+                BranchLine_PT."Field 24" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 24" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 25") then
-                BranchLine_PT."Field 25" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 25") then begin
+                BranchLine_PT."Field 25" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 25" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 26") then
-                BranchLine_PT."Field 26" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 26") then begin
+                BranchLine_PT."Field 26" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 26" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 27") then
-                BranchLine_PT."Field 27" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 27") then begin
+                BranchLine_PT."Field 27" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 27" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 28") then
-                BranchLine_PT."Field 28" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 28") then begin
+                BranchLine_PT."Field 28" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 28" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 29") then
-                BranchLine_PT."Field 29" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 29") then begin
+                BranchLine_PT."Field 29" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 29" := '';
 
-            if Evaluate(LM_L, LotLine_LT."Field 30") then
-                BranchLine_PT."Field 30" := Format(LM_L * BranchLine_PT."Packing Units")
-            else
+            if Evaluate(LM_L, LotLine_LT."Field 30") then begin
+                BranchLine_PT."Field 30" := Format(LM_L * BranchLine_PT."Packing Units");
+            end else
                 BranchLine_PT."Field 30" := '';
 
             if BranchLine_PT."Field 1" = '0' then
@@ -1072,7 +1073,7 @@ table 5079292 "BET FN Distribution Line Sale"
             InventoryLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
             InventoryLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
             InventoryLine_LT.SetRange("Line Type", InventoryLine_LT."Line Type"::Inventory);
-            if InventoryLine_LT.Find('-') then
+            if InventoryLine_LT.Find('-') then begin
                 repeat
                     Clear(b_L);
                     Clear(v_L);
@@ -1264,6 +1265,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     DistributedLine_LT.Modify();
                     HoldLine_LT.Modify();
                 until InventoryLine_LT.Next() = 0;
+            end;
         end;
     end;
 
@@ -1648,154 +1650,154 @@ table 5079292 "BET FN Distribution Line Sale"
             QtyPurposeLine_LT.Find('-');
         end;
 
-        if (SizeLine_LT."Field 1" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 1")) then
-            Evaluate(DistributionLine_PT."Field 1", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 1" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 1")) then begin
+            Evaluate(DistributionLine_PT."Field 1", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 1");
 
-        if (SizeLine_LT."Field 2" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 2")) then
+        if (SizeLine_LT."Field 2" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 2")) then begin
             Evaluate(DistributionLine_PT."Field 2", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        end else
             Clear(DistributionLine_PT."Field 2");
 
-        if (SizeLine_LT."Field 3" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 3")) then
-            Evaluate(DistributionLine_PT."Field 3", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 3" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 3")) then begin
+            Evaluate(DistributionLine_PT."Field 3", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 3");
 
-        if (SizeLine_LT."Field 4" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 4")) then
-            Evaluate(DistributionLine_PT."Field 4", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 4" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 4")) then begin
+            Evaluate(DistributionLine_PT."Field 4", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 4");
 
-        if (SizeLine_LT."Field 5" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 5")) then
-            Evaluate(DistributionLine_PT."Field 5", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 5" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 5")) then begin
+            Evaluate(DistributionLine_PT."Field 5", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 5");
 
-        if (SizeLine_LT."Field 6" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 6")) then
-            Evaluate(DistributionLine_PT."Field 6", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 6" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 6")) then begin
+            Evaluate(DistributionLine_PT."Field 6", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 6");
 
-        if (SizeLine_LT."Field 7" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 7")) then
-            Evaluate(DistributionLine_PT."Field 7", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 7" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 7")) then begin
+            Evaluate(DistributionLine_PT."Field 7", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 7");
 
-        if (SizeLine_LT."Field 8" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 8")) then
-            Evaluate(DistributionLine_PT."Field 8", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 8" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 8")) then begin
+            Evaluate(DistributionLine_PT."Field 8", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 8");
 
-        if (SizeLine_LT."Field 9" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 9")) then
-            Evaluate(DistributionLine_PT."Field 9", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 9" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 9")) then begin
+            Evaluate(DistributionLine_PT."Field 9", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 9");
 
-        if (SizeLine_LT."Field 10" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 10")) then
-            Evaluate(DistributionLine_PT."Field 10", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 10" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 10")) then begin
+            Evaluate(DistributionLine_PT."Field 10", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 10");
 
-        if (SizeLine_LT."Field 11" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 11")) then
-            Evaluate(DistributionLine_PT."Field 11", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 11" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 11")) then begin
+            Evaluate(DistributionLine_PT."Field 11", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 11");
 
-        if (SizeLine_LT."Field 12" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 12")) then
-            Evaluate(DistributionLine_PT."Field 12", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 12" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 12")) then begin
+            Evaluate(DistributionLine_PT."Field 12", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 12");
 
-        if (SizeLine_LT."Field 13" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 13")) then
-            Evaluate(DistributionLine_PT."Field 13", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 13" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 13")) then begin
+            Evaluate(DistributionLine_PT."Field 13", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 13");
 
-        if (SizeLine_LT."Field 14" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 14")) then
-            Evaluate(DistributionLine_PT."Field 14", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 14" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 14")) then begin
+            Evaluate(DistributionLine_PT."Field 14", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 14");
 
-        if (SizeLine_LT."Field 15" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 15")) then
-            Evaluate(DistributionLine_PT."Field 15", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 15" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 15")) then begin
+            Evaluate(DistributionLine_PT."Field 15", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 15");
 
-        if (SizeLine_LT."Field 16" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 16")) then
-            Evaluate(DistributionLine_PT."Field 16", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 16" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 16")) then begin
+            Evaluate(DistributionLine_PT."Field 16", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 16");
 
-        if (SizeLine_LT."Field 17" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 17")) then
-            Evaluate(DistributionLine_PT."Field 17", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 17" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 17")) then begin
+            Evaluate(DistributionLine_PT."Field 17", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 17");
 
-        if (SizeLine_LT."Field 18" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 18")) then
-            Evaluate(DistributionLine_PT."Field 18", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 18" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 18")) then begin
+            Evaluate(DistributionLine_PT."Field 18", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 18");
 
-        if (SizeLine_LT."Field 19" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 19")) then
-            Evaluate(DistributionLine_PT."Field 19", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 19" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 19")) then begin
+            Evaluate(DistributionLine_PT."Field 19", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 19");
 
-        if (SizeLine_LT."Field 20" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 20")) then
-            Evaluate(DistributionLine_PT."Field 20", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 20" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 20")) then begin
+            Evaluate(DistributionLine_PT."Field 20", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 20");
 
-        if (SizeLine_LT."Field 21" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 21")) then
-            Evaluate(DistributionLine_PT."Field 21", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 21" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 21")) then begin
+            Evaluate(DistributionLine_PT."Field 21", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 21");
 
-        if (SizeLine_LT."Field 22" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 22")) then
-            Evaluate(DistributionLine_PT."Field 22", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 22" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 22")) then begin
+            Evaluate(DistributionLine_PT."Field 22", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 22");
 
-        if (SizeLine_LT."Field 23" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 23")) then
-            Evaluate(DistributionLine_PT."Field 23", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 23" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 23")) then begin
+            Evaluate(DistributionLine_PT."Field 23", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 23");
 
-        if (SizeLine_LT."Field 24" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 24")) then
-            Evaluate(DistributionLine_PT."Field 24", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 24" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 24")) then begin
+            Evaluate(DistributionLine_PT."Field 24", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 24");
 
-        if (SizeLine_LT."Field 25" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 25")) then
-            Evaluate(DistributionLine_PT."Field 25", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 25" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 25")) then begin
+            Evaluate(DistributionLine_PT."Field 25", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 25");
 
-        if (SizeLine_LT."Field 26" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 26")) then
-            Evaluate(DistributionLine_PT."Field 26", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 26" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 26")) then begin
+            Evaluate(DistributionLine_PT."Field 26", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 26");
 
-        if (SizeLine_LT."Field 27" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 27")) then
-            Evaluate(DistributionLine_PT."Field 27", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 27" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 27")) then begin
+            Evaluate(DistributionLine_PT."Field 27", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 27");
 
-        if (SizeLine_LT."Field 28" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 28")) then
-            Evaluate(DistributionLine_PT."Field 28", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 28" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 28")) then begin
+            Evaluate(DistributionLine_PT."Field 28", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 28");
 
-        if (SizeLine_LT."Field 29" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 29")) then
-            Evaluate(DistributionLine_PT."Field 29", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 29" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 29")) then begin
+            Evaluate(DistributionLine_PT."Field 29", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 29");
 
-        if (SizeLine_LT."Field 30" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 30")) then
-            Evaluate(DistributionLine_PT."Field 30", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"))
-        else
+        if (SizeLine_LT."Field 30" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 30")) then begin
+            Evaluate(DistributionLine_PT."Field 30", Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
             Clear(DistributionLine_PT."Field 30");
 
         if DistributionLine_PT."Field 1" = '0' then
@@ -1900,11 +1902,12 @@ table 5079292 "BET FN Distribution Line Sale"
         DistribLine2_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
         DistribLine2_LT.SetRange("Line Type", DistribLine2_LT."Line Type"::Branch);
         DistribLine2_LT.SetRange("Attached to", xBelongsTo_L);
-        if DistribLine2_LT.Find('-') then
+        if DistribLine2_LT.Find('-') then begin
             repeat
                 DistribLine2_LT."Ranking %" := Round(DistribLine2_LT.Ranking * RankingSummary_L / 100, 0.01);
                 DistribLine2_LT.Modify();
             until DistribLine2_LT.Next() = 0;
+        end;
         RankingSummary_L := 0;
     end;
 
@@ -1925,7 +1928,7 @@ table 5079292 "BET FN Distribution Line Sale"
         RestLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
         RestLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
         RestLine_LT.SetRange("Line Type", RestLine_LT."Line Type"::Rest);
-        if RestLine_LT.Find('-') then
+        if RestLine_LT.Find('-') then begin
             repeat
                 Clear(Summary_L);
                 Clear(Qty_L);
@@ -2355,6 +2358,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     RestLine_LT.Modify();
                 end;
             until RestLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -2747,7 +2751,7 @@ table 5079292 "BET FN Distribution Line Sale"
                 SizeRunsAssi_LT.SetRange("Size Run", DistributionHeader_PT."Size Run")
             else
                 SizeRunsAssi_LT.SetFilter("Size Run", ' <> %1', '');
-            if SizeRunsAssi_LT.Find('-') then
+            if SizeRunsAssi_LT.Find('-') then begin
                 repeat     // Size Run Loop
                     BelongsTo_G += 1;
                     LineNo_G += 100;
@@ -3047,7 +3051,7 @@ table 5079292 "BET FN Distribution Line Sale"
 
                     if (DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::Proposal) and
                        (DistributionHeader_PT."Qty. of Proposal Lines" > 0)
-                    then
+                    then begin
                         for i_L := 1 to DistributionHeader_PT."Qty. of Proposal Lines" do begin
                             LineNo_G += 100;
                             DistributionLine_LT.Init();
@@ -3062,6 +3066,7 @@ table 5079292 "BET FN Distribution Line Sale"
                             DistributionLine_LT.Sorting := DistributionLine_LT."Line No." * (-1);
                             DistributionLine_LT.Insert();
                         end;
+                    end;
 
                     Location_GT.Reset();
                     Location_GT.SetCurrentKey("BET FN Ranking", "BET FN Sequence");
@@ -3106,6 +3111,7 @@ table 5079292 "BET FN Distribution Line Sale"
                         until Location_GT.Next() = 0;
                     end;
                 until SizeRunsAssi_LT.Next() = 0;
+            end;
         end;
 
         CalculateRankingPercent(DistributionHeader_PT);
@@ -3136,7 +3142,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     BranchLine_LT.SetRange("Attached to", RestLine_LT."Attached to");
                     BranchLine_LT.SetFilter(Ranking, ' <> %1', 0);
 
-                    if BranchLine_LT.Find('-') then
+                    if BranchLine_LT.Find('-') then begin
                         repeat
                             BranchLine_LT."Packing Units" := BranchLine_LT."Packing Units" + 1;
                             CalculateBranchLineLotQty(BranchLine_LT, true);
@@ -3146,6 +3152,7 @@ table 5079292 "BET FN Distribution Line Sale"
                             RestLine_LT."Packing Units" := RestLine_LT."Packing Units" - 1;
                             RestLine_LT.Modify();
                         until (BranchLine_LT.Next() = 0) or (RestLine_LT."Packing Units" < 1);
+                    end;
                 end;
             until RestLine_LT.Next() = 0;
 
@@ -3163,7 +3170,7 @@ table 5079292 "BET FN Distribution Line Sale"
         RestLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
         RestLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
         RestLine_LT.SetRange("Line Type", RestLine_LT."Line Type"::Rest);
-        if RestLine_LT.Find('-') then
+        if RestLine_LT.Find('-') then begin
             repeat
                 BranchLine_LT.Reset();
                 BranchLine_LT.SetCurrentKey("Allocation Type", "Distribution No.", "Line Type", Ranking, Sorting, "Attached to");
@@ -3173,7 +3180,7 @@ table 5079292 "BET FN Distribution Line Sale"
                 BranchLine_LT.SetRange("Line Type", BranchLine_LT."Line Type"::Branch);
                 BranchLine_LT.SetFilter(Ranking, ' <> %1', 0);
                 BranchLine_LT.SetRange("Attached to", RestLine_LT."Attached to");
-                if BranchLine_LT.Find('-') then
+                if BranchLine_LT.Find('-') then begin
                     repeat
                         if Evaluate(RM_L, RestLine_LT."Field 1") and (RM_L > 0) then begin
                             if not Evaluate(FM_L, BranchLine_LT."Field 1") then
@@ -3358,7 +3365,9 @@ table 5079292 "BET FN Distribution Line Sale"
                         BranchLine_LT.Modify();
                         RestLine_LT.Modify();
                     until BranchLine_LT.Next() = 0;
+                end
             until RestLine_LT.Next() = 0;   // RestLine
+        end
     end;
 
     [Scope('OnPrem')]
@@ -3382,7 +3391,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     BranchLine_LT.SetRange("Line Type", BranchLine_LT."Line Type"::Branch);
                     BranchLine_LT.SetRange("Attached to", RestLine_LT."Attached to");
                     BranchLine_LT.SetRange("Qty. (Distributed)", false);    // don't distribute Lot if the quantities are distributed
-                    if BranchLine_LT.Find('-') then
+                    if BranchLine_LT.Find('-') then begin
                         repeat
                             BranchLine_LT.CalcFields("Ranking Total");
                             if BranchLine_LT."Ranking Total" <> 0 then
@@ -3398,6 +3407,7 @@ table 5079292 "BET FN Distribution Line Sale"
                             RestLine_LT."Packing Units" := RestLine_LT."Packing Units" - VM_L;
                             RestLine_LT.Modify();
                         until BranchLine_LT.Next() = 0;
+                    end;
                 end;
             until RestLine_LT.Next() = 0;
         CalculateRest(DistributionHeader_PT);
@@ -3416,7 +3426,7 @@ table 5079292 "BET FN Distribution Line Sale"
         RestLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
         RestLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
         RestLine_LT.SetRange("Line Type", RestLine_LT."Line Type"::Rest);
-        if RestLine_LT.Find('-') then
+        if RestLine_LT.Find('-') then begin
             repeat
                 BranchLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
                 BranchLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
@@ -3677,6 +3687,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     until BranchLine_LT.Next() = 0;
                 end;
             until RestLine_LT.Next() = 0;   // Restline
+        end;
     end;
 
     [Scope('OnPrem')]

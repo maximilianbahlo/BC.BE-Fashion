@@ -476,7 +476,7 @@ page 5232557 "BET FN Advice"
     begin
         AdviceLine_LT.Reset();
         AdviceLine_LT.SetRange("Document No.", AdviceHeader_PT."No.");
-        if AdviceLine_LT.Find('-') then
+        if AdviceLine_LT.Find('-') then begin
             repeat
                 PurchCommentLine_LT.Reset();
                 PurchCommentLine_LT.SetRange("Document Type", PurchCommentLine_LT."Document Type"::Order);
@@ -485,6 +485,7 @@ page 5232557 "BET FN Advice"
                 if not PurchCommentLine_LT.IsEmpty() then
                     exit(true);
             until AdviceLine_LT.Next() = 0;
+        end;
     end;
 
     local procedure ExpectedReceiptDateOnAfterVali()

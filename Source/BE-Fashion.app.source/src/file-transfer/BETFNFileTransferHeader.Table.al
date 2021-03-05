@@ -137,16 +137,18 @@ table 5407798 "BET FN File Transfer Header"
                 Object_LT.FilterGroup(2);
                 Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
                 Object_LT.FindSet();
-                if Page.RunModal(Page::Objects, Object_LT, Object_LT."Object ID") = Action::LookupOK then
+                if Page.RunModal(Page::Objects, Object_LT, Object_LT."Object ID") = Action::LookupOK then begin
                     Validate("Source Table No.", Object_LT."Object ID");
+                end;
             end;
 
             trigger OnValidate()
             var
                 AllObjWithCaption_LT: Record AllObjWithCaption;
             begin
-                if AllObjWithCaption_LT.Get(AllObjWithCaption_LT."Object Type"::Table, "Source Table No.") then
+                if AllObjWithCaption_LT.Get(AllObjWithCaption_LT."Object Type"::Table, "Source Table No.") then begin
                     "Source Table Name" := AllObjWithCaption_LT."Object Caption";
+                end;
             end;
         }
         field(20; "Source Table Name"; Text[30])

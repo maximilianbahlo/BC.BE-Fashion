@@ -54,11 +54,12 @@ codeunit 5079424 "BET FN Document Mailing Funcs"
         LR_L := 13;
         FF_L := 10;
         Clear(TextendedText_L);
-        if ExtendedTextLine_PT.GetFilters() <> '' then
+        if ExtendedTextLine_PT.GetFilters() <> '' then begin
             if ExtendedTextLine_PT.FindSet(false, false) then
                 repeat
                     TextendedText_L := TextendedText_L + Format(LR_L) + Format(FF_L) + ExtendedTextLine_PT.Text + '<br>';
                 until ExtendedTextLine_PT.Next() = 0;
+        end;
         TempEmailItem.SetBodyText(TextendedText_L);
 
         case SourceType of

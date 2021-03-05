@@ -367,9 +367,10 @@ table 5079368 "BET FN Fashion Default Dim"
     var
         Dim_LT: Record "BET FN Fashion Dimensions";
     begin
-        if AddText_P <> '' then
+        if AddText_P <> '' then begin
             if AddText_P[1] <> ' ' then
                 AddText_P := ' ' + AddText_P;
+        end;
 
         if DimCode_P <> '' then begin
             Dim_LT.Get(DimCode_P);

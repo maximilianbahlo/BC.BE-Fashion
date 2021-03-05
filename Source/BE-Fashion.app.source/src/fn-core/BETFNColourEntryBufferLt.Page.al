@@ -89,12 +89,13 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
         Rec.DeleteAll();
 
         ColourEntryBuffer_PT.Reset();
-        if ColourEntryBuffer_PT.Find('-') then
+        if ColourEntryBuffer_PT.Find('-') then begin
             repeat
                 Rec.Init();
                 Rec.TransferFields(ColourEntryBuffer_PT);
                 Rec.Insert();
             until ColourEntryBuffer_PT.Next() = 0;
+        end;
 
         CurrPage.Update(false);
     end;
@@ -106,12 +107,13 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
         ColourEntryBuffer_PT.DeleteAll();
 
         Rec.Reset();
-        if Rec.Find('-') then
+        if Rec.Find('-') then begin
             repeat
                 ColourEntryBuffer_PT.Init();
                 ColourEntryBuffer_PT.TransferFields(Rec);
                 ColourEntryBuffer_PT.Insert();
             until Rec.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]

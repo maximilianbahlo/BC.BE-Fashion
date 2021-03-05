@@ -521,16 +521,19 @@ report 5407612 "BET FN Brief Information Dyn"
     begin
         RequestID_G := 0;
         ReportName_G := ShortAnalysisLbl;
-        if Grouping_G <> 0 then
-            if Detail_G <> 0 then
-                ReportName_G := StrSubstNo('%1 %2 %3 / %4', ShortAnalysisLbl, ByLbl, Grouping_G, Detail_G)
-            else
+        if Grouping_G <> 0 then begin
+            if Detail_G <> 0 then begin
+                ReportName_G := StrSubstNo('%1 %2 %3 / %4', ShortAnalysisLbl, ByLbl, Grouping_G, Detail_G);
+            end else begin
                 ReportName_G := StrSubstNo('%1 %2 %3', ShortAnalysisLbl, ByLbl, Grouping_G)
-        else
-            if Detail_G <> 0 then
-                ReportName_G := StrSubstNo('%1 %2 %3', ShortAnalysisLbl, ByLbl, Detail_G)
-            else
+            end;
+        end else begin
+            if Detail_G <> 0 then begin
+                ReportName_G := StrSubstNo('%1 %2 %3', ShortAnalysisLbl, ByLbl, Detail_G);
+            end else begin
                 ReportName_G := ShortAnalysisLbl;
+            end;
+        end;
 
         CompanyName_G := StrSubstNo('%1: %2', CompanyLbl, CompanyName());
         ServerName_G := StrSubstNo('%1', WorkDate());
@@ -623,64 +626,72 @@ report 5407612 "BET FN Brief Information Dyn"
 
         case FilterType_P of
             FilterType_P::Detail:
-                case Detail_G of
-                    1:
-                        OLAPManagement_GC.CheckVendorFilter(DetailFilter_G);
-                    2:
-                        OLAPManagement_GC.CheckLocationFilter(DetailFilter_G);
-                    3:
-                        OLAPManagement_GC.CheckItemCategoryFilter(DetailFilter_G);
-                    4:
-                        OLAPManagement_GC.CheckMainWaregroupFilter(DetailFilter_G);
-                    5:
-                        OLAPManagement_GC.CheckBrandFilter(DetailFilter_G);
-                    6:
-                        OLAPManagement_GC.CheckSeasonFilter(DetailFilter_G);
+                begin
+                    case Detail_G of
+                        1:
+                            OLAPManagement_GC.CheckVendorFilter(DetailFilter_G);
+                        2:
+                            OLAPManagement_GC.CheckLocationFilter(DetailFilter_G);
+                        3:
+                            OLAPManagement_GC.CheckItemCategoryFilter(DetailFilter_G);
+                        4:
+                            OLAPManagement_GC.CheckMainWaregroupFilter(DetailFilter_G);
+                        5:
+                            OLAPManagement_GC.CheckBrandFilter(DetailFilter_G);
+                        6:
+                            OLAPManagement_GC.CheckSeasonFilter(DetailFilter_G);
+                    end;
                 end;
             FilterType_P::Filter1:
-                case Filter1_G of
-                    1:
-                        OLAPManagement_GC.CheckVendorFilter(FilterSelection1_G);
-                    2:
-                        OLAPManagement_GC.CheckLocationFilter(FilterSelection1_G);
-                    3:
-                        OLAPManagement_GC.CheckItemCategoryFilter(FilterSelection1_G);
-                    4:
-                        OLAPManagement_GC.CheckMainWaregroupFilter(FilterSelection1_G);
-                    5:
-                        OLAPManagement_GC.CheckBrandFilter(FilterSelection1_G);
-                    6:
-                        OLAPManagement_GC.CheckSeasonFilter(FilterSelection1_G);
+                begin
+                    case Filter1_G of
+                        1:
+                            OLAPManagement_GC.CheckVendorFilter(FilterSelection1_G);
+                        2:
+                            OLAPManagement_GC.CheckLocationFilter(FilterSelection1_G);
+                        3:
+                            OLAPManagement_GC.CheckItemCategoryFilter(FilterSelection1_G);
+                        4:
+                            OLAPManagement_GC.CheckMainWaregroupFilter(FilterSelection1_G);
+                        5:
+                            OLAPManagement_GC.CheckBrandFilter(FilterSelection1_G);
+                        6:
+                            OLAPManagement_GC.CheckSeasonFilter(FilterSelection1_G);
+                    end;
                 end;
             FilterType_P::Filter2:
-                case Filter2_G of
-                    1:
-                        OLAPManagement_GC.CheckVendorFilter(FilterSelection2_G);
-                    2:
-                        OLAPManagement_GC.CheckLocationFilter(FilterSelection2_G);
-                    3:
-                        OLAPManagement_GC.CheckItemCategoryFilter(FilterSelection2_G);
-                    4:
-                        OLAPManagement_GC.CheckMainWaregroupFilter(FilterSelection2_G);
-                    5:
-                        OLAPManagement_GC.CheckBrandFilter(FilterSelection2_G);
-                    6:
-                        OLAPManagement_GC.CheckSeasonFilter(FilterSelection2_G);
+                begin
+                    case Filter2_G of
+                        1:
+                            OLAPManagement_GC.CheckVendorFilter(FilterSelection2_G);
+                        2:
+                            OLAPManagement_GC.CheckLocationFilter(FilterSelection2_G);
+                        3:
+                            OLAPManagement_GC.CheckItemCategoryFilter(FilterSelection2_G);
+                        4:
+                            OLAPManagement_GC.CheckMainWaregroupFilter(FilterSelection2_G);
+                        5:
+                            OLAPManagement_GC.CheckBrandFilter(FilterSelection2_G);
+                        6:
+                            OLAPManagement_GC.CheckSeasonFilter(FilterSelection2_G);
+                    end;
                 end;
             FilterType_P::Grouping:
-                case Grouping_G of
-                    1:
-                        OLAPManagement_GC.CheckVendorFilter(GroupingFilter_G);
-                    2:
-                        OLAPManagement_GC.CheckLocationFilter(GroupingFilter_G);
-                    3:
-                        OLAPManagement_GC.CheckItemCategoryFilter(GroupingFilter_G);
-                    4:
-                        OLAPManagement_GC.CheckMainWaregroupFilter(GroupingFilter_G);
-                    5:
-                        OLAPManagement_GC.CheckBrandFilter(GroupingFilter_G);
-                    6:
-                        OLAPManagement_GC.CheckSeasonFilter(GroupingFilter_G);
+                begin
+                    case Grouping_G of
+                        1:
+                            OLAPManagement_GC.CheckVendorFilter(GroupingFilter_G);
+                        2:
+                            OLAPManagement_GC.CheckLocationFilter(GroupingFilter_G);
+                        3:
+                            OLAPManagement_GC.CheckItemCategoryFilter(GroupingFilter_G);
+                        4:
+                            OLAPManagement_GC.CheckMainWaregroupFilter(GroupingFilter_G);
+                        5:
+                            OLAPManagement_GC.CheckBrandFilter(GroupingFilter_G);
+                        6:
+                            OLAPManagement_GC.CheckSeasonFilter(GroupingFilter_G);
+                    end;
                 end;
         end;
     end;
@@ -801,8 +812,9 @@ report 5407612 "BET FN Brief Information Dyn"
                     DetailText_G := DelStr(StrSubstNo('%1 %2', Season_LT.Code, Season_LT.Description), 30);
                 end;
 
-            else
+            else begin
                 DetailText_G := '';
+            end;
         end;
     end;
 
@@ -854,8 +866,9 @@ report 5407612 "BET FN Brief Information Dyn"
                     GroupText_G := DelStr(StrSubstNo('%1 %2', Season_LT.Code, Season_LT.Description), 30);
                 end;
 
-            else
+            else begin
                 GroupText_G := '';
+            end;
         end;
     end;
 

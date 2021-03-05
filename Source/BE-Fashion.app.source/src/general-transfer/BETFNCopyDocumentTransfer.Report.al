@@ -128,7 +128,7 @@ report 5079234 "BET FN Copy Document Transfer"
     local procedure ValidateDocNo()
     begin
 
-        if DocNo = '' then
+        if DocNo = '' then begin
             case DocType_G of
                 DocType_G::"Transfer Order":
                     FromTransferHeader.Init();
@@ -136,8 +136,8 @@ report 5079234 "BET FN Copy Document Transfer"
                     FromTransferShptHeader_GT.Init();
                 DocType_G::"Posted Transfer Rcpt.":
                     FromTransferRcptHeader_GT.Init();
-            end
-        else
+            end;
+        end else begin
             case DocType_G of
                 DocType_G::"Transfer Order":
                     begin
@@ -166,8 +166,9 @@ report 5079234 "BET FN Copy Document Transfer"
                         FromTransferRcptHeader_GT."No." := '';
                     end;
             end;
+        end;
 
-        if DocNo <> '' then
+        if DocNo <> '' then begin
             case DocType_G of
                 DocType_G::"Transfer Order":
                     begin
@@ -196,7 +197,7 @@ report 5079234 "BET FN Copy Document Transfer"
                     end;
 
             end
-        else begin
+        end else begin
 
             TransferFromCode_G := '';
             TransferFromName_G := '';
@@ -210,16 +211,22 @@ report 5079234 "BET FN Copy Document Transfer"
     begin
         case DocType_G of
             DocType_G::"Transfer Order":
-                if Page.RunModal(0, FromTransferHeader) = Action::LookupOK then
-                    DocNo := FromTransferHeader."No.";
+                begin
+                    if Page.RunModal(0, FromTransferHeader) = Action::LookupOK then
+                        DocNo := FromTransferHeader."No.";
+                end;
 
             DocType_G::"Posted Transfer Shpt.":
-                if Page.RunModal(0, TransferShptHeader_GT) = Action::LookupOK then
-                    DocNo := TransferShptHeader_GT."No.";
+                begin
+                    if Page.RunModal(0, TransferShptHeader_GT) = Action::LookupOK then
+                        DocNo := TransferShptHeader_GT."No.";
+                end;
 
             DocType_G::"Posted Transfer Rcpt.":
-                if Page.RunModal(0, TransferRcptHeader_GT) = Action::LookupOK then
-                    DocNo := TransferRcptHeader_GT."No.";
+                begin
+                    if Page.RunModal(0, TransferRcptHeader_GT) = Action::LookupOK then
+                        DocNo := TransferRcptHeader_GT."No.";
+                end;
         end;
     end;
 

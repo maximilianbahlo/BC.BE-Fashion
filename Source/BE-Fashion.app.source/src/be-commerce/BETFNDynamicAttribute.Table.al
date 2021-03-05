@@ -80,14 +80,16 @@ table 5407548 "BET FN Dynamic Attribute"
                                                             '',
                                                             '',
                                                             '');
-            end else
+            end else begin
                 Error(CancelledByUserErr)
-        end else
+            end;
+        end else begin
             WebshopTextMgt_LC.DeleteWebshopDescriptions(Database::"BET FN Dynamic Attribute",
                                                         Code,
                                                         '',
                                                         '',
                                                         '');
+        end;
 
         WebshopMgt_GC.SetUpdateDynamicAttribute(Code);
     end;

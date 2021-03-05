@@ -86,36 +86,40 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 
         case true of
             CalledByFieldNo_P in [WarehouseActivityLine_PT.FieldNo("Variant Code")]:
-                if WarehouseActivityLine_PT."Variant Code" <> '' then begin
-                    ItemVariant_LT.Get(WarehouseActivityLine_PT."Item No.", WarehouseActivityLine_PT."Variant Code");
-                    WarehouseActivityLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
-                    WarehouseActivityLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
-                    WarehouseActivityLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
-                    WarehouseActivityLine_PT.Validate("BET FN Size Run");
-                    WarehouseActivityLine_PT.Validate("BET FN Size");
-                    WarehouseActivityLine_PT.Validate("BET FN Colour");
-                end else begin
-                    WarehouseActivityLine_PT.Validate("BET FN Size Run", '');
-                    WarehouseActivityLine_PT.Validate("BET FN Size", '');
-                    WarehouseActivityLine_PT.Validate("BET FN Colour", '');
+                begin
+                    if WarehouseActivityLine_PT."Variant Code" <> '' then begin
+                        ItemVariant_LT.Get(WarehouseActivityLine_PT."Item No.", WarehouseActivityLine_PT."Variant Code");
+                        WarehouseActivityLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+                        WarehouseActivityLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
+                        WarehouseActivityLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
+                        WarehouseActivityLine_PT.Validate("BET FN Size Run");
+                        WarehouseActivityLine_PT.Validate("BET FN Size");
+                        WarehouseActivityLine_PT.Validate("BET FN Colour");
+                    end else begin
+                        WarehouseActivityLine_PT.Validate("BET FN Size Run", '');
+                        WarehouseActivityLine_PT.Validate("BET FN Size", '');
+                        WarehouseActivityLine_PT.Validate("BET FN Colour", '');
+                    end;
                 end;
             (CalledByFieldNo_P = WarehouseActivityLine_PT.FieldNo("BET FN Size Run")) or
             (CalledByFieldNo_P = WarehouseActivityLine_PT.FieldNo("BET FN Size")) or
             (CalledByFieldNo_P = WarehouseActivityLine_PT.FieldNo("BET FN Colour")):
-                if (WarehouseActivityLine_PT."BET FN Size Run" <> '') and (WarehouseActivityLine_PT."BET FN Size" <> '')
-                    and (WarehouseActivityLine_PT."BET FN Colour" <> '')
-                then begin
-                    GetItemVariant_FN(ItemVariant_LT,
-                                        WarehouseActivityLine_PT."Item No.",
-                                        WarehouseActivityLine_PT."BET FN Size Run",
-                                        WarehouseActivityLine_PT."BET FN Size",
-                                        WarehouseActivityLine_PT."BET FN Colour",
-                                        true);
-                    if ItemVariant_LT.Code <> WarehouseActivityLine_PT."Variant Code" then
-                        WarehouseActivityLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
-                end else
-                    if WarehouseActivityLine_PT."Variant Code" <> '' then
-                        WarehouseActivityLine_PT.Validate("Variant Code", '');
+                begin
+                    if (WarehouseActivityLine_PT."BET FN Size Run" <> '') and (WarehouseActivityLine_PT."BET FN Size" <> '')
+                        and (WarehouseActivityLine_PT."BET FN Colour" <> '')
+                    then begin
+                        GetItemVariant_FN(ItemVariant_LT,
+                                            WarehouseActivityLine_PT."Item No.",
+                                            WarehouseActivityLine_PT."BET FN Size Run",
+                                            WarehouseActivityLine_PT."BET FN Size",
+                                            WarehouseActivityLine_PT."BET FN Colour",
+                                            true);
+                        if ItemVariant_LT.Code <> WarehouseActivityLine_PT."Variant Code" then
+                            WarehouseActivityLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
+                    end else
+                        if WarehouseActivityLine_PT."Variant Code" <> '' then
+                            WarehouseActivityLine_PT.Validate("Variant Code", '');
+                end;
         end;
 
         WarehouseActivityLine_PT."BET FN EAN Code" := '';
@@ -147,11 +151,12 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
                   ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
                   ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
                   ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
-        end else
+        end else begin
             if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
                 exit(true)
             else
                 exit(false);
+        end;
         // ...Fashion WHS
     end;
 

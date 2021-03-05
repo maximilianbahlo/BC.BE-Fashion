@@ -46,10 +46,12 @@ table 5407732 "BET FN Campaign Location Sched"
                 if "Starting Date" = 0D then
                     Error(YouHaveEnteredMsg, FieldCaption("Starting Date"));
 
-                if "Starting Date" <> xRec."Starting Date" then
-                    if Campaign_LT.Get("Campaign No.") then
+                if "Starting Date" <> xRec."Starting Date" then begin
+                    if Campaign_LT.Get("Campaign No.") then begin
                         if "Starting Date" < Campaign_LT."Starting Date" then
                             Message(EnteredDateIsBeforeStartingDateOfCampaignErr, FieldCaption("Starting Date"), Campaign_LT.FieldCaption("Starting Date"));
+                    end;
+                end;
             end;
         }
         field(4; "Ending Date"; Date)
@@ -71,10 +73,12 @@ table 5407732 "BET FN Campaign Location Sched"
                 if "Ending Date" = 0D then
                     Error(YouHaveEnteredMsg, FieldCaption("Ending Date"));
 
-                if "Ending Date" <> xRec."Ending Date" then
-                    if Campaign_LT.Get("Campaign No.") then
+                if "Ending Date" <> xRec."Ending Date" then begin
+                    if Campaign_LT.Get("Campaign No.") then begin
                         if "Ending Date" > Campaign_LT."Ending Date" then
                             Message(EnteredDateAfterEndDateOfCampaignMsg, FieldCaption("Ending Date"), Campaign_LT.FieldCaption("Ending Date"));
+                    end;
+                end;
             end;
         }
         field(5; Description; Text[50])

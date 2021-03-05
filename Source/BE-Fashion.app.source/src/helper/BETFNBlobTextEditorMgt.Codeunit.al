@@ -31,26 +31,29 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
 
         FieldRef_L := BLOBTable_P.Field(EditBLOBFieldNo_P);
 
-        if not DontModify_P then
+        if not DontModify_P then begin
             FieldRef_L.CalcField(); // sicher ist sicher
+        end;
 
         TempBLOB_LC.FromRecordRef(BLOBTable_P, EditBLOBFieldNo_P);
 
-        if not UseInternalEditor_P then
+        if not UseInternalEditor_P then begin
             exit(false)
-        else
+        end else begin
             if not ShowInternalEditor(Caption_P, TempBLOB_LC) then
                 exit(false);
-
+        end;
 
         TempBLOB_LC.CreateInStream(InStream_L);
-        while not InStream_L.EOS() do
+        while not InStream_L.EOS() do begin
             InStream_L.ReadText(Text_L);
+        end;
 
         FieldRef_L.Value(Text_L);
 
-        if not DontModify_P then
+        if not DontModify_P then begin
             BLOBTable_P.Modify(RunTrigger_P);
+        end;
 
         exit(true);
     end;
@@ -65,8 +68,9 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         // BLOB Feld in String umwandeln
         FieldRef_L := BLOBTable_P.Field(BLOBFieldNo_P);
 
-        if not DontModify_P then
+        if not DontModify_P then begin
             FieldRef_L.CalcField(); // sicher ist sicher
+        end;
 
         TempBLOB_LC.FromRecordRef(BLOBTable_P, BLOBFieldNo_P);
 
@@ -107,7 +111,7 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         BigText_L.AddText(Text_P);
 
         pos_L := BigText_L.TextPos(Replace1Txt);
-        if pos_L <> 0 then
+        if pos_L <> 0 then begin
             while pos_L <> 0 do begin
                 Clear(TmpText_L);
                 BigText_L.GetSubText(TmpText_L, 1, pos_L - 1);
@@ -121,9 +125,10 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
                     BigText_L.GetSubText(BigText_L, pos_L + StrLen(Replace1Txt));
 
                 pos_L := BigText_L.TextPos(Replace1Txt);
-            end
-        else
+            end;
+        end else begin
             BigText2_L := BigText_L;
+        end;
 
         Clear(Text_P);
         BigText2_L.GetSubText(Text_P, 1, MaxStrLen(Text_P));
@@ -165,10 +170,11 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
 
             if pos_L <> 0 then begin
                 BigText_P.GetSubText(OutText_L, 1, pos_L - 1);
-                if pos_L + StrLen(ReplaceFrom_P) > BigText_P.Length() then // Ersetzung am Ende korrekt behandeln
+                if pos_L + StrLen(ReplaceFrom_P) > BigText_P.Length() then begin // Ersetzung am Ende korrekt behandeln
                     Clear(BigText_P)
-                else
+                end else begin
                     BigText_P.GetSubText(BigText_P, pos_L + StrLen(ReplaceFrom_P));
+                end;
 
                 OutText_L.AddText(ReplaceTo_P);
                 OutText_L.AddText(BigText_P);
@@ -189,8 +195,9 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
 
         FieldRefBlobField_LFR.Value(BigText_P);
 
-        if not DontModify_P then
+        if not DontModify_P then begin
             RecordRef_PRR.Modify(RunTrigger_P);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -206,8 +213,9 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
             Text_P.GetSubText(Text_L, pos_L, 1024);
             Text2_P.GetSubText(Text2_L, pos_L, 1024);
 
-            if Text_L <> Text2_L then
+            if Text_L <> Text2_L then begin
                 exit(false);
+            end;
             pos_L += 1024;
         end;
 
@@ -251,10 +259,11 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
             if pos_L <> 0 then begin
                 ReturnPos_R := pos_L;
 
-                if BigText_P.Length() <= (pos_L + TextLength_L) then
+                if BigText_P.Length() <= (pos_L + TextLength_L) then begin
                     Clear(BigText_P)
-                else
+                end else begin
                     BigText_P.GetSubText(BigText_P, pos_L + TextLength_L + 1);
+                end;
             end;
         until pos_L = 0;
     end;
@@ -401,8 +410,9 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
                 IsFirst_L := false;
             end;
 
-            if IsLast_L then
+            if IsLast_L then begin
                 Text_L := DelChr(Text_L, '>', ' ' + Format(TAB_L));
+            end;
             OutText_L.AddText(Text_L);
         end;
 

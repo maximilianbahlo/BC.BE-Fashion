@@ -58,15 +58,17 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         PostedWhsShipHeader_LT: Record "Posted Whse. Shipment Header";
     begin
         PostWhsShipHeader_PTT.Reset();
-        if PostWhsShipHeader_PTT.Find('-') then
+        if PostWhsShipHeader_PTT.Find('-') then begin
             repeat
                 PostedWhsShipHeader_LT.Get(PostWhsShipHeader_PTT."No.");
                 PostedWhsShipHeader_LT.TestField("BET FN Currency Code", SalesHeader_PT."Currency Code"); // Muss gleich sein
-                if CheckFreightCostExists(Database::"Posted Whse. Shipment Header", PostedWhsShipHeader_LT."No.") then
+                if CheckFreightCostExists(Database::"Posted Whse. Shipment Header", PostedWhsShipHeader_LT."No.") then begin
                     CreateFreightCostSalesOrderLines(SalesHeader_PT, PostedWhsShipHeader_LT)
-                else
+                end else begin
                     SetFreightCostErrorOnSalesHeader(SalesHeader_PT);
+                end;
             until PostWhsShipHeader_PTT.Next() = 0;
+        end;
     end;
 
     local procedure CreateFreightCostSalesOrderLines(SalesHeader_PT: Record "Sales Header"; PostWhsShipHeader_PT: Record "Posted Whse. Shipment Header")
@@ -275,11 +277,12 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Source_Type, Database::"Sales Line");
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Type_SalesLine, Enum::"Sales Line Type"::Resource);
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_No_SalesLine, ResourceNo_P);
-                    if SalesOrdersperPostWhsShip_LQ.Open() then
+                    if SalesOrdersperPostWhsShip_LQ.Open() then begin
                         if SalesOrdersperPostWhsShip_LQ.Read() then begin
                             SalesOrdersperPostWhsShip_LQ.Close();
                             exit(true);
                         end;
+                    end;
                 end;
 
             Database::"Warehouse Shipment Header":
@@ -289,11 +292,12 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                     SalesOrdersperWhsShip_LQ.SetRange(Filter_Source_Type, Database::"Sales Line");
                     SalesOrdersperWhsShip_LQ.SetRange(Filter_Type_SalesLine, Enum::"Sales Line Type"::Resource);
                     SalesOrdersperWhsShip_LQ.SetRange(Filter_No_SalesLine, ResourceNo_P);
-                    if SalesOrdersperWhsShip_LQ.Open() then
+                    if SalesOrdersperWhsShip_LQ.Open() then begin
                         if SalesOrdersperWhsShip_LQ.Read() then begin
                             SalesOrdersperWhsShip_LQ.Close();
                             exit(true);
                         end;
+                    end;
                 end;
         end;
 
@@ -346,12 +350,14 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_WhsShipmentNo, WhseDocument_P);
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Source_Type, Database::"Sales Line");
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Type_SalesLine, Enum::"Sales Line Type"::Resource);
-                    if SalesOrdersperPostWhsShip_LQ.Open() then
-                        while SalesOrdersperPostWhsShip_LQ.Read() do
+                    if SalesOrdersperPostWhsShip_LQ.Open() then begin
+                        while SalesOrdersperPostWhsShip_LQ.Read() do begin
                             if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesOrdersperPostWhsShip_LQ.Source_No) and SalesHeader_LT."BET FN Freight Cost From Shop" then begin
                                 SalesOrdersperPostWhsShip_LQ.Close();
                                 exit(true);
                             end;
+                        end;
+                    end;
                 end;
 
             Database::"Warehouse Shipment Header":
@@ -359,12 +365,14 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                     Clear(SalesOrdersperWhsShip_LQ);
                     SalesOrdersperWhsShip_LQ.SetRange(Filter_PostedWhsShipmentNo, WhseDocument_P);
                     SalesOrdersperWhsShip_LQ.SetRange(Filter_Source_Type, Database::"Sales Line");
-                    if SalesOrdersperWhsShip_LQ.Open() then
-                        while SalesOrdersperWhsShip_LQ.Read() do
+                    if SalesOrdersperWhsShip_LQ.Open() then begin
+                        while SalesOrdersperWhsShip_LQ.Read() do begin
                             if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesOrdersperWhsShip_LQ.Source_No) and SalesHeader_LT."BET FN Freight Cost From Shop" then begin
                                 SalesOrdersperWhsShip_LQ.Close();
                                 exit(true);
                             end;
+                        end;
+                    end;
                 end;
         end;
 
@@ -457,8 +465,8 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                     //Pro Lieferung Calc. Basis and Calc Type holen --> nach dieser Gruppieren --> wird dann die WA Frachtkostentabelle geschrieben
                     Clear(GetShipmentperCalcTypes_LQ);
                     GetShipmentperCalcTypes_LQ.SetRange(FilterShipment_No, WhseDocument_P);
-                    if GetShipmentperCalcTypes_LQ.Open() then
-                        while GetShipmentperCalcTypes_LQ.Read() do
+                    if GetShipmentperCalcTypes_LQ.Open() then begin
+                        while GetShipmentperCalcTypes_LQ.Read() do begin
                             case GetShipmentperCalcTypes_LQ.Type_of_Calculation of
                                 //Gewicht und Volumen verhalten sich gleich
                                 GetShipmentperCalcTypes_LQ.Type_of_Calculation::Weight, GetShipmentperCalcTypes_LQ.Type_of_Calculation::Volume:
@@ -536,6 +544,8 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                                         end;
                                     end;
                             end;
+                        end;
+                    end;
                 end;
         end;
     end;
@@ -552,78 +562,80 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         case GetShipmentperCalcTypes_PQ.Basis_of_Calculation of
             //Pro Paket
             GetShipmentperCalcTypes_PQ.Basis_of_Calculation::"Per Shipping Unit":
-                case GetShipmentperCalcTypes_PQ.Type_of_Calculation of
-                    //Volume und Paket verhalten sich gleich
-                    GetShipmentperCalcTypes_PQ.Type_of_Calculation::Weight, GetShipmentperCalcTypes_PQ.Type_of_Calculation::Volume:
-                        begin
-                            Clear(GetPackagesperShipment_LQ);
-                            GetPackagesperShipment_LQ.SetRange(FilterShipment_No, GetShipmentperCalcTypes_PQ.Shipment_No);
-                            GetPackagesperShipment_LQ.SetRange(FilteType_of_Calculation, GetShipmentperCalcTypes_PQ.Type_of_Calculation);
-                            GetPackagesperShipment_LQ.SetRange(FilterBasis_of_Calculation, GetShipmentperCalcTypes_PQ.Basis_of_Calculation);
+                begin
+                    case GetShipmentperCalcTypes_PQ.Type_of_Calculation of
+                        //Volume und Paket verhalten sich gleich
+                        GetShipmentperCalcTypes_PQ.Type_of_Calculation::Weight, GetShipmentperCalcTypes_PQ.Type_of_Calculation::Volume:
+                            begin
+                                Clear(GetPackagesperShipment_LQ);
+                                GetPackagesperShipment_LQ.SetRange(FilterShipment_No, GetShipmentperCalcTypes_PQ.Shipment_No);
+                                GetPackagesperShipment_LQ.SetRange(FilteType_of_Calculation, GetShipmentperCalcTypes_PQ.Type_of_Calculation);
+                                GetPackagesperShipment_LQ.SetRange(FilterBasis_of_Calculation, GetShipmentperCalcTypes_PQ.Basis_of_Calculation);
 
-                            GetPackagesperShipment_LQ.Open();
-                            Clear(TotalWeight_P);
-                            Clear(NoOfPackages_P);
-                            Clear(TotalVolume_P);
-                            while GetPackagesperShipment_LQ.Read() do begin
-                                TotalWeight_P := TotalWeight_P + GetPackagesperShipment_LQ.Sum_Weight;
-                                TotalVolume_P := TotalVolume_P + GetPackagesperShipment_LQ.Sum_Volume;
-                                NoOfPackages_P := NoOfPackages_P + 1;
+                                GetPackagesperShipment_LQ.Open();
+                                Clear(TotalWeight_P);
+                                Clear(NoOfPackages_P);
+                                Clear(TotalVolume_P);
+                                while GetPackagesperShipment_LQ.Read() do begin
+                                    TotalWeight_P := TotalWeight_P + GetPackagesperShipment_LQ.Sum_Weight;
+                                    TotalVolume_P := TotalVolume_P + GetPackagesperShipment_LQ.Sum_Volume;
+                                    NoOfPackages_P := NoOfPackages_P + 1;
 
-                                ShippingCost_LT.Reset();
-                                ShippingCost_LT.SetRange("Type of Calculation", GetPackagesperShipment_LQ.Type_of_Calculation);
-                                ShippingCost_LT.SetRange("Shipping Agent Code", ShippingAgentCode_P);
-                                ShippingCost_LT.SetRange("Shipping Agent Service Code", ShippingAgentServiceCode_P);
-                                ShippingCost_LT.SetRange("Country Code", GetPackagesperShipment_LQ.Ship_to_Country_Region_Code);
-                                case GetPackagesperShipment_LQ.Type_of_Calculation of
-                                    GetPackagesperShipment_LQ.Type_of_Calculation::Weight:
-                                        ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetPackagesperShipment_LQ.Sum_Weight);
-                                    GetPackagesperShipment_LQ.Type_of_Calculation::Volume:
-                                        ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetPackagesperShipment_LQ.Sum_Volume);
-                                end;
-                                ShippingCost_LT.SetRange("Currency Code", CurrencyCode_P);
+                                    ShippingCost_LT.Reset();
+                                    ShippingCost_LT.SetRange("Type of Calculation", GetPackagesperShipment_LQ.Type_of_Calculation);
+                                    ShippingCost_LT.SetRange("Shipping Agent Code", ShippingAgentCode_P);
+                                    ShippingCost_LT.SetRange("Shipping Agent Service Code", ShippingAgentServiceCode_P);
+                                    ShippingCost_LT.SetRange("Country Code", GetPackagesperShipment_LQ.Ship_to_Country_Region_Code);
+                                    case GetPackagesperShipment_LQ.Type_of_Calculation of
+                                        GetPackagesperShipment_LQ.Type_of_Calculation::Weight:
+                                            ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetPackagesperShipment_LQ.Sum_Weight);
+                                        GetPackagesperShipment_LQ.Type_of_Calculation::Volume:
+                                            ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetPackagesperShipment_LQ.Sum_Volume);
+                                    end;
+                                    ShippingCost_LT.SetRange("Currency Code", CurrencyCode_P);
 
-                                FindShippingCosts_L := ShippingCost_LT.FindFirst();
-                                if FindShippingCosts_L then begin
-                                    FindShippingCosts_P := FindShippingCosts_L;
-                                    TotalFreightCost_P := TotalFreightCost_P + ShippingCost_LT.Costs;
-                                end;
-                            end;
-                        end;
-
-                    //Nach Versandeinheit gruppieren
-                    GetShipmentperCalcTypes_PQ.Type_of_Calculation::"No. of Shipping Units":
-                        begin
-                            Clear(GetShipmentperShippingUnits_LQ);
-                            GetShipmentperShippingUnits_LQ.SetRange(FilterShipment_No, GetShipmentperCalcTypes_PQ.Shipment_No);
-                            GetShipmentperShippingUnits_LQ.SetRange(FilteType_of_Calculation, GetShipmentperCalcTypes_PQ.Type_of_Calculation);
-                            GetShipmentperShippingUnits_LQ.SetRange(FilterBasis_of_Calculation, GetShipmentperCalcTypes_PQ.Basis_of_Calculation);
-                            GetShipmentperShippingUnits_LQ.SetRange(FilterShipping_Unit, ShippingUnit_P);
-                            GetShipmentperShippingUnits_LQ.Open();
-                            Clear(TotalWeight_P);
-                            Clear(NoOfPackages_P);
-                            Clear(TotalVolume_P);
-
-                            while GetShipmentperShippingUnits_LQ.Read() do begin
-                                TotalWeight_P := TotalWeight_P + GetShipmentperShippingUnits_LQ.Sum_Weight;
-                                TotalVolume_P := TotalVolume_P + GetShipmentperShippingUnits_LQ.Sum_Volume;
-                                NoOfPackages_P := NoOfPackages_P + 1;
-
-                                ShippingCost_LT.Reset();
-                                ShippingCost_LT.SetRange("Type of Calculation", GetShipmentperShippingUnits_LQ.Type_of_Calculation);
-                                ShippingCost_LT.SetRange("Shipping Agent Code", ShippingAgentCode_P);
-                                ShippingCost_LT.SetRange("Shipping Agent Service Code", ShippingAgentServiceCode_P);
-                                ShippingCost_LT.SetRange("Country Code", GetShipmentperShippingUnits_LQ.Ship_to_Country_Region_Code);
-                                ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetShipmentperShippingUnits_LQ.Count_); // BEDAV FD 31.01.17 Weight --> Count_
-                                ShippingCost_LT.SetRange("Currency Code", CurrencyCode_P);
-
-                                FindShippingCosts_L := ShippingCost_LT.FindFirst();
-                                if FindShippingCosts_L then begin
-                                    FindShippingCosts_P := FindShippingCosts_L;
-                                    TotalFreightCost_P := TotalFreightCost_P + ShippingCost_LT.Costs;
+                                    FindShippingCosts_L := ShippingCost_LT.FindFirst();
+                                    if FindShippingCosts_L then begin
+                                        FindShippingCosts_P := FindShippingCosts_L;
+                                        TotalFreightCost_P := TotalFreightCost_P + ShippingCost_LT.Costs;
+                                    end;
                                 end;
                             end;
-                        end;
+
+                        //Nach Versandeinheit gruppieren
+                        GetShipmentperCalcTypes_PQ.Type_of_Calculation::"No. of Shipping Units":
+                            begin
+                                Clear(GetShipmentperShippingUnits_LQ);
+                                GetShipmentperShippingUnits_LQ.SetRange(FilterShipment_No, GetShipmentperCalcTypes_PQ.Shipment_No);
+                                GetShipmentperShippingUnits_LQ.SetRange(FilteType_of_Calculation, GetShipmentperCalcTypes_PQ.Type_of_Calculation);
+                                GetShipmentperShippingUnits_LQ.SetRange(FilterBasis_of_Calculation, GetShipmentperCalcTypes_PQ.Basis_of_Calculation);
+                                GetShipmentperShippingUnits_LQ.SetRange(FilterShipping_Unit, ShippingUnit_P);
+                                GetShipmentperShippingUnits_LQ.Open();
+                                Clear(TotalWeight_P);
+                                Clear(NoOfPackages_P);
+                                Clear(TotalVolume_P);
+
+                                while GetShipmentperShippingUnits_LQ.Read() do begin
+                                    TotalWeight_P := TotalWeight_P + GetShipmentperShippingUnits_LQ.Sum_Weight;
+                                    TotalVolume_P := TotalVolume_P + GetShipmentperShippingUnits_LQ.Sum_Volume;
+                                    NoOfPackages_P := NoOfPackages_P + 1;
+
+                                    ShippingCost_LT.Reset();
+                                    ShippingCost_LT.SetRange("Type of Calculation", GetShipmentperShippingUnits_LQ.Type_of_Calculation);
+                                    ShippingCost_LT.SetRange("Shipping Agent Code", ShippingAgentCode_P);
+                                    ShippingCost_LT.SetRange("Shipping Agent Service Code", ShippingAgentServiceCode_P);
+                                    ShippingCost_LT.SetRange("Country Code", GetShipmentperShippingUnits_LQ.Ship_to_Country_Region_Code);
+                                    ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetShipmentperShippingUnits_LQ.Count_); // BEDAV FD 31.01.17 Weight --> Count_
+                                    ShippingCost_LT.SetRange("Currency Code", CurrencyCode_P);
+
+                                    FindShippingCosts_L := ShippingCost_LT.FindFirst();
+                                    if FindShippingCosts_L then begin
+                                        FindShippingCosts_P := FindShippingCosts_L;
+                                        TotalFreightCost_P := TotalFreightCost_P + ShippingCost_LT.Costs;
+                                    end;
+                                end;
+                            end;
+                    end;
                 end;
 
             //Pro Sendung
@@ -696,14 +708,15 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                     GetShipmentperCalcTypes_PQ.Type_of_Calculation::"No. of Shipping Units":
                         Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
                 end;
-            else
-                case GetShipmentperCalcTypes_PQ.Type_of_Calculation of
-                    GetShipmentperCalcTypes_PQ.Type_of_Calculation::Weight:
-                        Description_P := CopyStr(StrSubstNo(CostsForPackageWeightEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
-                    GetShipmentperCalcTypes_PQ.Type_of_Calculation::Volume:
-                        Description_P := CopyStr(StrSubstNo(CostsForPackageVolumeEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
-                    GetShipmentperCalcTypes_PQ.Type_of_Calculation::"No. of Shipping Units":
-                        Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+            else begin
+                    case GetShipmentperCalcTypes_PQ.Type_of_Calculation of
+                        GetShipmentperCalcTypes_PQ.Type_of_Calculation::Weight:
+                            Description_P := CopyStr(StrSubstNo(CostsForPackageWeightEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                        GetShipmentperCalcTypes_PQ.Type_of_Calculation::Volume:
+                            Description_P := CopyStr(StrSubstNo(CostsForPackageVolumeEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                        GetShipmentperCalcTypes_PQ.Type_of_Calculation::"No. of Shipping Units":
+                            Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                    end;
                 end;
         end;
     end;

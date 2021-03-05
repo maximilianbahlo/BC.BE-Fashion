@@ -148,9 +148,9 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
 
         // Not allocated shipments
         NotAllocOrdersDueLCY_P := TotalOrderAmtWorkdateLCY_P - OtherAllocatedAmtLCY_P;
-        if NotAllocOrdersDueLCY_P <> 0 then
+        if NotAllocOrdersDueLCY_P <> 0 then begin
             DeliveryStatus_R := DeliveryAmountLCY_L / NotAllocOrdersDueLCY_P
-        else
+        end else
             if DeliveryAmountLCY_L > 0 then
                 DeliveryStatus_R := 1;
     end;
@@ -217,8 +217,9 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         // BEDAV SF 26.02.16
         WhseShipFreightCost_LT.Reset();
         WhseShipFreightCost_LT.SetRange("Warehouse Shipment No.", WarehouseShipmentHeader_PT."No.");
-        if not WhseShipFreightCost_LT.IsEmpty() then
+        if not WhseShipFreightCost_LT.IsEmpty() then begin
             WhseShipFreightCost_LT.DeleteAll(true);
+        end;
     end;
 
     [Scope('OnPrem')]

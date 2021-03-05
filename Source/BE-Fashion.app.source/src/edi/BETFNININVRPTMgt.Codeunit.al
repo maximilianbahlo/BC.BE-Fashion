@@ -59,10 +59,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        if GuiAllowed() then
-            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P)
-        else
+        if GuiAllowed() then begin
+            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P);
+        end else begin
             TempFileName_L := FileName_P;
+        end;
 
         ImportFile_L.TextMode(true);
 
@@ -93,7 +94,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 // ... BEDAV CZ 14.03.16
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
                        ((PreviousRecordKey_L = ConstKeyHeader_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L in [ConstKeyLine_L, ConstKeyHeader_L])))
@@ -101,6 +102,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                         EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVRPT");
                         exit;
                     end;
+                end;
                 PreviousRecordKey_L := RecordKey_L;
 
                 case RecordKey_L of
@@ -211,11 +213,12 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         Commit();
 
         TempININVRPTHeader_LTT.Reset();
-        if TempININVRPTHeader_LTT.Find('-') then
+        if TempININVRPTHeader_LTT.Find('-') then begin
             repeat
                 ININVRPTHeader_LT.Get(TempININVRPTHeader_LTT."No.");
                 CheckININVRPT(ININVRPTHeader_LT);
             until TempININVRPTHeader_LTT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -329,17 +332,18 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         if (StrLen(ININVRPTHeader_PT."Document Date") = 8) and
            Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(ININVRPTHeader_PT."Document Date"))
-        then
-            ININVRPTHeader_PT."Document Date (internal)" := DateBuffer_L
-        else begin
+        then begin
+            ININVRPTHeader_PT."Document Date (internal)" := DateBuffer_L;
+        end else begin
             ININVRPTHeader_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(IncorrectErr, ININVRPTHeader_PT.TableCaption(), ININVRPTHeader_PT.FieldCaption("Document Date"));
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                               EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, ININVRPTHeader_PT.FieldCaption("Document Date"));
         end;
 
-        if ININVRPTHeader_PT."Inventory Report Date" = '' then
+        if ININVRPTHeader_PT."Inventory Report Date" = '' then begin
             ININVRPTHeader_PT."Inventory Report Date" := ININVRPTHeader_PT."Document Date";
+        end;
         if (StrLen(ININVRPTHeader_PT."Inventory Report Date") = 8) and
            Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(ININVRPTHeader_PT."Inventory Report Date"))
         then
@@ -372,13 +376,14 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                       EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 end;
-            end else
+            end else begin
                 if GenJnlCheckLine_LC.DateNotAllowed(ININVRPTHeader_PT."Transfer Date (internal)") then begin
                     ININVRPTHeader_PT."Has Error" := true;
                     ErrorText_L := PostingDateNotAllowedErr;
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                       EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 end;
+            end;
         end;
 
         if ININVRPTHeader_PT."Process Inventory" or
@@ -386,40 +391,44 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
           ININVRPTHeader_PT."Process Inventory Correction" or
           ININVRPTHeader_PT."Process Returned Quantity" or
           ININVRPTHeader_PT."Process Inventory Withdraw"
-        then
+        then begin
             if ININVRPTHeader_PT."Inventory Report Date (int.)" = 0D then begin
                 ININVRPTHeader_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(IncorrectErr, ININVRPTHeader_PT.TableCaption(), ININVRPTHeader_PT.FieldCaption("Inventory Report Date"));
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
+        end;
 
         if ININVRPTHeader_PT."Process Inventory" or
           ININVRPTHeader_PT."Process Transit Transfer" or
           ININVRPTHeader_PT."Process Inventory Correction" or
           ININVRPTHeader_PT."Process Returned Quantity" or
           ININVRPTHeader_PT."Process Inventory Withdraw"
-        then
-            if ININVRPTHeader_PT."New Posting Date" <> 0D then
+        then begin
+            if ININVRPTHeader_PT."New Posting Date" <> 0D then begin
                 if GenJnlCheckLine_LC.DateNotAllowed(ININVRPTHeader_PT."New Posting Date") then begin
                     ININVRPTHeader_PT."Has Error" := true;
                     ErrorText_L := PostingDateNotAllowedErr;
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                       EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                end
-                else
-                    if GenJnlCheckLine_LC.DateNotAllowed(ININVRPTHeader_PT."Inventory Report Date (int.)") then begin
-                        ININVRPTHeader_PT."Has Error" := true;
-                        ErrorText_L := PostingDateNotAllowedErr;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
-                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                    end;
-        if ININVRPTHeader_PT."Process Inventory" then
+                end;
+            end else begin
+                if GenJnlCheckLine_LC.DateNotAllowed(ININVRPTHeader_PT."Inventory Report Date (int.)") then begin
+                    ININVRPTHeader_PT."Has Error" := true;
+                    ErrorText_L := PostingDateNotAllowedErr;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                end;
+            end;
+        end;
+        if ININVRPTHeader_PT."Process Inventory" then begin
             if not CheckExistingPhysInventoryOrder(ININVRPTHeader_PT, ErrorText_L) then begin
                 ININVRPTHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
+        end;
 
         ININVRPTHeader_PT.Modify();
         exit(not ININVRPTHeader_PT."Has Error");
@@ -501,7 +510,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
 
         //Umlagerungen mit Transit
-        if ININVRPTHeader_PT."Process Transit Transfer" then
+        if ININVRPTHeader_PT."Process Transit Transfer" then begin
             //Filialaustausch
             if ININVRPTLine_PT."Exchange Quantity Branch" <> '' then begin
                 if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(ININVRPTLine_PT."Exchange Quantity Branch"))
@@ -515,9 +524,10 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 end;
             end else
                 ININVRPTLine_PT."Exchange Quantity Branch (int)" := 0;
+        end;
 
         //Bestandskorrektur
-        if ININVRPTHeader_PT."Process Inventory Correction" then
+        if ININVRPTHeader_PT."Process Inventory Correction" then begin
             if ININVRPTLine_PT."Inventory Correction Quantity" <> '' then begin
                 if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(ININVRPTLine_PT."Inventory Correction Quantity"))
                 then
@@ -530,10 +540,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 end;
             end else
                 ININVRPTLine_PT."Inv. Correction Qty. (int.)" := 0;
+        end;
 
         //Retoure an Konsi an Lieferant
-        if ININVRPTHeader_PT."Process Returned Quantity" then
-            if ININVRPTLine_PT."Return Central Whse. to Vendor" <> '' then
+        if ININVRPTHeader_PT."Process Returned Quantity" then begin
+            if ININVRPTLine_PT."Return Central Whse. to Vendor" <> '' then begin
                 if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(ININVRPTLine_PT."Return Central Whse. to Vendor"))
                 then
                     ININVRPTLine_PT."Return Qty. to Vendor (int.)" := DecimalBuffer_L
@@ -542,9 +553,10 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                     ErrorText_L := StrSubstNo(IncorrectErr, ININVRPTLine_PT.TableCaption(), ININVRPTLine_PT.FieldCaption("Return Central Whse. to Vendor"));
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Line", ININVRPTLine_PT."Document No.", ININVRPTLine_PT."Line No.",
                                                       EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                end
-            else
+                end;
+            end else
                 ININVRPTLine_PT."Return Qty. to Vendor (int.)" := 0;
+        end;
 
         //Bestandsentnahme entspricht Verkauf und Kundenretoure
         if ININVRPTHeader_PT."Process Inventory Withdraw" then begin
@@ -605,18 +617,26 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         //1. EDI Partner finden
         //Reihenfolge GLN Reporter -> GLN Seller -> GLN Filiale
         ININVRPTHeader_PT."EDI Partner Code" := '';
-        if ININVRPTHeader_PT."GLN Reporter" <> '' then
-            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Reporter", '', EDIPartner_L) then
+        if ININVRPTHeader_PT."GLN Reporter" <> '' then begin
+            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Reporter", '', EDIPartner_L) then begin
                 ININVRPTHeader_PT."EDI Partner Code" := EDIPartner_L;
-        if (ININVRPTHeader_PT."EDI Partner Code" = '') and (ININVRPTHeader_PT."GLN Seller" <> '') then
-            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Seller", '', EDIPartner_L) then
+            end;
+        end;
+        if (ININVRPTHeader_PT."EDI Partner Code" = '') and (ININVRPTHeader_PT."GLN Seller" <> '') then begin
+            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Seller", '', EDIPartner_L) then begin
                 ININVRPTHeader_PT."EDI Partner Code" := EDIPartner_L;
-        if (ININVRPTHeader_PT."EDI Partner Code" = '') and (ININVRPTHeader_PT."GLN Location" <> '') then
-            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Location", '', EDIPartner_L) then
+            end;
+        end;
+        if (ININVRPTHeader_PT."EDI Partner Code" = '') and (ININVRPTHeader_PT."GLN Location" <> '') then begin
+            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Location", '', EDIPartner_L) then begin
                 ININVRPTHeader_PT."EDI Partner Code" := EDIPartner_L;
-        if (ININVRPTHeader_PT."EDI Partner Code" = '') and (ININVRPTHeader_PT."GLN Sender Location" <> '') then
-            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Sender Location", '', EDIPartner_L) then
+            end;
+        end;
+        if (ININVRPTHeader_PT."EDI Partner Code" = '') and (ININVRPTHeader_PT."GLN Sender Location" <> '') then begin
+            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Sender Location", '', EDIPartner_L) then begin
                 ININVRPTHeader_PT."EDI Partner Code" := EDIPartner_L;
+            end;
+        end;
         if ININVRPTHeader_PT."EDI Partner Code" = '' then begin
             ININVRPTHeader_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(CouldNotFindErr, ININVRPTHeader_PT.FieldCaption("EDI Partner Code"));
@@ -742,9 +762,10 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         if ErrorText_P <> '' then begin
             LocationCode_P := '';
             exit(false);
-        end else
+        end else begin
             if not Customer_LT.Get(InternalParticipantNo_L) then
                 exit(false);
+        end;
 
         if Customer_LT."BET FN Transfer Cust Loc Code" <> '' then begin
             LocationCode_P := Customer_LT."BET FN Transfer Cust Loc Code";
@@ -768,7 +789,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     begin
         PhysInventoryOrderHeader_LT.Reset();
         PhysInventoryOrderHeader_LT.SetRange("Location Code", ININVRPTHeader_PT."Location Code (internal)");
-        if PhysInventoryOrderHeader_LT.FindFirst() then
+        if PhysInventoryOrderHeader_LT.FindFirst() then begin
             if ININVRPTHeader_PT."New Posting Date" <> 0D then begin
                 if PhysInventoryOrderHeader_LT."Order Date" <> ININVRPTHeader_PT."New Posting Date" then begin
                     ErrorText_P := StrSubstNo(IsDifferentToINVRPTErr, PhysInventoryOrderHeader_LT.FieldCaption("Order Date"));
@@ -788,6 +809,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                     exit(false);
                 end;
             end;
+        end;
         exit(true);
     end;
 
@@ -851,29 +873,36 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         then begin
             if GuiAllowed() and
                not HideDialog_G
-            then
+            then begin
                 Message(NoProcessOnFileImportMsg);
+            end;
 
             exit(false);
         end;
 
-        if ININVRPTHeader_PT."Process Transfer" then
+        if ININVRPTHeader_PT."Process Transfer" then begin
             ProcessTransfer(ININVRPTHeader_PT, false, true);
+        end;
 
-        if ININVRPTHeader_PT."Process Transit Transfer" then
+        if ININVRPTHeader_PT."Process Transit Transfer" then begin
             ProcessTransitTransfer(ININVRPTHeader_PT, false, true);
+        end;
 
-        if ININVRPTHeader_PT."Process Inventory Withdraw" then
+        if ININVRPTHeader_PT."Process Inventory Withdraw" then begin
             ProcessInventoryWithdraw(ININVRPTHeader_PT, false, true);
+        end;
 
-        if ININVRPTHeader_PT."Process Inventory Correction" then
+        if ININVRPTHeader_PT."Process Inventory Correction" then begin
             ProcessInventoryCorrection(ININVRPTHeader_PT, false, true);
+        end;
 
-        if ININVRPTHeader_PT."Process Returned Quantity" then
+        if ININVRPTHeader_PT."Process Returned Quantity" then begin
             ProcessReturnToVendor(ININVRPTHeader_PT, false, true);
+        end;
 
-        if ININVRPTHeader_PT."Process Inventory" then
+        if ININVRPTHeader_PT."Process Inventory" then begin
             ProcessPhysInventory(ININVRPTHeader_PT, false, true);
+        end;
 
         ININVRPTHeader_PT."Document created" := true;
         ININVRPTHeader_PT."Document Creation Date" := Today();
@@ -979,11 +1008,17 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ItemJournalLine_PT."Line No." := LineNo_P;
         case EntryType_P of
             EntryType_P::Transfer:
-                ItemJournalLine_PT."Entry Type" := ItemJournalLine_PT."Entry Type"::Transfer;
+                begin
+                    ItemJournalLine_PT."Entry Type" := ItemJournalLine_PT."Entry Type"::Transfer;
+                end;
             EntryType_P::PositiveAdj:
-                ItemJournalLine_PT."Entry Type" := ItemJournalLine_PT."Entry Type"::"Positive Adjmt.";
+                begin
+                    ItemJournalLine_PT."Entry Type" := ItemJournalLine_PT."Entry Type"::"Positive Adjmt.";
+                end;
             EntryType_P::NegativeAdj:
-                ItemJournalLine_PT."Entry Type" := ItemJournalLine_PT."Entry Type"::"Negative Adjmt.";
+                begin
+                    ItemJournalLine_PT."Entry Type" := ItemJournalLine_PT."Entry Type"::"Negative Adjmt.";
+                end;
         end;
 
         ItemJournalLine_PT."Posting Date" := PostingDate_P;
@@ -1150,45 +1185,51 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 if not ININVRPTLine_LT."Ignore Line" and
                     ((ININVRPTLine_LT."Inventory Withdraw Qty. (int.)" <> 0) or (ININVRPTLine_LT."Return Qty. Customer (int.)" <> 0))
                 then begin
-                    if (ININVRPTLine_LT."Return Qty. Customer (int.)" <> 0) then
-                        if ININVRPTHeader_PT."Return Order Mandatory" then
+                    if (ININVRPTLine_LT."Return Qty. Customer (int.)" <> 0) then begin
+                        if ININVRPTHeader_PT."Return Order Mandatory" then begin
                             if not ReturnHeaderCreated_L then begin
                                 CreateSalesOrderHeader(ININVRPTHeader_PT, ReturnSalesHeader_LT, false, true);
                                 ReturnHeaderCreated_L := true;
                                 NextReturnLineNo_L := 10000;
-                            end
-                            else
-                                if not HeaderCreated_L then begin
-                                    CreateSalesOrderHeader(ININVRPTHeader_PT, SalesHeader_LT, false, false);
-                                    HeaderCreated_L := true;
-                                    NextLineNo_L := 10000;
-                                end;
+                            end;
+                        end else begin
+                            if not HeaderCreated_L then begin
+                                CreateSalesOrderHeader(ININVRPTHeader_PT, SalesHeader_LT, false, false);
+                                HeaderCreated_L := true;
+                                NextLineNo_L := 10000;
+                            end;
+                        end;
+                    end;
 
-                    if (ININVRPTLine_LT."Inventory Withdraw Qty. (int.)" <> 0) then
-                        if (ININVRPTLine_LT."Inventory Withdraw Qty. (int.)" < 0) and ININVRPTHeader_PT."Return Order for Invt. Withdr." then
+                    if (ININVRPTLine_LT."Inventory Withdraw Qty. (int.)" <> 0) then begin
+                        if (ININVRPTLine_LT."Inventory Withdraw Qty. (int.)" < 0) and ININVRPTHeader_PT."Return Order for Invt. Withdr." then begin
                             if not ReturnHeaderCreated_L then begin
                                 CreateSalesOrderHeader(ININVRPTHeader_PT, ReturnSalesHeader_LT, false, true);
                                 ReturnHeaderCreated_L := true;
                                 NextReturnLineNo_L := 10000;
-                            end
-                            else
-                                if not HeaderCreated_L then begin
-                                    CreateSalesOrderHeader(ININVRPTHeader_PT, SalesHeader_LT, false, false);
-                                    HeaderCreated_L := true;
-                                    NextLineNo_L := 10000;
-                                end;
+                            end;
+                        end else begin
+                            if not HeaderCreated_L then begin
+                                CreateSalesOrderHeader(ININVRPTHeader_PT, SalesHeader_LT, false, false);
+                                HeaderCreated_L := true;
+                                NextLineNo_L := 10000;
+                            end;
+                        end;
+                    end;
 
-                    if ININVRPTLine_LT."Inventory Withdraw Qty. (int.)" <> 0 then
-                        if (ININVRPTLine_LT."Inventory Withdraw Qty. (int.)" < 0) and ININVRPTHeader_PT."Return Order for Invt. Withdr." then
-                            CreateSalesLine(ININVRPTLine_LT, ReturnSalesHeader_LT, -ININVRPTLine_LT."Inventory Withdraw Qty. (int.)", NextReturnLineNo_L)
-                        else
+                    if ININVRPTLine_LT."Inventory Withdraw Qty. (int.)" <> 0 then begin
+                        if (ININVRPTLine_LT."Inventory Withdraw Qty. (int.)" < 0) and ININVRPTHeader_PT."Return Order for Invt. Withdr." then begin
+                            CreateSalesLine(ININVRPTLine_LT, ReturnSalesHeader_LT, -ININVRPTLine_LT."Inventory Withdraw Qty. (int.)", NextReturnLineNo_L);
+                        end else
                             CreateSalesLine(ININVRPTLine_LT, SalesHeader_LT, ININVRPTLine_LT."Inventory Withdraw Qty. (int.)", NextLineNo_L);
+                    end;
 
-                    if ININVRPTLine_LT."Return Qty. Customer (int.)" <> 0 then
-                        if ININVRPTHeader_PT."Return Order Mandatory" then
-                            CreateSalesLine(ININVRPTLine_LT, ReturnSalesHeader_LT, -ININVRPTLine_LT."Return Qty. Customer (int.)", NextReturnLineNo_L)
-                        else
+                    if ININVRPTLine_LT."Return Qty. Customer (int.)" <> 0 then begin
+                        if ININVRPTHeader_PT."Return Order Mandatory" then begin
+                            CreateSalesLine(ININVRPTLine_LT, ReturnSalesHeader_LT, -ININVRPTLine_LT."Return Qty. Customer (int.)", NextReturnLineNo_L);
+                        end else
                             CreateSalesLine(ININVRPTLine_LT, SalesHeader_LT, -ININVRPTLine_LT."Return Qty. Customer (int.)", NextLineNo_L);
+                    end;
                 end;
             until ININVRPTLine_LT.Next() = 0;
             if ShowDialog_P then
@@ -1233,10 +1274,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ININVRPTHeader_PT.TestField("Location Code (internal)");
 
         SalesHeader_PT.Init();
-        if ReturnToVendor_P or CreateReturnOrder_P then
-            SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::"Return Order"
-        else
+        if ReturnToVendor_P or CreateReturnOrder_P then begin
+            SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::"Return Order";
+        end else begin
             SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::Order;
+        end;
 
         SalesHeader_PT."No." := '';
         SalesHeader_PT.Insert(true);
@@ -1356,7 +1398,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                     DialogMgt_LC.UpdateDialog(0);
                 if not ININVRPTLine_LT."Ignore Line" and
                     (ININVRPTLine_LT."Inv. Correction Qty. (int.)" <> 0)
-                then
+                then begin
                     if ININVRPTHeader_PT."Post INVRPT Correction as Sale" then begin
                         if ININVRPTHeader_PT."Return Order Mandatory" and (ININVRPTLine_LT."Inv. Correction Qty. (int.)" > 0) then begin
                             if not ReturnHeaderCreated_L then begin
@@ -1407,6 +1449,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                             ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
                         end;
                     end;
+                end;
             until ININVRPTLine_LT.Next() = 0;
             if ShowDialog_P then
                 DialogMgt_LC.CloseDialog();
@@ -1698,7 +1741,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
     begin
-        if ININVRPTLine_PT.FindSet(true, false) then
+        if ININVRPTLine_PT.FindSet(true, false) then begin
             repeat
                 if ININVRPTHeader_LT."No." <> ININVRPTLine_PT."Document No." then begin
                     ININVRPTHeader_LT.Get(ININVRPTLine_PT."Document No.");
@@ -1707,6 +1750,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 ININVRPTLine_PT."Ignore Line" := SetIgnore_P;
                 ININVRPTLine_PT.Modify();
             until ININVRPTLine_PT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]

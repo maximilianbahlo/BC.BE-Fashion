@@ -80,10 +80,11 @@ table 5407549 "BET FN Dynamic Attribute Value"
         DynamicAttributeAssigned_LT.SetRange("Dynamic Attribute Value Code", Code);
         if not DynamicAttributeAssigned_LT.IsEmpty() then begin
 
-            if SkipConfirm_G then
-                Delete_L := true
-            else
+            if SkipConfirm_G then begin
+                Delete_L := true;
+            end else begin
                 Delete_L := Confirm(StrSubstNo(DeleteAssignsToItemsQst, DynamicAttributeAssigned_LT.Count()), false);
+            end;
 
             if Delete_L then begin
                 DynamicAttributeAssigned_LT.FindSet();
@@ -102,8 +103,9 @@ table 5407549 "BET FN Dynamic Attribute Value"
                                                             '',
                                                             '');
 
-            end else
+            end else begin
                 Error(CancelledByUserErr);
+            end;
         end;
         WebshopMgt_GC.SetUpdateDynamicAttribute("Dynamic Attribute Code");
     end;

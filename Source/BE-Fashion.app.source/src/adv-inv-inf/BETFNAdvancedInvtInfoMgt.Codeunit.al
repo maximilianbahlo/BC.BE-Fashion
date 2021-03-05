@@ -28,11 +28,12 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Indentation_P = 0 then
             exit('');
 
-        for i := 1 to Indentation_P * 3 do
+        for i := 1 to Indentation_P * 3 do begin
             if Spaces_L <> '' then
                 Spaces_L := Spaces_L + ' '
             else
                 Spaces_L := ' ';
+        end;
 
         exit(Spaces_L);
     end;
@@ -403,7 +404,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                         SizeRunsAssigned_LT.Reset();
                         SizeRunsAssigned_LT.SetCurrentKey("Item No.", "Size Run");
                         SizeRunsAssigned_LT.SetRange("Item No.", Item_LT."No.");
-                        if SizeRunsAssigned_LT.FindSet() then
+                        if SizeRunsAssigned_LT.FindSet() then begin
                             repeat
 
                                 //### Prüfe ob Artikel/Farbe/GG überhaupt Variante besitzt
@@ -459,6 +460,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                                 end;
 
                             until SizeRunsAssigned_LT.Next() = 0;
+                        end;
                     until ColoursAssigned_LT.Next() = 0;
                 end;
 
@@ -539,11 +541,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Variant_P <> '' then
             AdvancedInvInformationSO_LQ.SetRange(Variant_Code_Filter, Variant_P);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationSO_LQ.SetRange(Shipment_Date, StartDate_P, EndDate_P)
-        else
-            if StartDate_P <> 0D then
+        if EndDate_P <> 0D then begin
+            AdvancedInvInformationSO_LQ.SetRange(Shipment_Date, StartDate_P, EndDate_P);
+        end else begin
+            if StartDate_P <> 0D then begin
                 AdvancedInvInformationSO_LQ.SetFilter(Shipment_Date, '>=%1', StartDate_P);
+            end;
+        end;
         AdvancedInvInformationSO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
 
         AdvancedInvInformationSO_LQ.Open();
@@ -571,11 +575,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Variant_P <> '' then
             AdvancedInvInformationPO_LQ.SetRange(Variant_Code_Filter, Variant_P);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationPO_LQ.SetRange(Expected_Receipt_Date, StartDate_P, EndDate_P)
-        else
-            if StartDate_P <> 0D then
+        if EndDate_P <> 0D then begin
+            AdvancedInvInformationPO_LQ.SetRange(Expected_Receipt_Date, StartDate_P, EndDate_P);
+        end else begin
+            if StartDate_P <> 0D then begin
                 AdvancedInvInformationPO_LQ.SetFilter(Expected_Receipt_Date, '>=%1', StartDate_P);
+            end;
+        end;
         AdvancedInvInformationPO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
 
         AdvancedInvInformationPO_LQ.Open();
@@ -603,11 +609,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Variant_P <> '' then
             AdvancedInvInformationAD_LQ.SetRange(Variant_Code_Filter, Variant_P);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationAD_LQ.SetRange(Expected_Receipt_Date, StartDate_P, EndDate_P)
-        else
-            if StartDate_P <> 0D then
+        if EndDate_P <> 0D then begin
+            AdvancedInvInformationAD_LQ.SetRange(Expected_Receipt_Date, StartDate_P, EndDate_P);
+        end else begin
+            if StartDate_P <> 0D then begin
                 AdvancedInvInformationAD_LQ.SetFilter(Expected_Receipt_Date, '>=%1', StartDate_P);
+            end;
+        end;
         AdvancedInvInformationAD_LQ.SetFilter(OutstQtyBase_Filter, '>0');
 
         AdvancedInvInformationAD_LQ.Open();
@@ -635,11 +643,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Variant_P <> '' then
             AdvancedInvInformationPRO_LQ.SetRange(Variant_Code_Filter, Variant_P);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationPRO_LQ.SetRange(Due_Date, StartDate_P, EndDate_P)
-        else
-            if StartDate_P <> 0D then
+        if EndDate_P <> 0D then begin
+            AdvancedInvInformationPRO_LQ.SetRange(Due_Date, StartDate_P, EndDate_P);
+        end else begin
+            if StartDate_P <> 0D then begin
                 AdvancedInvInformationPRO_LQ.SetFilter(Due_Date, '>=%1', StartDate_P);
+            end;
+        end;
         AdvancedInvInformationPRO_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
 
         AdvancedInvInformationPRO_LQ.Open();
@@ -667,11 +677,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Variant_P <> '' then
             AdvancedInvInformationPRL_LQ.SetRange(Variant_Code_Filter, Variant_P);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationPRL_LQ.SetRange(Due_Date, StartDate_P, EndDate_P)
-        else
-            if StartDate_P <> 0D then
+        if EndDate_P <> 0D then begin
+            AdvancedInvInformationPRL_LQ.SetRange(Due_Date, StartDate_P, EndDate_P);
+        end else begin
+            if StartDate_P <> 0D then begin
                 AdvancedInvInformationPRL_LQ.SetFilter(Due_Date, '>=%1', StartDate_P);
+            end;
+        end;
         AdvancedInvInformationPRL_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
 
         AdvancedInvInformationPRL_LQ.Open();
@@ -723,7 +735,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         Location_LT.Reset();
         if LocationFilter_G <> '' then
             Location_LT.SetFilter(Code, LocationFilter_G);
-        if Location_LT.FindSet() then
+        if Location_LT.FindSet() then begin
             repeat
                 if CheckIfInventoryForLocationExist(Location_LT.Code, ItemVariant_PTT) then begin
                     AdvancedInventoryInformation_RTT.Init();
@@ -745,6 +757,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                         LineCreated_L := true;
                 end;
             until Location_LT.Next() = 0;
+        end;
 
         exit(LineCreated_L);
     end;
@@ -761,13 +774,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             if LocationFilter_G <> '' then
                 Location_LT.SetFilter(Code, LocationFilter_G);
 
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     InsertSalesOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else
+            end;
+        end else begin
             //### ohne Lagerortgruppierung:
             InsertSalesOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+        end;
     end;
 
     local procedure InsertSalesOrderLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
@@ -788,7 +803,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             AdvancedInvInformationSO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
             AdvancedInvInformationSO_LQ.Open();
 
-            while AdvancedInvInformationSO_LQ.Read() do
+            while AdvancedInvInformationSO_LQ.Read() do begin
 
                 if (xDocumentNo_L <> AdvancedInvInformationSO_LQ.Document_No)
                   or (xDate_L <> AdvancedInvInformationSO_LQ.Shipment_Date) then begin
@@ -819,6 +834,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(AdvancedInventoryInformation_RTT);
                     AdvancedInventoryInformation_RTT.Insert();
                 end;
+            end;
         end;
     end;
 
@@ -834,13 +850,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             if LocationFilter_G <> '' then
                 Location_LT.SetFilter(Code, LocationFilter_G);
 
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     InsertPurchaseOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else
+            end;
+        end else begin
             //### ohne Lagerortgruppierung:
             InsertPurchaseOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+        end;
     end;
 
     local procedure InsertPurchaseOrderLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
@@ -863,7 +881,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             AdvancedInvInformationPO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
             AdvancedInvInformationPO_LQ.Open();
 
-            while AdvancedInvInformationPO_LQ.Read() do
+            while AdvancedInvInformationPO_LQ.Read() do begin
                 if (xDocumentNo_L <> AdvancedInvInformationPO_LQ.Document_No)
                   or (xDate_L <> AdvancedInvInformationPO_LQ.Expected_Receipt_Date) then begin
                     xDocumentNo_L := AdvancedInvInformationPO_LQ.Document_No;
@@ -893,6 +911,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(AdvancedInventoryInformation_RTT);
                     AdvancedInventoryInformation_RTT.Insert();
                 end;
+            end;
         end;
     end;
 
@@ -908,13 +927,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             if LocationFilter_G <> '' then
                 Location_LT.SetFilter(Code, LocationFilter_G);
 
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     InsertAdviceLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else
+            end;
+        end else begin
             //### ohne Lagerortgruppierung:
             InsertAdviceLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+        end;
     end;
 
     local procedure InsertAdviceLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
@@ -936,7 +957,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             AdvancedInvInformationAD_LQ.SetFilter(OutstQtyBase_Filter, '>0');
             AdvancedInvInformationAD_LQ.Open();
 
-            while AdvancedInvInformationAD_LQ.Read() do
+            while AdvancedInvInformationAD_LQ.Read() do begin
                 if (xDocumentNo_L <> AdvancedInvInformationAD_LQ.Document_No)
                   or (xDate_L <> AdvancedInvInformationAD_LQ.Expected_Receipt_Date) then begin
                     xDocumentNo_L := AdvancedInvInformationAD_LQ.Document_No;
@@ -965,6 +986,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(AdvancedInventoryInformation_RTT);
                     AdvancedInventoryInformation_RTT.Insert();
                 end;
+            end;
         end;
     end;
 
@@ -980,13 +1002,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             if LocationFilter_G <> '' then
                 Location_LT.SetFilter(Code, LocationFilter_G);
 
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     InsertProductionOutputDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else
+            end;
+        end else begin
             //### ohne Lagerortgruppierung:
             InsertProductionOutputDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+        end;
     end;
 
     local procedure InsertProductionOutputDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
@@ -1008,7 +1032,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             AdvancedInvInformationPRO_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
             AdvancedInvInformationPRO_LQ.Open();
 
-            while AdvancedInvInformationPRO_LQ.Read() do
+            while AdvancedInvInformationPRO_LQ.Read() do begin
                 if (xDocumentNo_L <> AdvancedInvInformationPRO_LQ.Prod_Order_No)
                   or (xDate_L <> AdvancedInvInformationPRO_LQ.Due_Date) then begin
                     xDocumentNo_L := AdvancedInvInformationPRO_LQ.Prod_Order_No;
@@ -1037,6 +1061,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(AdvancedInventoryInformation_RTT);
                     AdvancedInventoryInformation_RTT.Insert();
                 end;
+            end;
         end;
     end;
 
@@ -1052,13 +1077,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             if LocationFilter_G <> '' then
                 Location_LT.SetFilter(Code, LocationFilter_G);
 
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     InsertProductionConsumptionDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else
+            end;
+        end else begin
             //### ohne Lagerortgruppierung:
             InsertProductionConsumptionDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+        end;
     end;
 
     local procedure InsertProductionConsumptionDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
@@ -1080,7 +1107,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             AdvancedInvInformationPRL_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
             AdvancedInvInformationPRL_LQ.Open();
 
-            while AdvancedInvInformationPRL_LQ.Read() do
+            while AdvancedInvInformationPRL_LQ.Read() do begin
                 if (xDocumentNo_L <> AdvancedInvInformationPRL_LQ.Prod_Order_No)
                   or (xDate_L <> AdvancedInvInformationPRL_LQ.Due_Date) then begin
                     xDocumentNo_L := AdvancedInvInformationPRL_LQ.Prod_Order_No;
@@ -1109,6 +1136,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(AdvancedInventoryInformation_RTT);
                     AdvancedInventoryInformation_RTT.Insert();
                 end;
+            end;
         end;
     end;
 
@@ -1123,13 +1151,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             if LocationFilter_G <> '' then
                 Location_LT.SetFilter(Code, LocationFilter_G);
 
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     InsertAssemblyConsumptionLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else
+            end;
+        end else begin
             //### ohne Lagerortgruppierung:
             InsertAssemblyConsumptionLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+        end;
     end;
 
     local procedure InsertAssemblyConsumptionLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
@@ -1150,7 +1180,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             AdvancedInvInformationAC_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationAC_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
             AdvancedInvInformationAC_LQ.Open();
-            while AdvancedInvInformationAC_LQ.Read() do
+            while AdvancedInvInformationAC_LQ.Read() do begin
                 if (xDocumentNo_L <> AdvancedInvInformationAC_LQ.Document_No) then begin
                     xDocumentNo_L := AdvancedInvInformationAC_LQ.Document_No;
 
@@ -1177,6 +1207,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(AdvancedInventoryInformation_RTT);
                     AdvancedInventoryInformation_RTT.Insert();
                 end;
+            end;
         end;
     end;
 
@@ -1194,13 +1225,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             if LocationFilter_G <> '' then
                 Location_LT.SetFilter(Code, LocationFilter_G);
 
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     InsertAssemblyOutputLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else
+            end;
+        end else begin
             //### ohne Lagerortgruppierung:
             InsertAssemblyOutputLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+        end;
     end;
 
     local procedure InsertAssemblyOutputLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
@@ -1223,7 +1256,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             AdvancedInvInformationAO_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
             AdvancedInvInformationAO_LQ.Open();
 
-            while AdvancedInvInformationAO_LQ.Read() do
+            while AdvancedInvInformationAO_LQ.Read() do begin
 
                 if (xDocumentNo_L <> AdvancedInvInformationAO_LQ.Document_No)
                   or (xDate_L <> AdvancedInvInformationAO_LQ.Due_Date) then begin
@@ -1250,6 +1283,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(AdvancedInventoryInformation_RTT);
                     AdvancedInventoryInformation_RTT.Insert();
                 end;
+            end;
         end;
     end;
 
@@ -1266,13 +1300,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             if LocationFilter_G <> '' then
                 Location_LT.SetFilter(Code, LocationFilter_G);
 
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     InsertTransferShipmentLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else
+            end;
+        end else begin
             //### ohne Lagerortgruppierung:
             InsertTransferShipmentLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+        end;
     end;
 
     local procedure InsertTransferShipmentLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
@@ -1294,7 +1330,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             AdvancedInvInformationTR_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
             AdvancedInvInformationTR_LQ.Open();
 
-            while AdvancedInvInformationTR_LQ.Read() do
+            while AdvancedInvInformationTR_LQ.Read() do begin
 
                 if (xDocumentNo_L <> AdvancedInvInformationTR_LQ.Document_No)
                   or (xDate_L <> AdvancedInvInformationTR_LQ.Shipment_Date) then begin
@@ -1321,6 +1357,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(AdvancedInventoryInformation_RTT);
                     AdvancedInventoryInformation_RTT.Insert();
                 end;
+            end;
         end;
     end;
 
@@ -1337,13 +1374,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             if LocationFilter_G <> '' then
                 Location_LT.SetFilter(Code, LocationFilter_G);
 
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     InsertTransferReceiptLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else
+            end;
+        end else begin
             //### ohne Lagerortgruppierung:
             InsertTransferReceiptLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+        end;
     end;
 
     local procedure InsertTransferReceiptLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
@@ -1365,7 +1404,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             AdvancedInvInformationTR_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
             AdvancedInvInformationTR_LQ.Open();
 
-            while AdvancedInvInformationTR_LQ.Read() do
+            while AdvancedInvInformationTR_LQ.Read() do begin
 
                 if (xDocumentNo_L <> AdvancedInvInformationTR_LQ.Document_No)
                   or (xDate_L <> AdvancedInvInformationTR_LQ.Shipment_Date) then begin //### BEDAV SCH ASH 160413
@@ -1393,6 +1432,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(AdvancedInventoryInformation_RTT);
                     AdvancedInventoryInformation_RTT.Insert();
                 end;
+            end;
         end;
     end;
 
@@ -1562,162 +1602,199 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
                 case AdvancedInventoryInformation_RTT."Line Type" of
                     AdvancedInventoryInformation_RTT."Line Type"::Inventory:
-                        CalculateInventory(LocationFilter_G,
-                                            AdvancedInventoryInformation_RTT."Item No.",
-                                            Format(FieldRef_LFR.Value()),
-                                            Quantity_L);
-
+                        begin
+                            CalculateInventory(LocationFilter_G,
+                                                AdvancedInventoryInformation_RTT."Item No.",
+                                                Format(FieldRef_LFR.Value()),
+                                                Quantity_L);
+                        end;
                     AdvancedInventoryInformation_RTT."Line Type"::Location:
-                        CalculateInventory(AdvancedInventoryInformation_RTT."Location Code",
-                                            AdvancedInventoryInformation_RTT."Item No.",
-                                            Format(FieldRef_LFR.Value()),
-                                            Quantity_L);
+                        begin
+                            CalculateInventory(AdvancedInventoryInformation_RTT."Location Code",
+                                                AdvancedInventoryInformation_RTT."Item No.",
+                                                Format(FieldRef_LFR.Value()),
+                                                Quantity_L);
+                        end;
                     AdvancedInventoryInformation_RTT."Line Type"::"Sales Order":
-                        CalculateSalesQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                '',
-                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                Format(FieldRef_LFR.Value()),
-                                                AdvancedInventoryInformation_RTT."From Date",
-                                                AdvancedInventoryInformation_RTT."To Date",
-                                                Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Sales Order Detail":
-                        CalculateSalesQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                AdvancedInventoryInformation_RTT."Document No.",
-                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                Format(FieldRef_LFR.Value()),
-                                                AdvancedInventoryInformation_RTT."From Date",
-                                                AdvancedInventoryInformation_RTT."To Date",
-                                                Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order":
-                        CalculatePurchaseQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        begin
+                            CalculateSalesQuantity(AdvancedInventoryInformation_RTT."Location Code",
                                                     '',
                                                     AdvancedInventoryInformation_RTT."Item No.",
                                                     Format(FieldRef_LFR.Value()),
                                                     AdvancedInventoryInformation_RTT."From Date",
                                                     AdvancedInventoryInformation_RTT."To Date",
                                                     Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order Detail":
-                        CalculatePurchaseQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Sales Order Detail":
+                        begin
+                            CalculateSalesQuantity(AdvancedInventoryInformation_RTT."Location Code",
                                                     AdvancedInventoryInformation_RTT."Document No.",
                                                     AdvancedInventoryInformation_RTT."Item No.",
                                                     Format(FieldRef_LFR.Value()),
                                                     AdvancedInventoryInformation_RTT."From Date",
                                                     AdvancedInventoryInformation_RTT."To Date",
                                                     Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output":
-                        CalculateAssemblyOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order":
+                        begin
+                            CalculatePurchaseQuantity(AdvancedInventoryInformation_RTT."Location Code",
                                                         '',
                                                         AdvancedInventoryInformation_RTT."Item No.",
                                                         Format(FieldRef_LFR.Value()),
                                                         AdvancedInventoryInformation_RTT."From Date",
                                                         AdvancedInventoryInformation_RTT."To Date",
                                                         Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output Detail":
-                        CalculateAssemblyOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order Detail":
+                        begin
+                            CalculatePurchaseQuantity(AdvancedInventoryInformation_RTT."Location Code",
                                                         AdvancedInventoryInformation_RTT."Document No.",
                                                         AdvancedInventoryInformation_RTT."Item No.",
                                                         Format(FieldRef_LFR.Value()),
                                                         AdvancedInventoryInformation_RTT."From Date",
                                                         AdvancedInventoryInformation_RTT."To Date",
                                                         Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output":
+                        begin
+                            CalculateAssemblyOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                            '',
+                                                            AdvancedInventoryInformation_RTT."Item No.",
+                                                            Format(FieldRef_LFR.Value()),
+                                                            AdvancedInventoryInformation_RTT."From Date",
+                                                            AdvancedInventoryInformation_RTT."To Date",
+                                                            Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output Detail":
+                        begin
+                            CalculateAssemblyOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                            AdvancedInventoryInformation_RTT."Document No.",
+                                                            AdvancedInventoryInformation_RTT."Item No.",
+                                                            Format(FieldRef_LFR.Value()),
+                                                            AdvancedInventoryInformation_RTT."From Date",
+                                                            AdvancedInventoryInformation_RTT."To Date",
+                                                            Quantity_L);
+                        end;
                     AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment":
-                        CalculateTransferShipmentQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                            '',
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment Detail":
-                        CalculateTransferShipmentQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                            AdvancedInventoryInformation_RTT."Document No.",
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt":
-                        CalculateTransferReceiptQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                            '',
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt Detail":
-                        CalculateTransferReceiptQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                            AdvancedInventoryInformation_RTT."Document No.",
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons.":
-                        CalculateAssemblyConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                                        '',
-                                                                        AdvancedInventoryInformation_RTT."Item No.",
-                                                                        Format(FieldRef_LFR.Value()),
-                                                                        AdvancedInventoryInformation_RTT."From Date",
-                                                                        AdvancedInventoryInformation_RTT."To Date",
-                                                                        Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail":
-                        CalculateAssemblyConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                                        AdvancedInventoryInformation_RTT."Document No.",
-                                                                        AdvancedInventoryInformation_RTT."Item No.",
-                                                                        Format(FieldRef_LFR.Value()),
-                                                                        AdvancedInventoryInformation_RTT."From Date",
-                                                                        AdvancedInventoryInformation_RTT."To Date",
-                                                                        Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Advice Order":
-                        CalculateAdviceQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                '',
-                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                Format(FieldRef_LFR.Value()),
-                                                AdvancedInventoryInformation_RTT."From Date",
-                                                AdvancedInventoryInformation_RTT."To Date",
-                                                Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Advice Order Detail":
-                        CalculateAdviceQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                AdvancedInventoryInformation_RTT."Document No.",
-                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                Format(FieldRef_LFR.Value()),
-                                                AdvancedInventoryInformation_RTT."From Date",
-                                                AdvancedInventoryInformation_RTT."To Date",
-                                                Quantity_L);
-
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Output":
-                        CalculateProductionOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                            '',
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Output Detail":
-                        CalculateProductionOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                            AdvancedInventoryInformation_RTT."Document No.",
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption":
-                        CalculateProductionConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        begin
+                            CalculateTransferShipmentQuantity(AdvancedInventoryInformation_RTT."Location Code",
                                                                 '',
                                                                 AdvancedInventoryInformation_RTT."Item No.",
                                                                 Format(FieldRef_LFR.Value()),
                                                                 AdvancedInventoryInformation_RTT."From Date",
                                                                 AdvancedInventoryInformation_RTT."To Date",
                                                                 Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail":
-                        CalculateProductionConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment Detail":
+                        begin
+                            CalculateTransferShipmentQuantity(AdvancedInventoryInformation_RTT."Location Code",
                                                                 AdvancedInventoryInformation_RTT."Document No.",
                                                                 AdvancedInventoryInformation_RTT."Item No.",
                                                                 Format(FieldRef_LFR.Value()),
                                                                 AdvancedInventoryInformation_RTT."From Date",
                                                                 AdvancedInventoryInformation_RTT."To Date",
                                                                 Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt":
+                        begin
+                            CalculateTransferReceiptQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                                '',
+                                                                AdvancedInventoryInformation_RTT."Item No.",
+                                                                Format(FieldRef_LFR.Value()),
+                                                                AdvancedInventoryInformation_RTT."From Date",
+                                                                AdvancedInventoryInformation_RTT."To Date",
+                                                                Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt Detail":
+                        begin
+                            CalculateTransferReceiptQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                                AdvancedInventoryInformation_RTT."Document No.",
+                                                                AdvancedInventoryInformation_RTT."Item No.",
+                                                                Format(FieldRef_LFR.Value()),
+                                                                AdvancedInventoryInformation_RTT."From Date",
+                                                                AdvancedInventoryInformation_RTT."To Date",
+                                                                Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons.":
+                        begin
+                            CalculateAssemblyConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                                            '',
+                                                                            AdvancedInventoryInformation_RTT."Item No.",
+                                                                            Format(FieldRef_LFR.Value()),
+                                                                            AdvancedInventoryInformation_RTT."From Date",
+                                                                            AdvancedInventoryInformation_RTT."To Date",
+                                                                            Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail":
+                        begin
+                            CalculateAssemblyConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                                            AdvancedInventoryInformation_RTT."Document No.",
+                                                                            AdvancedInventoryInformation_RTT."Item No.",
+                                                                            Format(FieldRef_LFR.Value()),
+                                                                            AdvancedInventoryInformation_RTT."From Date",
+                                                                            AdvancedInventoryInformation_RTT."To Date",
+                                                                            Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Advice Order":
+                        begin
+                            CalculateAdviceQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                    '',
+                                                    AdvancedInventoryInformation_RTT."Item No.",
+                                                    Format(FieldRef_LFR.Value()),
+                                                    AdvancedInventoryInformation_RTT."From Date",
+                                                    AdvancedInventoryInformation_RTT."To Date",
+                                                    Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Advice Order Detail":
+                        begin
+                            CalculateAdviceQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                    AdvancedInventoryInformation_RTT."Document No.",
+                                                    AdvancedInventoryInformation_RTT."Item No.",
+                                                    Format(FieldRef_LFR.Value()),
+                                                    AdvancedInventoryInformation_RTT."From Date",
+                                                    AdvancedInventoryInformation_RTT."To Date",
+                                                    Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Production Output":
+                        begin
+                            CalculateProductionOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                                '',
+                                                                AdvancedInventoryInformation_RTT."Item No.",
+                                                                Format(FieldRef_LFR.Value()),
+                                                                AdvancedInventoryInformation_RTT."From Date",
+                                                                AdvancedInventoryInformation_RTT."To Date",
+                                                                Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Production Output Detail":
+                        begin
+                            CalculateProductionOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                                AdvancedInventoryInformation_RTT."Document No.",
+                                                                AdvancedInventoryInformation_RTT."Item No.",
+                                                                Format(FieldRef_LFR.Value()),
+                                                                AdvancedInventoryInformation_RTT."From Date",
+                                                                AdvancedInventoryInformation_RTT."To Date",
+                                                                Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption":
+                        begin
+                            CalculateProductionConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                                    '',
+                                                                    AdvancedInventoryInformation_RTT."Item No.",
+                                                                    Format(FieldRef_LFR.Value()),
+                                                                    AdvancedInventoryInformation_RTT."From Date",
+                                                                    AdvancedInventoryInformation_RTT."To Date",
+                                                                    Quantity_L);
+                        end;
+                    AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail":
+                        begin
+                            CalculateProductionConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                                                                    AdvancedInventoryInformation_RTT."Document No.",
+                                                                    AdvancedInventoryInformation_RTT."Item No.",
+                                                                    Format(FieldRef_LFR.Value()),
+                                                                    AdvancedInventoryInformation_RTT."From Date",
+                                                                    AdvancedInventoryInformation_RTT."To Date",
+                                                                    Quantity_L);
+                        end;
                 end;
 
                 //bei abgehenden Mengen '-' davorsetzen
@@ -1730,7 +1807,9 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail",
                     AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption",
                     AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail":
-                        Quantity_L := -Quantity_L;
+                        begin
+                            Quantity_L := -Quantity_L;
+                        end;
                 end;
 
                 FieldRef_LFR := RecordRef_LRR.Field(200 + FieldCounter_L);
@@ -1909,11 +1988,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Variant_P <> '' then
             AdvancedInvInformationAC_LQ.SetRange(Variant_Code_Filter, Variant_P);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationAC_LQ.SetRange(Due_Date, StartDate_P, EndDate_P)
-        else
-            if StartDate_P <> 0D then
+        if EndDate_P <> 0D then begin
+            AdvancedInvInformationAC_LQ.SetRange(Due_Date, StartDate_P, EndDate_P);
+        end else begin
+            if StartDate_P <> 0D then begin
                 AdvancedInvInformationAC_LQ.SetFilter(Due_Date, '>=%1', StartDate_P);
+            end;
+        end;
 
         AdvancedInvInformationAC_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
 
@@ -1942,11 +2023,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Variant_P <> '' then
             AdvancedInvInformationAO_LQ.SetRange(Variant_Code_Filter, Variant_P);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationAO_LQ.SetRange(Due_Date, StartDate_P, EndDate_P)
-        else
-            if StartDate_P <> 0D then
+        if EndDate_P <> 0D then begin
+            AdvancedInvInformationAO_LQ.SetRange(Due_Date, StartDate_P, EndDate_P);
+        end else begin
+            if StartDate_P <> 0D then begin
                 AdvancedInvInformationAO_LQ.SetFilter(Due_Date, '>=%1', StartDate_P);
+            end;
+        end;
         AdvancedInvInformationAO_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
 
         AdvancedInvInformationAO_LQ.Open();
@@ -1974,11 +2057,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Variant_P <> '' then
             AdvancedInvInformationTR_LQ.SetRange(Variant_Code_Filter, Variant_P);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationTR_LQ.SetRange(Shipment_Date, StartDate_P, EndDate_P)
-        else
-            if StartDate_P <> 0D then
+        if EndDate_P <> 0D then begin
+            AdvancedInvInformationTR_LQ.SetRange(Shipment_Date, StartDate_P, EndDate_P);
+        end else begin
+            if StartDate_P <> 0D then begin
                 AdvancedInvInformationTR_LQ.SetFilter(Shipment_Date, '>=%1', StartDate_P);
+            end;
+        end;
         AdvancedInvInformationTR_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
 
         AdvancedInvInformationTR_LQ.Open();
@@ -2006,11 +2091,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         if Variant_P <> '' then
             AdvancedInvInformationTR_LQ.SetRange(Variant_Code_Filter, Variant_P);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationTR_LQ.SetRange(Shipment_Date, StartDate_P, EndDate_P)
-        else
-            if StartDate_P <> 0D then
+        if EndDate_P <> 0D then begin
+            AdvancedInvInformationTR_LQ.SetRange(Shipment_Date, StartDate_P, EndDate_P);
+        end else begin
+            if StartDate_P <> 0D then begin
                 AdvancedInvInformationTR_LQ.SetFilter(Shipment_Date, '>=%1', StartDate_P);
+            end;
+        end;
 
         AdvancedInvInformationTR_LQ.Open();
         while AdvancedInvInformationTR_LQ.Read() do
@@ -2130,7 +2217,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
         //### temp. Arbeitstabelle erstellen:
         AdvancedInventoryInformation_RTT.Reset();
-        if AdvancedInventoryInformation_RTT.FindSet() then
+        if AdvancedInventoryInformation_RTT.FindSet() then begin
             repeat
                 TempAdvancedInvInfo_LTT.Init();
                 TempAdvancedInvInfo_LTT.TransferFields(AdvancedInventoryInformation_RTT);
@@ -2142,6 +2229,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     TempAdvancedInvInfo_LTT.Insert();
 
             until AdvancedInventoryInformation_RTT.Next() = 0;
+        end;
 
         //### Zieltabelle leeren:
         AdvancedInventoryInformation_RTT.Reset();
@@ -2172,15 +2260,18 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     //### - sonst: theor. Bestand zurücksetzen
                     if (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
                         (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") or
-                        (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then
-                        if (TempLastLine_LTT."Line Type 2" = TempLastLine_LTT."Line Type 2"::Detail) then
+                        (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then begin
+                        if (TempLastLine_LTT."Line Type 2" = TempLastLine_LTT."Line Type 2"::Detail) then begin
                             InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
+                        end;
+                    end;
 
                     //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
                     if (TempAdvancedInvInfo_LTT."Item No." <> TempLastLine_LTT."Item No.") or
                         (TempAdvancedInvInfo_LTT.Colour <> TempLastLine_LTT.Colour) or
-                        (TempAdvancedInvInfo_LTT."Size Run" <> TempLastLine_LTT."Size Run") then
+                        (TempAdvancedInvInfo_LTT."Size Run" <> TempLastLine_LTT."Size Run") then begin
                         InitTheoreticalInventoryLine(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
+                    end;
 
                     //### bei Lagerortwechsel :
                     if (TempLastLine_LTT."Location Code" <> TempAdvancedInvInfo_LTT."Location Code") then begin
@@ -2189,18 +2280,20 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                         InitTheoreticalInventoryLine(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
 
                         //### Leerzeile nach Bestandszeilen:
-                        if (TempLastLine_LTT."Location Code" <> '') then
+                        if (TempLastLine_LTT."Location Code" <> '') then begin
                             InsertEmptyLine(AdvancedInventoryInformation_RTT, NewEntryNo_L, true);
+                        end;
                     end;
 
                     //### Summenzeilen einfügen:
                     if (TempAdvancedInvInfo_LTT."Line Type" <> TempLastLine_LTT."Line Type") or
                         (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
-                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") then
+                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") then begin
                         InsertTotalLine(AdvancedInventoryInformation_RTT,
                                         NewEntryNo_L,
                                         TempAdvancedInvInfo_LTT."Location Code",
                                         TempAdvancedInvInfo_LTT);
+                    end;
 
                     AdvancedInventoryInformation_RTT.Init();
                     AdvancedInventoryInformation_RTT.TransferFields(TempAdvancedInvInfo_LTT);
@@ -2208,8 +2301,9 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     AdvancedInventoryInformation_RTT.Insert();
 
                     //### theoretischen Bestand hochrechnen:
-                    if TempAdvancedInvInfo_LTT."Line Type 2" in [TempAdvancedInvInfo_LTT."Line Type 2"::Location, TempAdvancedInvInfo_LTT."Line Type 2"::Detail] then
+                    if TempAdvancedInvInfo_LTT."Line Type 2" in [TempAdvancedInvInfo_LTT."Line Type 2"::Location, TempAdvancedInvInfo_LTT."Line Type 2"::Detail] then begin
                         UpdateTheorecitalInventory(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
+                    end;
 
                     //### letzte Zeile merken für Leerzeilen etc.:
                     TempLastLine_LTT := TempAdvancedInvInfo_LTT;
@@ -2229,7 +2323,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
             TempAdvancedInvInfo_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
 
-            if TempAdvancedInvInfo_LTT.FindSet() then
+            if TempAdvancedInvInfo_LTT.FindSet() then begin
                 repeat
                     NewEntryNo_L += 1;
 
@@ -2239,15 +2333,18 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     //### - sonst: theor. Bestand zurücksetzen
                     if (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
                         (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") or
-                        (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then
-                        if (TempLastLine_LTT."Line Type 2" = TempLastLine_LTT."Line Type 2"::Detail) then
+                        (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then begin
+                        if (TempLastLine_LTT."Line Type 2" = TempLastLine_LTT."Line Type 2"::Detail) then begin
                             InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
+                        end;
+                    end;
 
                     //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
                     if (TempAdvancedInvInfo_LTT."Item No." <> TempLastLine_LTT."Item No.") or
                         (TempAdvancedInvInfo_LTT.Colour <> TempLastLine_LTT.Colour) or
-                        (TempAdvancedInvInfo_LTT."Size Run" <> TempLastLine_LTT."Size Run") then
+                        (TempAdvancedInvInfo_LTT."Size Run" <> TempLastLine_LTT."Size Run") then begin
                         InitTheoreticalInventoryLine(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
+                    end;
 
                     //### Leerzeile vor Bestandszeilen:
                     if (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then
@@ -2256,11 +2353,12 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     //### Summenzeilen einfügen:
                     if (TempAdvancedInvInfo_LTT."Line Type" <> TempLastLine_LTT."Line Type") or
                         (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
-                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") then
+                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") then begin
                         InsertTotalLine(AdvancedInventoryInformation_RTT,
                                         NewEntryNo_L,
                                         '',
                                         TempAdvancedInvInfo_LTT);
+                    end;
 
                     AdvancedInventoryInformation_RTT.Init();
                     AdvancedInventoryInformation_RTT.TransferFields(TempAdvancedInvInfo_LTT);
@@ -2268,12 +2366,14 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     AdvancedInventoryInformation_RTT.Insert();
 
                     //### theoretischen Bestand hochrechnen:
-                    if TempAdvancedInvInfo_LTT."Line Type 2" in [TempAdvancedInvInfo_LTT."Line Type 2"::Location, TempAdvancedInvInfo_LTT."Line Type 2"::Detail] then
+                    if TempAdvancedInvInfo_LTT."Line Type 2" in [TempAdvancedInvInfo_LTT."Line Type 2"::Location, TempAdvancedInvInfo_LTT."Line Type 2"::Detail] then begin
                         UpdateTheorecitalInventory(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
+                    end;
 
                     //### letzte Zeile merken für Leerzeilen etc.:
                     TempLastLine_LTT := TempAdvancedInvInfo_LTT;
                 until TempAdvancedInvInfo_LTT.Next() = 0;
+            end;
 
             //### nochmal theor. Bestand:
             NewEntryNo_L += 1;
@@ -2332,7 +2432,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                 DestQty_L := 0;
 
             //### Wert addieren/subtrahieren:
-            if SrcQty_L <> 0 then
+            if SrcQty_L <> 0 then begin
                 case AdvancedInventoryInformation_PTT."Line Type" of
 
                     //### Zugänge:
@@ -2342,18 +2442,22 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     AdvancedInventoryInformation_PTT."Line Type"::"Transfer Receipt Detail",
                     AdvancedInventoryInformation_PTT."Line Type"::"Production Output Detail",
                     AdvancedInventoryInformation_PTT."Line Type"::"Advice Order Detail":
-                        DestQty_L := DestQty_L + SrcQty_L;
+                        begin
+                            DestQty_L := DestQty_L + SrcQty_L;
+                        end;
                     //### Abgänge:
                     AdvancedInventoryInformation_PTT."Line Type"::"Sales Order Detail",
                     AdvancedInventoryInformation_PTT."Line Type"::"Transfer Shipment Detail",
                     AdvancedInventoryInformation_PTT."Line Type"::"Assembly Cons. Detail",
                     AdvancedInventoryInformation_PTT."Line Type"::"Production Consumption Detail":
-                        //Abgänge sind jetzt negativ hinterlegt, daher jetzt addieren
-                        DestQty_L := DestQty_L + SrcQty_L;
-
+                        begin
+                            //Abgänge sind jetzt negativ hinterlegt, daher jetzt addieren
+                            DestQty_L := DestQty_L + SrcQty_L;
+                        end;
                     else
                         exit;
                 end;
+            end;
 
             //### Menge zurückschreiben:
             DestFieldRef_LFR := DestRecRef_LRR.Field(200 + FieldCounter_L);
@@ -2451,7 +2555,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
         AdvancedInventoryInformation_RTT.Reset();
         AdvancedInventoryInformation_RTT.SetFilter("To Date", '<>%1', 0D);
-        if AdvancedInventoryInformation_RTT.FindSet() then
+        if AdvancedInventoryInformation_RTT.FindSet() then begin
             repeat
                 DayNumber_L := Date2DWY(AdvancedInventoryInformation_RTT."To Date", 1);
                 case DayNumber_L of
@@ -2467,5 +2571,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                         end;
                 end;
             until AdvancedInventoryInformation_RTT.Next() = 0;
+        end;
     end;
 }

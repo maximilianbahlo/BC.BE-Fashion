@@ -184,11 +184,15 @@ codeunit 5407547 "BET FN WS Change Mgt"
 
             // Table ID 14
             Database::Location:
-                Item_LT.Get(WebshopChangeQueue_PT.Code);
+                begin
+                    Item_LT.Get(WebshopChangeQueue_PT.Code);
+                end;
 
             // Table ID 27
             Database::Item:
-                Item_LT.Get(WebshopChangeQueue_PT.Code);  // muss existieren
+                begin
+                    Item_LT.Get(WebshopChangeQueue_PT.Code);  // muss existieren
+                end;
 
             // Table ID 32
             Database::"Item Ledger Entry":
@@ -238,49 +242,58 @@ codeunit 5407547 "BET FN WS Change Mgt"
 
             // Table ID 5401
             Database::"Item Variant":
-                ItemVariant_LT.Get(WebshopChangeQueue_PT.Code, WebshopChangeQueue_PT."Code 2");  // muss existieren
-
+                begin
+                    ItemVariant_LT.Get(WebshopChangeQueue_PT.Code, WebshopChangeQueue_PT."Code 2");  // muss existieren
+                end;
             // Table ID 5407548
             Database::"BET FN Dynamic Attribute":
-                if DynamicAttribute_LT.Get(WebshopChangeQueue_PT.Code) then
-                    if not TempDynamicAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
-                        TempDynamicAttribute_LTT.Init();
-                        TempDynamicAttribute_LTT.Code := DynamicAttribute_LT.Code;
-                        TempDynamicAttribute_LTT.Insert();
-                    end
-                    else
+                begin
+                    if DynamicAttribute_LT.Get(WebshopChangeQueue_PT.Code) then begin
+                        if not TempDynamicAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
+                            TempDynamicAttribute_LTT.Init();
+                            TempDynamicAttribute_LTT.Code := DynamicAttribute_LT.Code;
+                            TempDynamicAttribute_LTT.Insert();
+                        end;
+                    end else begin
                         //Falls Attribut gelöscht wurde, kann kein GET mehr gemacht werden!
                         if not TempDynamicAttribute_LTT.Get(WebshopChangeQueue_PT.Code) then begin
                             TempDynamicAttribute_LTT.Init();
                             TempDynamicAttribute_LTT.Code := WebshopChangeQueue_PT.Code;
                             TempDynamicAttribute_LTT.Insert();
                         end;
+                    end;
+                end;
 
             // Table ID 5407552
             Database::"BET FN Free Text Attribute":
-                if FreeTextAttribute_LT.Get(WebshopChangeQueue_PT.Code) then
-                    if not TempFreeTextAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
-                        TempFreeTextAttribute_LTT.Init();
-                        TempFreeTextAttribute_LTT.Code := FreeTextAttribute_LT.Code;
-                        TempFreeTextAttribute_LTT.Insert();
-                    end
-                    else
+                begin
+                    if FreeTextAttribute_LT.Get(WebshopChangeQueue_PT.Code) then begin
+                        if not TempFreeTextAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
+                            TempFreeTextAttribute_LTT.Init();
+                            TempFreeTextAttribute_LTT.Code := FreeTextAttribute_LT.Code;
+                            TempFreeTextAttribute_LTT.Insert();
+                        end;
+                    end else begin
                         //Falls Attribut gelöscht wurde, kann kein GET mehr gemacht werden!
                         if not TempFreeTextAttribute_LTT.Get(WebshopChangeQueue_PT.Code) then begin
                             TempFreeTextAttribute_LTT.Init();
                             TempFreeTextAttribute_LTT.Code := WebshopChangeQueue_PT.Code;
                             TempFreeTextAttribute_LTT.Insert();
                         end;
+                    end;
+                end;
+
             // Table ID 5407546
             Database::"BET FN WS Category":
-                if WebshopCategory_LT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopChangeQueue_PT.Code) then
-                    if not TempWebshopCategory_LTT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopCategory_LT.Code) then begin
-                        TempWebshopCategory_LTT.Init();
-                        TempWebshopCategory_LTT."Webshop Channel Code" := WebshopChangeQueue_PT."Webshop Channel Code";
-                        TempWebshopCategory_LTT.Code := WebshopCategory_LT.Code;
-                        TempWebshopCategory_LTT.Insert();
-                    end
-                    else
+                begin
+                    if WebshopCategory_LT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopChangeQueue_PT.Code) then begin
+                        if not TempWebshopCategory_LTT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopCategory_LT.Code) then begin
+                            TempWebshopCategory_LTT.Init();
+                            TempWebshopCategory_LTT."Webshop Channel Code" := WebshopChangeQueue_PT."Webshop Channel Code";
+                            TempWebshopCategory_LTT.Code := WebshopCategory_LT.Code;
+                            TempWebshopCategory_LTT.Insert();
+                        end;
+                    end else begin
                         //Falls Marke gelöscht
                         if not TempWebshopCategory_LTT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopChangeQueue_PT.Code) then begin
                             TempWebshopCategory_LTT.Init();
@@ -288,16 +301,19 @@ codeunit 5407547 "BET FN WS Change Mgt"
                             TempWebshopCategory_LTT.Code := WebshopChangeQueue_PT.Code;
                             TempWebshopCategory_LTT.Insert();
                         end;
+                    end;
+                end;
 
             // Table ID 5050
             Database::Contact:
-                if Contact_LT.Get(WebshopChangeQueue_PT.Code) then
-                    if not TempContact_LTT.Get(Contact_LT."No.") then begin
-                        TempContact_LTT.Init();
-                        TempContact_LTT."No." := Contact_LT."No.";
-                        TempContact_LTT.Insert();
-                    end
-                    else
+                begin
+                    if Contact_LT.Get(WebshopChangeQueue_PT.Code) then begin
+                        if not TempContact_LTT.Get(Contact_LT."No.") then begin
+                            TempContact_LTT.Init();
+                            TempContact_LTT."No." := Contact_LT."No.";
+                            TempContact_LTT.Insert();
+                        end;
+                    end else begin
                         // Falls Kontakt gelöscht wurde
                         if not TempContact_LTT.Get(WebshopChangeQueue_PT.Code) then begin
                             TempContact_LTT.Init();
@@ -305,6 +321,8 @@ codeunit 5407547 "BET FN WS Change Mgt"
                             TempContact_LTT."No." := WebshopChangeQueue_PT.Code;
                             TempContact_LTT.Insert();
                         end;
+                    end;
+                end;
 
             // Table ID 6661
             Database::"Return Receipt Line":

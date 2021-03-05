@@ -133,8 +133,9 @@ table 5079215 "BET FN Colour"
         // BEDAV USC 15.10.15
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Colour Code", Code);
-        if not ColoursAssigned_LT.IsEmpty() then
+        if not ColoursAssigned_LT.IsEmpty() then begin
             Error(ColourInUseByItemErr);
+        end;
     end;
 
     trigger OnRename()

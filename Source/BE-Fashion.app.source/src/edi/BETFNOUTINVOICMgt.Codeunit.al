@@ -192,11 +192,12 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             repeat
                 CheckEDIInfoOnSlsInvLine(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_LT, EDIMgt_LC);
             until SalesInvoiceLine_LT.Next() = 0
-        else
+        else begin
             //Keine Zeilen vorhanden
             EDIExportHandler_PT."Has Error" := true;
-        ErrorText_L := StrSubstNo(NoLinesInErr, SalesInvoiceLine_LT.TableCaption(), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
-        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            ErrorText_L := StrSubstNo(NoLinesInErr, SalesInvoiceLine_LT.TableCaption(), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
 
         EDIExportHandler_PT.Modify();
         exit(not EDIExportHandler_PT."Has Error");

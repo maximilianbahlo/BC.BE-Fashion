@@ -38,7 +38,7 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
         PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
         PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-        if PurchaseLine_LT.FindSet() then
+        if PurchaseLine_LT.FindSet() then begin
             repeat
                 PurchaseLine_LT.CalcFields("BET FN Advertised Quantity");
                 if PurchaseLine_LT."Outstanding Quantity" - PurchaseLine_LT."BET FN Advertised Quantity" > 0 then begin
@@ -70,10 +70,11 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
                     WhsReceiptCreated_L := true;
                 end;
             until (PurchaseLine_LT.Next() = 0) or WhsReceiptCreated_L;
+        end;
 
-        if not WhsReceiptCreated_L then
-            Message(CouldNotCreateWHSReceiptDocumentMsg)
-        else begin
+        if not WhsReceiptCreated_L then begin
+            Message(CouldNotCreateWHSReceiptDocumentMsg);
+        end else begin
             Clear(WarehouseReceipt_LP);
             WarehouseReceipt_LP.SetRecord(WarehouseReceiptHeader_LT);
             WarehouseReceipt_LP.Run();
@@ -101,7 +102,7 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
         AdviceLine_LT.Reset();
         AdviceLine_LT.SetRange("Document No.", AdviceHeader_PT."No.");
         AdviceLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-        if AdviceLine_LT.FindSet() then
+        if AdviceLine_LT.FindSet() then begin
             repeat
                 if AdviceLine_LT."Outstanding Quantity" > 0 then begin
                     WarehouseReceiptHeader_LT.Init();
@@ -135,10 +136,11 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
                     WhsReceiptCreated_L := true;
                 end;
             until (AdviceLine_LT.Next() = 0) or WhsReceiptCreated_L;
+        end;
 
-        if not WhsReceiptCreated_L then
-            Message(CouldNotCreateWHSReceiptDocumentMsg)
-        else begin
+        if not WhsReceiptCreated_L then begin
+            Message(CouldNotCreateWHSReceiptDocumentMsg);
+        end else begin
             //Menge akt. Lieferung zurück setzen
             WarehouseReceiptLine_LT.Reset();
             WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_LT."No.");
@@ -194,8 +196,9 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
             //Bestellzeile in WE übernehmen
             WhseCreateSrcDoc_LC.PurchLine2ReceiptLine(WarehouseReceiptHeader_PT, PurchaseLine_LT);
 
-        end else
+        end else begin
             Error(NoOrderlineSelectedErr);
+        end;
 
         // Fashion BEDAV YB 28.11.16  ...
     end;

@@ -145,10 +145,11 @@ table 5079422 "BET FN Email Document Entry"
     begin
         EMailDocumentEntry_LT.Reset();
         EMailDocumentEntry_LT.LockTable();
-        if EMailDocumentEntry_LT.FindLast() then
-            "Entry No." := EMailDocumentEntry_LT."Entry No." + 1
-        else
+        if EMailDocumentEntry_LT.FindLast() then begin
+            "Entry No." := EMailDocumentEntry_LT."Entry No." + 1;
+        end else begin
             "Entry No." := 1;
+        end;
 
         "Created At" := WorkDate();
         "Created Time" := Time();

@@ -156,7 +156,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
                     DistributionLine_LT.Reset();
                     DistributionLine_LT.SetRange("Allocation Type", "Allocation Type");
                     DistributionLine_LT.SetRange("Distribution No.", "No.");
-                    if DistributionLine_LT.FindSet() then
+                    if DistributionLine_LT.FindSet() then begin
                         repeat
                             DistributionLine_LT.Stored := false;
                             DistributionLine_LT."Purchase Order Created" := false;
@@ -164,6 +164,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
                             DistributionLine_LT."Document No." := '';
                             DistributionLine_LT.Modify();
                         until DistributionLine_LT.Next() = 0;
+                    end;
                 end;
 
                 if not xRec.Stored and Stored then

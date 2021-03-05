@@ -23,8 +23,9 @@ table 5407550 "BET FN Dynamic Attribute Assgd"
                 if "Item No." <> '' then begin
                     Item_LT.Get("Item No.");
                     "Item No. 2" := Item_LT."No. 2";
-                end else
+                end else begin
                     "Item No. 2" := '';
+                end;
             end;
         }
         field(2; "Variant Code"; Code[10])
@@ -70,8 +71,9 @@ table 5407550 "BET FN Dynamic Attribute Assgd"
                 DynamicAttribute_LT: Record "BET FN Dynamic Attribute";
             begin
                 TestField("Webshop Channel Code");
-                if "Dynamic Attribute Code" <> '' then
+                if "Dynamic Attribute Code" <> '' then begin
                     DynamicAttribute_LT.Get("Dynamic Attribute Code");
+                end;
             end;
         }
         field(5; "Dynamic Attribute Value Code"; Code[10])
@@ -117,8 +119,9 @@ table 5407550 "BET FN Dynamic Attribute Assgd"
                 Item_LT.Reset();
                 if "Item No." <> '' then
                     Item_LT.Get("Item No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
                     Validate("Item No. 2", Item_LT."No. 2");
+                end;
             end;
 
             trigger OnValidate()
@@ -130,9 +133,9 @@ table 5407550 "BET FN Dynamic Attribute Assgd"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "Item No. 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-                        Validate("Item No.", Item_LT."No.")
-                    else
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+                        Validate("Item No.", Item_LT."No.");
+                    end else
                         Error(NoIsNotUniqueErr);
                 end;
             end;

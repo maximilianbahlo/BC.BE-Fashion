@@ -154,9 +154,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchRcptLinesToDoc
         // [commission]
-        if CopyItemTrkg_P then
+        if CopyItemTrkg_P then begin
             if not RecalculateLines_P then
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchRcptLine_PT."Document No.", FromPurchRcptLine_PT."Line No.", ToPurchLine_PT);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -168,10 +169,11 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         // [commission]
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') and
               PurchaseDocCanReceiveTracking_FN(ToPurchHeader)
-            then
-            if not RecalculateLines then begin
-                Clear(CommissionMgt_LC);
-                CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchInvLine."Document No.", FromPurchInvLine."Line No.", ToPurchLine);
+            then begin
+                if not RecalculateLines then begin
+                    Clear(CommissionMgt_LC);
+                    CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchInvLine."Document No.", FromPurchInvLine."Line No.", ToPurchLine);
+                end;
             end;
     end;
 
@@ -182,9 +184,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchCrMemoLinesToDoc
         // [commission]
-        if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') then
+        if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') then begin
             if not RecalculateLines then
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.", FromPurchCrMemoLine."Line No.", ToPurchLine);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -194,9 +197,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchReturnShptLinesToDoc
         // [commission]
-        if CopyItemTrkg_P then
+        if CopyItemTrkg_P then begin
             if not RecalculateLines then
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromReturnShptLine."Document No.", FromReturnShptLine."Line No.", ToPurchLine);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -378,7 +382,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         // FromTransferHeader_LT.Get(FromDocNo);
         ToTransferLine_LT.LockTable();
         ToTransferLine_LT.SetRange("Document No.", ToTransferHeader_PT."No.");
-        if IncludeHeader then
+        if IncludeHeader then begin
             if ToTransferLine_LT.Find('-') then begin
                 Commit();
                 if not
@@ -387,6 +391,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
                     exit;
                 ToTransferLine_LT.DeleteAll(true);
             end;
+        end;
 
         if ToTransferLine_LT.Find('+') then
             NextLineNo := ToTransferLine_LT."Line No."

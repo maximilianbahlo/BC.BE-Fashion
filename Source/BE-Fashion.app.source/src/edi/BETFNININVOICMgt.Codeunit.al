@@ -63,10 +63,11 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        if GuiAllowed() then
-            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P)
-        else
+        if GuiAllowed() then begin
+            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P);
+        end else begin
             TempFileName_L := FileName_P;
+        end;
 
         // BEDAV CZ 14.03.16...
         FileIsOpen_L := false;
@@ -95,7 +96,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                     EDIMgt_LC.RemoveBOM(Line_L);
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
                     if not (
                         ((PreviousRecordKey_L = ConstKeyInformation_L)
                             and (RecordKey_L = ConstKeyHeader_L))
@@ -117,6 +118,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN INVOIC Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
+                end;
                 PreviousRecordKey_L := RecordKey_L;
 
                 case RecordKey_L of
@@ -429,17 +431,20 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 DiscountPercent2_L := ININVOICHeader_PT."Charge % 2 (internal)";
                 if ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent3_L := ININVOICHeader_PT."Charge % 3 (internal)";
-            end else
+            end else begin
                 if ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent2_L := ININVOICHeader_PT."Charge % 3 (internal)";
-        end else
+            end;
+        end else begin
             if ININVOICHeader_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" then begin // BEDAV BL 17.05.2016
                 DiscountPercent1_L := ININVOICHeader_PT."Charge % 2 (internal)";
                 if ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent2_L := ININVOICHeader_PT."Charge % 3 (internal)";
-            end else
+            end else begin
                 if ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent1_L := ININVOICHeader_PT."Charge % 3 (internal)";
+            end;
+        end;
 
         PurchaseHeader_LT."Invoice Discount Calculation" := PurchaseHeader_LT."Invoice Discount Calculation"::"%";
         PurchaseHeader_LT."Invoice Discount Value" := (1 - (1 - DiscountPercent1_L / 100) * (1 - DiscountPercent2_L / 100) *
@@ -477,17 +482,20 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 DiscountPercent2_L := ININVOICLine_PT."Charge % 2 (internal)";
                 if ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent3_L := ININVOICLine_PT."Charge % 3 (internal)";
-            end else
+            end else begin
                 if ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent2_L := ININVOICLine_PT."Charge % 3 (internal)";
-        end else
+            end;
+        end else begin
             if ININVOICLine_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" then begin // BEDAV BL 17.05.2016
                 DiscountPercent1_L := ININVOICLine_PT."Charge % 2 (internal)";
                 if ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent2_L := ININVOICLine_PT."Charge % 3 (internal)";
-            end else
+            end else begin
                 if ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent1_L := ININVOICLine_PT."Charge % 3 (internal)";
+            end;
+        end;
 
         ININVOICLine_PT."Sum Line Discount %" := (1 - (1 - DiscountPercent1_L / 100) * (1 - DiscountPercent2_L / 100) *
           (1 - DiscountPercent3_L / 100)) * 100;
@@ -593,12 +601,13 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         // Prüfen, ob INVOIC mit EdiPartnerCode verarbeitet werden darf
         ININVOICHeader_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(ININVOICHeader_PT."Buy-from Vendor No. (int.)", 1);
 
-        if ININVOICHeader_PT."EDI Partner Code" <> '' then
+        if ININVOICHeader_PT."EDI Partner Code" <> '' then begin
             if EDIPartnerMgt_LC.CheckEdiPartnerBlocked(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."EDI Partner Code") then begin
                 ININVOICHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
                                                     EDIErrorCodesSetup_LT."No Process EDI Partner", '', ININVOICHeader_PT.FieldCaption("EDI Partner Code"));
             end;
+        end;
 
         // Prüfen, ob gütlige Dokumentenart gefüllt wurde..
         ININVOICHeader_PT."Create Purchase Invoice" := false;
@@ -629,7 +638,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen, ob Valutadatum richtig gefüllt werden kann
-        if ININVOICHeader_PT."Valuta Date" <> '' then
+        if ININVOICHeader_PT."Valuta Date" <> '' then begin
             if (StrLen(ININVOICHeader_PT."Valuta Date") = 8) and
                Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(ININVOICHeader_PT."Valuta Date"))
             then
@@ -639,6 +648,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
                                                     EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldNotValidErr, ININVOICHeader_PT.FieldCaption("Valuta Date")), ININVOICHeader_PT.FieldCaption("Valuta Date"));
             end;
+        end;
 
         // Prüfen, ob Lagerort gefunden werden kann
 
@@ -710,19 +720,21 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                                 EDIErrorCodesSetup_LT."Default Error Code", PurchaseHeader_LT.TableCaption() + ExistingLbl, ININVOICHeader_PT.FieldCaption("Invoice No."));
         end;
 
-        if ININVOICHeader_PT."INVOIC Document Type" = '380' then
+        if ININVOICHeader_PT."INVOIC Document Type" = '380' then begin
             if PurchaseInvoiceHeader_LT.FindFirst() then begin
                 ININVOICHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
                                                     EDIErrorCodesSetup_LT."Default Error Code", PurchaseInvoiceHeader_LT.TableCaption() + ExistingLbl, ININVOICHeader_PT.FieldCaption("Invoice No."));
             end;
+        end;
 
-        if ININVOICHeader_PT."INVOIC Document Type" = '381' then
+        if ININVOICHeader_PT."INVOIC Document Type" = '381' then begin
             if PurchaseCrMemoHeader_LT.FindFirst() then begin
                 ININVOICHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
                                                     EDIErrorCodesSetup_LT."Default Error Code", PurchaseCrMemoHeader_LT.TableCaption() + ExistingLbl, ININVOICHeader_PT.FieldCaption("Invoice No."));
             end;
+        end;
 
         // Prüfen der Zu-/Abschlagskennzeichen ...
         if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 1")) and (DecimalBuffer_L >= 0) then
@@ -790,7 +802,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         // Prüfem, ob SLSRPT Referenz gefüllt ist
         ININVOICHeader_PT."Referring Document No. (int.)" := '';
         ININVOICHeader_PT."Consignment Invoice (int.)" := false;
-        if ININVOICHeaderExtension_LT.Get(ININVOICHeader_PT."No.") then
+        if ININVOICHeaderExtension_LT.Get(ININVOICHeader_PT."No.") then begin
             if (ININVOICHeaderExtension_LT."Referring Document No." <> '') and
                Vendor_LT.Get(ININVOICHeader_PT."Buy-from Vendor No. (int.)") and
                (Vendor_LT."BET FN Retail Consignment Type" in [Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)"])
@@ -803,8 +815,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                     ErrorText_L := StrSubstNo(NoSlsrptExistsErr, ININVOICHeader_PT.FieldCaption("Referring Document No. (int.)"), ININVOICHeader_PT."Referring Document No. (int.)");
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
                                                         EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, ININVOICHeader_PT.FieldCaption("Referring Document No. (int.)"));
-                end else
-
+                end else begin
                     // Prüfen, ob SLSRPT zum Lieferanten gehört
                     if ININVOICHeader_PT."Buy-from Vendor No. (int.)" <> OUTSLSRPTHeader_LT."Vendor No." then begin
 
@@ -814,10 +825,13 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                                             EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, ININVOICHeader_PT.FieldCaption("Referring Document No. (int.)"));
 
                     end;
+                end;
+
 
                 ININVOICHeader_PT."Consignment Invoice (int.)" := true;
 
             end;
+        end;
 
         // Prüfen ob Konsi Lieferant
         if (ININVOICHeader_PT."Referring Document No. (int.)" = '') and
@@ -833,7 +847,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICLine_LT.Reset();
         ININVOICLine_LT.SetRange("Document No.", ININVOICHeader_PT."No.");
         ININVOICLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if ININVOICLine_LT.FindSet(true, false) then
+        if ININVOICLine_LT.FindSet(true, false) then begin
             repeat
                 if not CheckININVOICLine(ININVOICHeader_PT, ININVOICLine_LT) and not HasAtLeastOneError_L then begin
                     ININVOICHeader_PT."Has Error" := true;
@@ -842,7 +856,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                     HasAtLeastOneError_L := true;
                 end;
             until ININVOICLine_LT.Next() = 0
-        else begin
+        end else begin
             ININVOICHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
                                                 EDIErrorCodesSetup_LT."Default Error Code", NoLinesFoundErr, '');
@@ -961,7 +975,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen, ob ein richtiger Netto EK-Preis enthalten ist
-        if Vendor_LT.Get(ININVOICHeader_PT."Buy-from Vendor No. (int.)") then
+        if Vendor_LT.Get(ININVOICHeader_PT."Buy-from Vendor No. (int.)") then begin
             if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Net Price")) and
                ((DecimalBuffer_L > 0) or Vendor_LT."Prices Including VAT")
             then
@@ -971,6 +985,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Line", ININVOICLine_PT."Document No.", ININVOICLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."Error in Lines", StrSubstNo(DoesNotExistErr, ININVOICLine_PT.FieldCaption("Net Price"), ININVOICLine_PT."Net Price"), ININVOICLine_PT.FieldCaption("Net Price"));
             end;
+        end;
 
         // Prüfen, ob ein gütliger Brutto EK-Preis enthalten ist
         /*
@@ -990,26 +1005,31 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICLine_PT."Purch. Rcpt. No. (int.)" := '';
         ININVOICLine_PT."Purch. Rcpt. Line No. (int.)" := 0;
         if (not ININVOICHeader_PT."Consignment Invoice (int.)")
-        then
+        then begin
             case true of
                 ININVOICHeader_PT."Create Purchase Invoice":
-                    if not FindPurchaseRcptLine(ININVOICHeader_PT, ININVOICLine_PT, false) then begin
-                        ININVOICLine_PT."Has Error" := true;
-                        ErrorText_L := StrSubstNo(NoPositionInDeliveryReceiptErr, ININVOICLine_PT.EAN, ININVOICLine_PT."Delivery Receipt No.");
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Line", ININVOICLine_PT."Document No.", ININVOICLine_PT."Line No.",
-                                                            EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, ININVOICLine_PT.FieldCaption("Delivery Receipt No."));
+                    begin
+                        if not FindPurchaseRcptLine(ININVOICHeader_PT, ININVOICLine_PT, false) then begin
+                            ININVOICLine_PT."Has Error" := true;
+                            ErrorText_L := StrSubstNo(NoPositionInDeliveryReceiptErr, ININVOICLine_PT.EAN, ININVOICLine_PT."Delivery Receipt No.");
+                            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Line", ININVOICLine_PT."Document No.", ININVOICLine_PT."Line No.",
+                                                                EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, ININVOICLine_PT.FieldCaption("Delivery Receipt No."));
+                        end;
                     end;
                 ININVOICHeader_PT."Create Purchase Cr. Memo":
-                    if not FindPurchaseRetShptLine(ININVOICHeader_PT, ININVOICLine_PT, false) then begin
-                        ININVOICLine_PT."Has Error" := true;
-                        ErrorText_L := StrSubstNo(NoPositionInDeliveryReceiptErr, ININVOICLine_PT.EAN, ININVOICLine_PT."Delivery Receipt No.");
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Line", ININVOICLine_PT."Document No.", ININVOICLine_PT."Line No.",
-                                                            EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, ININVOICLine_PT.FieldCaption("Delivery Receipt No."));
+                    begin
+                        if not FindPurchaseRetShptLine(ININVOICHeader_PT, ININVOICLine_PT, false) then begin
+                            ININVOICLine_PT."Has Error" := true;
+                            ErrorText_L := StrSubstNo(NoPositionInDeliveryReceiptErr, ININVOICLine_PT.EAN, ININVOICLine_PT."Delivery Receipt No.");
+                            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Line", ININVOICLine_PT."Document No.", ININVOICLine_PT."Line No.",
+                                                                EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, ININVOICLine_PT.FieldCaption("Delivery Receipt No."));
+                        end;
                     end;
             end;
+        end;
 
         // Falls Konsignationsrechnung, prüfen, ob Artikel im refer. Bericht auch gesendet wurde...
-        if ININVOICHeader_PT."Consignment Invoice (int.)" then
+        if ININVOICHeader_PT."Consignment Invoice (int.)" then begin
             if (ININVOICLine_PT."Item No. (internal)" <> '') and
                (ININVOICLine_PT."Variant Code (internal)" <> '')
             then begin
@@ -1045,6 +1065,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                                         StrSubstNo(OUTSLSRPTHasNoEANErr, ININVOICHeader_PT."Referring Document No. (int.)", ININVOICLine_PT.EAN), ININVOICLine_PT.FieldCaption("Delivery Receipt No."));
                 end;
             end;
+        end;
 
         // Prüfen der Zu-/Abschlagskennzeichen
         if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 1")) and (DecimalBuffer_L >= 0) then
@@ -1165,10 +1186,11 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                 '', '', ININVOICLine_PT.FieldCaption("Net Price"));
 
         // Prüfen, ob Lieferschein gefüllt ist
-        if not ININVOICHeader_PT."Consignment Invoice (int.)" then
+        if not ININVOICHeader_PT."Consignment Invoice (int.)" then begin
             EDIMgt_LC.CheckFields(RecordRef_LTR, ININVOICLine_PT.FieldNo("Delivery Receipt No."), ININVOICLine_PT.FieldNo("Has Error"),
                                     Database::"BET FN IN INVOIC Line", ININVOICLine_PT."Document No.", ININVOICLine_PT."Line No.",
                                     '', '', ININVOICLine_PT.FieldCaption("Delivery Receipt No."));
+        end;
 
         RecordRef_LTR.SetTable(ININVOICLine_PT);
     end;
@@ -1199,9 +1221,10 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         //0. Prüfen, ob EK-Lieferungsnr. + EK-Lieferungszeilennr. in komprimierter IN DESADV Zeile bereits vorhanden
         if (ININVOICLine_PT."Purch. Rcpt. No. (int.)" <> '') and
            (ININVOICLine_PT."Purch. Rcpt. Line No. (int.)" <> 0)
-        then
+        then begin
             if PurchRcptLine_LT.Get(ININVOICLine_PT."Purch. Rcpt. No. (int.)", ININVOICLine_PT."Purch. Rcpt. Line No. (int.)") then
                 exit(true);
+        end;
 
         //1. Suchen der EK-Lieferungszeile mit (geb. Menge) > 0 und (nichtfakt. Menge) > 0
         if EDIMgt_LC.FindPurchaseRcptByQuery(ININVOICLine_PT."Purch. Rcpt. No. (int.)",          // EK-Lieferungsnr.        (als Var übergeben)
@@ -1232,8 +1255,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                                false,                                              // nur Zeilen mit geb. Menge suchen
                                                false,                                              // nur Zeilen mit nichfakt. Mengen suchen
                                                ININVOICHeader_PT."Currency Code (internal)")       // Währungscode
-        then
+        then begin
             exit(true);
+        end;
 
         exit(false);
     end;
@@ -1371,8 +1395,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         if not CheckININVOIC(ININVOICHeader_PT) then begin
             if GuiAllowed() and
                not HideDialog_G
-            then
+            then begin
                 Message(StrSubstNo(InInvoicDocumentCouldNotBeProcessedMsg, ININVOICHeader_PT."No."));
+            end;
 
             exit(false);
         end;
@@ -1383,8 +1408,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         then begin
             if GuiAllowed() and
                not HideDialog_G
-            then
+            then begin
                 Message(NoProcessOnFileImportMsg);
+            end;
 
             exit(false);
         end;
@@ -1425,7 +1451,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICLine_LT.SetCurrentKey("Delivery Receipt No. (int.)", "Item No. (internal)", "Variant Code (internal)", "Net Price (internal)", "Purch. Rcpt. No. (int.)", "Purch. Rcpt. Line No. (int.)");
         ININVOICLine_LT.SetRange("Document No.", ININVOICHeader_PT."No.");
         ININVOICLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if ININVOICLine_LT.FindSet() then
+        if ININVOICLine_LT.FindSet() then begin
             repeat
 
                 ININVOICLine_PT.Reset();
@@ -1451,6 +1477,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 end;
 
             until ININVOICLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1489,9 +1516,10 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
             ININVOICLine_PT.Reset();
             ININVOICLine_PT.SetRange("Document No.", ININVOICHeader_PT."No.");
             //  ININVOICLine_PT.SetFilter("Invoiced Quantity (internal)",'>%1',0);
-            if ININVOICLine_PT.FindFirst() then
+            if ININVOICLine_PT.FindFirst() then begin
                 // 2.2. EK-Rechnungszeilen erstellen
                 CreatePurchLinesConsignmentFromININVOIC(ININVOICHeader_PT, ININVOICLine_PT, PurchaseHeader_PT);
+            end;
 
         end;
 
@@ -1615,7 +1643,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                         ININVOICLine_PT.SetRange("Purch. Rcpt. No. (int.)", ININVOICCountDelRcptNo_LQ.RcptNo);
                         ININVOICLine_PT.SetFilter("Purch. Rcpt. Line No. (int.)", '<>%1', 0);
                         ININVOICLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-                        if ININVOICLine_PT.FindSet() then
+                        if ININVOICLine_PT.FindSet() then begin
                             repeat
                                 PurchaseLine_LT.Reset();
                                 PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
@@ -1635,13 +1663,14 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                         PurchaseLine_LT.Validate("Line Discount %", ININVOICLine_PT."Sum Line Discount %");
 
                                         // Nur den anteilig vorh. Zeilenbetrag übertragen
-                                        if ININVOICLine_PT."Purchase Amount (int.)" <> 0 then
+                                        if ININVOICLine_PT."Purchase Amount (int.)" <> 0 then begin
                                             if ININVOICLine_PT."Invoiced Quantity (internal)" <> 0 then begin
                                                 LineAmount_L := (PurchaseLine_LT.Quantity / ININVOICLine_PT."Invoiced Quantity (internal)") * (ININVOICLine_PT."Purchase Amount (int.)" * (1 - (ININVOICLine_PT."Sum Line Discount %" / 100)));
                                                 LineAmount_L := Round(LineAmount_L, RoundingPrecision_L);
                                                 PurchaseLine_LT.Validate("Line Amount", LineAmount_L);
                                             end else
                                                 PurchaseLine_LT.Validate("Line Amount", 0);
+                                        end;
 
                                     end;
 
@@ -1649,6 +1678,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                     PurchaseLine_LT.Modify();
                                 end;
                             until ININVOICLine_PT.Next() = 0;
+                        end;
 
                     end;
                 end;
@@ -1726,7 +1756,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                         ININVOICLine_PT.SetRange("Purch. Rcpt. No. (int.)", ININVOICCountRetShipNo_LQ.RcptNo);
                         ININVOICLine_PT.SetFilter("Purch. Rcpt. Line No. (int.)", '<>%1', 0);
                         ININVOICLine_PT.SetRange("Ignore Line", true); // beterna BL 30.07.2018
-                        if ININVOICLine_PT.FindSet() then
+                        if ININVOICLine_PT.FindSet() then begin
                             repeat
                                 PurchaseLine_LT.Reset();
                                 PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
@@ -1746,13 +1776,14 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                         PurchaseLine_LT.Validate("Line Discount %", ININVOICLine_PT."Sum Line Discount %");
 
                                         // Nur den anteilig vorh. Zeilenbetrag übertragen
-                                        if ININVOICLine_PT."Purchase Amount (int.)" <> 0 then
+                                        if ININVOICLine_PT."Purchase Amount (int.)" <> 0 then begin
                                             if ININVOICLine_PT."Invoiced Quantity (internal)" <> 0 then begin
                                                 LineAmount_L := (PurchaseLine_LT.Quantity / ININVOICLine_PT."Invoiced Quantity (internal)") * (ININVOICLine_PT."Purchase Amount (int.)" * (1 - (ININVOICLine_PT."Sum Line Discount %" / 100)));
                                                 LineAmount_L := Round(LineAmount_L, RoundingPrecision_L);
                                                 PurchaseLine_LT.Validate("Line Amount", LineAmount_L);
                                             end else
                                                 PurchaseLine_LT.Validate("Line Amount", 0);
+                                        end;
 
                                     end;
 
@@ -1760,6 +1791,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                     PurchaseLine_LT.Modify();
                                 end;
                             until ININVOICLine_PT.Next() = 0;
+                        end;
 
                     end;
                 end;
@@ -1820,12 +1852,12 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         // ININVOICLine_PT.Reset();
         ININVOICLine_PT.SetRange("Document No.", ININVOICHeader_PT."No.");
         ININVOICLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if ININVOICLine_PT.FindSet() then
+        if ININVOICLine_PT.FindSet() then begin
             repeat
                 QtyBuffer_L := ININVOICLine_PT."Invoiced Quantity (internal)";
 
-                if SetFilterForPurchLine(PurchaseHeader_PT, PurchaseLine_LT, ININVOICLine_PT, QtyBuffer_L) then
-                    if PurchaseLine_LT.FindSet() then
+                if SetFilterForPurchLine(PurchaseHeader_PT, PurchaseLine_LT, ININVOICLine_PT, QtyBuffer_L) then begin
+                    if PurchaseLine_LT.FindSet() then begin
                         repeat
 
                             if ININVOICLine_PT."Invoiced Quantity (internal)" > 0 then begin
@@ -1837,7 +1869,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                     PurchaseLine_LT."BET FN IN INVOIC Line DiscPctg" := ININVOICLine_PT."Sum Line Discount %";
                                     QtyBuffer_L := QtyBuffer_L - PurchaseLine_LT.Quantity;
                                 end;
-                            end else
+                            end else begin
                                 if (QtyBuffer_L - PurchaseLine_LT.Quantity <= 0) and
                                    (PurchaseLine_LT.Quantity < PurchaseLine_LT."BET FN IN INVOICE Quantity")
                                 then begin
@@ -1846,6 +1878,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                     PurchaseLine_LT."BET FN IN INVOIC Line DiscPctg" := ININVOICLine_PT."Sum Line Discount %";
                                     QtyBuffer_L := QtyBuffer_L - PurchaseLine_LT.Quantity;
                                 end;
+                            end;
 
                             if EDIPartner_LT."IN INVOIC Use Direct Unit Cost" then begin
                                 PurchaseLine_LT.Validate("Direct Unit Cost", ININVOICLine_PT."Net Price (internal)");
@@ -1865,6 +1898,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                             UpdateININVOICEAmount_FN(PurchaseLine_LT);
                             PurchaseLine_LT.Modify();
                         until PurchaseLine_LT.Next() = 0;
+                    end;
+                end;
 
                 // IN INVOICE Beträge ausrechnen...
                 ININVOICELineAmount_L := Round(ININVOICLine_PT."Invoiced Quantity (internal)" * ININVOICLine_PT."Net Price (internal)", RoundingPrecision_L);
@@ -1872,6 +1907,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 PayableAmount_L := PayableAmount_L + ININVOICELineAmount_L - ININVOICELineDiscountAmount_L;
 
             until ININVOICLine_PT.Next() = 0;
+        end;
 
         PurchaseHeader_PT.CalcFields("Amount Including VAT");
         ININVOICHeader_PT."Amount all Doc. (int.)" := PurchaseHeader_PT."Amount Including VAT";
@@ -1973,7 +2009,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     begin
         // BEDAV OL CZ 19.01.15
         PurchaseHeader_PT.Reset();
-        if PurchaseHeader_PT.FindSet() then
+        if PurchaseHeader_PT.FindSet() then begin
             repeat
 
                 PurchaseHeader_LT.Reset();
@@ -1989,6 +2025,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 ReleasePurchaseDocument_LC.PerformManualRelease(PurchaseHeader_LT);
 
             until PurchaseHeader_PT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -2018,7 +2055,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         // ! exit;
 
         PurchaseHeader_PT.Reset();
-        if PurchaseHeader_PT.FindSet() then
+        if PurchaseHeader_PT.FindSet() then begin
             repeat
                 PurchaseHeader_LT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."No.");
 
@@ -2030,6 +2067,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 end;
 
             until PurchaseHeader_PT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -2127,7 +2165,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
             PurchaseHeader_LT.SetFilter("No.", '<>%1', PurchaseHeader_PT."No.");
             PurchaseHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN INVOIC Header");
             PurchaseHeader_LT.SetRange("BET FN Source No", PurchaseHeader_PT."BET FN Source No");
-            if PurchaseHeader_LT.IsEmpty() then
+            if PurchaseHeader_LT.IsEmpty() then begin
                 if ININVOICHeader_LT.Get(PurchaseHeader_PT."BET FN Source No") then begin
                     ININVOICHeader_LT."Document created" := false;
                     Clear(ININVOICHeader_LT."Document Type");
@@ -2138,6 +2176,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                     ININVOICHeader_LT."Amount Diff. % all Doc. (int.)" := 0;
                     ININVOICHeader_LT.Modify();
                 end;
+            end;
         end;
     end;
 

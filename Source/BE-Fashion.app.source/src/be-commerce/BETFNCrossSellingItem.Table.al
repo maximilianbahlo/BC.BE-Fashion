@@ -25,8 +25,9 @@ table 5407554 "BET FN Cross Selling Item"
                 if "Item No." <> '' then begin
                     Item_LT.Get("Item No.");
                     "Item No. 2" := Item_LT."No. 2";
-                end else
+                end else begin
                     "Item No. 2" := '';
+                end;
             end;
         }
         field(2; "Line No."; Integer)
@@ -112,8 +113,9 @@ table 5407554 "BET FN Cross Selling Item"
                 Item_LT.Reset();
                 if "Item No." <> '' then
                     Item_LT.Get("Item No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
                     Validate("Item No. 2", Item_LT."No. 2");
+                end;
             end;
 
             trigger OnValidate()
@@ -125,9 +127,9 @@ table 5407554 "BET FN Cross Selling Item"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "Item No. 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-                        Validate("Item No.", Item_LT."No.")
-                    else
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+                        Validate("Item No.", Item_LT."No.");
+                    end else
                         Error(NoIsNotUniqueErr);
                 end;
             end;
@@ -145,8 +147,9 @@ table 5407554 "BET FN Cross Selling Item"
                 if "Cross Item No." <> '' then begin
                     Item_LT.Get("Cross Item No.");
                     "Cross Item No. 2" := Item_LT."No. 2";
-                end else
+                end else begin
                     "Cross Item No. 2" := '';
+                end;
             end;
         }
         field(21; "Cross Colour Code"; Code[35])
@@ -206,8 +209,9 @@ table 5407554 "BET FN Cross Selling Item"
                 Item_LT.Reset();
                 if "Item No." <> '' then
                     Item_LT.Get("Item No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
                     Validate("Item No. 2", Item_LT."No. 2");
+                end;
             end;
 
             trigger OnValidate()
@@ -219,9 +223,9 @@ table 5407554 "BET FN Cross Selling Item"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "Cross Item No. 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-                        Validate("Cross Item No.", Item_LT."No.")
-                    else
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+                        Validate("Cross Item No.", Item_LT."No.");
+                    end else
                         Error(NoIsNotUniqueErr);
                 end;
             end;
@@ -289,18 +293,20 @@ table 5407554 "BET FN Cross Selling Item"
     begin
         case true of
             CalledByFieldNo_P in [CrossSellingItem_PT.FieldNo("Variant Code")]:
-                if CrossSellingItem_PT."Variant Code" <> '' then begin
-                    ItemVariant_LT.Get(CrossSellingItem_PT."Item No.", CrossSellingItem_PT."Variant Code");
-                    CrossSellingItem_PT."Size Run" := ItemVariant_LT."BET FN Size Run";
-                    CrossSellingItem_PT.Size := ItemVariant_LT."BET FN Size";
-                    CrossSellingItem_PT."Colour Code" := ItemVariant_LT."BET FN Colour";
-                    //SalesLine_PT.Validate("Size Run");
-                    //SalesLine_PT.Validate(Size);
-                    //SalesLine_PT.Validate(Colour);
-                end else begin
-                    CrossSellingItem_PT.Validate("Size Run", '');
-                    CrossSellingItem_PT.Validate(Size, '');
-                    CrossSellingItem_PT.Validate("Colour Code", '');
+                begin
+                    if CrossSellingItem_PT."Variant Code" <> '' then begin
+                        ItemVariant_LT.Get(CrossSellingItem_PT."Item No.", CrossSellingItem_PT."Variant Code");
+                        CrossSellingItem_PT."Size Run" := ItemVariant_LT."BET FN Size Run";
+                        CrossSellingItem_PT.Size := ItemVariant_LT."BET FN Size";
+                        CrossSellingItem_PT."Colour Code" := ItemVariant_LT."BET FN Colour";
+                        //SalesLine_PT.Validate("Size Run");
+                        //SalesLine_PT.Validate(Size);
+                        //SalesLine_PT.Validate(Colour);
+                    end else begin
+                        CrossSellingItem_PT.Validate("Size Run", '');
+                        CrossSellingItem_PT.Validate(Size, '');
+                        CrossSellingItem_PT.Validate("Colour Code", '');
+                    end;
                 end;
             (CalledByFieldNo_P = CrossSellingItem_PT.FieldNo("Size Run")) or
             (CalledByFieldNo_P = CrossSellingItem_PT.FieldNo(Size)) or
@@ -315,28 +321,32 @@ table 5407554 "BET FN Cross Selling Item"
                         if CrossSellingItem_PT."Variant Code" <> '' then
                             CrossSellingItem_PT.Validate("Variant Code", '');
 
-                    if CalledByFieldNo_P = CrossSellingItem_PT.FieldNo("Colour Code") then
+                    if CalledByFieldNo_P = CrossSellingItem_PT.FieldNo("Colour Code") then begin
                         if CrossSellingItem_PT."Colour Code" <> '' then begin
                             ColoursAssigned_LT.Get(CrossSellingItem_PT."Item No.", CrossSellingItem_PT."Colour Code");
                             CrossSellingItem_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
-                        end else
+                        end else begin
                             CrossSellingItem_PT."Colour Description" := '';
+                        end;
+                    end;
                 end;
 
             // Cross ...
             CalledByFieldNo_P in [CrossSellingItem_PT.FieldNo("Cross Variant Code")]:
-                if CrossSellingItem_PT."Cross Variant Code" <> '' then begin
-                    ItemVariant_LT.Get(CrossSellingItem_PT."Cross Item No.", CrossSellingItem_PT."Cross Variant Code");
-                    CrossSellingItem_PT."Cross Size Run" := ItemVariant_LT."BET FN Size Run";
-                    CrossSellingItem_PT."Cross Size" := ItemVariant_LT."BET FN Size";
-                    CrossSellingItem_PT."Cross Colour Code" := ItemVariant_LT."BET FN Colour";
-                    //CrossSellingItem_PT.Validate("Cross Size Run");
-                    //CrossSellingItem_PT.Validate("Cross Size");
-                    //CrossSellingItem_PT.Validate("Cross Colour Code");
-                end else begin
-                    CrossSellingItem_PT.Validate("Cross Size Run", '');
-                    CrossSellingItem_PT.Validate("Cross Size", '');
-                    CrossSellingItem_PT.Validate("Cross Colour Code", '');
+                begin
+                    if CrossSellingItem_PT."Cross Variant Code" <> '' then begin
+                        ItemVariant_LT.Get(CrossSellingItem_PT."Cross Item No.", CrossSellingItem_PT."Cross Variant Code");
+                        CrossSellingItem_PT."Cross Size Run" := ItemVariant_LT."BET FN Size Run";
+                        CrossSellingItem_PT."Cross Size" := ItemVariant_LT."BET FN Size";
+                        CrossSellingItem_PT."Cross Colour Code" := ItemVariant_LT."BET FN Colour";
+                        //CrossSellingItem_PT.Validate("Cross Size Run");
+                        //CrossSellingItem_PT.Validate("Cross Size");
+                        //CrossSellingItem_PT.Validate("Cross Colour Code");
+                    end else begin
+                        CrossSellingItem_PT.Validate("Cross Size Run", '');
+                        CrossSellingItem_PT.Validate("Cross Size", '');
+                        CrossSellingItem_PT.Validate("Cross Colour Code", '');
+                    end;
                 end;
             (CalledByFieldNo_P = CrossSellingItem_PT.FieldNo("Cross Size Run")) or
             (CalledByFieldNo_P = CrossSellingItem_PT.FieldNo("Cross Size")) or
@@ -351,12 +361,14 @@ table 5407554 "BET FN Cross Selling Item"
                         if CrossSellingItem_PT."Cross Variant Code" <> '' then
                             CrossSellingItem_PT.Validate("Cross Variant Code", '');
 
-                    if CalledByFieldNo_P = CrossSellingItem_PT.FieldNo("Cross Colour Code") then
+                    if CalledByFieldNo_P = CrossSellingItem_PT.FieldNo("Cross Colour Code") then begin
                         if CrossSellingItem_PT."Cross Colour Code" <> '' then begin
                             ColoursAssigned_LT.Get(CrossSellingItem_PT."Cross Item No.", CrossSellingItem_PT."Cross Colour Code");
                             CrossSellingItem_PT."Cross Colour Description" := ColoursAssigned_LT."Colour Description";
-                        end else
+                        end else begin
                             CrossSellingItem_PT."Cross Colour Description" := '';
+                        end;
+                    end;
                 end;
         // ... Cross
         end;
@@ -381,11 +393,12 @@ table 5407554 "BET FN Cross Selling Item"
                   ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
                   ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
                   ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
-        end else
+        end else begin
             if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
                 exit(true)
             else
                 exit(false);
+        end;
     end;
 
     [Scope('OnPrem')]

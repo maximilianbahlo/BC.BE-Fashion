@@ -1217,7 +1217,7 @@ table 5232609 "BET FN Control Line"
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange("Show in IC Control Center", true);
-        if ControlLineCompanySetup_LT.Find('-') then
+        if ControlLineCompanySetup_LT.Find('-') then begin
             repeat
                 ICSetup_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
                 if ICSetup_LT.Get() then begin
@@ -1246,6 +1246,7 @@ table 5232609 "BET FN Control Line"
                     ControlLine_PT.Modify();
                 end;
             until ControlLineCompanySetup_LT.Next() = 0;
+        end;
 
     end;
 
@@ -1259,7 +1260,7 @@ table 5232609 "BET FN Control Line"
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange("Show in Job Que Contol Center", true);
-        if ControlLineCompanySetup_LT.Find('-') then
+        if ControlLineCompanySetup_LT.Find('-') then begin
             repeat
                 InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
                 //Ready
@@ -1294,6 +1295,7 @@ table 5232609 "BET FN Control Line"
 
                 ControlLine_PT.Modify();
             until ControlLineCompanySetup_LT.Next() = 0;
+        end;
 
     end;
 
@@ -1313,7 +1315,7 @@ table 5232609 "BET FN Control Line"
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in EDI Control Center", true);
-        if ControlLineCompanySetup_LT.Find('-') then
+        if ControlLineCompanySetup_LT.Find('-') then begin
             repeat
                 InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
                 // IN PRICAT
@@ -1478,6 +1480,7 @@ table 5232609 "BET FN Control Line"
                 ControlLine_PT."OUT SLSRPT To Export Error" := EDIExportHandler_LT.Count();
                 ControlLine_PT.Modify();
             until ControlLineCompanySetup_LT.Next() = 0;
+        end
 
     end;
 

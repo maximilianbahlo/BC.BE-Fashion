@@ -416,9 +416,10 @@ page 5079279 "BET FN ID Crd Stats"
     begin
         Rec.CalcInventoryPerLocation(Rec."No.", '', Location_G, InvQty_G);
 
-        for i_L := 1 to 20 do
+        for i_L := 1 to 20 do begin
             if Location_LT.Get(Location_G[i_L]) then
                 LocationName_G[i_L] := ' ' + Location_LT.Name;
+        end;
 
         if Rec."Ident Numbers Type" <> Rec."Ident Numbers Type"::"Single Ident" then begin
             SerialFrameVisible := false;

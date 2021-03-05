@@ -136,7 +136,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 
         if ShowOnlyLines_P then
             Page.Run(0, WarehouseActivityLine_LT)
-        else
+        else begin
             case QuantityType_P of
                 QuantityType_P::Quantity:
                     begin
@@ -149,6 +149,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                         OutputQty_RP := WarehouseActivityLine_LT."Qty. Outstanding";
                     end;
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -205,7 +206,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 
         if ShowOnlyLines_P then
             Page.Run(0, TransferLine_LT)
-        else
+        else begin
             case QuantityType_P of
                 QuantityType_P::Quantity:
                     begin
@@ -218,6 +219,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                         OutputQty_RP := TransferLine_LT."Outstanding Quantity";
                     end;
             end;
+        end;
     end;
 
     [Scope('OnPrem')]

@@ -140,7 +140,7 @@ table 5407708 "BET FN Export Schedule"
                             i := 7;
                     end;
 
-                    if not BoolBuffer_L then
+                    if not BoolBuffer_L then begin
                         for i := 1 to CurrWeekDay_L - 1 do begin
                             Evaluate(BoolBuffer_L, Format(RecRef_LRR.Field(EDIExportSchedule_LT.FieldNo("Export on Mondays") - 1 + i)));
                             NoOfDays_L += 1;
@@ -148,6 +148,7 @@ table 5407708 "BET FN Export Schedule"
                             if BoolBuffer_L then
                                 i := CurrWeekDay_L;
                         end;
+                    end;
 
                     if not BoolBuffer_L then
                         EDIExportSchedule_LT."Earliest Export Date" := CalcDate('<+1W>', WorkDate()) //Falls keine Steuerung auf Tagesebene

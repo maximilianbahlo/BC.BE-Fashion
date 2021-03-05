@@ -125,13 +125,21 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
         case PurchaseLine_PT."Document Type" of
             PurchaseLine_PT."Document Type"::Order:
-                ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                begin
+                    ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                end;
             PurchaseLine_PT."Document Type"::"Return Order":
-                ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                begin
+                    ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                end;
             PurchaseLine_PT."Document Type"::"Credit Memo":
-                ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                begin
+                    ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                end;
             PurchaseLine_PT."Document Type"::Invoice:
-                ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                begin
+                    ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                end;
         end;
 
         case PurchaseLine_PT."BET FN Identification Nos Type" of
@@ -244,13 +252,21 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
         case SalesLine_PT."Document Type" of
             SalesLine_PT."Document Type"::Order:
-                ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                begin
+                    ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                end;
             SalesLine_PT."Document Type"::"Return Order":
-                ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                begin
+                    ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                end;
             SalesLine_PT."Document Type"::"Credit Memo":
-                ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                begin
+                    ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                end;
             SalesLine_PT."Document Type"::Invoice:
-                ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                begin
+                    ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
+                end;
         end;
 
         case SalesLine_PT."BET FN Identification Nos Type" of
@@ -1093,9 +1109,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
     begin
-        if ReservationEntry_PT.Description = '' then
+        if ReservationEntry_PT.Description = '' then begin
             if Item_LT.Get(ReservationEntry_PT."Item No.") then
                 ReservationEntry_PT.Description := Item_LT.Description;
+        end;
         if ItemVariant_LT.Get(ReservationEntry_PT."Item No.", ReservationEntry_PT."Variant Code") then begin
             ReservationEntry_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
             ReservationEntry_PT."BET FN Size" := ItemVariant_LT."BET FN Size";

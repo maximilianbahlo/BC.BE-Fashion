@@ -46,8 +46,9 @@ codeunit 5407700 "BET FN EDI Process Mgt"
                 ProcessEdiExportHandler(SourceType_G, SourceLineEntryNo_G);
             Database::"BET FN EDI File Browser":
                 ProcessImportMessageType(SourceNo_G, SourceLineEntryNo_G);
-            else
+            else begin
                 Error(InputParameterSourceTypeNotDefinedErr, SourceType_G);
+            end;
         end;
     end;
 
@@ -259,8 +260,9 @@ codeunit 5407700 "BET FN EDI Process Mgt"
             EDISetup_LT."ORDERS Message name":
                 EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."ORDERS Message name"); //BEDAV BL 07.04.2016
                                                                                   // !! EDISetup_LT."REMADV Message Name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."REMADV Message Name");
-            else
+            else begin
                 EDIMgt_LC.StartImportEdiFiles('');
+            end;
         end;
     end;
 

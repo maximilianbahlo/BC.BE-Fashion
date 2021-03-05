@@ -175,7 +175,7 @@ table 5079219 "BET FN Event Subscription Buf"
         EventSubscription_LT.Reset();
         EventSubscription_LT.SetRange("Publisher Object ID", EventSubscriptionBuffer_PTT."Publisher Object ID");
         EventSubscription_LT.SetRange("Publisher Object Type", EventSubscriptionBuffer_PTT."Publisher Object Type");
-        if EventSubscription_LT.FindSet() then
+        if EventSubscription_LT.FindSet() then begin
             repeat
 
                 EventSubscriptionBuffer_PTT.Reset();
@@ -203,6 +203,7 @@ table 5079219 "BET FN Event Subscription Buf"
                 end;
 
             until EventSubscription_LT.Next() = 0;
+        end;
 
         EventSubscriptionBuffer_PTT.Get(EntryNoToModify_L);
         EventSubscriptionBuffer_PTT."No. of Publishers" := NoOfPublishers_L;

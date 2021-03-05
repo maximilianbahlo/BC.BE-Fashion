@@ -506,7 +506,7 @@ codeunit 5407541 "BET FN WS Mgt"
     begin
         // Verfügbarkeit einer Variante für den Webshop
         Clear(Availability_L);
-        if LocationFilter_P = '' then
+        if LocationFilter_P = '' then begin
             if (WebshopChannel_LT.Get(WebshopChannel_P)) and
                (WebshopChannel_LT."Location Group Webshop" <> '')
             then begin
@@ -517,6 +517,7 @@ codeunit 5407541 "BET FN WS Mgt"
                 LocationGroup_LT.Get(WebshopSetup_LT."Location Group Webshop");
                 LocationFilter_P := LocationGroup_LT.GetLocationFilter(LocationGroup_LT.Code, CompanyName());
             end;
+        end;
 
         if not AvailabilityFromContainer_P then begin
 
@@ -524,10 +525,11 @@ codeunit 5407541 "BET FN WS Mgt"
             Clear(Availability_L);
             Clear(Location_LT);
             Location_LT.SetFilter(Code, LocationFilter_P);
-            if Location_LT.FindSet() then
+            if Location_LT.FindSet() then begin
                 repeat
                     Availability_L := Availability_L + AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_PT, WorkDate(), Location_LT.Code);
                 until Location_LT.Next() = 0;
+            end;
 
             exit(Availability_L);
 
@@ -568,16 +570,16 @@ codeunit 5407541 "BET FN WS Mgt"
         // Verfügabrkeit einer Filiale in einer Filialgruppe für einen Webshopchannel (aus Container oder Live)
         Clear(Availability_P);
         Clear(TimeStamp_P);
-        if AvailabilityFromContainer_P then
+        if AvailabilityFromContainer_P then begin
             if WebshopAvailability_LT.Get(WebshopChannel_P, ItemVariant_PT."Item No.", ItemVariant_PT.Code, LocationGroupCode_P, LocationCode_P) then begin
                 Availability_P := WebshopAvailability_LT.Quantity;
                 TimeStamp_P := CreateDateTime(WebshopAvailability_LT."Calculate Date", WebshopAvailability_LT."Calculate Time");
-            end
-
-            else begin
-                Availability_P := AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_PT, WorkDate(), LocationCode_P);
-                TimeStamp_P := CurrentDateTime();
             end;
+
+        end else begin
+            Availability_P := AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_PT, WorkDate(), LocationCode_P);
+            TimeStamp_P := CurrentDateTime();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -589,18 +591,20 @@ codeunit 5407541 "BET FN WS Mgt"
     begin
         case ChangedFieldName_P of
             Item_PT.FieldCaption("BET FN WS Item"):
-                if not Item_PT."BET FN WS Item" then begin
-                    WebshopItemSelection_LT.Reset();
-                    WebshopItemSelection_LT.SetCurrentKey("Item No.", "Variant Code", "Webshop Channel Code");
-                    WebshopItemSelection_LT.SetRange("Item No.", Item_PT."No.");
-                    if not WebshopItemSelection_LT.IsEmpty() then begin
-                        if not Confirm(SetStatusForAllWebshopChannelsQst, true, ChangedFieldName_P) then
-                            Error(CancelledByUserErr);
+                begin
+                    if not Item_PT."BET FN WS Item" then begin
+                        WebshopItemSelection_LT.Reset();
+                        WebshopItemSelection_LT.SetCurrentKey("Item No.", "Variant Code", "Webshop Channel Code");
+                        WebshopItemSelection_LT.SetRange("Item No.", Item_PT."No.");
+                        if not WebshopItemSelection_LT.IsEmpty() then begin
+                            if not Confirm(SetStatusForAllWebshopChannelsQst, true, ChangedFieldName_P) then
+                                Error(CancelledByUserErr);
 
-                        WebshopItemSelection_LT.ModifyAll("Manually Reset Released", true);
-                        WebshopItemSelection_LT.ModifyAll("Manually Reset Released by", UserId());
-                        WebshopItemSelection_LT.ModifyAll("Manually Reset Released at", WorkDate());
-                        WebshopItemSelection_LT.ModifyAll("Webshop Item", Item_PT."BET FN WS Item");
+                            WebshopItemSelection_LT.ModifyAll("Manually Reset Released", true);
+                            WebshopItemSelection_LT.ModifyAll("Manually Reset Released by", UserId());
+                            WebshopItemSelection_LT.ModifyAll("Manually Reset Released at", WorkDate());
+                            WebshopItemSelection_LT.ModifyAll("Webshop Item", Item_PT."BET FN WS Item");
+                        end;
                     end;
                 end;
         end;
@@ -651,11 +655,13 @@ codeunit 5407541 "BET FN WS Mgt"
         if not InclMainWarehouse_P and not InclBranch_P then
             exit;
 
-        if InclMainWarehouse_P then
-            if (WebshopChannel_LT."Location Group Webshop" <> '') and LocationGroup_LT.Get(WebshopChannel_LT."Location Group Webshop") then
+        if InclMainWarehouse_P then begin
+            if (WebshopChannel_LT."Location Group Webshop" <> '') and LocationGroup_LT.Get(WebshopChannel_LT."Location Group Webshop") then begin
                 LocationFilter_L := LocationGroup_LT.GetLocationFilter(LocationGroup_LT.Code, CompanyName());
+            end;
+        end;
 
-        if InclBranch_P then
+        if InclBranch_P then begin
             if (WebshopChannel_LT."Loc. Group Branch Inventory" <> '') and LocationGroup_LT.Get(WebshopChannel_LT."Loc. Group Branch Inventory") then begin
 
                 LocationFilter2_L := LocationGroup_LT.GetLocationFilter(LocationGroup_LT.Code, CompanyName());
@@ -666,6 +672,8 @@ codeunit 5407541 "BET FN WS Mgt"
                     LocationFilter_L := StrSubstNo(TextTxt, LocationFilter_L, LocationFilter2_L);
 
             end;
+        end;
+
         exit(LocationFilter_L);
     end;
 
@@ -1080,11 +1088,15 @@ codeunit 5407541 "BET FN WS Mgt"
     begin
         case WebshopDocumentHeaderArch_PT."Document Type" of
             WebshopDocumentHeaderArch_PT."Document Type"::Order:
-                if SalesHeader_LT.Get(WebshopDocumentHeaderArch_PT."Document Type", WebshopDocumentHeaderArch_PT."Document No.") then
-                    Page.Run(Page::"Sales Order", SalesHeader_LT);
+                begin
+                    if SalesHeader_LT.Get(WebshopDocumentHeaderArch_PT."Document Type", WebshopDocumentHeaderArch_PT."Document No.") then
+                        Page.Run(Page::"Sales Order", SalesHeader_LT);
+                end;
             WebshopDocumentHeaderArch_PT."Document Type"::"Return Order":
-                if SalesHeader_LT.Get(WebshopDocumentHeaderArch_PT."Document Type", WebshopDocumentHeaderArch_PT."Document No.") then
-                    Page.Run(Page::"Sales Return Order", SalesHeader_LT);
+                begin
+                    if SalesHeader_LT.Get(WebshopDocumentHeaderArch_PT."Document Type", WebshopDocumentHeaderArch_PT."Document No.") then
+                        Page.Run(Page::"Sales Return Order", SalesHeader_LT);
+                end;
             WebshopDocumentHeaderArch_PT."Document Type"::Reservation:
                 begin
                     Clear(TransferHeader_LT);
@@ -1092,9 +1104,9 @@ codeunit 5407541 "BET FN WS Mgt"
                     TransferHeader_LT.SetRange("BET FN Source Type", Database::"BET FN WS Document Header Arch");
                     TransferHeader_LT.SetRange("BET FN Source Subtype", WebshopDocumentHeaderArch_PT."Document Type"::Reservation);
                     TransferHeader_LT.SetRange("BET FN Source No", WebshopDocumentHeaderArch_PT."No.");
-                    if not TransferHeader_LT.IsEmpty() then
+                    if not TransferHeader_LT.IsEmpty() then begin
                         Page.Run(Page::"Transfer Orders", TransferHeader_LT)
-                    else begin
+                    end else begin
                         Clear(TransferShipmentHeader_LT);
                         TransferShipmentHeader_LT.SetRange("External Document No.", WebshopDocumentHeaderArch_PT.orderId);
                         TransferShipmentHeader_LT.SetRange("BET FN Source Type", Database::"BET FN WS Document Header Arch");
@@ -1615,7 +1627,7 @@ codeunit 5407541 "BET FN WS Mgt"
                 PackageLine_LT.SetRange("Shipment No.", PostedWhseShipmentHeader_PT."Whse. Shipment No.");
                 PackageLine_LT.SetRange("Source Type", Database::"Sales Line");
                 PackageLine_LT.SetRange("Source No.", TempSalesHeader_LTT."No.");
-                if PackageLine_LT.FindSet() then
+                if PackageLine_LT.FindSet() then begin
                     repeat
                         if not TempPackageHeader_LTT.Get(PackageLine_LT."Document No.") then begin
                             TempPackageHeader_LTT.Init();
@@ -1637,8 +1649,8 @@ codeunit 5407541 "BET FN WS Mgt"
                             WebshopOrderHistoryHeader_LT.Insert(true);
                             InsertHistoricalWhseShipmentLine(WebshopOrderHistoryHeader_LT, PackageHeader_LT, TempSalesHeader_LTT."No.");
                         end;
-                    until PackageLine_LT.Next() = 0
-                else begin
+                    until PackageLine_LT.Next() = 0;
+                end else begin
                     // Wenn kein Paket, dann pro Auftrag Historie erzeugen!
                     Clear(WebshopOrderHistoryHeader_LT);
                     Clear(WebshopOrderHistoryHeader_LT);
@@ -1789,7 +1801,7 @@ codeunit 5407541 "BET FN WS Mgt"
         SalesInvoiceLine_LT.SetFilter(Type, '<>%1', SalesInvoiceLine_LT.Type::" ");
         SalesInvoiceLine_LT.SetFilter("Order No.", '<>%1', '');
         SalesInvoiceLine_LT.SetFilter("Order Line No.", '>%1', 0);
-        if SalesInvoiceLine_LT.FindSet() then
+        if SalesInvoiceLine_LT.FindSet() then begin
             repeat
 
                 if not TempSalesHeader_LTT.Get(TempSalesHeader_LTT."Document Type"::Order, SalesInvoiceLine_LT."Order No.") then begin
@@ -1809,6 +1821,7 @@ codeunit 5407541 "BET FN WS Mgt"
                 end;
 
             until SalesInvoiceLine_LT.Next() = 0;
+        end;
 
         // Pro Auftrag eine Historical Header eintragen und nur dessen Zeilen!
         TempSalesHeader_LTT.Reset();
@@ -2148,9 +2161,10 @@ codeunit 5407541 "BET FN WS Mgt"
             WebshopSetup_LT.Get();
             if (WebshopSetup_LT."Order Type Webshop" <> SalesHeader_PT."BET FN Order Type Variable") then
                 exit(false);
-        end else
+        end else begin
             if (WebshopChannel_LT."Order Type Webshop" <> SalesHeader_PT."BET FN Order Type Variable") then
                 exit(false);
+        end;
 
         exit(true);
     end;
@@ -2521,7 +2535,7 @@ codeunit 5407541 "BET FN WS Mgt"
         WebshopChannel_PT."Error Notification Order/Cont." := NotificationUseSetup_LT.Code;
         WebshopChannel_PT.Modify();
 
-        if NotificationUseSetup_LT."Notification Template Code" = '' then
+        if NotificationUseSetup_LT."Notification Template Code" = '' then begin
             /*
             IF (MasterDataSetup_LT."Installed On Company" <> COMPANYNAME) AND (MasterDataSetup_LT."Installed On Company" <> '')  THEN
               NotificationTemplateHeader_LT.CHANGECOMPANY(MasterDataSetup_LT."Installed On Company");
@@ -2540,6 +2554,7 @@ codeunit 5407541 "BET FN WS Mgt"
 
                 Created_L := true;
             end;
+        end;
 
         if AskConfirm_P and Created_L then
             Message(NotificationCreatedMsg);

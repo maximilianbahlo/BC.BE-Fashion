@@ -33,11 +33,12 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                 PhysInventoryOrderHeader_LT.SetFilter("Location Code", LocationFilter_P);
             if DocumentFilter_P <> '' then
                 PhysInventoryOrderHeader_LT.SetFilter("No.", DocumentFilter_P);
-            if PhysInventoryOrderHeader_LT.FindSet() then
+            if PhysInventoryOrderHeader_LT.FindSet() then begin
                 repeat
                     TempPhysInventoryDeviances_PTT.CopyFilters(FilterTempPhysInventoryDeviances_PTT);
                     CalcAllPhysInventoryOrderDeviance(PhysInventoryOrderHeader_LT, TempPhysInventoryDeviances_PTT, StartingLevel_P, Hierarchy_P, EntryNo_L);
                 until PhysInventoryOrderHeader_LT.Next() = 0;
+            end;
         end;
 
         if (SourceType_P = SourceType_P::" ") or (SourceType_P = SourceType_P::"Post. Phys. Invt. Order") then begin
@@ -48,11 +49,12 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                 PostPhysInvtOrderHeader_LT.SetFilter("Location Code", LocationFilter_P);
             if DocumentFilter_P <> '' then
                 PostPhysInvtOrderHeader_LT.SetRange("No.", DocumentFilter_P);
-            if PostPhysInvtOrderHeader_LT.FindSet() then
+            if PostPhysInvtOrderHeader_LT.FindSet() then begin
                 repeat
                     TempPhysInventoryDeviances_PTT.CopyFilters(FilterTempPhysInventoryDeviances_PTT);
                     CalcAllPostPhysInventoryOrderDeviance(PostPhysInvtOrderHeader_LT, TempPhysInventoryDeviances_PTT, StartingLevel_P, Hierarchy_P, EntryNo_L);
                 until PostPhysInvtOrderHeader_LT.Next() = 0;
+            end;
         end;
 
         TempPhysInventoryDeviances_PTT.Reset();
@@ -773,11 +775,12 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                 PhysInventoryOrderHeader_LT.SetFilter("Location Code", LocationFilter_P);
             if DocumentFilter_P <> '' then
                 PhysInventoryOrderHeader_LT.SetFilter("No.", DocumentFilter_P);
-            if PhysInventoryOrderHeader_LT.FindSet() then
+            if PhysInventoryOrderHeader_LT.FindSet() then begin
                 repeat
                     TempPhysInventoryDeviances_PTT.CopyFilters(FilterTempPhysInventoryDeviances_PTT);
                     CalcAllPhysInventoryOrderDevianceFast(PhysInventoryOrderHeader_LT, TempPhysInventoryDeviances_PTT, StartingLevel_P, EntryNo_L);
                 until PhysInventoryOrderHeader_LT.Next() = 0;
+            end;
         end;
 
         if (SourceType_P = SourceType_P::" ") or (SourceType_P = SourceType_P::"Post. Phys. Invt. Order") then begin
@@ -788,11 +791,12 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                 PostPhysInvtOrderHeader_LT.SetFilter("Location Code", LocationFilter_P);
             if DocumentFilter_P <> '' then
                 PostPhysInvtOrderHeader_LT.SetRange("No.", DocumentFilter_P);
-            if PostPhysInvtOrderHeader_LT.FindSet() then
+            if PostPhysInvtOrderHeader_LT.FindSet() then begin
                 repeat
                     TempPhysInventoryDeviances_PTT.CopyFilters(FilterTempPhysInventoryDeviances_PTT);
                     CalcAllPostPhysInventoryOrderDevianceFast(PostPhysInvtOrderHeader_LT, TempPhysInventoryDeviances_PTT, StartingLevel_P, EntryNo_L);
                 until PostPhysInvtOrderHeader_LT.Next() = 0;
+            end;
         end;
 
         TempPhysInventoryDeviances_PTT.Reset();
@@ -898,7 +902,7 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
 
                 // Zwischensummen aufdatieren
                 SavePhysInvDeviance_LT := TempPhysInventoryDeviances_PTT;
-                for i := 1 to 6 do
+                for i := 1 to 6 do begin
                     if (i = 1) or (i >= (StartingLevel_P + 1)) then begin
                         TempPhysInventoryDeviances_PTT.Get(SumEntryNo_L[i]);
                         TempPhysInventoryDeviances_PTT."Purchase Amount" += SavePhysInvDeviance_LT."Purchase Amount";
@@ -920,6 +924,7 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
 
                         TempPhysInventoryDeviances_PTT.Modify();
                     end;
+                end;
 
                 xItemCategory_L := PhysInvDevianceLoop_LQ.ItemCategoryCode;
                 xItemNo_L := PhysInvDevianceLoop_LQ.ItemNo;
@@ -1026,7 +1031,7 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
 
                 // Zwischensummen aufdatieren
                 SavePhysInvDeviance_LT := TempPhysInventoryDeviances_PTT;
-                for i := 1 to 6 do
+                for i := 1 to 6 do begin
                     if (i = 1) or (i >= (StartingLevel_P + 1)) then begin
                         TempPhysInventoryDeviances_PTT.Get(SumEntryNo_L[i]);
                         TempPhysInventoryDeviances_PTT."Purchase Amount" += SavePhysInvDeviance_LT."Purchase Amount";
@@ -1048,6 +1053,7 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
 
                         TempPhysInventoryDeviances_PTT.Modify();
                     end;
+                end;
 
                 xItemCategory_L := PhysInvDevianceLoop_LQ.ItemCategoryCode;
                 xItemNo_L := PhysInvDevianceLoop_LQ.ItemNo;

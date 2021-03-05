@@ -286,7 +286,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         AssQualityCheckLineCrit_LT.Reset();
         AssQualityCheckLineCrit_LT.SetRange("Source Type", Database::"BET FN Quality Check Line");
         AssQualityCheckLineCrit_LT.SetRange("Source No.", QualityCheckHeader_PT."No.");
-        if AssQualityCheckLineCrit_LT.FindSet() then
+        if AssQualityCheckLineCrit_LT.FindSet() then begin
             repeat
                 if (AssQualityCheckLineCrit_LT."Check not o.k." or
                    AssQualityCheckLineCrit_LT."Check o.k. (minor defects)")
@@ -294,6 +294,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
                 then
                     AssQualityCheckLineCrit_LT.TestField("Approved By Code");
             until AssQualityCheckLineCrit_LT.Next() = 0;
+        end;
 
         AssQualityCheckLineCrit_LT.SetRange(Checked, false);
         if not AssQualityCheckLineCrit_LT.IsEmpty() then

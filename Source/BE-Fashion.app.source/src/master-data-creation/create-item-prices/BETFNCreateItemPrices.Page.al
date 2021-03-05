@@ -204,7 +204,7 @@ page 5232573 "BET FN Create Item Prices"
                             Customer_LT: Record Customer;
                             CustomerPriceGroup_LT: Record "Customer Price Group";
                         begin
-                            if SalesPrice_GT."Sales Code" <> '' then
+                            if SalesPrice_GT."Sales Code" <> '' then begin
                                 case SalesPrice_GT."Sales Type" of
                                     SalesPrice_GT."Sales Type"::"Customer Price Group":
                                         begin
@@ -219,6 +219,7 @@ page 5232573 "BET FN Create Item Prices"
                                             SalesPrice_GT."Price Includes VAT" := Customer_LT."Prices Including VAT";
                                         end;
                                 end;
+                            end;
                         end;
                     }
                     field("Currency Code Col."; SalesPrice_GT."Currency Code")
@@ -292,11 +293,12 @@ page 5232573 "BET FN Create Item Prices"
                     if SizesAssigned_GT.Size <> '' then
                         SizeRunsAssigned_GT.TestField("Size Run");
 
-                    if SalesPrice_GT."Unit Price" <> 0 then
+                    if SalesPrice_GT."Unit Price" <> 0 then begin
                         if SalesPrice_GT."Sales Type" = SalesPrice_GT."Sales Type"::"All Customers" then
                             SalesPrice_GT.TestField("Sales Code", '')
                         else
                             SalesPrice_GT.TestField("Sales Code");
+                    end;
 
                     Clear(ItemVariant_LT);
                     ItemVariant_LT."Item No." := Rec."No.";

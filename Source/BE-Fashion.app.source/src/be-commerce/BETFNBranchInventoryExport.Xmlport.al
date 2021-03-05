@@ -76,10 +76,11 @@ xmlport 5407554 "BET FN Branch Inventory Export"
 
                                 trigger OnPreXmlItem()
                                 begin
-                                    if LocationFilter_G <> '' then
-                                        Location.SetFilter(Code, LocationFilter_G)
-                                    else
+                                    if LocationFilter_G <> '' then begin
+                                        Location.SetFilter(Code, LocationFilter_G);
+                                    end else begin
                                         Location.SetRange(Code, '');
+                                    end;
                                 end;
                             }
                         }
@@ -148,8 +149,9 @@ xmlport 5407554 "BET FN Branch Inventory Export"
             LocationGroup_GT.Get(WebshopChannel_LT."Loc. Group Branch Inventory");
             LocationFilter_G := LocationGroup_GT.GetLocationFilter(LocationGroup_GT.Code, CompanyName());
             Location.SetFilter(Code, LocationFilter_G);
-        end else
+        end else begin
             Location.SetRange(Code, '');
+        end;
     end;
 
     var

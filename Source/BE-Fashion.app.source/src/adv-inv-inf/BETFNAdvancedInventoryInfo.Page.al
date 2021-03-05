@@ -580,12 +580,12 @@ page 5232691 "BET FN Advanced Inventory Info"
 
     trigger OnOpenPage()
     begin
-        if FilterSet_G then
-            CallCreation()
-        else
+        if FilterSet_G then begin
+            CallCreation();
+        end else begin
             if LocationFilter_G = '' then
                 AdvancedInvInformationMgt_GC.SetLocationFilter(LocationFilter_G);
-
+        end;
     end;
 
     var

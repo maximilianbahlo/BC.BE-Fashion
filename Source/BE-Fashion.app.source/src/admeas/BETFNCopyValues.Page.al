@@ -29,9 +29,9 @@ page 5138704 "BET FN Copy Values"
                         AdmeasColumnTemplateLine_LT.FilterGroup(2);
                         AdmeasColumnTemplateLine_LT.SetRange("Admeas. Template Column Header", TemplateColumnHeader_G);
                         AdmeasColumnTemplateLine_LT.FilterGroup(0);
-                        if Page.RunModal(0, AdmeasColumnTemplateLine_LT) = Action::LookupOK then
-                            FromColumn := AdmeasColumnTemplateLine_LT.Caption
-                        else
+                        if Page.RunModal(0, AdmeasColumnTemplateLine_LT) = Action::LookupOK then begin
+                            FromColumn := AdmeasColumnTemplateLine_LT.Caption;
+                        end else
                             FromColumn := '';
                     end;
                 }
@@ -49,9 +49,9 @@ page 5138704 "BET FN Copy Values"
                         AdmeasColumnTemplateLine_LT.FilterGroup(2);
                         AdmeasColumnTemplateLine_LT.SetRange("Admeas. Template Column Header", TemplateColumnHeader_G);
                         AdmeasColumnTemplateLine_LT.FilterGroup(0);
-                        if Page.RunModal(0, AdmeasColumnTemplateLine_LT) = Action::LookupOK then
-                            ToColumn := AdmeasColumnTemplateLine_LT.Caption
-                        else
+                        if Page.RunModal(0, AdmeasColumnTemplateLine_LT) = Action::LookupOK then begin
+                            ToColumn := AdmeasColumnTemplateLine_LT.Caption;
+                        end else
                             ToColumn := '';
                     end;
                 }

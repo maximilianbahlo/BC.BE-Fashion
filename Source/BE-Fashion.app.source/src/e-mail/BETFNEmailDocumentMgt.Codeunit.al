@@ -46,9 +46,10 @@ codeunit 5079207 "BET FN Email Document Mgt"
             exit;
 
         //Prüfung ob E-Mail Versand notwendig
-        if not Manual_P then
+        if not Manual_P then begin
             if not CheckSendEMailNecessary(SourceType_P, SourceSubType_P, SourceNo_P) then
                 exit;
+        end;
 
         EMailDocumentEntry_LT.Init();
         EMailDocumentEntry_LT."Entry No." := 0;
@@ -145,9 +146,10 @@ codeunit 5079207 "BET FN Email Document Mgt"
         if EMailDocumentEntry_PT.GetFilters() = '' then
             Error(FilterMustBeSetErr);
 
-        if AskConfirm_P then
+        if AskConfirm_P then begin
             if not Confirm(ResetSTatusQst, true, EMailDocumentEntry_PT.Count()) then
                 Error(CancelledByUserErr);
+        end;
 
         EMailDocumentEntry_PT.FindSet(true, false);
         repeat
@@ -194,9 +196,10 @@ codeunit 5079207 "BET FN Email Document Mgt"
         if EMailDocumentEntry_PT.GetFilters() = '' then
             Error(WrongFunctionCallErr);
 
-        if AskConfirm_P then
+        if AskConfirm_P then begin
             if not Confirm(SendMailsQst, true, EMailDocumentEntry_PT.Count()) then
                 Error(CancelledByUserErr);
+        end;
 
         EMailDocumentEntry_PT.FindSet(true, true);
         repeat
@@ -485,8 +488,9 @@ codeunit 5079207 "BET FN Email Document Mgt"
         Customer_LT: Record Customer;
     begin
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Test Database" then
+        if FashionSetup_LT."Test Database" then begin
             exit(FashionSetup_LT."Test E-Mail Address");
+        end;
 
         case SourceType_P of
             Database::Customer:
@@ -523,12 +527,13 @@ codeunit 5079207 "BET FN Email Document Mgt"
         if (EmailAddress[1] = '@') or (EmailAddress[StrLen(EmailAddress)] = '@') then
             exit(false);
 
-        for i := 1 to StrLen(EmailAddress) do
+        for i := 1 to StrLen(EmailAddress) do begin
             if EmailAddress[i] = '@' then
                 NoOfAtSigns := NoOfAtSigns + 1
             else
                 if EmailAddress[i] = ' ' then
                     exit(false);
+        end;
 
         if NoOfAtSigns <> 1 then
             exit(false);
@@ -549,11 +554,13 @@ codeunit 5079207 "BET FN Email Document Mgt"
         then begin
             CreateSourcePath(ReportPDFPathStorage_LT."Storage Mask");
 
-            if ReportPDFPathStorage_LT."Filename Mask" <> '' then
+            if ReportPDFPathStorage_LT."Filename Mask" <> '' then begin
                 FileName_L := StrSubstNo(ReportPDFPathStorage_LT."Filename Mask", DocumentNo_P);
+            end;
 
-            if FileName_L = '' then
+            if FileName_L = '' then begin
                 FileName_L := StrSubstNo(FilenameTxt, DocumentNo_P);
+            end;
 
             ServerAttachmentFilePath_L := ReportPDFPathStorage_LT."Storage Mask" + FileName_L;
         end;
@@ -573,9 +580,10 @@ codeunit 5079207 "BET FN Email Document Mgt"
         if CopyStr(Path_P, StrLen(Path_P), 1) = '\' then
             Path_P := CopyStr(Path_P, 1, StrLen(Path_P) - 1);
 
-        if not EnvironmentInformation_LC.IsSaas() then
+        if not EnvironmentInformation_LC.IsSaas() then begin
             if not FileManagement_LC.ServerDirectoryExists(Path_P) then
                 FileManagement_LC.ServerCreateDirectory(Path_P);
+        end
     end;
 
     [Scope('OnPrem')]
@@ -585,8 +593,9 @@ codeunit 5079207 "BET FN Email Document Mgt"
         ExtendedTextLine_PT.SetRange("Table Name", ExtendedTextLine_PT."Table Name"::"Standard Text");
         ExtendedTextLine_PT.SetRange("No.", ExtTextNo_P);
         ExtendedTextLine_PT.SetRange("Language Code", GetLanguageForTextCodes(LanguageCode_P));
-        if ExtendedTextLine_PT.IsEmpty() then
+        if ExtendedTextLine_PT.IsEmpty() then begin
             ExtendedTextLine_PT.SetRange("Language Code", '');
+        end;
     end;
 
     [Scope('OnPrem')]

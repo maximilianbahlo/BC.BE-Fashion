@@ -156,16 +156,18 @@ codeunit 5407545 "BET FN WS Release Mgt"
                         Modify_L := true;
                         WebshopItemSelectionVariant_LT.Released := true;
                     end;
-                end else
+                end else begin
                     if WebshopItemSelectionVariant_LT.Released then begin
                         Modify_L := true;
                         WebshopItemSelectionVariant_LT.Released := false;
                     end;
-            end else    // Fehler
+                end;
+            end else begin  // Fehler
                 if WebshopItemSelectionVariant_LT.Released then begin
                     Modify_L := true;
                     WebshopItemSelectionVariant_LT.Released := false;
                 end;
+            end;
             if Modify_L then begin
                 WebshopItemSelectionVariant_LT.Modify(true);
                 WebshopMgt_LC.SetUpdateItem(WebshopItemSelectionItem_PT."Item No.", WebshopItemSelectionItem_PT."Webshop Channel Code");
@@ -627,10 +629,10 @@ codeunit 5407545 "BET FN WS Release Mgt"
         WebshopPropertiesAssigned_LT.SetRange("Source Code 1", WebshopItemSelectionItem_PT."Webshop Channel Code");
         WebshopPropertiesAssigned_LT.SetRange("Destination Type", Database::"BET FN Attachment Type");
         WebshopPropertiesAssigned_LT.SetFilter("Destination Code 1", '<>%1', '');
-        if WebshopPropertiesAssigned_LT.FindSet() then    // für alle dem Kanal zugeordneten Dateianhangstypen
+        if WebshopPropertiesAssigned_LT.FindSet() then begin    // für alle dem Kanal zugeordneten Dateianhangstypen
             repeat
 
-                if TempColoursAssigned_LTT.FindSet() then
+                if TempColoursAssigned_LTT.FindSet() then begin
                     repeat
                         FashionDocument_LT.Reset();
                         FashionDocument_LT.SetCurrentKey("Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table");  // beterna CLI 05.11.2018 #1062
@@ -658,7 +660,7 @@ codeunit 5407545 "BET FN WS Release Mgt"
                             WebshopItemSelectionVariant_LT.SetRange(Colour, TempColoursAssigned_LTT."Colour Code");
                             WebshopItemSelectionVariant_LT.SetRange("Webshop Item", true);    // nur Webshop-Varianten prüfen
 
-                            if WebshopItemSelectionVariant_LT.FindSet() then
+                            if WebshopItemSelectionVariant_LT.FindSet() then begin
                                 repeat
                                     if not ItemVariantError_PTT.Get(WebshopItemSelectionVariant_LT."Item No.", WebshopItemSelectionVariant_LT."Variant Code") then begin
                                         ItemVariantError_PTT.Init();
@@ -667,14 +669,17 @@ codeunit 5407545 "BET FN WS Release Mgt"
                                         ItemVariantError_PTT.Insert();
                                     end;
                                 until WebshopItemSelectionVariant_LT.Next() = 0;
+                            end;
                             if not ItemError_PTT.Get(Item_LT."No.") then begin
                                 ItemError_PTT := Item_LT;
                                 ItemError_PTT.Insert();
                             end;
                         end;
                     until TempColoursAssigned_LTT.Next() = 0;
+                end;
 
             until WebshopPropertiesAssigned_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -709,10 +714,10 @@ codeunit 5407545 "BET FN WS Release Mgt"
         WebshopPropertiesAssigned_LT.SetRange("Source Code 1", WebshopItemSelectionItem_PT."Webshop Channel Code");
         WebshopPropertiesAssigned_LT.SetRange("Destination Type", Database::Language);
         WebshopPropertiesAssigned_LT.SetFilter("Destination Code 1", '<>%1', '');
-        if WebshopPropertiesAssigned_LT.FindSet() then
+        if WebshopPropertiesAssigned_LT.FindSet() then begin
             repeat
 
-                if TempColoursAssigned_LTT.FindSet() then
+                if TempColoursAssigned_LTT.FindSet() then begin
                     repeat
                         ColoursAssigned_LT.Get(TempColoursAssigned_LTT."Item No.", TempColoursAssigned_LTT."Colour Code");
                         if WebshopTextMgt_LC.GetWebshopDescription(Database::"BET FN Colours Assigned",
@@ -741,7 +746,7 @@ codeunit 5407545 "BET FN WS Release Mgt"
                             WebshopItemSelectionVariant_LT.SetRange(Colour, TempColoursAssigned_LTT."Colour Code");
                             WebshopItemSelectionVariant_LT.SetRange("Webshop Item", true);    // nur Webshop-Varianten prüfen
 
-                            if WebshopItemSelectionVariant_LT.FindSet() then
+                            if WebshopItemSelectionVariant_LT.FindSet() then begin
                                 repeat
                                     if not ItemVariantError_PTT.Get(WebshopItemSelectionVariant_LT."Item No.", WebshopItemSelectionVariant_LT."Variant Code") then begin
                                         ItemVariantError_PTT.Init();
@@ -750,6 +755,7 @@ codeunit 5407545 "BET FN WS Release Mgt"
                                         ItemVariantError_PTT.Insert();
                                     end;
                                 until WebshopItemSelectionVariant_LT.Next() = 0;
+                            end;
 
                             if not ItemError_PTT.Get(Item_LT."No.") then begin
                                 ItemError_PTT := Item_LT;
@@ -757,7 +763,9 @@ codeunit 5407545 "BET FN WS Release Mgt"
                             end;
                         end;
                     until TempColoursAssigned_LTT.Next() = 0;
+                end;
             until WebshopPropertiesAssigned_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]

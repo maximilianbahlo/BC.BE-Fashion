@@ -65,7 +65,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 CorrectionEntryItem_LT.SetCurrentKey("Item No.", "Correction Done");
                 CorrectionEntryItem_LT.SetRange("Item No.", ItemCorrection_LQ.ItemNo);
                 CorrectionEntryItem_LT.SetRange("Correction Done", false);
-                if CorrectionEntryItem_LT.FindSet(true, false) then
+                if CorrectionEntryItem_LT.FindSet(true, false) then begin
                     repeat
                         CorrectionEntryItem2_LT.Get(CorrectionEntryItem_LT."Entry No.");
                         if StartCorrection(CorrectionEntryItem2_LT) then begin
@@ -77,6 +77,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                             CorrectionEntryItem2_LT.Modify();
                         end;
                     until CorrectionEntryItem_LT.Next() = 0;
+                end;
             end;
 
             Commit();

@@ -285,9 +285,9 @@ page 5407799 "BET FN File Transfer"
 
     local procedure SetEditable()
     begin
-        if Rec."Transfer Type" in [Rec."Transfer Type"::"FTP Transfer", Rec."Transfer Type"::"FTPS Transfer", Rec."Transfer Type"::"SFTP Transfer"] then
-            Editable_G := true
-        else
+        if Rec."Transfer Type" in [Rec."Transfer Type"::"FTP Transfer", Rec."Transfer Type"::"FTPS Transfer", Rec."Transfer Type"::"SFTP Transfer"] then begin
+            Editable_G := true;
+        end else
             Editable_G := false;
     end;
 

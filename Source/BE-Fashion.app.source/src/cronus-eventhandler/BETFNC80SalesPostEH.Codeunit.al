@@ -210,9 +210,10 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
     begin
-        if not PreviewMode then
+        if not PreviewMode then begin
             // [intercompany] IC Outbox Transactions erstellen.
             SalesPostICPostingFunct_LC.CreateICOutboxTransaction(SalesHeader, SalesShipmentHeader, SalesInvoiceHeader, SalesCrMemoHeader, WhseShip);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnAfterCheckAndUpdate', '', false, false)]
@@ -220,9 +221,10 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
     begin
-        if not PreviewMode then
+        if not PreviewMode then begin
             // [intercompany] IC: Prüfung auf "IC Source No."/Verarbeitung der IC Inbox.
             SalesPostICPostingFunct_LC.CheckICSourceNo(SalesHeader);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeSendICDocument', '', false, false)]

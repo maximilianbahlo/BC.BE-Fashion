@@ -222,16 +222,17 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         PurchaseLine_LT.SetRange("BET FN Colour", DistributionHeader_PT.Colour);
                         PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssigned_LT."Size Run");
                         PurchaseLine_LT.SetFilter("BET FN Size", '<>%1', '');
-                        if PurchaseLine_LT.FindSet(true, false) then
+                        if PurchaseLine_LT.FindSet(true, false) then begin
                             repeat
-                                if not TEMPSizesAssigned_LTT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size") then begin
-                                    SizesAssigned_LT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size");
+                              if not TEMPSizesAssigned_LTT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size") then begin
+                                  SizesAssigned_LT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size");
 
-                                    TEMPSizesAssigned_LTT.Init();
-                                    TEMPSizesAssigned_LTT := SizesAssigned_LT;
-                                    TEMPSizesAssigned_LTT.Insert();
-                                end;
+                                  TEMPSizesAssigned_LTT.Init();
+                                  TEMPSizesAssigned_LTT := SizesAssigned_LT;
+                                  TEMPSizesAssigned_LTT.Insert();
+                              end;
                             until PurchaseLine_LT.Next() = 0;
+                        end;
                     end;
                 DistributionHeader_PT."Allocation Type"::Inventory:
                     begin
@@ -254,7 +255,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         PstdWhseRcptLine_LT.SetRange("BET FN Colour", DistributionHeader_PT.Colour);
                         PstdWhseRcptLine_LT.SetRange("BET FN Size Run", SizeRunsAssigned_LT."Size Run");
                         PstdWhseRcptLine_LT.SetFilter("BET FN Size", '<>%1', '');
-                        if PstdWhseRcptLine_LT.FindSet(true, false) then
+                        if PstdWhseRcptLine_LT.FindSet(true, false) then begin
                             repeat
                                 if not TEMPSizesAssigned_LTT.Get(PstdWhseRcptLine_LT."BET FN Size Run", PstdWhseRcptLine_LT."BET FN Size") then begin
                                     SizesAssigned_LT.Get(PstdWhseRcptLine_LT."BET FN Size Run", PstdWhseRcptLine_LT."BET FN Size");
@@ -264,6 +265,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                     TEMPSizesAssigned_LTT.Insert();
                                 end;
                             until PstdWhseRcptLine_LT.Next() = 0;
+                        end;
                     end;
             end;
 
@@ -719,11 +721,12 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                 RestFieldRef_LFR := RestRecordRef_LRR.Field(RestLine_LT.FieldNo("Minus Qty."));
 
-                if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+                if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then begin
                     if DistribHead_LT."Allocation Type" <> DistribHead_LT."Allocation Type"::Inventory then
                         RestFieldRef_LFR.Value := true
                     else
-                        Error(QuantityMustBeMoreThanZeroErr)
+                        Error(QuantityMustBeMoreThanZeroErr);
+                end;
             end;
             RestRecordRef_LRR.Modify();
         end;

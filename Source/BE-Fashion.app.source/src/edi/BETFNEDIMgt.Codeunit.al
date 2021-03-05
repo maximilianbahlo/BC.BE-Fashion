@@ -71,7 +71,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         // ... beterna SKe 19.07.2019
 
         TempFile_LTT.Reset();
-        if TempFile_LTT.Find('-') then
+        if TempFile_LTT.Find('-') then begin
             repeat
                 EDIFileBrowser_PT.Init();
                 NextLineNo_L := NextLineNo_L + 1;
@@ -86,6 +86,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                 GetFileInformations(FileName_L, EDIFileBrowser_PT);
                 EDIFileBrowser_PT.Insert();
             until TempFile_LTT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -112,7 +113,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                 GetFileInformations(EDIFileBrowser_PT."File Name", TempEDIFileBrowser_LTT);
                 Clear(EDIMgt_LC);
                 EDIMgt_LC.SetHideDialog(true);
-                if EDIFileBrowser_PT."For Current Company" then
+                if EDIFileBrowser_PT."For Current Company" then begin
                     case TempEDIFileBrowser_LTT."Message Name" of
                         EDISetup_LT."ORDERS Message name":
                             EDIMgt_LC.ImportSingleEDIFile(EDISetup_LT."ORDERS Message name", EDIFileBrowser_PT."File Name");
@@ -134,16 +135,17 @@ codeunit 5079459 "BET FN EDI Mgt"
                                 CreateEventJournalEntry(EventJournalEntry_LT, true);
                                 FinishEventJournalEntry(EventJournalEntry_LT, EDIFileBrowser_PT."File Name", true, UnknownMessageNameTxt, 0);
                             end;
-                    end
-                else begin
+                    end;
+                end else begin
 
                     // Fashion CZ 23.05.16 ...
                     ErrorText_L := StrSubstNo(IDReceiverDoesNotMatchCompanyGLNErr, EDIFileBrowser_PT."File Name", CompanyName(), EDIFileBrowser_PT."ID Receiver", EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L));
                     if not GuiAllowed() then begin
                         CreateEventJournalEntry(EventJournalEntry_LT, true);
                         FinishEventJournalEntry(EventJournalEntry_LT, EDIFileBrowser_PT."File Name", true, ErrorText_L, 0);
-                    end else
+                    end else begin
                         Error(ErrorText_L);
+                    end;
                     // ... Fashion CZ 23.05.16
 
                 end;
@@ -241,12 +243,13 @@ codeunit 5079459 "BET FN EDI Mgt"
         if StrPos(Line_P, Separator_P) <> 0 then begin
             Token_L := CopyStr(Line_P, 1, StrPos(Line_P, Separator_P) - StrLen(Separator_P));
             Line_P := CopyStr(Line_P, StrPos(Line_P, Separator_P) + StrLen(Separator_P));
-        end else
+        end else begin
             if StrLen(Line_P) > 0 then begin
                 Token_L := Line_P;
                 Line_P := '';
             end else
                 Token_L := ''; // für fehlender Inhalt
+        end;
         exit(Ansi2Ascii(Token_L));
     end;
 
@@ -448,8 +451,9 @@ codeunit 5079459 "BET FN EDI Mgt"
     [Scope('OnPrem')]
     procedure PadStringfromLeft(StringToPad_P: Text[250]; Filler_P: Text[1]; Length_P: Integer): Text[250]
     begin
-        while StrLen(StringToPad_P) < Length_P do
+        while StrLen(StringToPad_P) < Length_P do begin
             StringToPad_P := Filler_P + StringToPad_P;
+        end;
 
         exit(StringToPad_P);
     end;
@@ -472,10 +476,11 @@ codeunit 5079459 "BET FN EDI Mgt"
             ExportPath_L := EDISetup_LT."EDI Test Export Path";
         end else begin
             EDISetup_LT.TestField("EDI Export Path");
-            if ILNReceiver_P <> '' then
+            if ILNReceiver_P <> '' then begin
                 if GLN_LT.Get(ILNReceiver_P) then
                     if GLN_LT."Alternative Export Path" <> '' then
                         ExportPath_L := GLN_LT."Alternative Export Path";
+            end;
         end;
 
         exit(ExportPath_L + MessageName_P + DocumentNo_P + Format(WorkDate(), 8, '<Year4><Month,2><Day,2>') +
@@ -1192,11 +1197,12 @@ codeunit 5079459 "BET FN EDI Mgt"
                     exit(false);
                 end;
 
-        if (InternalParticipantNo_P = '') then
+        if (InternalParticipantNo_P = '') then begin
             if (SourceType_P <> SourceType_P::"Own ILN") then begin
                 ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
                 exit(false);
             end;
+        end;
 
         exit(true);
     end;
@@ -1316,51 +1322,67 @@ codeunit 5079459 "BET FN EDI Mgt"
         case TableID_P of
 
             Database::"BET FN IN PRICAT Line":
-                if not EDISetup_LT."Process IN PRICAT" then begin
-                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN PRICAT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN PRICAT");
-                    exit(false);
+                begin
+                    if not EDISetup_LT."Process IN PRICAT" then begin
+                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN PRICAT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN PRICAT");
+                        exit(false);
+                    end;
                 end;
             Database::"BET FN IN ORDRSP Header":
-                if not EDISetup_LT."Process IN ORDRSP" then begin
-                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN ORDRSP"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN ORDRSP");
-                    exit(false);
+                begin
+                    if not EDISetup_LT."Process IN ORDRSP" then begin
+                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN ORDRSP"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN ORDRSP");
+                        exit(false);
+                    end;
                 end;
             Database::"BET FN IN DESADV Header":
-                if not EDISetup_LT."Process IN DESADV" then begin
-                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN DESADV"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN DESADV");
-                    exit(false);
+                begin
+                    if not EDISetup_LT."Process IN DESADV" then begin
+                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN DESADV"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN DESADV");
+                        exit(false);
+                    end;
                 end;
             Database::"BET FN IN INVOIC Header":
-                if not EDISetup_LT."Process IN INVOIC" then begin
-                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVOIC"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVOIC");
-                    exit(false);
+                begin
+                    if not EDISetup_LT."Process IN INVOIC" then begin
+                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVOIC"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVOIC");
+                        exit(false);
+                    end;
                 end;
             Database::"BET FN IN SLSRPT Header":
-                if not EDISetup_LT."Process IN SLSRPT" then begin
-                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN SLSRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN SLSRPT");
-                    exit(false);
+                begin
+                    if not EDISetup_LT."Process IN SLSRPT" then begin
+                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN SLSRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN SLSRPT");
+                        exit(false);
+                    end;
                 end;
             Database::"BET FN IN REMADV Header":
-                if not EDISetup_LT."Process IN REMADV" then begin
-                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN REMADV"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN REMADV");
-                    exit(false);
+                begin
+                    if not EDISetup_LT."Process IN REMADV" then begin
+                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN REMADV"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN REMADV");
+                        exit(false);
+                    end;
                 end;
             Database::"BET FN IN INVRPT Header":
-                if not EDISetup_LT."Process IN INVRPT" then begin
-                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVRPT");
-                    exit(false);
+                begin
+                    if not EDISetup_LT."Process IN INVRPT" then begin
+                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVRPT");
+                        exit(false);
+                    end;
                 end;
             // BEDAV BL 06.04.2016 ...
             Database::"BET FN IN ORDERS Header":
-                if not EDISetup_LT."Process IN ORDERS" then begin
-                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN ORDERS"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN ORDERS");
-                    exit(false);
+                begin
+                    if not EDISetup_LT."Process IN ORDERS" then begin
+                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN ORDERS"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN ORDERS");
+                        exit(false);
+                    end;
                 end;
             // BEDAV BL 06.04.2016
             else begin
-                    ErrorText_P := NoValidInputErr;
-                    exit(false);
-                end;
+                ErrorText_P := NoValidInputErr;
+                exit(false);
+            end;
 
         end;
 
@@ -1428,28 +1450,33 @@ codeunit 5079459 "BET FN EDI Mgt"
         // BEDAV CZ 10.02.16
         EDIColourConversion_LT.Reset();
         EDIColourConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDIColourConversion_LT.IsEmpty() then
+        if not EDIColourConversion_LT.IsEmpty() then begin
             EDIColourConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
+        end;
 
         EDISizeConversion_LT.Reset();
         EDISizeConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDISizeConversion_LT.IsEmpty() then
+        if not EDISizeConversion_LT.IsEmpty() then begin
             EDISizeConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
+        end;
 
         EDIItemCategoryConversion_LT.Reset();
         EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDIItemCategoryConversion_LT.IsEmpty() then
+        if not EDIItemCategoryConversion_LT.IsEmpty() then begin
             EDIItemCategoryConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
+        end;
 
         EDIBrandConversion_LT.Reset();
         EDIBrandConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDIBrandConversion_LT.IsEmpty() then
+        if not EDIBrandConversion_LT.IsEmpty() then begin
             EDIBrandConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
+        end;
 
         EDISeasonConversion_LT.Reset();
         EDISeasonConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDISeasonConversion_LT.IsEmpty() then
+        if not EDISeasonConversion_LT.IsEmpty() then begin
             EDISeasonConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1920,8 +1947,9 @@ codeunit 5079459 "BET FN EDI Mgt"
             Erase(TempFileName_P);
             // 3. Originaldatei löschen (ist Archiviert)
             FileManagement_LC.DeleteClientFile(FileName_P);
-        end else
+        end else begin
             Rename(FileName_P, ArchiveFileName_L);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1941,8 +1969,9 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         if EDIPartner_LT.Get(EdiPartnerCode_P) and
            (EDIPartner_LT."Create Documents LCY")
-        then
+        then begin
             CurrencyFactor_RP := CurrencyExchangeRate_LT.ExchangeRate(Date_P, CurrencyCode_P);
+        end;
 
         exit(CurrencyFactor_RP);
     end;
@@ -1980,15 +2009,15 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
         ErrorText_P := '';
 
-        if Vendor_LT.Get(VendorNo_P) then
+        if Vendor_LT.Get(VendorNo_P) then begin
             if (Vendor_LT.Blocked = Vendor_LT.Blocked::All) then begin
                 ErrorText_P := StrSubstNo(ValueMustBeErr, Vendor_LT."No.", Vendor_LT.Name, Vendor_LT.FieldCaption(Blocked), Vendor_LT.Blocked, Vendor_LT.Blocked::Payment, Vendor_LT.Blocked::" ");
                 exit(false);
-            end
-            else begin
-                ErrorText_P := StrSubstNo(VendorNoDoesNotExistErr, VendorNo_P);
-                exit(false);
             end;
+        end else begin
+            ErrorText_P := StrSubstNo(VendorNoDoesNotExistErr, VendorNo_P);
+            exit(false);
+        end;
 
         exit(true);
     end;
@@ -2200,7 +2229,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         if StartFieldNo_P = 0 then
             exit(false);
 
-        for ColIndex_L := StartFieldNo_P to EndFieldNo_P do
+        for ColIndex_L := StartFieldNo_P to EndFieldNo_P do begin
             if RecRef_PTR.FieldExist(ColIndex_L) then begin
                 FieldRef_LFR := RecRef_PTR.Field(ColIndex_L);
                 if ColIndex_L < EndFieldNo_P then
@@ -2208,6 +2237,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                 else
                     Line_P := Line_P + Format(FieldRef_LFR.Value());
             end;
+        end;
 
         if AddBOM_P then
             AddBOM(Line_P);
@@ -2233,28 +2263,32 @@ codeunit 5079459 "BET FN EDI Mgt"
                                            , IDReceiver_P
                                            , DocumentNo_P);
         LoopStartTime_L := Time();
-        if GuiAllowed() then
-            while FileManagement_LC.ClientFileExists(FileName_P) and (Time() - LoopStartTime_L < 10000) do
-                FileName_P := EDIMgt_LC.GetFileName(MessageName_P
-                                                   , IDReceiver_P
-                                                   , DocumentNo_P)
-        else
-            while Exists(FileName_P) and (Time() - LoopStartTime_L < 10000) do
+        if GuiAllowed() then begin
+            while FileManagement_LC.ClientFileExists(FileName_P) and (Time() - LoopStartTime_L < 10000) do begin
                 FileName_P := EDIMgt_LC.GetFileName(MessageName_P
                                                    , IDReceiver_P
                                                    , DocumentNo_P);
+            end;
+        end else begin
+            while Exists(FileName_P) and (Time() - LoopStartTime_L < 10000) do begin
+                FileName_P := EDIMgt_LC.GetFileName(MessageName_P
+                                                   , IDReceiver_P
+                                                   , DocumentNo_P);
+            end;
+        end;
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_PT, false);
-        if GuiAllowed() then
+        if GuiAllowed() then begin
             if FileManagement_LC.ClientFileExists(FileName_P) then begin
                 EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
                 exit(false);
-            end
-            else
-                if Exists(FileName_P) then begin
-                    EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
-                    exit(false);
-                end;
+            end;
+        end else begin
+            if Exists(FileName_P) then begin
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
+                exit(false);
+            end;
+        end;
 
         TempFileName_P := TemporaryPath() +
                           FileManagement_LC.GetFileName(FileName_P);
@@ -2283,10 +2317,11 @@ codeunit 5079459 "BET FN EDI Mgt"
             exit;
 
         File_P.Close();
-        if GuiAllowed() then
-            FileManagement_LC.DownloadToFile(TempFileName_P, FileName_P)
-        else
+        if GuiAllowed() then begin
+            FileManagement_LC.DownloadToFile(TempFileName_P, FileName_P);
+        end else begin
             Rename(TempFileName_P, FileName_P);
+        end;
         FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, false, '', EdiDocumentType_P);
         Commit();
     end;

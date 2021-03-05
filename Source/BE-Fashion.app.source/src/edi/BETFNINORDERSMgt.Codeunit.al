@@ -109,7 +109,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
 
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
                        ((PreviousRecordKey_L = ConstKeyHeader_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L in [ConstKeyLine_L, ConstKeySum_L, ConstKeyHeader_L])) or
@@ -119,6 +119,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDERS Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
+                end;
                 PreviousRecordKey_L := RecordKey_L;
 
                 case RecordKey_L of
@@ -415,7 +416,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
 
         //GLN Rechnungsempfänger
-        if INORDERSHeader_PT."GLN Invoice Recipient" <> '' then
+        if INORDERSHeader_PT."GLN Invoice Recipient" <> '' then begin
             if not EDIMgt_LC.GetInternalParticipantNo(INORDERSHeader_PT."GLN Invoice Recipient", 1, Parameter_L, INORDERSHeader_PT."Bill-to Customer No.", ErrorText_L) then begin
                 INORDERSHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Invoice Recipient"));
@@ -424,6 +425,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                 if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, true, Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0) then //BEDAV BL 02.01.2017 statt: "IN ORDERS Line", "Document No."
                     INORDERSHeader_PT."Has Error" := true;
             end;
+        end;
 
         //GLN Warenempfänger
         if INORDERSHeader_PT."GLN Consignee" <> '' then begin
@@ -507,13 +509,14 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         //Wenn Umlagerungsdebitor dann muss auf Customer der Lagerort hinterlegt sein
         // beterna BL 10.05.2017 ...
         //statt: IF INORDERSHeader_PT."Transfer Customer" AND (NOT Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.")) OR (Customer_LT."Transfer Cust. Location Code" = '') then begin
-        if INORDERSHeader_PT."Transfer Customer" then
+        if INORDERSHeader_PT."Transfer Customer" then begin
             if not Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.") or (Customer_LT."BET FN Transfer Cust Loc Code" = '') then begin
                 // ... beterna BL 10.05.2017
                 INORDERSHeader_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(EmptyOrNotFoundErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.TableCaption(), Customer_LT."No.");
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Currency Code"));
             end; //beterna BL 10.05.2017
+        end;
 
         INORDERSHeader_PT.Modify();
         exit(not INORDERSHeader_PT."Has Error");
@@ -607,13 +610,14 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             DialogMgt_LT.OpenDialog(INORDERSLine_LT.Count(), CheckingAvailabilityTxt);
 
             repeat
-                if not EDIPartner_LT."Check Availability IN ORDERS" then
-                    INORDERSLine_LT."Available Quantity" := INORDERSLine_LT."Order Quantity (internal)"
-                else
+                if not EDIPartner_LT."Check Availability IN ORDERS" then begin
+                    INORDERSLine_LT."Available Quantity" := INORDERSLine_LT."Order Quantity (internal)";
+                end else begin
                     if not CheckAvailabilityPerLine(INORDERSHeader_PT, INORDERSLine_LT) then begin
                         HasAtLeastOneError_L := true;
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Error in Lines", AvailabilityCannotBeCheckedErr, '');
                     end;
+                end;
                 INORDERSLine_LT.Modify();
 
                 DialogMgt_LT.UpdateDialog(0);

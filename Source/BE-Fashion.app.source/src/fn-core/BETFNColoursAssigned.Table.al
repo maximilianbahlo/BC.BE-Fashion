@@ -127,11 +127,12 @@ table 5079216 "BET FN Colours Assigned"
                 //beterna MTH 15.02.17...
                 Item_GT.Get("Item No.");
                 FashionSetup_LT.Get();
-                if "Statistic Colour Code" <> '' then
+                if "Statistic Colour Code" <> '' then begin
                     if FashionSetup_LT."Source for Colour Description" = FashionSetup_LT."Source for Colour Description"::"Statistic Colour" then begin
                         StatisticColour_LT.Get("Statistic Colour Code");
                         "Colour Description" := StatisticColour_LT.Description;
                     end;
+                end;
                 if FashionSetup_LT."Use Vendor Colour as Internal" and Vendor_LT.Get(Item_GT."Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" then begin
                     VendorColours_LT.Get(Item_GT."Vendor No.", "Colour Code");
                     VendorColours_LT."Edit Statistic Colour Code" := "Statistic Colour Code";

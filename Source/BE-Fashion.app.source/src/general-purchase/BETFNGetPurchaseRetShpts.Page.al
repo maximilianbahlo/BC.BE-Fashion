@@ -223,9 +223,10 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 begin
                     Rec.Reset();
                     Rec.SetRange("BET FN Pick To Credit Memo", true);
-                    if not Rec.IsEmpty() then
+                    if not Rec.IsEmpty() then begin
                         if Confirm(TransferReturnShipmentQst, false) then
                             CreateInvLines();
+                    end;
                     CurrPage.Close();
                 end;
             }
@@ -285,11 +286,12 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 ReturnShipmentLine_LT.SetRange("Document No.", ReturnShipmentHeader_LT."No.");
                 ReturnShipmentLine_LT.SetFilter("Return Qty. Shipped Not Invd.", '<>%1', 0);
                 ReturnShipmentLine_LT.SetRange("BET FN Complete In Cr Memo", false);
-                if not ReturnShipmentLine_LT.IsEmpty() then
+                if not ReturnShipmentLine_LT.IsEmpty() then begin
                     if not Rec.Get(ReturnShipmentHeader_LT."No.") then begin
                         Rec.TransferFields(ReturnShipmentHeader_LT);
                         Rec.Insert();
                     end;
+                end;
             until ReturnShipmentHeader_LT.Next() = 0;
             Commit();
         end;
@@ -339,9 +341,10 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                         FirstRcpt_L := false;
                     end;
 
-                    if PurchCrMemoHeader_GT."Currency Factor" <> Rec."Currency Factor" then
+                    if PurchCrMemoHeader_GT."Currency Factor" <> Rec."Currency Factor" then begin
                         if not Confirm(StrSubstNo(ContinueQst, Rec.FieldCaption("Currency Factor")), false) then
                             exit;
+                    end;
                     GetReturnShipments_LC.SetPurchHeader(PurchCrMemoHeader_GT);
                     GetReturnShipments_LC.CreateInvLines(ReturnShipmentLine_LT);
                 end;

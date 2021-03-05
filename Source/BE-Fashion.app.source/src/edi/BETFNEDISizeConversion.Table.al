@@ -50,9 +50,10 @@ table 5079444 "BET FN EDI Size Conversion"
                     if VendorSize_L = '' then
                         VendorSize_L := CopyStr("Vendor Size Run", 1, MaxStrLen(VendorSize_L));
 
-                    if VendorSize_L <> '' then
+                    if VendorSize_L <> '' then begin
                         if SizesAssigned_LT.Get("Size Run (internal)", VendorSize_L) then
                             "Size (internal)" := SizesAssigned_LT.Size;
+                    end;
 
                 end;
             end;

@@ -646,164 +646,202 @@ table 5079313 "BET FN Availability Matrix Ln"
             AvailabilityMatrixLine_PT."No Values" := false;
 
         //FN ROP 12.06.18...
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 21") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 21") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 22") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 22") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
-
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 23") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 23") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
-
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 24") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 24") then begin
             DecimalBuffer_L := 0;
-
-        DecimalBufferTotal_L += DecimalBuffer_L;
-
-        if DecimalBuffer_L <> 0 then
-            AvailabilityMatrixLine_PT."No Values" := false;
-
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 25") then
-            DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 26") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 25") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 27") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 26") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 28") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 27") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 29") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 28") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 30") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 29") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 31") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 30") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 32") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 31") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 33") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 32") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 34") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 33") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 35") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 34") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 36") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 35") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 37") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 36") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 38") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 37") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 39") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 38") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
 
-        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 40") then
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 39") then begin
             DecimalBuffer_L := 0;
+        end;
 
         DecimalBufferTotal_L += DecimalBuffer_L;
 
-        if DecimalBuffer_L <> 0 then
+        if DecimalBuffer_L <> 0 then begin
             AvailabilityMatrixLine_PT."No Values" := false;
+        end;
+
+        if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 40") then begin
+            DecimalBuffer_L := 0;
+        end;
+
+        DecimalBufferTotal_L += DecimalBuffer_L;
+
+        if DecimalBuffer_L <> 0 then begin
+            AvailabilityMatrixLine_PT."No Values" := false;
+        end;
         // ...FN ROP 12.06.18
 
         exit(DecimalBufferTotal_L);

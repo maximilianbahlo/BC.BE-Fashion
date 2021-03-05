@@ -3148,69 +3148,71 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 if Evaluate(Size_L, Format(RecRefSize_LTR.Field(Index_L))) and
                    (Size_L <> '')
                 then begin
-                    if not CalcPrices_L then
+                    if not CalcPrices_L then begin
                         if not Evaluate(Price_L, Format(RecRefPrice_LTR.Field(Index_L))) then
-                            Price_L := 0
-                        else begin
-                            ItemVariant_LT.Reset();
-                            ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-                            ItemVariant_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
-                            ItemVariant_LT.SetRange("BET FN Size Run", SizeRun_L);
-                            ItemVariant_LT.SetRange("BET FN Colour", Colour_L);
-                            ItemVariant_LT.SetRange("BET FN Size", Size_L);
-                            if ItemVariant_LT.FindFirst() then;
+                            Price_L := 0;
+                    end else begin
+                        ItemVariant_LT.Reset();
+                        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+                        ItemVariant_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
+                        ItemVariant_LT.SetRange("BET FN Size Run", SizeRun_L);
+                        ItemVariant_LT.SetRange("BET FN Colour", Colour_L);
+                        ItemVariant_LT.SetRange("BET FN Size", Size_L);
+                        if ItemVariant_LT.FindFirst() then;
 
-                            if MatrixBuffer_PT."Source Type" = Database::"Sales Line" then
-                                if not GetPriceFromSalesLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L) then begin
-                                    Clear(TempSalesLine_LTT);
-                                    SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
-                                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
-                                                                          MatrixBuffer_PT."Item No.", ItemVariant_LT,
-                                                                          SalesHeader_LT."Currency Code", SalesHeader_LT."BET FN Order Season",
-                                                                          SalesHeader_LT."Customer Price Group", SalesHeader_LT."Order Date");
-                                    Price_L := TempSalesLine_LTT."Unit Price";
-                                end
-                                else
-                                    if MatrixBuffer_PT."Source Type" <> Database::"Warehouse Receipt Line" then
-                                        if not GetPriceFromPurchLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L) then begin
-                                            Clear(TempPurchLine_LTT);
-                                            PurchHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
-                                            PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, PurchHeader_LT."Pay-to Vendor No.",
-                                                                                  MatrixBuffer_PT."Item No.", ItemVariant_LT,
-                                                                                  PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '', '');
-                                            Price_L := TempPurchLine_LTT."Direct Unit Cost";
-                                        end
-                                        else
-                                            if not GetPriceFromRcptLine(MatrixBuffer_PT, ItemVariant_LT.Code, 1, Price_L) then begin
-                                                Clear(TempPurchLine_LTT);
-                                                Clear(VendorNo_L);
-                                                WhseRcptLine_LT.Reset();
-                                                WhseRcptLine_LT.SetRange("No.", MatrixBuffer_PT."Source No.");
-                                                if WhseRcptLine_LT.FindFirst() then begin
-                                                    case WhseRcptLine_LT."Source Type" of
-                                                        Database::"Purchase Line":
-                                                            begin
-                                                                PurchHeader_LT.Get(WhseRcptLine_LT."Source Subtype",
-                                                                                   WhseRcptLine_LT."Source No.");
-                                                                VendorNo_L := PurchHeader_LT."Pay-to Vendor No.";
-                                                            end;
-                                                        Database::"BET FN Advice Line":
-                                                            begin
-                                                                AdviceHeader_LT.Get(WhseRcptLine_LT."Source No.");
-                                                                if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, AdviceHeader_LT."First Order No.") then // BEDAV THK 14.04.16 statt "Order No."
-                                                                    VendorNo_L := PurchHeader_LT."Pay-to Vendor No.";
-                                                            end;
-                                                    end;
-
-                                                    if VendorNo_L <> '' then begin
-                                                        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, VendorNo_L,
-                                                                                              MatrixBuffer_PT."Item No.", ItemVariant_LT,
-                                                                                              PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '', '');
-                                                        Price_L := TempPurchLine_LTT."Direct Unit Cost";
-                                                    end;
+                        if MatrixBuffer_PT."Source Type" = Database::"Sales Line" then begin
+                            if not GetPriceFromSalesLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L) then begin
+                                Clear(TempSalesLine_LTT);
+                                SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+                                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
+                                                                        MatrixBuffer_PT."Item No.", ItemVariant_LT,
+                                                                        SalesHeader_LT."Currency Code", SalesHeader_LT."BET FN Order Season",
+                                                                        SalesHeader_LT."Customer Price Group", SalesHeader_LT."Order Date");
+                                Price_L := TempSalesLine_LTT."Unit Price";
+                            end;
+                        end else begin
+                            if MatrixBuffer_PT."Source Type" <> Database::"Warehouse Receipt Line" then begin
+                                if not GetPriceFromPurchLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L) then begin
+                                    Clear(TempPurchLine_LTT);
+                                    PurchHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+                                    PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, PurchHeader_LT."Pay-to Vendor No.",
+                                                                            MatrixBuffer_PT."Item No.", ItemVariant_LT,
+                                                                            PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '', '');
+                                    Price_L := TempPurchLine_LTT."Direct Unit Cost";
+                                end;
+                            end else begin
+                                if not GetPriceFromRcptLine(MatrixBuffer_PT, ItemVariant_LT.Code, 1, Price_L) then begin
+                                    Clear(TempPurchLine_LTT);
+                                    Clear(VendorNo_L);
+                                    WhseRcptLine_LT.Reset();
+                                    WhseRcptLine_LT.SetRange("No.", MatrixBuffer_PT."Source No.");
+                                    if WhseRcptLine_LT.FindFirst() then begin
+                                        case WhseRcptLine_LT."Source Type" of
+                                            Database::"Purchase Line":
+                                                begin
+                                                    PurchHeader_LT.Get(WhseRcptLine_LT."Source Subtype",
+                                                                        WhseRcptLine_LT."Source No.");
+                                                    VendorNo_L := PurchHeader_LT."Pay-to Vendor No.";
                                                 end;
-                                            end;
+                                            Database::"BET FN Advice Line":
+                                                begin
+                                                    AdviceHeader_LT.Get(WhseRcptLine_LT."Source No.");
+                                                    if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, AdviceHeader_LT."First Order No.") then // BEDAV THK 14.04.16 statt "Order No."
+                                                        VendorNo_L := PurchHeader_LT."Pay-to Vendor No.";
+                                                end;
+                                        end;
+
+                                        if VendorNo_L <> '' then begin
+                                            PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, VendorNo_L,
+                                                                                    MatrixBuffer_PT."Item No.", ItemVariant_LT,
+                                                                                    PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '', '');
+                                            Price_L := TempPurchLine_LTT."Direct Unit Cost";
+                                        end;
+                                    end;
+                                end;
+                            end;
                         end;
+                    end;
 
                     LineAmountTotal_L := LineAmountTotal_L + (DecimalBuffer_L * Price_L);
                 end;

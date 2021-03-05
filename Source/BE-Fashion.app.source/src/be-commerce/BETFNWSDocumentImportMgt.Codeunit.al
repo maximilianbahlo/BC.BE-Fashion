@@ -348,12 +348,12 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         //...BEDAV SF 27.04.15
 
         //BEDAV SF 17.04.15...
-        if WebshopChannel_LT."Check Start With Document No." <> '' then
+        if WebshopChannel_LT."Check Start With Document No." <> '' then begin
             if WebshopDocumentHeader_PT.orderId < WebshopChannel_LT."Check Start With Document No." then begin
                 WriteError(WebshopDocumentHeader_PT, StrSubstNo(OrderNoCannotBeProcessedErr, WebshopDocumentHeader_PT.orderId, WebshopChannel_LT."Check Start With Document No."), false);
                 exit(false);
             end;
-
+        end;
 
         if not EvaluateDateTime(DateBuffer_L, TimeBuffer_L, WebshopDocumentHeader_PT.orderDate) then begin
             WriteError(WebshopDocumentHeader_PT, NoOrderDateAvailableErr, false);
@@ -730,11 +730,12 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopDocumentLine_LT.SetRange("Document No.", WebshopDocumentHeader_PT."No.");
         WebshopDocumentLine_LT.SetRange("Line Type", 5);
         WebshopDocumentLine_LT.CalcSums("Total Line Amount");
-        if Abs(WebshopDocumentLine_LT."Total Line Amount") <> 0 then
+        if Abs(WebshopDocumentLine_LT."Total Line Amount") <> 0 then begin
             if Abs(WebshopDocumentLine_LT."Total Line Amount") > WebshopDocumentHeader_PT."Sub Total" then begin
                 WriteError(WebshopDocumentHeader_PT, CouponCashingTooHighErr, false);
                 exit(false);
             end;
+        end;
         // ... Wertprüfungen
 
         if not CheckBilltoCustomer(WebshopDocumentHeader_PT) then
@@ -857,8 +858,9 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                                 WriteErrorLine(WebshopDocumentHeader_PT, WebshopDocumentLine_LT.FieldCaption(discountAmount), WebshopDocumentLine_LT, false);
                                 exit(false);
                             end;
-                        end else
+                        end else begin
                             WebshopDocumentLine_LT."Line Discount Amount" := 0;
+                        end;
 
                         //BEDAV SF 16.02.16...
                         if WebshopDocumentLine_LT.warhouseShipmentDate <> '' then begin
@@ -1508,10 +1510,12 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             //BEDAV SF 07.09.15 Case
             case true of
                 WebshopDocumentLine_LT."Line Type" <> 7:
-                    //...BEDAV SF 07.09.15
-                    if not Evaluate(WebshopDocumentLine_LT.Quantity, WebshopDocumentLine_LT.amount) then begin
-                        WriteErrorLine(WebshopDocumentHeader_PT, WebshopDocumentLine_LT.FieldCaption(amount), WebshopDocumentLine_LT, false);
-                        exit(false);
+                    begin
+                        //...BEDAV SF 07.09.15
+                        if not Evaluate(WebshopDocumentLine_LT.Quantity, WebshopDocumentLine_LT.amount) then begin
+                            WriteErrorLine(WebshopDocumentHeader_PT, WebshopDocumentLine_LT.FieldCaption(amount), WebshopDocumentLine_LT, false);
+                            exit(false);
+                        end;
                     end;
             //BEDAV SF 07.09.15...
             end;
@@ -1689,8 +1693,9 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 if Contact_LT."BET FN Customer Number" = '' then begin
                     WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption(customerNo), false);
                     exit(false);
-                end else
+                end else begin
                     Customer_LT.Get(Contact_LT."BET FN Customer Number");
+                end;
             end;
 
             WebshopDocumentHeader_PT.customerNo := Customer_LT."No.";
@@ -1841,8 +1846,9 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                     WriteErrorLine(WebshopDocumentHeader_PT, WebshopDocumentLine_LT.FieldCaption(discountAmount), WebshopDocumentLine_LT, false);
                     exit(false);
                 end;
-            end else
+            end else begin
                 WebshopDocumentLine_LT."Line Discount Amount" := 0;
+            end;
 
             WebshopDocumentLine_LT.Validate(Quantity); // wg. Total Line Amount
 
@@ -2386,14 +2392,15 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
            (Customer_PT."Customer Posting Group" <> WebshopPropertiesAssigned_LT."Customer Posting Group") or
            (Customer_PT."Gen. Bus. Posting Group" <> WebshopPropertiesAssigned_LT."Gen. Bus. Posting Group")
 
-        then
+        then begin
             // TODO (UpperCase(Customer_LT."Address Part 2") <> UpperCase(StoreOrderHeader_PT.housenumber)) OR
             // TODO (UpperCase(Customer_LT."Address 2") <> UpperCase(StoreOrderHeader_PT.adressSecondLine)) OR
             // TODO Customer_LT.Salutation := StoreOrderHeader_PT.salutation;
 
             exit(true)
-        else
+        end else begin
             exit(false);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -2434,7 +2441,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopContact_LT.SetRange(Skip, false);
         WebshopContact_LT.SetRange("Contact Created", false);
         WebshopContact_LT.SetRange(contactNo, WebshopDocumentHeader_PT."contactNo (Billing)");
-        if WebshopContact_LT.FindLast() then
+        if WebshopContact_LT.FindLast() then begin
             if WebshopContact_LT."Has Error" then begin
                 WriteError(WebshopDocumentHeader_PT, StrSubstNo(NotProcessedContactChangesErr, WebshopDocumentHeader_PT."contactNo (Billing)"), false);
                 exit(false);
@@ -2442,30 +2449,32 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 WriteError(WebshopDocumentHeader_PT, StrSubstNo(IncorrectContactChangesErr, WebshopDocumentHeader_PT."contactNo (Billing)"), false);
                 exit(false);
             end;
+        end;
 
-        if WebshopDocumentHeader_PT."customerNo (Billing)" <> '' then
+        if WebshopDocumentHeader_PT."customerNo (Billing)" <> '' then begin
             if not Customer_LT.Get(WebshopDocumentHeader_PT."customerNo (Billing)") then begin
                 WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption("customerNo (Billing)"), false);
                 exit(false);
-            end
-            else begin
-                if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
-                    // Kein Kunden gefunden, muss dieser angelegt werden
-                    // beterna CLI 05.08.19...
-                    // Contact_LT.SetNoMessage_FN(true);
-                    Contact_LT.SetHideValidationDialog(true);
-                    // ...beterna CLI 05.08.19
-                    Contact_LT.CreateCustomer('');
-                    Contact_LT.Get(Contact_LT."No.");
-                    if Contact_LT."BET FN Customer Number" = '' then begin
-                        WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption("customerNo (Billing)"), false);
-                        exit(false);
-                    end else
-                        Customer_LT.Get(Contact_LT."BET FN Customer Number");
-                end;
-
-                WebshopDocumentHeader_PT."customerNo (Billing)" := Customer_LT."No.";
             end;
+        end else begin
+            if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
+                // Kein Kunden gefunden, muss dieser angelegt werden
+                // beterna CLI 05.08.19...
+                // Contact_LT.SetNoMessage_FN(true);
+                Contact_LT.SetHideValidationDialog(true);
+                // ...beterna CLI 05.08.19
+                Contact_LT.CreateCustomer('');
+                Contact_LT.Get(Contact_LT."No.");
+                if Contact_LT."BET FN Customer Number" = '' then begin
+                    WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption("customerNo (Billing)"), false);
+                    exit(false);
+                end else begin
+                    Customer_LT.Get(Contact_LT."BET FN Customer Number");
+                end;
+            end;
+
+            WebshopDocumentHeader_PT."customerNo (Billing)" := Customer_LT."No.";
+        end;
         WebshopDocumentHeader_PT."Bill to Customer No." := WebshopDocumentHeader_PT."customerNo (Billing)";
 
         if Customer_LT.Blocked <> Customer_LT.Blocked::" " then begin
@@ -3071,13 +3080,13 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopDocumentLine_LT.Reset();
         WebshopDocumentLine_LT.SetRange("Document No.", WebshopDocumentHeader_PT."No.");
         WebshopDocumentLine_LT.SetRange("Line Type", 4); //Versandkosten!
-        if WebshopDocumentLine_LT.FindSet() then
+        if WebshopDocumentLine_LT.FindSet() then begin
             repeat
                 CreateSingleChargeFreight(WebshopDocumentHeader_PT, SalesOrderHeader_PT, WebshopDocumentLine_LT."Unit Price", WebshopDocumentLine_LT."Line No.", WebshopDocumentLine_LT.Quantity);//BEDAV SF 15.02.16 Paramter vertauscht
                                                                                                                                                                                                   //STATT:CreateSingleChargeFreight(WebshopDocumentHeader_PT,SalesOrderHeader_PT,WebshopDocumentLine_LT."Line No.",WebshopDocumentLine_LT."Unit Price",WebshopDocumentLine_LT.Quantity);
 
             until WebshopDocumentLine_LT.Next() = 0
-        else
+        end else begin
 
             if (WebshopDocumentHeader_PT."Shipping Cost" > 0) then begin
                 SalesLine_LT.Reset();
@@ -3091,6 +3100,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 CreateSingleChargeFreight(WebshopDocumentHeader_PT, SalesOrderHeader_PT, WebshopDocumentHeader_PT."Shipping Cost", NextLineNo_L, 1);
 
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -3144,14 +3154,14 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopDocumentLine_LT.Reset();
         WebshopDocumentLine_LT.SetRange("Document No.", WebshopDocumentHeader_PT."No.");
         WebshopDocumentLine_LT.SetRange("Line Type", 6); //Zahlartkosten!
-        if WebshopDocumentLine_LT.FindSet() then
+        if WebshopDocumentLine_LT.FindSet() then begin
             repeat
                 // beterna CLI 06.09.19... #1347
                 // statt: CreateSinglePaymentCost(WebshopDocumentHeader_PT,SalesOrderHeader_PT,WebshopDocumentLine_LT."Line No.",WebshopDocumentLine_LT."Unit Price",WebshopDocumentLine_LT.Quantity);
                 CreateSinglePaymentCost(WebshopDocumentHeader_PT, SalesOrderHeader_PT, WebshopDocumentLine_LT."Unit Price", WebshopDocumentLine_LT."Line No.", WebshopDocumentLine_LT.Quantity);
             // ...beterna CLI 06.09.19
             until WebshopDocumentLine_LT.Next() = 0
-        else
+        end else begin
 
             if (WebshopDocumentHeader_PT."Payment Cost" > 0) then begin
                 SalesLine_LT.Reset();
@@ -3165,6 +3175,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 CreateSinglePaymentCost(WebshopDocumentHeader_PT, SalesOrderHeader_PT, WebshopDocumentHeader_PT."Payment Cost", NextLineNo_L, 1);
 
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -3877,25 +3888,27 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         else
             ShiptoAddress_LT.SetFilter("Phone No.", '%1', '@' + WebshopDocumentHeader_PT."phone (Shipping)");
 
-        if ShiptoAddress_LT.Find('-') then
+        if ShiptoAddress_LT.Find('-') then begin
             if (UpperCase(ShiptoAddress_LT.Name) <> UpperCase(WebshopDocumentHeader_PT."name (Shipping)")) or
                (UpperCase(ShiptoAddress_LT."Name 2") <> UpperCase(WebshopDocumentHeader_PT."name2 (Shipping)")) or
                (UpperCase(ShiptoAddress_LT.Address) <> Address_L) or
                (UpperCase(ShiptoAddress_LT."Post Code") <> UpperCase(WebshopDocumentHeader_PT."zip (Shipping)")) or
                (UpperCase(ShiptoAddress_LT.City) <> UpperCase(WebshopDocumentHeader_PT."city (Shipping)")) or
                (UpperCase(ShiptoAddress_LT."Country/Region Code") <> UpperCase(WebshopDocumentHeader_PT."Ship-to Country/Region Code")) or
-               (UpperCase(ShiptoAddress_LT."Phone No.") <> UpperCase(WebshopDocumentHeader_PT."phone (Shipping)")) then
-                exit(true)
-            else
-                if WebshopDocumentHeader_PT."state (Shipping)" <> '' then
+               (UpperCase(ShiptoAddress_LT."Phone No.") <> UpperCase(WebshopDocumentHeader_PT."phone (Shipping)")) then begin
+                exit(true);
+            end else begin
+                if WebshopDocumentHeader_PT."state (Shipping)" <> '' then begin
                     if UpperCase(ShiptoAddress_LT.County) <> UpperCase(WebshopDocumentHeader_PT."state (Shipping)") then
                         exit(true)
                     else
-                        exit(false)
-                else
-                    exit(false)
-        else
+                        exit(false);
+                end else
+                    exit(false);
+            end;
+        end else begin
             exit(false);
+        end;
     end;
 }
 

@@ -139,9 +139,10 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     begin
         ComponentProvidingHeader_PT.TestField("Providing Registered", false);
 
-        if ShowDialog_P then
+        if ShowDialog_P then begin
             if not Confirm(UpdateInventoryQst, false) then
                 exit;
+        end;
 
         UpdateQuantity_L := true;
         if ConfirmIfCalcQuantity_P then
@@ -225,16 +226,18 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                 //########################
 
                 //### Verfügbare Menge Produzent reicht nicht:
-                if ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" < ComponentProvidingLine_PT."Quantity Reqiured (Base)" then
+                if ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" < ComponentProvidingLine_PT."Quantity Reqiured (Base)" then begin
                     //### Bestand RWL > Bedarf: Bedarf umlagern
-                    if ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)" >= ComponentProvidingLine_PT."Quantity Reqiured (Base)" then
-                        ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", ComponentProvidingLine_PT."Quantity Reqiured (Base)")
-                    else
+                    if ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)" >= ComponentProvidingLine_PT."Quantity Reqiured (Base)" then begin
+                        ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", ComponentProvidingLine_PT."Quantity Reqiured (Base)");
+                    end else begin
                         //### sonst kompletten Bestand RWL umlagern
-                        ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)")
-                else
+                        ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)");
+                    end;
+                end else begin
                     //### Verfügbare Menge Produzent reicht: nichts umlagern
                     ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", 0);
+                end;
 
                 if ComponentProvidingLine_PT."Quantity to Transfer (Base)" < 0 then
                     ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", 0);
@@ -244,12 +247,13 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                 //#############################
 
                 //### wenn verf. Menge + umzulagernde Menge >= Bedarf:  Menge Bereitstellung := Bedarf
-                if (ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" + ComponentProvidingLine_PT."Quantity to Transfer (Base)") >= ComponentProvidingLine_PT."Quantity Reqiured (Base)" then
+                if (ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" + ComponentProvidingLine_PT."Quantity to Transfer (Base)") >= ComponentProvidingLine_PT."Quantity Reqiured (Base)" then begin
                     //### bereitszustellende Menge:
-                    ComponentProvidingLine_PT.Validate("Quantity to Provide (Base)", ComponentProvidingLine_PT."Quantity Reqiured (Base)")
-                else
+                    ComponentProvidingLine_PT.Validate("Quantity to Provide (Base)", ComponentProvidingLine_PT."Quantity Reqiured (Base)");
+                end else begin
                     //### Bedarf kann nicht gedeckt werden: Bereitstellung auf Maximum
                     ComponentProvidingLine_PT.Validate("Quantity to Provide (Base)", ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" + ComponentProvidingLine_PT."Quantity to Transfer (Base)");
+                end;
                 if ComponentProvidingLine_PT."Quantity to Provide (Base)" < 0 then
                     ComponentProvidingLine_PT.Validate("Quantity to Provide (Base)", 0);
             end;
@@ -377,19 +381,21 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     begin
         Clear(SomethingToRegister_L);
         ComponentProvidingLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
-        if ComponentProvidingLine_LT.FindSet() then
+        if ComponentProvidingLine_LT.FindSet() then begin
             repeat
                 if (ComponentProvidingLine_LT."Quantity to Provide (Base)" <> 0) or
                    (ComponentProvidingLine_LT."Quantity to Transfer (Base)" <> 0)
                 then
                     SomethingToRegister_L := true;
             until (ComponentProvidingLine_LT.Next() = 0) or SomethingToRegister_L;
+        end;
         if not SomethingToRegister_L then
             Error(NothingToRegistrateErr);
 
-        if AskConfirm_P then
+        if AskConfirm_P then begin
             if not Confirm(CreateTransferOrderQst, false, ComponentProvidingHeader_PT."No.") then
                 exit;
+        end;
 
         Clear(RegisterCompProvidingMgt_LC);
         RegisterCompProvidingMgt_LC.Run(ComponentProvidingHeader_PT);
@@ -421,8 +427,9 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                 Error(InventoryNotAvailableErr, ComponentProvidingLine_PT."Item No. 2", ComponentProvidingLine_PT.Colour, ComponentProvidingLine_PT."Size Run", ComponentProvidingLine_PT.Size)
             else
                 exit(false);
-        end else
+        end else begin
             exit(true);
+        end;
     end;
 }
 

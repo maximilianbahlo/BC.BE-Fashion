@@ -33,8 +33,9 @@ codeunit 5407528 "BET FN Delete Old Datas"
         WebshopEventJournal_LT.Reset();
         WebshopEventJournal_LT.SetCurrentKey("Event Date");
         WebshopEventJournal_LT.SetRange("Event Date", 0D, DeleteDate_L);
-        if not WebshopEventJournal_LT.IsEmpty() then
+        if not WebshopEventJournal_LT.IsEmpty() then begin
             WebshopEventJournal_LT.DeleteAll();
+        end;
     end;
 
     procedure ClearWebshopChangeQueue()
@@ -107,7 +108,7 @@ codeunit 5407528 "BET FN Delete Old Datas"
         Clear(EmptyDateFormula_L);
         JobQueueEntry_LT.Reset();
         JobQueueEntry_LT.SetFilter("Delete Date Formular Job Q. L.", '<>%1', EmptyDateFormula_L);
-        if JobQueueEntry_LT.FindSet(false, false) then
+        if JobQueueEntry_LT.FindSet(false, false) then begin
             repeat
                 DeleteDate_L := CalcDate(JobQueueEntry_LT."Delete Date Formular Job Q. L.", Today());
 
@@ -124,6 +125,7 @@ codeunit 5407528 "BET FN Delete Old Datas"
                     JobQueueLogEntry_LT.DeleteAll(true);
 
             until JobQueueEntry_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]

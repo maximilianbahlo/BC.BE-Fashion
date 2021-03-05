@@ -184,7 +184,7 @@ codeunit 5079300 "BET FN Create Items From Order"
             Item_GT.Modify();
         end;
 
-        if PurchaseLine_PT."BET FN Size Run" <> '' then
+        if PurchaseLine_PT."BET FN Size Run" <> '' then begin
             if not SizeRunAssi_GT.Get(PurchaseLine_PT."BET FN Size Run", TempNewNo_G) then begin
                 SizeRunAssi_GT.Init();
                 SizeRunAssi_GT."Size Run" := PurchaseLine_PT."BET FN Size Run";
@@ -192,6 +192,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                 OnBeforeInsertSizeRunAssigned(SizeRunAssi_GT, PurchaseLine_PT);
                 SizeRunAssi_GT.Insert();
             end;
+        end;
 
         // BEDAV USC 16.10.15 + 05.11.15...
         if PurchaseLine_PT."BET FN Colour" <> '' then begin
@@ -223,7 +224,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                     OnBeforeInsertVendorColoursAssigned(VendorColoursAssigned_LT, PurchaseLine_PT);
                     VendorColoursAssigned_LT.Insert();
                 end;
-                if Vendor_LT."BET FN Unified Vend Colour Lt" then
+                if Vendor_LT."BET FN Unified Vend Colour Lt" then begin
                     if not VendorColour_GT.Get(Vendor_LT."No.", PurchaseLine_PT."BET FN Vendor Colour Code") then begin
                         VendorColour_GT.Init();
                         VendorColour_GT."Vendor No." := Vendor_LT."No.";
@@ -234,6 +235,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                         OnBeforeInsertVendorColour(VendorColour_GT, PurchaseLine_PT);
                         VendorColour_GT.Insert();
                     end;
+                end;
             end;
         end;
         // ...BEDAV USC 16.10.15 + 05.11.15

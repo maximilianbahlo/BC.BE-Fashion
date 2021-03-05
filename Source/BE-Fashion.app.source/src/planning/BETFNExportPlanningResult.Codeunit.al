@@ -56,8 +56,9 @@ codeunit 5138638 "BET FN Export Planning Result"
         PlanCube_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
 
         //### BEDAV LINK 110331...
-        if PlanDoc_PT."Document Type" = PlanDoc_PT."Document Type"::"Control Document" then
+        if PlanDoc_PT."Document Type" = PlanDoc_PT."Document Type"::"Control Document" then begin
             PlanCube_LT.SetRange("Line Type", PlanCube_LT."Line Type"::Plan);
+        end;
         //### ...BEDAV LINK 110331
 
         Total_L := PlanCube_LT.Count();
@@ -131,9 +132,9 @@ codeunit 5138638 "BET FN Export Planning Result"
                 FREntry_L := RREntry_P.Field(PlanLevel_LT."Export Field No.");
 
                 // ---------- Setze Indexfilter
-                if Format(FRCube_L.Value()) <> '' then
-                    FilterText_L := FilterText_L + FREntry_L.Caption() + '=FILTER(' + Format(FRCube_L.Value()) + '),'
-                else
+                if Format(FRCube_L.Value()) <> '' then begin
+                    FilterText_L := FilterText_L + FREntry_L.Caption() + '=FILTER(' + Format(FRCube_L.Value()) + '),';
+                end else
                     FilterText_L := FilterText_L + FREntry_L.Caption() + '=CONST(''''),';
             end;
         end;

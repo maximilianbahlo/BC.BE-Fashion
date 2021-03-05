@@ -65,20 +65,22 @@ codeunit 5407544 "BET FN WS Text Mgt"
             exit(false); // keine Änderung
 
         RecRef_LRR.SetTable(TempTableTranslation_LTT);
-        if BLOBTextEditMgt_LC.IsEmptyBLOBText() then
+        if BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
             // bei leerem Text kann der Datensatz gelöscht werden
-            if TextExists_L then
+            if TextExists_L then begin
                 TableTranslation_LT.Delete(true)
-            else
-                if TextExists_L then begin
-                    TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
-                    TableTranslation_LT.Modify(true);
-                end else begin
-                    FindOrCreateText(Item_PT, ColourCode_P, LanguageCode_P, Type_P, WebshopChannel_P, TableTranslation_LT);
-                    TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
-                    //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
-                    TableTranslation_LT.Modify(true);
-                end;
+            end;
+        end else begin
+            if TextExists_L then begin
+                TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
+                TableTranslation_LT.Modify(true);
+            end else begin
+                FindOrCreateText(Item_PT, ColourCode_P, LanguageCode_P, Type_P, WebshopChannel_P, TableTranslation_LT);
+                TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
+                //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
+                TableTranslation_LT.Modify(true);
+            end;
+        end;
         exit(true);
 
         /*

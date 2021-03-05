@@ -348,11 +348,12 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 Clear(RecRefRecValue_LRR);
                 RecRefRecValue_LRR.GetTable(AdmeasProdRecordingLine_LT);
                 Clear(SizeIndex_L);
-                for SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 1") to AdmeasProdRecordingLine_LT.FieldNo("Size 20") do
+                for SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 1") to AdmeasProdRecordingLine_LT.FieldNo("Size 20") do begin
                     if Format(RecRefRecValue_LRR.Field(SizeIndex_L)) = AdmeasProdDevelopment_LT."Gradin Reference Size" then begin
                         ColumnNo_L := SizeIndex_L;
                         SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 20")
                     end;
+                end;
             end;
 
             if ColumnNo_L <> 0 then begin

@@ -67,7 +67,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                 LineIndex_L := LineIndex_L + 1;
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
                        ((PreviousRecordKey_L = ConstKeyHeader_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L in [ConstKeyLine_L, ConstKeySum_L, ConstKeyHeader_L])) or
@@ -77,6 +77,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN REMADV Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
+                end;
 
                 PreviousRecordKey_L := RecordKey_L;
 
@@ -288,7 +289,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         INREMADVLine_LT.SetRange("Document No.", INREMADVHeader_PT."No.");
         if INREMADVLine_LT.Find('-') then begin
             repeat
-                if INREMADVLine_LT."REMADV Valuta Date" <> '' then
+                if INREMADVLine_LT."REMADV Valuta Date" <> '' then begin
                     if (StrLen(INREMADVLine_LT."REMADV Valuta Date") = 8) and
                        Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INREMADVLine_LT."REMADV Valuta Date"))
                     then
@@ -299,6 +300,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                         INREMADVLine_LT.Modify();
                         exit(false);
                     end;
+                end;
 
                 if not EDIParticipant_LT.Get(INREMADVLine_LT."ILN Invoice Recipient") then begin
                     INREMADVLine_LT."Has Error" := true;

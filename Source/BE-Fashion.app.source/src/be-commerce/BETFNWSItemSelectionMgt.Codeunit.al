@@ -167,7 +167,7 @@ codeunit 5407546 "BET FN WS Item Selection Mgt"
                     end;
             end;
             WebshopItemSelection_LT.Modify();
-        end else
+        end else begin
             if (WebshopItemSelection_LT.Sorting <> SortingNo_P) or
                (WebshopItemSelection_LT."Webshop Item" <> WebshopItem_P)
             then begin
@@ -175,6 +175,7 @@ codeunit 5407546 "BET FN WS Item Selection Mgt"
                 //WebshopItemSelection_LT."Webshop Item" := WebshopItem_P;
                 WebshopItemSelection_LT.Modify();
             end;
+        end;
     end;
 }
 

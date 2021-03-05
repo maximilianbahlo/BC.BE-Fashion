@@ -91,25 +91,33 @@ table 5079340 "BET FN Fashion Analy View Ent"
             AnalysisView_GT.Get("Analysis View Code");
         case AnalysisViewDimType_P of
             1:
-                if AnalysisView_GT."Dimension 1 Code" <> '' then
-                    exit('1,5,' + AnalysisView_GT."Dimension 1 Code")
-                else
-                    exit(Dimension1ValueCodeTxt);
+                begin
+                    if AnalysisView_GT."Dimension 1 Code" <> '' then
+                        exit('1,5,' + AnalysisView_GT."Dimension 1 Code")
+                    else
+                        exit(Dimension1ValueCodeTxt);
+                end;
             2:
-                if AnalysisView_GT."Dimension 2 Code" <> '' then
-                    exit('1,5,' + AnalysisView_GT."Dimension 2 Code")
-                else
-                    exit(Dimension2ValueCodeTxt);
+                begin
+                    if AnalysisView_GT."Dimension 2 Code" <> '' then
+                        exit('1,5,' + AnalysisView_GT."Dimension 2 Code")
+                    else
+                        exit(Dimension2ValueCodeTxt);
+                end;
             3:
-                if AnalysisView_GT."Dimension 3 Code" <> '' then
-                    exit('1,5,' + AnalysisView_GT."Dimension 3 Code")
-                else
-                    exit(Dimension3ValueCodeTxt);
+                begin
+                    if AnalysisView_GT."Dimension 3 Code" <> '' then
+                        exit('1,5,' + AnalysisView_GT."Dimension 3 Code")
+                    else
+                        exit(Dimension3ValueCodeTxt);
+                end;
             4:
-                if AnalysisView_GT."Dimension 4 Code" <> '' then
-                    exit('1,5,' + AnalysisView_GT."Dimension 4 Code")
-                else
-                    exit(Dimension4ValueCodeTxt);
+                begin
+                    if AnalysisView_GT."Dimension 4 Code" <> '' then
+                        exit('1,5,' + AnalysisView_GT."Dimension 4 Code")
+                    else
+                        exit(Dimension4ValueCodeTxt);
+                end;
         end;
     end;
 }

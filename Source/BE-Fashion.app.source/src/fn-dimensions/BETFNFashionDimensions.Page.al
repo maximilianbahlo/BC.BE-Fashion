@@ -149,8 +149,9 @@ page 5079387 "BET FN Fashion Dimensions"
                                     Dim10_GP.RunModal();
                                     Clear(Dim10_GP);
                                 end
-                            else
+                            else begin
                                 Error(CodeNotAllocatedErr, Rec.Code);
+                            end;
                         end;
                     end;
                 }

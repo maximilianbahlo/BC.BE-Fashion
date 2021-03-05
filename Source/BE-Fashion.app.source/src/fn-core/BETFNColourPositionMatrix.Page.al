@@ -424,7 +424,7 @@ page 5138680 "BET FN Colour Position Matrix"
         ColourText_L: Text[50];
         Code_L: Text[35];
     begin
-        if LP_Lookup then
+        if LP_Lookup then begin
             case SourcRec_PT."Line Type" of
                 SourcRec_PT."Line Type"::Colour:
                     begin
@@ -471,6 +471,7 @@ page 5138680 "BET FN Colour Position Matrix"
                         end;
                     end;
             end;
+        end;
 
         CurrPage.Update(true);
     end;

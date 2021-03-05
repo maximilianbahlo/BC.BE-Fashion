@@ -1593,62 +1593,72 @@ page 5079217 "BET FN Bundle Card"
         if Rec."BET FN FDim1" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim1, Rec."BET FN FDim1");
             DimName_G[1] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[1] := '';
+        end;
 
         if Rec."BET FN FDim2" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim2, Rec."BET FN FDim2");
             DimName_G[2] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[2] := '';
+        end;
 
         if Rec."BET FN FDim3" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim3, Rec."BET FN FDim3");
             DimName_G[3] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[3] := '';
+        end;
 
         if Rec."BET FN FDim4" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim4, Rec."BET FN FDim4");
             DimName_G[4] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[4] := '';
+        end;
 
         if Rec."BET FN FDim5" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim5, Rec."BET FN FDim5");
             DimName_G[5] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[5] := '';
+        end;
 
         if Rec."BET FN FDim6" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim6, Rec."BET FN FDim6");
             DimName_G[6] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[6] := '';
+        end;
 
         if Rec."BET FN FDim7" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim7, Rec."BET FN FDim7");
             DimName_G[7] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[7] := '';
+        end;
 
         if Rec."BET FN FDim8" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim8, Rec."BET FN FDim8");
             DimName_G[8] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[8] := '';
+        end;
 
         if Rec."BET FN FDim9" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim9, Rec."BET FN FDim9");
             DimName_G[9] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[9] := '';
+        end;
 
         if Rec."BET FN FDim10" <> '' then begin
             DimValue_LT.Get(FashionSetup.FDim10, Rec."BET FN FDim10");
             DimName_G[10] := DimValue_LT.Name;
-        end else
+        end else begin
             DimName_G[10] := '';
+        end;
         // ...Dim Werte holen
     end;
 
@@ -1694,7 +1704,7 @@ page 5079217 "BET FN Bundle Card"
         end;
         FashionPlanTab_GT.SetRange("Item No.");
 
-        if not Found then
+        if not Found then begin
             if VendorNo <> '' then begin
                 VendTab.Get(VendorNo);
                 FashionPlanTab_GT.SetRange("Plan Type", FashionPlanTab_GT."Plan Type"::Vendor);
@@ -1706,6 +1716,7 @@ page 5079217 "BET FN Bundle Card"
                     until FashionPlanTab_GT.Next() = 0;
                 end;
             end;
+        end;
 
         FashionPlanTab_GT.SetRange("Vendor No.");
 

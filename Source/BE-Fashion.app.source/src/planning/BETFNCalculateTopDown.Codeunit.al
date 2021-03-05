@@ -66,9 +66,10 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### Überschreiben der bereits eingegebenen Planzahlen auf unteren Ebenen zu vermeiden:
         //### 070731
         if PlanDoc_LT.Get(PlanView_RT.GetFilter("Planning Document No.")) and
-          (PlanDoc_LT."Distribution Type" <> PlanDoc_LT."Distribution Type"::Planwerte) then
+          (PlanDoc_LT."Distribution Type" <> PlanDoc_LT."Distribution Type"::Planwerte) then begin
             if not Confirm(DistributeQst, false, PlanDoc_LT."Distribution Type") then
                 exit;
+        end;
 
         //### BEDAV LINK 120502...
         NoOfLines_G := 0;
@@ -131,11 +132,12 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         //### BEDAV ASH 160108... Umsatzanteile aller Viewzeilen  neu berechnen
         PlanView_RT.SetRange(Changed);
-        if PlanView_RT.FindSet(true, false) then
+        if PlanView_RT.FindSet(true, false) then begin
             repeat
                 CalcPlanValues_LC.CalcTotalPlanSalesAmount(PlanView_RT, true);
                 PlanView_RT.Modify();
             until PlanView_RT.Next() = 0;
+        end;
         //### ...BEDAV ASH 160108
     end;
 
@@ -237,10 +239,12 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         i_L := 1;
         //### Summen berechnen
-        if PlanCube_LT.FindFirst() then
+        if PlanCube_LT.FindFirst() then begin
             case PlanDoc_PT."Distribution Type" of
                 PlanDoc_PT."Distribution Type"::Vergleichswerte:
-                    CalcTotalsPreviousYear(PlanCube_LT, PlanDoc_PT, PlanView_PT, SumArray_L);
+                    begin
+                        CalcTotalsPreviousYear(PlanCube_LT, PlanDoc_PT, PlanView_PT, SumArray_L);
+                    end;
 
                 //### BEDAV LINK 120502_2...
                 PlanDoc_PT."Distribution Type"::Planwerte:
@@ -252,8 +256,8 @@ codeunit 5138639 "BET FN Calculate Top Down"
                         end;
                     end;
             //### ...BEDAV LINK 120502_2
-            end
-        else
+            end;
+        end else
             Error(PlanCubeNotFoundErr);
 
         //### jetzt Daten runterrechnen (Summen verteilen)
@@ -269,15 +273,19 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 Window_G.Update(2, count_L * 100);
                 case PlanDoc_PT."Distribution Type" of
                     PlanDoc_PT."Distribution Type"::Vergleichswerte:
-                        DistributePreviousYear(PlanCube_LT, RefCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
+                        begin
+                            DistributePreviousYear(PlanCube_LT, RefCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
+                        end;
 
                     //### BEDAV LINK 120502_2...
                     PlanDoc_PT."Distribution Type"::Planwerte:
-                        if PlanSetup_LT."Show Fixed Column" then
-                            DistributePlanFixed(PlanCube_LT, PlanView_PT, lines_L, datetime_P,
-                                                PlanDoc_PT."No. of Date-Records", SumArrayDelta_L, SumArrayDistr_L)
-                        else
-                            DistributePlan(PlanCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
+                        begin
+                            if PlanSetup_LT."Show Fixed Column" then
+                                DistributePlanFixed(PlanCube_LT, PlanView_PT, lines_L, datetime_P,
+                                                    PlanDoc_PT."No. of Date-Records", SumArrayDelta_L, SumArrayDistr_L)
+                            else
+                                DistributePlan(PlanCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
+                        end;
                 //### ...BEDAV LINK 120502_2
                 end;
 
@@ -1129,8 +1137,9 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### der Rest, der bleibt, kann verteilt werden
 
         //### DeltaArray beinhaltet die Verteilbasis der nicht fixierten Zeilen (WIE wird verteilt):
-        for i_L := 1 to ArrayLen(SumArray_P) do
+        for i_L := 1 to ArrayLen(SumArray_P) do begin
             SumArrayDelta_R[i_L] := SumArray_P[i_L] - SumArrayFixed_P[i_L];
+        end;
 
         //### DistrArray beinhaltet die Differenz aus zuverteilendem Wert und fixiertem Wert (WAS wird verteilt):
         //### VK Anfangsbestand:
@@ -1235,23 +1244,23 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanViewSum_LT.Init();
         PlanViewSum_LT := PlanView_PT;
 
-        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then
+        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then begin
             if PlanView_PT.Date <> 0D then begin
 
-                if PlanCube_RT.Date = 0D then               //### "Plan N VK Anfangsbestand"
+                if PlanCube_RT.Date = 0D then begin              //### "Plan N VK Anfangsbestand"
                     if Sum_Array_P[1] = 0 then
                         PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P
                     else
                         PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / Sum_Array_P[1]
                                                                 * PlanViewSum_LT."Plan Sales Init. Inv."
-                else
-                    if PlanCube_RT."First Month" then
+                end else
+                    if PlanCube_RT."First Month" then begin
                         if Sum_Array_P[1] = 0 then
                             PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P // * NoOfDateRecords_P
                         else
                             PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / Sum_Array_P[1]
                                                                    * PlanViewSum_LT."Plan Sales Init. Inv."
-                    else
+                    end else
                         PlanCube_RT."Plan Sales Init. Inv." := 0;
 
                 if PlanCube_RT.Date = 0D then begin               //### "Plan N Menge Anfangsbestand"
@@ -1346,6 +1355,8 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     else
                         PlanCube_RT."Plan Cost Init. Inv." := 0;
             end;
+
+        end;
 
         if Sum_Array_P[4] = 0 then                       //### "Plan VK Umsatz" :
             PlanCube_RT."Plan Sales Amount" := PlanViewSum_LT."Plan Sales Amount" / lines_P
@@ -1503,7 +1514,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanViewSum_LT.Init();
         PlanViewSum_LT := PlanView_PT;
 
-        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then
+        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then begin
             if PlanView_PT.Date <> 0D then begin
 
                 if PlanCube_RT.Date = 0D then begin               //### "Plan N VK Anfangsbestand"
@@ -1556,48 +1567,49 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
 
             end else begin
-                if PlanCube_RT.Date = 0D then               //### "Plan N VK Anfangsbestand"
+                if PlanCube_RT.Date = 0D then begin              //### "Plan N VK Anfangsbestand"
                     if SumArrayDelta_P[1] = 0 then
                         PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P
                     else
-                        PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1]
-                else
-                    if PlanCube_RT."First Month" then
+                        PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1];
+                end else
+                    if PlanCube_RT."First Month" then begin
                         if SumArrayDelta_P[1] = 0 then
                             PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P * NoOfDateRecords_P
                         else
-                            PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1]
-                    else
+                            PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1];
+                    end else
                         PlanCube_RT."Plan Sales Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then               //### "Plan N Menge Anfangsbestand"
+                if PlanCube_RT.Date = 0D then begin              //### "Plan N Menge Anfangsbestand"
                     if SumArrayDelta_P[2] = 0 then
                         PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P
                     else
-                        PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2]
-                else
-                    if PlanCube_RT."First Month" then
+                        PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2];
+                end else
+                    if PlanCube_RT."First Month" then begin
                         if SumArrayDelta_P[2] = 0 then
                             PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P * NoOfDateRecords_P
                         else
-                            PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2]
-                    else
+                            PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2];
+                    end else
                         PlanCube_RT."Plan Qty. Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then               //### "Plan N EK Anfangsbestand"
+                if PlanCube_RT.Date = 0D then begin              //### "Plan N EK Anfangsbestand"
                     if SumArrayDelta_P[3] = 0 then
                         PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P
                     else
                         PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3]
-                else
-                    if PlanCube_RT."First Month" then
+                end else
+                    if PlanCube_RT."First Month" then begin
                         if SumArrayDelta_P[3] = 0 then
                             PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P * NoOfDateRecords_P
                         else
-                            PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3]
-                    else
+                            PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3];
+                    end else
                         PlanCube_RT."Plan Cost Init. Inv." := 0;
             end;
+        end;
 
 
         //### Umsatz VK:

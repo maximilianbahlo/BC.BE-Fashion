@@ -586,8 +586,8 @@ table 5079391 "BET FN Calculation Regulation"
         ItemTab_LT: Record Item;
     begin
         MinutesToWork := 0;
-        if ItemTab_LT.Get(ItemNo_P) then
-            if ItemTab_LT."Routing No." <> '' then
+        if ItemTab_LT.Get(ItemNo_P) then begin
+            if ItemTab_LT."Routing No." <> '' then begin
                 if RoutingHead_LT.Get(ItemTab_LT."Routing No.") then begin
                     RoutingLine_LT.SetRange(RoutingLine_LT."Routing No.", RoutingHead_LT."No.");
                     if RoutingLine_LT.Find('-') then
@@ -595,6 +595,8 @@ table 5079391 "BET FN Calculation Regulation"
                             MinutesToWork := MinutesToWork + RoutingLine_LT."Run Time";
                         until RoutingLine_LT.Next() = 0;
                 end;
+            end;
+        end;
     end;
 
     [Scope('OnPrem')]

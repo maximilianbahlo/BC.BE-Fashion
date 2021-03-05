@@ -709,11 +709,13 @@ report 5407616 "BET FN Chief Executive Info"
                                 VendorOrderCostAmount_G := VendorOrderCostAmount_G + "Cost Amount New" + "Cost Amount Old";
                             end;
 
-                    // "Line Type"::Profitability:
-                    //ItemCatProfitLUG_G := //später
-                    //ItemProfitLUG_G := //später
-                    //ItemCatProfitSuccessFigure_G := //später
-                    //ItemProfitSuccessFigure_G := //später
+                        "Line Type"::Profitability:
+                            begin
+                                //ItemCatProfitLUG_G := //später
+                                //ItemProfitLUG_G := //später
+                                //ItemCatProfitSuccessFigure_G := //später
+                                //ItemProfitSuccessFigure_G := //später
+                            end;
                     end;
 
                     //Verkaufsrate

@@ -26,9 +26,13 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
 
         case PlanSetup_LT."Next Update Fash. Stat. Entr." of
             PlanSetup_LT."Next Update Fash. Stat. Entr."::None:
-                exit;
+                begin
+                    exit;
+                end;
             PlanSetup_LT."Next Update Fash. Stat. Entr."::Partially:
-                UpdateTableTemp();
+                begin
+                    UpdateTableTemp();
+                end;
             PlanSetup_LT."Next Update Fash. Stat. Entr."::Complete:
                 begin
                     if Confirm_G then

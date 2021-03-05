@@ -54,10 +54,11 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
         end;
         // ...BEDAV FD 15.03.16
 
-        if WhseReceiptHeader_PT."BET FN Currency Code" <> '' then
-            WhseRqst_LT.SetRange("BET FN Currency Code", WhseReceiptHeader_PT."BET FN Currency Code")
-        else
+        if WhseReceiptHeader_PT."BET FN Currency Code" <> '' then begin
+            WhseRqst_LT.SetRange("BET FN Currency Code", WhseReceiptHeader_PT."BET FN Currency Code");
+        end else begin
             WhseRqst_LT.SetFilter("BET FN Currency Code", '=%1', '');
+        end;
 
         WhseRqst_LT.FilterGroup(0);
 

@@ -59,11 +59,11 @@ page 5232544 "BET FN Colour Entry Buffer"
                             VendorColour_LT.Reset();
                             VendorColour_LT.SetRange("Vendor No.", Vendor_LT."No.");
                             //...beterna MTH 15.02.17
-                            if Page.RunModal(0, VendorColour_LT) = Action::LookupOK then
-                                Rec.Validate("Colour Code", VendorColour_LT."Vendor Colour Code")
-                            else
+                            if Page.RunModal(0, VendorColour_LT) = Action::LookupOK then begin
+                                Rec.Validate("Colour Code", VendorColour_LT."Vendor Colour Code");
+                            end else
                                 exit;
-                        end else
+                        end else begin
                             if Page.RunModal(Page::"BET FN Colours", Colour_LT) = Action::LookupOK then begin
                                 Rec.Validate("Colour Code", Colour_LT.Code);
                                 RecRef_LTR.GetTable(Rec);
@@ -71,6 +71,7 @@ page 5232544 "BET FN Colour Entry Buffer"
                                 RecRef_LTR.SetTable(Rec);
                             end else
                                 exit;
+                        end;
 
                         //BEDAV CLI 09.03.16 ...
                         if not ColoursAssigned_LT.Get(Rec."Item No.", Rec."Colour Code") then begin
@@ -89,7 +90,7 @@ page 5232544 "BET FN Colour Entry Buffer"
                         end;
                         //... BEDAV CLI 09.03.16
 
-                        if Vendor_LT."BET FN Use Vendor Colours" then
+                        if Vendor_LT."BET FN Use Vendor Colours" then begin
                             if not VendorColoursAssigned_LT.Get(Rec."Item No.", Rec."Colour Code", Item_LT."Vendor No.", Rec."Vendor Colour Code") then begin
                                 VendorColoursAssigned_LT.Init();
                                 VendorColoursAssigned_LT."Item No." := Rec."Item No.";
@@ -101,6 +102,7 @@ page 5232544 "BET FN Colour Entry Buffer"
                                 VendorColoursAssigned_LT."Statistic Colour Code" := Rec."Statistic Colour Code";
                                 VendorColoursAssigned_LT.Insert();
                             end;
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -171,12 +173,13 @@ page 5232544 "BET FN Colour Entry Buffer"
         Rec.DeleteAll();
 
         ColourEntryBuffer_PT.Reset();
-        if ColourEntryBuffer_PT.Find('-') then
+        if ColourEntryBuffer_PT.Find('-') then begin
             repeat
                 Rec.Init();
                 Rec.TransferFields(ColourEntryBuffer_PT);
                 Rec.Insert();
             until ColourEntryBuffer_PT.Next() = 0;
+        end;
 
         CurrPage.Update(false);
     end;
@@ -188,12 +191,13 @@ page 5232544 "BET FN Colour Entry Buffer"
         ColourEntryBuffer_PT.DeleteAll();
 
         Rec.Reset();
-        if Rec.Find('-') then
+        if Rec.Find('-') then begin
             repeat
                 ColourEntryBuffer_PT.Init();
                 ColourEntryBuffer_PT.TransferFields(Rec);
                 ColourEntryBuffer_PT.Insert();
             until Rec.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]

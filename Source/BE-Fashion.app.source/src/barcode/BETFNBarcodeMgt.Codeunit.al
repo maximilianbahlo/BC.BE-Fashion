@@ -190,13 +190,15 @@ codeunit 5407858 "BET FN Barcode Mgt"
 
             if I_L <= 6 then begin
                 ParityValue_L := Parity_L[FirstDigit_L + 1];
-                if ParityValue_L[I_L] = '1' then
+                if ParityValue_L[I_L] = '1' then begin
                     BarcodeBinary_G.AddText(Encoding_L[CodeNumber_L + 1] [1])
-                else
-                    if ParityValue_L[I_L] = '0' then
+                end else
+                    if ParityValue_L[I_L] = '0' then begin
                         BarcodeBinary_G.AddText(Encoding_L[CodeNumber_L + 1] [2]);
-            end else
+                    end;
+            end else begin
                 BarcodeBinary_G.AddText(Encoding_L[CodeNumber_L + 1] [3]);
+            end;
         end;
 
         // right guard
@@ -249,13 +251,21 @@ codeunit 5407858 "BET FN Barcode Mgt"
     begin
         case StrLen(Code_P) of
             7:
-                Code_P := '000000' + Code_P + Format(StrCheckSum(Code_P, '3131313', 10));
+                begin
+                    Code_P := '000000' + Code_P + Format(StrCheckSum(Code_P, '3131313', 10));
+                end;
             8:
-                Code_P := '000000' + Code_P;
+                begin
+                    Code_P := '000000' + Code_P;
+                end;
             12:
-                Code_P := '0' + Code_P + Format(StrCheckSum(Code_P, '131313131313', 10));
+                begin
+                    Code_P := '0' + Code_P + Format(StrCheckSum(Code_P, '131313131313', 10));
+                end;
             13:
-                Code_P := '0' + Code_P;
+                begin
+                    Code_P := '0' + Code_P;
+                end;
         end;
 
         if StrLen(Code_P) <> 14 then
@@ -387,7 +397,7 @@ codeunit 5407858 "BET FN Barcode Mgt"
                     BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                     Charset_L := 'C';
                 end;
-            end else
+            end else begin
                 // case insensitive uses Charset A
                 if UpperCase(Code_P) = Code_P then begin
                     if (Charset_L <> 'A') then begin
@@ -405,7 +415,7 @@ codeunit 5407858 "BET FN Barcode Mgt"
                         BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                         Charset_L := 'A';
                     end;
-                end else
+                end else begin
                     // case sensitive uses Charset B
                     if (Charset_L <> 'B') then begin
                         if (I_L = 1) then begin
@@ -422,6 +432,8 @@ codeunit 5407858 "BET FN Barcode Mgt"
                         BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                         Charset_L := 'B';
                     end;
+                end;
+            end;
 
             TempBarcodeHelper_LTT.Reset();
 
@@ -545,16 +557,18 @@ codeunit 5407858 "BET FN Barcode Mgt"
         Clear(Pos_L);
         for I_L := 1 to StrLen(Code_P) do begin
             Evaluate(Pos_L, Format(Code_P[I_L]));
-            if I_L mod 2 = 0 then
+            if I_L mod 2 = 0 then begin
                 ChecksumEven_L += Pos_L
-            else
+            end else begin
                 ChecksumOdd_L += Pos_L;
+            end;
             BarcodeBinary_G.AddText(Encoding_L[Pos_L + 1]);
         end;
 
         // checksum
-        if StrLen(Code_P) mod 2 <> 0 then
+        if StrLen(Code_P) mod 2 <> 0 then begin
             BarcodeBinary_G.AddText(Encoding_L[(((3 * ChecksumOdd_L) + ChecksumEven_L) mod 10) + 1]);
+        end;
 
         // end guard
         BarcodeBinary_G.AddText('111010111');
@@ -614,7 +628,7 @@ codeunit 5407858 "BET FN Barcode Mgt"
         // left guard
         BarcodeBinary_G.AddText('1010');
 
-        for I_L := 1 to StrLen(Code_P) do
+        for I_L := 1 to StrLen(Code_P) do begin
             if I_L mod 2 = 0 then begin
                 Evaluate(Small_L, Format(Code_P[I_L]));
                 ChecksumEven_L += Small_L;
@@ -638,6 +652,7 @@ codeunit 5407858 "BET FN Barcode Mgt"
                 ChecksumOdd_L += Big_L;
                 Big_L += 1;
             end;
+        end;
 
         // checksum
         if StrLen(Code_P) mod 2 <> 0 then begin
@@ -710,11 +725,12 @@ codeunit 5407858 "BET FN Barcode Mgt"
         if IncludeLabel_P then
             Error(LabelIsCurrentlyNotSupportedErr);
 
-        for I_L := 16 downto 1 do
+        for I_L := 16 downto 1 do begin
             if Power(2, I_L) < (Code_L / 2) then begin
                 StartIndex_L := I_L;
                 break;
             end;
+        end;
 
         Sum_L := Power(2, StartIndex_L + 1) - 2;
 
@@ -767,9 +783,10 @@ codeunit 5407858 "BET FN Barcode Mgt"
         Char_L := 'M';
         OutStream_P.Write(Char_L, 1);
 
-        if IncludeLabel_P then
+        if IncludeLabel_P then begin
             // EAN-8/-13 Label
             Height_L := Height_L + (Height_L / 4);
+        end;
 
         // bitmap file size
         if Width_L mod 32 > 0 then
@@ -877,7 +894,7 @@ codeunit 5407858 "BET FN Barcode Mgt"
         // get data of the first row
         GetBarcodeData(Int_L, Cols_P, Size_P);
 
-        for Rows_L := 1 to Height_L do
+        for Rows_L := 1 to Height_L do begin
             for I_L := 1 to ArrayLen(Int_L) do begin
                 if Int_L[I_L] = -1 then
                     break;
@@ -885,6 +902,7 @@ codeunit 5407858 "BET FN Barcode Mgt"
                 Byte_L := Int_L[I_L];
                 OutStream_P.Write(Byte_L, 1);
             end;
+        end;
     end;
 
     local procedure GetBarcodeData(var Int_P: array[500] of Integer; Cols_P: Integer; Size_P: Integer)
@@ -971,7 +989,7 @@ codeunit 5407858 "BET FN Barcode Mgt"
         Width_L := Cols_P * Size_P;
         Height_L := Rows_P * Size_P;
 
-        for Rows_L := Rows_P downto 1 do
+        for Rows_L := Rows_P downto 1 do begin
             for J_L := 1 to Size_P do begin
                 for Cols_L := 1 to Cols_P do begin
                     BigText_P.GetSubText(BitText_L, ((Cols_P * Rows_L) - (Cols_P - Cols_L)), 1);
@@ -988,8 +1006,9 @@ codeunit 5407858 "BET FN Barcode Mgt"
                 // padding for single byte
                 if ByteText_L <> '' then begin
                     Counter_L += 1;
-                    for I_L := StrLen(ByteText_L) to 7 do
+                    for I_L := StrLen(ByteText_L) to 7 do begin
                         ByteText_L += '0';
+                    end;
                     Int_P[Counter_L] := BinaryToInteger(ByteText_L);
                     ByteText_L := '';
                 end;
@@ -1004,6 +1023,7 @@ codeunit 5407858 "BET FN Barcode Mgt"
                     end;
                 end;
             end;
+        end;
 
         for I_L := Counter_L + 1 to ArrayLen(Int_P) do
             Int_P[I_L] := -1;

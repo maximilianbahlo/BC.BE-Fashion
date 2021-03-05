@@ -484,11 +484,12 @@ codeunit 5407705 "BET FN Consignment Mgt"
         // Prüfung, ob es sich um einen Konsignationswarelieferanten handelt
         // beterna CLI 17.10.2018...
         // Vendor_LT.Get(VendorNo_P);
-        if not Vendor_LT.Get(VendorNo_P) then
+        if not Vendor_LT.Get(VendorNo_P) then begin
             if ThrowError_P then
                 Error(NotAvailableErr, Vendor_LT.TableCaption(), VendorNo_P, Vendor_LT.FieldCaption("No."), VendorNo_P)
             else
                 exit(false);
+        end;
         // ...beterna CLI 17.10.2018
         if not (Vendor_LT."BET FN Retail Consignment Type" in [Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"]) then begin
             if ThrowError_P then begin
@@ -609,7 +610,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         RetailConignPurchlineCheck_LQ.SetRange(Document_No_Filter, PurchaseHeader_PT."No.");
         RetailConignPurchlineCheck_LQ.SetFilter(Retail_Consigment_Type_Filter, '%1|%2', 1, 2);
         RetailConignPurchlineCheck_LQ.Open();
-        while RetailConignPurchlineCheck_LQ.Read() do
+        while RetailConignPurchlineCheck_LQ.Read() do begin
             if (RetailConignPurchlineCheck_LQ.T39_Gen_Prod_Posting_Group <> RetailConignPurchlineCheck_LQ.T27_Gen_Prod_Posting_Group) or
              (RetailConignPurchlineCheck_LQ.T39_Gen_Prod_Posting_Group <> RetailConignPurchlineCheck_LQ.Retail_Con_Def_Gen_P_P_G) or
              (RetailConignPurchlineCheck_LQ.T39_Inventory_Posting_Group <> RetailConignPurchlineCheck_LQ.T27_Inventory_Posting_Group) or
@@ -619,6 +620,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     Error(PostingGroupsAreNotTheSameErr, RetailConignPurchlineCheck_LQ.Vendor_Item_No)
                 else
                     exit(true);
+        end;
         RetailConignPurchlineCheck_LQ.Close();
 
         exit(false);
@@ -678,34 +680,39 @@ codeunit 5407705 "BET FN Consignment Mgt"
         case true of
             // Prüfung für Konsignation MIT Bestand...
             ValueEntry."BET FN Retail Consignment Type" = ValueEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)":
-                case true of
-                    // Posten vom Typ Zugang darf es nicht geben, diese müssen über eine EK-Lieferung gebucht werden...
-                    ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
-                        Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."BET FN Vendor Item No", Format(ValueEntry."BET FN Retail Consignment Type"));
+                begin
+                    case true of
+                        // Posten vom Typ Zugang darf es nicht geben, diese müssen über eine EK-Lieferung gebucht werden...
+                        ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
+                            Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."BET FN Vendor Item No", Format(ValueEntry."BET FN Retail Consignment Type"));
 
-                // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
-                // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
+                    // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
+                    // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
 
-                // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail [consignment] Artikel gibt...
+                    // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail [consignment] Artikel gibt...
+                    end;
                 end;
+
             // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
             // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
 
             // Prüfung für Konsignation OHNE Bestand...
             ValueEntry."BET FN Retail Consignment Type" = ValueEntry."BET FN Retail Consignment Type"::"Consignment (No Inventory)":
-                case true of
-                    // Es darf KEINE Umlagerungen geben, da es nicht positiven Bestand geben kann, da dieser IMMER ins MINUS verkauft wird...
-                    ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
-                        Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."BET FN Vendor Item No", Format(ValueEntry."BET FN Retail Consignment Type"));
+                begin
+                    case true of
+                        // Es darf KEINE Umlagerungen geben, da es nicht positiven Bestand geben kann, da dieser IMMER ins MINUS verkauft wird...
+                        ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
+                            Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."BET FN Vendor Item No", Format(ValueEntry."BET FN Retail Consignment Type"));
 
-                // Posten vom Typ Zugang darf es geben, da Abverkäufe und ggf. Abgänge per SLSRPT gemeldet werden und die EK-Rechnung immer inkl. Lieferung gebucht wird...
+                    // Posten vom Typ Zugang darf es geben, da Abverkäufe und ggf. Abgänge per SLSRPT gemeldet werden und die EK-Rechnung immer inkl. Lieferung gebucht wird...
 
-                // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
-                // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
-                // Posten vom Typ Zugang darf es geben, da Abverkäufe und ggf. Abgänge per SLSRPT gemeldet werden und die EK-Rechnung immer inkl. Lieferung gebucht wird...
-                // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail [consignment] Artikel gibt...
-                // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
-                // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
+                    // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
+                    // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
+                    // Posten vom Typ Zugang darf es geben, da Abverkäufe und ggf. Abgänge per SLSRPT gemeldet werden und die EK-Rechnung immer inkl. Lieferung gebucht wird...
+                    // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail [consignment] Artikel gibt...
+                    // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
+                    // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
+                    end;
                 end;
         end;
     end;
@@ -754,13 +761,14 @@ codeunit 5407705 "BET FN Consignment Mgt"
         EDIExportEntry_LT.SetRange("OUT Document Exported", true);
         EDIExportEntry_LT.SetRange(Invoiced, false);
 
-        if CheckProcessPOSReturnSale(PurchaseHeader_PT."Buy-from Vendor No.", true) = 2 then // Es sollen die Kundenrückgaben in einer EK-Gutschrift verarbeitet werden
+        if CheckProcessPOSReturnSale(PurchaseHeader_PT."Buy-from Vendor No.", true) = 2 then begin// Es sollen die Kundenrückgaben in einer EK-Gutschrift verarbeitet werden
             case PurchaseHeader_PT."Document Type" of
                 PurchaseHeader_PT."Document Type"::Invoice:
                     EDIExportEntry_LT.SetFilter(Quantity, '<%1', 0);   // Verkäufe
                 PurchaseHeader_PT."Document Type"::"Credit Memo":
                     EDIExportEntry_LT.SetFilter(Quantity, '>%1', 0);   // Kundenrückgaben am POS
             end;
+        end;
 
         if EDIExportEntry_LT.FindSet() then begin
             Clear(DialogMgt_LC);
@@ -858,8 +866,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 // !! PurchaseHeader_PT.SetRange("Document Type",PurchaseHeader_PT."Document Type"::Invoice);
                 // !! PurchaseHeader_PT.FindFirst();
 
-                if TempEDIExportEntry_LTT."Retail Consigment Type" = TempEDIExportEntry_LTT."Retail Consigment Type"::"Consignment (Inventory)" then
-
+                if TempEDIExportEntry_LTT."Retail Consigment Type" = TempEDIExportEntry_LTT."Retail Consigment Type"::"Consignment (Inventory)" then begin
                     // Bestandsgeführter Konsignationswarelieferant
                     case PurchaseHeader_PT."Document Type" of
                         PurchaseHeader_PT."Document Type"::Invoice:
@@ -879,12 +886,12 @@ codeunit 5407705 "BET FN Consignment Mgt"
                                                              TempReturnShipmentLine_LTT,
                                                              ShowRequest_P,
                                                              CreateRcptReturnShptLines_P);
-                    end
-
-                else
+                    end;
+                end else begin
                     // Nicht Bestandsgeführter Konsignationswarelieferant
                     // Erstelle EK-Rechnungszeile:
                     CreatePurchInvLine(PurchaseHeader_PT, TempPurchRcptLine_LTT, -TempEDIExportEntry_LTT.Quantity, TempEDIExportEntry_LTT."Exp. Direct Unit Cost", NextLineNo_L, TempEDIExportEntry_LTT, false, false);
+                end;
 
             until TempEDIExportEntry_LTT.Next() = 0;
             DialogMgt_LC.CloseDialog();
@@ -901,7 +908,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         TempEDIExportEntry_LTT.Reset();
         TempEDIExportEntry_LTT.DeleteAll();
 
-        if EDIExportEntry_PT.FindSet() then
+        if EDIExportEntry_PT.FindSet() then begin
             repeat
 
                 EDIExportEntry2_PT.Reset();
@@ -919,6 +926,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 end;
 
             until EDIExportEntry_PT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -962,8 +970,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         GetPurRcptOUTSLSRPTEntry_LQ.SetRange(CurrencyCode_Filter, PurchaseHeader_PT."Currency Code");
         GetPurRcptOUTSLSRPTEntry_LQ.Open();
 
-        while (GetPurRcptOUTSLSRPTEntry_LQ.Read()) do
-
+        while (GetPurRcptOUTSLSRPTEntry_LQ.Read()) do begin
             if QuantityBuffer_L <> 0 then begin
                 if not PurchRcptLine_PT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo) then begin
                     PurchRcptLine_LT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo);
@@ -994,6 +1001,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     QuantityBuffer_L := 0;
                 end;
             end;
+        end;
 
         if QuantityBuffer_L > 0 then begin
 
@@ -1002,9 +1010,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
             if ShowRequest_P and
                not CreateRcptReturnShptLines_P
-            then
+            then begin
                 if Confirm(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
                     CreateRcptReturnShptLines_P := true;
+            end;
 
             if not CreateRcptReturnShptLines_P then
                 Error(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No.");
@@ -1107,8 +1116,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         GetRetShptOUTSLSRPTEntry_LQ.SetRange(CurrencyCode_Filter, PurchaseHeader_PT."Currency Code");
         GetRetShptOUTSLSRPTEntry_LQ.Open();
 
-        while (GetRetShptOUTSLSRPTEntry_LQ.Read()) do
-
+        while (GetRetShptOUTSLSRPTEntry_LQ.Read()) do begin
             if QuantityBuffer_L <> 0 then begin
 
                 if not ReturnShipmentLine_PT.Get(GetRetShptOUTSLSRPTEntry_LQ.DocumentNo, GetRetShptOUTSLSRPTEntry_LQ.LineNo) then begin
@@ -1130,6 +1138,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
                 end;
             end;
+        end;
+
 
         if QuantityBuffer_L > 0 then begin
 
@@ -1138,9 +1148,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
             if ShowRequest_P and
                not CreateRcptReturnShptLines_P
-            then
+            then begin
                 if Confirm(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
                     CreateRcptReturnShptLines_P := true;
+            end;
 
             if not CreateRcptReturnShptLines_P then
                 Error(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No.");
@@ -1218,7 +1229,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         EDIExportEntry_PT.SetFilter("Posting Date", PostingDateFilter_P);
         EDIExportEntry_PT.SetFilter("Location Code", LocationCodeFilter_P);
         EDIExportEntry_PT.SetFilter("Vendor No.", VendorNoFilter_P);
-        if EDIExportEntry_PT.FindSet(true, false) then
+        if EDIExportEntry_PT.FindSet(true, false) then begin
             // Pro Kreditorennr., Buchungsdatum und Lagerort wird eine EK-Reklamation erstellt und alle Posten werden zur EK-Reklamation hinzugefügt ...
             // Anschließend wird die EK-Reklamation gebucht ...
 
@@ -1230,14 +1241,16 @@ codeunit 5407705 "BET FN Consignment Mgt"
                                   TempPurchOrdHeader_LTT."Document Type"::Order, Database::"BET FN EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
 
                 // 2. Prüfen, ob EK-Reklamation zu erstellen ist ...
-                if CheckProcessPOSReturnSale(EDIExportEntry_PT."Vendor No.", true) = Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order" then
+                if CheckProcessPOSReturnSale(EDIExportEntry_PT."Vendor No.", true) = Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order" then begin
                     CreatePurchHeader(TempPurchOrdHeader_LTT, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Location Code", EDIExportEntry_PT."Posting Date",
                                       TempPurchOrdHeader_LTT."Document Type"::"Return Order", Database::"BET FN EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
+                end;
 
                 // 3. Erstellt EK-Belegzeilen
                 CreatePurchLine(TempPurchOrdHeader_LTT, LineNo_L, EDIExportEntry_PT, EDISetup_LT."Def. Return Reason Code");
 
             until EDIExportEntry_PT.Next() = 0;
+        end;
 
         // 4. Buchen der EK-Bestellungen ...
         PostPurchHeader(TempPurchOrdHeader_LTT);
@@ -1401,7 +1414,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     begin
         // Buchen der EK-Köpfe auf zu liefern ( Ship := True (EK-Bestellung) oder Receive := True (EK-Reklamation) )
         PurchaseHeader_PT.Reset();
-        if PurchaseHeader_PT.FindSet() then
+        if PurchaseHeader_PT.FindSet() then begin
             repeat
                 PurchaseHeader_LT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."No.");
                 PurchaseHeader_LT.SetRecFilter();
@@ -1423,6 +1436,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 PurchPost_LC.Run(PurchaseHeader_LT);
 
             until PurchaseHeader_PT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1434,12 +1448,13 @@ codeunit 5407705 "BET FN Consignment Mgt"
         // EDI Export Posten als verarbeitet markieren bei Buchung der EK-Lieferung
         if (PurchRcptLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry") then begin
             EDIExportEntry_LT.LockTable();
-            if EDIExportEntry_LT.Get(PurchRcptLine_PT."BET FN Source Entry No") then
+            if EDIExportEntry_LT.Get(PurchRcptLine_PT."BET FN Source Entry No") then begin
                 if EDIExportEntry_LT."Create Purch. Diff. Order" then begin
                     EDIExportEntry_LT."Create Purch. Diff. Order" := false;
                     EDIExportEntry_LT."Purch. Diff. Order Created" := true;
                     EDIExportEntry_LT.Modify();
                 end;
+            end;
         end;
     end;
 }

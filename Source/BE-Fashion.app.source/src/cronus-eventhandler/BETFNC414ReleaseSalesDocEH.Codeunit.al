@@ -82,8 +82,9 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // [intercompany] Verkaufsauftrag per IC senden bei Freigabe.
-        if not PreviewMode then
+        if not PreviewMode then begin
             ICPostingMgt_LC.SendICSalesOrderOnRelease(SalesHeader);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeManualReOpenSalesDoc', '', false, false)]

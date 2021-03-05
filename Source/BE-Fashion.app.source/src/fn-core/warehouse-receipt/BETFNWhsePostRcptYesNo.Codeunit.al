@@ -31,7 +31,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
     begin
         IsPosted_P := true;
 
-        if WhseReceiptLine_PT.Find() then
+        if WhseReceiptLine_PT.Find() then begin
             if not IsAutomaticPosting_G then begin
 
                 // [intercompany]
@@ -55,6 +55,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
                 Ship_L := Selection_L in [1, 2];
                 CreateInvoice_L := Selection_L in [2];
             end;
+        end;
 
         // [intercompany]
         WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);

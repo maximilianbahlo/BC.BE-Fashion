@@ -240,7 +240,9 @@ page 5138729 "BET FN Collection Ln Item Subp"
                     "No.Attention" := true;
                 end;
             Rec."BET FN Model Status"::Production:
-                "No.Emphasize" := true;
+                begin
+                    "No.Emphasize" := true;
+                end;
         end;
     end;
 }

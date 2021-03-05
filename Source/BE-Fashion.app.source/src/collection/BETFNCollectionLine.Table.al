@@ -586,65 +586,67 @@ table 5138709 "BET FN Collection Line"
 
         CollHead_LT.Get(CollLine_PT."Collection No.");
         CollHead_LT.TestField(Season);
-        if i > 0 then
-            for k := 1 to i do
+        if i > 0 then begin
+            for k := 1 to i do begin
                 // Create Item
                 Item_LT.Init();
-        case CollLine_PT."Source Typ" of
-            CollLine_PT."Source Typ"::Abteilung:
-                begin
-                    Div_LT.Get(CollLine_PT."Source Code");
-                    Item_LT."BET FN Division" := Div_LT.Code;
-                    Div_LT.TestField("Def. No. Series");
-                    NoSeries_L := Div_LT."Def. No. Series";
-                end;
-            CollLine_PT."Source Typ"::Haupwarengruppe:
-                begin
-                    MWG_LT.Get(CollLine_PT."Source Code");
-                    Item_LT."BET FN Division" := MWG_LT.Division;
-                    Item_LT."BET FN Main Waregroup" := MWG_LT.Code;
-                    MWG_LT.TestField("Def. No. Series");
-                    NoSeries_L := MWG_LT."Def. No. Series";
-                end;
-            CollLine_PT."Source Typ"::Warengruppe:
-                begin
-                    ItemCat_LT.Get(CollLine_PT."Source Code");
-                    Item_LT.Validate("Item Category Code", ItemCat_LT.Code);
-                    Item_LT."BET FN Division" := ItemCat_LT."BET FN Division";
-                    Item_LT."BET FN Main Waregroup" := ItemCat_LT."BET FN Main Waregroup";
-                    Item_LT."BET FN Brand" := CollHead_LT."Brand Code";
-                    Item_LT."Inventory Posting Group" := ItemCat_LT."BET FN Def Inventory Post Gr";
-                    Item_LT."Gen. Prod. Posting Group" := ItemCat_LT."BET FN Def Gen Prod Post Gr";
-                    Item_LT."VAT Bus. Posting Gr. (Price)" := ItemCat_LT."BET FN Def VAT Bus Post Gr Pr";
-                    Item_LT."VAT Prod. Posting Group" := ItemCat_LT."BET FN Def VAT Prod Post Gr";
+                case CollLine_PT."Source Typ" of
+                    CollLine_PT."Source Typ"::Abteilung:
+                        begin
+                            Div_LT.Get(CollLine_PT."Source Code");
+                            Item_LT."BET FN Division" := Div_LT.Code;
+                            Div_LT.TestField("Def. No. Series");
+                            NoSeries_L := Div_LT."Def. No. Series";
+                        end;
+                    CollLine_PT."Source Typ"::Haupwarengruppe:
+                        begin
+                            MWG_LT.Get(CollLine_PT."Source Code");
+                            Item_LT."BET FN Division" := MWG_LT.Division;
+                            Item_LT."BET FN Main Waregroup" := MWG_LT.Code;
+                            MWG_LT.TestField("Def. No. Series");
+                            NoSeries_L := MWG_LT."Def. No. Series";
+                        end;
+                    CollLine_PT."Source Typ"::Warengruppe:
+                        begin
+                            ItemCat_LT.Get(CollLine_PT."Source Code");
+                            Item_LT.Validate("Item Category Code", ItemCat_LT.Code);
+                            Item_LT."BET FN Division" := ItemCat_LT."BET FN Division";
+                            Item_LT."BET FN Main Waregroup" := ItemCat_LT."BET FN Main Waregroup";
+                            Item_LT."BET FN Brand" := CollHead_LT."Brand Code";
+                            Item_LT."Inventory Posting Group" := ItemCat_LT."BET FN Def Inventory Post Gr";
+                            Item_LT."Gen. Prod. Posting Group" := ItemCat_LT."BET FN Def Gen Prod Post Gr";
+                            Item_LT."VAT Bus. Posting Gr. (Price)" := ItemCat_LT."BET FN Def VAT Bus Post Gr Pr";
+                            Item_LT."VAT Prod. Posting Group" := ItemCat_LT."BET FN Def VAT Prod Post Gr";
 
-                    ItemCat_LT.TestField("BET FN Def No Series");
-                    NoSeries_L := ItemCat_LT."BET FN Def No Series";
+                            ItemCat_LT.TestField("BET FN Def No Series");
+                            NoSeries_L := ItemCat_LT."BET FN Def No Series";
+                        end;
                 end;
+                Item_LT."No." := NoSeriesMgmt_LC.GetNextNo(NoSeries_L, WorkDate(), true);
+                Item_LT."No. Series" := NoSeries_L;
+                Item_LT.Validate(Description, CollLine_PT."Source Description" + ' ' + Format(k));
+                Item_LT."Description 2" := StrSubstNo(ItemWithColoursMsg, Format(CollLine_PT."Nos. Colours per Item planned"));
+                Item_LT."Unit Price" := CollLine_PT."Gross Sales Price";
+                Item_LT."BET FN Model Status" := Item_LT."BET FN Model Status"::Preparation;
+                Item_LT."BET FN Item Type" := Item_LT."BET FN Item Type"::Production;
+                Item_LT."BET FN Collection" := CollLine_PT."Collection No.";
+                Item_LT."BET FN Season" := CollHead_LT.Season;
+                Item_LT."BET FN Target Group" := CollLine_PT."Target Group";
+                Item_LT."BET FN Price Level" := CollLine_PT."Price Level";
+
+                Item_LT."BET FN FDim1" := CollLine_PT.FDim1;
+                Item_LT."BET FN FDim2" := CollLine_PT.FDim2;
+                Item_LT."BET FN FDim3" := CollLine_PT.FDim3;
+                Item_LT."BET FN FDim4" := CollLine_PT.FDim4;
+                Item_LT."BET FN FDim5" := CollLine_PT.FDim5;
+                Item_LT."BET FN FDim6" := CollLine_PT.FDim6;
+                Item_LT."BET FN FDim7" := CollLine_PT.FDim7;
+                Item_LT."BET FN FDim8" := CollLine_PT.FDim8;
+                Item_LT."BET FN FDim9" := CollLine_PT.FDim9;
+                Item_LT."BET FN FDim10" := CollLine_PT.FDim10;
+                Item_LT.Insert();
+            end;
         end;
-        Item_LT."No." := NoSeriesMgmt_LC.GetNextNo(NoSeries_L, WorkDate(), true);
-        Item_LT."No. Series" := NoSeries_L;
-        Item_LT.Validate(Description, CollLine_PT."Source Description" + ' ' + Format(k));
-        Item_LT."Description 2" := StrSubstNo(ItemWithColoursMsg, Format(CollLine_PT."Nos. Colours per Item planned"));
-        Item_LT."Unit Price" := CollLine_PT."Gross Sales Price";
-        Item_LT."BET FN Model Status" := Item_LT."BET FN Model Status"::Preparation;
-        Item_LT."BET FN Item Type" := Item_LT."BET FN Item Type"::Production;
-        Item_LT."BET FN Collection" := CollLine_PT."Collection No.";
-        Item_LT."BET FN Season" := CollHead_LT.Season;
-        Item_LT."BET FN Target Group" := CollLine_PT."Target Group";
-        Item_LT."BET FN Price Level" := CollLine_PT."Price Level";
-
-        Item_LT."BET FN FDim1" := CollLine_PT.FDim1;
-        Item_LT."BET FN FDim2" := CollLine_PT.FDim2;
-        Item_LT."BET FN FDim3" := CollLine_PT.FDim3;
-        Item_LT."BET FN FDim4" := CollLine_PT.FDim4;
-        Item_LT."BET FN FDim5" := CollLine_PT.FDim5;
-        Item_LT."BET FN FDim6" := CollLine_PT.FDim6;
-        Item_LT."BET FN FDim7" := CollLine_PT.FDim7;
-        Item_LT."BET FN FDim8" := CollLine_PT.FDim8;
-        Item_LT."BET FN FDim9" := CollLine_PT.FDim9;
-        Item_LT."BET FN FDim10" := CollLine_PT.FDim10;
-        Item_LT.Insert();
     end;
 
     [Scope('OnPrem')]

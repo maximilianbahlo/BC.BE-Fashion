@@ -137,11 +137,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         end;
 
         // beterna DAN 27.09.17..
-        if not OpenMatrix_G and (SourceTable_L = Database::"BET FN Identification Card") then
+        if not OpenMatrix_G and (SourceTable_L = Database::"BET FN Identification Card") then begin
             if (SalesLine_LT.Quantity <> 0) and not IsCancel_P then begin
                 IdentCard_LT.Get(Barcode_P);
                 IdentNoMgt_LC.InsertReservationEntry(SalesLine_LT, IdentCard_LT, 1);
             end;
+        end;
         // ..beterna DAN 27.09.17
 
         Barcode_P := '';
@@ -189,9 +190,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         // ..beterna DAN 27.09.17
         TransferLine_LT.LockTable();
         if TransferLine_LT.Find('-') then begin
-            if not IsCancel_P then
-                TransferLine_LT.Validate(Quantity, TransferLine_LT.Quantity + 1)
-            else begin
+            if not IsCancel_P then begin
+                TransferLine_LT.Validate(Quantity, TransferLine_LT.Quantity + 1);
+            end else begin
                 // beterna DAN 27.09.17..
                 if (SourceTable_L = Database::"BET FN Identification Card") then begin
                     IdentCard_LT.Get(Barcode_P);
@@ -236,11 +237,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         end;
 
         // beterna DAN 27.09.17..
-        if SourceTable_L = Database::"BET FN Identification Card" then
+        if SourceTable_L = Database::"BET FN Identification Card" then begin
             if (TransferLine_LT.Quantity <> 0) and not IsCancel_P then begin
                 IdentCard_LT.Get(Barcode_P);
                 IdentNoMgt_LC.InsertReservationEntry(TransferLine_LT, IdentCard_LT, 1);
             end;
+        end;
         // ..beterna DAN 27.09.17
 
         Barcode_P := '';
@@ -307,9 +309,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         PurchaseLine_LT.LockTable();
         if PurchaseLine_LT.Find('-') then begin
-            if not IsCancel_P then
-                PurchaseLine_LT.Validate(Quantity, PurchaseLine_LT.Quantity + 1)
-            else begin
+            if not IsCancel_P then begin
+                PurchaseLine_LT.Validate(Quantity, PurchaseLine_LT.Quantity + 1);
+            end else begin
                 // beterna DAN 27.09.17..
                 if (SourceTable_L = Database::"BET FN Identification Card") then begin
                     IdentCard_LT.Get(Barcode_P);
@@ -360,11 +362,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         end;
 
         // beterna DAN 27.09.17..
-        if (SourceTable_L = Database::"BET FN Identification Card") then
+        if (SourceTable_L = Database::"BET FN Identification Card") then begin
             if (PurchaseLine_LT.Quantity <> 0) and not IsCancel_P then begin
                 IdentCard_LT.Get(Barcode_P);
                 IdentNoMgt_LC.InsertReservationEntry(PurchaseLine_LT, IdentCard_LT, 1);
             end;
+        end;
         // ..beterna DAN 27.09.17
 
         Barcode_P := '';
@@ -405,8 +408,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 begin
 
                     // Prüfe ob EAN-Code existiert
-                    if not EAN_LT.Get(Barcode_P) then
+                    if not EAN_LT.Get(Barcode_P) then begin
                         Error(EANCodeDoesNotExistErr, Barcode_P);
+                    end;
 
                     // Prüfe ob Artikel enthalten
                     PriceManagementLine_LT.Reset();
@@ -445,9 +449,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                             PriceManagementLine2_LT.Modify();
                         end;
 
-                    end else
+                    end else begin
                         Message(StrSubstNo(ItemWithVariantAlreadyExistErr, EAN_LT."Item No.", EAN_LT."Variant Code", PriceManagement_PT."No."));
-
+                    end;
+                end;
+            else begin
+                    
                 end;
         end;
 
@@ -491,9 +498,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         ItemJournalLine_LT.LockTable();
         if ItemJournalLine_LT.Find('-') then begin
-            if not IsCancel_P then
-                ItemJournalLine_LT.Validate(Quantity, ItemJournalLine_LT.Quantity + 1)
-            else begin
+            if not IsCancel_P then begin
+                ItemJournalLine_LT.Validate(Quantity, ItemJournalLine_LT.Quantity + 1);
+            end else begin
                 // beterna DAN 27.09.17..
                 if (SourceTable_L = Database::"BET FN Identification Card") then begin
                     IdentCard_LT.Get(Barcode_P);
@@ -546,11 +553,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         end;
 
         // beterna DAN 27.09.17..
-        if SourceTable_L = Database::"BET FN Identification Card" then
+        if SourceTable_L = Database::"BET FN Identification Card" then begin
             if (ItemJournalLine_LT.Quantity <> 0) and not IsCancel_P then begin
                 IdentCard_LT.Get(Barcode_P);
                 IdentNoMgt_LC.InsertReservationEntry(ItemJournalLine_LT, IdentCard_LT, 1);
             end;
+        end;
         // ..beterna DAN 27.09.17
 
         Barcode_P := '';
@@ -588,9 +596,10 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         //EAN_LT.Get(Barcode_P);
         // ..beterna DAN 27.09.17
 
-        if Factor_P <> 1 then
+        if Factor_P <> 1 then begin
             UserSetup_LT.Get(UserId());
-        //TODOUserSetup_LT.TestField("Inv. Change Scan Qty. allowed",TRUE);
+            //TODOUserSetup_LT.TestField("Inv. Change Scan Qty. allowed",TRUE);
+        end;
 
         //Prüfung das nicht mehr stoniert als gescannt wird!
         PhysInvtRecordingLine_LT.Reset();
@@ -598,20 +607,22 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         PhysInvtRecordingLine_LT.SetRange("Recording No.", PhysInvtRecordingHeader_PT."Recording No.");
         PhysInvtRecordingLine_LT.SetRange("Item No.", ItemNo_L);
         PhysInvtRecordingLine_LT.SetRange("Variant Code", VariantCode_L);
-        if SourceTable_L = Database::"BET FN Identification Card" then
+        if SourceTable_L = Database::"BET FN Identification Card" then begin
             if IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"Single Ident" then
                 PhysInvtRecordingLine_LT.SetRange("Serial No.", Barcode_P)
             else
                 PhysInvtRecordingLine_LT.SetRange("Lot No.", Barcode_P);
+        end;
         PhysInvtRecordingLine_LT.LockTable();
         if PhysInvtRecordingLine_LT.Find('-') then begin
-            if not IsCancel_P then
-                PhysInvtRecordingLine_LT.Validate(Quantity, PhysInvtRecordingLine_LT.Quantity + Factor_P)
-            else
+            if not IsCancel_P then begin
+                PhysInvtRecordingLine_LT.Validate(Quantity, PhysInvtRecordingLine_LT.Quantity + Factor_P);
+            end else begin
                 if PhysInvtRecordingLine_LT.Quantity >= Factor_P then
                     PhysInvtRecordingLine_LT.Validate(Quantity, PhysInvtRecordingLine_LT.Quantity - Factor_P)
                 else
                     Error(CancellationNotPossibleErr);
+            end;
             PhysInvtRecordingLine_LT.Modify();
 
             if PhysInvtRecordingLine_LT.Quantity = 0 then
@@ -634,11 +645,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             PhysInvtRecordingLine_LT."Line No." := NextLineNo_L;
             PhysInvtRecordingLine_LT.Validate("Item No.", ItemNo_L);
             PhysInvtRecordingLine_LT.Validate("Variant Code", VariantCode_L);
-            if SourceTable_L = Database::"BET FN Identification Card" then
+            if SourceTable_L = Database::"BET FN Identification Card" then begin
                 if IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"Single Ident" then
                     PhysInvtRecordingLine_LT.Validate("Serial No.", Barcode_P)
                 else
                     PhysInvtRecordingLine_LT.Validate("Lot No.", Barcode_P);
+            end;
 
             if SourceTable_L = Database::"BET FN EAN" then
                 PhysInvtRecordingLine_LT."BET FN EAN Code" := Barcode_P;
@@ -656,8 +668,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
     begin
         //BEDAV SF 20.05.16 Ticket 681  //Allgemein gültige Funktion
-        if Barcode_P <> '' then
+        if Barcode_P <> '' then begin
             BarcodeManagement_LC.EncodeEAN13(Barcode_P, IncludeLabel_P, 5, TempBlob_PC);
+        end
     end;
 
     [Scope('OnPrem')]
@@ -666,8 +679,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
     begin
         //BEDAV SF 20.05.16 Ticket 681  //Allgemein gültige Funktion
-        if Barcode_P <> '' then
+        if Barcode_P <> '' then begin
             BarcodeManagement_LC.EncodeCode39(Barcode_P, IncludeLabel_P, 5, TempBlob_PC);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -675,8 +689,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     var
         BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
     begin
-        if BarCodeString_P <> '' then
+        if BarCodeString_P <> '' then begin
             BarcodeManagement_LC.EncodeCode128(BarCodeString_P, IncludeLabel_P, 5, TempBlob_PC);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -760,8 +775,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         //Barcode := StrSubstNo('%1%2%3%4',StartChar,SourceText,ChecksumChar,StopChar);
         barcodevorb_L := SourceText_P;
 
-        while StrLen(barcodevorb_L) < 13 do
+        while StrLen(barcodevorb_L) < 13 do begin
             barcodevorb_L := '0' + barcodevorb_L;
+        end;
 
         Barcode_R := barcodevorb_L;
 

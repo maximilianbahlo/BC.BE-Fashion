@@ -105,15 +105,17 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         // ...Fashion WHS
 
         PrepaymentAmountLCY_L := 0;
-        if SalesLine_PT."Prepmt. Line Amount" <> 0 then
+        if SalesLine_PT."Prepmt. Line Amount" <> 0 then begin
             if SalesLine_PT."Currency Code" <> '' then begin
                 SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
                 PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
                                                                                      SalesLine_PT."Currency Code",
                                                                                      SalesLine_PT."Prepmt. Line Amount",
                                                                                      SalesHeader_LT."Currency Factor");
-            end else
+            end else begin
                 PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
+            end;
+        end;
         if SalesLine_PT.Quantity <> 0 then begin
             // beterna CLI 19.10.2018...
             //  WhseShpmtLine_PT.Amount := Round(((SalesLine_PT.Amount + SalesLine_PT."Prepmt. Line Amount") / SalesLine_PT.Quantity)
@@ -172,15 +174,17 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         SalesLine_LT.Get(SalesLine_LT."Document Type"::Order, WhsShipLine_PT."Source No.", WhsShipLine_PT."Source Line No.");
 
         PrepaymentAmountLCY_L := 0;
-        if SalesLine_LT."Prepmt. Line Amount" <> 0 then
+        if SalesLine_LT."Prepmt. Line Amount" <> 0 then begin
             if SalesLine_LT."Currency Code" <> '' then begin
                 SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
                 PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
                                                                                      SalesLine_LT."Currency Code",
                                                                                      SalesLine_LT."Prepmt. Line Amount",
                                                                                      SalesHeader_LT."Currency Factor");
-            end else
+            end else begin
                 PrepaymentAmountLCY_L := SalesLine_LT."Prepmt. Line Amount";
+            end;
+        end;
         WhsShipLine_PT."BET FN Amount Quantity To Ship" := Round(((SalesLine_LT.Amount + SalesLine_LT."Prepmt. Line Amount") / SalesLine_LT.Quantity)
                                                       * WhsShipLine_PT."Qty. to Ship");
         WhsShipLine_PT."BET FN Amount LCY Qty To Shp" := Round(((SalesLine_LT."BET FN Amount LCY" + PrepaymentAmountLCY_L)

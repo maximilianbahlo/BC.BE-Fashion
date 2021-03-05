@@ -25,8 +25,9 @@ table 5407553 "BET FN Free Text Attr Assgd"
                 if "Item No." <> '' then begin
                     Item_LT.Get("Item No.");
                     "Item No. 2" := Item_LT."No. 2";
-                end else
+                end else begin
                     "Item No. 2" := '';
+                end;
             end;
         }
         field(2; "Webshop Channel Code"; Code[20])
@@ -66,8 +67,9 @@ table 5407553 "BET FN Free Text Attr Assgd"
                 TestField("Webshop Channel Code");
                 if "Free Text Attribute Code" <> '' then begin
                     FreeTextAttribute_LT.Get("Free Text Attribute Code");
-                    if "Sort Order" = 0 then
+                    if "Sort Order" = 0 then begin
                         "Sort Order" := FreeTextAttribute_LT."Sort Order";
+                    end;
                 end;
             end;
         }
@@ -122,8 +124,9 @@ table 5407553 "BET FN Free Text Attr Assgd"
                 Item_LT.Reset();
                 if "Item No." <> '' then
                     Item_LT.Get("Item No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
                     Validate("Item No. 2", Item_LT."No. 2");
+                end;
             end;
 
             trigger OnValidate()
@@ -135,9 +138,9 @@ table 5407553 "BET FN Free Text Attr Assgd"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "Item No. 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-                        Validate("Item No.", Item_LT."No.")
-                    else
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+                        Validate("Item No.", Item_LT."No.");
+                    end else
                         Error(NoIsNotUniqueErr);
                 end;
             end;

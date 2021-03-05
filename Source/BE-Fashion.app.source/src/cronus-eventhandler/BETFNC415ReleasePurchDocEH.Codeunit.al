@@ -85,9 +85,10 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        if not PreviewMode then
+        if not PreviewMode then begin
             // [intercompany] Einkaufsbestellung per IC senden bei Freigabe.
             ICPostingMgt_LC.SendICPurchOrder(PurchaseHeader, false);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", 'OnBeforeManualReopenPurchaseDoc', '', false, false)]

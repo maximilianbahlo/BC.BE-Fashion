@@ -207,7 +207,7 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
         i: Integer;
     begin
         Clear(Caption_G);
-        for i := 1 to ArrayLen(Caption_G) do
+        for i := 1 to ArrayLen(Caption_G) do begin
             case i of
                 1:
                     Caption_G[i] := Rec."Source Field 1 Caption";
@@ -220,6 +220,7 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
                 else
                     Caption_G[i] := '';
             end;
+        end;
     end;
 
     [Scope('OnPrem')]

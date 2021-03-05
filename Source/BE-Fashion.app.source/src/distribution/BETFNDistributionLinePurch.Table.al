@@ -1049,8 +1049,9 @@ table 5079310 "BET FN Distribution Line Purch"
            ("Line Type" <> "Line Type"::Proposal) and
            ("Line Type" <> "Line Type"::"Shop Class Proposal") and
            ("Line Type" <> "Line Type"::Lot)
-        then
+        then begin
             Error(InputNotPossibleErr);
+        end;
     end;
 
     trigger OnRename()

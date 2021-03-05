@@ -1337,8 +1337,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
-                if TempSalesHeader_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then begin
+                if TempSalesHeader_LTT.Find('-') then begin
                     repeat
                         InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
                         GetAssignedSalesDocuments(TempSalesHeader_LTT,
@@ -1347,17 +1347,19 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
                     until TempSalesHeader_LTT.Next() = 0
-                else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
-                        if TempSalesHeader_LTT.Find('-') then
-                            repeat
-                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
-                                                          DocumentSearch_PT."Entry No.",
-                                                          DocumentSearch_PT,
-                                                          RootDocNo_L,
-                                                          DocumentSearch_PT.Indentation);
-                            until TempSalesHeader_LTT.Next() = 0;
+                end;
+            end else begin
+                if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                    if TempSalesHeader_LTT.Find('-') then
+                        repeat
+                            InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                            GetAssignedSalesDocuments(TempSalesHeader_LTT,
+                                                      DocumentSearch_PT."Entry No.",
+                                                      DocumentSearch_PT,
+                                                      RootDocNo_L,
+                                                      DocumentSearch_PT.Indentation);
+                        until TempSalesHeader_LTT.Next() = 0;
+            end;
         end;
 
         exit(Copy_L);
@@ -1467,7 +1469,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then begin
                 if TempSalesHeader_LTT.Find('-') then
                     repeat
                         InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
@@ -1477,17 +1479,17 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
                     until TempSalesHeader_LTT.Next() = 0
-                else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
-                        if TempSalesHeader_LTT.Find('-') then
-                            repeat
-                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
-                                                          DocumentSearch_PT."Entry No.",
-                                                          DocumentSearch_PT,
-                                                          RootDocNo_L,
-                                                          DocumentSearch_PT.Indentation);
-                            until TempSalesHeader_LTT.Next() = 0;
+            end else
+                if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                    if TempSalesHeader_LTT.Find('-') then
+                        repeat
+                            InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                            GetAssignedSalesDocuments(TempSalesHeader_LTT,
+                                                      DocumentSearch_PT."Entry No.",
+                                                      DocumentSearch_PT,
+                                                      RootDocNo_L,
+                                                      DocumentSearch_PT.Indentation);
+                        until TempSalesHeader_LTT.Next() = 0;
         end;
 
 
@@ -1542,7 +1544,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then begin
                 if TempSalesHeader_LTT.Find('-') then
                     repeat
                         InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
@@ -1552,17 +1554,17 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
                     until TempSalesHeader_LTT.Next() = 0
-                else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
-                        if TempSalesHeader_LTT.Find('-') then
-                            repeat
-                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
-                                                          DocumentSearch_PT."Entry No.",
-                                                          DocumentSearch_PT,
-                                                          RootDocNo_L,
-                                                          DocumentSearch_PT.Indentation);
-                            until TempSalesHeader_LTT.Next() = 0;
+            end else
+                if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                    if TempSalesHeader_LTT.Find('-') then
+                        repeat
+                            InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                            GetAssignedSalesDocuments(TempSalesHeader_LTT,
+                                                      DocumentSearch_PT."Entry No.",
+                                                      DocumentSearch_PT,
+                                                      RootDocNo_L,
+                                                      DocumentSearch_PT.Indentation);
+                        until TempSalesHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -1617,7 +1619,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+            if GetPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then begin
                 if TempPurchHeader_LTT.Find('-') then
                     repeat
                         InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, false);
@@ -1627,17 +1629,17 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
                     until TempPurchHeader_LTT.Next() = 0
-                else
-                    if GetPurchHeaderArchive(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
-                        if TempPurchHeader_LTT.Find('-') then
-                            repeat
-                                InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, true);
-                                GetAssignedPurchDocuments(TempPurchHeader_LTT,
-                                                          DocumentSearch_PT."Entry No.",
-                                                          DocumentSearch_PT,
-                                                          RootDocNo_L,
-                                                          DocumentSearch_PT.Indentation);
-                            until TempPurchHeader_LTT.Next() = 0
+            end else
+                if GetPurchHeaderArchive(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                    if TempPurchHeader_LTT.Find('-') then
+                        repeat
+                            InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, true);
+                            GetAssignedPurchDocuments(TempPurchHeader_LTT,
+                                                      DocumentSearch_PT."Entry No.",
+                                                      DocumentSearch_PT,
+                                                      RootDocNo_L,
+                                                      DocumentSearch_PT.Indentation);
+                        until TempPurchHeader_LTT.Next() = 0
         end;
 
         exit(Copy_L);
@@ -1696,7 +1698,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then begin
                 if TempSalesHeader_LTT.Find('-') then
                     repeat
                         InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
@@ -1706,17 +1708,17 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
                     until TempSalesHeader_LTT.Next() = 0
-                else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
-                        if TempSalesHeader_LTT.Find('-') then
-                            repeat
-                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
-                                                          DocumentSearch_PT."Entry No.",
-                                                          DocumentSearch_PT,
-                                                          RootDocNo_L,
-                                                          DocumentSearch_PT.Indentation);
-                            until TempSalesHeader_LTT.Next() = 0;
+            end else
+                if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                    if TempSalesHeader_LTT.Find('-') then
+                        repeat
+                            InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                            GetAssignedSalesDocuments(TempSalesHeader_LTT,
+                                                      DocumentSearch_PT."Entry No.",
+                                                      DocumentSearch_PT,
+                                                      RootDocNo_L,
+                                                      DocumentSearch_PT.Indentation);
+                        until TempSalesHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);

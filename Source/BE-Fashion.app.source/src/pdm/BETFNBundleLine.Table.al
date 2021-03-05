@@ -93,14 +93,16 @@ table 5138700 "BET FN Bundle Line"
 
             trigger OnValidate()
             begin
-                if CurrFieldNo = FieldNo("Lot Code") then
+                if CurrFieldNo = FieldNo("Lot Code") then begin
                     if "Line Type" <> "Line Type"::Size then begin
                         LotmatrixOld.SetRange(LotmatrixOld."Item No.", "Item No.");
                         LotmatrixOld.SetRange(LotmatrixOld."Line Type", 0);
                         LotmatrixOld.SetRange(LotmatrixOld."Lot Code", "Lot Code");
-                        if LotmatrixOld.Find('-') then
+                        if LotmatrixOld.Find('-') then begin
                             "Packing Units" := LotmatrixOld."Packing Units";
+                        end;
                     end;
+                end;
             end;
         }
         field(9; "Size Run"; Code[10])
@@ -171,8 +173,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 1" <> xRec."Field 1" then
-                            LotLineSizeRun.Modify();
+                        begin
+                            if "Field 1" <> xRec."Field 1" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 1" := xRec."Field 1";
                 end;
@@ -195,9 +200,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 2" <> xRec."Field 2" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 2" <> xRec."Field 2" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 2" := xRec."Field 2";
                 end;
@@ -220,9 +227,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 3" <> xRec."Field 3" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 3" <> xRec."Field 3" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 3" := xRec."Field 3";
                 end;
@@ -245,9 +254,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 4" <> xRec."Field 4" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 4" <> xRec."Field 4" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 4" := xRec."Field 4";
                 end;
@@ -270,9 +281,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 5" <> xRec."Field 5" then
+                        begin
+                            if "Field 5" <> xRec."Field 5" then begin
                             LotLineSizeRun.Modify();
-
+                            end;
+                        end;
                     else
                         "Field 5" := xRec."Field 5";
                 end;
@@ -295,9 +308,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 6" <> xRec."Field 6" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 6" <> xRec."Field 6" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 6" := xRec."Field 6";
                 end;
@@ -320,9 +335,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 7" <> xRec."Field 7" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 7" <> xRec."Field 7" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 7" := xRec."Field 7";
                 end;
@@ -345,9 +362,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 8" <> xRec."Field 8" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 8" <> xRec."Field 8" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 8" := xRec."Field 8";
                 end;
@@ -370,9 +389,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 9" <> xRec."Field 9" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 9" <> xRec."Field 9" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 9" := xRec."Field 9";
                 end;
@@ -395,9 +416,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 10" <> xRec."Field 10" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 10" <> xRec."Field 10" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 10" := xRec."Field 10";
                 end;
@@ -420,9 +443,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 11" <> xRec."Field 11" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 11" <> xRec."Field 11" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 11" := xRec."Field 11";
                 end;
@@ -445,9 +470,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 12" <> xRec."Field 12" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 12" <> xRec."Field 12" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 12" := xRec."Field 12";
                 end;
@@ -470,9 +497,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 13" <> xRec."Field 13" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 13" <> xRec."Field 13" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 13" := xRec."Field 13";
                 end;
@@ -495,9 +524,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 14" <> xRec."Field 14" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 14" <> xRec."Field 14" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 14" := xRec."Field 14";
                 end;
@@ -520,9 +551,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 15" <> xRec."Field 15" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 15" <> xRec."Field 15" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 15" := xRec."Field 15";
                 end;
@@ -545,9 +578,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 16" <> xRec."Field 16" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 16" <> xRec."Field 16" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 16" := xRec."Field 16";
                 end;
@@ -570,9 +605,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 17" <> xRec."Field 17" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 17" <> xRec."Field 17" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 17" := xRec."Field 17";
                 end;
@@ -595,9 +632,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 18" <> xRec."Field 18" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 18" <> xRec."Field 18" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 18" := xRec."Field 18";
                 end;
@@ -620,9 +659,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 19" <> xRec."Field 19" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 19" <> xRec."Field 19" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 19" := xRec."Field 19";
                 end;
@@ -645,9 +686,11 @@ table 5138700 "BET FN Bundle Line"
                             CalculateSum(Rec);
                         end;
                     "Line Type"::Size:
-                        if "Field 20" <> xRec."Field 20" then
-                            LotLineSizeRun.Modify();
-
+                        begin
+                            if "Field 20" <> xRec."Field 20" then begin
+                                LotLineSizeRun.Modify();
+                            end;
+                        end;
                     else
                         "Field 20" := xRec."Field 20";
                 end;
@@ -762,8 +805,9 @@ table 5138700 "BET FN Bundle Line"
             "Unit Cost" := LotMatrix."Unit Cost";
             "Unit Price" := LotMatrix."Unit Price";
         end;
-        if ("Line Type" = "Line Type"::Colour) and ("Packing Units" = 0) then
+        if ("Line Type" = "Line Type"::Colour) and ("Packing Units" = 0) then begin
             "Packing Units" := 1;
+        end;
     end;
 
     trigger OnModify()

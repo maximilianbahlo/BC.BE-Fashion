@@ -485,7 +485,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         CommissionLine_LT.Reset();
         CommissionLine_LT.SetRange("Document No.", CommissionHeader_LT."No.");
-        if CommissionLine_LT.FindSet(true, false) then
+        if CommissionLine_LT.FindSet(true, false) then begin
             repeat
                 if CommissionLine_LT.Indentation = 0 then begin
                     CommissionLine_LT."Applies to Document No." := SalesCrMemoHeader_PT."No.";
@@ -496,6 +496,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     CommissionEntry_LT.Modify();
                 end;
             until CommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -519,7 +520,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         CommissionLine_LT.Reset();
         CommissionLine_LT.SetRange("Document No.", CommissionHeader_LT."No.");
-        if CommissionLine_LT.FindSet(true, false) then
+        if CommissionLine_LT.FindSet(true, false) then begin
             repeat
                 if CommissionLine_LT.Indentation = 0 then begin
                     CommissionLine_LT."Applies to Document No." := PurchInvHeader_PT."No.";
@@ -530,6 +531,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     CommissionEntry_LT.Modify();
                 end;
             until CommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -563,7 +565,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 
             AgentsAssigned_LT.Reset();
             AgentsAssigned_LT.SetRange("Main Agent No.", Agent_LT.Code);
-            if AgentsAssigned_LT.FindSet() then
+            if AgentsAssigned_LT.FindSet() then begin
                 repeat
                     DocumentCommissionLine_LT.LockTable();
                     DocumentCommissionLine_LT.Init();
@@ -582,6 +584,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 
                     DocumentCommissionLine_LT.Insert();
                 until AgentsAssigned_LT.Next() = 0;
+            end;
         end;
     end;
 
@@ -620,7 +623,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         SalesLine_LT.FindSet(true, false);
         repeat
             DocCommissionLine_LT.SetRange("Document Line No.", SalesLine_LT."Line No.");
-            if DocCommissionLine_LT.FindSet(true, false) then
+            if DocCommissionLine_LT.FindSet(true, false) then begin
                 repeat
                     if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo" then begin
                         DocCommissionLine_LT.Amount := -SalesLine_LT.Amount;
@@ -650,6 +653,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocCommissionLine_LT.Modify();
 
                 until DocCommissionLine_LT.Next() = 0;
+            end;
         until SalesLine_LT.Next() = 0;
     end;
 
@@ -709,7 +713,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
         DocumentCommissionLine_LT.SetRange("Document Line No.", SalesLine_PT."Line No.");
-        if DocumentCommissionLine_LT.FindSet() then
+        if DocumentCommissionLine_LT.FindSet() then begin
             repeat
                 DocCommissionLineArchiv_LT.Init();
                 DocCommissionLineArchiv_LT.TransferFields(DocumentCommissionLine_LT);
@@ -717,6 +721,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 DocCommissionLineArchiv_LT."Doc. No. Occurrence" := SalesHeader_PT."Doc. No. Occurrence";
                 DocCommissionLineArchiv_LT.Insert();
             until DocumentCommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -799,7 +804,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocCommissionLine_LT.SetRange("Document Type", FromSalesLine_PT."Document Type");
         DocCommissionLine_LT.SetRange("Document No.", FromSalesLine_PT."Document No.");
         DocCommissionLine_LT.SetRange("Document Line No.", FromSalesLine_PT."Line No.");
-        if DocCommissionLine_LT.FindSet() then
+        if DocCommissionLine_LT.FindSet() then begin
             repeat
                 NEWDocCommissionLine_LT.Init();
                 NEWDocCommissionLine_LT.TransferFields(DocCommissionLine_LT);
@@ -808,6 +813,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 NEWDocCommissionLine_LT."Document Line No." := ToSalesLine_PT."Line No.";
                 NEWDocCommissionLine_LT.Insert();
             until DocCommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -823,7 +829,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         PostedDocCommissionLine_LT.SetRange(Type, PostedDocCommissionLine_LT.Type::Sale);
         PostedDocCommissionLine_LT.SetRange("Posted Document No.", FromDocNo_P);
         PostedDocCommissionLine_LT.SetRange("Posted Document Line No.", FromLineNo_P);
-        if PostedDocCommissionLine_LT.FindSet() then
+        if PostedDocCommissionLine_LT.FindSet() then begin
             repeat
                 NEWDocCommissionLine_LT.Init();
                 NEWDocCommissionLine_LT.TransferFields(PostedDocCommissionLine_LT);
@@ -832,6 +838,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 NEWDocCommissionLine_LT."Document Line No." := ToSalesLine_PT."Line No.";
                 NEWDocCommissionLine_LT.Insert();
             until PostedDocCommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -890,7 +897,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 
             AgentsAssigned_LT.Reset();
             AgentsAssigned_LT.SetRange("Main Agent No.", Agent_LT.Code);
-            if AgentsAssigned_LT.FindSet() then
+            if AgentsAssigned_LT.FindSet() then begin
                 repeat
                     DocumentCommissionLine_LT.LockTable();
                     DocumentCommissionLine_LT.Init();
@@ -906,6 +913,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocumentCommissionLine_LT."Main Agent" := false;
                     DocumentCommissionLine_LT.Insert();
                 until AgentsAssigned_LT.Next() = 0;
+            end;
         end;
     end;
 
@@ -944,7 +952,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         PurchaseLine_LT.FindSet(true, false);
         repeat
             DocCommissionLine_LT.SetRange("Document Line No.", PurchaseLine_LT."Line No.");
-            if DocCommissionLine_LT.FindSet(true, false) then
+            if DocCommissionLine_LT.FindSet(true, false) then begin
                 repeat
                     if PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::"Credit Memo" then begin
                         DocCommissionLine_LT.Amount := -PurchaseLine_LT.Amount;
@@ -975,6 +983,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocCommissionLine_LT.Modify();
 
                 until DocCommissionLine_LT.Next() = 0;
+            end;
         until PurchaseLine_LT.Next() = 0;
     end;
 
@@ -989,7 +998,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
         DocumentCommissionLine_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
-        if DocumentCommissionLine_LT.FindSet() then
+        if DocumentCommissionLine_LT.FindSet() then begin
             case ChangedFieldName of
                 PurchaseLine_PT.FieldCaption("BET FN Commission Code"):
                 repeat
@@ -997,6 +1006,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocumentCommissionLine_LT.Modify();
                 until DocumentCommissionLine_LT.Next() = 0;
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1026,7 +1036,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.SetRange("Document Type", PurchLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", PurchLine_PT."Document No.");
         DocumentCommissionLine_LT.SetRange("Document Line No.", PurchLine_PT."Line No.");
-        if DocumentCommissionLine_LT.FindSet() then
+        if DocumentCommissionLine_LT.FindSet() then begin
             repeat
                 DocCommissionLineArchiv_LT.Init();
                 DocCommissionLineArchiv_LT.TransferFields(DocumentCommissionLine_LT);
@@ -1034,6 +1044,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 DocCommissionLineArchiv_LT."Doc. No. Occurrence" := PurchHeader_PT."Doc. No. Occurrence";
                 DocCommissionLineArchiv_LT.Insert();
             until DocumentCommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1055,7 +1066,7 @@ codeunit 5079326 "BET FN Commission Mgt"
             PurchaseLine_LT.FindSet(false, false);
             repeat
                 DocCommissionLine_LT.SetRange("Document Line No.", PurchaseLine_LT."Line No.");
-                if DocCommissionLine_LT.FindSet(true, false) then
+                if DocCommissionLine_LT.FindSet(true, false) then begin
                     repeat
                         DocCommissionLine_LT.Amount := 0;
                         DocCommissionLine_LT."Amount Including VAT" := 0;
@@ -1068,6 +1079,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                         DocCommissionLine_LT.Status := DocCommissionLine_LT.Status::Open;
                         DocCommissionLine_LT.Modify();
                     until DocCommissionLine_LT.Next() = 0;
+                end;
             until PurchaseLine_LT.Next() = 0;
         end;
     end;
@@ -1086,7 +1098,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocCommissionLine_LT.SetRange("Document Type", FromPurchaseLine_PT."Document Type");
         DocCommissionLine_LT.SetRange("Document No.", FromPurchaseLine_PT."Document No.");
         DocCommissionLine_LT.SetRange("Document Line No.", FromPurchaseLine_PT."Line No.");
-        if DocCommissionLine_LT.FindSet() then
+        if DocCommissionLine_LT.FindSet() then begin
             repeat
                 NEWDocCommissionLine_LT.Init();
                 NEWDocCommissionLine_LT.TransferFields(DocCommissionLine_LT);
@@ -1095,6 +1107,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 NEWDocCommissionLine_LT."Document Line No." := ToPurchaseLine_PT."Line No.";
                 NEWDocCommissionLine_LT.Insert();
             until DocCommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1110,7 +1123,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         PostedDocCommissionLine_LT.SetRange(Type, PostedDocCommissionLine_LT.Type::Purchase);
         PostedDocCommissionLine_LT.SetRange("Posted Document No.", FromDocNo_P);
         PostedDocCommissionLine_LT.SetRange("Posted Document Line No.", FromLineNo_P);
-        if PostedDocCommissionLine_LT.FindSet() then
+        if PostedDocCommissionLine_LT.FindSet() then begin
             repeat
                 NEWDocCommissionLine_LT.Init();
                 NEWDocCommissionLine_LT.TransferFields(PostedDocCommissionLine_LT);
@@ -1119,6 +1132,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 NEWDocCommissionLine_LT."Document Line No." := ToPurchaseLine_PT."Line No.";
                 NEWDocCommissionLine_LT.Insert();
             until PostedDocCommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1134,7 +1148,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
         DocumentCommissionLine_LT.SetRange("Document Line No.", SalesLine_PT."Line No.");
-        if DocumentCommissionLine_LT.FindSet() then
+        if DocumentCommissionLine_LT.FindSet() then begin
             repeat
 
                 CommissionEntry_LT.Init();
@@ -1197,6 +1211,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 TransferDocCommToPstdDocComm(DocumentCommissionLine_LT, SalesInvLine_PT."Document No.", SalesInvLine_PT."Line No.");
 
             until DocumentCommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1212,7 +1227,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
         DocumentCommissionLine_LT.SetRange("Document Line No.", SalesLine_PT."Line No.");
-        if DocumentCommissionLine_LT.FindSet() then
+        if DocumentCommissionLine_LT.FindSet() then begin
             repeat
                 CommissionEntry_LT.Init();
                 CommissionEntry_LT."Entry No." := 0;
@@ -1277,6 +1292,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 TransferDocCommToPstdDocComm(DocumentCommissionLine_LT, SalesCrMemoLine_PT."Document No.", SalesCrMemoLine_PT."Line No.");
 
             until DocumentCommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1292,7 +1308,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.SetRange("Document Type", PurchLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", PurchLine_PT."Document No.");
         DocumentCommissionLine_LT.SetRange("Document Line No.", PurchLine_PT."Line No.");
-        if DocumentCommissionLine_LT.FindSet() then
+        if DocumentCommissionLine_LT.FindSet() then begin
             repeat
 
                 CommissionEntry_LT.Init();
@@ -1355,6 +1371,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 TransferDocCommToPstdDocComm(DocumentCommissionLine_LT, PurchInvLine_PT."Document No.", PurchInvLine_PT."Line No.");
 
             until DocumentCommissionLine_LT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1370,7 +1387,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.SetRange("Document Type", PurchLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", PurchLine_PT."Document No.");
         DocumentCommissionLine_LT.SetRange("Document Line No.", PurchLine_PT."Line No.");
-        if DocumentCommissionLine_LT.FindSet() then
+        if DocumentCommissionLine_LT.FindSet() then begin
             repeat
 
                 CommissionEntry_LT.Init();
@@ -1434,6 +1451,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 TransferDocCommToPstdDocComm(DocumentCommissionLine_LT, PurchCrMemoLine_PT."Document No.", PurchCrMemoLine_PT."Line No.");
 
             until DocumentCommissionLine_LT.Next() = 0;
+        end
     end;
 
     [Scope('OnPrem')]
@@ -1643,15 +1661,17 @@ codeunit 5079326 "BET FN Commission Mgt"
             CommissionHeader_PT.Status::open:
                 CommissionHeader_PT.TestField(Status, CommissionHeader_PT.Status::closed);
             CommissionHeader_PT.Status::closed:
-                case Agent_LT."Accounting Type" of
-                    Agent_LT."Accounting Type"::"Sales Credit Memo":
-                        if not Confirm(CreateSalesCreditMemoQst, false) then
+                begin
+                    case Agent_LT."Accounting Type" of
+                        Agent_LT."Accounting Type"::"Sales Credit Memo":
+                            if not Confirm(CreateSalesCreditMemoQst, false) then
+                                Error('');
+                        Agent_LT."Accounting Type"::"Purchase Invoice":
+                            if not Confirm(CreatePurchaseInvoiceQst, false) then
+                                Error('');
+                        else
                             Error('');
-                    Agent_LT."Accounting Type"::"Purchase Invoice":
-                        if not Confirm(CreatePurchaseInvoiceQst, false) then
-                            Error('');
-                    else
-                        Error('');
+                    end;
                 end;
             else
                 Error(AccountDocumentCreatedErr, Format(CommissionHeader_PT."Applies to Document Type"), CommissionHeader_PT."Applies to Document No.");
@@ -1718,14 +1738,15 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.SetRange("Document No.", CommissionHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);    // beterna MTH 08.03.18
         CommissionLine_LT.SetRange(Paid, false);
-        if CommissionLine_LT.IsEmpty() then
-            CommissionHeader_PT."Payment Status" := CommissionHeader_PT."Payment Status"::"full paid"
-        else begin
+        if CommissionLine_LT.IsEmpty() then begin
+            CommissionHeader_PT."Payment Status" := CommissionHeader_PT."Payment Status"::"full paid";
+        end else begin
             CommissionLine_LT.SetRange(Paid, true);
-            if not CommissionLine_LT.IsEmpty() then
-                CommissionHeader_PT."Payment Status" := CommissionHeader_PT."Payment Status"::"partially paid"
-            else
+            if not CommissionLine_LT.IsEmpty() then begin
+                CommissionHeader_PT."Payment Status" := CommissionHeader_PT."Payment Status"::"partially paid";
+            end else begin
                 CommissionHeader_PT."Payment Status" := CommissionHeader_PT."Payment Status"::" ";
+            end;
         end;
         CommissionHeader_PT.Modify();
     end;
@@ -1743,10 +1764,11 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         CommissionCalculationLine_LT.Reset();
         CommissionCalculationLine_LT.SetRange("Document No.", CommissionCalculationHeader_PT."No.");
-        if not CommissionCalculationLine_LT.IsEmpty() then
-            CommissionCalculationHeader_PT."Payment Status" := CommissionCalculationHeader_PT."Payment Status"::"full paid"
-        else
+        if not CommissionCalculationLine_LT.IsEmpty() then begin
+            CommissionCalculationHeader_PT."Payment Status" := CommissionCalculationHeader_PT."Payment Status"::"full paid";
+        end else begin
             CommissionCalculationHeader_PT."Payment Status" := CommissionCalculationHeader_PT."Payment Status"::" ";
+        end;
         CommissionCalculationHeader_PT.Modify();
     end;
 
@@ -1779,13 +1801,14 @@ codeunit 5079326 "BET FN Commission Mgt"
         // rewrite commission lines for sales line from single instance codeunit with global buffer
         DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(TempDocumentCommissionLine_LTT, OldSalesLine_PT);
         TempDocumentCommissionLine_LTT.Reset();
-        if TempDocumentCommissionLine_LTT.FindSet() then
+        if TempDocumentCommissionLine_LTT.FindSet() then begin
             repeat
                 // create new line from buffer
                 DocumentCommissionLine_LT := TempDocumentCommissionLine_LTT;
                 DocumentCommissionLine_LT."Document Line No." := NewSalesLine_PT."Line No.";
                 DocumentCommissionLine_LT.Insert();
             until TempDocumentCommissionLine_LTT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1817,22 +1840,24 @@ codeunit 5079326 "BET FN Commission Mgt"
         // rewrite commission lines for purchase line from single instance codeunit with global buffer
         DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(TempDocumentCommissionLine_LTT, OldPurchaseLine_PT);
         TempDocumentCommissionLine_LTT.Reset();
-        if TempDocumentCommissionLine_LTT.FindSet() then
+        if TempDocumentCommissionLine_LTT.FindSet() then begin
             repeat
                 // create new line from buffer
                 DocumentCommissionLine_LT := TempDocumentCommissionLine_LTT;
                 DocumentCommissionLine_LT."Document Line No." := NewPurchaseLine_PT."Line No.";
                 DocumentCommissionLine_LT.Insert();
             until TempDocumentCommissionLine_LTT.Next() = 0;
+        end
     end;
 
     procedure CreatePurchaseCommissionLinesForNo(PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
     begin
         // Calc Commission for Purchase Line No.
-        if (PurchaseLine_PT."No." <> xPurchaseLine_PT."No.") and (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) then
+        if (PurchaseLine_PT."No." <> xPurchaseLine_PT."No.") and (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) then begin
             // if not PurchHeader_LT."Create No Commission Lines" then begin // siehe #12768 refactoring notwendig
             CreatePurchaseCommissionLines(PurchaseLine_PT);
-        // end;
+            // end;
+        end;
     end;
 }
 

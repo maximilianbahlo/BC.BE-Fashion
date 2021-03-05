@@ -49,8 +49,9 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
                     INORDERSMgt_LC.SetHideDialog(HideDialog_G);
                     INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, FromImport_G);
                 end;
-            else
+            else begin
                 Error(MessageTypeNotAllowedErr);
+            end;
         end;
     end;
 

@@ -49,32 +49,40 @@ table 5138670 "BET FN Calcu BOM"
             begin
                 case Type of
                     Type::Item:
-                        if "Component No." <> '' then begin
-                            Item_LT.Get("Component No.");
-                            Description := Item_LT.Description;
-                            "Unit of Measure" := Item_LT."Base Unit of Measure";
-                        end else begin
-                            Description := '';
-                            "Unit of Measure" := '';
+                        begin
+                            if "Component No." <> '' then begin
+                                Item_LT.Get("Component No.");
+                                Description := Item_LT.Description;
+                                "Unit of Measure" := Item_LT."Base Unit of Measure";
+                            end else begin
+                                Description := '';
+                                "Unit of Measure" := '';
+                            end;
                         end;
                     Type::"Item Category":
-                        if "Component No." <> '' then begin
-                            ItemCategory_LT.Get("Component No.");
-                            Description := ItemCategory_LT.Description;
-                        end else
-                            Description := '';
+                        begin
+                            if "Component No." <> '' then begin
+                                ItemCategory_LT.Get("Component No.");
+                                Description := ItemCategory_LT.Description;
+                            end else
+                                Description := '';
+                        end;
                     Type::Material:
-                        if "Component No." <> '' then begin
-                            Material_LT.Get("Component No.");
-                            Description := Material_LT.Description;
-                        end else
-                            Description := '';
+                        begin
+                            if "Component No." <> '' then begin
+                                Material_LT.Get("Component No.");
+                                Description := Material_LT.Description;
+                            end else
+                                Description := '';
+                        end;
                     Type::Accessories:
-                        if "Component No." <> '' then begin
-                            Accessoires_LT.Get("Component No.");
-                            Description := Accessoires_LT.Description;
-                        end else
-                            Description := '';
+                        begin
+                            if "Component No." <> '' then begin
+                                Accessoires_LT.Get("Component No.");
+                                Description := Accessoires_LT.Description;
+                            end else
+                                Description := '';
+                        end;
                 end;
             end;
         }

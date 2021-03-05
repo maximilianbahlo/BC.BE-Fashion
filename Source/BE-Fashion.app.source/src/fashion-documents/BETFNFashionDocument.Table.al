@@ -122,9 +122,10 @@ table 5232722 "BET FN Fashion Document"
                     ColoursAssigned_LT.FilterGroup(0);
                     if Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK then
                         Validate("Colour Code", ColoursAssigned_LT."Colour Code");
-                end else
+                end else begin
                     if Page.RunModal(0, Colour_LT) = Action::LookupOK then
                         Validate("Colour Code", Colour_LT.Code);
+                end;
             end;
 
             trigger OnValidate()
@@ -134,15 +135,17 @@ table 5232722 "BET FN Fashion Document"
                 FieldMustNotBeSetErr: Label '%1 must not be set if you want to remove the colour code.', Comment = '%1';
                 ColourNotFoundErr: Label 'Colour %1 is not assigned to item %2.', Comment = '%1 %2';
             begin
-                if "Colour Code" <> '' then
+                if "Colour Code" <> '' then begin
                     if "Source Table" = Database::Item then begin
                         ColoursAssigned_LT.Reset();
                         ColoursAssigned_LT.SetRange("Item No.", "Source Field 1");
                         ColoursAssigned_LT.SetRange("Colour Code", "Colour Code");
                         if ColoursAssigned_LT.IsEmpty() then
                             Error(ColourNotFoundErr, "Colour Code", "Source Field 1");
-                    end else
+                    end else begin
                         Colour_LT.Get("Colour Code");
+                    end;
+                end;
 
                 if "Show in Colours Assigned" and ("Colour Code" = '') then
                     Error(FieldMustNotBeSetErr, FieldCaption("Show in Colours Assigned"));
@@ -169,9 +172,10 @@ table 5232722 "BET FN Fashion Document"
                 FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                 OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
             begin
-                if "Default Picture" then
+                if "Default Picture" then begin
                     if not FashionDocumentMgt_LC.IsPicture(Rec) then
                         Error(OptionNotAllowedErr, FieldCaption("Default Picture"));
+                end;
 
                 // Picture on Item card must always be used for scroling
                 "Use for Factbox Scrolling" := true;

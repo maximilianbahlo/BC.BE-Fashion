@@ -124,12 +124,13 @@ codeunit 5079246 "BET FN Gratification Mgt"
 
                 GratificationDetailLines_LT.CalcSums("Sales (LCY)");
 
-                if GratificationDetailLines_LT."Sales (LCY)" > 0 then
+                if GratificationDetailLines_LT."Sales (LCY)" > 0 then begin
                     if ((Gratification_LT."Sales from (LCY)" = 0) and (Gratification_LT."Sales to (LCY)" = 0)) or
                        ((GratificationDetailLines_LT."Sales (LCY)" > Gratification_LT."Sales from (LCY)") and (GratificationDetailLines_LT."Sales (LCY)" < Gratification_LT."Sales to (LCY)")) or
                        ((GratificationDetailLines_LT."Sales (LCY)" > Gratification_LT."Sales from (LCY)") and (Gratification_LT."Sales to (LCY)" = 0))
                     then
                         WriteGratificationInDetailLines(GratificationDetailLines_LT, Gratification_LT."Gratification %");
+                end;
 
                 DialogMgt_LC.UpdateDialog(0);
             until Gratification_LT.Next() = 0;
@@ -140,12 +141,13 @@ codeunit 5079246 "BET FN Gratification Mgt"
     [Scope('OnPrem')]
     procedure WriteGratificationInDetailLines(var GratificationDetailLines_PT: Record "BET FN Gratification Dtl Lns"; Gratification_P: Decimal)
     begin
-        if GratificationDetailLines_PT.FindSet(true, false) then
+        if GratificationDetailLines_PT.FindSet(true, false) then begin
             repeat
                 GratificationDetailLines_PT."Gratification %" := Gratification_P;
                 GratificationDetailLines_PT."Gratification Amount (LCY)" := Round(GratificationDetailLines_PT."Sales (LCY)" * Gratification_P / 100);
                 GratificationDetailLines_PT.Modify();
             until GratificationDetailLines_PT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]

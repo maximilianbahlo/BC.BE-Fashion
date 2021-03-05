@@ -344,11 +344,12 @@ page 5138674 "BET FN Calculation Lines Subp"
         CalculationHeader_LT: Record "BET FN Calculation Header";
     begin
         xRec := Rec;
-        if CalculationHeader_LT.Get(Rec."No.") then
+        if CalculationHeader_LT.Get(Rec."No.") then begin
             if CalculationHeader_LT.Status = CalculationHeader_LT.Status::Preparation then
                 CurrPage.Editable(true)
             else
                 CurrPage.Editable(false);
+        end;
     end;
 
     local procedure Calculation1OnAfterValidate()

@@ -86,11 +86,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Index_L := 1;
         TempSizeBuffer_LTT.Reset();
         TempSizeBuffer_LTT.SetCurrentKey("Size Run", Sequence, Size);
-        if TempSizeBuffer_LTT.Find('-') then
+        if TempSizeBuffer_LTT.Find('-') then begin
             repeat
                 SizeArray_L[Index_L] := TempSizeBuffer_LTT.Size;
                 Index_L := Index_L + 1;
             until TempSizeBuffer_LTT.Next() = 0;
+        end;
 
         CreateQtyLine(AvailabilityMatrixLineTemp_PT, NextLineNo_L, 0, 0D, SizeArray_L, FromDate_L, ToDate_L, SizesTxt, SalesLine_PT);
 
@@ -124,11 +125,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
         AvailabilityMatrixLineTemp_PT.Reset();
         AvailabilityMatrixLineTemp_PT.SetRange("Line Type", AvailabilityMatrixLineTemp_PT."Line Type"::Available);
-        if AvailabilityMatrixLineTemp_PT.Find('-') then
+        if AvailabilityMatrixLineTemp_PT.Find('-') then begin
             repeat
                 AvailabilityMatrixLineTemp_PT."Total Quantity" := AvailabilityMatrixLineTemp_PT.CalculateSum(AvailabilityMatrixLineTemp_PT);
                 AvailabilityMatrixLineTemp_PT.Modify();
             until AvailabilityMatrixLineTemp_PT.Next() = 0;
+        end;
 
         DeleteEmptyAvailLine(AvailabilityMatrixLineTemp_PT, IsEditable_P);
     end;
@@ -151,7 +153,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
             ItemVariant_LT.SetFilter(Code, SizeCode_P);
-            if ItemVariant_LT.Find('-') then
+            if ItemVariant_LT.Find('-') then begin
                 repeat
                     SizeBuffer_PT.Init();
                     SizeBuffer_PT."Size Run" := '';
@@ -159,7 +161,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     SizeBuffer_PT.Sequence := 1;
                     SizeBuffer_PT.Insert();
                 until ItemVariant_LT.Next() = 0
-            else begin
+            end else begin
                 SizeBuffer_PT.Init();
                 SizeBuffer_PT."Size Run" := '';
                 SizeBuffer_PT.Size := '';
@@ -274,7 +276,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PurchLine_LT.SetFilter("Expected Receipt Date", '>%1', CalcDate('<CW>', WorkDate()));
         PurchLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
         PurchLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-        if PurchLine_LT.Find('-') then
+        if PurchLine_LT.Find('-') then begin
             repeat
                 if not AvailDateBuffer_PT.Get(CalcDate('<-CW>', PurchLine_LT."Expected Receipt Date")) then begin
                     AvailDateBuffer_PT.Init();
@@ -295,6 +297,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         AvailDateBuffer_PT.Insert();
                 end;
             until PurchLine_LT.Next() = 0;
+        end;
 
         // 2. Überfällige Order auf Ersten Tag der nächsten Woche stellen
         PurchLine_LT.Reset();
@@ -307,7 +310,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PurchLine_LT.SetFilter("Expected Receipt Date", '<=%1', CalcDate('<CW>', WorkDate()));
         PurchLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
         PurchLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-        if PurchLine_LT.Find('-') then
+        if PurchLine_LT.Find('-') then begin
             if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                 AvailDateBuffer_PT.Init();
                 AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -326,9 +329,10 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                 then
                     AvailDateBuffer_PT.Insert();
             end;
+        end;
 
         // 3. Planung
-        if FullAvailDate_P <> 0D then
+        if FullAvailDate_P <> 0D then begin
             if not AvailDateBuffer_PT.Get(CalcDate('<-CW>', FullAvailDate_P)) then begin
                 AvailDateBuffer_PT.Init();
                 AvailDateBuffer_PT.Date := CalcDate('<-CW>', FullAvailDate_P);
@@ -345,6 +349,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                 AvailDateBuffer_PT.Plan := true;
                 AvailDateBuffer_PT.Insert();
             end;
+        end;
 
         if CompanyName_P <> '' then
             AdviceLine_LT.ChangeCompany(CompanyName_P);
@@ -358,7 +363,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AdviceLine_LT.SetFilter("Expected Receipt Date", '>%1', CalcDate('<CW>', WorkDate()));
         AdviceLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
         AdviceLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-        if AdviceLine_LT.Find('-') then
+        if AdviceLine_LT.Find('-') then begin
             repeat
                 if not AvailDateBuffer_PT.Get(CalcDate('<-CW>', AdviceLine_LT."Expected Receipt Date")) then begin
                     AvailDateBuffer_PT.Init();
@@ -379,6 +384,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         AvailDateBuffer_PT.Insert();
                 end;
             until AdviceLine_LT.Next() = 0;
+        end;
 
         // 5. Überfällige QC-Belege auf Ersten Tag der nächsten Woche stellen
         AdviceLine_LT.Reset();
@@ -389,7 +395,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AdviceLine_LT.SetFilter("Expected Receipt Date", '<=%1', CalcDate('<CW>', WorkDate()));
         AdviceLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
         AdviceLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-        if AdviceLine_LT.Find('-') then
+        if AdviceLine_LT.Find('-') then begin
             if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                 AvailDateBuffer_PT.Init();
                 AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -408,6 +414,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                 then
                     AvailDateBuffer_PT.Insert();
             end;
+        end;
 
         // BEDAV SF 09.05.16 Montageaufträge...
         FashionSetup_LT.Get();
@@ -424,7 +431,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             AssemblyHeader_LT.SetFilter("Due Date", '>%1', CalcDate('<CW>', WorkDate()));
             AssemblyHeader_LT.SetFilter("Remaining Quantity (Base)", '<>%1', 0);
             AssemblyHeader_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-            if AssemblyHeader_LT.Find('-') then
+            if AssemblyHeader_LT.Find('-') then begin
                 repeat
                     if not AvailDateBuffer_PT.Get(CalcDate('<-CW>', AssemblyHeader_LT."Due Date")) then begin
                         AvailDateBuffer_PT.Init();
@@ -445,6 +452,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             AvailDateBuffer_PT.Insert();
                     end;
                 until AssemblyHeader_LT.Next() = 0;
+            end;
 
             // 7. Überfällige Montage-Belege auf Ersten Tag der nächsten Woche stellen
             AssemblyHeader_LT.Reset();
@@ -455,7 +463,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             AssemblyHeader_LT.SetFilter("Due Date", '<=%1', CalcDate('<CW>', WorkDate()));
             AssemblyHeader_LT.SetFilter("Remaining Quantity (Base)", '<>%1', 0);
             AssemblyHeader_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-            if AssemblyHeader_LT.Find('-') then
+            if AssemblyHeader_LT.Find('-') then begin
                 if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                     AvailDateBuffer_PT.Init();
                     AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -474,6 +482,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     then
                         AvailDateBuffer_PT.Insert();
                 end;
+            end;
         end;
         // ...BEDAV SF 09.05.16
 
@@ -491,7 +500,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             ProdOrderLine_LT.SetFilter("Due Date", '>%1', CalcDate('<CW>', WorkDate()));
             ProdOrderLine_LT.SetFilter("Remaining Quantity", '<>%1', 0);
             ProdOrderLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-            if ProdOrderLine_LT.Find('-') then
+            if ProdOrderLine_LT.Find('-') then begin
                 repeat
                     if not AvailDateBuffer_PT.Get(CalcDate('<-CW>', ProdOrderLine_LT."Due Date")) then begin
                         AvailDateBuffer_PT.Init();
@@ -512,6 +521,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             AvailDateBuffer_PT.Insert();
                     end;
                 until ProdOrderLine_LT.Next() = 0;
+            end;
 
             // 9. Überfällige FA-Belege auf Ersten Tag der nächsten Woche stellen
             ProdOrderLine_LT.Reset();
@@ -522,7 +532,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             ProdOrderLine_LT.SetFilter("Due Date", '<=%1', CalcDate('<CW>', WorkDate()));
             ProdOrderLine_LT.SetFilter("Remaining Quantity", '<>%1', 0);
             ProdOrderLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-            if ProdOrderLine_LT.Find('-') then
+            if ProdOrderLine_LT.Find('-') then begin
                 if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                     AvailDateBuffer_PT.Init();
                     AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -541,6 +551,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     then
                         AvailDateBuffer_PT.Insert();
                 end;
+            end;
         end;
         //...BEDAV SF 19.05.16
 
@@ -559,7 +570,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             TransferLine_LT.SetFilter("Receipt Date", '>%1', CalcDate('<CW>', WorkDate()));
             TransferLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
             TransferLine_LT.SetFilter("Transfer-to Code", PurchaseLocationFilter_L);
-            if TransferLine_LT.Find('-') then
+            if TransferLine_LT.Find('-') then begin
                 repeat
                     if not AvailDateBuffer_PT.Get(CalcDate('<-CW>', TransferLine_LT."Receipt Date")) then begin
                         AvailDateBuffer_PT.Init();
@@ -580,6 +591,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             AvailDateBuffer_PT.Insert();
                     end;
                 until TransferLine_LT.Next() = 0;
+            end;
 
             // 11. Überfällige UA's (Transfer-to Code ist Zugang)
             TransferLine_LT.Reset();
@@ -590,7 +602,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             TransferLine_LT.SetFilter("Receipt Date", '<=%1', CalcDate('<CW>', WorkDate()));
             TransferLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
             TransferLine_LT.SetFilter("Transfer-to Code", PurchaseLocationFilter_L);
-            if TransferLine_LT.Find('-') then
+            if TransferLine_LT.Find('-') then begin
                 if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                     AvailDateBuffer_PT.Init();
                     AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -609,6 +621,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     then
                         AvailDateBuffer_PT.Insert();
                 end;
+            end;
         end;
         //...BEDAV SF 14.06.16
     end;
@@ -1085,16 +1098,17 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                     //...BEDAV SF 09.05.16 / 19.05.16
 
                                     // 4. Verfügbarkeit
-                                    if FromDate1_L = NextWeek_P then
+                                    if FromDate1_L = NextWeek_P then begin
                                         if FullAvailDate_P <> NextWeek_P then
                                             AvailDec_L[Index_L] := ExpiredOrdersDec_L[Index_L] + OrderDec_L[Index_L] - SalesOrderDec_L[Index_L]
                                         else
                                             AvailDec_L[Index_L] := 999999
-                                    else
+                                    end else begin
                                         if FullAvailDate_P <> NextWeek_P then
                                             AvailDec_L[Index_L] := OrderDec_L[Index_L] - SalesOrderDec_L[Index_L]
                                         else
                                             AvailDec_L[Index_L] := 999999;
+                                    end;
                                     if AvailDec_L[Index_L] <> 0 then
                                         AvailCode_L[Index_L] := Format(AvailDec_L[Index_L]);
                                     NewCalculated_L := true;
@@ -1314,7 +1328,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AvailabilityMatrixLine_PT."End Date" := ToDate_P;
         AvailabilityMatrixLine_PT."Additional Date Line" := true;
 
-        if AvailabilityMatrixLine_PT."Line Type" = AvailabilityMatrixLine_PT."Line Type"::Available then
+        if AvailabilityMatrixLine_PT."Line Type" = AvailabilityMatrixLine_PT."Line Type"::Available then begin
             for Index_L := 1 to ArrayLen(QtyArray_P) do begin
                 if not Evaluate(DecimalBuffer_L, QtyArray_P[Index_L]) then
                     DecimalBuffer_L := 0;
@@ -1324,6 +1338,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     Index_L := ArrayLen(QtyArray_P);
                 end;
             end;
+        end;
 
         AvailabilityMatrixLine_PT.Plan := AvailabilityMatrixLine_PT.Text = PlanTxt;
         AvailabilityMatrixLine_PT.Insert();
@@ -1336,12 +1351,13 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         CopyToRecord_PT.DeleteAll();
 
         CopyFromRecord_PT.Reset();
-        if CopyFromRecord_PT.Find('-') then
+        if CopyFromRecord_PT.Find('-') then begin
             repeat
                 CopyToRecord_PT.Init();
                 CopyToRecord_PT.TransferFields(CopyFromRecord_PT);
                 CopyToRecord_PT.Insert();
             until CopyFromRecord_PT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1365,13 +1381,14 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT, TempAMLineAvail_LTT);
         CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT, TempAMLinePrev_LTT);
 
-        if SizeCode_P <> '' then
-            LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 1")
-        else
+        if SizeCode_P <> '' then begin
+            LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 1");
+        end else begin
             //FN ROP 12.06.18...
             LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 40");
-        //statt:LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 20");
-        // ...FN ROP 12.06.18
+            //statt:LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 20");
+            // ...FN ROP 12.06.18
+        end;
 
         TempAMLineOrder_LTT.Reset();
         TempAMLineOrder_LTT.SetRange("Line Type", TempAMLineOrder_LTT."Line Type"::Order);
@@ -1497,15 +1514,16 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         TempAMLineNext_LTT.Reset();
         TempAMLineNext_LTT.SetRange("Line Type", TempAMLineAvail_LTT."Line Type"::Available);
 
-        if SizeCode_P <> '' then
-            LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 1")
-        else
+        if SizeCode_P <> '' then begin
+            LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 1");
+        end else begin
             //FN ROP 12.06.18...
             LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 40");
-        //statt:LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 20");
-        // ...FN ROP 12.06.18
+            //statt:LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 20");
+            // ...FN ROP 12.06.18
+        end;
 
-        if TempAMLineAvail_LTT.Find('-') then
+        if TempAMLineAvail_LTT.Find('-') then begin
             repeat
                 RecRefAvail_LTR.GetTable(TempAMLineAvail_LTT);
                 for Index_L := TempAMLineAvail_LTT.FieldNo("Field 1") to LastIndex_L do begin
@@ -1515,7 +1533,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     if Amount_L < 0 then begin
                         RemainingAmount_L := Amount_L;
                         TempAMLinePrev_LTT.SetFilter(Date, '<%1', TempAMLineAvail_LTT.Date);
-                        if TempAMLinePrev_LTT.Find('+') then
+                        if TempAMLinePrev_LTT.Find('+') then begin
                             repeat
                                 RecRefPrev_LTR.GetTable(TempAMLinePrev_LTT);
                                 FieldRefPrev_LFR := RecRefPrev_LTR.Field(Index_L);
@@ -1569,9 +1587,10 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                     TempAMLineNext_LTT.Modify();
                                 end;
                             until (RemainingAmount_L = 0) or (TempAMLinePrev_LTT.Next(-1) = 0);
+                        end;
                         if RemainingAmount_L < 0 then begin
                             TempAMLineNext_LTT.SetFilter(Date, '>%1', TempAMLineAvail_LTT.Date);
-                            if TempAMLineNext_LTT.Find('-') then
+                            if TempAMLineNext_LTT.Find('-') then begin
                                 repeat
                                     RecRefNext_LTR.GetTable(TempAMLineNext_LTT);
                                     FieldRefNext_LFR := RecRefNext_LTR.Field(Index_L);
@@ -1625,10 +1644,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                         TempAMLinePrev_LTT.Modify();
                                     end;
                                 until (RemainingAmount_L = 0) or (TempAMLineNext_LTT.Next() = 0);
+                            end;
                         end;
                     end;
                 end;
             until TempAMLineAvail_LTT.Next() = 0;
+        end;
 
         TempAMLineAvail_LTT.Reset();
         TempAMLineAvail_LTT.DeleteAll();
@@ -1649,7 +1670,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
         TempAMLineAvail_LTT.Reset();
         TempAMLineAvail_LTT.SetRange("Line Type", TempAMLineAvail_LTT."Line Type"::Available);
-        if TempAMLineAvail_LTT.Find('-') then
+        if TempAMLineAvail_LTT.Find('-') then begin
             repeat
                 if TempAMLineAvail_LTT."No Values" then begin
                     TempAMLineShip_LTT.Reset();
@@ -1669,6 +1690,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     end;
                 end;
             until TempAMLineAvail_LTT.Next() = 0;
+        end;
 
         if not IsEditable_P then begin
             AvailabilityMatrixLine_PT.Reset();
@@ -1773,7 +1795,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             SalesLineDel_LT.SetRange("BET FN Size", SalesLine_LT."BET FN Size");
             SalesLineDel_LT.SetRange("Location Code", SalesLine_LT."Location Code");
             SalesLineDel_LT.SetFilter("Line No.", '<>%1', SalesLine_LT."Line No.");
-            if SalesLineDel_LT.FindSet(true, false) then
+            if SalesLineDel_LT.FindSet(true, false) then begin
                 repeat
                     SalesLineDel_LT.TestField("Quantity Shipped", 0);
 
@@ -1783,6 +1805,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
                     SalesLineDel_LT.Delete(true);
                 until SalesLineDel_LT.Next() = 0;
+            end;
         until SalesLine_LT.Next() = 0;
     end;
 
@@ -1888,7 +1911,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetCurrentKey("Order No.", "Order Line No.", "Posting Date");
         SalesInvoiceLine_LT.SetRange("Order No.", SalesOrderNo_P);
-        if SalesInvoiceLine_LT.Find('-') then
+        if SalesInvoiceLine_LT.Find('-') then begin
             repeat
                 SalesInvoiceHeader_LT.Get(SalesInvoiceLine_LT."Document No.");
                 if not TempSalesInvoiceHeader_LTT.Get(SalesInvoiceHeader_LT."No.") then begin
@@ -1897,6 +1920,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     TempSalesInvoiceHeader_LTT.Insert();
                 end;
             until SalesInvoiceLine_LT.Next() = 0;
+        end;
 
         Page.Run(Page::"Posted Sales Invoices", TempSalesInvoiceHeader_LTT);
     end;
@@ -1913,7 +1937,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PostedWhseShipmentLine_LT.SetRange("Source Type", 37);
         PostedWhseShipmentLine_LT.SetRange("Source Subtype", 1);
         PostedWhseShipmentLine_LT.SetRange("Source No.", SalesOrderNo_P);
-        if PostedWhseShipmentLine_LT.Find('-') then
+        if PostedWhseShipmentLine_LT.Find('-') then begin
             repeat
                 PostedWhseShipmentHeader_LT.Get(PostedWhseShipmentLine_LT."No.");
                 if not TempPostedWhseShipmentHeader_LTT.Get(PostedWhseShipmentHeader_LT."No.") then begin
@@ -1922,6 +1946,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     TempPostedWhseShipmentHeader_LTT.Insert();
                 end;
             until PostedWhseShipmentLine_LT.Next() = 0;
+        end;
 
         Page.Run(Page::"Posted Whse. Shipment List", TempPostedWhseShipmentHeader_LTT);
     end;
@@ -1935,15 +1960,17 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     begin
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetRange("Document No.", InvoiceNo_P);
-        if SalesInvoiceLine_LT.Find('-') then
+        if SalesInvoiceLine_LT.Find('-') then begin
             repeat
-                if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesInvoiceLine_LT."Order No.") then
+                if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesInvoiceLine_LT."Order No.") then begin
                     if not TempSalesHeader_LTT.Get(TempSalesHeader_LTT."Document Type"::Order, SalesHeader_LT."No.") then begin
                         TempSalesHeader_LTT.Init();
                         TempSalesHeader_LTT.TransferFields(SalesHeader_LT);
                         TempSalesHeader_LTT.Insert();
                     end;
+                end;
             until SalesInvoiceLine_LT.Next() = 0;
+        end;
 
         Page.Run(Page::"Sales List", TempSalesHeader_LTT);
     end;
@@ -1957,12 +1984,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     begin
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetRange("Document No.", InvoiceNo_P);
-        if SalesInvoiceLine_LT.Find('-') then
+        if SalesInvoiceLine_LT.Find('-') then begin
             repeat
                 SalesHeaderArchive_LT.Reset();
                 SalesHeaderArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type"::Order);
                 SalesHeaderArchive_LT.SetRange("No.", SalesInvoiceLine_LT."Order No.");
-                if SalesHeaderArchive_LT.Find('-') then
+                if SalesHeaderArchive_LT.Find('-') then begin
                     repeat
                         if not TempSalesHeaderArchive_LTT.Get(TempSalesHeaderArchive_LTT."Document Type"::Order,
                            SalesHeaderArchive_LT."No.", SalesHeaderArchive_LT."Doc. No. Occurrence", SalesHeaderArchive_LT."Version No.")
@@ -1972,7 +1999,9 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             TempSalesHeaderArchive_LTT.Insert();
                         end;
                     until SalesHeaderArchive_LT.Next() = 0;
+                end;
             until SalesInvoiceLine_LT.Next() = 0;
+        end;
 
         Page.Run(Page::"Sales List Archive", TempSalesHeaderArchive_LTT);
     end;
@@ -1987,7 +2016,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PurchInvoiceLine_LT.Reset();
         PurchInvoiceLine_LT.SetCurrentKey("Order No.", "Order Line No.", "Posting Date");
         PurchInvoiceLine_LT.SetRange("Order No.", PurchOrderNo_P);
-        if PurchInvoiceLine_LT.Find('-') then
+        if PurchInvoiceLine_LT.Find('-') then begin
             repeat
                 PurchInvoiceHeader_LT.Get(PurchInvoiceLine_LT."Document No.");
                 if not TempPurchInvoiceHeader_LTT.Get(PurchInvoiceHeader_LT."No.") then begin
@@ -1996,6 +2025,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     TempPurchInvoiceHeader_LTT.Insert();
                 end;
             until PurchInvoiceLine_LT.Next() = 0;
+        end;
 
         Page.Run(Page::"Posted Purchase Invoices", TempPurchInvoiceHeader_LTT);
     end;
@@ -2009,15 +2039,17 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     begin
         PurchInvoiceLine_LT.Reset();
         PurchInvoiceLine_LT.SetRange("Document No.", InvoiceNo_P);
-        if PurchInvoiceLine_LT.Find('-') then
+        if PurchInvoiceLine_LT.Find('-') then begin
             repeat
-                if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, PurchInvoiceLine_LT."Order No.") then
+                if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, PurchInvoiceLine_LT."Order No.") then begin
                     if not TempPurchHeader_LTT.Get(TempPurchHeader_LTT."Document Type"::Order, PurchHeader_LT."No.") then begin
                         TempPurchHeader_LTT.Init();
                         TempPurchHeader_LTT.TransferFields(PurchHeader_LT);
                         TempPurchHeader_LTT.Insert();
                     end;
+                end;
             until PurchInvoiceLine_LT.Next() = 0;
+        end;
 
         Page.Run(Page::"Purchase List", TempPurchHeader_LTT);
     end;
@@ -2031,12 +2063,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     begin
         PurchInvoiceLine_LT.Reset();
         PurchInvoiceLine_LT.SetRange("Document No.", InvoiceNo_P);
-        if PurchInvoiceLine_LT.Find('-') then
+        if PurchInvoiceLine_LT.Find('-') then begin
             repeat
                 PurchHeaderArchive_LT.Reset();
                 PurchHeaderArchive_LT.SetRange("Document Type", PurchHeaderArchive_LT."Document Type"::Order);
                 PurchHeaderArchive_LT.SetRange("No.", PurchInvoiceLine_LT."Order No.");
-                if PurchHeaderArchive_LT.Find('-') then
+                if PurchHeaderArchive_LT.Find('-') then begin
                     repeat
                         if not TempPurchHeaderArchive_LTT.Get(TempPurchHeaderArchive_LTT."Document Type"::Order,
                            PurchHeaderArchive_LT."No.", PurchHeaderArchive_LT."Doc. No. Occurrence", PurchHeaderArchive_LT."Version No.")
@@ -2046,7 +2078,9 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             TempPurchHeaderArchive_LTT.Insert();
                         end;
                     until PurchHeaderArchive_LT.Next() = 0;
+                end;
             until PurchInvoiceLine_LT.Next() = 0;
+        end;
 
         Page.Run(Page::"Purchase List Archive", TempPurchHeaderArchive_LTT);
     end;
@@ -2077,12 +2111,13 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         TempAvailabilityMatrixLine_LTT.Reset();
         TempAvailabilityMatrixLine_LTT.SetRange("Line Type", TempAvailabilityMatrixLine_LTT."Line Type"::Available);
         TempAvailabilityMatrixLine_LTT.SetFilter("Start Date", '..%1', ShipmentDate_P);
-        if TempAvailabilityMatrixLine_LTT.Find('-') then
+        if TempAvailabilityMatrixLine_LTT.Find('-') then begin
             repeat
                 if not Evaluate(DecimalBuffer_L, TempAvailabilityMatrixLine_LTT."Field 1") then
                     DecimalBuffer_L := 0;
                 QtyAvailable_L := QtyAvailable_L + DecimalBuffer_L;
             until TempAvailabilityMatrixLine_LTT.Next() = 0;
+        end;
 
         exit(QtyAvailable_L);
     end;
@@ -2115,11 +2150,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         end else
             WhseShpmtLine_LT.SetFilter("BET FN Size", SizeCode_P);
 
-        if DateFilter_P <> '' then
+        if DateFilter_P <> '' then begin
             if IsAvailPerLatestShipDate_G then
                 WhseShpmtLine_LT.SetFilter("BET FN Latest Shipment Date", DateFilter_P)
             else
                 WhseShpmtLine_LT.SetFilter("Shipment Date", DateFilter_P);
+        end;
 
         WhseShpmtLine_LT.CalcSums("Qty. Outstanding");
         exit(WhseShpmtLine_LT."Qty. Outstanding");
@@ -2446,16 +2482,17 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         TempColoursAssigned_LTT.Init();
                         TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                         TempColoursAssigned_LTT.Insert();
-                    end else
+                    end else begin
                         if SeasonColour_LT.Get(Item_LT."No.", ColoursAssigned_LT."Colour Code", FashionSetup_LT."Current Sales Season") then begin
                             TempColoursAssigned_LTT.Init();
                             TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                             TempColoursAssigned_LTT.Insert();
                         end;
+                    end;
                 until ColoursAssigned_LT.Next() = 0;
 
 
-                if TempColoursAssigned_LTT.Find('-') or IsDefaultItem_L then
+                if TempColoursAssigned_LTT.Find('-') or IsDefaultItem_L then begin
                     repeat
                         SizeRunsAssigned_LT.Reset();
                         SizeRunsAssigned_LT.SetCurrentKey("Item No.");
@@ -2464,7 +2501,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         if WholeSaleAvailabilityFilter_PT.GetFilter("Size Run Filter") <> '' then
                             SizeRunsAssigned_LT.SetFilter("Size Run", WholeSaleAvailabilityFilter_PT.GetFilter("Size Run Filter"));
 
-                        if SizeRunsAssigned_LT.Find('-') or IsDefaultItem_L then
+                        if SizeRunsAssigned_LT.Find('-') or IsDefaultItem_L then begin
                             repeat
                                 SalesLine_LT.Init();
                                 SalesLine_LT."Document Type" := SalesLine_LT."Document Type"::Order;
@@ -2499,7 +2536,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                     TempAvailMatrixLineShow_LTT.DeleteAll();
 
                                     TempAvailMatrixLine_LTT.Reset();
-                                    if TempAvailMatrixLine_LTT.Find('-') then
+                                    if TempAvailMatrixLine_LTT.Find('-') then begin
                                         repeat
                                             TempAvailMatrixLineShow_LTT.Init();
                                             TempAvailMatrixLineShow_LTT.TransferFields(TempAvailMatrixLine_LTT);
@@ -2512,11 +2549,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
                                             TempAvailMatrixLineShow_LTT.Insert();
                                         until TempAvailMatrixLine_LTT.Next() = 0;
+                                    end;
 
                                     if FashionSetup_LT."Cumulative Availability" then begin
                                         TempAvailMatrixLineShow_LTT.Reset();
                                         TempAvailMatrixLineShow_LTT.SetRange("Line Type", TempAvailMatrixLineShow_LTT."Line Type"::Available);
-                                        if TempAvailMatrixLineShow_LTT.Find('+') then
+                                        if TempAvailMatrixLineShow_LTT.Find('+') then begin
                                             repeat
                                                 RecRefShow_LTR.GetTable(TempAvailMatrixLineShow_LTT);
 
@@ -2552,11 +2590,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                                     RecRefShow_LTR.Modify();
                                                 end;
                                             until TempAvailMatrixLineShow_LTT.Next(-1) = 0;
+                                        end;
                                     end;
 
                                     if IsCalledFromTempAvailMatrix_P then begin
                                         TempAvailMatrixLineShow_LTT.Reset();
-                                        if TempAvailMatrixLineShow_LTT.Find('-') then
+                                        if TempAvailMatrixLineShow_LTT.Find('-') then begin
                                             repeat
                                                 WholeSaleAvailabilityTemp_PT.Init();
                                                 WholeSaleAvailabilityTemp_PT.TransferFields(TempAvailMatrixLineShow_LTT);
@@ -2566,6 +2605,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                                 NextLineNo_L := NextLineNo_L + 1;
                                                 WholeSaleAvailabilityTemp_PT.Insert();
                                             until TempAvailMatrixLineShow_LTT.Next() = 0;
+                                        end;
 
                                         WholeSaleAvailabilityTemp_PT.Init();
                                         WholeSaleAvailabilityTemp_PT."Source Type" := TempAvailMatrixLineShow_LTT."Source Type";
@@ -2581,7 +2621,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                         WholeSaleAvailabilityTemp_PT.Insert();
                                     end else begin
                                         TempAvailMatrixLineShow_LTT.Reset();
-                                        if TempAvailMatrixLineShow_LTT.Find('-') then
+                                        if TempAvailMatrixLineShow_LTT.Find('-') then begin
                                             repeat
                                                 AvailMatrixLine_LT.Init();
                                                 AvailMatrixLine_LT.TransferFields(TempAvailMatrixLineShow_LTT);
@@ -2616,6 +2656,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                                     SizeMatrixLine_LT.Modify();
                                                 end;
                                             until TempAvailMatrixLineShow_LTT.Next() = 0;
+                                        end;
 
                                         AvailMatrixLine_LT.Init();
                                         AvailMatrixLine_LT."Source Type" := TempAvailMatrixLineShow_LTT."Source Type";
@@ -2633,7 +2674,9 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                     end;
                                 end;
                             until SizeRunsAssigned_LT.Next() = 0;
+                        end
                     until TempColoursAssigned_LTT.Next() = 0;
+                end;
             end;
 
             ItemIndex_L := ItemIndex_L + 1;
@@ -2716,11 +2759,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
         SalesLine_LT.SetFilter("Location Code", SalesLocationFilter_L);
 
-        if not ToSkipSkipCalculation_G then
+        if not ToSkipSkipCalculation_G then begin
             if AvailDateBuffer_PT.IsEmpty() then
                 if ItemLedgerEntry_LT.IsEmpty() then
                     if SalesLine_LT.IsEmpty() then
                         exit(true);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -2810,12 +2854,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ReturnReceiptHeader_LT.Reset();
         ReturnReceiptHeader_LT.SetCurrentKey("Return Order No.");
         ReturnReceiptHeader_LT.SetRange("Return Order No.", SalesReturnOrderNo_P);
-        if ReturnReceiptHeader_LT.FindSet() then
+        if ReturnReceiptHeader_LT.FindSet() then begin
             repeat
                 SalesCrMemoLine_LT.Reset();
                 SalesCrMemoLine_LT.SetCurrentKey("Return Receipt No.", "Return Receipt Line No.");
                 SalesCrMemoLine_LT.SetRange("Return Receipt No.", ReturnReceiptHeader_LT."No.");
-                if SalesCrMemoLine_LT.FindSet() then
+                if SalesCrMemoLine_LT.FindSet() then begin
                     repeat
                         SalesCrMemoHeader_LT.Get(SalesCrMemoLine_LT."Document No.");
                         if not TempSalesCrMemoHeader_LTT.Get(SalesCrMemoHeader_LT."No.") then begin
@@ -2824,7 +2868,9 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             TempSalesCrMemoHeader_LTT.Insert();
                         end;
                     until SalesCrMemoLine_LT.Next() = 0;
+                end;
             until ReturnReceiptHeader_LT.Next() = 0;
+        end;
 
         Page.Run(Page::"Posted Sales Credit Memos", TempSalesCrMemoHeader_LTT);
     end;

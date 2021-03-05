@@ -33,11 +33,12 @@ codeunit 5407641 "BET FN Document Comm Ln Buf"
         // get lines from buffer
         TempDocumentCommissionLine_GTT.Reset();
         TempDocumentCommissionLine_GTT.SetRange("Document Line No.", OldSalesLine_PT."Line No.");
-        if TempDocumentCommissionLine_GTT.FindSet() then
+        if TempDocumentCommissionLine_GTT.FindSet() then begin
             repeat
                 DocumentCommissionLine_PTT := TempDocumentCommissionLine_GTT;
                 DocumentCommissionLine_PTT.Insert()
             until TempDocumentCommissionLine_GTT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -47,11 +48,12 @@ codeunit 5407641 "BET FN Document Comm Ln Buf"
         // get lines from buffer
         TempDocumentCommissionLine_GTT.Reset();
         TempDocumentCommissionLine_GTT.SetRange("Document Line No.", OldPurchaseLine_PT."Line No.");
-        if TempDocumentCommissionLine_GTT.FindSet() then
+        if TempDocumentCommissionLine_GTT.FindSet() then begin
             repeat
                 DocumentCommissionLine_PTT := TempDocumentCommissionLine_GTT;
                 DocumentCommissionLine_PTT.Insert()
             until TempDocumentCommissionLine_GTT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -59,12 +61,13 @@ codeunit 5407641 "BET FN Document Comm Ln Buf"
     begin
         // beterna SKe 05.09.2019
         // set lines to buffer
-        if DocumentCommissionLine_PTT.FindSet() then
+        if DocumentCommissionLine_PTT.FindSet() then begin
             repeat
                 TempDocumentCommissionLine_GTT.Init();
                 TempDocumentCommissionLine_GTT := DocumentCommissionLine_PTT;
                 TempDocumentCommissionLine_GTT.Insert();
             until DocumentCommissionLine_PTT.Next() = 0;
+        end;
     end;
 }
 

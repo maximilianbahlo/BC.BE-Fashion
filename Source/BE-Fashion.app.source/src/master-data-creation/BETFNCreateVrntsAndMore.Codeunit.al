@@ -137,7 +137,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         then begin
             FashSetup_LT.Get();
             if FashSetup_LT."Create EAN card automaticly" then
-                if ItemJournalLine_PT."BET FN EAN Code" <> '' then
+                if ItemJournalLine_PT."BET FN EAN Code" <> '' then begin
                     if not EAN2_LT.Get(ItemJournalLine_PT."BET FN EAN Code") then begin
                         ItemJournalLine_PT.TestField("Item No.");
                         ItemJournalLine_PT.TestField("Item Category Code");
@@ -201,6 +201,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
                         OnBeforeInsertEANRecord(EAN2_LT, ItemJournalLine_PT);
                         EAN2_LT.Insert();
                     end;
+                end;
         end;
     end;
 

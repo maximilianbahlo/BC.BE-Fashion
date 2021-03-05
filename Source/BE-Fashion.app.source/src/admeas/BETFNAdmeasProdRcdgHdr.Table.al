@@ -145,9 +145,10 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         NextRecordingNo_L: Integer;
         CreateNewRecordingQst: Label 'Do you really want to create a new recording for %1 %2?', Comment = '%1: AdmeasProdDevelopment_PT.TableCaption(), %2: AdmeasProdDevelopment_PT."No."';
     begin
-        if Confirm_P then
+        if Confirm_P then begin
             if not Confirm(CreateNewRecordingQst, false, AdmeasProdDevelopment_PT.TableCaption(), AdmeasProdDevelopment_PT."No.") then
                 exit(false);
+        end;
 
         AdmeasProdDevelopment_PT.TestField("Item No.");
         AdmeasProdDevelopment_PT.TestField("Size Run");

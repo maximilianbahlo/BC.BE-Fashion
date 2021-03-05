@@ -208,15 +208,15 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 end;
 
                 if Qty_L > 0 then begin
-                    if AvailQty_L >= 0 then
+                    if AvailQty_L >= 0 then begin
                         if Qty_L > AvailQty_L then begin
                             TempReplenishmentLineBuffer_LTT."Quantity not possible to repl." := Qty_L - AvailQty_L;
                             Qty_L := AvailQty_L;
-                        end
-                        else begin
-                            TempReplenishmentLineBuffer_LTT."Quantity not possible to repl." := Qty_L;
-                            Qty_L := 0;
                         end;
+                    end else begin
+                        TempReplenishmentLineBuffer_LTT."Quantity not possible to repl." := Qty_L;
+                        Qty_L := 0;
+                    end;
 
                     //Bestellpunkt beachten
                     if ((TempReplenishmentLineBuffer_LTT."NOS Order Limit Quantity" > 0) and (Qty_L >= TempReplenishmentLineBuffer_LTT."NOS Order Limit Quantity")) or

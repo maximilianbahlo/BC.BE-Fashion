@@ -210,7 +210,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
     begin
         if CreateOUTPRICAT_G then begin
             TempSalesHeader_GT.Reset();
-            if TempSalesHeader_GT.Find('-') then
+            if TempSalesHeader_GT.Find('-') then begin
                 repeat
                     SaleLine_LT.Reset();
                     SaleLine_LT.SetRange("Document Type", TempSalesHeader_GT."Document Type");
@@ -238,6 +238,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
                 */
                 // ... BEDAV BL 14.03.2016
                 until TempSalesHeader_GT.Next() = 0;
+            end;
         end;
 
         /*BEDAV BL 14.03.2016 - auskommentiert

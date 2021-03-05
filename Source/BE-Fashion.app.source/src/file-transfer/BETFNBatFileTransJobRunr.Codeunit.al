@@ -26,12 +26,13 @@ codeunit 5407723 "BET FN Bat File Trans Job Runr"
             FileTransferHeader_LT.SetRange("Source Table No.", TableNo_L);
         end;
         FileTransferHeader_LT.SetRange(Status, FileTransferHeader_LT.Status::Ready);
-        if FileTransferHeader_LT.FindSet() then
+        if FileTransferHeader_LT.FindSet() then begin
             repeat
                 FileTransferHeader2_LT.LockTable();
                 FileTransferHeader2_LT.Get(FileTransferHeader_LT."No.");
                 Code(FileTransferHeader2_LT);
             until FileTransferHeader_LT.Next() = 0;
+        end;
 
         // Set Ready
         FileTransferHeader_LT.Reset();

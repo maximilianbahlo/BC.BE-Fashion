@@ -137,10 +137,12 @@ xmlport 5407551 "BET FN Contact Export"
                     ContactBusinessRelation_LT.SetRange("Link to Table", ContactBusinessRelation_LT."Link to Table"::Customer);
                     ContactBusinessRelation_LT.SetRange("Contact No.", Contact."No.");
                     //Prüfen ob Unternehmen ein Debitor hat!
-                    if ContactBusinessRelation_LT.IsEmpty() then
+                    if ContactBusinessRelation_LT.IsEmpty() then begin
                         ContactBusinessRelation_LT.SetRange("Contact No.", Contact."Company No.");
-                    if ContactBusinessRelation_LT.FindFirst() then
+                    end;
+                    if ContactBusinessRelation_LT.FindFirst() then begin
                         Customer_GT.Get(ContactBusinessRelation_LT."No.");
+                    end;
 
                 end;
 

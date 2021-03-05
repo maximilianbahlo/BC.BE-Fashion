@@ -419,7 +419,7 @@ page 5138707 "BET FN Fashion Documents"
         TableCaption_G := RecRef_PRR.Name();
 
         Rec.SetRange("Source Table", TableNo_G);
-        for i := 1 to ArrayLen(SourceArray_G) do
+        for i := 1 to ArrayLen(SourceArray_G) do begin
             case i of
                 1:
                     Rec.SetRange("Source Field 1", SourceArray_G[i] [3]);
@@ -430,6 +430,7 @@ page 5138707 "BET FN Fashion Documents"
                 4:
                     Rec.SetRange("Source Field 4", SourceArray_G[i] [3]);
             end;
+        end;
 
         SetVisibility();
     end;
@@ -439,7 +440,7 @@ page 5138707 "BET FN Fashion Documents"
     var
         i: Integer;
     begin
-        for i := 1 to ArrayLen(SourceArray_G) do
+        for i := 1 to ArrayLen(SourceArray_G) do begin
             case i of
                 1:
                     Source1Visible_G := SourceArray_G[i, 3] <> '';
@@ -450,6 +451,7 @@ page 5138707 "BET FN Fashion Documents"
                 4:
                     Source4Visible_G := SourceArray_G[i, 3] <> '';
             end;
+        end;
     end;
 }
 

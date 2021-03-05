@@ -922,12 +922,13 @@ page 5079457 "BET FN Availability Editing"
         SalesLine_GT."BET FN Size Run" := CurrentMatrixBuffer_PT."Size Run";
 
         MatrixBuffer_PT.Reset();
-        if MatrixBuffer_PT.Find('-') then
+        if MatrixBuffer_PT.Find('-') then begin
             repeat
                 TempMatrixBuffer_GTT.Init();
                 TempMatrixBuffer_GTT.TransferFields(MatrixBuffer_PT);
                 TempMatrixBuffer_GTT.Insert();
             until MatrixBuffer_PT.Next() = 0;
+        end;
     end;
 
     local procedure ModifyTempRecord()
@@ -1002,7 +1003,7 @@ page 5079457 "BET FN Availability Editing"
 
         AvailMatrixLineShow_PT.Reset();
         AvailMatrixLineShow_PT.SetRange("Line Type", AvailMatrixLineShow_PT."Line Type"::"To ship");
-        if AvailMatrixLineShow_PT.Find('-') then
+        if AvailMatrixLineShow_PT.Find('-') then begin
             repeat
                 RecRefToShip_LTR.GetTable(AvailMatrixLineShow_PT);
                 FieldRefToShip_LFR := RecRefToShip_LTR.Field(FieldNo_P);
@@ -1012,7 +1013,7 @@ page 5079457 "BET FN Availability Editing"
 
                 RecRefToShip_LTR.Modify();
             until AvailMatrixLineShow_PT.Next() = 0;
-
+        end;
 
         AvailMatrixLineShow_PT.Reset();
         AvailMatrixLineShow_PT.SetRange("Line Type", AvailMatrixLineShow_PT."Line Type"::Remaining);
@@ -1022,7 +1023,7 @@ page 5079457 "BET FN Availability Editing"
 
         AvailabilityMatrixLine_PT.Reset();
         AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::Available);
-        if AvailabilityMatrixLine_PT.Find('-') then
+        if AvailabilityMatrixLine_PT.Find('-') then begin
             repeat
                 RecRefAvail_LTR.GetTable(AvailabilityMatrixLine_PT);
 
@@ -1070,18 +1071,19 @@ page 5079457 "BET FN Availability Editing"
 
                 RecRefToShip_LTR.Modify();
             until AvailabilityMatrixLine_PT.Next() = 0
-        else
+        end else begin
             if OrderQuantity_L <> 0 then
                 FieldRefRemaining_LFR.Value(Format(OrderQuantity_L))
             else
                 FieldRefRemaining_LFR.Value('');
+        end;
 
         RecRefRemaining_LTR.Modify();
 
         AvailMatrixLineShow_PT.Reset();
         AvailMatrixLineShow_PT.SetFilter("Line Type", '%1|%2', AvailMatrixLineShow_PT."Line Type"::"To ship",
           AvailMatrixLineShow_PT."Line Type"::Remaining);
-        if AvailMatrixLineShow_PT.Find('-') then
+        if AvailMatrixLineShow_PT.Find('-') then begin
             repeat
                 UpdateTotals(AvailMatrixLineShow_PT, AvailMatrixLineShow_PT);
                 AvailabilityMatrixLine_PT.Get(CurrentAvailMatrixLine_PT."Source Type", CurrentAvailMatrixLine_PT."Source Document Type",
@@ -1090,6 +1092,7 @@ page 5079457 "BET FN Availability Editing"
                 AvailabilityMatrixLine_PT.TransferFields(AvailMatrixLineShow_PT);
                 AvailabilityMatrixLine_PT.Modify();
             until AvailMatrixLineShow_PT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1116,7 +1119,7 @@ page 5079457 "BET FN Availability Editing"
         AvailabilityMatrixLine_PT.SetFilter("Line No.", '<%1', CurrentAvailMatrixLine_PT."Line No.");
         AvailabilityMatrixLine_PT.SetFilter("Line Type", '%1|%2', AvailabilityMatrixLine_PT."Line Type"::"To ship",
           AvailabilityMatrixLine_PT."Line Type"::Available);
-        if AvailabilityMatrixLine_PT.Find('-') then
+        if AvailabilityMatrixLine_PT.Find('-') then begin
             repeat
                 if (AvailabilityMatrixLine_PT."Start Date" = CurrentAvailMatrixLine_PT."Start Date") and
                    (AvailabilityMatrixLine_PT."End Date" = CurrentAvailMatrixLine_PT."End Date") and
@@ -1137,6 +1140,7 @@ page 5079457 "BET FN Availability Editing"
                         MaxInput_L := MaxInput_L - InputDec_L;
                 end;
             until AvailabilityMatrixLine_PT.Next() = 0;
+        end;
 
         if CurrInputDec_L > MaxInput_L then
             CurrInputDec_L := MaxInput_L;
@@ -1146,7 +1150,7 @@ page 5079457 "BET FN Availability Editing"
         AvailabilityMatrixLine_PT.SetFilter("Line No.", '>%1', CurrentAvailMatrixLine_PT."Line No.");
         AvailabilityMatrixLine_PT.SetFilter("Line Type", '%1|%2', AvailabilityMatrixLine_PT."Line Type"::"To ship",
           AvailabilityMatrixLine_PT."Line Type"::Available);
-        if AvailabilityMatrixLine_PT.Find('-') then
+        if AvailabilityMatrixLine_PT.Find('-') then begin
             repeat
                 if (AvailabilityMatrixLine_PT."Start Date" = CurrentAvailMatrixLine_PT."Start Date") and
                    (AvailabilityMatrixLine_PT."End Date" = CurrentAvailMatrixLine_PT."End Date") and
@@ -1164,14 +1168,17 @@ page 5079457 "BET FN Availability Editing"
                     AvailabilityMatrixLine_PT."Line Type"::Available:
                         TempDec_L := InputDec_L;
                     AvailabilityMatrixLine_PT."Line Type"::"To ship":
-                        if InputDec_L > TempDec_L then
-                            BlockedAvail_L := BlockedAvail_L - (InputDec_L - TempDec_L)
-                        else
-                            if BlockedAvail_L >= 0 then
-                                BlockedAvail_L := BlockedAvail_L + (TempDec_L - InputDec_L);
-
+                        begin
+                            if InputDec_L > TempDec_L then
+                                BlockedAvail_L := BlockedAvail_L - (InputDec_L - TempDec_L)
+                            else begin
+                                if BlockedAvail_L >= 0 then
+                                    BlockedAvail_L := BlockedAvail_L + (TempDec_L - InputDec_L);
+                            end;
+                        end;
                 end;
             until AvailabilityMatrixLine_PT.Next() = 0;
+        end;
 
         if (BlockedAvail_L < 0) and ((MaxInput_L - CurrInputDec_L) < Abs(BlockedAvail_L)) then
             CurrInputDec_L := CurrInputDec_L + (MaxInput_L - CurrInputDec_L - Abs(BlockedAvail_L));
@@ -1191,7 +1198,7 @@ page 5079457 "BET FN Availability Editing"
     begin
         TempAvailabilityMatrixLine_GTT.Reset();
         TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Size);
-        if TempAvailabilityMatrixLine_GTT.Find('-') then
+        if TempAvailabilityMatrixLine_GTT.Find('-') then begin
             repeat
                 TempMatrixBuffer_LTT.Init();
                 TempMatrixBuffer_LTT."Entry No." := TempAvailabilityMatrixLine_GTT."Line No.";
@@ -1199,6 +1206,7 @@ page 5079457 "BET FN Availability Editing"
                 TempMatrixBuffer_LTT."Size Run" := TempAvailabilityMatrixLine_GTT."Size Run";
                 TempMatrixBuffer_LTT.Insert();
             until TempAvailabilityMatrixLine_GTT.Next() = 0;
+        end;
         TempAvailabilityMatrixLine_GTT.Reset();
 
         IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(TempMatrixBuffer_LTT);
@@ -1240,12 +1248,13 @@ page 5079457 "BET FN Availability Editing"
 
         RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
 
-        for Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 1") to AvailabilityMatrixLine_PT.FieldNo("Field 20") do
+        for Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 1") to AvailabilityMatrixLine_PT.FieldNo("Field 20") do begin
             if RecRef_LTR.FieldExist(Index_L) then begin
                 if not Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then
                     DecimalBuffer_L := 0;
                 DecimalBufferColsTotal_L := DecimalBufferColsTotal_L + DecimalBuffer_L;
             end;
+        end;
 
         AvailabilityMatrixLine_PT."Total Quantity" := DecimalBufferColsTotal_L;
 
@@ -1397,10 +1406,11 @@ page 5079457 "BET FN Availability Editing"
 
         AvailabilityMatrixLine_PT.Reset();
         AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::"To ship");
-        if AvailabilityMatrixLine_PT.Find('-') then
+        if AvailabilityMatrixLine_PT.Find('-') then begin
             repeat
                 UpdateTotals(AvailabilityMatrixLine_PT, TempAvailMatrixLineShow_GTT);
             until AvailabilityMatrixLine_PT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1427,7 +1437,7 @@ page 5079457 "BET FN Availability Editing"
         MatrixBuffer_PT.SetRange("Size Run", SalesLine_PT."BET FN Size Run");
         MatrixBuffer_PT.SetRange(Colour, SalesLine_PT."BET FN Colour");
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
-        if MatrixBuffer_PT.Find('-') then
+        if MatrixBuffer_PT.Find('-') then begin
             repeat
                 AvailabilityMatrixLine_PT.Reset();
                 AvailabilityMatrixLine_PT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
@@ -1445,6 +1455,7 @@ page 5079457 "BET FN Availability Editing"
                     RecRefSales_LTR.Modify();
                 end;
             until MatrixBuffer_PT.Next() = 0;
+        end;
 
         AvailabilityMatrixLine_PT.Reset();
         AvailabilityMatrixLine_PT.SetRange("Item No.", SalesLine_PT."No.");
@@ -1452,7 +1463,7 @@ page 5079457 "BET FN Availability Editing"
         AvailabilityMatrixLine_PT.SetRange(Colour, SalesLine_PT."BET FN Colour");
         AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::"To ship");
         AvailabilityMatrixLine_PT.SetRange("Line Modified", true);
-        if AvailabilityMatrixLine_PT.FindSet(true, false) then
+        if AvailabilityMatrixLine_PT.FindSet(true, false) then begin
             repeat
                 MatrixBuffer_PT.Reset();
                 MatrixBuffer_PT.SetRange("Item No.", SalesLine_PT."No.");
@@ -1520,23 +1531,25 @@ page 5079457 "BET FN Availability Editing"
                 AvailabilityMatrixLine_PT."Line Modified" := false;
                 AvailabilityMatrixLine_PT.Modify();
             until AvailabilityMatrixLine_PT.Next() = 0;
+        end;
 
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Size);
-        if MatrixBuffer_PT.Find('-') then
+        if MatrixBuffer_PT.Find('-') then begin
             repeat
                 TempMatrixBuffer_LTT.Init();
                 TempMatrixBuffer_LTT.TransferFields(MatrixBuffer_PT);
                 TempMatrixBuffer_LTT.Insert();
             until MatrixBuffer_PT.Next() = 0;
-
+        end;
         MatrixBuffer_PT.Reset();
 
         TempMatrixBuffer_LTT.Reset();
-        if TempMatrixBuffer_LTT.Find('-') then
+        if TempMatrixBuffer_LTT.Find('-') then begin
             repeat
                 MatrixMgt_GC.CreateTotals(MatrixBuffer_PT, TempMatrixBuffer_LTT."Entry No.");
             until TempMatrixBuffer_LTT.Next() = 0;
+        end;
 
         HasChanged_G := true;
     end;
@@ -1548,12 +1561,13 @@ page 5079457 "BET FN Availability Editing"
         MatrixBuffer_PT.DeleteAll();
 
         TempMatrixBuffer_GTT.Reset();
-        if TempMatrixBuffer_GTT.Find('-') then
+        if TempMatrixBuffer_GTT.Find('-') then begin
             repeat
                 MatrixBuffer_PT.Init();
                 MatrixBuffer_PT.TransferFields(TempMatrixBuffer_GTT);
                 MatrixBuffer_PT.Insert();
             until TempMatrixBuffer_GTT.Next() = 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1599,7 +1613,7 @@ page 5079457 "BET FN Availability Editing"
 
         AvailMatrixLine_PT.Reset();
         AvailMatrixLine_PT.SetRange("Line Type", AvailMatrixLine_PT."Line Type"::"To ship");
-        if AvailMatrixLine_PT.Find('-') then
+        if AvailMatrixLine_PT.Find('-') then begin
             repeat
                 RecRefToShip_LTR.GetTable(AvailMatrixLine_PT);
                 FieldRefToShip_LFR := RecRefToShip_LTR.Field(FieldNo_P);
@@ -1608,6 +1622,7 @@ page 5079457 "BET FN Availability Editing"
 
                 DecimalBufferToShipTotal_L := DecimalBufferToShipTotal_L + DecimalBufferToShip_L;
             until AvailMatrixLine_PT.Next() = 0;
+        end;
 
         FieldRefOrder_LFR.Value(Format(DecimalBufferToShipTotal_L - DecimalBufferOld_L + DecimalBufferCurrent_L));
 
@@ -1646,7 +1661,7 @@ page 5079457 "BET FN Availability Editing"
 
         AvailabilityMatrixLine_PT.Reset();
         AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::"To ship");
-        if AvailabilityMatrixLine_PT.Find('-') then
+        if AvailabilityMatrixLine_PT.Find('-') then begin
             repeat
                 RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
                 for Index_L := TempAvailabilityMatrixLine_GTT.FieldNo("Field 1") to TempAvailabilityMatrixLine_GTT.FieldNo("Field 20") do begin
@@ -1656,6 +1671,7 @@ page 5079457 "BET FN Availability Editing"
                 RecRef_LTR.Modify();
                 UpdateTotals(AvailabilityMatrixLine_PT, AvailabilityMatrixLine_PT);
             until AvailabilityMatrixLine_PT.Next() = 0;
+        end;
 
         AvailabilityMatrixLine_PT.Reset();
         AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::Order);
@@ -1675,7 +1691,7 @@ page 5079457 "BET FN Availability Editing"
 
         AvailMatrixLineShow_PT.Reset();
         AvailMatrixLineShow_PT.SetRange("Line Type", AvailMatrixLineShow_PT."Line Type"::"To ship");
-        if AvailMatrixLineShow_PT.Find('-') then
+        if AvailMatrixLineShow_PT.Find('-') then begin
             repeat
                 RecRef_LTR.GetTable(AvailMatrixLineShow_PT);
                 for Index_L := TempAvailabilityMatrixLine_GTT.FieldNo("Field 1") to TempAvailabilityMatrixLine_GTT.FieldNo("Field 20") do begin
@@ -1685,6 +1701,7 @@ page 5079457 "BET FN Availability Editing"
                 RecRef_LTR.Modify();
                 UpdateTotals(AvailMatrixLineShow_PT, AvailMatrixLineShow_PT);
             until AvailMatrixLineShow_PT.Next() = 0;
+        end;
 
         AvailMatrixLineShow_PT.Reset();
         AvailMatrixLineShow_PT.SetRange("Line Type", AvailMatrixLineShow_PT."Line Type"::Order);
@@ -1728,7 +1745,7 @@ page 5079457 "BET FN Availability Editing"
 
         AvailMatrixLineShow_PT.Reset();
         AvailMatrixLineShow_PT.SetRange("Line Type", AvailMatrixLineShow_PT."Line Type"::Available);
-        if AvailMatrixLineShow_PT.Find('-') then
+        if AvailMatrixLineShow_PT.Find('-') then begin
             repeat
                 RecRefAvail_LTR.GetTable(AvailMatrixLineShow_PT);
                 for Index_L := TempAvailMatrixLineShow_GTT.FieldNo("Field 1") to TempAvailMatrixLineShow_GTT.FieldNo("Field 20") do begin
@@ -1745,6 +1762,7 @@ page 5079457 "BET FN Availability Editing"
                             CompletShipmentDateFound_L := true;
                 end;
             until (AvailMatrixLineShow_PT.Next() = 0) or CompletShipmentDateFound_L;
+        end;
 
         if not CompletShipmentDateFound_L then
             Error(CompleteShipmentNotFoundErr);

@@ -29,35 +29,39 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
     begin
         case true of
             CalledByFieldNo_P in [AssemblyHeader_PT.FieldNo("Variant Code")]:
-                if AssemblyHeader_PT."Variant Code" <> '' then begin
-                    ItemVariant_LT.Get(AssemblyHeader_PT."Item No.", AssemblyHeader_PT."Variant Code");
-                    AssemblyHeader_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
-                    AssemblyHeader_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
-                    AssemblyHeader_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
-                    AssemblyHeader_PT.Validate("BET FN Size Run");
-                    AssemblyHeader_PT.Validate("BET FN Size");
-                    AssemblyHeader_PT.Validate("BET FN Colour");
-                end else begin
-                    AssemblyHeader_PT.Validate("BET FN Size Run", '');
-                    AssemblyHeader_PT.Validate("BET FN Size", '');
-                    AssemblyHeader_PT.Validate("BET FN Colour", '');
+                begin
+                    if AssemblyHeader_PT."Variant Code" <> '' then begin
+                        ItemVariant_LT.Get(AssemblyHeader_PT."Item No.", AssemblyHeader_PT."Variant Code");
+                        AssemblyHeader_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+                        AssemblyHeader_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
+                        AssemblyHeader_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
+                        AssemblyHeader_PT.Validate("BET FN Size Run");
+                        AssemblyHeader_PT.Validate("BET FN Size");
+                        AssemblyHeader_PT.Validate("BET FN Colour");
+                    end else begin
+                        AssemblyHeader_PT.Validate("BET FN Size Run", '');
+                        AssemblyHeader_PT.Validate("BET FN Size", '');
+                        AssemblyHeader_PT.Validate("BET FN Colour", '');
+                    end;
                 end;
             (CalledByFieldNo_P = AssemblyHeader_PT.FieldNo("BET FN Size Run")) or
             (CalledByFieldNo_P = AssemblyHeader_PT.FieldNo("BET FN Size")) or
             (CalledByFieldNo_P = AssemblyHeader_PT.FieldNo("BET FN Colour")):
-                if (AssemblyHeader_PT."BET FN Size Run" <> '') and (AssemblyHeader_PT."BET FN Size" <> '') and (AssemblyHeader_PT."BET FN Colour" <> '') then begin
-                    GetItemVariant_FN(ItemVariant_LT,
-                                        AssemblyHeader_PT."Item No.",
-                                        AssemblyHeader_PT."BET FN Size Run",
-                                        AssemblyHeader_PT."BET FN Size",
-                                        AssemblyHeader_PT."BET FN Colour",
-                                        true);
+                begin
+                    if (AssemblyHeader_PT."BET FN Size Run" <> '') and (AssemblyHeader_PT."BET FN Size" <> '') and (AssemblyHeader_PT."BET FN Colour" <> '') then begin
+                        GetItemVariant_FN(ItemVariant_LT,
+                                            AssemblyHeader_PT."Item No.",
+                                            AssemblyHeader_PT."BET FN Size Run",
+                                            AssemblyHeader_PT."BET FN Size",
+                                            AssemblyHeader_PT."BET FN Colour",
+                                            true);
 
-                    if ItemVariant_LT.Code <> AssemblyHeader_PT."Variant Code" then
-                        AssemblyHeader_PT.Validate("Variant Code", ItemVariant_LT.Code);
-                end else
-                    if AssemblyHeader_PT."Variant Code" <> '' then
-                        AssemblyHeader_PT.Validate("Variant Code", '');
+                        if ItemVariant_LT.Code <> AssemblyHeader_PT."Variant Code" then
+                            AssemblyHeader_PT.Validate("Variant Code", ItemVariant_LT.Code);
+                    end else
+                        if AssemblyHeader_PT."Variant Code" <> '' then
+                            AssemblyHeader_PT.Validate("Variant Code", '');
+                end;
         end;
     end;
 
@@ -88,11 +92,12 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
                   ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
                   ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
                   ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
-        end else
+        end else begin
             if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
                 exit(true)
             else
                 exit(false);
+        end;
     end;
 
     /// <summary>

@@ -146,8 +146,9 @@ table 5138669 "BET FN Calculation Template Ln"
 
             trigger OnValidate()
             begin
-                if "Sales Type" <> xRec."Sales Type" then
+                if "Sales Type" <> xRec."Sales Type" then begin
                     Validate("Sales Code", '');
+                end;
             end;
         }
         field(301; "Sales Code"; Code[20])

@@ -30,16 +30,17 @@ table 5138672 "BET FN Colour Position Matrix"
             var
                 ColAssi_LT: Record "BET FN Colours Assigned";
             begin
-                if ("Line Type" = "Line Type"::Colour) and (Colour <> '') then
-                    if ColAssi_LT.Get("Item No.", Colour) then
-                        Text := ColAssi_LT."Colour Description"
-                    else begin
+                if ("Line Type" = "Line Type"::Colour) and (Colour <> '') then begin
+                    if ColAssi_LT.Get("Item No.", Colour) then begin
+                        Text := ColAssi_LT."Colour Description";
+                    end else begin
                         ColAssi_LT.Init();
                         ColAssi_LT."Item No." := "Item No.";
                         ColAssi_LT."Colour Code" := Colour;
                         ColAssi_LT."Colour Description" := Text;
                         ColAssi_LT.Insert();
                     end;
+                end;
             end;
         }
         field(3; Text; Text[120])
@@ -216,7 +217,7 @@ table 5138672 "BET FN Colour Position Matrix"
         // 3. Farbzeilen
         ColAssi_LT.Reset();
         ColAssi_LT.SetRange(ColAssi_LT."Item No.", Item2."No.");
-        if ColAssi_LT.Find('-') then
+        if ColAssi_LT.Find('-') then begin
             repeat
                 ColourPosMx_LT.Init();
                 ColourPosMx_LT."Item No." := Item2."No.";
@@ -227,6 +228,7 @@ table 5138672 "BET FN Colour Position Matrix"
                 ColourPosMx_LT."Line Type" := ColourPosMx_LT."Line Type"::Colour;
                 ColourPosMx_LT.Insert();
             until ColAssi_LT.Next() = 0;
+        end;
     end;
 }
 

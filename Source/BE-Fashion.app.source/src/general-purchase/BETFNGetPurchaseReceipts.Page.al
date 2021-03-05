@@ -225,9 +225,10 @@ page 5232564 "BET FN Get Purchase Receipts"
                 begin
                     TempPurchRcptHeader_GTT.Reset();
                     TempPurchRcptHeader_GTT.SetRange("BET FN Pick To Invoice", true);
-                    if not TempPurchRcptHeader_GTT.IsEmpty() then
+                    if not TempPurchRcptHeader_GTT.IsEmpty() then begin
                         if Confirm(TransferPurchReceiptsQst, false) then
                             CreateInvLines();
+                    end;
                     CurrPage.Close();
                 end;
             }
@@ -316,11 +317,12 @@ page 5232564 "BET FN Get Purchase Receipts"
                 PurchRcptLine_LT.SetRange("Document No.", PurchRcptHeader_LT."No.");
                 PurchRcptLine_LT.SetFilter("Qty. Rcd. Not Invoiced", '<>%1', 0);
                 PurchRcptLine_LT.SetRange("BET FN Complete In Invoice", false);
-                if not PurchRcptLine_LT.IsEmpty() then
+                if not PurchRcptLine_LT.IsEmpty() then begin
                     if not TempPurchRcptHeader_GTT.Get(PurchRcptHeader_LT."No.") then begin
                         TempPurchRcptHeader_GTT.TransferFields(PurchRcptHeader_LT);
                         TempPurchRcptHeader_GTT.Insert();
                     end;
+                end;
             until PurchRcptHeader_LT.Next() = 0;
             Commit();
         end;
@@ -371,9 +373,10 @@ page 5232564 "BET FN Get Purchase Receipts"
                         FirstRcpt_L := false;
                     end;
 
-                    if PurchInvHeader_GT."Currency Factor" <> TempPurchRcptHeader_GTT."Currency Factor" then
+                    if PurchInvHeader_GT."Currency Factor" <> TempPurchRcptHeader_GTT."Currency Factor" then begin
                         if not Confirm(StrSubstNo(ContinueQst, TempPurchRcptHeader_GTT.FieldCaption("Currency Factor")), false) then
                             exit;
+                    end;
 
                     PurchGetReceipts_LC.SetPurchHeader(PurchInvHeader_GT);
                     PurchGetReceipts_LC.CreateInvLines(PurchRcptLines_LT);

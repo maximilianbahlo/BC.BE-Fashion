@@ -1746,14 +1746,15 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
         // beterna CLI 19.05.20 #1405...
         // statt: for i_L := FieldNo("Field 1") to FieldNo("Field 20") do
-        for i_L := Rec.FieldNo("Field 1") to Rec.FieldNo("Field 40") do
+        for i_L := Rec.FieldNo("Field 1") to Rec.FieldNo("Field 40") do begin
             // ...beterna CLI 19.05.20
             if Format(MatrixLineRecRef.Field(300 + i_L)) <> '' then begin  //Variante
-                if (RestackingType_G = RestackingType_G::Deliver) then
+                if (RestackingType_G = RestackingType_G::Deliver) then begin
                     if Format(MatrixLineRecRef.Field(i_L)) <> '' then
                         // beterna CLI 19.05.20 #1405...
                         // statt: ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
                         ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = Rec.FieldNo("Field 40"));
+                end;
                 // ...beterna CLI 19.05.20
 
                 if (RestackingType_G = RestackingType_G::Receive) then
@@ -1766,14 +1767,16 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 if ErrorText_L <> '' then
                     Error(ErrorText_L);
             end;
+        end;
 
         RestackingQuantity_G := LastRestackingQuantity_L;
 
         if (RestackingType_G = RestackingType_G::Deliver) then
             RestackingType_G := RestackingType_G::Receive
-        else
+        else begin
             if (RestackingType_G = RestackingType_G::Receive) then
                 RestackingType_G := RestackingType_G::Deliver;
+        end;
 
         CurrPage.Update(false);
 
@@ -1917,9 +1920,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 InventoryRestackingLines_LT.Insert();
             end;
 
-            if RestackTheLineReady then
+            if RestackTheLineReady then begin
                 if not CollectDelivery_G then
                     RestackingType_G := RestackingType_G::Receive;
+            end;
             CurrVariant_G := Variant_P;
         end else begin
             //Test auf abgeben
@@ -1931,9 +1935,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             if InventoryRestackingLines_LT.FindFirst() then
                 exit(NoDepositPossibleLbl);
 
-            if not (RestackWholeLine_G) then
+            if not (RestackWholeLine_G) then begin
                 if Variant_P <> CurrVariant_G then
                     exit(PlaceOnlyInSameSizeLbl);
+            end;
 
             if SplitReceive_G then begin
                 InventoryRestackingLines_LT.Reset();
@@ -2000,11 +2005,12 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                     until InventoryRestackingLines_LT.Next() = 0;
             end;
 
-            if RestackTheLineReady then
+            if RestackTheLineReady then begin
                 if not SplitReceive_G then begin
                     RestackingType_G := RestackingType_G::Deliver;
                     CurrVariant_G := '';
                 end;
+            end;
         end;
     end;
 
@@ -2245,7 +2251,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         if InvRestackingLines_LT.Find('-') then
             repeat
                 Item_LT.Get(InvRestackingLines_LT."Item No.");
-                if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then
+                if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
                     //Verteilung für Artikelvariante und Lagerort zusammen durchführen (falls Empfang aufgeteilt wurde)
                     if not TempKeepinStockQuantities_LTT.Get(InvRestackingLines_LT."Item No.", InvRestackingLines_LT."Variant Code", InvRestackingLines_LT."From Location", 0D) then begin
                         TempKeepinStockQuantities_LTT.Init();
@@ -2319,6 +2325,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                                 until (InvRestackingLines2_LT.Next() = 0) or (TempInvRestackingLines_LTT.Quantity = 0);
                         until (TempInvRestackingLines_LTT.Next() = 0) or InvRestackingLines2_LT.IsEmpty();
                     end;
+                end;
             until InvRestackingLines_LT.Next() = 0;
     end;
 

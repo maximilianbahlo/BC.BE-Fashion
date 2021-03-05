@@ -53,7 +53,7 @@ table 5407702 "BET FN GLN Participants"
                 if "Source Type" = "Source Type"::"Own ILN" then
                     TestField("Source No.", '');
 
-                if "Source No." <> '' then
+                if "Source No." <> '' then begin
                     case "Source Type" of
                         "Source Type"::Vendor:
                             begin
@@ -74,8 +74,8 @@ table 5407702 "BET FN GLN Participants"
                                 "Source Name 2" := Location_LT."Name 2";
 
                             end;
-                    end
-                else begin
+                    end;
+                end else begin
                     "Source Name" := '';
                     "Source Name 2" := '';
                 end;

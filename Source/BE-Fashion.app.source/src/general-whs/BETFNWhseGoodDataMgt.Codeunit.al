@@ -427,7 +427,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                 Count2 := 1;
             a := 0;
 
-            if ItemJournalLine_PT.Find('-') then
+            if ItemJournalLine_PT.Find('-') then begin
                 repeat
                     a += 1;
                     if a mod Count2 = 0 then begin
@@ -444,7 +444,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                         exit(false);
                     end;
 
-                    if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then
+                    if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then begin
                         if Location_LT.Get(ItemJournalLine_PT."New Location Code") and
                          Location_LT."Bin Mandatory" and
                          (ItemJournalLine_PT."New Bin Code" = '') then begin
@@ -453,7 +453,10 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                             exit(false);
                             // Window_L.Close();
                         end;
+                    end;
                 until ItemJournalLine_PT.Next() = 0;
+            end;
+
             Window_L.Close();
             exit(true);
         end;

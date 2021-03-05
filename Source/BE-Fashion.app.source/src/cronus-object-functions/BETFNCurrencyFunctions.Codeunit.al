@@ -20,10 +20,11 @@ codeunit 5138711 "BET FN Currency Functions"
         // beterna KWE 26.07.2019
         // Übernommen aus TAB4
         // Fashion BEDAV LT 20.04.15
-        if GeneralLedgerSetup_LT.Get() then
+        if GeneralLedgerSetup_LT.Get() then begin
             if GeneralLedgerSetup_LT."LCY Code" <> '' then
                 if GeneralLedgerSetup_LT."LCY Code" = Currency_PT.Code then
                     Error(IsCompanyCurrencyErr, Currency_PT.Code);
+        end;
     end;
 
     [Scope('OnPrem')]

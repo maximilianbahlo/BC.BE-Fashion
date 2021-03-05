@@ -21,11 +21,12 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         if FileTransferHeader_PT."No." = '' then begin
             FileTransferSetup_LT.TestField("File Transfer Nos.");
             NoSeriesManagement_LC.InitSeries(FileTransferSetup_LT."File Transfer Nos.", xFileTransferHeader_PT."No. Series", WorkDate(), FileTransferHeader_PT."No.", FileTransferHeader_PT."No. Series");
-        end else
+        end else begin
             if FileTransferHeader_PT."No." <> xFileTransferHeader_PT."No." then begin
                 NoSeriesManagement_LC.TestManual(FileTransferSetup_LT."File Transfer Nos.");
                 FileTransferHeader_PT."No. Series" := '';
             end;
+        end;
 
         FileTransferHeader_PT."Sleep Time Between Files" := FileTransferSetup_LT."Default Sleep Time Betw. Files";
         FileTransferHeader_PT."Max. No. of Filetransfers" := FileTransferSetup_LT."Default Max. No. of Filetrans.";
@@ -128,16 +129,19 @@ codeunit 5407720 "BET FN File Transfer Mgt"
     begin
         FileTransferLine_LT.Reset();
         FileTransferLine_LT.SetRange("Document No.", FileTransferHeader_PT."No.");
-        if FileTransferLine_LT.FindSet() then
+        if FileTransferLine_LT.FindSet() then begin
             repeat
                 FileTransferLine_LT.TestField("Local Folder");
                 FileTransferLine_LT.TestField("Remote Folder");
                 FileTransferLine_LT.TestField("File Filter");
             until FileTransferLine_LT.Next() = 0;
+        end;
 
         case FileTransferHeader_PT."Transfer Type" of
             FileTransferHeader_PT."Transfer Type"::" ":
-                Error(XInYNotSupportedErr, FileTransferHeader_PT.FieldCaption("Transfer Type"), FileTransferHeader_PT.TableCaption(), FileTransferHeader_PT."No.");
+                begin
+                    Error(XInYNotSupportedErr, FileTransferHeader_PT.FieldCaption("Transfer Type"), FileTransferHeader_PT.TableCaption(), FileTransferHeader_PT."No.");
+                end;
             FileTransferHeader_PT."Transfer Type"::"FTPS Transfer", FileTransferHeader_PT."Transfer Type"::"SFTP Transfer", FileTransferHeader_PT."Transfer Type"::"FTP Transfer":
                 begin
                     FileTransferHeader_PT.TestField(Server);
@@ -185,7 +189,7 @@ codeunit 5407720 "BET FN File Transfer Mgt"
     begin
         FileTransferLine_LT.Reset();
         FileTransferLine_LT.SetRange("Document No.", FileTransferHeader_PT."No.");
-        if FileTransferLine_LT.FindSet(true, false) then
+        if FileTransferLine_LT.FindSet(true, false) then begin
             if (FieldNo_P in [FileTransferHeader_PT.FieldNo("Transfer Type"),
                                 FileTransferHeader_PT.FieldNo(Server),
                                 FileTransferHeader_PT.FieldNo(Port),
@@ -216,6 +220,7 @@ codeunit 5407720 "BET FN File Transfer Mgt"
                         FileTransferLine_LT.ModifyAll("Max. No. of Filetransfers", FileTransferHeader_PT."Max. No. of Filetransfers", true);
                 end;
             end;
+        end;
     end;
 
     procedure GetLastSequenceNo(): Integer

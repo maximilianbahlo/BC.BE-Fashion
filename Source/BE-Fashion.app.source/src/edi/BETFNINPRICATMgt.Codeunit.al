@@ -90,7 +90,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
                     then begin
@@ -98,31 +98,34 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
+                end;
                 PreviousRecordKey_L := RecordKey_L;
 
                 case RecordKey_L of
                     ConstKeyInformation_L:
-                        if EDISetup_LT."Check BTE Key Sequence" or not HeaderCreated_L then begin
-                            INPRICATHeader_LT.Init();
-                            INPRICATHeader_LT."Import Date" := Today();
-                            INPRICATHeader_LT."Import Time" := Time();
-                            INPRICATHeader_LT."File Name" := FileName_P;
-                            INPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
+                        begin
+                            if EDISetup_LT."Check BTE Key Sequence" or not HeaderCreated_L then begin
+                                INPRICATHeader_LT.Init();
+                                INPRICATHeader_LT."Import Date" := Today();
+                                INPRICATHeader_LT."Import Time" := Time();
+                                INPRICATHeader_LT."File Name" := FileName_P;
+                                INPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
 
-                            INPRICATHeader_LT."Record Key" := RecordKey_L;
-                            INPRICATHeader_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INPRICATHeader_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INPRICATHeader_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INPRICATHeader_LT.Insert(true);
+                                INPRICATHeader_LT."Record Key" := RecordKey_L;
+                                INPRICATHeader_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                                INPRICATHeader_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                                INPRICATHeader_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                                INPRICATHeader_LT.Insert(true);
 
-                            INPRICATLine_LT.Reset();
-                            INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
-                            INPRICATLine_LT.LockTable();
-                            if INPRICATLine_LT.FindLast() then
-                                NextLineNo_L := INPRICATLine_LT."Line No." + 10000
-                            else
-                                NextLineNo_L := 10000;
-                            HeaderCreated_L := true;
+                                INPRICATLine_LT.Reset();
+                                INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
+                                INPRICATLine_LT.LockTable();
+                                if INPRICATLine_LT.FindLast() then
+                                    NextLineNo_L := INPRICATLine_LT."Line No." + 10000
+                                else
+                                    NextLineNo_L := 10000;
+                                HeaderCreated_L := true;
+                            end;
                         end;
                     ConstKeyLine_L:
                         begin
@@ -445,12 +448,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_PT."EAN (internal)" := INPRICATLine_PT.EAN;
 
         //Prüfen, ob PRICAT mit EdiPartnerCode verarbeitet werden darf
-        if INPRICATLine_PT."EDI Partner Code" <> '' then
+        if INPRICATLine_PT."EDI Partner Code" <> '' then begin
             if EDIPartnerMgt_LC.CheckEdiPartnerBlocked(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."EDI Partner Code") then begin
                 INPRICATLine_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."No Process EDI Partner", '', '');
             end;
+        end;
 
         INPRICATLine_PT."Vendor Item No. (internal)" := INPRICATLine_PT."Vendor Item No.";
         INPRICATLine_PT."Vend. Text Item No. (internal)" := INPRICATLine_PT."Vendor Item No.";
@@ -518,7 +522,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
 
         //Überprüfen des Etikettenpreises
-        if INPRICATLine_PT."Label Price (LCY)" <> '' then
+        if INPRICATLine_PT."Label Price (LCY)" <> '' then begin
             if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Label Price (LCY)")) and (DecimalBuffer_L >= 0) then
                 INPRICATLine_PT."Label Price (LCY) (internal)" := DecimalBuffer_L
             else begin
@@ -526,6 +530,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Gr. Sales Price", '', INPRICATLine_PT.FieldCaption("Label Price (LCY)"));
             end;
+        end;
 
         //Befüllen der internen Währungscode-Felder EK
         GeneralLedgerSetup_LT.Get();
@@ -935,14 +940,15 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                 EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
             INPRICATLine_PT."Has Error" := true;
 
-        end else
-
+        end else begin
             //Fehlertext, da Konvertierung nicht vorhanden
             if EDIItemCatConversion_LT."Item Category Code" = '' then begin
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
                 INPRICATLine_PT."Has Error" := true;
             end;
+        end;
+
 
         INPRICATLine_PT."Item Category (internal)" := EDIItemCatConversion_LT."Item Category Code";
         //INPRICATLine_PT."Product Group Code (internal)" := EDIItemCatConversion_LT."Product Group Code";  // beterna CLI 09.12.2018
@@ -968,8 +974,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                 EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
             INPRICATLine_PT."Has Error" := true;
 
-        end else
-
+        end else begin
             //Fehlertext, da Konvertierung nicht vorhanden
             if (EDISizeConversion_LT."Size Run (internal)" = '') or
                (EDISizeConversion_LT."Size (internal)" = '')
@@ -978,6 +983,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
                 INPRICATLine_PT."Has Error" := true;
             end;
+        end;
+
 
         INPRICATLine_PT."Size Run (internal)" := EDISizeConversion_LT."Size Run (internal)";
         INPRICATLine_PT."Size (internal)" := EDISizeConversion_LT."Size (internal)";
@@ -996,14 +1003,15 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                 EDIErrorCodesSetup_LT."IN PRICAT No Season Conversion", '', INPRICATLine_PT.FieldCaption(Season));
             INPRICATLine_PT."Has Error" := true;
 
-        end else
-
+        end else begin
             //Fehlertext, da keine Konvertierung vorhanden
             if EDISeasonConversion_LT."Season (internal)" = '' then begin
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Season Conversion", '', INPRICATLine_PT.FieldCaption(Season));
                 INPRICATLine_PT."Has Error" := true;
             end;
+        end;
+
 
         INPRICATLine_PT."Season (internal)" := EDISeasonConversion_LT."Season (internal)";
 
@@ -1021,14 +1029,15 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                 EDIErrorCodesSetup_LT."IN PRICAT No Brand Conversion", '', INPRICATLine_PT.FieldCaption("Brand/Division"));
             INPRICATLine_PT."Has Error" := true;
 
-        end else
-
+        end else begin
             //Fehlertext, da keine Konvertierung vorhanden
             if EDIBrandConversion_LT."Brand (internal)" = '' then begin
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Brand Conversion", '', INPRICATLine_PT.FieldCaption("Brand/Division"));
                 INPRICATLine_PT."Has Error" := true;
             end;
+        end;
+
 
         INPRICATLine_PT."Brand (internal)" := EDIBrandConversion_LT."Brand (internal)";
 
@@ -1047,8 +1056,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EDIErrorCodesSetup_LT.Get();
 
         //Überprüfen des Gewichts
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIWeight(INPRICATLine_PT."Gross Weight")) and (DecimalBuffer_L >= 0) then
-
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIWeight(INPRICATLine_PT."Gross Weight")) and (DecimalBuffer_L >= 0) then begin
             // Prüfen der Masseinheit des Gewichts ...
             // Wert muss KGM oder leer sein
             case true of
@@ -1061,8 +1069,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                             EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, INPRICATLine_PT.FieldCaption("Measuring Unit of Weights")), INPRICATLine_PT.FieldCaption("Measuring Unit of Weights"));
                     end;
-            end
-        else begin
+            end;
+        end else begin
             INPRICATLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, INPRICATLine_PT.FieldCaption("Gross Weight")), INPRICATLine_PT.FieldCaption("Gross Weight"));
@@ -1290,7 +1298,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             Item_LT.SetRange("Vendor Item No.", INPRICATLine_PT."Vendor Item No.");
             Item_LT.SetRange("Vendor No.", INPRICATLine_PT."Vendor No.");
 
-            if Item_LT.FindFirst() then
+            if Item_LT.FindFirst() then begin
                 if Item_LT.Next() <> 0 then
                     Error(MultipleItemsErr, INPRICATLine_PT.FieldCaption("Vendor No."), INPRICATLine_PT."Vendor No.",
                       INPRICATLine_PT.FieldCaption("Vendor Item No."), INPRICATLine_PT."Vendor Item No.")
@@ -1311,10 +1319,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                         INPRICATLine_PT.FieldError("Currency Code (Purch.)", IsNotValidErr);
 
                     GLSetup_LT.Get();
-                    if CodeBuffer_L <> GLSetup_LT."LCY Code" then
+                    if CodeBuffer_L <> GLSetup_LT."LCY Code" then begin
                         TempPurchaseLine_LTT."Unit Cost (LCY)" := CurrExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(), CodeBuffer_L,
-                          INPRICATLine_PT."Catalog Price Purchase (int.)", CurrExchangeRate_LT.ExchangeRate(WorkDate(), CodeBuffer_L))
-                    else
+                          INPRICATLine_PT."Catalog Price Purchase (int.)", CurrExchangeRate_LT.ExchangeRate(WorkDate(), CodeBuffer_L));
+                    end else
                         TempPurchaseLine_LTT."Unit Cost (LCY)" := INPRICATLine_PT."Catalog Price Purchase (int.)";
 
                     TempPurchaseLine_LTT."BET FN Gross Sales Price LCY" := INPRICATLine_PT."Suggested Retail Price (int.)";
@@ -1351,6 +1359,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                     Item_LT.Modify();
 
                 end;
+            end;
 
             INPRICATLine_PT."Item No. (internal)" := Item_LT."No.";
 
@@ -1699,8 +1708,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         //Funktion zum archivieren eines IN PRICAT Belegs...
         INPRICATHeader_LT.Reset();
         INPRICATHeader_LT.SetRange("No.", INPRICATHeader_PT."No.");
-        if INPRICATHeader_LT.FindSet(true, false) then
-            if GuiAllowed() then
+        if INPRICATHeader_LT.FindSet(true, false) then begin
+            if GuiAllowed() then begin
                 if Confirm(StrSubstNo(ArchivePricatDocumentQst, INPRICATHeader_LT."No."), false) then begin
                     //1. Setzen des Manuellen archivieren Kennzeichens auf den Zeilen..
                     INPRICATLine_LT.Reset();
@@ -1712,6 +1721,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                         INPRICATHeader_LT.FindSet(true, false);
 
                 end;
+            end;
+        end;
     end;
 
     [Scope('OnPrem')]

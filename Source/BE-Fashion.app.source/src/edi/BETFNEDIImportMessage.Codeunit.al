@@ -38,11 +38,15 @@ codeunit 5407704 "BET FN EDI Import Message"
                     INDESADVMgt_LC.ImportFromFile(FileName_G);
                 end;
             EDISetup_LT."SLSRPT Message name":
-                // !! INSLSRPTMgt_LC.SetHideDialog(HideDialog_G);
-                INSLSRPTMgt_LC.ImportFromFile(FileName_G);
+                begin
+                    // !! INSLSRPTMgt_LC.SetHideDialog(HideDialog_G);
+                    INSLSRPTMgt_LC.ImportFromFile(FileName_G);
+                end;
             EDISetup_LT."INVRPT Message name":
-                // !! ININVRPTMgt_LC.SetHideDialog(HideDialog_G);
-                ININVRPTMgt_LC.ImportFromFile(FileName_G);
+                begin
+                    // !! ININVRPTMgt_LC.SetHideDialog(HideDialog_G);
+                    ININVRPTMgt_LC.ImportFromFile(FileName_G);
+                end;
             EDISetup_LT."ORDERS Message name":
                 begin
                     INORDERSMgt_LC.SetHideDialog(HideDialog_G);
@@ -54,8 +58,10 @@ codeunit 5407704 "BET FN EDI Import Message"
                     ININVOICMgt_LC.ImportFromFile(FileName_G);
                 end;
             EDISetup_LT."REMADV Message Name":
-                Error('Verboten');
-        // INREMADVMgt_LC.ImportFromFile(FileName_G);
+                begin
+                    Error('Verboten');
+                    // INREMADVMgt_LC.ImportFromFile(FileName_G);
+                end;
         end;
     end;
 

@@ -87,7 +87,7 @@ table 5138666 "BET FN Calculation Header"
                 CalcHeader_LT: Record "BET FN Calculation Header";
                 CalculationActiveErr: Label 'Calculation %1 is active. Each modell can only have one active calculation.', Comment = '%1';
             begin
-                if (xRec.Status <> Status) then
+                if (xRec.Status <> Status) then begin
                     if (Status = Status::Active) then begin
                         CalcHeader_LT.Reset();
                         CalcHeader_LT.SetRange("Item No.", "Item No.");
@@ -95,6 +95,7 @@ table 5138666 "BET FN Calculation Header"
                         if CalcHeader_LT.Find('-') then
                             Error(CalculationActiveErr, CalcHeader_LT."No.");
                     end;
+                end;
             end;
         }
         field(10; "Create Date"; Date)
@@ -154,29 +155,39 @@ table 5138666 "BET FN Calculation Header"
                 if "Compare Code 1" <> '' then
                     case "Compare Type" of
                         "Compare Type"::Vendor:
-                            if "Compare Code 1" <> '' then begin
-                                Vend_LT.Get("Compare Code 1");
-                                "Description Calculation 1" := Vend_LT.Name;
+                            begin
+                                if "Compare Code 1" <> '' then begin
+                                    Vend_LT.Get("Compare Code 1");
+                                    "Description Calculation 1" := Vend_LT.Name;
+                                end;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 1" <> '' then begin
-                                Mat_LT.Get("Compare Code 1");
-                                "Description Calculation 1" := Mat_LT.Description;
+                            begin
+                                if "Compare Code 1" <> '' then begin
+                                    Mat_LT.Get("Compare Code 1");
+                                    "Description Calculation 1" := Mat_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Colour:
-                            if "Compare Code 1" <> '' then begin
-                                Colour_LT.Get("Compare Code 1");
-                                "Description Calculation 1" := Colour_LT.Description;
+                            begin
+                                if "Compare Code 1" <> '' then begin
+                                    Colour_LT.Get("Compare Code 1");
+                                    "Description Calculation 1" := Colour_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Country:
-                            if "Compare Code 1" <> '' then begin
-                                Country_LT.Get("Compare Code 1");
-                                "Description Calculation 1" := Country_LT.Name;
+                            begin
+                                if "Compare Code 1" <> '' then begin
+                                    Country_LT.Get("Compare Code 1");
+                                    "Description Calculation 1" := Country_LT.Name;
+                                end;
                             end;
                         "Compare Type"::"Shipping Method":
-                            if "Compare Code 1" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 1");
-                                "Description Calculation 1" := ShipMeth_LT.Description;
+                            begin
+                                if "Compare Code 1" <> '' then begin
+                                    ShipMeth_LT.Get("Compare Code 1");
+                                    "Description Calculation 1" := ShipMeth_LT.Description;
+                                end;
                             end;
                     end;
             end;
@@ -208,29 +219,39 @@ table 5138666 "BET FN Calculation Header"
                 if "Compare Code 2" <> '' then
                     case "Compare Type" of
                         "Compare Type"::Vendor:
-                            if "Compare Code 2" <> '' then begin
-                                Vend_LT.Get("Compare Code 2");
-                                "Description Calculation 2" := Vend_LT.Name;
+                            begin
+                                if "Compare Code 2" <> '' then begin
+                                    Vend_LT.Get("Compare Code 2");
+                                    "Description Calculation 2" := Vend_LT.Name;
+                                end;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 2" <> '' then begin
-                                Mat_LT.Get("Compare Code 2");
-                                "Description Calculation 2" := Mat_LT.Description;
+                            begin
+                                if "Compare Code 2" <> '' then begin
+                                    Mat_LT.Get("Compare Code 2");
+                                    "Description Calculation 2" := Mat_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Colour:
-                            if "Compare Code 2" <> '' then begin
-                                Colour_LT.Get("Compare Code 2");
-                                "Description Calculation 2" := Colour_LT.Description;
+                            begin
+                                if "Compare Code 2" <> '' then begin
+                                    Colour_LT.Get("Compare Code 2");
+                                    "Description Calculation 2" := Colour_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Country:
-                            if "Compare Code 2" <> '' then begin
-                                Country_LT.Get("Compare Code 2");
-                                "Description Calculation 2" := Country_LT.Name;
+                            begin
+                                if "Compare Code 2" <> '' then begin
+                                    Country_LT.Get("Compare Code 2");
+                                    "Description Calculation 2" := Country_LT.Name;
+                                end;
                             end;
                         "Compare Type"::"Shipping Method":
-                            if "Compare Code 2" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 2");
-                                "Description Calculation 2" := ShipMeth_LT.Description;
+                            begin
+                                if "Compare Code 2" <> '' then begin
+                                    ShipMeth_LT.Get("Compare Code 2");
+                                    "Description Calculation 2" := ShipMeth_LT.Description;
+                                end;
                             end;
                     end;
             end;
@@ -262,29 +283,39 @@ table 5138666 "BET FN Calculation Header"
                 if "Compare Code 3" <> '' then
                     case "Compare Type" of
                         "Compare Type"::Vendor:
-                            if "Compare Code 3" <> '' then begin
-                                Vend_LT.Get("Compare Code 3");
-                                "Description Calculation 3" := Vend_LT.Name;
+                            begin
+                                if "Compare Code 3" <> '' then begin
+                                    Vend_LT.Get("Compare Code 3");
+                                    "Description Calculation 3" := Vend_LT.Name;
+                                end;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 3" <> '' then begin
-                                Mat_LT.Get("Compare Code 3");
-                                "Description Calculation 3" := Mat_LT.Description;
+                            begin
+                                if "Compare Code 3" <> '' then begin
+                                    Mat_LT.Get("Compare Code 3");
+                                    "Description Calculation 3" := Mat_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Colour:
-                            if "Compare Code 3" <> '' then begin
-                                Colour_LT.Get("Compare Code 3");
-                                "Description Calculation 3" := Colour_LT.Description;
+                            begin
+                                if "Compare Code 3" <> '' then begin
+                                    Colour_LT.Get("Compare Code 3");
+                                    "Description Calculation 3" := Colour_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Country:
-                            if "Compare Code 3" <> '' then begin
-                                Country_LT.Get("Compare Code 3");
-                                "Description Calculation 3" := Country_LT.Name;
+                            begin
+                                if "Compare Code 3" <> '' then begin
+                                    Country_LT.Get("Compare Code 3");
+                                    "Description Calculation 3" := Country_LT.Name;
+                                end;
                             end;
                         "Compare Type"::"Shipping Method":
-                            if "Compare Code 3" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 3");
-                                "Description Calculation 3" := ShipMeth_LT.Description;
+                            begin
+                                if "Compare Code 3" <> '' then begin
+                                    ShipMeth_LT.Get("Compare Code 3");
+                                    "Description Calculation 3" := ShipMeth_LT.Description;
+                                end;
                             end;
                     end;
             end;
@@ -316,29 +347,39 @@ table 5138666 "BET FN Calculation Header"
                 if "Compare Code 4" <> '' then
                     case "Compare Type" of
                         "Compare Type"::Vendor:
-                            if "Compare Code 4" <> '' then begin
-                                Vend_LT.Get("Compare Code 4");
-                                "Description Calculation 4" := Vend_LT.Name;
+                            begin
+                                if "Compare Code 4" <> '' then begin
+                                    Vend_LT.Get("Compare Code 4");
+                                    "Description Calculation 4" := Vend_LT.Name;
+                                end;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 4" <> '' then begin
-                                Mat_LT.Get("Compare Code 4");
-                                "Description Calculation 4" := Mat_LT.Description;
+                            begin
+                                if "Compare Code 4" <> '' then begin
+                                    Mat_LT.Get("Compare Code 4");
+                                    "Description Calculation 4" := Mat_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Colour:
-                            if "Compare Code 4" <> '' then begin
-                                Colour_LT.Get("Compare Code 4");
-                                "Description Calculation 4" := Colour_LT.Description;
+                            begin
+                                if "Compare Code 4" <> '' then begin
+                                    Colour_LT.Get("Compare Code 4");
+                                    "Description Calculation 4" := Colour_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Country:
-                            if "Compare Code 4" <> '' then begin
-                                Country_LT.Get("Compare Code 4");
-                                "Description Calculation 4" := Country_LT.Name;
+                            begin
+                                if "Compare Code 4" <> '' then begin
+                                    Country_LT.Get("Compare Code 4");
+                                    "Description Calculation 4" := Country_LT.Name;
+                                end;
                             end;
                         "Compare Type"::"Shipping Method":
-                            if "Compare Code 4" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 4");
-                                "Description Calculation 4" := ShipMeth_LT.Description;
+                            begin
+                                if "Compare Code 4" <> '' then begin
+                                    ShipMeth_LT.Get("Compare Code 4");
+                                    "Description Calculation 4" := ShipMeth_LT.Description;
+                                end;
                             end;
                     end;
             end;
@@ -370,29 +411,39 @@ table 5138666 "BET FN Calculation Header"
                 if "Compare Code 5" <> '' then
                     case "Compare Type" of
                         "Compare Type"::Vendor:
-                            if "Compare Code 5" <> '' then begin
-                                Vend_LT.Get("Compare Code 5");
-                                "Description Calculation 5" := Vend_LT.Name;
+                            begin
+                                if "Compare Code 5" <> '' then begin
+                                    Vend_LT.Get("Compare Code 5");
+                                    "Description Calculation 5" := Vend_LT.Name;
+                                end;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 5" <> '' then begin
-                                Mat_LT.Get("Compare Code 5");
-                                "Description Calculation 5" := Mat_LT.Description;
+                            begin
+                                if "Compare Code 5" <> '' then begin
+                                    Mat_LT.Get("Compare Code 5");
+                                    "Description Calculation 5" := Mat_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Colour:
-                            if "Compare Code 5" <> '' then begin
-                                Colour_LT.Get("Compare Code 5");
-                                "Description Calculation 5" := Colour_LT.Description;
+                            begin
+                                if "Compare Code 5" <> '' then begin
+                                    Colour_LT.Get("Compare Code 5");
+                                    "Description Calculation 5" := Colour_LT.Description;
+                                end;
                             end;
                         "Compare Type"::Country:
-                            if "Compare Code 5" <> '' then begin
-                                Country_LT.Get("Compare Code 5");
-                                "Description Calculation 5" := Country_LT.Name;
+                            begin
+                                if "Compare Code 5" <> '' then begin
+                                    Country_LT.Get("Compare Code 5");
+                                    "Description Calculation 5" := Country_LT.Name;
+                                end;
                             end;
                         "Compare Type"::"Shipping Method":
-                            if "Compare Code 5" <> '' then begin
-                                ShipMeth_LT.Get("Compare Code 5");
-                                "Description Calculation 5" := ShipMeth_LT.Description;
+                            begin
+                                if "Compare Code 5" <> '' then begin
+                                    ShipMeth_LT.Get("Compare Code 5");
+                                    "Description Calculation 5" := ShipMeth_LT.Description;
+                                end;
                             end;
                     end;
             end;

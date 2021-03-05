@@ -334,23 +334,25 @@ table 5138689 "BET FN Admeasurement Scale"
 
         OldAdmeasurementLine_LT.Reset();
         OldAdmeasurementLine_LT.SetRange("Document No.", OldAdmeasurementHeader_LT."No.");
-        if OldAdmeasurementLine_LT.Find('-') then
+        if OldAdmeasurementLine_LT.Find('-') then begin
             repeat
                 AdmeasurementLine_LT.Init();
                 AdmeasurementLine_LT.TransferFields(OldAdmeasurementLine_LT);
                 AdmeasurementLine_LT."Document No." := AdmeasurementHeader_LT."No.";
                 AdmeasurementLine_LT.Insert();
             until OldAdmeasurementLine_LT.Next() = 0;
+        end;
 
         OldAdmeasurementScaleText_LT.Reset();
         OldAdmeasurementScaleText_LT.SetRange("Document No.", OldAdmeasurementHeader_LT."No.");
-        if OldAdmeasurementScaleText_LT.Find('-') then
+        if OldAdmeasurementScaleText_LT.Find('-') then begin
             repeat
                 AdmeasurementScaleText_LT.Init();
                 AdmeasurementScaleText_LT.TransferFields(OldAdmeasurementScaleText_LT);
                 AdmeasurementScaleText_LT."Document No." := AdmeasurementHeader_LT."No.";
                 AdmeasurementScaleText_LT.Insert();
             until OldAdmeasurementScaleText_LT.Next() = 0;
+        end;
 
         OldAdmeasurementHeader_LT."Active Version" := false;
         OldAdmeasurementHeader_LT.Modify();
@@ -450,12 +452,13 @@ table 5138689 "BET FN Admeasurement Scale"
                     ItemVariant_LT.SetRange("Item No.", AdmeasureHeader_PT."Item No.");
                     ItemVariant_LT.SetRange("BET FN Size Run", AdmeasureHeader_PT."Size Run");
                     ItemVariant_LT.SetRange("BET FN Size", CodeBuffer_L);
-                    if not ItemVariant_LT.IsEmpty() then
+                    if not ItemVariant_LT.IsEmpty() then begin
                         if RecRef_LRR.FieldExist(i) then begin
                             FieldRef_LFR := RecRef_LRR.Field(i);
                             FieldRef_LFR.Validate(Format(RecRefTemplate_LRR.Field(FieldIndex_L)));
                             i += 1;
                         end;
+                    end;
                 end;
             end;
             RecRef_LRR.SetTable(AdmeasureLine_LT);

@@ -568,10 +568,12 @@ page 5079311 "BET FN Item Distribution Lines"
         Descr_G := '';
         case Rec."Line Type" of
             Rec."Line Type"::Branch:
-                if Location_LT.Get(Rec."Location Code") then
-                    Descr_G := BranchTxt + ' ' + Location_LT.Code
-                else
-                    Descr_G := Rec."Location Code";
+                begin
+                    if Location_LT.Get(Rec."Location Code") then
+                        Descr_G := BranchTxt + ' ' + Location_LT.Code
+                    else
+                        Descr_G := Rec."Location Code";
+                end;
             Rec."Line Type"::Size, Rec."Line Type"::Blank:
                 Descr_G := '';
             Rec."Line Type"::Proposal:
