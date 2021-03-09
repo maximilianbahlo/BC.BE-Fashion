@@ -881,6 +881,138 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                     }
                 }
             }
+            group(FedEx)
+            {
+                Caption = 'FedEx';
+                group(ControlFedEx)
+                {
+                    Caption = 'Productive';
+                    field(FedExKey; Rec."FedEx Key")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Key.';
+                    }
+                    field(FedExAccountNumber; Rec."FedEx Account Number")
+                    {
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        ToolTip = 'Specifies the FedEx Account Number.';
+                    }
+                    field(FedExMeterNumber; Rec."FedEx Meter Number")
+                    {
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        ToolTip = 'Specifies the FedEx Meter Number.';
+                    }
+                    field(FedExPassword; Rec."FedEx Password")
+                    {
+                        ApplicationArea = All;
+                        ExtendedDatatype = Masked;
+                        ToolTip = 'Specifies the FedEx Password.';
+                    }
+                    field(FedExOfficeIntegratorID; Rec."FedEx Office Integrator ID")
+                    {
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        ToolTip = 'Specifies the FedEx Office Integrator ID.';
+                    }
+                    field(FedExProductID; Rec."FedEx Product ID")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Product ID.';
+                    }
+                    field(FedExProductVersion; Rec."FedEx Product Version")
+                    {
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        ToolTip = 'Specifies the FedEx Product Version.';
+                    }
+                    field(FedExURL; Rec."FedEx URL")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx URL.';
+                    }
+                    field(FedExShipperContact; Rec."FedEx Shipper Contact")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Shipper Contact.';
+                    }
+                    field(FedExArchiveRequest; Rec."FedEx Archive Request")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Archive Request.';
+                    }
+                    field(FedExArchiveResponse; Rec."FedEx Archive Response")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Archive Response.';
+                    }
+                    field(FedExLabelReportNo; Rec."FedEx Label Report No.")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Label Report No.';
+                    }
+                    field(FedExLabelFileType; Rec."FedEx Label File Type")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Label File Type.';
+                    }
+                }
+                group(ControlFedExTest)
+                {
+                    Caption = 'Test';
+                    field(FedExTestMode; Rec."FedEx Test Mode")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies whether to use FedEx Test Mode.';
+                    }
+                    field(FedExDeveloperTestKey; Rec."FedEx Developer Test Key")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Developer Test Key.';
+                    }
+                    field(FedExTestAccountNumber; Rec."FedEx Test Account Number")
+                    {
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        ToolTip = 'Specifies the FedEx Test Account Number.';
+                    }
+                    field(FedExTestMeterNumber; Rec."FedEx Test Meter Number")
+                    {
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        ToolTip = 'Specifies the FedEx Test Meter Number.';
+                    }
+                    field(FedExTestPassword; Rec."FedEx Test Password")
+                    {
+                        ApplicationArea = All;
+                        ExtendedDatatype = Masked;
+                        ToolTip = 'Specifies the FedEx Test Password.';
+                    }
+                    field(FedExTestOfficeIntID; Rec."FedEx Test Office Int. ID")
+                    {
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        ToolTip = 'Specifies the FedEx Test Office Integrator ID.';
+                    }
+                    field(FedExTestProductID; Rec."FedEx Test Product ID")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Test Product ID.';
+                    }
+                    field(FedExTestProductVersion; Rec."FedEx Test Product Version")
+                    {
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        ToolTip = 'Specifies the FedEx Test Product Version.';
+                    }
+                    field(FedExTestURL; Rec."FedEx Test URL")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the FedEx Test URL.';
+                    }
+                }
+            }
         }
     }
 

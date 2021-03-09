@@ -671,7 +671,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         OutStream_L: OutStream;
         LabelFileName_L: Text;
         InStream_L: InStream;
-        DoArchive_L: Boolean;
         ErrorMsg_L: Text;
         PrintLabelLbl: Label 'Print label "%1"\', Comment = '%1';
     begin

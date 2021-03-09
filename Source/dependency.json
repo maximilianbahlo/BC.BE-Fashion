@@ -2,7 +2,7 @@
     {
         "Id":  "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
         "Name":  "BE-Fashion",
-        "Version":  "17.3.20469.20605",
+        "Version":  "17.4.21491.21531",
         "Publisher":  "BE-terna GmbH",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -15,7 +15,7 @@
     {
         "Id":  "776916b8-9ccb-4b66-9272-c0542e6290de",
         "Name":  "BE-Fashion Tests",
-        "Version":  "17.3.20469.20605",
+        "Version":  "17.4.21491.21531",
         "Publisher":  "BE-terna GmbH",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",

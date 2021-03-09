@@ -590,8 +590,7 @@ table 339 "Item Application Entry"
 
         if ItemLedgEntry.Quantity < 0 then
             exit;
-
-        ItemApplnEntry.SetCurrentKey("Inbound Item Entry No.");  // BE-Fashion
+        ItemApplnEntry.SetCurrentKey("Inbound Item Entry No.");
         ItemApplnEntry.SetRange("Inbound Item Entry No.", ItemLedgEntry."Entry No.");
         ItemApplnEntry.ModifyAll("Outbound Entry is Updated", false);
     end;

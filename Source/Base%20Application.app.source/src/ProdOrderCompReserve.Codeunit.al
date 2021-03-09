@@ -264,6 +264,8 @@ codeunit 99000838 "Prod. Order Comp.-Reserve"
         if not FindReservEntry(OldProdOrderComp, OldReservEntry) then
             exit;
 
+        OnBeforeTransferPOCompToItemJnlLineCheckILE(OldProdOrderComp, NewItemJnlLine);
+
         if CheckApplFromItemEntry then
             if OppositeReservationEntry.Get(OldReservEntry."Entry No.", not OldReservEntry.Positive) then
                 if OppositeReservationEntry."Source Type" <> DATABASE::"Item Ledger Entry" then
@@ -697,6 +699,11 @@ codeunit 99000838 "Prod. Order Comp.-Reserve"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTransferPOCompToPOComp(var OldProdOrderComp: Record "Prod. Order Component"; var NewProdOrderComp: Record "Prod. Order Component")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTransferPOCompToItemJnlLineCheckILE(var ProdOrderComp: Record "Prod. Order Component"; var ItemJnlLine: record "Item Journal Line")
     begin
     end;
 

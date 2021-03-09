@@ -309,6 +309,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         AdviceLine_LT: Record "BET FN Advice Line";
         ModifyLine: Boolean;
         IsHandled: Boolean;
+        MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
     begin
         IsHandled := false;
         OnBeforeInitSourceDocumentLines(WhseRcptLine, IsHandled);
@@ -327,6 +328,12 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                     if PurchLine.Find('-') then
                         repeat
                             WhseRcptLine2.SetRange(WhseRcptLine2."Source Line No.", PurchLine."Line No.");
+
+                            // BE-Fashion ...
+                            if WhseRcptLine2.Find('-') and (WhseRcptLine2.Next() = 1) then
+                                Error(MoreThanOneXForOneYFoundErr, WhseRcptLine.TableCaption(), PurchLine.TableCaption());
+                            // ... BE-Fashion
+
                             if WhseRcptLine2.FindFirst() then begin
                                 OnAfterFindWhseRcptLineForPurchLine(WhseRcptLine2, PurchLine);
                                 if WhseRcptLine2."Source Document" = WhseRcptLine2."Source Document"::"Purchase Order" then begin

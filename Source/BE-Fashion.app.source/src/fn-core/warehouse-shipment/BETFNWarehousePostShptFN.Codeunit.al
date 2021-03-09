@@ -779,6 +779,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         SumOfQtyToShip: Decimal;
         SumOfQtyToShipBase: Decimal;
         IsHandled: Boolean;
+        MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
     begin
         IsHandled := false;
         OnBeforeHandleSalesLine(WhseShptLine, SalesLine, SalesHeader, WhseShptHeader, ModifyLine, IsHandled);
@@ -795,6 +796,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             if SalesLine.Find('-') then
                 repeat
                     SetRange("Source Line No.", SalesLine."Line No.");
+
+                    // BE-Fashion ...
+                    if WhseShptLine.FindFirst() and (WhseShptLine.Next() = 1) then
+                        Error(MoreThanOneXForOneYFoundErr, WhseShptLine.TableCaption(), SalesLine.TableCaption());
+                    // ... BE-Fashion
+
                     if Find('-') then begin
                         OnAfterFindWhseShptLineForSalesLine(WhseShptLine, SalesLine);
                         if "Source Document" = "Source Document"::"Sales Order" then begin
@@ -811,7 +818,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                             end;
 
                             OnHandleSalesLineOnSourceDocumentSalesOrderOnBeforeModifyLine(SalesLine, WhseShptLine, Invoice);
-                            ModifyLine := SalesLine."Qty. to Ship" <> SumOfQtyToShip;
+
+                            // BE-Fashion ... or ModifyLine added
+                            // statt: 
+                            // ModifyLine := SalesLine."Qty. to Ship" <> SumOfQtyToShip;
+                            ModifyLine := (SalesLine."Qty. to Ship" <> SumOfQtyToShip) or ModifyLine;
+                            // ... BE-Fashion
                             if ModifyLine then begin
                                 UpdateSaleslineQtyToShip(SalesLine, WhseShptLine, ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound, SumOfQtyToShip, SumOfQtyToShipBase);
                                 if ATOLineFound then
@@ -851,20 +863,26 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                                 ATOLink.UpdateAsmBinCodeFromWhseShptLine(ATOWhseShptLine);
                         end;
                     end else begin
-                        ModifyLine :=
-                          ((SalesHeader."Shipping Advice" = SalesHeader."Shipping Advice"::Partial) or
-                           (SalesLine.Type = SalesLine.Type::Item)) and
-                          ((SalesLine."Qty. to Ship" <> 0) or
-                           (SalesLine."Return Qty. to Receive" <> 0) or
-                           (SalesLine."Qty. to Invoice" <> 0));
+                        // BE-Fashion ...
+                        if SalesLine.Type = SalesLine.Type::Item then begin
+                            // ... BE-Fashion
+                            ModifyLine :=
+                              ((SalesHeader."Shipping Advice" = SalesHeader."Shipping Advice"::Partial) or
+                               (SalesLine.Type = SalesLine.Type::Item)) and
+                              ((SalesLine."Qty. to Ship" <> 0) or
+                               (SalesLine."Return Qty. to Receive" <> 0) or
+                               (SalesLine."Qty. to Invoice" <> 0));
 
-                        if ModifyLine then begin
-                            if "Source Document" = "Source Document"::"Sales Order" then
-                                SalesLine.Validate("Qty. to Ship", 0)
-                            else
-                                SalesLine.Validate("Return Qty. to Receive", 0);
-                            SalesLine.Validate("Qty. to Invoice", 0);
+                            if ModifyLine then begin
+                                if "Source Document" = "Source Document"::"Sales Order" then
+                                    SalesLine.Validate("Qty. to Ship", 0)
+                                else
+                                    SalesLine.Validate("Return Qty. to Receive", 0);
+                                SalesLine.Validate("Qty. to Invoice", 0);
+                            end;
+                            // BE-Fashion ...
                         end;
+                        // ... BE-Fashion 
                     end;
                     OnBeforeSalesLineModify(SalesLine, WhseShptLine, ModifyLine, Invoice);
                     if ModifyLine then

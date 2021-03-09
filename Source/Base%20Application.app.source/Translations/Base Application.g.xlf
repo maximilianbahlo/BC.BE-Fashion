@@ -18533,6 +18533,11 @@
           <note from="Developer" annotates="general" priority="2">%1 = "Package Code"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Config. Setup - NamedType PackageDataNotDefinedErr</note>
         </trans-unit>
+        <trans-unit id="Table 821815941 - Method 3381137263 - NamedType 1156462942" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose the file to upload.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Config. Setup - Method DecompressPackage - NamedType ChooseFileTitleMsg</note>
+        </trans-unit>
         <trans-unit id="Table 3346475169 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Config. Table Processing Rule</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -49148,6 +49153,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table FA Depreciation Book - NamedType OnlyOneDefaultDeprBookErr</note>
         </trans-unit>
+        <trans-unit id="Table 1786551609 - NamedType 1597664540" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An ending date for depreciation cannot be calculated automatically when the Fiscal Year 365 Days option is chosen. You must manually enter the ending date.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table FA Depreciation Book - NamedType FiscalYear365Err</note>
+        </trans-unit>
         <trans-unit id="Table 2257636781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>FA G/L Posting Buffer</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -55558,6 +55568,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Jnl. Allocation - NamedType Text000</note>
         </trans-unit>
+        <trans-unit id="Table 2386582174 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gen. Jnl. Dim. Filter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Jnl. Dim. Filter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2386582174 - Field 3684440170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Journal Template Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Jnl. Dim. Filter - Field Journal Template Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2386582174 - Field 2704330142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Journal Batch Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Jnl. Dim. Filter - Field Journal Batch Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2386582174 - Field 3586807204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Journal Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Jnl. Dim. Filter - Field Journal Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2386582174 - Field 2623957639 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimension Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Jnl. Dim. Filter - Field Dimension Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2386582174 - Field 2898021797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimension Value Filter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Jnl. Dim. Filter - Field Dimension Value Filter - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3690479385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gen. Journal Batch</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -56792,6 +56832,21 @@
           <source>Invoice for given Applies-to Invoice Id does not exist.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Journal Line - NamedType InvoiceForGivenIDDoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1806786327 - NamedType 2492167567" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You can use dimension filters for the selected recurring method. Do you want to set the filters now?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Journal Line - NamedType RecurringSetDimFilterQst</note>
+        </trans-unit>
+        <trans-unit id="Table 1806786327 - NamedType 947910636" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recurring method %1 cannot be used for the line with dimension filter setup.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - Recurring Method value</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Journal Line - NamedType RecurringMethodsDimFilterErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1806786327 - NamedType 1839389710" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recurring method %1 cannot be used for the line with dimension setup.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - Recurring Method value</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Journal Line - NamedType RecurringMethodsLineDimdErr</note>
         </trans-unit>
         <trans-unit id="Table 3016508349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gen. Journal Template</source>
@@ -63383,11 +63438,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table IC Partner - NamedType Text004</note>
         </trans-unit>
-        <trans-unit id="Table 377408248 - NamedType 1370456556" size-unit="char" translate="yes" xml:space="preserve">
-          <source>File Location for IC files</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table IC Partner - NamedType Text005</note>
-        </trans-unit>
         <trans-unit id="Table 133985070 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Image Analysis Setup</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -66197,6 +66247,11 @@
           <source>Last Full Sync Start DateTime</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Integration Table Mapping - Field Last Full Sync Start DateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3971427440 - NamedType 1974324803" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want the Integration Table Filter to include %1 entities with no value in %2 attribute?</source>
+          <note from="Developer" annotates="general" priority="2">%1 - Dataverse service name; %2 - attribute name of a Dataverse entity</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Integration Table Mapping - NamedType ConfirmIncludeEntitiesWithNoCompanyQst</note>
         </trans-unit>
         <trans-unit id="Table 4018747983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Interaction Group</source>
@@ -108358,11 +108413,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Purchase Header - NamedType DuplicatedCaptionsNotAllowedErr</note>
         </trans-unit>
-        <trans-unit id="Table 2072992664 - NamedType 196271396" size-unit="char" translate="yes" xml:space="preserve">
-          <source>There are no exchange rates for currency %1 and date %2. Do you want to add them now? Otherwise, the last change you made will be reverted.</source>
-          <note from="Developer" annotates="general" priority="2">%1 - currency code, %2 - posting date</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Purchase Header - NamedType MissingExchangeRatesQst</note>
-        </trans-unit>
         <trans-unit id="Table 2072992664 - NamedType 732925611" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1\%2</source>
           <note from="Developer" annotates="general" priority="2">Some message text 1.\Some message text 2.</note>
@@ -128037,11 +128087,6 @@
           <source>You cannot enter letters in this field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Sales Header - NamedType PhoneNoCannotContainLettersErr</note>
-        </trans-unit>
-        <trans-unit id="Table 1192395785 - NamedType 196271396" size-unit="char" translate="yes" xml:space="preserve">
-          <source>There are no exchange rates for currency %1 and date %2. Do you want to add them now? Otherwise, the last change you made will be reverted.</source>
-          <note from="Developer" annotates="general" priority="2">%1 - currency code, %2 - posting date</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Sales Header - NamedType MissingExchangeRatesQst</note>
         </trans-unit>
         <trans-unit id="Table 1192395785 - NamedType 732925611" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1\%2</source>
@@ -174073,6 +174118,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Field Monitoring Setup - Field Email Connector - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 91705155 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field Monitoring Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Field Monitoring Setup - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 91705155 - Control 2708250016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the user ID</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -187888,6 +187938,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mgt - General Tools - NamedType AggregateIsMissingMainRecordTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2082421206 - NamedType 3032905170" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The job queue entry is already running. Stop the existing job queue entry, and then schedule a new entry.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mgt - General Tools - NamedType JobQueueIsRunningErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2082421206 - NamedType 2256736944" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job to update API records</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mgt - General Tools - NamedType JobQueueEntryUpdateRecordsDescTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2082421206 - NamedType 2565632078" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A job queue entry for updating the records has been created.\\ The process may take several hours to complete. We recommend that you schedule the job for a time slot outside your organization's working hours. \\Do you want to open the Job Queue Entries and configure the Job Queue?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mgt - General Tools - NamedType JobQEntriesCreatedQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2082421206 - NamedType 2113341050" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Would you like to run the job to update the records now?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mgt - General Tools - NamedType StartJobQueueNowQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2082421206 - NamedType 3920227548" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The job queue entry will start executing shortly.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mgt - General Tools - NamedType JobQueueHasBeenStartedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2082421206 - NamedType 3578785245" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The job has been created and set to On Hold.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mgt - General Tools - NamedType JobQueueNotScheudledMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1240056625 - NamedType 431884562" size-unit="char" translate="yes" xml:space="preserve">
           <source>Integration Services Setup</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -188203,15 +188283,10 @@
           <note from="Developer" annotates="general" priority="2">%1 - field value</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit IC Dimension Value-Indent - NamedType ICDimValueIndentQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4027207143 - NamedType 3642932217" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select file to import into %1</source>
-          <note from="Developer" annotates="general" priority="2">%1 = IC Inbox Import</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IC Inbox Import - NamedType SelectFileMsg</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4027207143 - NamedType 3794734814" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Archive</source>
+        <trans-unit id="Codeunit 4027207143 - Method 1665861916 - NamedType 1156462942" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose the file to upload.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IC Inbox Import - NamedType ArchiveTok</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit IC Inbox Import - Method OnRun - NamedType ChooseFileTitleMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 4027207143 - NamedType 2784494499" size-unit="char" translate="yes" xml:space="preserve">
           <source>The selected xml file contains data sent to %1 %2. Current company's %3 is %4.</source>
@@ -188357,6 +188432,11 @@
           <source>You have created an incoming document based on an empty file. Try again with a file that contains data that you want to import.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Import Attachment - Inc. Doc. - NamedType EmptyFileMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3472643327 - Method 1458167888 - NamedType 1156462942" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose the file to upload.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Import Attachment - Inc. Doc. - Method ImportAttachment - NamedType ChooseFileTitleMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 1514482842 - NamedType 2779639592" size-unit="char" translate="yes" xml:space="preserve">
           <source>Preparing line number #1#######</source>
@@ -195248,6 +195328,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prepayment Mgt. - NamedType UpdatePurchaseOrderStatusTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3730541711 - NamedType 3156942507" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Prepayment account is assigned to a VAT product posting group where the VAT percentage is not equal to zero. This can cause posting errors when invoices have mixed VAT lines. To avoid errors, set the VAT percentage to zero for the account.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prepayment Mgt. - NamedType PrepaymentAmountHigherThanTheOrderErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3020708242 - NamedType 3179812607" size-unit="char" translate="yes" xml:space="preserve">
           <source>The bank statement that you are importing contains transactions in %1 %2. This conflicts with the %3 %4.\\Do you want to continue?</source>
           <note from="Developer" annotates="general" priority="2">%1 %2 = Currency Code EUR; %3 %4 = LCY Code DKK.</note>
@@ -198048,20 +198133,10 @@
           <note from="Developer" annotates="general" priority="2">%1 - document type, %2 - document no.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType PrintingDescriptionTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3629790854 - NamedType 4111449620" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you want to post and send the %1?</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales-Post + Email - NamedType PostAndSendInvoiceQst</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3629790854 - NamedType 198137695" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to post and save the %1?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales-Post + Email - NamedType PostAndSaveInvoiceQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3629790854 - NamedType 1567340255" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The %1 is not posted because sending document of type %1 is not supported.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales-Post + Email - NamedType NotSupportedDocumentTypeSendingErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3629790854 - NamedType 1347423359" size-unit="char" translate="yes" xml:space="preserve">
           <source>The %1 is not posted because saving document of type %1 is not supported.</source>
@@ -216202,6 +216277,26 @@
           <source>Update records that are used by the salesInvoices, salesOrders, salesCreditMemos, and purchaseInvoices APIs.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action FixSalesAndPurchaseApiRecords - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 639522025 - Action 967750803 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fix Sales Shipment Line API Records</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action FixSalesShipmentLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 639522025 - Action 967750803 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Updates records that are used by the salesShipmentLines API.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action FixSalesShipmentLine - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 639522025 - Action 3339579876 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fix Purchase Recepit Line API Records</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action FixPurchRcptLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 639522025 - Action 3339579876 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Updates records that are used by the purchaseReceiptLines API.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action FixPurchRcptLine - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 639522025 - NamedType 2865681469" size-unit="char" translate="yes" xml:space="preserve">
           <source>This action will populate the integration tables for all APIs and may take several minutes to complete. Do you want to continue?</source>
@@ -264528,6 +264623,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control Control21 - Property InstructionalText</note>
         </trans-unit>
+        <trans-unit id="Page 863257386 - Control 3295039781 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the URL of the Dynamics 365 Sales server that hosts the Dynamics 365 Sales solution that you want to connect to.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control ServerAddress - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 863257386 - Control 2782961714 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
           <source>Once coupled, you can work with and synchronize data types that are common to both services, such as customers, contacts, and sales information, and keep the data up-to-date in both locations.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -264553,10 +264653,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control Email - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 863257386 - Control 1285973296 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user name of a Dynamics 365 Sales account.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control Email - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 863257386 - Control 2575460289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Password</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control Password - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 863257386 - Control 2575460289 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the password of a Dynamics 365 Sales user account.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control Password - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 863257386 - Control 2709999185 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
           <source>This account must be a valid user in Dynamics 365 Sales that does not have the System Administrator role.</source>
@@ -264573,10 +264683,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control ImportCRMSolution - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 863257386 - Control 3483390020 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that the Dynamics 365 Sales Solution will be imported.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control ImportCRMSolution - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 863257386 - Control 3362432956 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Publish Item Availability Web Service</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control PublishItemAvailabilityService - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 863257386 - Control 3362432956 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that the Item Availability web service for Business Central is enabled.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control PublishItemAvailabilityService - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 863257386 - Control 965818357 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must assign the security role Business Central Product Availability User to your sales people in Dynamics 365 Sales.</source>
@@ -264588,6 +264708,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control NAVODataUsername - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 863257386 - Control 2162034300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user name to access Dynamics 365 OData web services.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control NAVODataUsername - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 863257386 - Control 950926879 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Business Central OData Web Service Access Key</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -264598,15 +264723,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control EnableSalesOrderIntegration - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 863257386 - Control 1464969291 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that it is possible for Dynamics 365 Sales users to submit sales orders that can then be viewed and imported in Dynamics 365.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control EnableSalesOrderIntegration - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 863257386 - Control 363420797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enable Dynamics 365 Sales Connection</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control EnableCRMConnection - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 863257386 - Control 363420797 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the connection to Dynamics 365 Sales will be enabled.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control EnableCRMConnection - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 863257386 - Control 4178696378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dynamics 365 SDK Version</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control SDKVersion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 863257386 - Control 4178696378 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Microsoft Dynamics 365 (CRM) software development kit version that is used to connect to Dynamics 365 Sales.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Connection Setup Wizard - Control SDKVersion - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 863257386 - Control 1434605951 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
           <source>To enable the connection, choose Finish. You will be asked to specify an administrative user account in Dynamics 365 Sales.</source>
@@ -279532,6 +279672,16 @@
           <source>Open the related demand forecast.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Demand Forecast Names - Action Edit Demand Forecast - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2390594980 - Action 4160816331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy Demand Forecast</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Demand Forecast Names - Action Copy Demand Forecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2390594980 - Action 4160816331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy an existing demand forecast to quickly create a similar forecast.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Demand Forecast Names - Action Copy Demand Forecast - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2918439072 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
           <source>supply planning,availability overview</source>
@@ -300862,6 +301012,21 @@
           <source>Specifies the order that the field mappings must be processed. The field mapping with the highest number will be processed first.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Generic Data Exch Fld Mapping - Control Priority - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3247555275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gen. Jnl. Dim. Filters</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gen. Jnl. Dim. Filters - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3247555275 - Control 2623957639 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code for the dimension.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gen. Jnl. Dim. Filters - Control Dimension Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3247555275 - Control 2898021797 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the filter for the dimension values.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Gen. Jnl. Dim. Filters - Control Dimension Value Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3893048636 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
           <source>posting setup,general product posting group conversion</source>
@@ -376949,7 +377114,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Purchase Invoice - Action CorrectInvoice - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4048657685 - Action 1858957841 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reverse this posted invoice and automatically create a new invoice with the same information that you can correct before posting. This posted invoice will automatically be canceled.</source>
+          <source>Reverse this posted invoice. A credit memo will be created and matched with the invoice, and the invoice will be canceled. Shipments for the invoice will be reversed. To create a new invoice with the same information, use the Copy function. When you copy an invoice, remember to post shipments for the new invoice.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Purchase Invoice - Action CorrectInvoice - Property ToolTip</note>
         </trans-unit>
@@ -377574,7 +377739,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Purchase Invoices - Action CorrectInvoice - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 407220332 - Action 1858957841 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reverse this posted invoice and automatically create a new invoice with the same information that you can correct before posting. This posted invoice will automatically be canceled.</source>
+          <source>Reverse this posted invoice. A credit memo will be created and matched with the invoice, and the invoice will be canceled. Shipments for the invoice will be reversed. To create a new invoice with the same information, use the Copy function. When you copy an invoice, remember to post shipments for the new invoice.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Purchase Invoices - Action CorrectInvoice - Property ToolTip</note>
         </trans-unit>
@@ -383844,7 +384009,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Sales Invoice - Action CorrectInvoice - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2420212404 - Action 1858957841 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reverse this posted invoice and automatically create a new invoice with the same information that you can correct before posting. This posted invoice will automatically be canceled.</source>
+          <source>Reverse this posted invoice. A credit memo will be created and matched with the invoice, and the invoice will be canceled. Shipments for the invoice will be reversed. To create a new invoice with the same information, use the Copy function. When you copy an invoice, remember to post shipments for the new invoice.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Sales Invoice - Action CorrectInvoice - Property ToolTip</note>
         </trans-unit>
@@ -384419,7 +384584,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Sales Invoices - Action CorrectInvoice - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3434938165 - Action 1858957841 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reverse this posted invoice and automatically create a new invoice with the same information that you can correct before posting. This posted invoice will automatically be canceled.</source>
+          <source>Reverse this posted invoice. A credit memo will be created and matched with the invoice, and the invoice will be canceled. Shipments for the invoice will be reversed. To create a new invoice with the same information, use the Copy function. When you copy an invoice, remember to post shipments for the new invoice.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Posted Sales Invoices - Action CorrectInvoice - Property ToolTip</note>
         </trans-unit>
@@ -419372,6 +419537,16 @@
           <source>Insert a rounding correction line in the journal. This rounding correction line will balance in LCY when amounts in the foreign currency also balance. You can then post the journal.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Recurring General Journal - Action Insert Conv. LCY Rndg. Lines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3301928242 - Action 2949307995 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set Dimension Filter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recurring General Journal - Action SetDimFilters - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3301928242 - Action 2949307995 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set a filter that can be used with the BD Balance by Dimension or RBD Reversing Balance by Dimension recurring methods. When applied, it will get the balance by dimensions from general ledger entries.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Recurring General Journal - Action SetDimFilters - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3301928242 - Action 2245087378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>P&amp;osting</source>
@@ -519418,6 +519593,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Schedule a Report - NamedType ReportScheduledMsg</note>
         </trans-unit>
+        <trans-unit id="Page 4121365587 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Monitored Field Log Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Monitored Field Log Entries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4121365587 - Control 1138905196 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the data and time when the change occurred.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -519497,6 +519677,11 @@
           <source>View or edit the retention policy.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Monitored Field Log Entries - Action RetentionPolicy - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 771575998 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Monitored Fields Worksheet</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Monitored Fields Worksheet - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 771575998 - Control 103915345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Table No.</source>
@@ -520742,11 +520927,6 @@
           <source>The Power BI Service is currently unavailable.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Upload Power BI Report - NamedType NotReadyErr</note>
-        </trans-unit>
-        <trans-unit id="Page 1931498875 - NamedType 406005956" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The file '%1' does not exist.</source>
-          <note from="Developer" annotates="general" priority="2">%1 = a file path, for example C:\temp\MyFile.pbix</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Upload Power BI Report - NamedType FileExistErr</note>
         </trans-unit>
         <trans-unit id="Page 1931498875 - NamedType 3865442186" size-unit="char" translate="yes" xml:space="preserve">
           <source>Select a PBIX report file.</source>
@@ -551174,14 +551354,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report Import Consolidation from File - NamedType Text027</note>
         </trans-unit>
         <trans-unit id="Report 2900353065 - NamedType 510963145" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Import from Text File</source>
+          <source>Import from File</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Import Consolidation from File - NamedType Text031</note>
-        </trans-unit>
-        <trans-unit id="Report 2900353065 - NamedType 3699446230" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Import from XML File</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Import Consolidation from File - NamedType Text034</note>
         </trans-unit>
         <trans-unit id="Report 2900353065 - NamedType 2424052996" size-unit="char" translate="yes" xml:space="preserve">
           <source>Imported checksum (%1) does not equal the calculated checksum (%2). The file may be corrupt.</source>
@@ -586247,6 +586422,16 @@
           <source>RB Reversing Balance</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Gen. Journal Recurring Method - EnumValue RB Reversing Balance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 616917407 - EnumValue 4193695925 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BD Balance by Dimension</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Gen. Journal Recurring Method - EnumValue BD Balance by Dimension - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 616917407 - EnumValue 1584184080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>RBD Reversing Balance by Dimension</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Gen. Journal Recurring Method - EnumValue RBD Reversing Balance by Dimension - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1976840874 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> </source>

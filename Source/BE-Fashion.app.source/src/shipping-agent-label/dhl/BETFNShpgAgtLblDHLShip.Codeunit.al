@@ -745,23 +745,17 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
 
     local procedure SaveResponseToFile(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; ResponseText_P: BigText; MsgType_P: Text) FileName_R: Text
     var
-        FileMgt_LC: Codeunit "File Management";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+        TempBlob: Codeunit "Temp Blob";
         XmlDocument_L: XmlDocument;
-        TempFileName_L: Text;
-        Window_L: Dialog;
-        File_L: File;
         OutStream_L: OutStream;
         LabelFileName_L: Text;
         InStream_L: InStream;
-        DoArchive_L: Boolean;
         ErrorMsg_L: Text;
         PrintLabelLbl: Label 'Print label %1\', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("DHL Shipping Archive Response");
-        if GuiAllowed() then
-            Window_L.Open(StrSubstNo(PrintLabelLbl, Format(TempSalHeader_GTT."Interface Type")) + '#1###############################');
         FileName_R := SalMgt_LC.GetFileName(SalMgt_LC.GetSalUrl(SalSetup_PT."DHL Shipping Archive Response"), FileNamePart_P, '', true);
 
         case MsgType_P of
@@ -770,11 +764,7 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
         end;
 
         FileName_R := FileName_R + '.' + GetFileExt(SalSetup_PT);
-        TempFileName_L := TemporaryPath() + FileMgt_LC.GetFileName(FileName_R);
-        File_L.WriteMode(true);
-        File_L.TextMode(true);
-        File_L.Create(TempFileName_L, TextEncoding::UTF8);
-        File_L.CreateOutStream(OutStream_L);
+        TempBlob.CreateOutStream(OutStream_L);
 
         SalMgt_LC.DelFromBigText('soap:', ResponseText_P);
         SalMgt_LC.DelFromBigText('bcs:', ResponseText_P);
@@ -784,7 +774,7 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
         case MsgType_P of
             'createShipmentOrder':                                                       // im XML nach Sendungsverfolungsnr. und Label suchen
                 begin
-                    File_L.CreateInStream(InStream_L);
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
 
@@ -797,7 +787,7 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
                 end;
             'getLabel':                                                                // im XML nach Label suchen
                 begin
-                    File_L.CreateInStream(InStream_L);
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
 
@@ -810,7 +800,7 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
                 end;
             'getExportDoc':                                                              // im XML nach Export Dokument suchen
                 begin
-                    File_L.CreateInStream(InStream_L);
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
 
@@ -823,7 +813,7 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
                 end;
             'sendungsverfolgung':
                 begin
-                    File_L.CreateInStream(InStream_L);
+                    TempBlob.CreateInStream(InStream_L);
                     XmlDocument_L := XmlDocument.Create();
                     XmlDocument.ReadFrom(InStream_L, XmlDocument_L);
 
@@ -836,23 +826,6 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
                     until TempSalLine_GTT.Next() = 0;
                 end;
         end;
-
-        File_L.Close();
-
-        DoArchive_L := SalSetup_PT."Archive Reponse Files";
-        if (ErrorMsg_L = '') and SalSetup_PT."Archive Reponse only Errors" then
-            DoArchive_L := false;
-        if DoArchive_L then begin
-            if GuiAllowed() then begin
-                FileMgt_LC.DownloadToFile(TempFileName_L, FileName_R);
-                Erase(TempFileName_L);
-            end else
-                Rename(TempFileName_L, FileName_R);
-        end else
-            Erase(TempFileName_L);
-
-        if GuiAllowed() then
-            Window_L.Close();
 
         if ErrorMsg_L <> '' then
             Error(ErrorMsg_L);

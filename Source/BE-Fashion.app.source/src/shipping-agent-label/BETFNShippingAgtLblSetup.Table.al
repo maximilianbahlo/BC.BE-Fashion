@@ -815,6 +815,129 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             DataClassification = CustomerContent;
         }
         #endregion
+
+        #region FedEx
+        field(800; "FedEx Archive Request"; Code[20])
+        {
+            Caption = 'FedEx Archive Request';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Shpg Agt Lbl URL".Code;
+        }
+        field(801; "FedEx Archive Response"; Code[20])
+        {
+            Caption = 'FedEx Archive Response';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Shpg Agt Lbl URL".Code;
+        }
+        field(802; "FedEx Account Number"; Integer)
+        {
+            Caption = 'FedEx Account Number';
+            DataClassification = CustomerContent;
+        }
+        field(803; "FedEx Meter Number"; Integer)
+        {
+            Caption = 'FedEx Meter Number';
+            DataClassification = CustomerContent;
+        }
+        field(804; "FedEx Office Integrator ID"; Integer)
+        {
+            Caption = 'FedEx Office Integrator ID';
+            DataClassification = CustomerContent;
+        }
+        field(805; "FedEx Product ID"; Code[10])
+        {
+            Caption = 'FedEx Product ID';
+            DataClassification = CustomerContent;
+        }
+        field(806; "FedEx Product Version"; Integer)
+        {
+            Caption = 'FedEx Product Version';
+            DataClassification = CustomerContent;
+        }
+        field(807; "FedEx URL"; Code[20])
+        {
+            Caption = 'FedEx URL';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Shpg Agt Lbl URL".Code;
+        }
+        field(808; "FedEx Test Mode"; Boolean)
+        {
+            Caption = 'FedEx Test Mode';
+            DataClassification = CustomerContent;
+        }
+        field(809; "FedEx Label Report No."; Integer)
+        {
+            BlankZero = true;
+            Caption = 'FedEx Label Report No.';
+            DataClassification = CustomerContent;
+            MinValue = 0;
+            TableRelation = Object.ID where(Type = const(Report));
+            ValidateTableRelation = false;
+        }
+        field(810; "FedEx Label File Type"; Enum "BET FN Shipping Agent Label File Type")
+        {
+            Caption = 'FedEx Label File Type';
+            DataClassification = CustomerContent;
+        }
+        field(811; "FedEx Test Account Number"; Integer)
+        {
+            Caption = 'FedEx Test Account Number';
+            DataClassification = CustomerContent;
+        }
+        field(812; "FedEx Test Meter Number"; Integer)
+        {
+            Caption = 'FedEx Test Meter Number';
+            DataClassification = CustomerContent;
+        }
+        field(813; "FedEx Test Office Int. ID"; Integer)
+        {
+            Caption = 'FedEx Test Office Integrator ID';
+            DataClassification = CustomerContent;
+        }
+        field(814; "FedEx Test Product ID"; Code[10])
+        {
+            Caption = 'FedEx Test Product ID';
+            DataClassification = CustomerContent;
+        }
+        field(815; "FedEx Test Product Version"; Integer)
+        {
+            Caption = 'FedEx Test Product Version';
+            DataClassification = CustomerContent;
+        }
+        field(816; "FedEx Test URL"; Code[20])
+        {
+            Caption = 'FedEx Test URL';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Shpg Agt Lbl URL".Code;
+        }
+        field(817; "FedEx Password"; Text[30])
+        {
+            Caption = 'FedEx Password';
+            DataClassification = CustomerContent;
+        }
+        field(818; "FedEx Test Password"; Text[30])
+        {
+            Caption = 'FedEx Test Password';
+            DataClassification = CustomerContent;
+        }
+        field(819; "FedEx Developer Test Key"; Text[30])
+        {
+            Caption = 'FedEx Developer Test Key';
+            DataClassification = CustomerContent;
+        }
+        field(820; "FedEx Key"; Text[30])
+        {
+            Caption = 'FedEx Key';
+            DataClassification = CustomerContent;
+        }
+        field(821; "FedEx Shipper Contact"; Code[20])
+        {
+            Caption = 'FedEx Shipper Contact';
+            DataClassification = CustomerContent;
+            TableRelation = Contact;
+        }
+        #endregion
+
         #region Internal
         field(1000; "Attachment Type for Label"; Code[10])
         {

@@ -586,7 +586,7 @@ table 77 "Report Selections"
 
         DocumentContent := '';
         if ServerEmailBodyFilePath <> '' then
-            DocumentContent := FileManagement.GetFileContent(ServerEmailBodyFilePath);
+            DocumentContent := FileManagement.GetFileContents(ServerEmailBodyFilePath);
     end;
 
     [Obsolete('Replaced by GetHtmlreportForCust().', '17.0')]
