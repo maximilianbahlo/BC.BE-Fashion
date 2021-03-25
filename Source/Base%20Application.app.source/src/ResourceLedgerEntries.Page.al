@@ -271,8 +271,8 @@ page 202 "Resource Ledger Entries"
     begin
         SetDimVisibility();
 
-        if GetFilters <> '' then
-            if FindFirst then;
+        if (GetFilters() <> '') and not Find() then
+            if FindFirst() then;
     end;
 
     var

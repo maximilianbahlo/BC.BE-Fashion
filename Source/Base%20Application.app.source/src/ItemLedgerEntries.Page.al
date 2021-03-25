@@ -480,8 +480,8 @@ page 38 "Item Ledger Entries"
 
     trigger OnOpenPage()
     begin
-        if GetFilters <> '' then
-            if FindFirst then;
+        if (GetFilters() <> '') and not Find() then
+            if FindFirst() then;
 
         SetDimVisibility();
     end;

@@ -67,6 +67,18 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
             {
                 NamespacePrefix = 'cbc';
             }
+            textelement(taxcurrencycodelcy)
+            {
+                NamespacePrefix = 'cbc';
+                XmlName = 'TaxCurrencyCode';
+
+                trigger OnBeforePassVariable()
+                begin
+                    PEPPOLMgt.GetTaxTotalInfoLCY(SalesHeader, TaxAmountLCY, TaxCurrencyCodeLCY, TaxTotalCurrencyIDLCY);
+                    if TaxCurrencyCodeLCY = '' then
+                        currXMLport.Skip();
+                end;
+            }
             textelement(AccountingCost)
             {
                 NamespacePrefix = 'cbc';
@@ -684,8 +696,8 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
 
                                 trigger OnBeforePassVariable()
                                 begin
-                                    if schemeID = '' then
-                                        currXMLport.Skip;
+                                    if CustPartyLegalEntityIDSchemeID = '' then
+                                        currXMLport.Skip();
                                 end;
                             }
 
@@ -1101,10 +1113,6 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                     {
                         NamespacePrefix = 'cbc';
                         XmlName = 'ID';
-                        textattribute(taxcategoryschemeid)
-                        {
-                            XmlName = 'schemeID';
-                        }
                     }
                     textelement(Percent)
                     {
@@ -1142,7 +1150,7 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                       Amount,
                       AllowanceChargeCurrencyID,
                       TaxCategoryID,
-                      TaxCategorySchemeID,
+                      DummyVar,
                       Percent,
                       AllowanceChargeTaxSchemeID);
 
@@ -1191,9 +1199,6 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                         {
                             NamespacePrefix = 'cbc';
                             XmlName = 'ID';
-                            textattribute(schemeID)
-                            {
-                            }
                         }
                         textelement(taxcategorypercent)
                         {
@@ -1240,7 +1245,7 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                           TransactionCurrencyTaxAmount,
                           TransCurrTaxAmtCurrencyID,
                           TaxTotalTaxCategoryID,
-                          schemeID,
+                          DummyVar,
                           TaxCategoryPercent,
                           TaxTotalTaxSchemeID);
 
@@ -1255,6 +1260,26 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                       TempVATAmtLine,
                       TaxAmount,
                       TaxTotalCurrencyID);
+                end;
+            }
+            textelement(taxtotallcy)
+            {
+                NamespacePrefix = 'cac';
+                XmlName = 'TaxTotal';
+                textelement(taxamountlcy)
+                {
+                    NamespacePrefix = 'cbc';
+                    XmlName = 'TaxAmount';
+                    textattribute(taxtotalcurrencyidlcy)
+                    {
+                        XmlName = 'currencyID';
+                    }
+                }
+
+                trigger OnBeforePassVariable()
+                begin
+                    if TaxTotalCurrencyIDLCY = '' then
+                        currXMLport.Skip();
                 end;
             }
             textelement(LegalMonetaryTotal)
@@ -1715,10 +1740,6 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                         {
                             NamespacePrefix = 'cbc';
                             XmlName = 'ID';
-                            textattribute(itemschemeid)
-                            {
-                                XmlName = 'schemeID';
-                            }
                         }
                         textelement(invoicelinetaxpercent)
                         {
@@ -1747,7 +1768,7 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                             PEPPOLMgt.GetLineItemClassfiedTaxCategoryBIS(
                               SalesLine,
                               ClassifiedTaxCategoryID,
-                              ItemSchemeID,
+                              DummyVar,
                               InvoiceLineTaxPercent,
                               ClassifiedTaxCategorySchemeID);
                         end;
