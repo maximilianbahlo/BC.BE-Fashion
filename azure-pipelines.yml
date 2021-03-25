@@ -83,6 +83,7 @@ stages:
         TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\'
         OverWrite: true
   - job: Publish
+    condition: succeededOrFailed()
     dependsOn: CopySources
     steps:
     - task: PowerShell@2

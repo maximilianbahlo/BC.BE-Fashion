@@ -445,6 +445,11 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         end;
         PostAsInvoiceSalesLine_PT.Validate(Quantity);
 
+        // Geänderte Lagerorte und ggf. Lagerplätze berücksichtigen
+        PostAsInvoiceSalesLine_PT.Validate("Location Code", SalesLine_PT."Location Code");
+        if SalesLine_PT."Bin Code" <> '' then
+            PostAsInvoiceSalesLine_PT.Validate("Bin Code", SalesLine_PT."Bin Code");
+
         PostAsInvoiceSalesLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
         //PostAsInvoiceSalesLine_PT.Validate("Unit Price",SalesLine_PT."Unit Price");
         PostAsInvoiceSalesLine_PT.Validate("Line Discount %", SalesLine_PT."Line Discount %");
@@ -620,6 +625,26 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
                 WhichLine_P::One:
                     SalesLine_PT."BET FN Is Innercompany Posting" := false;
             end;
+    end;
+
+    /// <summary>
+    /// Innercompany-Handling bei Gesteuerter Einlag. u. Kommissionierung. Bin Code soll von Verkaufsauftragszeile auf Rechnungszeile übernommen werden
+    /// Buchung der Lagerplatzposten erfolgt dadurch durch die VK-Rechnung, welche ansonsten den Ausgleichsstellplatz bebuchen würde.
+    /// </summary>
+    /// <param name="WarehouseJournalLine"></param>
+    /// <param name="ItemJournalLine"></param>
+    /// <param name="Location"></param>
+    /// <param name="Bin"></param>
+    procedure SetBinOnSalesInvoiceLine(var WarehouseJournalLine: Record "Warehouse Journal Line"; ItemJournalLine: Record "Item Journal Line"; Location: Record Location; Bin: Record Bin)
+    begin
+        // ItemJournalLine."Document Type" = Sales Invoice wenn SalesReceivablesSetup."Shipment on Invoice" = false
+        // ItemJournalLine."Document Type" = Sales Shipment wenn SalesReceivablesSetup."Shipment on Invoice" = true
+        if Location."Bin Mandatory" and ItemJournalLine."BET FN Is Innercompany Posting" then begin
+            Bin.Get(ItemJournalLine."Location Code", ItemJournalLine."Bin Code");
+            WarehouseJournalLine."From Bin Code" := Bin.Code;
+            WarehouseJournalLine."From Zone Code" := Bin."Zone Code";
+            WarehouseJournalLine."From Bin Type Code" := Bin."Bin Type Code";
+        end;
     end;
 }
 

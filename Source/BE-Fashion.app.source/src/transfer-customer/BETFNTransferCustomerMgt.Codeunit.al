@@ -358,8 +358,10 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
             Error(DocsNotFountErr, Location_LT.FieldCaption("BET FN Trans With Inv Cr Memo"));
 
         Clear(SalesPost_LC);
+        SalesPost_LC.SetSuppressCommit(true);
         SalesPost_LC.Run(PostAsInvoiceSalesHeader_LT);
         Clear(PurchPost_LC);
+        PurchPost_LC.SetSuppressCommit(true);
         PurchPost_LC.Run(PostAsInvoicePurchHeader_LT);
 
         TransferCustomerBuffer_LC.ClearBuffer();
@@ -695,6 +697,28 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ValueEntry_LT.SetRange("Location Code", SalesHeader_PT."BET FN Transfer Cust Loc Code");
         ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
         exit(ValueEntry_LT."Item Ledger Entry Quantity");
+    end;
+
+    /// <summary>
+    /// Handler that decides if whse jnl line should be posted.
+    /// </summary>
+    /// <param name="PostedWhseShipmentLine"></param>
+    /// <returns></returns>
+    procedure CheckPostWhseJnlForTransferCustomer(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"): Boolean
+    var
+        SalesHeader: Record "Sales Header";
+        Location: Record Location;
+    begin
+        if PostedWhseShipmentLine."Source Type" <> DATABASE::"Sales Line" then
+            exit(true);
+
+        SalesHeader.Get(PostedWhseShipmentLine."Source Subtype", PostedWhseShipmentLine."Source No.");
+        if not IsTransferCustomerWorkingDoc(SalesHeader) then
+            exit(true);
+
+        SalesHeader.TestField("BET FN Transfer Cust Loc Code");
+        Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
+        exit(not Location."BET FN Trans With Inv Cr Memo");
     end;
 }
 

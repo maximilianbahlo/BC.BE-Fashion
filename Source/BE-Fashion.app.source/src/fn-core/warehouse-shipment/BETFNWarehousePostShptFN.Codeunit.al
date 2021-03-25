@@ -1,6 +1,6 @@
 /// <summary>
 /// Diese Codeunit ersetzt Codeunit 5763 "Whse.-Post Shipment" aus Cronus. Anpassungen in den Cronusfunktionen sind mit 'BE-Fashion' gekennzeichnet.
-/// [warehouse-shipment]
+/// [warehouse-shipment] [transfer-customer]
 /// Modules: 
 /// </summary>
 codeunit 5138662 "BET FN Warehouse Post Shpt"
@@ -1542,7 +1542,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     var
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
     begin
-        if CreateInvoice_G then begin
+        // [transfer-customer] Für Umlagerungsdebitoren wird nie eine Rechnung aus WA erstellt.
+        if CreateInvoice_G and (not SalesHeader."BET FN Transfer Customer") then begin
             PostedWhseShpmtHeader_LT.Get(ShippingNo_P);
             BETFNCreateInvoiceFromPstdWhseSh(PostedWhseShpmtHeader_LT);
         end;

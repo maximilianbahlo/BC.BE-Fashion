@@ -437,6 +437,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
                     if Location_LT.Get(ItemJournalLine_PT."Location Code") and
                      Location_LT."Bin Mandatory" and
+                     (not ItemJournalLine_PT."Warehouse Adjustment") and // whse adjustment für full-wms wird ohne bin gebucht
                      (ItemJournalLine_PT."Bin Code" = '') then begin
                         if ShowError_P then
                             Error(BinNotDefinedErr, ItemJournalLine_PT."Line No.", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");

@@ -1,5 +1,5 @@
 /// <summary>
-/// [warehouse-shipment]
+/// [warehouse-shipment] [transfer-customer] [innercompany-posting]
 /// Modules: 
 /// </summary>
 codeunit 5079445 "BET FN Whse Post Shpt Funcs"
@@ -317,6 +317,26 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         Item_LT.Get(PostedWhseShptLine."Item No.");
         WhseJnlLine."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
         WhseJnlLine."BET FN Item No 2" := Item_LT."No. 2";
+    end;
+
+    /// <summary>
+    /// Handler that decides if the whse entries will be posted.
+    /// </summary>
+    /// <param name="PostedWhseShipmentLine"></param>
+    /// <param name="TempTrackingSpecification"></param>
+    /// <param name="IsHandled"></param>
+    procedure CheckIfPostWhseJnlLine(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
+    var
+        BETFNWarehouseJnlLnBuf: Codeunit "BET FN Warehouse Jnl Ln Buf";
+        BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
+    begin
+        if (not BETFNTransferCustomerMgt.CheckPostWhseJnlForTransferCustomer(PostedWhseShipmentLine)) then begin
+            // [transfer-customer] [innercompany-posting] Keine Buchung von Lagerplatzposten für Umlagerungsdebitoren + Innercompany (Uml. per Rechnung). Buchung der Posten erfolgt aus VK-Rechnung.
+            IsHandled := true;
+        end else begin
+            // Nachgelagerte Lagerplatzpostenbuchung
+            BETFNWarehouseJnlLnBuf.FashionWhsePostingForWhseShipment_FN(PostedWhseShipmentLine, TempTrackingSpecification, IsHandled);
+        end;
     end;
 }
 

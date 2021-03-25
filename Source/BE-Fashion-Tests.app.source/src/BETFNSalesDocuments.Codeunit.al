@@ -2522,6 +2522,102 @@ codeunit 92003 "BET FN Sales Documents"
         InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
     end;
 
+    [Test]
+    procedure CheckRealGrossSPOnILEForPostedSalesOrder()
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+    begin
+        // beterna SKe 23.03.2021
+        // [FEATURE] [Sales]
+        // [SCENARIO] Check "Realized Gross Sales Price (L." on ILE posted by a sales order. FN Ticket #1544 #13337.
+
+        Initialize();
+
+        // [GIVEN] Create sales order
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+
+        // [WHEN] Ship sales order (post and invoice).
+        LibrarySales.PostSalesDocument(SalesHeader, true, true);
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.FindSet();
+        repeat
+
+            SalesShipmentLine.Reset();
+            SalesShipmentLine.SetRange("Order No.", SalesLine."Document No.");
+            SalesShipmentLine.SetRange("Order Line No.", SalesLine."Line No.");
+            SalesShipmentLine.FindFirst();
+
+            // [THEN] Verify "Realized Gross Sales Price (L." on ILE.
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Document No.", SalesShipmentLine."Document No.");
+            ItemLedgerEntry.SetRange("Document Line No.", SalesShipmentLine."Line No.");
+            ItemLedgerEntry.SetRange("Document Type", ItemLedgerEntry."Document Type"::"Sales Shipment");
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
+            ItemLedgerEntry.FindFirst();
+            Assert.AreEqual(SalesLine."BET FN Real Gs Sales Pr LCY", ItemLedgerEntry."BET FN Real Gs Sales Pr LCY", 'Realized Gross Sales Price differs');
+        until SalesLine.Next() = 0;
+
+        // [THEN] Verify "Suggested Retail Price" on Sales Line
+    end;
+
+    [Test]
+    procedure CheckRealGrossSPOnILEForPostedSalesInvoice()
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        PostedSalesInvoiceCode: Code[20];
+    begin
+        // beterna SKe 23.03.2021
+        // [FEATURE] [Sales]
+        // [SCENARIO] Check "Realized Gross Sales Price (L." on ILE posted by a sales invoice. FN Ticket #1544 #13337.
+
+        Initialize();
+
+        // [GIVEN] Create sales invoice
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
+        Location."BET FN Allow SalesInv ItemShpt" := true;
+        Location.Modify();
+
+        LibrarySalesFN.CreateSalesInvoice(SalesHeader, Location.Code, '');
+
+        // [WHEN] Post sales credit memo
+        PostedSalesInvoiceCode := LibrarySales.PostSalesDocument(SalesHeader, true, true); // Ship, Invoice
+
+        // [THEN] Verify "Realized Gross Sales Price (L." on ILE.
+        SalesInvoiceLine.Reset();
+        SalesInvoiceLine.SetRange("Document No.", PostedSalesInvoiceCode);
+        SalesInvoiceLine.FindSet();
+        repeat
+            SalesShipmentLine.Reset();
+            SalesShipmentLine.SetRange("No.", SalesInvoiceLine."No.");
+            SalesShipmentLine.SetRange("Variant Code", SalesInvoiceLine."Variant Code");
+            SalesShipmentLine.SetRange(Quantity, SalesInvoiceLine.Quantity);
+            SalesShipmentLine.SetRange("Unit Price", SalesInvoiceLine."Unit Price");
+            SalesShipmentLine.FindFirst();
+
+            // [THEN] Verify "Realized Gross Sales Price (L." on ILE.
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Document No.", SalesShipmentLine."Document No.");
+            ItemLedgerEntry.SetRange("Document Line No.", SalesShipmentLine."Line No.");
+            ItemLedgerEntry.SetRange("Document Type", ItemLedgerEntry."Document Type"::"Sales Shipment");
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
+            ItemLedgerEntry.FindFirst();
+            Assert.AreEqual(SalesInvoiceLine."BET FN Real Gs Sales Pr LCY", ItemLedgerEntry."BET FN Real Gs Sales Pr LCY", 'Realized Gross Sales Price differs');
+        until SalesInvoiceLine.Next() = 0;
+    end;
+
     #region helpers
 
     local procedure ReleaseWarehouseDocument(DocumentNo: Code[20]): Code[20]

@@ -1,16 +1,16 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5763 "Whse.-Post Shipment".
-/// Modules: [cronus-object-functions] [general-whs] [fn-core] [fashion-documents]
+/// Modules: [warehouse-shipment] [fashion-documents] 
 /// </summary>
 codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", 'OnBeforePostWhseJnlLine', '', false, false)]
     local procedure OnBeforePostWhseJnlLine_FN(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     var
-        WarehouseJournalLineBuffer_LC: Codeunit "BET FN Warehouse Jnl Ln Buf";
+        BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
-        // [general-whs] Nachgelagerte Lagerplatzpostenbuchung
-        WarehouseJournalLineBuffer_LC.FashionWhsePostingForWhseShipment_FN(PostedWhseShipmentLine, TempTrackingSpecification, IsHandled);
+        // Handler that decides if the whse entries will be posted.
+        BETFNWhsePostShptFuncs.CheckIfPostWhseJnlLine(PostedWhseShipmentLine, TempTrackingSpecification, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", 'OnBeforeDeleteUpdateWhseShptLine', '', false, false)]
@@ -18,7 +18,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
-        // [fn-core] Delete warehouse shipment line after posting.
+        // [warehouse-shipment] Delete warehouse shipment line after posting.
         BETFNWhsePostShptFuncs.SetDeleteWhseShptLine(WhseShptLine, DeleteWhseShptLine);
     end;
 
@@ -27,7 +27,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
-        // [fn-core] Fill FN fields from sales line.
+        // [warehouse-shipment] Fill FN fields from sales line.
         BETFNWhsePostShptFuncs.FillWhseShpmtLineFields(WarehouseShipmentLine);
     end;
 
@@ -36,7 +36,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
-        // [fn-core] Delete warehouse shipment lines (optional keine WE-Teillieferungen).
+        // [warehouse-shipment] Delete warehouse shipment lines (optional keine WE-Teillieferungen).
         BETFNWhsePostShptFuncs.DeleteWhseShptLines(WhseShptHeaderParam);
     end;
 
@@ -45,7 +45,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
-        // [fn-core] Fill FN fields.
+        // [warehouse-shipment] Fill FN fields.
         BETFNWhsePostShptFuncs.FillFNFieldsInPostedWhseShptLine(PostedWhseShptLine, WhseShptLine);
     end;
 
@@ -54,7 +54,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
-        // [fn-core] Fill FN fields.
+        // [warehouse-shipment] Fill FN fields.
         BETFNWhsePostShptFuncs.FillFNFieldsOnWarehouseJournalLine(WarehouseJournalLine, PostedWhseShipmentLine);
     end;
 

@@ -115,15 +115,6 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         SalesPostFunctions_LC.FilterEmptySalesLines(SalesLine, SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnPostItemJnlLineOnBeforeTransferReservToItemJnlLine', '', false, false)]
-    local procedure OnPostItemJnlLineOnBeforeTransferReservToItemJnlLine_FN(SalesLine: Record "Sales Line"; ItemJnlLine: Record "Item Journal Line")
-    var
-        SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
-    begin
-        // [cronus-object-functions] FN-Felder füllen vor Buchung der ItemJnlLine.
-        SalesPostFunctions_LC.FillFNFieldsInPostItemJnlLine_FN(ItemJnlLine, SalesLine);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforePurchRcptLineInsert', '', false, false)]
     local procedure OnBeforePurchRcptLineInsert_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchOrderLine: Record "Purchase Line"; DropShptPostBuffer: Record "Drop Shpt. Post. Buffer"; CommitIsSuppressed: Boolean)
     var
@@ -342,6 +333,16 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     begin
         // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
         TransferCustomerMgt_LC.DisableForTransferCustomer(SalesHeader, IsHandled);
+    end;
+
+
+    [EventSubscriber(ObjectType::Codeunit, 80, 'OnPostItemJnlLineOnAfterPrepareItemJnlLine', '', false, false)]
+    local procedure OnPostItemJnlLineOnAfterPrepareItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    var
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+    begin
+        // FN-Felder füllen vor Buchung der ItemJnlLine
+        BETFNSalesPostingFunctions.FillFNFieldsInPostItemJnlLine_FN(ItemJournalLine, SalesLine);
     end;
 
 }

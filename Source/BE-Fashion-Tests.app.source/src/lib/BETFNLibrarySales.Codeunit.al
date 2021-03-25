@@ -6,10 +6,11 @@ codeunit 92000 "BET FN Library - Sales"
         LibraryUtility: Codeunit "Library - Utility";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibraryRandom: Codeunit "Library - Random";
         LibraryERM: Codeunit "Library - ERM";
         LibrarySales: Codeunit "Library - Sales";
+        BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
 
     trigger OnRun()
     begin
@@ -47,7 +48,7 @@ codeunit 92000 "BET FN Library - Sales"
         SalesHeader.Modify();
 
         FOR Counter := 1 TO 1 + LibraryRandom.RandInt(8) DO BEGIN
-            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
             IF UseBins_P THEN BEGIN
                 // Create new bin
@@ -94,7 +95,7 @@ codeunit 92000 "BET FN Library - Sales"
 
         SalesHeader.Modify();
 
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
         FOR Counter := 1 TO 1 + LibraryRandom.RandInt(8) DO BEGIN
@@ -281,8 +282,8 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLine.DeleteAll();
 
         FOR Counter := 1 TO 1 DO BEGIN
-            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
-            LibraryInventoryFN.CreateAdvTextMgtForItem(Item, AdvancedTextMgtHeader, AdvancedTextMgtLine);
+            BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+            BETFNLibraryInventory.CreateAdvTextMgtForItem(Item, AdvancedTextMgtHeader, AdvancedTextMgtLine);
             Quantity := 1;
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
         END;
@@ -334,7 +335,7 @@ codeunit 92000 "BET FN Library - Sales"
     /// <summary>
     /// CreateFashion Sales Order for Transfer Customer
     /// </summary>
-    procedure CreateSalesOrderTransferCustomer_FN(var SalesHeader: Record "Sales Header"; TransfWithInvoiceCrMemo: Boolean; UseBins_P: Boolean)
+    procedure CreateSalesOrderTransferCustomer_FN(var SalesHeader: Record "Sales Header"; TransfWithInvoiceCrMemo: Boolean; var TransferFromLocation: Record "Location")
     var
         Bin: Record Bin;
         Customer: Record Customer;
@@ -353,10 +354,6 @@ codeunit 92000 "BET FN Library - Sales"
         // Transfer-to
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         // Transfer-from  -> require Shipment
-        if UseBins_P then
-            LibraryWarehouse.CreateLocationWMS(Location2, true, false, false, true, true)
-        else
-            LibraryWarehouse.CreateLocationWMS(Location2, false, false, false, false, true);
 
         // Create customer with transfer location code
         Customer.Get(LibrarySales.CreateCustomerNo());
@@ -378,7 +375,7 @@ codeunit 92000 "BET FN Library - Sales"
         OrderType.SetRange("Check Availability", false);
         CreateOrderType_FN(OrderType, true);
         SalesHeader."BET FN Order Type Variable" := OrderType.Code;
-        SalesHeader.Validate("Location Code", Location2.Code);
+        SalesHeader.Validate("Location Code", TransferFromLocation.Code);
 
         // Use retail customer price group
         if SalesHeader."Customer Price Group" = '' then begin
@@ -388,18 +385,22 @@ codeunit 92000 "BET FN Library - Sales"
         SalesHeader.Modify();
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
-            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
-            // Post positive adjustment
-            LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", SalesHeader."Location Code", Bin.Code, Quantity);
-            ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
-            if UseBins_P then begin
-                // Create new bin
-                LibraryWarehouse.CreateBin(Bin, SalesHeader."Location Code", LibraryUtility.GenerateGUID(), '', '');
-                ItemJournalLine.Validate("Bin Code", Bin.Code);
+            if (TransferFromLocation."Directed Put-away and Pick") then
+                BETFNLibraryWarehouse.UpdateInventoryOnLocationWithDirectedPutAwayAndPick(Item."No.", ItemVariant.Code, SalesHeader."Location Code", Quantity, false)
+            else begin
+                // Post positive adjustment
+                LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", SalesHeader."Location Code", Bin.Code, Quantity);
+                ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
+                if (TransferFromLocation."Bin Mandatory") then begin
+                    // Create new bin
+                    LibraryWarehouse.CreateBin(Bin, SalesHeader."Location Code", LibraryUtility.GenerateGUID(), '', '');
+                    ItemJournalLine.Validate("Bin Code", Bin.Code);
+                end;
+                ItemJournalLine.Modify();
+                CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
             end;
-            ItemJournalLine.Modify();
-            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
         end;
     end;
@@ -457,7 +458,7 @@ codeunit 92000 "BET FN Library - Sales"
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
-            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
             // Post positive adjustment to transfer customer location code
             LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", SalesHeader."BET FN Transfer Cust Loc Code", '', Quantity);
@@ -674,7 +675,7 @@ codeunit 92000 "BET FN Library - Sales"
 
         SalesHeader_PT.Modify();
 
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
@@ -712,10 +713,35 @@ codeunit 92000 "BET FN Library - Sales"
 
         SalesHeader_PT.Modify();
 
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do
             CreateSalesLine_FN(SalesLine, SalesHeader_PT, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+    end;
+
+    procedure FindWhseShipmentNo(SourceDocument: Option; SourceNo: Code[20]): Code[20]
+    var
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+    begin
+        WarehouseShipmentLine.SetRange("Source Document", SourceDocument);
+        WarehouseShipmentLine.SetRange("Source No.", SourceNo);
+        WarehouseShipmentLine.FindFirst;
+        exit(WarehouseShipmentLine."No.");
+    end;
+
+    procedure RegisterWarehouseActivity(SourceNo: Code[20]; Type: Option)
+    var
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+    begin
+        WarehouseActivityLine.SetRange("Source No.", SourceNo);
+        WarehouseActivityLine.SetRange("Activity Type", Type);
+        WarehouseActivityLine.FindFirst;
+
+        WarehouseActivityHeader.SetRange(Type, Type);
+        WarehouseActivityHeader.SetRange("No.", WarehouseActivityLine."No.");
+        WarehouseActivityHeader.FindFirst;
+        LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
     end;
 }
 

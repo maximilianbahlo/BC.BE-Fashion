@@ -1,4 +1,4 @@
-// [FEATURE] [Sales] [Invoice] [Return] [Credit Memo] [Transfer Customer]
+// [FEATURE] [Sales] [Invoice] [Return] [Credit Memo] [transfer-customer]
 codeunit 92020 "BET FN Transfer Customer"
 {
     Subtype = Test;
@@ -13,6 +13,7 @@ codeunit 92020 "BET FN Transfer Customer"
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryPurchase: Codeunit "Library - Purchase";
+        BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         isInitialized: Boolean;
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
 
@@ -25,14 +26,16 @@ codeunit 92020 "BET FN Transfer Customer"
     var
         SalesHeader: Record "Sales Header";
         Customer: Record Customer;
+        Location: Record Location;
     begin
         // beterna SKe 03.06.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer.
         Initialize();
 
         // [WHEN] Create sales order.
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [THEN] Sales order and customer must have transfer customer setup & data.
         Customer.Get(SalesHeader."Sell-to Customer No.");
@@ -49,14 +52,16 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
     begin
         // beterna SKe 03.06.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create and post sales order for transfer customer.
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [WHEN] Post sales order.
         PostSalesOrder(SalesHeader);
@@ -85,12 +90,13 @@ codeunit 92020 "BET FN Transfer Customer"
         Location: Record Location;
     begin
         // beterna SKe 03.06.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         Initialize();
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
         SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
 
@@ -130,13 +136,14 @@ codeunit 92020 "BET FN Transfer Customer"
         Location: Record Location;
     begin
         // beterna SKe 03.06.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use Qty. to ship = 1 instead of full quantity.
         Initialize();
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
         SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
 
@@ -174,14 +181,16 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
     begin
         // beterna SKe 03.09.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer with whse. shipment. Post whse. shipment.
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [GIVEN] Create warehouse shipment
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -222,13 +231,14 @@ codeunit 92020 "BET FN Transfer Customer"
         Location: Record Location;
     begin
         // beterna SKe 03.06.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use warehouse shipment.
         Initialize();
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
         SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
 
@@ -275,17 +285,19 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         ItemLedgerEntry: Record "Item Ledger Entry";
         WarehouseEntry: Record "Warehouse Entry";
+        Location: Record Location;
         SalesLineCount: Integer;
         ILECountBeforePosting: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
         // beterna SKe 03.09.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer with whse. shipment. Use bins.
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, true);
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, true, true);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
@@ -338,16 +350,18 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
     begin
         // beterna SKe 23.06.2020
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Post a part delivery and use "Filter empty lines (Sales)" = true.
         // [SCENARIO] Check if sales lines with qty. to ship = 0 have been skipped in the sales shipment line.
         Initialize();
         SetFilterEmptyLines(true);
 
         // [GIVEN] Create sales order
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [GIVEN] Set qty. to ship = 0 in all sales lines except the first one.
         LibrarySalesFN.SetPartDeliveryOnSalesOrderLines(SalesHeader);
@@ -382,16 +396,18 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
     begin
         // beterna SKe 23.06.2020
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Post a part delivery and use "Filter empty lines (Sales)" = false.
         // [SCENARIO] Check if sales lines with qty. to ship = 0 have not been skipped in the sales shipment line.
         Initialize();
         SetFilterEmptyLines(false);
 
         // [GIVEN] Create sales order
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [GIVEN] Set qty. to ship = 0 in all sales lines except the first one.
         LibrarySalesFN.SetPartDeliveryOnSalesOrderLines(SalesHeader);
@@ -427,7 +443,7 @@ codeunit 92020 "BET FN Transfer Customer"
         Customer: Record Customer;
     begin
         // beterna SKe 10.06.2020
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer.
         Initialize();
 
@@ -452,7 +468,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.06.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         Initialize();
 
@@ -497,7 +513,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 18.06.2020
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use Qty. to receive = 1 instead of full quantity.
         Initialize();
@@ -543,7 +559,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.09.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer with whse. receipt. Post whse. receipt.
         Initialize();
 
@@ -587,7 +603,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.06.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use warehouse receipt.
         Initialize();
@@ -632,7 +648,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.09.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer with whse. receive. Use Bins.
         Initialize();
 
@@ -680,7 +696,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.09.2019
-        // [FEATURE] [Sales] [Transfer Customer]
+        // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order that contains a higher quantity than there is inventory on the transfer customer location.
         // [SCENARIO] The difference between defined quantity and inventory should be posted via positive/negative adjustments instead of a regular transfer posting.
         Initialize();
@@ -746,6 +762,167 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
+    end;
+
+    [Test]
+    procedure SalesOrderFromFullWhseAsTransfWithInvoiceCrMemo()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
+    begin
+        // beterna SKe 19.03.2021
+        // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
+        // [SCENARIO] Post Innercompany-transfer with full warehouse. Check sales shipment and sales invoice.
+        Initialize();
+        BETFNInitializeBEFashion.DisableDefaultBinLength();
+
+        // [GIVEN] Create sales order.
+        LibraryWarehouse.CreateFullWMSLocation(Location, 2);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
+
+        Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+
+        // [GIVEN] Create warehouse shipment. Create and register pick. Post whse shipment.
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        WarehouseShipmentHeader.Get(LibrarySalesFN.FindWhseShipmentNo(WarehouseShipmentLine."Source Document"::"Sales Order", SalesHeader."No."));
+        LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
+        BETFNLibraryWarehouse.RegisterWarehouseActivity(SalesHeader."No.", WarehouseActivityLine."Activity Type"::Pick);
+
+        // [WHEN] Post warehouse shipment.
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        ShipWarehouseDocument(SalesHeader."No.", 0, false);
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
+        repeat
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
+
+            // [THEN] Sales shipment line must be posted.
+            CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
+
+            // [THEN] Sales invoice must be posted.
+            CheckSalesInvoiceLine(SalesLine);
+
+            // [THEN] Purchase invoice must be posted.
+            CheckPurchInvoiceLine(SalesLine);
+        until SalesLine.Next() = 0;
+
+        CheckSalesInvoiceHeader(SalesHeader, Location);
+        CheckPurchInvHeader(SalesHeader, Location);
+
+        // Single instance buffer must be empty
+        TestIfBufferIsEmpty();
+
+        // teardown
+        BETFNInitializeBEFashion.SetDefBinLengthToMax();
+    end;
+
+    [Test]
+    procedure SalesOrderFromFullWhseAsTransfWithInvoiceCrMemo2()
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        WarehouseEntry: Record "Warehouse Entry";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
+        ILECountBeforePosting: Integer;
+        SalesLineCount: Integer;
+        WhseEntryCountBeforePosting: Integer;
+    begin
+        // beterna SKe 19.03.2021
+        // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
+        // [SCENARIO] Post Innercompany-transfer with full warehouse. Check created entries. FN Ticket #1543 Bug #13297.
+        Initialize();
+        BETFNInitializeBEFashion.DisableDefaultBinLength();
+
+        // [GIVEN] Create sales order.
+        LibraryWarehouse.CreateFullWMSLocation(Location, 2);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
+
+        Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+
+        // [GIVEN] Create warehouse shipment. Create and register pick. Post whse shipment.
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        WarehouseShipmentHeader.Get(LibrarySalesFN.FindWhseShipmentNo(WarehouseShipmentLine."Source Document"::"Sales Order", SalesHeader."No."));
+        LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
+        BETFNLibraryWarehouse.RegisterWarehouseActivity(SalesHeader."No.", WarehouseActivityLine."Activity Type"::Pick);
+
+        // [WHEN] Post warehouse shipment.
+        WhseEntryCountBeforePosting := WarehouseEntry.Count;
+        ILECountBeforePosting := ItemLedgerEntry.Count;
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        ShipWarehouseDocument(SalesHeader."No.", 0, false);
+
+        // Die Buchung der Artikel- sowie Lagerplatzposten darf nicht aus dem Auftrag kommen,
+        // sondern müssen aus der VK-Rechnung gebucht werden.
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.FindSet();
+        SalesLineCount := SalesLine.Count();
+        repeat
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
+            // #todo prüfen posten aus vk-auftrag dürfen nicht da sein
+
+            // [THEN] Sales shipment line must be posted.
+            CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
+
+            // [THEN] Sales invoice must use bin code of sales line
+            SalesInvoiceLine.SetRange("BET FN Source Type", DATABASE::"Sales Line");
+            SalesInvoiceLine.SetRange("BET FN Source Subtype", SalesLine."Document Type");
+            SalesInvoiceLine.SetRange("BET FN Source No", SalesLine."Document No.");
+            SalesInvoiceLine.SetRange("BET FN Source Line No", SalesLine."Line No.");
+            SalesInvoiceLine.FindFirst();
+            Assert.AreEqual(SalesInvoiceLine."Bin Code", SalesLine."Bin Code", 'Bin Code not matching');
+
+            // [THEN] Check warehouse entries posted by sales invoice line
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"S. Invoice");
+            //WarehouseEntry_LT.SETRANGE("Source No.", SalesInvoiceLine_LT."Document No.");
+            WarehouseEntry.SetRange("Source Line No.", SalesInvoiceLine."Line No.");
+            WarehouseEntry.SetRange("Item No.", SalesInvoiceLine."No.");
+            WarehouseEntry.SetRange("Variant Code", SalesInvoiceLine."Variant Code");
+            WarehouseEntry.SetRange("Bin Code", SalesInvoiceLine."Bin Code");
+            WarehouseEntry.SetRange(Quantity, SalesInvoiceLine.Quantity * (-1));
+            WarehouseEntry.SetRange("BET FN Open", false);
+            Assert.RecordIsNotEmpty(WarehouseEntry);
+
+        until SalesLine.Next() = 0;
+
+        // [THEN] No more items may be posted than there are sales line.
+        // Jeweils Einkaufs- sowie Verkaufsbuchung
+        ItemLedgerEntry.Reset();
+        Assert.AreEqual(ILECountBeforePosting + (SalesLineCount * 2), ItemLedgerEntry.Count, 'Abweichung in Posten');
+
+        // Abgangsbuchung von WA-Stellplatz
+        WarehouseEntry.Reset();
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.Count, 'Abweichung in Posten');
+
+        // Single instance buffer must be empty
+        TestIfBufferIsEmpty();
+
+        // teardown
+        BETFNInitializeBEFashion.SetDefBinLengthToMax();
     end;
 
     #region helpers

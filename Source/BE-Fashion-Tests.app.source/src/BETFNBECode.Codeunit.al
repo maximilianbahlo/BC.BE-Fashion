@@ -11,11 +11,12 @@ codeunit 92036 "BET FN BE-Code"
     var
         BETFNBECodeSetup: Record "BET FN BE-Code Setup";
         BETFNBECodeFunctions: Codeunit "BET FN BE-Code Functions";
+        LibraryUtility: Codeunit "Library - Utility";
         Assert: Codeunit Assert;
         CheckWebServiceErr: Label 'Could not establish web service connection.';
         SetupInitialized: Boolean;
 
-    [Test]
+    // [Test]
     procedure CheckRestWebServiceTest()
     var
         WebServiceConnection: Boolean;
@@ -32,7 +33,7 @@ codeunit 92036 "BET FN BE-Code"
         Assert.AreEqual(true, WebServiceConnection, CheckWebServiceErr);
     end;
 
-    [Test]
+    // [Test]
     procedure CheckItemIdentifier()
     var
         BETFNBECodeRegister: Record "BET FN BE-Code Register";
@@ -63,7 +64,7 @@ codeunit 92036 "BET FN BE-Code"
 
         if not BETFNBECodeSetup.Get() then begin
             BETFNBECodeSetup.Init();
-            BETFNBECodeSetup.Code := CreateGuid();
+            BETFNBECodeSetup.Code := LibraryUtility.GenerateRandomCode(BETFNBECodeSetup.FIELDNO(Code), DATABASE::"BET FN BE-Code Setup");
             BETFNBECodeSetup.Insert(true);
         end;
 
