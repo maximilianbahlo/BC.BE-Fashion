@@ -11,6 +11,9 @@ page 5232575 "BET FN Sales Prices ListPart"
     ModifyAllowed = false;
     PageType = ListPart;
     SourceTable = "Sales Price";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '16.0';
 
     layout
     {

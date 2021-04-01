@@ -1558,9 +1558,50 @@ page 5138671 "BET FN Model Card"
                     Caption = 'Prices';
                     Tooltip = 'Prices';
                     Image = SalesPrices;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Sales Prices";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
+                }
+                action(SalesPriceLists)
+                {
+                    AccessByPermission = TableData "Sales Price Access" = R;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Sales Prices';
+                    Image = Price;
+                    Promoted = true;
+                    PromotedCategory = Category6;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Sale, AmountType::Price);
+                        UpdateSpecialPriceListsTxt(PriceType::Sale);
+                    end;
+                }
+                action(SalesPriceListsDiscounts)
+                {
+                    AccessByPermission = TableData "Sales Discount Access" = R;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Sales Discounts';
+                    Image = LineDiscount;
+                    Promoted = true;
+                    PromotedCategory = Category6;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up sales discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Sale, AmountType::Discount);
+                        UpdateSpecialPriceListsTxt(PriceType::Sale);
+                    end;
                 }
                 action("Export Sales Price List")
                 {
@@ -1576,6 +1617,7 @@ page 5138671 "BET FN Model Card"
                     Caption = 'Line Discounts';
                     Tooltip = 'Line Discounts';
                     Image = LineDiscount;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Sales Line Discounts";
                     RunPageLink = Type = CONST(Item),
                                   Code = FIELD("No.");
@@ -1706,6 +1748,7 @@ page 5138671 "BET FN Model Card"
                     Caption = 'Prices';
                     Tooltip = 'Prices';
                     Image = ResourcePrice;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Purchase Prices";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
@@ -1716,8 +1759,45 @@ page 5138671 "BET FN Model Card"
                     Caption = 'Line Discounts';
                     Tooltip = 'Line Discounts';
                     Image = LineDiscount;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Purchase Line Discounts";
                     RunPageLink = "Item No." = FIELD("No.");
+                }
+                action(PurchPriceLists)
+                {
+                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Prices';
+                    Image = Price;
+                    Visible = ExtendedPriceEnabled;
+                    Promoted = true;
+                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Price);
+                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                    end;
+                }
+                action(PurchPriceListsDiscounts)
+                {
+                    AccessByPermission = TableData "Purchase Discount Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Discounts';
+                    Image = LineDiscount;
+                    Visible = ExtendedPriceEnabled;
+                    Promoted = true;
+                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Discount);
+                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                    end;
                 }
                 action(Action1117300089)
                 {
@@ -1968,6 +2048,7 @@ page 5138671 "BET FN Model Card"
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
         ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
         ItemCostMgt_GC: Codeunit ItemCostManagement;
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         [InDataSet]
         AdmScaleDesignNewVisible_G: Boolean;
         [InDataSet]
@@ -2067,12 +2148,20 @@ page 5138671 "BET FN Model Card"
         AverageCostACY_G: Decimal;
         AverageCostLCY_G: Decimal;
         DimCaption_G: array[10] of Text[30];
+        ExtendedPriceEnabled: Boolean;
+        CreateNewTxt: Label 'Create New...';
+        ViewExistingTxt: Label 'View Existing Prices and Discounts...';
+        PurchPriceListsText: Text;
+        SalesPriceListsText: Text;
 
     trigger OnOpenPage()
     var
         ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
         ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+
+        // [price-calculation]
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
     [Scope('OnPrem')]
@@ -2271,6 +2360,29 @@ page 5138671 "BET FN Model Card"
             BOMNewVisible_G := false;
             BOMVisible_G := true;
         end;
+    end;
+
+    local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
+    begin
+        if PriceType in [PriceType::Any, PriceType::Sale] then
+            SalesPriceListsText := GetPriceActionText(PriceType::Sale);
+        if PriceType in [PriceType::Any, PriceType::Purchase] then
+            PurchPriceListsText := GetPriceActionText(PriceType::Purchase);
+    end;
+
+    local procedure GetPriceActionText(PriceType: Enum "Price Type"): Text
+    var
+        PriceListLine: Record "Price List Line";
+        PriceAssetList: Codeunit "Price Asset List";
+        PriceUXManagement: Codeunit "Price UX Management";
+        AssetType: Enum "Price Asset Type";
+        AmountType: Enum "Price Amount Type";
+    begin
+        PriceAssetList.Add(AssetType::Item, Rec."No.");
+        PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);
+        if PriceListLine.IsEmpty then
+            exit(CreateNewTxt);
+        exit(ViewExistingTxt);
     end;
 }
 

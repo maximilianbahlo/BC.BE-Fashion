@@ -22,13 +22,27 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Item No.';
+                Visible = false;
                 trigger OnValidate()
                 begin
                     CurrPage.SaveRecord();
                 end;
             }
         }
+        addafter("No. 2")
+        {
+            field("Vendor Item No. Input"; rec."BET FN Vendor Item No.")
+            {
+                ApplicationArea = all;
+                Caption = 'Lief.-Artikelnr.';
+                ToolTip = 'Specifies the Vendor Item Number.';
+                trigger OnValidate()
+                begin
+                    CurrPage.SaveRecord();
+                end;
+            }
 
+        }
         addafter("Variant Code")
         {
             field(Colour; Rec."BET FN Colour")

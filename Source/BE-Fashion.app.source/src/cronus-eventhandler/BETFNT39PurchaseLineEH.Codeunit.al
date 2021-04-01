@@ -393,5 +393,14 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         DimensionMgtFunctions_LC.CreatePurchaseLineDim(PurchLine, CallingFieldNo, TableID, No);
     end;
 
+    [EventSubscriber(ObjectType::Table, database::"Purchase Line", 'OnAfterValidateEvent', 'Vendor Item No.', false, false)]
+    local procedure OnAfterValidateVendorItemNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    var
+        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+
+    begin
+        PurchaseLineFunctions_LC.FillBETFNVendorItemNo(Rec);
+    end;
+
 }
 

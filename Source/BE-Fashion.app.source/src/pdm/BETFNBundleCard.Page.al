@@ -1146,23 +1146,67 @@ page 5079217 "BET FN Bundle Card"
                 action(Prices)
                 {
                     ApplicationArea = All;
-                    Caption = 'Prices';
-                    Tooltip = 'Prices';
+                    Caption = 'Sales Prices';
                     Image = SalesPrices;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Sales Prices";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
+                    ToolTip = 'Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
                 }
                 action("Line Discounts")
                 {
                     ApplicationArea = All;
-                    Caption = 'Line Discounts';
-                    Tooltip = 'Line Discounts';
+                    Caption = 'Sales Discounts';
                     Image = LineDiscount;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Sales Line Discounts";
                     RunPageLink = Type = CONST(Item),
                                   Code = FIELD("No.");
                     RunPageView = SORTING(Type, Code);
+                    ToolTip = 'Set up sales discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
+                }
+                action(SalesPriceLists)
+                {
+                    AccessByPermission = TableData "Sales Price Access" = R;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Sales Prices';
+                    Image = Price;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Sale, AmountType::Price);
+                        UpdateSpecialPriceListsTxt(PriceType::Sale);
+                    end;
+                }
+                action(SalesPriceListsDiscounts)
+                {
+                    AccessByPermission = TableData "Sales Discount Access" = R;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Sales Discounts';
+                    Image = LineDiscount;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up sales discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Sale, AmountType::Discount);
+                        UpdateSpecialPriceListsTxt(PriceType::Sale);
+                    end;
                 }
                 action("Prepa&yment Percentages")
                 {
@@ -1283,21 +1327,66 @@ page 5079217 "BET FN Bundle Card"
                 action(Action1117300116)
                 {
                     ApplicationArea = All;
-                    Caption = 'Prices';
-                    Tooltip = 'Prices';
+                    Caption = 'Purchase Prices';
                     Image = ResourcePrice;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Purchase Prices";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
+                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
                 }
                 action(Action1117300115)
                 {
                     ApplicationArea = All;
-                    Caption = 'Line Discounts';
-                    Tooltip = 'Line Discounts';
+                    Caption = 'Purchase Discounts';
                     Image = LineDiscount;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Purchase Line Discounts";
                     RunPageLink = "Item No." = FIELD("No.");
+                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
+                }
+                action(PurchPriceLists)
+                {
+                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Prices';
+                    Image = Price;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Price);
+                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                    end;
+                }
+                action(PurchPriceListsDiscounts)
+                {
+                    AccessByPermission = TableData "Purchase Discount Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Discounts';
+                    Image = LineDiscount;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Discount);
+                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                    end;
                 }
                 action("Pla&nned Delivery Dates")
                 {
@@ -1450,6 +1539,9 @@ page 5079217 "BET FN Bundle Card"
         Rec.SetRange("BET FN Item Type", Rec."BET FN Item Type"::Bundle);
         Rec.FilterGroup(0);
         ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+
+        // [price-calculation]
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
     var
@@ -1494,6 +1586,12 @@ page 5079217 "BET FN Bundle Card"
         AverageCostLCY_G: Decimal;
         DimName_G: array[10] of Text[50];
         ItemCatDescription_G: Text[50];
+        SalesPriceListsText: Text;
+        PurchPriceListsText: Text;
+        CreateNewTxt: Label 'Create New...';
+        ViewExistingTxt: Label 'View Existing Prices and Discounts...';
+        ExtendedPriceEnabled: Boolean;
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
     [Scope('OnPrem')]
     procedure EnablePlanningControls()
@@ -1808,6 +1906,29 @@ page 5079217 "BET FN Bundle Card"
     local procedure AverageCostLCYGOnActivate()
     begin
         ItemCostMgt_GC.CalculateAverageCost(Rec, AverageCostLCY_G, AverageCostACY_G);
+    end;
+
+    local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
+    begin
+        if PriceType in [PriceType::Any, PriceType::Sale] then
+            SalesPriceListsText := GetPriceActionText(PriceType::Sale);
+        if PriceType in [PriceType::Any, PriceType::Purchase] then
+            PurchPriceListsText := GetPriceActionText(PriceType::Purchase);
+    end;
+
+    local procedure GetPriceActionText(PriceType: Enum "Price Type"): Text
+    var
+        PriceListLine: Record "Price List Line";
+        PriceAssetList: Codeunit "Price Asset List";
+        PriceUXManagement: Codeunit "Price UX Management";
+        AssetType: Enum "Price Asset Type";
+        AmountType: Enum "Price Amount Type";
+    begin
+        PriceAssetList.Add(AssetType::Item, Rec."No.");
+        PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);
+        if PriceListLine.IsEmpty then
+            exit(CreateNewTxt);
+        exit(ViewExistingTxt);
     end;
 }
 

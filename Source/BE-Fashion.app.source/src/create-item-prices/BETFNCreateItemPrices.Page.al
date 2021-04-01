@@ -15,6 +15,9 @@ page 5232573 "BET FN Create Item Prices"
     InsertAllowed = false;
     ModifyAllowed = false;
     SourceTable = Item;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '16.0';
 
     layout
     {

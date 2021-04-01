@@ -14,31 +14,20 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 field(FastEntry; ItemNo2_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
-                    Caption = 'Item No.  (alt. Nr.2)  Fast entry';
+                    Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
+                    Caption = 'Input Matrix (Item No./No. 2)';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         Item_LT: Record Item;
-                        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
                     begin
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                            ItemNo2_G := Item_LT."No. 2";
-
-                        Rec.Modify(true);
-                        SalesHeaderFunctions_LC.InsertSalesLineFromItemNo2_FN(ItemNo2_G, Rec, true);
-                        Clear(ItemNo2_G);
-                        CurrPage.Update(false);
+                            FastEntry(Item_LT."No. 2", Item_LT."No.");
                     end;
 
                     trigger OnValidate()
-                    var
-                        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
                     begin
-                        Rec.Modify(true);
-                        SalesHeaderFunctions_LC.InsertSalesLineFromItemNo2_FN(ItemNo2_G, Rec, true);
-                        Clear(ItemNo2_G);
-                        CurrPage.Update(false);
+                        FastEntry(ItemNo2_G, '');
                     end;
                 }
             }
@@ -307,4 +296,14 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         Cancel_G: Boolean;
         ReturnReasonText_G: Text[80];
         ItemNo2_G: Code[20];
+
+    local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
+    var
+        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        Rec.Modify(true);
+        BETFNSalesHeaderFunctions.InsertSalesLineFromItemNo2_FN(ItemNo2, Rec, true, ItemNo);
+        Clear(ItemNo2_G);
+        CurrPage.Update(false);
+    end;
 }

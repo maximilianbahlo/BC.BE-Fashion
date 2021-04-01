@@ -17,6 +17,12 @@ codeunit 5079223 "BET FN C730CopyItemEH"
 
         // [copy-item] Set FN values on created item.
         CopyItemMgt_LC.SetFNFieldsOnNewItem(TargetItem);
+
+        // [copy-item] Delete variant-specific prices V15
+        CopyItemMgt_LC.DeleteItemVariantPrices(CopyItemBuffer, SourceItem."No.", TargetItem."No.");
+
+        // [copy-item] Delete variant-specific prices V16
+        CopyItemMgt_LC.DeleteItemVariantPrices2(CopyItemBuffer, SourceItem."No.", TargetItem."No.");
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", 'OnBeforeCopyItemVariants', '', false, false)]

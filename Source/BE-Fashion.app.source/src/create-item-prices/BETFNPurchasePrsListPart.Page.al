@@ -1,5 +1,5 @@
 /// <summary>
-/// [general-purchase]
+/// [create-item-prices]
 /// Modules: 
 /// </summary>
 page 5232574 "BET FN Purchase Prs ListPart"
@@ -7,6 +7,9 @@ page 5232574 "BET FN Purchase Prs ListPart"
     Caption = 'Purchase Prices';
     PageType = ListPart;
     SourceTable = "Purchase Price";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '16.0';
 
     layout
     {

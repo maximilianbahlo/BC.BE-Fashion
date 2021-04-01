@@ -213,7 +213,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure InsertSalesLineFromItemNo2_FN(var ItemNo_P: Code[20]; SalesHeader_PT: Record "Sales Header"; OpenMatrix_P: Boolean)
+    procedure InsertSalesLineFromItemNo2_FN(var ItemNo2_P: Code[20]; SalesHeader_PT: Record "Sales Header"; OpenMatrix_P: Boolean; ItemNo_P: Code[20])
     var
         SalesLine_LT: Record "Sales Line";
         Item_LT: Record Item;
@@ -223,20 +223,21 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // beterna KWE 26.07.2019
         // Übernommen aus TAB36
 
-        // BEDAV SF 17.04.15
-        if ItemNo_P = '' then
-            exit;
-
+        SalesHeader_PT.TestField("Location Code");
         SalesHeader_PT.TestField(Status, SalesHeader_PT.Status::Open);
 
-        Item_LT.SetCurrentKey("No. 2");
-        Item_LT.SetRange("No. 2", ItemNo_P);
+        if ItemNo_P <> '' then
+            Item_LT.Get(ItemNo_P)
+        else begin
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", ItemNo2_P);
 
-        if Item_LT.IsEmpty() then
-            if not Item_LT.Get(ItemNo_P) then
-                exit
-            else
+            if Item_LT.IsEmpty() then begin
+                if not Item_LT.Get(ItemNo2_P) then
+                    exit;
+            end else
                 Item_LT.FindFirst();
+        end;
 
         ItemNo_P := '';
 
@@ -259,7 +260,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
         if OpenMatrix_P then begin
             Commit();
-            IF SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) THEN
+            if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
                 SlsLineMatrix_LP.RunModal();
         end;
     end;

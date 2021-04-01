@@ -1,216 +1,312 @@
 /// <summary>
+/// Codeunit contains additional functions for Cronus codeunit 730 "Copy Item".
 /// [copy-item]
-/// Modules: 
+/// Modules: [fashion-documents]
 /// </summary>
 codeunit 5079222 "BET FN Copy Item Mgt"
 {
-    // Codeunit contains additional functions for Cronus codeunit 730 "Copy Item".
-
-    // [copy-item]
-
-    /// <summary>
-    /// Copy fashion documents from source item to target item.
-    /// </summary>
-    /// <param name="CopyItemBuffer_PT">buffer table from page copy item</param>
-    /// <param name="SourceItem_PT">source item</param>
-    /// <param name="TargetItem_PT">target item</param>
-    procedure CopyItemFashionDocs(CopyItemBuffer_PT: Record "Copy Item Buffer"; SourceItem_PT: Record Item; var TargetItem_PT: Record Item)
-    var
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-    begin
-        if CopyItemBuffer_PT."BET FN Copy Fashion Documents" then
-            FashionDocumentMgt_LC.CopyFashionDocuments(Database::Item, SourceItem_PT."No.", '', '', '',
-                                            Database::Item, TargetItem_PT."No.", '', '', '',
-                                            false, false);
-    end;
 
     /// <summary>
     /// Copy assigned colours from source item to target item.
     /// </summary>
-    /// <param name="CopyItemBuffer_PT">buffer table from page copy item</param>
-    /// <param name="SourceItem_PT">source item</param>
-    /// <param name="TargetItem_PT">target item</param>
-    procedure CopyItemColoursAssigned(CopyItemBuffer_PT: Record "Copy Item Buffer"; SourceItem_PT: Record Item; var TargetItem_PT: Record Item)
+    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
+    /// <param name="SourceItem">source item</param>
+    /// <param name="TargetItem">target item</param>
+    procedure CopyItemColoursAssigned(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
     var
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        ColoursAssigned2_LT: Record "BET FN Colours Assigned";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNColoursAssigned2: Record "BET FN Colours Assigned";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
-        if CopyItemBuffer_PT."BET FN Copy Only Colours" then begin
-            ColoursAssigned_LT.Reset();
-            ColoursAssigned_LT.SetRange("Item No.", SourceItem_PT."No.");
-            if ColoursAssigned_LT.FindSet(true, false) then
+        if CopyItemBuffer."BET FN Copy Only Colours" then begin
+            BETFNColoursAssigned.Reset();
+            BETFNColoursAssigned.SetRange("Item No.", SourceItem."No.");
+            if BETFNColoursAssigned.FindSet(true, false) then
                 repeat
-                    ColoursAssigned2_LT.Init();
-                    ColoursAssigned2_LT.TransferFields(ColoursAssigned_LT);
-                    ColoursAssigned2_LT."Item No." := TargetItem_PT."No.";
-                    if ColoursAssigned2_LT."RGB Value" <> 0 then
-                        ColoursAssigned2_LT.validate("RGB Value");
-                    ColoursAssigned2_LT.Insert();
-                until ColoursAssigned_LT.Next() = 0;
+                    CopyColoursAssigned(BETFNColoursAssigned, TargetItem."No.", BETFNColoursAssigned2);
+
+                    // [fashion-documents] Copy fashion documents for assigned colour
+                    CopyFashionDocumentsForColourAssigned(CopyItemBuffer, BETFNColoursAssigned, BETFNColoursAssigned2);
+                until BETFNColoursAssigned.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Copy fashion documents from source item to target item.
+    /// </summary>
+    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
+    /// <param name="SourceItem">source item</param>
+    /// <param name="TargetItem">target item</param>
+    procedure CopyItemFashionDocs(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
+    var
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+    begin
+        if CopyItemBuffer."BET FN Copy Fashion Documents" then begin
+            // [fashion-documents] Copy fashion documents for item
+            BETFNFashionDocumentMgt.CopyFashionDocuments(Database::Item, SourceItem."No.", '', '', '',
+                                            Database::Item, TargetItem."No.", '', '', '',
+                                            false, false);
         end;
     end;
 
     /// <summary>
     /// Copy the item variants to the target item.
     /// </summary>
-    /// <param name="CopyItemBuffer_PT">buffer table from page copy item</param>
+    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
     /// <param name="FromItemNo">source item no.</param>
     /// <param name="ToItemNo">target item no.</param>
     /// <param name="IsHandled"></param>
-    procedure CopyItemVariants(CopyItemBuffer_PT: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
+    procedure CopyItemVariants(CopyItemBuffer: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
     var
-        ItemVariant_LT: Record "Item Variant";
-        ItemVariant2_LT: Record "Item Variant";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNColoursAssigned2: Record "BET FN Colours Assigned";
+        BETFNColoursAssignedBuffer: Record "BET FN Colours Assigned" temporary;
+        ItemVariant: Record "Item Variant";
+        ItemVariant2: Record "Item Variant";
         NoVariantsSelErr: Label 'No item variants where selected.', Comment = '%1 %2';
     begin
         IsHandled := true;
 
-        if not CopyItemBuffer_PT."Item Variants" and not CopyItemBuffer_PT."BET FN Copy Selected Variants" then
+        if not CopyItemBuffer."Item Variants" and not CopyItemBuffer."BET FN Copy Selected Variants" then
             exit;
 
-        CopySizeRunsAssigned(CopyItemBuffer_PT, FromItemNo, ToItemNo);
+        CopySizeRunsAssigned(CopyItemBuffer, FromItemNo, ToItemNo);
 
-        if CopyItemBuffer_PT."BET FN Copy Only Colours" then
+        if CopyItemBuffer."BET FN Copy Only Colours" then
             exit;
 
-        ItemVariant_LT.Reset();
-        ItemVariant_LT.SetRange("Item No.", FromItemNo);
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", FromItemNo);
 
-        if (CopyItemBuffer_PT."BET FN Copy Selected Variants") and (CopyItemBuffer_PT."BET FN Selected Variants Fltr" = '') then
+        if (CopyItemBuffer."BET FN Copy Selected Variants") and (CopyItemBuffer."BET FN Selected Variants Fltr" = '') then
             Error(NoVariantsSelErr);
 
-        if (CopyItemBuffer_PT."BET FN Copy Selected Variants") and (CopyItemBuffer_PT."BET FN Selected Variants Fltr" <> '') then
-            ItemVariant_LT.Setfilter(Code, CopyItemBuffer_PT."BET FN Selected Variants Fltr");
+        if (CopyItemBuffer."BET FN Copy Selected Variants") and (CopyItemBuffer."BET FN Selected Variants Fltr" <> '') then
+            ItemVariant.Setfilter(Code, CopyItemBuffer."BET FN Selected Variants Fltr");
 
-        if ItemVariant_LT.FindSet(true, false) then
+        if ItemVariant.FindSet(true, false) then
             repeat
-                ItemVariant2_LT.Init();
-                ItemVariant2_LT.TransferFields(ItemVariant_LT);
-                ItemVariant2_LT."Item No." := ToItemNo;
-                ItemVariant2_LT.Insert();
-            until ItemVariant_LT.Next() = 0;
-    end;
+                // copy assigned colour for variant
+                if not BETFNColoursAssignedBuffer.get(ToItemNo, ItemVariant."BET FN Colour") then begin
+                    BETFNColoursAssignedBuffer.Init();
+                    BETFNColoursAssignedBuffer."Item No." := ToItemNo;
+                    BETFNColoursAssignedBuffer."Colour Code" := ItemVariant."BET FN Colour";
+                    BETFNColoursAssignedBuffer.Insert();
 
-    /// <summary>
-    /// Copy the assigned size runs to the target item.
-    /// </summary>
-    /// <param name="CopyItemBuffer_PT">buffer table from page copy item</param>
-    /// <param name="SourceItem_PT">source item</param>
-    /// <param name="TargetItem_PT">target item</param>
-    local procedure CopySizeRunsAssigned(CopyItemBuffer_PT: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20])
-    var
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        SizeRunsAssigned2_LT: Record "BET FN Size Runs Assigned";
-    begin
-        SizeRunsAssigned_LT.Reset();
-        SizeRunsAssigned_LT.SetRange("Item No.", FromItemNo);
-        if SizeRunsAssigned_LT.FindSet(true, false) then
-            repeat
-                SizeRunsAssigned2_LT.Init();
-                SizeRunsAssigned2_LT.TransferFields(SizeRunsAssigned_LT);
-                SizeRunsAssigned2_LT."Item No." := ToItemNo;
-                SizeRunsAssigned2_LT.Insert();
-            until SizeRunsAssigned_LT.Next() = 0;
-    end;
+                    BETFNColoursAssigned.Get(FromItemNo, ItemVariant."BET FN Colour");
+                    CopyColoursAssigned(BETFNColoursAssigned, ToItemNo, BETFNColoursAssigned2);
+                end;
 
-    /// <summary>
-    /// Set FN values on created item.
-    /// </summary>
-    /// <param name="CopyItemBuffer_PT">buffer table from page copy item</param>
-    /// <param name="SourceItem_PT">source item</param>
-    /// <param name="TargetItem_PT">target item</param>
-    procedure SetFNFieldsOnNewItem(var TargetItem_PT: Record Item)
-    begin
-        TargetItem_PT."BET FN To Correct" := FALSE;
-        TargetItem_PT."No. 2" := '';
-        TargetItem_PT.Modify();
+                ItemVariant2.Init();
+                ItemVariant2.TransferFields(ItemVariant);
+                ItemVariant2."Item No." := ToItemNo;
+                ItemVariant2.Insert();
+            until ItemVariant.Next() = 0;
     end;
 
     /// <summary>
     /// Delete copied item variant data if only selected variants should be copied
     /// </summary>
-    /// <param name="CopyItemBuffer_PT">buffer table from page copy item</param>
+    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
     /// <param name="FromItemNo">source item no.</param>
     /// <param name="ToItemNo">target item no.</param> 
     [Obsolete('Should be replaced by the new implementation (V16) of price calculation.', '16.0')]
-    local procedure DeleteItemVariantData(CopyItemBuffer_PT: Record "Copy Item Buffer"; SourceItem_PT: Record Item; var TargetItem_PT: Record Item)
+    procedure DeleteItemVariantPrices(CopyItemBuffer: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20])
     var
-        ItemVariant_LT: Record "Item Variant";
+        ItemVariant: Record "Item Variant";
+        ItemVariant2: Record "Item Variant";
         SalesPrice: Record "Sales Price";
         SalesLineDiscount: Record "Sales Line Discount";
         PurchasePrice: Record "Purchase Price";
         PurchLineDiscount: Record "Purchase Line Discount";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
-        if not CopyItemBuffer_PT."Item Variants" or (not CopyItemBuffer_PT."BET FN Copy Selected Variants") then
+        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
             exit;
 
-        ItemVariant_LT.Reset();
-        ItemVariant_LT.SetRange("Item No.", SourceItem_PT."No.");
-        if ItemVariant_LT.FindSet(true, false) then
+        if not CopyItemBuffer."BET FN Copy Selected Variants" then
+            exit;
+
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", FromItemNo);
+        if ItemVariant.FindSet(true, false) then
             repeat
-                if CopyItemBuffer_PT."Sales Prices" then begin
-                    SalesPrice.Reset();
-                    SalesPrice.SetRange("Item No.", TargetItem_PT."No.");
-                    SalesPrice.SetRange("Variant Code", ItemVariant_LT.Code);
-                    SalesPrice.LockTable();
-                    if not SalesPrice.IsEmpty() then
-                        SalesPrice.DeleteAll();
+                // Check if target item variant exists
+                ItemVariant2.Reset();
+                ItemVariant2.SetRange("Item No.", ToItemNo);
+                ItemVariant2.SetRange("Code", ItemVariant."Code");
+                if ItemVariant2.IsEmpty then begin
+                    if CopyItemBuffer."Sales Prices" then begin
+                        SalesPrice.Reset();
+                        SalesPrice.SetRange("Item No.", ToItemNo);
+                        SalesPrice.SetRange("Variant Code", ItemVariant."Code");
+                        SalesPrice.LockTable();
+                        if not SalesPrice.IsEmpty() then
+                            SalesPrice.DeleteAll();
+                    end;
+                    if CopyItemBuffer."Sales Line Discounts" then begin
+                        SalesLineDiscount.Reset();
+                        SalesLineDiscount.SetRange(Type, SalesLineDiscount.Type::Item);
+                        SalesLineDiscount.SetRange(Code, ToItemNo);
+                        SalesLineDiscount.SetRange("Variant Code", ItemVariant."Code");
+                        SalesLineDiscount.LockTable();
+                        if not SalesLineDiscount.IsEmpty() then
+                            SalesLineDiscount.DeleteAll();
+                    end;
+                    if CopyItemBuffer."Purchase Prices" then begin
+                        PurchasePrice.Reset();
+                        PurchasePrice.SetRange("Item No.", ToItemNo);
+                        PurchasePrice.SetRange("Variant Code", ItemVariant."Code");
+                        PurchasePrice.LockTable();
+                        if not PurchasePrice.IsEmpty() then
+                            PurchasePrice.DeleteAll();
+                    end;
+                    if CopyItemBuffer."Purchase Line Discounts" then begin
+                        PurchLineDiscount.Reset();
+                        PurchLineDiscount.SetRange("Item No.", ToItemNo);
+                        PurchLineDiscount.SetRange("Variant Code", ItemVariant."Code");
+                        PurchLineDiscount.LockTable();
+                        if not PurchLineDiscount.IsEmpty() then
+                            PurchLineDiscount.DeleteAll();
+                    end;
                 end;
-                if CopyItemBuffer_PT."Sales Line Discounts" then begin
-                    SalesLineDiscount.Reset();
-                    SalesLineDiscount.SetRange(Type, SalesLineDiscount.Type::Item);
-                    SalesLineDiscount.SetRange(Code, TargetItem_PT."No.");
-                    SalesLineDiscount.SetRange("Variant Code", ItemVariant_LT.Code);
-                    SalesLineDiscount.LockTable();
-                    if not SalesLineDiscount.IsEmpty() then
-                        SalesLineDiscount.DeleteAll();
-                end;
-                if CopyItemBuffer_PT."Purchase Prices" then begin
-                    PurchasePrice.Reset();
-                    PurchasePrice.SetRange("Item No.", TargetItem_PT."No.");
-                    PurchasePrice.SetRange("Variant Code", ItemVariant_LT.Code);
-                    PurchasePrice.LockTable();
-                    if not PurchasePrice.IsEmpty() then
-                        PurchasePrice.DeleteAll();
-                end;
-                if CopyItemBuffer_PT."Purchase Line Discounts" then begin
-                    PurchLineDiscount.Reset();
-                    PurchLineDiscount.SetRange("Item No.", TargetItem_PT."No.");
-                    PurchLineDiscount.SetRange("Variant Code", ItemVariant_LT.Code);
-                    PurchLineDiscount.LockTable();
-                    if not PurchLineDiscount.IsEmpty() then
-                        PurchLineDiscount.DeleteAll();
-                end;
-            until ItemVariant_LT.Next() = 0;
+            until ItemVariant.Next() = 0;
     end;
 
     /// <summary>
-    /// Use ingredient no. series if the source item is an ingredient.
+    /// Delete copied item variant data if only selected variants should be copied
     /// </summary>
     /// <param name="CopyItemBuffer">buffer table from page copy item</param>
-    procedure SetIngredientNoSeries(var CopyItemBuffer_PT: Record "Copy Item Buffer")
+    /// <param name="FromItemNo">source item no.</param>
+    /// <param name="ToItemNo">target item no.</param> 
+    procedure DeleteItemVariantPrices2(CopyItemBuffer: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20])
     var
-        Item_LT: Record Item;
-        PDMSetup_LT: Record "BET FN PDM Setup";
-        NoSeriesRelationship_LT: Record "No. Series Relationship";
-        InventorySetup_LT: Record "Inventory Setup";
+        ItemVariant: Record "Item Variant";
+        ItemVariant2: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
-        Item_LT.Get(CopyItemBuffer_PT."Source Item No.");
-        if Item_LT."BET FN Ingredient" then begin
-            PDMSetup_LT.Get();
-            if PDMSetup_LT.Ingredients <> '' then begin
+        if not PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
+            exit;
+
+        if not CopyItemBuffer."BET FN Copy Selected Variants" then
+            exit;
+
+        if not (CopyItemBuffer."Sales Prices" or CopyItemBuffer."Sales Line Discounts" or CopyItemBuffer."Purchase Prices" or CopyItemBuffer."Purchase Line Discounts") then
+            exit;
+
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", FromItemNo);
+        if ItemVariant.FindSet(true, false) then
+            repeat
+                // Check if target item variant exists
+                ItemVariant2.Reset();
+                ItemVariant2.SetRange("Item No.", ToItemNo);
+                ItemVariant2.SetRange("Code", ItemVariant."Code");
+                if ItemVariant2.IsEmpty then begin
+                    PriceListLine.Reset();
+                    PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+                    PriceListLine.SetRange("Asset No.", ToItemNo);
+                    PriceListLine.SetRange("Variant Code", ItemVariant."Code");
+                    PriceListLine.LockTable();
+                    if not PriceListLine.IsEmpty() then
+                        PriceListLine.DeleteAll();
+                end;
+            until ItemVariant.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Set FN values on created item.
+    /// </summary>
+    /// <param name="TargetItem">target item</param>
+    procedure SetFNFieldsOnNewItem(var TargetItem: Record Item)
+    begin
+        TargetItem."BET FN To Correct" := FALSE;
+        TargetItem."No. 2" := '';
+        TargetItem.Modify();
+    end;
+
+    /// <summary>
+    /// Delete copied item variant data if only selected variants should be copied
+    /// </summary>
+    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
+    procedure SetIngredientNoSeries(var CopyItemBuffer: Record "Copy Item Buffer")
+    var
+        Item: Record Item;
+        PDMSetup: Record "BET FN PDM Setup";
+        NoSeriesRelationship: Record "No. Series Relationship";
+        InventorySetup: Record "Inventory Setup";
+    begin
+        Item.Get(CopyItemBuffer."Source Item No.");
+        if Item."BET FN Ingredient" then begin
+            PDMSetup.Get();
+            if PDMSetup.Ingredients <> '' then begin
                 // Relationship must exist
-                InventorySetup_LT.Get();
-                NoSeriesRelationship_LT.Reset();
-                NoSeriesRelationship_LT.SetRange(Code, InventorySetup_LT."Item Nos.");
-                NoSeriesRelationship_LT.SetRange("Series Code", PDMSetup_LT.Ingredients);
-                if not NoSeriesRelationship_LT.IsEmpty() then begin
-                    InventorySetup_LT.Get();
-                    CopyItemBuffer_PT."Target No. Series" := PDMSetup_LT.Ingredients;
-                    CopyItemBuffer_PT.Modify();
+                InventorySetup.Get();
+                NoSeriesRelationship.Reset();
+                NoSeriesRelationship.SetRange(Code, InventorySetup."Item Nos.");
+                NoSeriesRelationship.SetRange("Series Code", PDMSetup.Ingredients);
+                if not NoSeriesRelationship.IsEmpty() then begin
+                    InventorySetup.Get();
+                    CopyItemBuffer."Target No. Series" := PDMSetup.Ingredients;
+                    CopyItemBuffer.Modify();
                 end;
             end;
         end;
+    end;
+
+    /// <summary>
+    /// Copy colours assigned to a new record that is assigned to another item.
+    /// </summary>
+    /// <param name="BETFNColoursAssigned">The source record.</param>
+    /// <param name="ToItemNo">The new item no.</param>
+    /// <param name="BETFNColoursAssigned2">The target record.</param>
+    local procedure CopyColoursAssigned(BETFNColoursAssigned: Record "BET FN Colours Assigned"; ToItemNo: Code[20]; var BETFNColoursAssigned2: Record "BET FN Colours Assigned")
+    begin
+        BETFNColoursAssigned2.TransferFields(BETFNColoursAssigned);
+        BETFNColoursAssigned2."Item No." := ToItemNo;
+        if BETFNColoursAssigned2."RGB Value" <> 0 then
+            BETFNColoursAssigned2.validate("RGB Value");
+        BETFNColoursAssigned2.Insert();
+    end;
+
+    /// <summary>
+    /// Copy fashion documents for assigned colour.
+    /// </summary>
+    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
+    /// <param name="BETFNColoursAssigned">source record</param>
+    /// <param name="BETFNColoursAssigned2">target record</param>
+    local procedure CopyFashionDocumentsForColourAssigned(CopyItemBuffer: Record "Copy Item Buffer"; BETFNColoursAssigned: Record "BET FN Colours Assigned"; BETFNColoursAssigned2: Record "BET FN Colours Assigned")
+    var
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+    begin
+        if CopyItemBuffer."BET FN Copy Fashion Documents" then begin
+            BETFNFashionDocumentMgt.CopyFashionDocuments(Database::"BET FN Colours Assigned", BETFNColoursAssigned."Item No.", BETFNColoursAssigned."Colour Code", '', '',
+                                            Database::"BET FN Colours Assigned", BETFNColoursAssigned2."Item No.", BETFNColoursAssigned2."Colour Code", '', '',
+                                            false, false);
+        end;
+    end;
+
+    /// <summary>
+    /// Copy the assigned size runs to the target item.
+    /// </summary>
+    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
+    /// <param name="FromItemNo">source item</param>
+    /// <param name="ToItemNo">target item</param>
+    local procedure CopySizeRunsAssigned(CopyItemBuffer: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20])
+    var
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizeRunsAssigned2: Record "BET FN Size Runs Assigned";
+    begin
+        BETFNSizeRunsAssigned.Reset();
+        BETFNSizeRunsAssigned.SetRange("Item No.", FromItemNo);
+        if BETFNSizeRunsAssigned.FindSet(true, false) then
+            repeat
+                BETFNSizeRunsAssigned2.Init();
+                BETFNSizeRunsAssigned2.TransferFields(BETFNSizeRunsAssigned);
+                BETFNSizeRunsAssigned2."Item No." := ToItemNo;
+                BETFNSizeRunsAssigned2.Insert();
+            until BETFNSizeRunsAssigned.Next() = 0;
     end;
 
 }

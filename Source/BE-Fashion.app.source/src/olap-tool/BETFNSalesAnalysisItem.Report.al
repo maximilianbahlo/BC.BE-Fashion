@@ -200,7 +200,7 @@ report 5407610 "BET FN Sales Analysis Item"
                     {
                         ApplicationArea = All;
                         Caption = 'From';
-                        ToolTip = 'Specifies From.';
+                        ToolTip = 'From';
                         NotBlank = true;
 
                         trigger OnValidate()
@@ -213,7 +213,7 @@ report 5407610 "BET FN Sales Analysis Item"
                     {
                         ApplicationArea = All;
                         Caption = 'To';
-                        ToolTip = 'Specifies To.';
+                        ToolTip = 'To';
                         NotBlank = true;
 
                         trigger OnValidate()

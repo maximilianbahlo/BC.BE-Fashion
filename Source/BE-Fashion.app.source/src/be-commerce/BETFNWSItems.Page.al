@@ -749,23 +749,69 @@ page 5407557 "BET FN WS Items"
                 action(Prices)
                 {
                     ApplicationArea = All;
-                    Caption = 'Prices';
-                    Tooltip = 'Prices';
+                    Caption = 'Sales Prices';
                     Image = SalesPrices;
                     RunObject = Page "Sales Prices";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
+                    Visible = not ExtendedPriceEnabled;
+                    Scope = Repeater;
+                    ToolTip = 'Set up sales prices for the selected item. An item price is automatically used on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
                 }
                 action("Line Discounts")
                 {
                     ApplicationArea = All;
-                    Caption = 'Line Discounts';
-                    Tooltip = 'Line Discounts';
+                    Caption = 'Sales Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Sales Line Discounts";
                     RunPageLink = Type = CONST(Item),
                                   Code = FIELD("No.");
                     RunPageView = SORTING(Type, Code);
+                    Scope = Repeater;
+                    Visible = not ExtendedPriceEnabled;
+                    ToolTip = 'Set up sales discounts for the selected item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
+                }
+                action(SalesPriceLists)
+                {
+                    AccessByPermission = TableData "Sales Price Access" = R;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Sales Prices';
+                    Image = Price;
+                    Scope = Repeater;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Sale, AmountType::Price);
+                    end;
+                }
+                action(SalesPriceListsDiscounts)
+                {
+                    AccessByPermission = TableData "Sales Discount Access" = R;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Sales Discounts';
+                    Image = LineDiscount;
+                    Scope = Repeater;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up sales discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Sale, AmountType::Discount);
+                    end;
                 }
                 action("Prepa&yment Percentages")
                 {
@@ -816,22 +862,66 @@ page 5407557 "BET FN WS Items"
                 action(Action5079253)
                 {
                     ApplicationArea = All;
-                    Caption = 'Prices';
-                    Tooltip = 'Prices';
+                    Caption = 'Purchase Prices';
                     Image = ResourcePrice;
                     RunObject = Page "Purchase Prices";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
+                    Visible = not ExtendedPriceEnabled;
+                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
                 }
                 action(Action5079252)
                 {
                     ApplicationArea = All;
-                    Caption = 'Line Discounts';
-                    Tooltip = 'Line Discounts';
+                    Caption = 'Purchase Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Purchase Line Discounts";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
+                    Visible = not ExtendedPriceEnabled;
+                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
+                }
+                action(PurchPriceLists)
+                {
+                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Prices';
+                    Image = Price;
+                    Visible = ExtendedPriceEnabled;
+                    Scope = Repeater;
+                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Price);
+                    end;
+                }
+                action(PurchPriceListsDiscounts)
+                {
+                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Discounts';
+                    Image = LineDiscount;
+                    Visible = ExtendedPriceEnabled;
+                    Scope = Repeater;
+                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Discount);
+                    end;
                 }
                 action(Action5079251)
                 {
@@ -1090,32 +1180,6 @@ page 5407557 "BET FN WS Items"
                     end;
                 }
             }
-            action("Sales Prices")
-            {
-                ApplicationArea = All;
-                Caption = 'Sales Prices';
-                Tooltip = 'Sales Prices';
-                Image = SalesPrices;
-                Promoted = true;
-                PromotedCategory = Process;
-                RunObject = Page "Sales Prices";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
-            }
-            action("Sales Line Discounts")
-            {
-                ApplicationArea = All;
-                Caption = 'Sales Line Discounts';
-                Tooltip = 'Sales Line Discounts';
-                Image = SalesLineDisc;
-                Promoted = false;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
-                RunObject = Page "Sales Line Discounts";
-                RunPageLink = Type = CONST(Item),
-                              Code = FIELD("No.");
-                RunPageView = SORTING(Type, Code);
-            }
             group("XML Exports")
             {
                 action(Item)
@@ -1204,12 +1268,20 @@ page 5407557 "BET FN WS Items"
         SkilledResourceList: Page "Skilled Resource List";
         [InDataSet]
         ItemReferenceVisible: Boolean;
+        ExtendedPriceEnabled: Boolean;
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+        SalesPriceListsText: Text;
+        PurchPriceListsText: Text;
+        CreateNewTxt: Label 'Create New...';
+        ViewExistingTxt: Label 'View Existing Prices and Discounts...';
 
     trigger OnOpenPage()
     var
         ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
         ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
     [Scope('OnPrem')]

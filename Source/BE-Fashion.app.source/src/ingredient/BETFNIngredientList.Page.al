@@ -765,21 +765,65 @@ page 5232585 "BET FN Ingredient List"
                 action(Prices)
                 {
                     ApplicationArea = All;
-                    Caption = 'Prices';
-                    Tooltip = 'Prices';
+                    Caption = 'Purchase Prices';
                     Image = ResourcePrice;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Purchase Prices";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
+                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
                 }
                 action("Line Discounts")
                 {
                     ApplicationArea = All;
-                    Caption = 'Line Discounts';
-                    Tooltip = 'Line Discounts';
+                    Caption = 'Purchase Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Purchase Line Discounts";
                     RunPageLink = "Item No." = FIELD("No.");
+                    Visible = not ExtendedPriceEnabled;
+                    ToolTip = 'View or set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '18.0';
+                }
+                action(PurchPriceLists)
+                {
+                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Prices';
+                    Image = Price;
+                    Visible = ExtendedPriceEnabled;
+                    Scope = Repeater;
+                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Price);
+                    end;
+                }
+                action(PurchPriceListsDiscounts)
+                {
+                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Discounts';
+                    Image = LineDiscount;
+                    Visible = ExtendedPriceEnabled;
+                    Scope = Repeater;
+                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Discount);
+                    end;
                 }
                 action(Orders)
                 {
@@ -943,6 +987,9 @@ page 5232585 "BET FN Ingredient List"
         ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
         ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+
+        // [price-calculation]
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
     var
@@ -950,6 +997,8 @@ page 5232585 "BET FN Ingredient List"
         [InDataSet]
         ItemReferenceVisible: Boolean;
         DimCaption_G: array[10] of Text[30];
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+        ExtendedPriceEnabled: Boolean;
 
     [Scope('OnPrem')]
     procedure GetSelectionFilter(): Code[80]

@@ -18,20 +18,20 @@ pageextension 5079255 "BET FN Regd Pick Subp Ext" extends "Registered Pick Subfo
             field("Whse. Document Type"; Rec."Whse. Document Type")
             {
                 ApplicationArea = All;
-                Caption = 'Warehouse Document Type';
-                ToolTip = 'Specifies the Warehouse Document Type.';
+                Caption = 'Whse. Document Type';
+                ToolTip = 'Specifies the Whse. Document Type.';
             }
             field("Whse. Document No."; Rec."Whse. Document No.")
             {
                 ApplicationArea = All;
                 Caption = 'Warehouse Document No.';
-                ToolTip = 'Specifies the Warehouse Document No.';
+                ToolTip = 'Specifies the Whse. Document No.';
             }
             field("Whse. Document Line No."; Rec."Whse. Document Line No.")
             {
                 ApplicationArea = All;
                 Caption = 'Warehouse Document Line No.';
-                ToolTip = 'Specifies the Warehouse Document Line No.';
+                ToolTip = 'Specifies the Whse. Document Line No.';
             }
             field("Picking Carriage No."; Rec."BET FN Picking Carriage No")
             {

@@ -198,6 +198,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
         PurchLineArchive_LT: Record "Purchase Line Archive";
         UnitPrice_L: Decimal;
         Copy_L: Boolean;
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
         Copy_L := true;
 
@@ -241,8 +242,15 @@ codeunit 5079232 "BET FN Item Search Mgt."
         // VK-Preis Filter
         Clear(UnitPrice_L);
         if Copy_L then
-            if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then
-                Copy_L := FilterSalesPrice(SearchTable_PT, Item_PT, UnitPrice_L, '', '', WorkDate());
+            if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then begin
+                if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
+                    // V16 Price Calculation
+                    Copy_L := FilterSalesPrice2(SearchTable_PT, Item_PT, UnitPrice_L, '', WorkDate());
+                end else begin
+                    // V15 Price Calculation (obsolete)
+                    Copy_L := FilterSalesPrice(SearchTable_PT, Item_PT, UnitPrice_L, '', '', WorkDate())
+                end;
+            end;
 
         // Lagerortfilter / Nur Artikel mit Bestand
         if Copy_L then
@@ -365,6 +373,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
         exit(Copy_L);
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '17.5')]
     local procedure FilterSalesPrice(var SearchTable_PT: Record "BET FN Item Search"; var Item_PT: Record Item; var UnitPrice_P: Decimal; VariantCode_P: Code[10]; CurrencyCode_P: Code[10]; StartingDate_P: Date): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -391,6 +400,45 @@ codeunit 5079232 "BET FN Item Search Mgt."
 
         if SalesPrice_LT.FindFirst() and (SalesPrice_LT."Unit Price" <> 0) then begin
             UnitPrice_P := SalesPrice_LT."Unit Price";
+            exit(true);
+        end;
+
+    end;
+
+    /// <summary>
+    /// Find sales price for given parameters.
+    /// </summary>
+    /// <param name="SearchTable">Specifies the search table</param>
+    /// <param name="Item">Specifies the item</param>
+    /// <param name="UnitPrice">Specifies the found unit price</param>
+    /// <param name="CurrencyCode">Specifies the currency code (optional)</param>
+    /// <param name="StartingDate">Specifies the starting date of the unit price</param>
+    /// <returns>true, if a sales price has been found</returns>
+    local procedure FilterSalesPrice2(var SearchTable: Record "BET FN Item Search"; var Item: Record Item; var UnitPrice: Decimal; CurrencyCode: Code[10]; StartingDate: Date): Boolean
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+        PriceListLine: Record "Price List Line";
+    begin
+        FashionSetup.Get();
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.SetFilter(PriceListLine."Ending Date", '%1|>=%2', 0D, StartingDate);
+        PriceListLine.SetFilter(PriceListLine."Currency Code", '%1|%2', CurrencyCode, '');
+        if Item."Base Unit of Measure" <> '' then
+            PriceListLine.SetFilter(PriceListLine."Unit of Measure Code", '%1|%2', Item."Base Unit of Measure", '');
+        PriceListLine.SetRange(PriceListLine."Starting Date", 0D, StartingDate);
+
+        if FashionSetup."Retail Price Group" <> '' then begin
+            PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+            PriceListLine.SetRange("Source No.", FashionSetup."Retail Price Group");
+        end;
+
+        if SearchTable.GetFilter("Sales Price Filter") <> '' then
+            PriceListLine.SetFilter(PriceListLine."Unit Price", SearchTable.GetFilter("Sales Price Filter"));
+
+        if PriceListLine.FindFirst() and (PriceListLine."Unit Price" <> 0) then begin
+            UnitPrice := PriceListLine."Unit Price";
             exit(true);
         end;
 

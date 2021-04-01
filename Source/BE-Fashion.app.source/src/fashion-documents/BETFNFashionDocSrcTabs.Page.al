@@ -106,7 +106,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 Caption = 'All Tables';
-                ToolTip = 'Specifies all tables.';
+                ToolTip = 'All Tables.';
                 RunObject = Page "All Objects";
                 RunPageLink = "Object Type" = CONST(Table);
                 Image = Table;
@@ -118,7 +118,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 Caption = 'All Tables';
-                ToolTip = 'Specifies all tables.';
+                ToolTip = 'All Tables.';
                 RunObject = Page "Customer List";
                 Image = Table;
             }

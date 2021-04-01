@@ -206,23 +206,66 @@ page 5079289 "BET FN Retail Action List"
                 {
                     ApplicationArea = All;
                     Caption = 'Sales &Prices';
-                    Tooltip = 'Sales &Prices';
                     Image = SalesPrices;
                     RunObject = Page "Sales Prices";
                     RunPageLink = "Sales Type" = CONST(Campaign),
                                   "Sales Code" = FIELD("No.");
                     RunPageView = SORTING("Sales Type", "Sales Code");
+                    Visible = not ExtendedPriceEnabled;
+                    ToolTip = 'Define how to set up sales price agreements. These sales prices can be for individual customers, for a group of customers, for all customers, or for a campaign.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
                 }
                 action("Sales &Line Discounts")
                 {
                     ApplicationArea = All;
                     Caption = 'Sales &Line Discounts';
-                    Tooltip = 'Sales &Line Discounts';
                     Image = SalesLineDisc;
                     RunObject = Page "Sales Line Discounts";
                     RunPageLink = "Sales Type" = CONST(Campaign),
                                   "Sales Code" = FIELD("No.");
                     RunPageView = SORTING("Sales Type", "Sales Code");
+                    Visible = not ExtendedPriceEnabled;
+                    ToolTip = 'View the sales line discounts that are available. These discount agreements can be for individual customers, for a group of customers, for all customers or for a campaign.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
+                }
+                action(PriceLists)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Sales Price Lists';
+                    Image = Price;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'View or set up sales price lists for products that you sell to the customer. A product price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        PriceUXManagement: Codeunit "Price UX Management";
+                    begin
+                        PriceUXManagement.ShowPriceLists(Rec, "Price Type"::Sale, "Price Amount Type"::Any);
+                    end;
+                }
+                action(PriceListsDiscounts)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Price Lists (Discounts)';
+                    Image = LineDiscount;
+                    Visible = false;
+                    ToolTip = 'View or set up different discounts for products that you sell to the customer. A product line discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Action PriceLists shows all sales price lists with prices and discounts';
+                    ObsoleteTag = '18.0';
+
+                    trigger OnAction()
+                    var
+                        PriceUXManagement: Codeunit "Price UX Management";
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        PriceUXManagement.ShowPriceLists(Rec, PriceType::Sale, AmountType::Discount);
+                    end;
                 }
             }
         }
@@ -279,8 +322,15 @@ page 5079289 "BET FN Retail Action List"
         }
     }
 
+    trigger OnOpenPage()
+    begin
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+    end;
+
     var
         CampaignMgmt: Codeunit "Campaign Target Group Mgt";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+        ExtendedPriceEnabled: Boolean;
 
     [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text

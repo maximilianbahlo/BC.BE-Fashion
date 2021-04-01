@@ -87,12 +87,13 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 Tooltip = 'Salesperson - Sales Statistics';
                 RunObject = Report "Salesperson - Sales Statistics";
             }
-            action("Price List")
+            action("SalesPriceLists")
             {
                 ApplicationArea = All;
-                Caption = 'Price List';
-                Tooltip = 'Price List';
-                RunObject = Report "Price List";
+                Caption = 'Sales Price Lists';
+                Tooltip = 'View the list of all sales price lists.';
+                Image = Sales;
+                RunObject = Page "Sales Price Lists";
             }
             separator(Action1119402042)
             {
@@ -325,29 +326,6 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 Caption = 'Vendor Payment Journal';
                 Tooltip = 'Vendor Payment Journal';
                 RunObject = Page "Payment Journal";
-            }
-            action("Sales Price Worksheet")
-            {
-                ApplicationArea = All;
-                Caption = 'Sales Price Worksheet';
-                Tooltip = 'Sales Price Worksheet';
-                RunObject = Page "Sales Price Worksheet";
-            }
-            action("Sales Prices")
-            {
-                ApplicationArea = All;
-                Caption = 'Sales Prices';
-                Tooltip = 'Sales Prices';
-                Image = SalesPrices;
-                RunObject = Page "Sales Prices";
-            }
-            action("Sales Line Discounts")
-            {
-                ApplicationArea = All;
-                Caption = 'Sales Line Discounts';
-                Tooltip = 'Sales Line Discounts';
-                Image = SalesLineDisc;
-                RunObject = Page "Sales Line Discounts";
             }
             separator(Action1119402020)
             {

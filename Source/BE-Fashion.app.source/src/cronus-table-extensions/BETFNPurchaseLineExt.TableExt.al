@@ -1033,6 +1033,139 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 end;
             end;
         }
+        field(5079200; "BET FN Vendor Item No."; Text[50])
+        {
+            Caption = 'BET FN Vendor Item No.';
+            DataClassification = ToBeClassified;
+            trigger OnValidate()
+            var
+                Item_LT: Record Item;
+                FashionSetup_LT: Record "BET FN Fashion Setup";
+                FNValidate_L: Boolean;
+                PurchHeader_LT: Record "Purchase Header";
+                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                Text5079201_G: label 'Attention! Item No. %1 is connected with Vendor %2 Vendor Item %3.';
+                Text5079202_G: label 'Vendor Item No. of Item No. %1 is %2,  not %3.';
+                Text5079203_G: label 'Vendor Item No. is used by %1 another Vendor.';
+
+            begin
+                // Fashion...
+
+                //BEDAV DAN 21.10.16 Vermeidung Rekursion
+                FNValidate_L := TRUE;
+
+                IF ("bet fn Vendor Item No." <> '') AND ("No." <> '') and ("BET FN Vendor Item No." = "Vendor Item No.") THEN BEGIN
+                    IF Item_LT.GET("No.") AND (Item_LT."Vendor Item No." = "bet fn Vendor Item No.") THEN
+                        FNValidate_L := FALSE;
+                END;
+                IF FNValidate_L THEN BEGIN
+                    // ..BEDAV DAN 21.10.16
+
+                    "bet fn Vendor Item No." := UPPERCASE("bet fn Vendor Item No.");
+
+
+                    PurchHeader_LT.get("Document Type", "Document No.");
+
+
+                    TESTFIELD(Type, Type::Item);
+
+                    IF ("BET FN Vendor Item No." <> '') AND (CurrFieldNo = FIELDNO("BET FN Vendor Item No.")) THEN BEGIN
+                        IF "No." <> '' THEN BEGIN
+                            Item_LT.GET("No.");
+                            IF "BET FN Vendor Item No." <> Item_LT."Vendor Item No." THEN
+                                ERROR(Text5079202_G, "No.", Item_LT."Vendor Item No.", "BET FN Vendor Item No.");
+                        END;
+                        Item_LT.SETCURRENTKEY("Vendor Item No.");
+                        Item_LT.SETRANGE("Vendor Item No.", "bet fn Vendor Item No.");
+                        Item_LT.SETRANGE("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
+
+                        FashionSetup_LT.GET;
+                        IF FashionSetup_LT."Item Creation Season Change" THEN
+                            Item_LT.SETRANGE("bet fn Season", PurchHeader_lt."bet fn Order Season");
+
+
+                        IF Item_LT.FIND('-') THEN BEGIN
+                            IF Item_LT.NEXT = 0 THEN BEGIN
+                                VALIDATE("No.", Item_LT."No.");
+                                PurchaseLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
+                                UpdateDirectUnitCost(FIELDNO("Vendor Item No."));
+                            END ELSE BEGIN
+                                COMMIT;
+                                // BEDAV TK 18.09.2015 Ticket 510
+                                // IF PAGE.RUNMODAL(PAGE :: "Fashion Items by Vendor",Item_LT) = ACTION::LookupOK THEN BEGIN
+                                IF PAGE.RUNMODAL(0, Item_LT) = ACTION::LookupOK THEN BEGIN
+                                    VALIDATE("No.", Item_LT."No.");
+                                    PurchaseLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
+                                    UpdateDirectUnitCost(FIELDNO("Vendor Item No."));
+                                END;
+                            END;
+                        END ELSE BEGIN
+                            IF CurrFieldNo = FIELDNO("bet fn Vendor Item No.") THEN BEGIN
+                                Item_LT.SETRANGE(Item_LT."Vendor No.");
+                                IF NOT Item_LT.ISEMPTY THEN
+                                    MESSAGE(Text5079203_G, Item_LT.COUNT);
+                            END;
+                            PurchaseLineFunctions_LC.InitRecord_FN(rec, PurchHeader_LT);
+                        END;
+                    END;
+                    if "Vendor Item No." <> "BET FN Vendor Item No." then
+                        validate("Vendor Item No.", "BET FN Vendor Item No.");
+                END;    //BEDAV DAN 21.10.16
+                        // ...Fashion
+            end;
+
+
+
+            trigger onlookup()
+            var
+                Item_LT: Record Item;
+                PurchHeader_LT: Record "Purchase Header";
+                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+            begin
+                // Fashion...
+                TESTFIELD(Type, Type::Item);
+                IF "bet fn Vendor Item No." <> '' THEN BEGIN
+                    PurchHeader_LT.get("Document Type", "Document No.");
+
+                    IF "Buy-from Vendor No." = '' THEN
+                        "Buy-from Vendor No." := PurchHeader_LT."Buy-from Vendor No.";
+
+                    Item_LT.SETCURRENTKEY("Vendor Item No.", Item_LT."Vendor No.");
+                    Item_LT.SETRANGE("Vendor Item No.", "bet fn Vendor Item No.");
+                    Item_LT.SETRANGE("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
+                    IF Item_LT.FINDFIRST THEN
+                        // BEDAV TK 18.09.2015 Ticket 510
+                        // IF PAGE.RUNMODAL(PAGE::"Fashion Items by Vendor",Item_LT) = ACTION::LookupOK THEN BEGIN
+                        IF PAGE.RUNMODAL(0, Item_LT) = ACTION::LookupOK THEN BEGIN
+                            VALIDATE("No.", Item_LT."No.");
+                            PurchaseLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
+                            UpdateDirectUnitCost(FIELDNO("Vendor Item No."));
+                        END;
+                END ELSE BEGIN
+                    PurchHeader_LT.get("Document Type", "Document No.");
+                    IF "Buy-from Vendor No." = '' THEN
+                        "Buy-from Vendor No." := PurchHeader_lt."Buy-from Vendor No.";
+                    Item_LT.SETCURRENTKEY(Item_LT."Vendor No.");
+                    Item_LT.SETRANGE("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
+                    IF Item_LT.FINDFIRST THEN
+                        // BEDAV TK 18.09.2015 Ticket 510
+                        // IF PAGE.RUNMODAL(PAGE::"Fashion Items by Vendor",Item_LT) = ACTION::LookupOK THEN BEGIN
+                        IF PAGE.RUNMODAL(0, Item_LT) = ACTION::LookupOK THEN BEGIN
+                            VALIDATE("No.", Item_LT."No.");
+                            PurchaseLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
+                            UpdateDirectUnitCost(FIELDNO("Vendor Item No."));
+                        END;
+                END;
+                if "Vendor Item No." <> "BET FN Vendor Item No." then
+                    validate("Vendor Item No.", "BET FN Vendor Item No.");
+
+                IF ("Vendor Item No." <> '') AND ("No." <> '') THEN
+                    PurchaseLineFunctions_LC.InitRecord_FN(rec, PurchHeader_LT);
+                // ...Fashion
+
+            end;
+        }
+
         #region [intercompany]
         field(5232600; "BET FN Intercompany Dest Co"; Text[30])
         {

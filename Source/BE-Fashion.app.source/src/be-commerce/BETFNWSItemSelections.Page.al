@@ -182,17 +182,6 @@ page 5407572 "BET FN WS Item Selections"
                 RunObject = Page "BET FN WS Item Card";
                 RunPageLink = "No." = FIELD("Item No.");
             }
-            action("Webshop Item Price")
-            {
-                ApplicationArea = All;
-                Caption = 'Webshop Item Price';
-                Tooltip = 'Webshop Item Price';
-                Image = ViewPage;
-                Promoted = true;
-                PromotedCategory = Process;
-                RunObject = Page "Sales Prices";
-                RunPageLink = "Item No." = FIELD("Item No.");
-            }
             action("Verfügbarkeit Variante")
             {
                 ApplicationArea = All;

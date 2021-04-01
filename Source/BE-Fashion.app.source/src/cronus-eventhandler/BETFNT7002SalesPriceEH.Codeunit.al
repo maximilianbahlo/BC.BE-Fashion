@@ -8,7 +8,7 @@ codeunit 5232639 "BET FN T7002SalesPriceEH"
     var
         SalesPriceFunctions_LC: Codeunit "BET FN Sales Price Functions";
     begin
-        // beterna KWE 30.08.2019
+        // replaced by codeunit 5079248 BETFNOnBeforeValidateCurrencyCode()
         SalesPriceFunctions_LC.OnBeforeValidateCurrencyCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -17,7 +17,7 @@ codeunit 5232639 "BET FN T7002SalesPriceEH"
     var
         SalesPriceFunctions_LC: Codeunit "BET FN Sales Price Functions";
     begin
-        // beterna KWE 30.08.2019
+        // replaced by codeunit 5079248 BETFNOnAfterCopyToPriceSource()
         SalesPriceFunctions_LC.OnValidateSalesCodeOnAfterGetCustomerPriceGroup_FN(Salesprice, CustPriceGroup);
     end;
 }

@@ -228,6 +228,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         SupplierCondition_LT: Record "BET FN Supplier Condition";
         ShiptoAddress_LT: Record "Ship-to Address";
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
+        PriceListLine_LT: Record "Price List Line";
         ErrorMessageTableCaption_L: Text[250];
         DependentEntryFoundErr: Label 'You cannot delete %1 [%2]. \At least one dependent entry in table %3 has been found.', Comment = '%1 %2 %3';
     begin
@@ -258,7 +259,9 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                             Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), EAN_LT.TableCaption());
                         FindLot(RecRefToDelete_PTR):
                             Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), LotLine_LT.TableCaption());
-                        FindSalesPrice(RecRefToDelete_PTR):
+                        FindSalesPrice2(RecRefToDelete_PTR): // V16
+                            Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), PriceListLine_LT.TableCaption());
+                        FindSalesPrice(RecRefToDelete_PTR): // V15
                             Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), SalesPrice_LT.TableCaption());
                         FindItemCrossRef(RecRefToDelete_PTR):
                             Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemCrossRef_LT.TableCaption());
@@ -422,7 +425,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not LotDetailLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Replaced by V16 Price Calculation FindSalesPrice2().', '17.0')]
     procedure FindSalesPrice(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -437,6 +440,23 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 end;
         end;
         exit(not SalesPrice_LT.IsEmpty());
+    end;
+
+    local procedure FindSalesPrice2(RecRefToFindWith: RecordRef): Boolean
+    var
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+    begin
+        PriceListLine.Reset();
+        case RecRefToFindWith.Name() of
+            ItemVariant.TableName():
+                begin
+                    PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+                    PriceListLine.SetRange("Asset No.", Format(RecRefToFindWith.Field(ItemVariant.FieldNo("Item No."))));
+                    PriceListLine.SetRange("Variant Code", Format(RecRefToFindWith.Field(ItemVariant.FieldNo(Code))));
+                end;
+        end;
+        exit(not PriceListLine.IsEmpty());
     end;
 
     [Obsolete('Replaced by FindItemReference().', '17.0')]
@@ -809,6 +829,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 exit(false);
             FindSalesPrice(RecRefToDelete_LTR):
                 exit(false);
+            FindSalesPrice2(RecRefToDelete_LTR):
+                exit(false);
             FindItemCrossRef(RecRefToDelete_LTR):
                 exit(false);
             FindItemReference(RecRefToDelete_LTR):
@@ -982,6 +1004,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         CustomerPriceGroup_LT: Record "Customer Price Group";
         ShipmentMethod_LT: Record "Shipment Method";
         ShippingAgent_LT: Record "Shipping Agent";
+        PriceListLine_LT: Record "Price List Line";
         Code_L: Code[20];
         ShippingAgentCode_L: Code[10];
         TypeString_L: Text;
@@ -1071,6 +1094,9 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                     SalesPrice_LT.SetRange("Sales Code", Code_L);
                     FashionSetup_LT.SetRange("Retail Price Group", Code_L);
 
+                    PriceListLine_LT.SetRange("Source Type", PriceListLine_LT."Source Type"::"Customer Price Group");
+                    PriceListLine_LT.SetRange("Source No.", Code_L);
+
                     case true of
                         (not Customer_LT.IsEmpty()):
                             TableCaption_P := Customer_LT.TableCaption();
@@ -1102,6 +1128,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                             TableCaption_P := SalesPrice_LT.TableCaption();
                         (not FashionSetup_LT.IsEmpty()):
                             TableCaption_P := FashionSetup_LT.TableCaption();
+                        (not PriceListLine_LT.IsEmpty()):
+                            TableCaption_P := PriceListLine_LT.TableCaption();
                     end;
                 end;
 

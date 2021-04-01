@@ -193,7 +193,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
                     {
                         ApplicationArea = All;
                         Caption = 'From';
-                        ToolTip = 'Specifies From.';
+                        ToolTip = 'From';
                         NotBlank = true;
 
                         trigger OnValidate()

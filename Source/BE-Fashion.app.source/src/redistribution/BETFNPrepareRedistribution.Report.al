@@ -165,8 +165,8 @@ report 5079270 "BET FN Prepare Redistribution"
                     field(DeleteOld; DeleteOld_G)
                     {
                         ApplicationArea = All;
-                        Caption = 'Delete old Proposal_Gs?';
-                        ToolTip = 'Specifies if old Proposal_Gs should be deleted.';
+                        Caption = 'Delete old proposals?';
+                        ToolTip = 'Specifies if old proposals should be deleted.';
                     }
                     field(BlockedItem; BlockedItem_G)
                     {

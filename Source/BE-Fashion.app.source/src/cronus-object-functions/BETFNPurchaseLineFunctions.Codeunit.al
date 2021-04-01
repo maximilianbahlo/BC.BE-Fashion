@@ -1246,6 +1246,13 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             IsHandled := true;
     end;
 
+    procedure FillBETFNVendorItemNo(var PurchaseLine: Record "Purchase Line")
+
+    begin
+        if not PurchaseLine.IsTemporary then
+            PurchaseLine.validate("BET FN Vendor Item No.", PurchaseLine."Vendor Item No.");
+    end;
+
     local procedure GetPurchHeader(var PurchaseLine_PT: Record "Purchase Line"; var PurchHeader_PT: Record "Purchase Header")
     var
         Currency_LT: Record Currency;

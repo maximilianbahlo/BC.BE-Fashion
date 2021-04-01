@@ -188,7 +188,7 @@ page 5407507 "BET FN Scanpage"
             action("Repack &Container to Package")
             {
                 Caption = 'Repack &Container to Package';
-                ToolTip = 'Specifies Repack Container to Package.';
+                ToolTip = 'Repack &Container to Package.';
                 Image = PickLines;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -203,7 +203,7 @@ page 5407507 "BET FN Scanpage"
             action("Repack &One Item Orders")
             {
                 Caption = 'Repack &One Item Orders';
-                ToolTip = 'Specifies Repack One Item Orders.';
+                ToolTip = 'Repack &One Item Orders.';
                 Image = PickWorksheet;
                 Promoted = true;
                 PromotedCategory = Category4;

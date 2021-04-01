@@ -1075,21 +1075,66 @@ page 5138672 "BET FN Ingredient Card"
                 action(Prices)
                 {
                     ApplicationArea = All;
-                    Caption = 'Prices';
-                    Tooltip = 'Prices';
+                    Caption = 'Purchase Prices';
+                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
                     Image = ResourcePrice;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Purchase Prices";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
                 }
                 action("Line Discounts")
                 {
                     ApplicationArea = All;
-                    Caption = 'Line Discounts';
-                    Tooltip = 'Line Discounts';
+                    Caption = 'Purchase Discounts';
                     Image = LineDiscount;
+                    Visible = not ExtendedPriceEnabled;
                     RunObject = Page "Purchase Line Discounts";
                     RunPageLink = "Item No." = FIELD("No.");
+                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
+                }
+                action(PurchPriceLists)
+                {
+                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Prices';
+                    Image = Price;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Price);
+                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                    end;
+                }
+                action(PurchPriceListsDiscounts)
+                {
+                    AccessByPermission = TableData "Purchase Discount Access" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Purchase Discounts';
+                    Image = LineDiscount;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Discount);
+                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                    end;
                 }
                 action(Orders)
                 {
@@ -1244,6 +1289,9 @@ page 5138672 "BET FN Ingredient Card"
         Rec.SetRange("BET FN Ingredient", true);
         Rec.FilterGroup(0);
         ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+
+        // [price-calculation]
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
     var
@@ -1253,10 +1301,39 @@ page 5138672 "BET FN Ingredient Card"
         ItemReferenceVisible: Boolean;
         AverageCostACY: Decimal;
         AverageCostLCY: Decimal;
+        ExtendedPriceEnabled: Boolean;
+        CreateNewTxt: Label 'Create New...';
+        ViewExistingTxt: Label 'View Existing Prices and Discounts...';
+        PurchPriceListsText: Text;
+        SalesPriceListsText: Text;
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
     local procedure AverageCostLCYOnActivate()
     begin
         ItemCostMgt.CalculateAverageCost(Rec, AverageCostLCY, AverageCostACY);
+    end;
+
+    local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
+    begin
+        if PriceType in [PriceType::Any, PriceType::Sale] then
+            SalesPriceListsText := GetPriceActionText(PriceType::Sale);
+        if PriceType in [PriceType::Any, PriceType::Purchase] then
+            PurchPriceListsText := GetPriceActionText(PriceType::Purchase);
+    end;
+
+    local procedure GetPriceActionText(PriceType: Enum "Price Type"): Text
+    var
+        PriceListLine: Record "Price List Line";
+        PriceAssetList: Codeunit "Price Asset List";
+        PriceUXManagement: Codeunit "Price UX Management";
+        AssetType: Enum "Price Asset Type";
+        AmountType: Enum "Price Amount Type";
+    begin
+        PriceAssetList.Add(AssetType::Item, Rec."No.");
+        PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);
+        if PriceListLine.IsEmpty then
+            exit(CreateNewTxt);
+        exit(ViewExistingTxt);
     end;
 }
 

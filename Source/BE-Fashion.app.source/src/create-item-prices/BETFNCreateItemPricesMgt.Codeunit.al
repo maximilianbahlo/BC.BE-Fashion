@@ -4,9 +4,13 @@
 /// </summary>
 codeunit 5079217 "BET FN Create Item Prices Mgt"
 {
+
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '16.0';
+
     trigger OnRun()
     begin
-
     end;
 
     procedure SetNewItemPrices(ItemVariant_PT: Record "Item Variant"; StartingDate_P: Date; SalesPrice_PT: Record "Sales Price"; PurchasePrice_PT: Record "Purchase Price")

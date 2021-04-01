@@ -120,21 +120,20 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 field(FastEntry; ItemNo2_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
-                    Caption = 'Item No.  (alt. Nr.2)  Fast entry';
+                    Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
+                    Caption = 'Input Matrix (Item No./No. 2)';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         Item_LT: Record Item;
                     begin
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                            ItemNo2_G := Item_LT."No. 2";
-                        DoFastEntry();
+                            FastEntry(Item_LT."No. 2", Item_LT."No.");
                     end;
 
                     trigger OnValidate()
                     begin
-                        DoFastEntry();
+                        FastEntry(ItemNo2_G, '');
                     end;
                 }
             }
@@ -948,15 +947,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         Cancel_G: Boolean;
         OpenMatrix_G: Boolean;
 
-    procedure DoFastEntry()
+    local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
     var
-        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
     begin
-        // BEDAV SF 17.04.15...
         Rec.Modify(true);
-        SalesHeaderFunctions_LC.InsertSalesLineFromItemNo2_FN(ItemNo2_G, Rec, true);
+        BETFNSalesHeaderFunctions.InsertSalesLineFromItemNo2_FN(ItemNo2, Rec, true, ItemNo);
         Clear(ItemNo2_G);
         CurrPage.Update(false);
-        // ... BEDAV bg 17.04.15
     end;
 }

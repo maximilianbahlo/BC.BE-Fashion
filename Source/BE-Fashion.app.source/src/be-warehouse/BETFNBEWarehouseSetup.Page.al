@@ -113,7 +113,7 @@ page 5232650 "BET FN BE Warehouse Setup"
                 {
                     ApplicationArea = All;
                     Caption = 'Weight Shipment No. Weight Che.';
-                    ToolTip = 'Specifies the Weight Shipment No. Weight Che.';
+                    ToolTip = 'Weight Shipment No. Weight Che.';
                 }
                 field("Scan Code Weight"; Rec."Scan Code Weight")
                 {

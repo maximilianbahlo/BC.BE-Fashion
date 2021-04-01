@@ -134,16 +134,29 @@ page 5407598 "BET FN Item Properties Cockpit"
             {
                 ApplicationArea = All;
                 Caption = 'Webshop Item Price';
-                Tooltip = 'Webshop Item Price';
                 Image = ViewPage;
                 Promoted = true;
                 PromotedOnly = true;
                 PromotedCategory = Process;
                 RunObject = Page "Sales Prices";
                 RunPageLink = "Item No." = FIELD("Item No.");
+                Visible = not ExtendedPriceEnabled;
+                ToolTip = 'Set up sales prices for the selected item. An item price is automatically used on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                ObsoleteTag = '17.0';
             }
         }
     }
+
+    var
+        ExtendedPriceEnabled: Boolean;
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+
+    trigger OnOpenPage()
+    begin
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+    end;
 
     [Scope('OnPrem')]
     procedure SetTempRecord(var ItemPropertiesCheckBuffer_PTT: Record "BET FN Item Properties Chk Buf" temporary)
