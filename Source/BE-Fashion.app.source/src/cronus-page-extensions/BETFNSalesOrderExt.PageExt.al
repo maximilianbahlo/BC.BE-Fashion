@@ -210,14 +210,14 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
         }
 
-        addlast("Foreign Trade")
-        {
-            field("Language Code"; Rec."Language Code")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Language Code.';
-            }
-        }
+        // addlast("Foreign Trade")
+        // {
+        //     field("Language Code"; Rec."Language Code")
+        //     {
+        //         ApplicationArea = All;
+        //         Tooltip = 'Specifies the Language Code.';
+        //     }
+        // }
 
         addlast(content)
         {

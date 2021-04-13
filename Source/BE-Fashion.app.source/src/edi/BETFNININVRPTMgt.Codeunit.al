@@ -1606,6 +1606,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             if ININVRPTHeader_PT."Post INVRPT Inventory Imm." then begin
                 Clear(PhysInvtOrderPost_LC);
                 PhysInventoryOrderHeader_LT.Find('=');
+                PhysInvtOrderPost_LC.SetSuppressCommit(true);
                 PhysInvtOrderPost_LC.Run(PhysInventoryOrderHeader_LT);
             end;
 
