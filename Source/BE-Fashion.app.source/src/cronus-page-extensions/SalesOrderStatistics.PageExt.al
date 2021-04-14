@@ -2,7 +2,7 @@
 /// [cronus-page-extensions]
 /// Modules: 
 /// </summary>
-// pageextension 402 "Sales Order Statistics Ext" extends "Sales Order Statistics"
+// pageextension 402 "BET FN Sls Ord Statistics Ext" extends "Sales Order Statistics"
 // {
 //     layout
 //     {
