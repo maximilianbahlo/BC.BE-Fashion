@@ -928,7 +928,7 @@ controladdin "BET FN Scheduler"
     /// 
     /// https://fullcalendar.io/docs/weekends
     /// </summary>
-    /// <param name="Weekend"></param>
+    /// <param name="Value"></param>
     procedure Weekends(Value: Boolean)
 
     /// <summary>
