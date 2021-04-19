@@ -34,8 +34,8 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("Vendor Item No. Input"; rec."BET FN Vendor Item No.")
             {
                 ApplicationArea = all;
-                Caption = 'Lief.-Artikelnr.';
-                ToolTip = 'Specifies the Vendor Item Number.';
+                Caption = 'Vendor Item No.';
+                ToolTip = 'Specifies the Vendor Item No.';
                 trigger OnValidate()
                 begin
                     CurrPage.SaveRecord();

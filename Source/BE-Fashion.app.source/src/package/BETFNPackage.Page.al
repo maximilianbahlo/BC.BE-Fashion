@@ -196,6 +196,22 @@ page 5232550 "BET FN Package"
                     Tooltip = 'Specifies the Shipping Agent Service Description';
                 }
             }
+            group(Container)
+            {
+                Caption = 'Container No.';
+                field("Is Picking Container"; Rec."Is Picking Container")
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the package is a picking container.';
+                }
+                field("Warehouse Activity No."; Rec."Warehouse Activity No.")
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Warehouse Activity No.';
+                }
+            }
         }
         area(factboxes)
         {

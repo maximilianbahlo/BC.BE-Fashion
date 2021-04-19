@@ -34,6 +34,23 @@ page 5232610 "BET FN Logistician Activities"
                     DrillDownPageID = "Warehouse Receipts";
                     ToolTip = 'Specifies the value of the Warehouse Receipts - All field';
                 }
+
+                actions
+                {
+                    action("Physical Whse. Receipt")
+                    {
+                        Caption = 'Physical Whse. Receipt';
+                        ToolTip = 'Physical Whse. Receipt';
+                        ApplicationArea = All;
+
+                        trigger OnAction()
+                        var
+                            AdviceInformationBufferMDE_LTT: Record "BET FN Advc Info Buffer MDE" temporary;
+                        begin
+                            AdviceInformationBufferMDE_LTT.CreateAndShowBufferForPurchaseOrdersAndAdvices(true);
+                        end;
+                    }
+                }
             }
             cuegroup(Outbound)
             {
