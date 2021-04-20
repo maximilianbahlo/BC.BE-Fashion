@@ -5045,7 +5045,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT."Source Type" := Database::"Purchase Line";
         MatrixBuffer_PT."Source Subtype" := PurchaseLine_PT."Document Type".AsInteger();
         MatrixBuffer_PT."Source No." := PurchaseLine_PT."Document No.";
-        MatrixBuffer_PT.Insert();
+
+        //TK FN 01.04.2021 ...
+        while not MatrixBuffer_PT.Insert() do begin
+            NextEntryNo_P += 1;
+            MatrixBuffer_PT."Entry No." := NextEntryNo_P;
+        end;
+        // ... TK FN 01.04.2021
     end;
 
     local procedure SetLotLineQtyInMatrix(var LotLine_PT: Record "BET FN Lot Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; PurchaseLine_PT: Record "Purchase Line")

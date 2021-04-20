@@ -223509,6 +223509,516 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pstd Sales Shpts Selctn - Action Update Document - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2381892287 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purch. Line Matrix Lot</source>
+          <target state="translated">Einkaufszeile Lot Matrix</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Method 2933697586 - NamedType 1195948653" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Single Quantity,Used Lots,New Lot single colour,New Lot multi colour,New Lot per colour</source>
+          <target state="translated">Einzelmenge,Vorhandene Lotierung,Neues Einfarblot,Neues Mehrfarblot,Neues Lot je Farbe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Method CreateNewLine - NamedType CreationLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Method 99644792 - NamedType 1773452862" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Would you like to disband the Matrix?</source>
+          <target state="translated">Wollen Sie die Matrix auflösen?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Method DisbandMatrix - NamedType DisbandMatrixQst</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2741753618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Farben</source>
+          <target state="translated">Farben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control ColourBuffer_Ctrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3230600482 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Buy-from Vendor Name.</source>
+          <target state="translated">Gibt 'Eink. von Kred.-Name' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Buy-from Vendor Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3230600482 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name</source>
+          <target state="translated">Name</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Buy-from Vendor Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3792369418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Buy-from Vendor No.</source>
+          <target state="translated">Gibt 'Eink. von Kred.-Nr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Buy-from Vendor No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3792369418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor No.</source>
+          <target state="translated">Kred.- Nr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Buy-from Vendor No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1293037181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the purchase order no.</source>
+          <target state="translated">Gibt die Einkaufsbestellnr. an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Purch. Order No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1293037181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Order No.</source>
+          <target state="translated">Einkaufsbestellungsnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Purch. Order No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt 'Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3704927951 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description 3.</source>
+          <target state="translated">Gibt 'Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Description 3 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Item No.</source>
+          <target state="translated">Gibt 'Artikelnummer' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 231096997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Matrix</source>
+          <target state="translated">Matrix</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Matrix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 979743402 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Amount Total.</source>
+          <target state="translated">Gibt 'Gesamtbetrag' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Amount Total - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3611330188 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Colour.</source>
+          <target state="translated">Gibt 'Farbe' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Colour - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 83221844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Delivery Date.</source>
+          <target state="translated">Gibt 'Liefertermine' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Delivery Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 47657272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description 2.</source>
+          <target state="translated">Gibt 'Farbtext' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Description 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Description</source>
+          <target state="translated">Farbbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Description 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3310956332 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Discount %.</source>
+          <target state="translated">Gibt 'VK Rabatt %' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Discount % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 157186525 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 1.</source>
+          <target state="translated">Gibt 'Feld 1' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 632778397 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 10.</source>
+          <target state="translated">Gibt das Feld 10 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 10 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1270475014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 11.</source>
+          <target state="translated">Gibt das Feld 11 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 11 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3652352459 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 12.</source>
+          <target state="translated">Gibt das Feld 12 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 12 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 4290049076 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 13.</source>
+          <target state="translated">Gibt das Feld 13 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 13 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2376959225 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 14.</source>
+          <target state="translated">Gibt das Feld 14 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 14 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3014655842 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 15.</source>
+          <target state="translated">Gibt das Feld 15 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 15 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1101565991 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 16.</source>
+          <target state="translated">Gibt das Feld 16 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 16 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1739262608 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 17.</source>
+          <target state="translated">Gibt das Feld 17 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 17 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 4121140053 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 18.</source>
+          <target state="translated">Gibt das Feld 18 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 18 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 463869374 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 19.</source>
+          <target state="translated">Gibt das Feld 19 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 19 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3814457204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 2.</source>
+          <target state="translated">Gibt 'Feld 2' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1424790860 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 20.</source>
+          <target state="translated">Gibt das Feld 20 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 20 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 787094243 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 21.</source>
+          <target state="translated">Gibt das Feld 21 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 21 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2700184094 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 22.</source>
+          <target state="translated">Gibt das Feld 22 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 22 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2062487477 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 23.</source>
+          <target state="translated">Gibt das Feld 23 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 23 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3168971688 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 24.</source>
+          <target state="translated">Gibt das Feld 24 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 24 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2531275071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 25.</source>
+          <target state="translated">Gibt das Feld 25 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 25 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 149397626 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 26.</source>
+          <target state="translated">Gibt das Feld 26 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 26 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3806668305 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 27.</source>
+          <target state="translated">Gibt das Feld 27 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 27 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2231396500 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 28.</source>
+          <target state="translated">Gibt das Feld 28 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 28 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1593699883 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 29.</source>
+          <target state="translated">Gibt das Feld 29 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 29 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3176760587 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 3.</source>
+          <target state="translated">Gibt 'Feld 3' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 3 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1169046939 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 30.</source>
+          <target state="translated">Gibt das Feld 30 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 30 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1806743556 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 31.</source>
+          <target state="translated">Gibt das Feld 31 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 31 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2444440173 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 32.</source>
+          <target state="translated">Gibt das Feld 32 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 32 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3082136790 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 33.</source>
+          <target state="translated">Gibt das Feld 33 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 33 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2913227767 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 34.</source>
+          <target state="translated">Gibt das Feld 34 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 34 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3550924384 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 35.</source>
+          <target state="translated">Gibt das Feld 35 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 35 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 4188621001 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 36.</source>
+          <target state="translated">Gibt das Feld 36 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 36 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 531350322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 37.</source>
+          <target state="translated">Gibt das Feld 37 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 37 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 362441299 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 38.</source>
+          <target state="translated">Gibt das Feld 38 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 38 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1000137916 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 39.</source>
+          <target state="translated">Gibt das Feld 39 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 39 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2539063970 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 4.</source>
+          <target state="translated">Gibt 'Feld 4' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 4 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1961059402 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 40.</source>
+          <target state="translated">Gibt das Feld 40 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 40 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1901367353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 5.</source>
+          <target state="translated">Gibt 'Feld 5' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 5 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1263670736 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 6.</source>
+          <target state="translated">Gibt 'Feld 6' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 6 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 625974119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 7.</source>
+          <target state="translated">Gibt 'Feld 7' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 7 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 4283244798 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 8.</source>
+          <target state="translated">Gibt das Feld 8 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 8 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3645548181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Field 9.</source>
+          <target state="translated">Gibt das Feld 9 an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Field 9 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 4112877437 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Item Description.</source>
+          <target state="translated">Gibt 'Artikelbeschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control ItemDescription - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 332802016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Item No.</source>
+          <target state="translated">Gibt 'Artikelnummer' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control ItemNo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 158172202 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Line Type.</source>
+          <target state="translated">Gibt 'Zeilenart' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Line Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Location Code.</source>
+          <target state="translated">Gibt den Lagerortcode an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Location Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 2207993958 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Lot Code.</source>
+          <target state="translated">Gibt 'Lotcode' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Lot Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1329830648 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Lot Quantity.</source>
+          <target state="translated">Gibt 'Lot Menge' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Lot Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 1594621544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Picture.</source>
+          <target state="translated">Gibt 'Bild' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Picture - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3635338911 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Price.</source>
+          <target state="translated">Gibt 'Preis' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Price - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 3558984483 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the total quantity.</source>
+          <target state="translated">Gibt die Gesamtmenge an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Quantity Total - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Control 935208872 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Size Run.</source>
+          <target state="translated">Gibt 'Größengang' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Control Size Run - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 710972128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create</source>
+          <target state="translated">Erstellen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Create - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 525311158 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Lot Multi Colour</source>
+          <target state="translated">Neues Mehrfarblot</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action New Lot Multi Colour - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 525311158 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Lot Multi Colour</source>
+          <target state="translated">Neues Mehrfarblot</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action New Lot Multi Colour - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 2045636616 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Lot per Colour</source>
+          <target state="translated">Neues Lot je Farbe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action New Lot per Colour - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 2045636616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Lot per Colour</source>
+          <target state="translated">Neues Lot je Farbe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action New Lot per Colour - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 1399834723 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Lot Single Colour</source>
+          <target state="translated">Neues Einfarblot</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action New Lot Single Colour - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 1399834723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Lot Single Colour</source>
+          <target state="translated">Neues Einfarblot</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action New Lot Single Colour - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 438619197 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Used Lots</source>
+          <target state="translated">Vorhandene Lotierung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Used Lots - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 438619197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Used Lots</source>
+          <target state="translated">Vorhandene Lotierung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Used Lots - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 3106002577 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>F&amp;unctions</source>
+          <target state="translated">F&amp;unktion</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action F&amp;unctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 3889432136 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disband Matrix</source>
+          <target state="translated">Matrix auflösen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Disband Matrix - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 3889432136 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disband Matrix</source>
+          <target state="translated">Matrix auflösen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Disband Matrix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 2026913255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refresh</source>
+          <target state="translated">Aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Refresh - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 2656863818 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refresh Matrix</source>
+          <target state="translated">Matrix aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Refresh Matrix - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2381892287 - Action 2656863818 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refresh Matrix</source>
+          <target state="translated">Matrix aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Refresh Matrix - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 667987060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Component Lines</source>
           <target state="translated">Einkaufskomponentenzeilen</target>
@@ -224438,516 +224948,6 @@
           <target state="translated">&amp;Blende Summen- und Trennzeilen aus</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Action Hide Total Lines - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purch. Line Matrix</source>
-          <target state="translated">Einkaufszeile Matrix</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Method 2933697586 - NamedType 1195948653" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Single Quantity,Used Lots,New Lot single colour,New Lot multi colour,New Lot per colour</source>
-          <target state="translated">Einzelmenge,Vorhandene Lotierung,Neues Einfarblot,Neues Mehrfarblot,Neues Lot je Farbe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Method CreateNewLine - NamedType CreationLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Method 99644792 - NamedType 1773452862" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to disband the Matrix?</source>
-          <target state="translated">Wollen Sie die Matrix auflösen?</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Method DisbandMatrix - NamedType DisbandMatrixQst</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2741753618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Farben</source>
-          <target state="translated">Farben</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control ColourBuffer_Ctrl - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3230600482 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Buy-from Vendor Name.</source>
-          <target state="translated">Gibt 'Eink. von Kred.-Name' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Buy-from Vendor Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3230600482 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Name</source>
-          <target state="translated">Name</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Buy-from Vendor Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3792369418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Buy-from Vendor No.</source>
-          <target state="translated">Gibt 'Eink. von Kred.-Nr.' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Buy-from Vendor No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3792369418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Vendor No.</source>
-          <target state="translated">Kreditorennr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Buy-from Vendor No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1293037181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the purchase order no.</source>
-          <target state="translated">Gibt die Einkaufsbestellnr. an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Purch. Order No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1293037181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Order No.</source>
-          <target state="translated">Einkaufsbestellungsnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Purch. Order No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Description.</source>
-          <target state="translated">Gibt 'Beschreibung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Description - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3704927951 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Description 3.</source>
-          <target state="translated">Gibt 'Beschreibung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Description 3 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Item No.</source>
-          <target state="translated">Gibt 'Artikelnummer' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Item No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 231096997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Matrix</source>
-          <target state="translated">Matrix</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Matrix - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 979743402 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Amount Total.</source>
-          <target state="translated">Gibt 'Gesamtbetrag' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Amount Total - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3611330188 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Colour.</source>
-          <target state="translated">Gibt 'Farbe' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Colour - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 83221844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Delivery Date.</source>
-          <target state="translated">Gibt 'Liefertermine' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Delivery Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 47657272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Description 2.</source>
-          <target state="translated">Gibt 'Farbtext' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Description 2 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Description</source>
-          <target state="translated">Farbbeschreibung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Description 2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3310956332 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Discount %.</source>
-          <target state="translated">Gibt 'VK Rabatt %' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Discount % - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 157186525 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 1.</source>
-          <target state="translated">Gibt 'Feld 1' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 1 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 632778397 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 10.</source>
-          <target state="translated">Gibt das Feld 10 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 10 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1270475014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 11.</source>
-          <target state="translated">Gibt das Feld 11 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 11 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3652352459 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 12.</source>
-          <target state="translated">Gibt das Feld 12 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 12 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 4290049076 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 13.</source>
-          <target state="translated">Gibt das Feld 13 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 13 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2376959225 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 14.</source>
-          <target state="translated">Gibt das Feld 14 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 14 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3014655842 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 15.</source>
-          <target state="translated">Gibt das Feld 15 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 15 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1101565991 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 16.</source>
-          <target state="translated">Gibt das Feld 16 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 16 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1739262608 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 17.</source>
-          <target state="translated">Gibt das Feld 17 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 17 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 4121140053 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 18.</source>
-          <target state="translated">Gibt das Feld 18 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 18 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 463869374 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 19.</source>
-          <target state="translated">Gibt das Feld 19 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 19 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3814457204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 2.</source>
-          <target state="translated">Gibt 'Feld 2' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 2 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1424790860 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 20.</source>
-          <target state="translated">Gibt das Feld 20 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 20 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 787094243 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 21.</source>
-          <target state="translated">Gibt das Feld 21 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 21 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2700184094 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 22.</source>
-          <target state="translated">Gibt das Feld 22 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 22 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2062487477 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 23.</source>
-          <target state="translated">Gibt das Feld 23 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 23 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3168971688 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 24.</source>
-          <target state="translated">Gibt das Feld 24 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 24 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2531275071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 25.</source>
-          <target state="translated">Gibt das Feld 25 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 25 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 149397626 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 26.</source>
-          <target state="translated">Gibt das Feld 26 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 26 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3806668305 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 27.</source>
-          <target state="translated">Gibt das Feld 27 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 27 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2231396500 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 28.</source>
-          <target state="translated">Gibt das Feld 28 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 28 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1593699883 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 29.</source>
-          <target state="translated">Gibt das Feld 29 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 29 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3176760587 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 3.</source>
-          <target state="translated">Gibt 'Feld 3' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 3 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1169046939 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 30.</source>
-          <target state="translated">Gibt das Feld 30 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 30 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1806743556 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 31.</source>
-          <target state="translated">Gibt das Feld 31 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 31 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2444440173 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 32.</source>
-          <target state="translated">Gibt das Feld 32 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 32 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3082136790 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 33.</source>
-          <target state="translated">Gibt das Feld 33 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 33 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2913227767 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 34.</source>
-          <target state="translated">Gibt das Feld 34 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 34 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3550924384 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 35.</source>
-          <target state="translated">Gibt das Feld 35 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 35 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 4188621001 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 36.</source>
-          <target state="translated">Gibt das Feld 36 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 36 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 531350322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 37.</source>
-          <target state="translated">Gibt das Feld 37 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 37 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 362441299 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 38.</source>
-          <target state="translated">Gibt das Feld 38 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 38 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1000137916 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 39.</source>
-          <target state="translated">Gibt das Feld 39 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 39 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2539063970 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 4.</source>
-          <target state="translated">Gibt 'Feld 4' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 4 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1961059402 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 40.</source>
-          <target state="translated">Gibt das Feld 40 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 40 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1901367353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 5.</source>
-          <target state="translated">Gibt 'Feld 5' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 5 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1263670736 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 6.</source>
-          <target state="translated">Gibt 'Feld 6' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 6 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 625974119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 7.</source>
-          <target state="translated">Gibt 'Feld 7' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 7 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 4283244798 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 8.</source>
-          <target state="translated">Gibt das Feld 8 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 8 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3645548181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Field 9.</source>
-          <target state="translated">Gibt das Feld 9 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Field 9 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 4112877437 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Item Description.</source>
-          <target state="translated">Gibt 'Artikelbeschreibung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control ItemDescription - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 332802016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Item No.</source>
-          <target state="translated">Gibt 'Artikelnummer' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control ItemNo - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 158172202 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Line Type.</source>
-          <target state="translated">Gibt 'Zeilenart' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Line Type - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Location Code.</source>
-          <target state="translated">Gibt 'Lagerortcode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Location Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 2207993958 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Lot Code.</source>
-          <target state="translated">Gibt 'Lotcode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Lot Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1329830648 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Lot Quantity.</source>
-          <target state="translated">Gibt 'Lot Menge' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Lot Quantity - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 1594621544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Picture.</source>
-          <target state="translated">Gibt 'Bild' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Picture - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3635338911 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Price.</source>
-          <target state="translated">Gibt 'Preis' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Price - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 3558984483 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the total quantity.</source>
-          <target state="translated">Gibt die Gesamtmenge an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Quantity Total - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Control 935208872 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Size Run.</source>
-          <target state="translated">Gibt 'Größengang' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Control Size Run - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 710972128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create</source>
-          <target state="translated">Erstellen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action Create - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 525311158 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New Lot Multi Colour</source>
-          <target state="translated">Neues Mehrfarblot</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action New Lot Multi Colour - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 525311158 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New Lot Multi Colour</source>
-          <target state="translated">Neues Mehrfarblot</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action New Lot Multi Colour - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 2045636616 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New Lot per Colour</source>
-          <target state="translated">Neues Lot je Farbe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action New Lot per Colour - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 2045636616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New Lot per Colour</source>
-          <target state="translated">Neues Lot je Farbe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action New Lot per Colour - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 1399834723 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New Lot Single Colour</source>
-          <target state="translated">Neues Einfarblot</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action New Lot Single Colour - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 1399834723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New Lot Single Colour</source>
-          <target state="translated">Neues Einfarblot</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action New Lot Single Colour - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 438619197 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Used Lots</source>
-          <target state="translated">Vorhandene Lotierung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action Used Lots - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 438619197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Used Lots</source>
-          <target state="translated">Vorhandene Lotierung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action Used Lots - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 3106002577 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>F&amp;unctions</source>
-          <target state="translated">F&amp;unktion</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action F&amp;unctions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 3889432136 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Disband Matrix</source>
-          <target state="translated">Matrix auflösen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action Disband Matrix - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 3889432136 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Disband Matrix</source>
-          <target state="translated">Matrix auflösen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action Disband Matrix - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 2026913255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Refresh</source>
-          <target state="translated">Aktualisieren</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action Refresh - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 2656863818 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Refresh Matrix</source>
-          <target state="translated">Matrix aktualisieren</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action Refresh Matrix - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3841880737 - Action 2656863818 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Refresh Matrix</source>
-          <target state="translated">Matrix aktualisieren</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix2 - Action Refresh Matrix - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1431675354 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Lines Selection</source>
@@ -290985,6 +290985,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Stock Receipt Matrix - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3388045917 - Control 3011597373 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Specifies the Brand.</source>
+          <target state="translated">Gibt 'Marke' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Brand - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3388045917 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Specifies the Item Category Code.</source>
+          <target state="translated">Gibt 'Warengruppe' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Item Category Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Control 4230565839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the No. 2.</source>
           <target state="translated">Gibt 'Nummer 2' an.</target>
@@ -290997,12 +291009,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Vendor Item No. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 777807023 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Specifies the Component Providing Date.</source>
-          <target state="translated">Gibt 'Komponenten Bereitstellungsdatum' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Component Providing Date - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Control 2317318428 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Vendor Item No.</source>
           <target state="translated">Gibt 'Kred.-Artikel-Nr.' an.</target>
@@ -291014,6 +291020,24 @@
           <target state="translated">Kred.-Artikelnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Vendor Item No. Input - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3388045917 - Control 1904382620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Specifies the Gross Sales Price (LCY).</source>
+          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Gross Sales Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3388045917 - Control 2555898499 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Specifies the Gross Sales Profit %.</source>
+          <target state="translated">Gibt 'Spanne %' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Gross Sales Profit % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3388045917 - Control 3782069568 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Specifies the Label Price (LCY).</source>
+          <target state="translated">Gibt 'Etikettenpreis (MW)' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Label Price (LCY) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Control 3611330188 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Colour.</source>
@@ -291062,12 +291086,6 @@
           <target state="translated">Gibt 'Menge avisiert' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Advertised Quantity - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 3011597373 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Specifies the Brand.</source>
-          <target state="translated">Gibt 'Marke' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Brand - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Control 3048556483 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Campaign No.</source>
@@ -291123,35 +291141,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Component Price (LCY) - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 1904382620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Gross Sales Price (LCY) - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 2555898499 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Specifies the Gross Sales Profit %.</source>
-          <target state="translated">Gibt 'Spanne %' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Gross Sales Profit % - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Control 458855558 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Ident Numbers Type.</source>
           <target state="translated">Gibt 'Identnummerntyp' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Ident Numbers Type - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Specifies the Item Category Code.</source>
-          <target state="translated">Gibt 'Warengruppe' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Item Category Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Control 3782069568 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Specifies the Label Price (LCY).</source>
-          <target state="translated">Gibt 'Etikettenpreis (MW)' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Label Price (LCY) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Control 1671043930 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Label Type.</source>
@@ -291224,6 +291218,12 @@
           <target state="translated">Gibt das "Warenausgangsdatum ab Werk" an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Shipment Date Ex Work - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3388045917 - Control 777807023 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Specifies the Component Providing Date.</source>
+          <target state="translated">Gibt 'Komponenten Bereitstellungsdatum' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control Component Providing Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2156426456 - Control 4230565839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2882327954">
           <source>Specifies the No. 2.</source>

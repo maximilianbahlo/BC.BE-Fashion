@@ -3,7 +3,7 @@
 /// 
 /// Modules: [purch-line-matrix]
 /// </summary>
-page 5079373 "BET FN Purchase Line Matrix2"
+page 5079373 "BET FN Purch Line Matrix Lot"
 {
     // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
     // BEDAV THK 29.12.15 - EK-Kopf übergeben
@@ -16,7 +16,7 @@ page 5079373 "BET FN Purchase Line Matrix2"
     // beterna CLI 30.06.17 - auskommentierten Code vom 02.02.16 aus OnOpenPage-Trigger gelöscht
     // beterna ROP 27.06.18 - #1141, Field 21..Field 40
 
-    Caption = 'Purch. Line Matrix';
+    Caption = 'Purch. Line Matrix Lot';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
@@ -1771,7 +1771,7 @@ page 5079373 "BET FN Purchase Line Matrix2"
                 TempColourEntryBuffer_GTT.TransferFields(ColoursAssigned_LT);
 
                 TempColourEntryBuffer_GTT.Validate("Statistic Colour Code", ColoursAssigned_LT."Statistic Colour Code"); // BEDAV THK 29.12.15
-                                                                                                                             //ColourEntryBuffer_GTT.Validate("Statistic Colour Code");  // BEDAV USC 16.10.15                   // BEDAV THK 29.12.15
+                                                                                                                         //ColourEntryBuffer_GTT.Validate("Statistic Colour Code");  // BEDAV USC 16.10.15                   // BEDAV THK 29.12.15
                 TempColourEntryBuffer_GTT."Colour Description" := ColoursAssigned_LT."Colour Description";
 
                 // BEDAV THK 30.12.15...
