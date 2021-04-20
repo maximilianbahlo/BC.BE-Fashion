@@ -293,39 +293,40 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
     [Scope('OnPrem')]
     procedure CheckWebshopOrder(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
-        Language_LT: Record Language;
-        Customer_LT: Record Customer;
-        WebshopSetup_LT: Record "BET FN WS Setup";
-        WebshopPaymentID_LT: Record "BET FN WS Payment ID";
-        Contact_LT: Record Contact;
-        WebshopShippingAgentID_LT: Record "BET FN WS Shipping Agent ID";
-        WebshopDocumentLine_LT: Record "BET FN WS Document Line";
         WebshopChannel_LT: Record "BET FN WS Channel";
-        WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
         WebshopContact_LT: Record "BET FN WS Contact";
+        WebshopDocumentLine_LT: Record "BET FN WS Document Line";
         WebshopDocumentLineCheck_LT: Record "BET FN WS Document Line";
+        WebshopPaymentID_LT: Record "BET FN WS Payment ID";
+        WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
+        WebshopSetup_LT: Record "BET FN WS Setup";
+        WebshopShippingAgentID_LT: Record "BET FN WS Shipping Agent ID";
+        Contact_LT: Record Contact;
+        Customer_LT: Record Customer;
+        Language_LT: Record Language;
+        BETFNWSContactImportMgt: Codeunit "BET FN WS Contact Import Mgt";
         CodeValue_L: Code[10];
-        DateBuffer_L: Date;
-        TimeBuffer_L: Time;
         CalcDate_L: Date;
-        LineTotalDoesNotMatchHeaderAmountErr: Label 'Line total does not match header amount.';
-        PaymentTypeSetupIncompleteErr: Label 'Payment Type Setup is incomplete';
-        CouponCashingTooHighErr: Label 'Coupon cashing to high.';
-        SubtotalDoesNotMatchHeaderAmountErr: Label 'Sub total does not match header amount.';
-        ChangedValuesOnContactNotAllowedErr: Label 'Changed Values on Contact are not allowed.';
-        SetupDoesNotExistErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 not exists.', Comment = '%1 %2';
-        SetupIsNotCorrectErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 not correct.', Comment = '%1 %2';
-        NotProcessedContactChangesExistErr: Label 'not processed contact changes exist for contact %1.', Comment = '%1';
-        IncorrectContactChangesErr: Label 'incorrect contact changes exist for contact %1.', Comment = '%1';
-        PaymentCostsInHeaderAndLineErr: Label 'Payment Costs in Header and Line.';
-        FreightChargeInHeaderAndLineErr: Label 'Freight Charge in Header and Line.';
-        CreateNewContactNotAllowedErr: Label 'Create New Contact not allowed.';
-        OrderNoCannotBeProcessedErr: Label 'Order number %1 can not be processed. Actual start is Order number %2.', Comment = '%1 %2';
-        NoOrderDateAvailableErr: Label 'No order date available.';
-        OrderDateMustNotBeLessThanErr: Label 'Order date %1 must not be less than %2.', Comment = '%1 %2';
+        DateBuffer_L: Date;
         MustBeGreaterErr: Label '%1 > %2', Comment = '%1 %2';
+        ChangedValuesOnContactNotAllowedErr: Label 'Changed Values on Contact are not allowed.';
         ChangedValuesOnShipToAddressNotAllowedErr: Label 'Changed Values on Ship-to Adress are not allowed.';
+        CouponCashingTooHighErr: Label 'Coupon cashing to high.';
+        CreateNewContactNotAllowedErr: Label 'Create New Contact not allowed.';
         ErrorInLinesErr: Label 'Error in Lines';
+        FreightChargeInHeaderAndLineErr: Label 'Freight Charge in Header and Line.';
+        IncorrectContactChangesErr: Label 'incorrect contact changes exist for contact %1.', Comment = '%1';
+        LineTotalDoesNotMatchHeaderAmountErr: Label 'Line total does not match header amount.';
+        NoOrderDateAvailableErr: Label 'No order date available.';
+        NotProcessedContactChangesExistErr: Label 'not processed contact changes exist for contact %1.', Comment = '%1';
+        OrderDateMustNotBeLessThanErr: Label 'Order date %1 must not be less than %2.', Comment = '%1 %2';
+        OrderNoCannotBeProcessedErr: Label 'Order number %1 can not be processed. Actual start is Order number %2.', Comment = '%1 %2';
+        PaymentCostsInHeaderAndLineErr: Label 'Payment Costs in Header and Line.';
+        PaymentTypeSetupIncompleteErr: Label 'Payment Type Setup is incomplete';
+        SetupIsNotCorrectErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 not correct.', Comment = '%1 %2';
+        SetupDoesNotExistErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 not exists.', Comment = '%1 %2';
+        SubtotalDoesNotMatchHeaderAmountErr: Label 'Sub total does not match header amount.';
+        TimeBuffer_L: Time;
     begin
         // importierte Daten prüfen
         WebshopDocumentHeader_PT."Has Error" := false;
@@ -476,11 +477,12 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 end else begin
 
                     // Kein Kunden gefunden, muss dieser angelegt werden!!!!
-                    // beterna CLI 05.08.19...
-                    // Contact_LT.SetNoMessage_FN(true);
-                    Contact_LT.SetHideValidationDialog(true);
-                    // ...beterna CLI 05.08.19
-                    Contact_LT.CreateCustomer('');
+                    // // beterna CLI 05.08.19...xxx
+                    // // Contact_LT.SetNoMessage_FN(true);
+                    // Contact_LT.SetHideValidationDialog(true);
+                    // // ...beterna CLI 05.08.19                    
+                    // Contact_LT.CreateCustomer('');
+                    Contact_LT.CreateCustomerFromTemplate(BETFNWSContactImportMgt.GetDefCustTemplCodeForWSChannel(WebshopDocumentHeader_PT."Webshop Channel Code"));
                     Contact_LT.Get(Contact_LT."No.");
                     if Contact_LT."BET FN Customer Number" = '' then begin
                         WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption(customerNo), false);
@@ -1605,17 +1607,20 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
     [Scope('OnPrem')]
     procedure CheckWebshopReservation(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
-        Language_LT: Record Language;
-        Customer_LT: Record Customer;
-        WebshopSetup_LT: Record "BET FN WS Setup";
-        Contact_LT: Record Contact;
         WebshopChannel_LT: Record "BET FN WS Channel";
         WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
-        LineTotalDoesNotMatchHeaderAmountErr: Label 'Line total does not match header amount.';
-        SubtotalDoesNotMatchHeaderAmountErr: Label 'Subtotal does not match header amount.';
+        WebshopSetup_LT: Record "BET FN WS Setup";
+        Contact_LT: Record Contact;
+        Customer_LT: Record Customer;
+        CustomerTempl: Record "Customer Templ.";
+        Language_LT: Record Language;
+        BETFNWSContactImportMgt: Codeunit "BET FN WS Contact Import Mgt";
         ChangedValuesOnContactAreNotAllowedErr: Label 'Changed Values on Contact are not allowed.';
+        LineTotalDoesNotMatchHeaderAmountErr: Label 'Line total does not match header amount.';
         SetupDoesNotExistErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 does not exist.', Comment = '%1 %2';
         SetupIsNotCorrectErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 not correct.', Comment = '%1 %2';
+        SubtotalDoesNotMatchHeaderAmountErr: Label 'Subtotal does not match header amount.';
+        MissingCustTemplateErr: Label 'Webshop Channel has no default customer template assigned.';
     begin
         // importierte Daten prüfen
         WebshopDocumentHeader_PT."Has Error" := false;
@@ -1626,6 +1631,12 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
         if not WebshopChannel_LT.Get(WebshopDocumentHeader_PT.webshopChannel) then begin
             WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption(webshopChannel), false);
+            exit(false);
+        end;
+
+        // Check customer template
+        if WebshopChannel_LT."Customer Templ. Code" = '' then begin
+            WriteError(WebshopDocumentHeader_PT, MissingCustTemplateErr, false);
             exit(false);
         end;
 
@@ -1684,11 +1695,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end else begin
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
                 //Kein Kunden gefunden, muss dieser angelegt werden!!!!
-                // beterna CLI 05.08.19...
-                // Contact_LT.SetNoMessage_FN(true);
-                Contact_LT.SetHideValidationDialog(true);
-                // ...beterna CLI 05.08.19
-                Contact_LT.CreateCustomer('');
+                Contact_LT.CreateCustomerFromTemplate(BETFNWSContactImportMgt.GetDefCustTemplCodeForWSChannel(WebshopDocumentHeader_PT."Webshop Channel Code"));
                 Contact_LT.Get(Contact_LT."No.");
                 if Contact_LT."BET FN Customer Number" = '' then begin
                     WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption(customerNo), false);
@@ -2406,18 +2413,19 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
     [Scope('OnPrem')]
     procedure CheckBilltoCustomer(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
+        WebshopChannel_LT: Record "BET FN WS Channel";
+        WebshopContact_LT: Record "BET FN WS Contact";
+        WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
         Contact_LT: Record Contact;
         Customer_LT: Record Customer;
-        WebshopChannel_LT: Record "BET FN WS Channel";
-        WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
-        WebshopContact_LT: Record "BET FN WS Contact";
-        ChangedValuesOnContactNotAllowedErr: Label 'Changed Values on Contact are not allowed.';
+        BETFNWSContactImportMgt: Codeunit "BET FN WS Contact Import Mgt";
         IsEmptyErr: Label '%1 is empty.', Comment = '%1';
+        ChangedValuesOnContactNotAllowedErr: Label 'Changed Values on Contact are not allowed.';
         ErrorInDataErr: Label 'Error in the data (%1 : %2  , %3 : %4 )', Comment = '%1 %2 %3 %4';
-        SetupDoesNotExistErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 not exists.', Comment = '%1 %2';
-        SetupIsNotCorrectErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 not correct.', Comment = '%1 %2';
-        NotProcessedContactChangesErr: Label 'not processed contact changes exist for contact %1.', Comment = '%1';
         IncorrectContactChangesErr: Label 'incorrect contact changes exist for contact %1.', Comment = '%1';
+        NotProcessedContactChangesErr: Label 'not processed contact changes exist for contact %1.', Comment = '%1';
+        SetupIsNotCorrectErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 not correct.', Comment = '%1 %2';
+        SetupDoesNotExistErr: Label 'Setup for Country/Region %1 and Webshop Channel %2 not exists.', Comment = '%1 %2';
     begin
         // Kontakt prüfen Billing to !!
         // wenn kein Bill to Kontakt eingetragen ist, dann müssen die weiteren Felder auch nicht untersucht werden.
@@ -2459,11 +2467,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end else begin
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
                 // Kein Kunden gefunden, muss dieser angelegt werden
-                // beterna CLI 05.08.19...
-                // Contact_LT.SetNoMessage_FN(true);
-                Contact_LT.SetHideValidationDialog(true);
-                // ...beterna CLI 05.08.19
-                Contact_LT.CreateCustomer('');
+                Contact_LT.CreateCustomerFromTemplate(BETFNWSContactImportMgt.GetDefCustTemplCodeForWSChannel(WebshopDocumentHeader_PT."Webshop Channel Code"));
                 Contact_LT.Get(Contact_LT."No.");
                 if Contact_LT."BET FN Customer Number" = '' then begin
                     WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption("customerNo (Billing)"), false);

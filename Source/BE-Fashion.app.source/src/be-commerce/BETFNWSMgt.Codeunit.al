@@ -143,7 +143,7 @@ codeunit 5407541 "BET FN WS Mgt"
     var
         BETFNWSChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
     begin
-        if not Contact."BET FN Webshop Contact" then
+        if not (Contact.Type = Contact.Type::"BET FN BE-Commerce") then
             exit;
 
         // xRec = Rec, wenn modify(true) aus code und nicht aus page ausgeführt wird

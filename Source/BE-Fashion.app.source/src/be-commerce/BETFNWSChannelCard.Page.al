@@ -119,6 +119,11 @@ page 5079402 "BET FN WS Channel Card"
                     ApplicationArea = All;
                     Tooltip = 'Specifies a error notification code that is used for notifications from processing errors.';
                 }
+                field("Customer Templ. Code"; Rec."Customer Templ. Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Template that is used to create customers.';
+                }
                 group("Interface")
                 {
                     Caption = 'Interface';

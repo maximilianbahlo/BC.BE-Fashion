@@ -57,8 +57,8 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
     var
         Contact_LT: Record Contact;
         Customer_LT: Record Customer;
-        Address_L: Text[50];
         TextTxt: Label '%1 %2', Comment = '%1 %2';
+        Address_L: Text[50];
     begin
         // Kontakt von Webshop überprüfen und anlegen
         Clear(Contact_LT);
@@ -88,16 +88,11 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             Contact_LT.Surname := WebshopContact_PT.contactSurname;
             Contact_LT."Salutation Code" := WebshopContact_PT."Saluation Code";
             Contact_LT."Company Name" := WebshopContact_PT.companyName;
-            Contact_LT."BET FN Webshop Contact" := true;
+            Contact_LT.Type := Contact_LT.Type::"BET FN BE-Commerce";
             Contact_LT.Modify();
 
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
-                //Kein Kunden gefunden, muss dieser angelegt werden!!!!
-                // beterna CLI 05.08.19...
-                // Contact_LT.SetNoMessage_FN(true);
-                Contact_LT.SetHideValidationDialog(true);
-                // ...beterna CLI 05.08.19
-                Contact_LT.CreateCustomer('');
+                Contact_LT.CreateCustomerFromTemplate(GetDefCustTemplCodeForWSChannel(WebshopContact_PT."Webshop Channel Code"));
                 Contact_LT.Get(Contact_LT."No.");
                 Customer_LT.Get(Contact_LT."BET FN Customer Number");
             end;
@@ -129,9 +124,11 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
     var
         Contact_LT: Record Contact;
         Customer_LT: Record Customer;
+        CustomerTempl: Record "Customer Templ.";
+        CustomerTemplMgt: Codeunit "Customer Templ. Mgt.";
         UpdateCustVendBank_LC: Codeunit "CustVendBank-Update";
-        Address_L: Text[50];
         TextTxt: Label '%1 %2', Comment = '%1 %2';
+        Address_L: Text[50];
     begin
         Clear(Contact_LT);
         if CheckContact(WebshopContact_PT) then begin
@@ -158,6 +155,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             Contact_LT.Surname := WebshopContact_PT.contactSurname;
             Contact_LT."Salutation Code" := WebshopContact_PT."Saluation Code";
             Contact_LT."Company Name" := WebshopContact_PT.companyName;
+            Contact_LT.Type := Contact_LT.Type::"BET FN BE-Commerce";
             Contact_LT.Modify(true);
 
             //BEDAV SF 31.08.15...
@@ -166,12 +164,14 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             //...BEDAV SF 31.08.15
 
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
-                //Kein Kunden gefunden, muss dieser angelegt werden!!!!
-                // beterna CLI 05.08.19...
-                // Contact_LT.SetNoMessage_FN(true);
-                Contact_LT.SetHideValidationDialog(true);
-                // ...beterna CLI 05.08.19
-                Contact_LT.CreateCustomer('');
+                // Kein Kunden gefunden, muss dieser angelegt werden!!!!
+                // // beterna CLI 05.08.19...
+                // // Contact_LT.SetNoMessage_FN(true);
+                // Contact_LT.SetHideValidationDialog(true);
+                // // ...beterna CLI 05.08.19
+                CustomerTemplMgt.SelectCustomerTemplateFromContact(CustomerTempl, Contact_LT);
+                Contact_LT.CreateCustomerFromTemplate(CustomerTempl.Code);
+                // Contact_LT.CreateCustomer('');
                 Contact_LT.Get(Contact_LT."No.");
                 Customer_LT.Get(Contact_LT."BET FN Customer Number");
             end;
@@ -206,6 +206,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         Contact_LT: Record Contact;
         WebshopChannel_LT: Record "BET FN WS Channel";
         ChangingValuesNotAllowedErr: Label 'Changimg Values on Contact Card is not allowed.';
+        MissingCustTemplateErr: Label 'Webshop Channel has no default customer template assigned.';
     begin
         // Überprüfen der Code Felder
         WebshopContact_PT."Has Error" := false;
@@ -228,6 +229,12 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         // Prüfung ob Update auf Debitor erlaubt ist und ob überhaupt was geändert wurde
         if not WebshopChannel_LT."Allow Contact Modification" then begin
             WriteError(WebshopContact_PT, ChangingValuesNotAllowedErr, false);
+            exit(false);
+        end;
+
+        // Check customer template
+        if WebshopChannel_LT."Customer Templ. Code" = '' then begin
+            WriteError(WebshopContact_PT, MissingCustTemplateErr, false);
             exit(false);
         end;
 
@@ -631,6 +638,21 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         end;
 
         exit(false);
+    end;
+
+    /// <summary>
+    /// Get the default customer template code for a webshop channel.
+    /// </summary>
+    /// <param name="WSChannelCode">webshop channel code</param>
+    /// <returns>default customer template code</returns>
+    procedure GetDefCustTemplCodeForWSChannel(WSChannelCode: Code[20]): Code[20]
+    var
+        BETFNWSChannel: Record "BET FN WS Channel";
+    begin
+        if not BETFNWSChannel.Get(WSChannelCode) then
+            exit('');
+
+        exit(BETFNWSChannel."Customer Templ. Code");
     end;
 }
 

@@ -245,7 +245,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'AccountNumber', Format(SalSetup_PT."FedEx Account Number"));
         ShipAgLabelMgt_LC.StartNode(TempBuffer_PTT, 'Contact');
         if Contact_LT."No." <> '' then begin
-            if Contact_LT.Type = Contact_LT.Type::Person then
+            if (Contact_LT.Type = Contact_LT.Type::Person) or (Contact_LT.Type = Contact_LT.Type::"BET FN BE-Commerce") then
                 ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'PersonName', Contact_LT.Name)
             else
                 ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'CompanyName', Contact_LT.Name);

@@ -90591,6 +90591,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN WS Channel - Field Confirm Ext.Type Conversion - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 399322760 - Field 4028388345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Templ. Code</source>
+          <target state="translated">Debitorenvorlagencode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN WS Channel - Field Customer Templ. Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 399322760 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Description</source>
           <target state="translated">Beschreibung</target>
@@ -105321,6 +105327,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Contact Import Mgt - Method CheckContact - NamedType ChangingValuesNotAllowedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3136975168 - Method 4001338090 - NamedType 2219318596" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Webshop Channel has no default customer template assigned.</source>
+          <target state="translated">Webshopkanal hat keine Vorgabe-Debitorenvorlage zugeordnet.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Contact Import Mgt - Method CheckContact - NamedType MissingCustTemplateErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3136975168 - Method 4166332117 - NamedType 3643134855" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 %2</source>
           <target state="translated">%1 %2</target>
@@ -105423,17 +105435,17 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckAvailability - NamedType AvailabilityAndQuantityIsErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 3532396901" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Changed Values on Contact are not allowed.</source>
-          <target state="translated">Änderungen auf dem Kontakt nicht erlaubt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType ChangedValuesOnContactNotAllowedErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 3464747798" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is empty.</source>
           <target state="translated">%1 ist leer.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType IsEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 3532396901" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Changed Values on Contact are not allowed.</source>
+          <target state="translated">Änderungen auf dem Kontakt nicht erlaubt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType ChangedValuesOnContactNotAllowedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 958989526" size-unit="char" translate="yes" xml:space="preserve">
           <source>Error in the data (%1 : %2  , %3 : %4 )</source>
@@ -105441,17 +105453,11 @@
           <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType ErrorInDataErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 2997565235" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Setup for Country/Region %1 and Webshop Channel %2 not exists.</source>
-          <target state="translated">Ländereinrichtung für Ländercode %1 und Vertriebskanal %2 fehlt.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType SetupDoesNotExistErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 3132749669" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Setup for Country/Region %1 and Webshop Channel %2 not correct.</source>
-          <target state="translated">Ländereinrichtung für Ländercode %1 und Vertriebskanal %2 fehlerhaft.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType SetupIsNotCorrectErr</note>
+        <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 2132666123" size-unit="char" translate="yes" xml:space="preserve">
+          <source>incorrect contact changes exist for contact %1.</source>
+          <target state="translated">Es existieren fehlerhafte Kontaktänderungen für Kontakt %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType IncorrectContactChangesErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 1862845417" size-unit="char" translate="yes" xml:space="preserve">
           <source>not processed contact changes exist for contact %1.</source>
@@ -105459,11 +105465,17 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType NotProcessedContactChangesErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 2132666123" size-unit="char" translate="yes" xml:space="preserve">
-          <source>incorrect contact changes exist for contact %1.</source>
-          <target state="translated">Es existieren fehlerhafte Kontaktänderungen für Kontakt %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType IncorrectContactChangesErr</note>
+        <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 3132749669" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup for Country/Region %1 and Webshop Channel %2 not correct.</source>
+          <target state="translated">Ländereinrichtung für Ländercode %1 und Vertriebskanal %2 fehlerhaft.</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType SetupIsNotCorrectErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 4128819606 - NamedType 2997565235" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup for Country/Region %1 and Webshop Channel %2 not exists.</source>
+          <target state="translated">Ländereinrichtung für Ländercode %1 und Vertriebskanal %2 fehlt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckBilltoCustomer - NamedType SetupDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 3267725334 - NamedType 1019460973" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 %2</source>
@@ -105471,29 +105483,11 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckShippingAddress - NamedType FormatTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 1802188899" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line total does not match header amount.</source>
-          <target state="translated">Zeilensumme passt nicht zum Kopf.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType LineTotalDoesNotMatchHeaderAmountErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 2036227378" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Payment Type Setup is incomplete</source>
-          <target state="translated">Die Einrichtung der Zahlarten ist unvollständig</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType PaymentTypeSetupIncompleteErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 449045586" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Coupon cashing to high.</source>
-          <target state="translated">Summe eingelöster Gutscheine höcher als Zahlbetrag.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType CouponCashingTooHighErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 703046285" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sub total does not match header amount.</source>
-          <target state="translated">Zeilensumme ohne GS-Einlösung passt nicht zum Kopf.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType SubtotalDoesNotMatchHeaderAmountErr</note>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 877962737" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 &gt; %2</source>
+          <target state="translated">%1 &gt; %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType MustBeGreaterErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 3532396901" size-unit="char" translate="yes" xml:space="preserve">
           <source>Changed Values on Contact are not allowed.</source>
@@ -105501,41 +105495,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType ChangedValuesOnContactNotAllowedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 2997565235" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Setup for Country/Region %1 and Webshop Channel %2 not exists.</source>
-          <target state="translated">Ländereinrichtung für Ländercode %1 und Vertriebskanal %2 fehlt.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType SetupDoesNotExistErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 3132749669" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Setup for Country/Region %1 and Webshop Channel %2 not correct.</source>
-          <target state="translated">Ländereinrichtung für Ländercode %1 und Vertriebskanal %2 fehlerhaft.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType SetupIsNotCorrectErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 4135047928" size-unit="char" translate="yes" xml:space="preserve">
-          <source>not processed contact changes exist for contact %1.</source>
-          <target state="translated">Es existieren nicht verarbeitete Kontaktänderungen für Kontakt %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType NotProcessedContactChangesExistErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 2132666123" size-unit="char" translate="yes" xml:space="preserve">
-          <source>incorrect contact changes exist for contact %1.</source>
-          <target state="translated">Es existieren fehlerhafte Kontaktänderungen für Kontakt %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType IncorrectContactChangesErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 1010381622" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Payment Costs in Header and Line.</source>
-          <target state="translated">Zahlartkosten im Kopf uns als Zeile.</target>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 783444184" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Changed Values on Ship-to Adress are not allowed.</source>
+          <target state="translated">Änderungen der Lieferadresse nicht erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType PaymentCostsInHeaderAndLineErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType ChangedValuesOnShipToAddressNotAllowedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 3659275075" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Freight Charge in Header and Line.</source>
-          <target state="translated">Versandkosten im Kopf uns als Zeile.</target>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 449045586" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Coupon cashing to high.</source>
+          <target state="translated">Summe eingelöster Gutscheine höcher als Zahlbetrag.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType FreightChargeInHeaderAndLineErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType CouponCashingTooHighErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 1374529404" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create New Contact not allowed.</source>
@@ -105543,11 +105513,29 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType CreateNewContactNotAllowedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 2358829890" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order number %1 can not be processed. Actual start is Order number %2.</source>
-          <target state="translated">Auftragsnummer %1 darf nicht verarbeitet werden. Auftragsnummer muss größer sein als %2.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType OrderNoCannotBeProcessedErr</note>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 3305921177" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error in Lines</source>
+          <target state="translated">Fehler in Zeilen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType ErrorInLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 3659275075" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Freight Charge in Header and Line.</source>
+          <target state="translated">Versandkosten im Kopf uns als Zeile.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType FreightChargeInHeaderAndLineErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 2132666123" size-unit="char" translate="yes" xml:space="preserve">
+          <source>incorrect contact changes exist for contact %1.</source>
+          <target state="translated">Es existieren fehlerhafte Kontaktänderungen für Kontakt %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType IncorrectContactChangesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 1802188899" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line total does not match header amount.</source>
+          <target state="translated">Zeilensumme passt nicht zum Kopf.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType LineTotalDoesNotMatchHeaderAmountErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 673129177" size-unit="char" translate="yes" xml:space="preserve">
           <source>No order date available.</source>
@@ -105555,29 +105543,53 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType NoOrderDateAvailableErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 4135047928" size-unit="char" translate="yes" xml:space="preserve">
+          <source>not processed contact changes exist for contact %1.</source>
+          <target state="translated">Es existieren nicht verarbeitete Kontaktänderungen für Kontakt %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType NotProcessedContactChangesExistErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 3736727924" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order date %1 must not be less than %2.</source>
           <target state="translated">Auftragsdatum %1 darf nicht kleiner sein als %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType OrderDateMustNotBeLessThanErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 877962737" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 &gt; %2</source>
-          <target state="translated">%1 &gt; %2</target>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 2358829890" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order number %1 can not be processed. Actual start is Order number %2.</source>
+          <target state="translated">Auftragsnummer %1 darf nicht verarbeitet werden. Auftragsnummer muss größer sein als %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType MustBeGreaterErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType OrderNoCannotBeProcessedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 783444184" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Changed Values on Ship-to Adress are not allowed.</source>
-          <target state="translated">Änderungen der Lieferadresse nicht erlaubt.</target>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 1010381622" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Costs in Header and Line.</source>
+          <target state="translated">Zahlartkosten im Kopf uns als Zeile.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType ChangedValuesOnShipToAddressNotAllowedErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType PaymentCostsInHeaderAndLineErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 3305921177" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Error in Lines</source>
-          <target state="translated">Fehler in Zeilen.</target>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 2036227378" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Type Setup is incomplete</source>
+          <target state="translated">Die Einrichtung der Zahlarten ist unvollständig</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType ErrorInLinesErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType PaymentTypeSetupIncompleteErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 3132749669" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup for Country/Region %1 and Webshop Channel %2 not correct.</source>
+          <target state="translated">Ländereinrichtung für Ländercode %1 und Vertriebskanal %2 fehlerhaft.</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType SetupIsNotCorrectErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 2997565235" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup for Country/Region %1 and Webshop Channel %2 not exists.</source>
+          <target state="translated">Ländereinrichtung für Ländercode %1 und Vertriebskanal %2 fehlt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType SetupDoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 1278040360 - NamedType 703046285" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sub total does not match header amount.</source>
+          <target state="translated">Zeilensumme ohne GS-Einlösung passt nicht zum Kopf.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrder - NamedType SubtotalDoesNotMatchHeaderAmountErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 1770687939 - NamedType 2986288239" size-unit="char" translate="yes" xml:space="preserve">
           <source>There must be at least one order line.</source>
@@ -105651,23 +105663,17 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopOrderLinesSmall - NamedType XGreaterThanYErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 3953915086 - NamedType 1802188899" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line total does not match header amount.</source>
-          <target state="translated">Zeilensumme passt nicht zum Kopf.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopReservation - NamedType LineTotalDoesNotMatchHeaderAmountErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1618833069 - Method 3953915086 - NamedType 703046285" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Subtotal does not match header amount.</source>
-          <target state="translated">Zeilensumme passt nicht zum Kopf.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopReservation - NamedType SubtotalDoesNotMatchHeaderAmountErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 3953915086 - NamedType 2785965183" size-unit="char" translate="yes" xml:space="preserve">
           <source>Changed Values on Contact are not allowed.</source>
           <target state="translated">Änderungen auf dem Kontakt nicht erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopReservation - NamedType ChangedValuesOnContactAreNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 3953915086 - NamedType 1802188899" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line total does not match header amount.</source>
+          <target state="translated">Zeilensumme passt nicht zum Kopf.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopReservation - NamedType LineTotalDoesNotMatchHeaderAmountErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 3953915086 - NamedType 2997565235" size-unit="char" translate="yes" xml:space="preserve">
           <source>Setup for Country/Region %1 and Webshop Channel %2 does not exist.</source>
@@ -105680,6 +105686,18 @@
           <target state="translated">Ländereinrichtung für Ländercode %1 und Vertriebskanal %2 fehlerhaft.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopReservation - NamedType SetupIsNotCorrectErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 3953915086 - NamedType 703046285" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Subtotal does not match header amount.</source>
+          <target state="translated">Zeilensumme passt nicht zum Kopf.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopReservation - NamedType SubtotalDoesNotMatchHeaderAmountErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1618833069 - Method 3953915086 - NamedType 2219318596" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Webshop Channel has no default customer template assigned.</source>
+          <target state="translated">Webshopkanal hat keine Vorgabe-Debitorenvorlage zugeordnet.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Document Import Mgt - Method CheckWebshopReservation - NamedType MissingCustTemplateErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1618833069 - Method 459169873 - NamedType 2986288239" size-unit="char" translate="yes" xml:space="preserve">
           <source>There must be at least one order line.</source>
@@ -255261,6 +255279,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Channel Card - Control Code - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3543690524 - Control 4028388345 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Customer Template that is used to create customers.</source>
+          <target state="translated">Gibt die Debitorenvorlage an, die zur Anlage von Debitoren genutzt wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Channel Card - Control Customer Templ. Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3543690524 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Description.</source>
           <target state="translated">Gibt 'Beschreibung' an.</target>
@@ -255548,6 +255572,12 @@
           <target state="translated">Gibt 'Code' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Channels - Control Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 92235913 - Control 4028388345 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Customer Template that is used to create customers.</source>
+          <target state="translated">Gibt die Debitorenvorlage an, die zur Anlage von Debitoren genutzt wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Channels - Control Customer Templ. Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 92235913 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Description.</source>
@@ -298083,12 +298113,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Contact Ext - Field BET FN Turnover As Customer - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3294933254 - Field 585409289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3993128796">
-          <source>Webshop Branch</source>
-          <target state="translated">Webshopfiliale</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Contact Ext - Field BET FN Webshop Contact - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1113861694 - Field 2026399266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1654136332">
           <source>Fashion documents</source>
           <target state="translated">Externe Dokumente</target>
@@ -318014,6 +318038,12 @@
           <target state="translated">Reklamation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN WS Document Type - EnumValue Return Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 2170191662 - EnumValue 4065949680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1295441052">
+          <source>BE-Commerce</source>
+          <target state="translated">BE-Commerce</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Contact Type Ext - EnumValue BET FN BE-Commerce - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 2785904405 - EnumValue 3529180100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2636521091">
           <source>Posted Return Shipment/Receipt</source>

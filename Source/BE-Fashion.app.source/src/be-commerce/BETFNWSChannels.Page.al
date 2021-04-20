@@ -146,6 +146,11 @@ page 5407559 "BET FN WS Channels"
                     ApplicationArea = All;
                     Tooltip = 'Specifies "Freight Cost From Shop".';
                 }
+                field("Customer Templ. Code"; Rec."Customer Templ. Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Template that is used to create customers.';
+                }
             }
         }
         area(factboxes)

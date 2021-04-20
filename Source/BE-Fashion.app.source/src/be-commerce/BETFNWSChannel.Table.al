@@ -196,6 +196,12 @@ table 5407543 "BET FN WS Channel"
             Caption = 'Freight Cost From Shop';
             Description = 'BEDAV SF 01.03.16';
         }
+        field(37; "Customer Templ. Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Customer Templ. Code';
+            TableRelation = "Customer Templ.".Code WHERE("Contact Type" = CONST("BET FN BE-Commerce"));
+        }
     }
 
     keys
