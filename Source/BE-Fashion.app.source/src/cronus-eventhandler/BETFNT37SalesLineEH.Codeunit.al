@@ -134,7 +134,6 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Shipment Date', false, false)]
-    [Scope('OnPrem')]
     local procedure OnAfterValidateShipmentDate_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
