@@ -91,7 +91,7 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
                             "Unit Cost" := 0;
                             "Location Code" := SalesHeader_LT."Location Code";
                             "Due Date" := SalesHeader_LT."Shipment Date";
-                            "Ending Date" := SalesHeader_LT."Shipment Date";
+                            "Ending Date-Time" := CreateDateTime(SalesHeader_LT."Shipment Date", 0T);
                         end;
                 end;
                 Validate(Description);
