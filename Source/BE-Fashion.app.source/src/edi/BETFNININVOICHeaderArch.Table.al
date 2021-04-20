@@ -572,7 +572,7 @@ table 5079477 "BET FN IN INVOIC Header Arch"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5407703; "Receiver Name"; Text[80])
+        field(5407703; "Receiver Name"; Text[100])
         {
 
             CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Receiver")));
@@ -580,7 +580,7 @@ table 5079477 "BET FN IN INVOIC Header Arch"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5407704; "Sender Name"; Text[80])
+        field(5407704; "Sender Name"; Text[100])
         {
 
             CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Sender")));

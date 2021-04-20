@@ -83,7 +83,7 @@ table 5407556 "BET FN WS Change Queue"
             DataClassification = CustomerContent;
             Caption = 'Last Send Time';
         }
-        field(1003; Name; Text[50])
+        field(1003; Name; Text[249])
         {
 
             CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),

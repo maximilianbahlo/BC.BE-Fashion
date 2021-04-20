@@ -39,7 +39,7 @@ table 5407727 "BET FN Agencies Assigned"
             DataClassification = CustomerContent;
             Caption = 'Default';
         }
-        field(5; "Vendor Name"; Text[50])
+        field(5; "Vendor Name"; Text[100])
         {
 
             CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));

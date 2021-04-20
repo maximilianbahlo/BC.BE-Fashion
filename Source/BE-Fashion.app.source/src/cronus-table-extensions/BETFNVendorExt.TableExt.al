@@ -44,14 +44,14 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             TableRelation = "BET FN Supplier Condition".Code WHERE(Type = CONST(Vendor),
                                                              "Source No." = FIELD("No."));
         }
-        field(5079203; "BET FN Payment Terms Desc"; Text[50])
+        field(5079203; "BET FN Payment Terms Desc"; Text[100])
         {
             CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079204; "BET FN Payment Method Desc"; Text[50])
+        field(5079204; "BET FN Payment Method Desc"; Text[100])
         {
             CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
             Caption = 'Payment Method Description';
@@ -65,7 +65,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079206; "BET FN Shipment Method Desc"; Text[50])
+        field(5079206; "BET FN Shipment Method Desc"; Text[100])
         {
             CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
             Caption = 'Shipment Method Description';

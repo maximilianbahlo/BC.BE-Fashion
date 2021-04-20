@@ -595,7 +595,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Caption = 'Area';
             DataClassification = CustomerContent;
         }
-        field(5232707; "BET FN Area Name"; Text[30])
+        field(5232707; "BET FN Area Name"; Text[50])
         {
 
             CalcFormula = Lookup(Area.Text WHERE(Code = FIELD("BET FN Area")));

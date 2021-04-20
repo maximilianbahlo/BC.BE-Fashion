@@ -49,7 +49,7 @@ table 5079333 "BET FN Freight Document Line"
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(9; "Source Type Name"; Text[50])
+        field(9; "Source Type Name"; Text[249])
         {
 
             CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),

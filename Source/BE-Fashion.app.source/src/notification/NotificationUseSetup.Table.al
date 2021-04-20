@@ -81,7 +81,7 @@ table 5232612 "BET FN Notification Use Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(120; "Page Name to Show Rec in NAV"; Text[80])
+        field(120; "Page Name to Show Rec in NAV"; Text[249])
         {
 
             CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Page),

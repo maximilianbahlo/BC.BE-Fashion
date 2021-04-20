@@ -99,7 +99,7 @@ table 5079450 "BET FN IN PRICAT Header"
             DataClassification = CustomerContent;
             Caption = 'Manual Archived';
         }
-        field(5407701; "GLN Participant Name"; Text[80])
+        field(5407701; "GLN Participant Name"; Text[100])
         {
 
             CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Sender"),
@@ -108,7 +108,7 @@ table 5079450 "BET FN IN PRICAT Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5407702; "Receiver Name"; Text[80])
+        field(5407702; "Receiver Name"; Text[100])
         {
 
             CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Receiver")));

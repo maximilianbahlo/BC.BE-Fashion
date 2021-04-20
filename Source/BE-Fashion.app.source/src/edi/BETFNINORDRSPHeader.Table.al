@@ -184,7 +184,7 @@ table 5079469 "BET FN IN ORDRSP Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5407703; "Receiver Name"; Text[80])
+        field(5407703; "Receiver Name"; Text[100])
         {
 
             CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Receiver")));
@@ -205,7 +205,7 @@ table 5079469 "BET FN IN ORDRSP Header"
             Caption = 'Create Purch. Order';
             Description = 'BEDAV CZ 12.02.16';
         }
-        field(5407706; "GLN Participant Name"; Text[80])
+        field(5407706; "GLN Participant Name"; Text[100])
         {
 
             CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("GLN Vendor (internal)"),

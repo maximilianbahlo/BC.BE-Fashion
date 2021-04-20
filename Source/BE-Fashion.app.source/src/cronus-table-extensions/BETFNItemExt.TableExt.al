@@ -595,7 +595,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079443; "BET FN Vendor Name"; Text[50])
+        field(5079443; "BET FN Vendor Name"; Text[100])
         {
 
             CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));

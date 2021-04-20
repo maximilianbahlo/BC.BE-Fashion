@@ -160,7 +160,7 @@ table 5079481 "BET FN IN DESADV Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5407703; "Receiver Name"; Text[80])
+        field(5407703; "Receiver Name"; Text[100])
         {
 
             CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Receiver")));
@@ -169,7 +169,7 @@ table 5079481 "BET FN IN DESADV Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5407704; "GLN Participant Name"; Text[80])
+        field(5407704; "GLN Participant Name"; Text[100])
         {
 
             CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Sender"),

@@ -480,7 +480,7 @@ tableextension 5232708 "BET FN Sales Cr Memo Line Ext" extends "Sales Cr.Memo Li
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Shipm. Line No.';
         }
-        field(5079417; "BET FN Return Reason Desc"; Text[50])
+        field(5079417; "BET FN Return Reason Desc"; Text[100])
         {
 
             CalcFormula = Lookup("Return Reason".Description WHERE(Code = FIELD("Return Reason Code")));

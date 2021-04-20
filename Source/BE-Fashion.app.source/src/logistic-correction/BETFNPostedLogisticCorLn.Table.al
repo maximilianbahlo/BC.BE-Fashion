@@ -87,7 +87,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(13; "Vendor Item No."; Text[35])
+        field(13; "Vendor Item No."; Text[50])
         {
 
             CalcFormula = Lookup(Item."Vendor Item No." WHERE("No." = FIELD("Item No.")));

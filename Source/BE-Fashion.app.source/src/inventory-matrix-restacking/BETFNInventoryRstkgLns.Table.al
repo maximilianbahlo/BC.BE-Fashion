@@ -97,7 +97,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
-        field(63408; "Colour Text"; Text[30])
+        field(63408; "Colour Text"; Text[50])
         {
 
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Colour Code" = FIELD(Colour),

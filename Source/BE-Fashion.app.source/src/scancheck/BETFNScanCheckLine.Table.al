@@ -200,7 +200,7 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Line processed';
         }
-        field(100; "Item Description"; Text[50])
+        field(100; "Item Description"; Text[100])
         {
             CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';

@@ -158,21 +158,21 @@ table 5407678 "BET FN Scan Check Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(110; "Document Location Name"; Text[50])
+        field(110; "Document Location Name"; Text[100])
         {
             CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Document Location Code")));
             Caption = 'Lagerortname Beleg';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(111; "New Document Location Name"; Text[50])
+        field(111; "New Document Location Name"; Text[100])
         {
             CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("New Document Location Code")));
             Caption = 'Neuer Lagerortname Beleg';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(112; "Store Location Name"; Text[50])
+        field(112; "Store Location Name"; Text[100])
         {
             CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Store Location Code")));
             Caption = 'Filial-Lagerortname';

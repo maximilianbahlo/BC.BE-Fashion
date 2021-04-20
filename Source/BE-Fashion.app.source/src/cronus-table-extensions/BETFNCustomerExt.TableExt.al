@@ -344,7 +344,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079380; "BET FN Payment Terms Desc"; Text[50])
+        field(5079380; "BET FN Payment Terms Desc"; Text[100])
         {
 
             CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
@@ -352,7 +352,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079381; "BET FN Payment Method Desc"; Text[50])
+        field(5079381; "BET FN Payment Method Desc"; Text[100])
         {
 
             CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
@@ -368,7 +368,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079383; "BET FN Transfer Cust Loc Desc"; Text[50])
+        field(5079383; "BET FN Transfer Cust Loc Desc"; Text[100])
         {
 
             CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("BET FN Transfer Cust Loc Code")));
@@ -376,7 +376,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079384; "BET FN Shipment Method Desc"; Text[50])
+        field(5079384; "BET FN Shipment Method Desc"; Text[100])
         {
 
             CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));

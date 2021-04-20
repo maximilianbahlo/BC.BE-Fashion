@@ -232,7 +232,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(69; "Vendor Item No."; Text[35])
+        field(69; "Vendor Item No."; Text[50])
         {
 
             CalcFormula = Lookup(Item."Vendor Item No." WHERE("No." = FIELD("Item No.")));

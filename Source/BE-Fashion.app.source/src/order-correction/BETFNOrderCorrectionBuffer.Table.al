@@ -208,7 +208,7 @@ table 5079254 "BET FN Order Correction Buffer"
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
-        field(65703; "Customer Name"; Text[50])
+        field(65703; "Customer Name"; Text[100])
         {
 
             CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Source No.")));

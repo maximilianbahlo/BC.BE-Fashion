@@ -203,7 +203,7 @@ table 5079368 "BET FN Fashion Default Dim"
             OptionCaption = ' ,Code Mandatory,Same Code,No Code';
             OptionMembers = " ","Code Mandatory","Same Code","No Code";
         }
-        field(6; "Table Name"; Text[80])
+        field(6; "Table Name"; Text[249])
         {
 
             CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),

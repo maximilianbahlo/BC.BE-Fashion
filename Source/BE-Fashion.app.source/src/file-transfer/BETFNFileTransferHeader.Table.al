@@ -151,7 +151,7 @@ table 5407798 "BET FN File Transfer Header"
                 end;
             end;
         }
-        field(20; "Source Table Name"; Text[30])
+        field(20; "Source Table Name"; Text[249])
         {
 
             CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),

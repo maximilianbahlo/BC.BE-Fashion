@@ -72,7 +72,7 @@ table 5407557 "BET FN WS Properties Assigned"
             DataClassification = CustomerContent;
             Caption = 'Dest. Code 3';
         }
-        field(1000; "Destination Type Description"; Text[50])
+        field(1000; "Destination Type Description"; Text[249])
         {
 
             CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
@@ -80,7 +80,7 @@ table 5407557 "BET FN WS Properties Assigned"
             Caption = 'Destination Type Description';
             FieldClass = FlowField;
         }
-        field(1001; "Source Type Description"; Text[50])
+        field(1001; "Source Type Description"; Text[249])
         {
 
             CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),

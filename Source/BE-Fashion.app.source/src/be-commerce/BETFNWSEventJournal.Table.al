@@ -81,7 +81,7 @@ table 5407551 "BET FN WS Event Journal"
             DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
         }
-        field(14; Description; Text[50])
+        field(14; Description; Text[249])
         {
 
             CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = FIELD("Source Type"),
