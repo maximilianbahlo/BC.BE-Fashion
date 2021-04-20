@@ -480,7 +480,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                     // Contact_LT.SetNoMessage_FN(true);
                     Contact_LT.SetHideValidationDialog(true);
                     // ...beterna CLI 05.08.19
-                    Contact_LT.CreateCustomer('');
+                    Contact_LT.CreateCustomerFromTemplate('');
                     Contact_LT.Get(Contact_LT."No.");
                     if Contact_LT."BET FN Customer Number" = '' then begin
                         WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption(customerNo), false);
@@ -1688,7 +1688,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 // Contact_LT.SetNoMessage_FN(true);
                 Contact_LT.SetHideValidationDialog(true);
                 // ...beterna CLI 05.08.19
-                Contact_LT.CreateCustomer('');
+                Contact_LT.CreateCustomerFromTemplate('');
                 Contact_LT.Get(Contact_LT."No.");
                 if Contact_LT."BET FN Customer Number" = '' then begin
                     WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption(customerNo), false);
@@ -2463,7 +2463,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 // Contact_LT.SetNoMessage_FN(true);
                 Contact_LT.SetHideValidationDialog(true);
                 // ...beterna CLI 05.08.19
-                Contact_LT.CreateCustomer('');
+                Contact_LT.CreateCustomerFromTemplate('');
                 Contact_LT.Get(Contact_LT."No.");
                 if Contact_LT."BET FN Customer Number" = '' then begin
                     WriteError(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.FieldCaption("customerNo (Billing)"), false);

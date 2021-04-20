@@ -97,7 +97,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
                 // Contact_LT.SetNoMessage_FN(true);
                 Contact_LT.SetHideValidationDialog(true);
                 // ...beterna CLI 05.08.19
-                Contact_LT.CreateCustomer('');
+                Contact_LT.CreateCustomerFromTemplate('');
                 Contact_LT.Get(Contact_LT."No.");
                 Customer_LT.Get(Contact_LT."BET FN Customer Number");
             end;
@@ -171,7 +171,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
                 // Contact_LT.SetNoMessage_FN(true);
                 Contact_LT.SetHideValidationDialog(true);
                 // ...beterna CLI 05.08.19
-                Contact_LT.CreateCustomer('');
+                Contact_LT.CreateCustomerFromTemplate('');
                 Contact_LT.Get(Contact_LT."No.");
                 Customer_LT.Get(Contact_LT."BET FN Customer Number");
             end;
