@@ -70,7 +70,7 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
         //BEDAV AS FD 08.02.17
         BusChartBuf_PT.SetPeriodXAxis();
 
-        AddSalesMeasure(BusChartBuf_PT, TotalSalesLCYTxt, '', BusChartBuf_PT."Chart Type"::Line);
+        AddSalesMeasure(BusChartBuf_PT, TotalSalesLCYTxt, '', BusChartBuf_PT."Chart Type"::Line.AsInteger());
 
         if Brand_LT.IsEmpty() then begin
             BusChartBuf_PT.SetXAxis('Empty', BusChartBuf_PT."Data Type"::String);
@@ -84,7 +84,7 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
                 BusChartBuf_PT,
                 Brand_LT.Code,
                 Brand_LT.Code,
-                BusChartBuf_PT."Chart Type"::Column);
+                BusChartBuf_PT."Chart Type"::Column.AsInteger());
             AddSalesValues(BusChartBuf_PT, Brand_LT.Code, SalesValue_L, NoOfPeriods_P);
         until Brand_LT.Next() = 0;
 

@@ -24,7 +24,7 @@ codeunit 5407511 "BET FN Top Ten Items Chart Mgt"
         SalesLCY_L: array[11] of Decimal;
     begin
         BusChartBuf_PT.Initialize();
-        BusChartBuf_PT.AddMeasure(SalesLCYYCaptionTxt, 1, BusChartBuf_PT."Data Type"::Decimal, BusChartBuf_PT."Chart Type"::StackedColumn);
+        BusChartBuf_PT.AddMeasure(SalesLCYYCaptionTxt, 1, BusChartBuf_PT."Data Type"::Decimal, BusChartBuf_PT."Chart Type"::StackedColumn.AsInteger());
         BusChartBuf_PT.SetXAxis(ItemXCaptionTxt, BusChartBuf_PT."Data Type"::String);
         CalcTopTenSalesItems(ItemDescription_L, SalesLCY_L);
         for ColumnIndex_L := 1 to 11 do begin

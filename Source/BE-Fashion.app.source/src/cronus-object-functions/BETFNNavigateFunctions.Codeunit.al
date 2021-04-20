@@ -13,7 +13,7 @@ codeunit 5079227 "BET FN Navigate Functions"
             PostedLogCorrectionHeader_LT.Reset();
             PostedLogCorrectionHeader_LT.SetFilter("No.", DocNoFilter_P);
             PostedLogCorrectionHeader_LT.SetFilter("Posting Date", PostingDateFilter_P);
-            InsertIntoDocEntry(Database::"BET FN Posted Logistic Cor Hdr", 0, PostedLogCorrectionHeader_LT.TableCaption(), PostedLogCorrectionHeader_LT.Count(), DocumentEntry_PT);
+            InsertIntoDocEntry(Database::"BET FN Posted Logistic Cor Hdr", Enum::"Document Entry Document Type"::"Quote", PostedLogCorrectionHeader_LT.TableCaption(), PostedLogCorrectionHeader_LT.Count(), DocumentEntry_PT);
         end;
     end;
 
@@ -27,7 +27,7 @@ codeunit 5079227 "BET FN Navigate Functions"
             StockValueEntry_LT.SetFilter("Document No.", DocNoFilter_P);
             StockValueEntry_LT.SetFilter("Posting Date", PostingDateFilter_P);
             InsertIntoDocEntry(
-              Database::"BET FN Stock Value Entry", 0, StockValueEntry_LT.TableCaption(), StockValueEntry_LT.Count(), DocumentEntry_PT);
+              Database::"BET FN Stock Value Entry", Enum::"Document Entry Document Type"::"Quote", StockValueEntry_LT.TableCaption(), StockValueEntry_LT.Count(), DocumentEntry_PT);
         end;
     end;
 
@@ -65,7 +65,7 @@ codeunit 5079227 "BET FN Navigate Functions"
         Page.Run(0, StockValueEntry_LT);
     end;
 
-    local procedure InsertIntoDocEntry(DocTableID: Integer; DocType: Option; DocTableName: Text[1024]; DocNoOfRecords: Integer; var DocumentEntry_PT: Record "Document Entry")
+    local procedure InsertIntoDocEntry(DocTableID: Integer; DocType: Enum "Document Entry Document Type"; DocTableName: Text[1024]; DocNoOfRecords: Integer; var DocumentEntry_PT: Record "Document Entry")
     begin
         if DocNoOfRecords = 0 then
             exit;

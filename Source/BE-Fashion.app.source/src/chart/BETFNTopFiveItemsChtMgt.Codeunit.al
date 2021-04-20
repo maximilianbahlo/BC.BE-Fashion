@@ -24,7 +24,7 @@ codeunit 5407510 "BET FN Top Five Items Cht Mgt"
         SalesLCY: array[11] of Decimal;
     begin
         BusChartBuf_PT.Initialize();
-        BusChartBuf_PT.AddMeasure(SalesLCYYCaptionTxt, 1, BusChartBuf_PT."Data Type"::Decimal, BusChartBuf_PT."Chart Type"::Pie);
+        BusChartBuf_PT.AddMeasure(SalesLCYYCaptionTxt, 1, BusChartBuf_PT."Data Type"::Decimal, BusChartBuf_PT."Chart Type"::Pie.AsInteger());
         BusChartBuf_PT.SetXAxis(ItemXCaptionTxt, BusChartBuf_PT."Data Type"::String);
         CalcTopFiveSalesItems(ItemDescription, SalesLCY);
         for ColumnIndex := 1 to 6 do begin

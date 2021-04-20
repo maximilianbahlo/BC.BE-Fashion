@@ -72,7 +72,7 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
     begin
         BusChartBuf_PT.SetPeriodXAxis();
 
-        AddAdviceMeasure(BusChartBuf_PT, TotalCubageTxt, '', BusChartBuf_PT."Chart Type"::Line);
+        AddAdviceMeasure(BusChartBuf_PT, TotalCubageTxt, '', BusChartBuf_PT."Chart Type"::Line.AsInteger());
 
         AdviceHeader_LT.SetCurrentKey("Transport Method");
         if AdviceHeader_LT.IsEmpty() then begin
@@ -92,7 +92,7 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
                   BusChartBuf_PT,
                   TransportMethod_LT.Code + '-' + TransportMethod_LT.Description,
                   TransportMethod_LT.Code + '-' + TransportMethod_LT.Description,
-                  BusChartBuf_PT."Chart Type"::Column);
+                  BusChartBuf_PT."Chart Type"::Column.AsInteger());
                 AddAdviceBoxes(BusChartBuf_PT, AdviceHeader_LT."Transport Method", Volume_L, TotalVolume_L, NoOfPeriods_P);
                 AddAdviceValues(BusChartBuf_PT, TransportMethod_LT.Code + '-' + TransportMethod_LT.Description, Volume_L, NoOfPeriods_P);
             end;

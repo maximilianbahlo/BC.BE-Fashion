@@ -170,7 +170,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         InsertTransShptHeader(TransHeader_GT);
 
         if InvtSetup_GT."Copy Comments Order to Shpt." then
-            CopyCommentLines(1, 2, TransHeader_GT."No.", TransShptHeader_GT."No.");
+            CopyCommentLines(Enum::"Inventory Comment Document Type"::"Transfer Order", Enum::"Inventory Comment Document Type"::"Posted Transfer Shipment", TransHeader_GT."No.", TransShptHeader_GT."No.");
 
         if WhseShip_G then begin
             WhseShptHeader_GT.Get(TempWhseShptHeader_GT."No.");
@@ -308,7 +308,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         InsertTransRcptHeader(TransHeader_PT);
 
         if InvtSetup_GT."Copy Comments Order to Rcpt." then
-            RCopyCommentLines(1, 3, TransHeader_PT."No.", TransRcptHeader_GT."No.");
+            RCopyCommentLines(Enum::"Inventory Comment Document Type"::"Transfer Order", Enum::"Inventory Comment Document Type"::"Posted Transfer Receipt", TransHeader_PT."No.", TransRcptHeader_GT."No.");
         // Insert receipt lines
         LineCount_L := 0;
         TransRcptLine_GT.LockTable();
@@ -427,7 +427,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         ItemJnlPostLine_GC.RunWithCheck(ItemJnlLine_GT);
     end;
 
-    local procedure CopyCommentLines(FromDocumentType_P: Integer; ToDocumentType_P: Integer; FromNumber_P: Code[20]; ToNumber_P: Code[20])
+    local procedure CopyCommentLines(FromDocumentType_P: Enum "Inventory Comment Document Type"; ToDocumentType_P: Enum "Inventory Comment Document Type"; FromNumber_P: Code[20]; ToNumber_P: Code[20])
     var
         InvtCommentLine_LT: Record "Inventory Comment Line";
         InvtCommentLine2_LT: Record "Inventory Comment Line";
@@ -576,7 +576,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
                 Location_GT.Get(LocationCode_P);
     end;
 
-    local procedure RCopyCommentLines(FromDocumentType_P: Integer; ToDocumentType_P: Integer; FromNumber_P: Code[20]; ToNumber_P: Code[20])
+    local procedure RCopyCommentLines(FromDocumentType_P: Enum "Inventory Comment Document Type"; ToDocumentType_P: Enum "Inventory Comment Document Type"; FromNumber_P: Code[20]; ToNumber_P: Code[20])
     var
         InvtCommentLine_LT: Record "Inventory Comment Line";
         InvtCommentLine2_LT: Record "Inventory Comment Line";

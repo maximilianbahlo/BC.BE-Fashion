@@ -604,7 +604,7 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
 
             trigger OnAfterGetRecord()
             begin
-                StatusInt := Status;
+                StatusInt := Status.AsInteger();
             end;
         }
     }
