@@ -750,12 +750,6 @@ table 5079200 "BET FN Fashion Setup"
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colour";
         }
-        field(501; "Disable Item Analysis View"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Disable Item Analysis View';
-            Description = 'BEDAV USC 07.06.13, 04.07.13';
-        }
         field(550; "EDI EAN Items allowed"; Boolean)
         {
             DataClassification = CustomerContent;

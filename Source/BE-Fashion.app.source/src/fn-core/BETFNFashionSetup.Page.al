@@ -134,11 +134,6 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Matrix View is not editable.';
                 }
-                field("Disable Item Analysis View"; Rec."Disable Item Analysis View")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Item Analysis View is disabled.';
-                }
             }
             group(Availability)
             {
