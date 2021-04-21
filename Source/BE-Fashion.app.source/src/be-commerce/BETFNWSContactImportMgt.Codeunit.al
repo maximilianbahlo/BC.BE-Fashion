@@ -124,8 +124,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
     var
         Contact_LT: Record Contact;
         Customer_LT: Record Customer;
-        CustomerTempl: Record "Customer Templ.";
-        CustomerTemplMgt: Codeunit "Customer Templ. Mgt.";
         UpdateCustVendBank_LC: Codeunit "CustVendBank-Update";
         TextTxt: Label '%1 %2', Comment = '%1 %2';
         Address_L: Text[50];
