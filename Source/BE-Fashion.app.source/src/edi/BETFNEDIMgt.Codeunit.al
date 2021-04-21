@@ -1942,7 +1942,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         if GuiAllowed() then begin
             // 1. Archivierung
-            FileManagement_LC.DownloadToFile(TempFileName_P, ArchiveFileName_L);
+            FileManagement_LC.DownloadHandler(TempFileName_P, '', '', '', ArchiveFileName_L);
             // 2. Temporäre Datei löschen
             Erase(TempFileName_P);
             // 3. Originaldatei löschen (ist Archiviert)
@@ -2318,7 +2318,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         File_P.Close();
         if GuiAllowed() then begin
-            FileManagement_LC.DownloadToFile(TempFileName_P, FileName_P);
+            FileManagement_LC.DownloadHandler(TempFileName_P, '', '', '', FileName_P);
         end else begin
             Rename(TempFileName_P, FileName_P);
         end;
