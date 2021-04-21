@@ -72,7 +72,16 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         FashionDocument_LT.SetRange("Source Field 2", SourceField2_P);
         FashionDocument_LT.SetRange("Source Field 3", SourceField3_P);
         FashionDocument_LT.SetRange("Source Field 4", SourceField4_P);
-        if FashionDocument_LT.FindSet(true, false) then
+        if FashionDocument_LT.FindSet(true, false) then begin
+
+            // Find last entry no.
+            InsertFashionDocument_LT.Reset();
+            InsertFashionDocument_LT.LockTable();
+            if InsertFashionDocument_LT.FindLast() then
+                NextEntryNo_L := InsertFashionDocument_LT."Entry No." + 1
+            else
+                NextEntryNo_L := 1;
+
             repeat
                 // Check if destination record already exists
                 InsertFashionDocument_LT.Reset();
@@ -85,16 +94,10 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                 InsertFashionDocument_LT.SetRange("File Name", FashionDocument_LT."File Name");
                 if InsertFashionDocument_LT.IsEmpty() then begin
 
-                    // #todo #13010 außerhalb der Schleife hochzählen
-                    InsertFashionDocument_LT.Reset();
-                    if InsertFashionDocument_LT.FindLast() then
-                        NextEntryNo_L := InsertFashionDocument_LT."Entry No." + 1
-                    else
-                        NextEntryNo_L := 1;
-
                     InsertFashionDocument_LT.Init();
                     InsertFashionDocument_LT.TransferFields(FashionDocument_LT);
                     InsertFashionDocument_LT."Entry No." := NextEntryNo_L;
+                    NextEntryNo_L := NextEntryNo_L + 1;
                     InsertFashionDocument_LT."Source Table" := DestinationTable_P;
                     InsertFashionDocument_LT."Source Field 1" := DestinationField1_P;
                     InsertFashionDocument_LT."Source Field 2" := DestinationField2_P;
@@ -106,6 +109,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                         RemoveDocument(FashionDocument_LT, false);
                 end;
             until FashionDocument_LT.Next() = 0;
+        end;
     end;
 
     /// <summary>
