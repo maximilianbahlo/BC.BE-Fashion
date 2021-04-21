@@ -154,7 +154,7 @@ table 5079329 "BET FN Colour Entry Buffer"
 
             CalcFormula = Count("BET FN Season Colour" WHERE("Item No." = FIELD("Item No."),
                                                        "Colour Code" = FIELD("Colour Code")));
-            Caption = 'Season Colour';
+            Caption = 'Season Colours';
             Editable = false;
             FieldClass = FlowField;
         }

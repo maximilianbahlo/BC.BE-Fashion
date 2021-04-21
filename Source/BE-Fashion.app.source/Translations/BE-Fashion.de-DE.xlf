@@ -8494,8 +8494,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colour Entry Buffer - Field NOS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4108424049 - Field 3244112006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Season Colour</source>
+          <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colour Entry Buffer - Field Nos. Seasons - Property Caption</note>
         </trans-unit>
@@ -8878,8 +8879,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field NOS Starting Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2444194716 - Field 3244112006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Season Colour</source>
+          <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Nos. Seasons - Property Caption</note>
         </trans-unit>
@@ -136989,18 +136991,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action TakePicture - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1932313237 - Action 3892125117 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Upload all files that are stored in the defined photo camera directory.</source>
-          <target state="translated">Alle Dateien importieren die im definierten Kameraverzeichniss gespeichert sind.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Upload Camera Dir. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1932313237 - Action 3892125117 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Upload Camera Dir.</source>
-          <target state="translated">Kameraverz. importieren</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Upload Camera Dir. - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 1932313237 - Action 4142070087 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Upload file and store as embedded fashion document.</source>
           <target state="translated">Datei importieren und als eingebettetes Externes Dokument speichern.</target>
@@ -185511,47 +185501,29 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Control Statistic Colour Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 19938679 - Action 3423143794 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Colour</source>
-          <target state="translated">&amp;Farbe</target>
+        <trans-unit id="Page 19938679 - Action 2139290322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season Colours</source>
+          <target state="translated">Saisonfarben</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action &amp;Colour - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action Season Colours - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 19938679 - Action 712901773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Season</source>
-          <target state="translated">&amp;Saison</target>
+        <trans-unit id="Page 19938679 - Action 2139290322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season Colours</source>
+          <target state="translated">Saisonfarben</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action &amp;Season - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action Season Colours - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 19938679 - Action 712901773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Season</source>
-          <target state="translated">&amp;Saison</target>
+        <trans-unit id="Page 19938679 - Action 366713437 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assigned Colours</source>
+          <target state="translated">Zugeordnete Farben</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action &amp;Season - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action Show - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 19938679 - Action 746276264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Edit</source>
-          <target state="translated">&amp;Bearbeiten</target>
+        <trans-unit id="Page 19938679 - Action 366713437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assigned Colours</source>
+          <target state="translated">Zugeordnete Farben</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action Edit - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 19938679 - Action 746276264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Edit</source>
-          <target state="translated">&amp;Bearbeiten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action Edit - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 19938679 - Action 4137051400 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New</source>
-          <target state="translated">Neu</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action New - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 19938679 - Action 4137051400 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New</source>
-          <target state="translated">Neu</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action New - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assgd Colrs FactB - Action Show - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1468794617 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Assigned Colours</source>
@@ -203408,96 +203380,6 @@
           <target state="translated">Foto Bestätigung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photo Confirmation - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Local Documents</source>
-          <target state="translated">Lokale Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - NamedType 1699111315" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please mark the Photos that you want to assign.</source>
-          <target state="translated">Bitte die gewünschten Fotozeilen markieren.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - NamedType MarkPhotosToAssignMsg</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - NamedType 393111024" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Photo Folder does not exist: %1.</source>
-          <target state="translated">Foto Verzeichnis %1 existiert nicht.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - NamedType PhotoFolderDoesNotExistErr</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - NamedType 2037753897" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please wait...\@@@@@@@@@@@@@@@1@.</source>
-          <target state="translated">Bitte warten...\@@@@@@@@@@@@@@@1@.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - NamedType PleaseWaitLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Method 1793196145 - NamedType 1970876734" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delete %1 files?</source>
-          <target state="translated">%1 Dateien löschen?</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Method DeleteTheDocument - NamedType DeleteFilesQst</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Method 2166854081 - NamedType 3082593746" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Import %1 files?</source>
-          <target state="translated">%1 Dateien importieren?</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Method SaveTheDocument - NamedType ImportFilesQst</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Control 2961552353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Name.</source>
-          <target state="translated">Gibt 'Name' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Control Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Control 2206733951 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Path.</source>
-          <target state="translated">Gibt 'Dateipfade' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Control Path - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Control 1514883969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Setup</source>
-          <target state="translated">Einstellungen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Control Setup - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Control 2749233188 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the DeleteAfterImport.</source>
-          <target state="translated">Gibt den DeleteNachimport an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Control DeleteAfterImport - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Control 2749233188 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delete file after import automatically</source>
-          <target state="translated">Datei nach Import automatisch löschen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Control DeleteAfterImport - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Action 2175935529 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Delete</source>
-          <target state="translated">&amp;Löschen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Action &amp;Delete - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Action 2175935529 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Delete</source>
-          <target state="translated">&amp;Löschen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Action &amp;Delete - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Action 927674879 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Take &amp;over</source>
-          <target state="translated">Über&amp;nehmen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Action TakeOver - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3544146448 - Action 927674879 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Take &amp;over</source>
-          <target state="translated">Über&amp;nehmen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Photos - Action TakeOver - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2236025672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Phys. Inv. Recording Barcode</source>
@@ -246231,29 +246113,29 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season - Control Starting Date - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1309940914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Season Colour</source>
+        <trans-unit id="Page 1433619135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season Colour - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season Colours - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1309940914 - Control 3397177271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1433619135 - Control 3397177271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Colour Code.</source>
-          <target state="translated">Gibt 'Farbcode' an.</target>
+          <target state="translated">Gibt den Farbcode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season Colour - Control Colour Code - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season Colours - Control Colour Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1309940914 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1433619135 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item No.</source>
-          <target state="translated">Gibt 'Artikelnummer' an.</target>
+          <target state="translated">Gibt die Artikelnummer an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season Colour - Control Item No. - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season Colours - Control Item No. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1309940914 - Control 1038849004 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1433619135 - Control 1038849004 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Season Code.</source>
           <target state="translated">Gibt 'Saisoncode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season Colour - Control Season Code - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season Colours - Control Season Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2329529606 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sets</source>
@@ -261922,14 +261804,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Retail Actions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 1499188135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Season Colour</source>
+          <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Season Colour - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 1499188135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Season Colour</source>
+          <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Season Colour - Property Caption</note>
         </trans-unit>
@@ -284356,14 +284240,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Retail Actions - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 1309940914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Season Colour</source>
+          <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Season Colour - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 1309940914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Season Colour</source>
+          <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Season Colour - Property Caption</note>
         </trans-unit>

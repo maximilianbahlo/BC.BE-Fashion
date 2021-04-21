@@ -2,11 +2,11 @@
 /// [fn-core]
 /// Modules: 
 /// </summary>
-page 5232535 "BET FN Season Colour"
+page 5232535 "BET FN Season Colours"
 {
     ApplicationArea = All;
     UsageCategory = Lists;
-    Caption = 'Season Colour';
+    Caption = 'Season Colours';
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Season Colour";

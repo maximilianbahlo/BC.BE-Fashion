@@ -122,7 +122,7 @@ page 5232578 "BET FN Model Assigned Colours"
                     Image = Category;
                     Promoted = true;
                     PromotedCategory = Process;
-                    RunObject = Page "BET FN Season Colour";
+                    RunObject = Page "BET FN Season Colours";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Colour Code" = FIELD("Colour Code");
                     RunPageView = SORTING("Item No.", "Colour Code", "Season Code");

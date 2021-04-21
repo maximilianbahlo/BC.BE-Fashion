@@ -611,10 +611,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Season Colour")
             {
                 ApplicationArea = All;
-                Caption = 'Season Colour';
-                Tooltip = 'Season Colour';
+                Caption = 'Season Colours';
+                Tooltip = 'Season Colours';
                 Image = Category;
-                RunObject = Page "BET FN Season Colour";
+                RunObject = Page "BET FN Season Colours";
                 RunPageLink = "Item No." = FIELD("No.");
             }
             action("BET FN Size Runs")

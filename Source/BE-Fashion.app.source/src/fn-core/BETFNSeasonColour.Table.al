@@ -8,8 +8,8 @@ table 5079405 "BET FN Season Colour"
     // beterna DAN 21.11.17 ValidateTableRelation in Colour Code auf ja gesetzt
 
     Caption = 'Season Colour';
-    DrillDownPageID = "BET FN Season Colour";
-    LookupPageID = "BET FN Season Colour";
+    DrillDownPageID = "BET FN Season Colours";
+    LookupPageID = "BET FN Season Colours";
 
     fields
     {

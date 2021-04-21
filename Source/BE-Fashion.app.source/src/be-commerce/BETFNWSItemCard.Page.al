@@ -661,10 +661,10 @@ page 5407558 "BET FN WS Item Card"
                 action("Season Colour")
                 {
                     ApplicationArea = All;
-                    Caption = 'Season Colour';
-                    Tooltip = 'Season Colour';
+                    Caption = 'Season Colours';
+                    Tooltip = 'Season Colours';
                     Image = Category;
-                    RunObject = Page "BET FN Season Colour";
+                    RunObject = Page "BET FN Season Colours";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action("Size Runs")

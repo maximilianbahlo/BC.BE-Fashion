@@ -82,43 +82,26 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
     {
         area(processing)
         {
-            group("&Colour")
+
+            action(Show)
             {
-                Caption = '&Colour';
-                action(New)
-                {
-                    ApplicationArea = All;
-                    Caption = 'New';
-                    Tooltip = 'New';
-                    Image = New;
-                    RunObject = Page "BET FN Model Assigned Colours";
-                    RunPageLink = "Item No." = FIELD("Item No.");
-                    RunPageMode = Create;
-                    Visible = false;
-                }
-                action(Edit)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Edit';
-                    Tooltip = 'Edit';
-                    Image = Edit;
-                    RunObject = Page "BET FN Model Assigned Colours";
-                    RunPageLink = "Item No." = FIELD("Item No.");
-                }
-                separator(Action1117300001)
-                {
-                }
-                action("&Season")
-                {
-                    ApplicationArea = All;
-                    Caption = '&Season';
-                    Tooltip = '&Season';
-                    Image = View;
-                    RunObject = Page "BET FN Season Colour";
-                    RunPageLink = "Item No." = FIELD("Item No."),
+                ApplicationArea = All;
+                Caption = 'Assigned Colours';
+                Tooltip = 'Assigned Colours';
+                Image = List;
+                RunObject = Page "BET FN Model Assigned Colours";
+                RunPageLink = "Item No." = FIELD("Item No.");
+            }
+            action("Season Colours")
+            {
+                ApplicationArea = All;
+                Caption = 'Season Colours';
+                Tooltip = 'Season Colours';
+                Image = List;
+                RunObject = Page "BET FN Season Colours";
+                RunPageLink = "Item No." = FIELD("Item No."),
                                   "Colour Code" = FIELD("Colour Code");
-                    RunPageView = SORTING("Item No.", "Colour Code", "Season Code");
-                }
+                RunPageView = SORTING("Item No.", "Colour Code", "Season Code");
             }
         }
     }

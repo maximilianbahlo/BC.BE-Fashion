@@ -127,7 +127,7 @@ page 5407578 "BET FN WS Colours Assigned"
                     Caption = 'Season';
                     Tooltip = 'Season';
                     Image = Category;
-                    RunObject = Page "BET FN Season Colour";
+                    RunObject = Page "BET FN Season Colours";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Colour Code" = FIELD("Colour Code");
                     RunPageView = SORTING("Item No.", "Colour Code", "Season Code");
