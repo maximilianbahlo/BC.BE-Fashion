@@ -259,33 +259,6 @@ page 5138707 "BET FN Fashion Documents"
                     end;
                 end;
             }
-            action("Upload Camera Dir.")
-            {
-                ApplicationArea = All;
-                Caption = 'Upload Camera Dir.';
-                Ellipsis = true;
-                Image = Import;
-                ToolTip = 'Upload all files that are stored in the defined photo camera directory.';
-                visible = false;
-
-                trigger OnAction()
-                var
-                    UserSetup_LT: Record "User Setup";
-                    Photos_LP: Page "BET FN Photos";
-                    ItemNo_L: Code[20];
-                    VendItemNo_L: Code[35];
-                begin
-                    ItemNo_L := Rec."Source Field 1";
-                    VendItemNo_L := 'Test';
-                    Photos_LP.ParamTrans(ItemNo_L, VendItemNo_L, '', true);
-                    UserSetup_LT.Get(UserId());
-                    if UserSetup_LT."BET FN Photo Camera Path" <> '' then
-                        Photos_LP.ParamTransFNDoc(TableNo_G, SourceArray_G[1] [3], SourceArray_G[2] [3], SourceArray_G[3] [3], SourceArray_G[4] [3], true)
-                    else
-                        Photos_LP.ParamTransFNDoc(TableNo_G, SourceArray_G[1] [3], SourceArray_G[2] [3], SourceArray_G[3] [3], SourceArray_G[4] [3], false);
-                    Photos_LP.RunModal();
-                end;
-            }
             action("Download")
             {
                 ApplicationArea = All;
