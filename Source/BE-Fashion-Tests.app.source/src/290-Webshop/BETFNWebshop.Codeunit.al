@@ -665,7 +665,7 @@ codeunit 92029 "BET FN Webshop"
 
         // [GIVEN] create a contact.
         LibraryMarketing.CreatePersonContact(Contact);
-        Contact."BET FN Webshop Contact" := true;
+        Contact.Type := Contact.Type::"BET FN BE-Commerce";
         Contact.Modify();
 
         // [WHEN] modify contact address.
