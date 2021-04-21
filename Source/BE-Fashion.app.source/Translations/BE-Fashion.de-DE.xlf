@@ -8496,7 +8496,6 @@
         <trans-unit id="Table 4108424049 - Field 3244112006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colour Entry Buffer - Field Nos. Seasons - Property Caption</note>
         </trans-unit>
@@ -8881,7 +8880,6 @@
         <trans-unit id="Table 2444194716 - Field 3244112006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Nos. Seasons - Property Caption</note>
         </trans-unit>
@@ -20584,12 +20582,6 @@
           <target state="translated">Differenzen Avis Geschäftsbuchungsgruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Dif. AdviceGenB. Posting Group - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3778302012 - Field 1068925138 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Disable Item Analysis View</source>
-          <target state="translated">Artikel Analyseansichten ausschalten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Disable Item Analysis View - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 3621989944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Disable Reservation</source>
@@ -96473,17 +96465,19 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Mailing Funcs - Method SendAttachmentWithBodyWithExtendedText_FN - NamedType ReportAsPdfFileNameTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 214188668 - Method 729790450 - NamedType 1529251892" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quote</source>
-          <target state="translated">Angebot</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Print Funcs - Method DoPrintPurchHeader_FN - NamedType QuoteLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 214188668 - Method 729790450 - NamedType 1210317888" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order</source>
-          <target state="translated">Reihenfolge </target>
+          <source>Purchase Order</source>
+          <target state="translated">Einkaufsbestellung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Print Funcs - Method DoPrintPurchHeader_FN - NamedType OrderLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 214188668 - Method 729790450 - NamedType 1529251892" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Quote</source>
+          <target state="translated">Einkaufsanfrage</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Print Funcs - Method DoPrintPurchHeader_FN - NamedType QuoteLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 756617550 - NamedType 4058751071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document</source>
@@ -141754,12 +141748,6 @@
           <target state="translated">Ansicht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control View - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3778302012 - Control 1068925138 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if the Item Analysis View is disabled.</source>
-          <target state="translated">Gibt an, ob die Artikelanalyseansicht deaktiviert ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Disable Item Analysis View - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 253013256 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the Matrix View is not editable.</source>
@@ -261806,14 +261794,12 @@
         <trans-unit id="Page 1781601314 - Action 1499188135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Season Colour - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 1499188135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Season Colour - Property Caption</note>
         </trans-unit>
@@ -284242,14 +284228,12 @@
         <trans-unit id="PageExtension 3899317133 - Action 1309940914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Season Colour - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 1309940914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Season Colours</source>
           <target state="translated">Saisonfarben</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Season Colour - Property Caption</note>
         </trans-unit>
@@ -290236,14 +290220,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Deactivate Cancel - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3855393639 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Email Confirmation</source>
-          <target state="translated">Bestätigung per E-Mail senden</target>
+          <source>Send PDF directly as email</source>
+          <target state="translated">PDF direkt als E-Mail senden</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN E-Mail Confirmation - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3855393639 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Email Confirmation</source>
-          <target state="translated">Bestätigung per E-Mail senden</target>
+          <source>Send PDF as E-Mail</source>
+          <target state="translated">PDF direkt als E-Mail senden</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN E-Mail Confirmation - Property Caption</note>
         </trans-unit>
@@ -317949,11 +317935,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Price Calcu Hndlr - EnumValue BE-Fashion - Property Caption</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 388411988 - EnumValue 761149270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 977722840">
+        <trans-unit id="EnumExtension 388411988 - EnumValue 3027568259 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 977722840">
           <source>Item Group</source>
           <target state="translated">Artikelgruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Prod Order Source Type Ext - EnumValue Item Group - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Prod Order Source Type Ext - EnumValue BET FN Item Group - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 1532500460 - EnumValue 1804547880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3120898174">
           <source>Advice</source>
