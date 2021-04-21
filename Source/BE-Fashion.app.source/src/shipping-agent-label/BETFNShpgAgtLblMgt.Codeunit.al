@@ -1964,7 +1964,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
         File_L.Close();
         if GuiAllowed() then begin
-            FileMgt_LC.DownloadToFile(TempFileName_L, FilePath_P);
+            FileMgt_LC.DownloadHandler(TempFileName_L, '', '', '', FilePath_P);
             Erase(TempFileName_L);
         end else
             Rename(TempFileName_L, FilePath_P);
@@ -2901,7 +2901,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         File_L.Close();
 
         if GuiAllowed() then begin
-            FileMgt_LC.DownloadToFile(TempFileName_L, NewFilePath_P);
+            FileMgt_LC.DownloadHandler(TempFileName_L, '', '', '', NewFilePath_P);
             Erase(TempFileName_L);
         end else
             Rename(TempFileName_L, NewFilePath_P);
