@@ -178,7 +178,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         FileNameWithoutPath_L := FileManagement_LC.GetFileName(FileName_P);
         if GuiAllowed() then begin
             // 1. Archivierung
-            FileManagement_LC.DownloadToFile(TempFileName_L, EDISetup_LT."EDI Import Archive Path" + TimeStamp_L + FileNameWithoutPath_L);
+            FileManagement_LC.DownloadHandler(TempFileName_L, '', '', '', EDISetup_LT."EDI Import Archive Path" + TimeStamp_L + FileNameWithoutPath_L);
             // 2. Temporäre Datei löschen
             Erase(TempFileName_L);
             // 3. Originaldatei löschen (ist Archiviert)
