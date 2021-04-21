@@ -99,7 +99,7 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
                     if not CopyFromSalesOrder(SalesHeader) then
                         ErrorOccured := true;
                 end;
-            ProdOrder."Source Type"::"Item Group":
+            ProdOrder."Source Type"::"BET FN Item Group":
                 begin
                     InsertNew := true;
                     if ProdOrder.Status <> ProdOrder.Status::Simulated then
@@ -163,7 +163,7 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         // beterna CLI 26.07.19 aus COD99000787
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        if ProdOrder."Source Type" = ProdOrder."Source Type"::"Item Group" then
+        if ProdOrder."Source Type" = ProdOrder."Source Type"::"BET FN Item Group" then
             SalesLine.SetRange("No.", ProdOrder."BET FN Source No Fashion");
 
         if SalesLine.FindSet() then
