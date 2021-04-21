@@ -724,16 +724,15 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             action("BET FN E-Mail Confirmation")
             {
                 ApplicationArea = All;
-                Caption = 'Email Confirmation';
-                Tooltip = 'Email Confirmation';
-                Ellipsis = true;
+                Caption = 'Send PDF as E-Mail';
+                Tooltip = 'Send PDF directly as email';
                 Image = Email;
 
                 trigger OnAction()
                 var
                     DocumentPrintFunctions_LC: Codeunit "BET FN Document Print Funcs";
                 begin
-                    DocumentPrintFunctions_LC.EmailPurchOrder_FN(Rec);  // beterna CLI 10.05.19
+                    DocumentPrintFunctions_LC.EmailPurchOrderDirectly(Rec);  // beterna CLI 10.05.19
                 end;
             }
         }
