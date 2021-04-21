@@ -477,11 +477,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 end else begin
 
                     // Kein Kunden gefunden, muss dieser angelegt werden!!!!
-                    // // beterna CLI 05.08.19...xxx
-                    // // Contact_LT.SetNoMessage_FN(true);
-                    // Contact_LT.SetHideValidationDialog(true);
-                    // // ...beterna CLI 05.08.19                    
-                    // Contact_LT.CreateCustomer('');
                     Contact_LT.CreateCustomerFromTemplate(BETFNWSContactImportMgt.GetDefCustTemplCodeForWSChannel(WebshopDocumentHeader_PT."Webshop Channel Code"));
                     Contact_LT.Get(Contact_LT."No.");
                     if Contact_LT."BET FN Customer Number" = '' then begin

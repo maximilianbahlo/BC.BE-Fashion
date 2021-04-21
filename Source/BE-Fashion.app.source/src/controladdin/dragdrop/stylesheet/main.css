@@ -1,0 +1,65 @@
+#droparea {
+    background-color: #fff;
+    border: 3px dotted #9e9e9e;
+    height: 100px;
+    padding: 0px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+#droparea * {
+    pointer-events: none;
+}
+
+#droparea>span,
+#droparea>.droparea-text,
+#droparea>.droparea-file {
+    color: #9e9e9e;
+}
+
+#droparea.hover {
+    border: 3px dashed #333;
+}
+
+.xpansion #droparea.hover>span {
+    color: #333;
+}
+
+.droparea-file {
+    font-size: 10px;
+    height: 15px;
+}
+
+.droparea-image {
+    display: inline-block;
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+
+.droparea-text {
+    font-size: 10px;
+    height: 15px;
+}
+
+#progressbar {
+    clear: both;
+    height: 15px;
+    opacity: 0;
+    text-align: center;
+    -moz-transition: opacity 0.5s linear;
+    -o-transition: opacity 0.5s linear;
+    -webkit-transition: opacity 0.5s linear;
+    transition: opacity 0.5s linear;
+}
+
+#progressbar.loading {
+    opacity: 1.0;
+}
+
+#progressbar .percent {
+    background-color: #4d82b8;
+    color: #fff;
+    font-size: 10px;
+    height: 15px;
+    width: 0;
+}

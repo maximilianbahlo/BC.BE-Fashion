@@ -162,6 +162,9 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     var
         Customer_LT: Record Customer;
         DocumentMailing_LC: Codeunit "Document-Mailing";
+        FileManagement: Codeunit "File Management";
+        TempBlob: Codeunit "Temp Blob";
+        AttachmentStream: InStream;
         ServerAttachmentFilePath_L: Text;
     begin
         // beterna CLI 02.10.19 Lokale Variable Association_LT Rec 5157814 gelöscht
@@ -185,15 +188,18 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 
         ServerAttachmentFilePath_L := SaveReportAsPDF(5407830, InvoiceListHeader_PT);
         Clear(DocumentMailing_LC);
+        FileManagement.BLOBImportFromServerFile(TempBlob, ServerAttachmentFilePath_L);
+        TempBlob.CreateInStream(AttachmentStream);
         DocumentMailing_LC.EmailFile(
-            ServerAttachmentFilePath_L,
+            AttachmentStream,
             '',
             '',
             InvoiceListHeader_PT."No.",
             Customer_LT."E-Mail",
             InvoiceListHeader_PT.TableCaption(),
             false,
-            0);
+            0
+        );
     end;
 
     local procedure SaveReportAsPDF(ReportID: Integer; RecordVariant: Variant) FilePath: Text[250]

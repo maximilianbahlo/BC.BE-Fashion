@@ -164,14 +164,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             //...BEDAV SF 31.08.15
 
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
-                // Kein Kunden gefunden, muss dieser angelegt werden!!!!
-                // // beterna CLI 05.08.19...
-                // // Contact_LT.SetNoMessage_FN(true);
-                // Contact_LT.SetHideValidationDialog(true);
-                // // ...beterna CLI 05.08.19
-                CustomerTemplMgt.SelectCustomerTemplateFromContact(CustomerTempl, Contact_LT);
-                Contact_LT.CreateCustomerFromTemplate(CustomerTempl.Code);
-                // Contact_LT.CreateCustomer('');
+                Contact_LT.CreateCustomerFromTemplate(GetDefCustTemplCodeForWSChannel(WebshopContact_PT."Webshop Channel Code"));
                 Contact_LT.Get(Contact_LT."No.");
                 Customer_LT.Get(Contact_LT."BET FN Customer Number");
             end;
