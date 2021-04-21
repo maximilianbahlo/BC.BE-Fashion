@@ -351,6 +351,7 @@ codeunit 92029 "BET FN Webshop"
         ItemVariant: Record "Item Variant";
         Location: Record Location;
         BETFNWSReleaseMgt: Codeunit "BET FN WS Release Mgt";
+        DateTimeBuffer: DateTime;
     begin
         // [FEATURE] [be-commerce]
         // [SCENARIO] Update the inventory for a webshop item.
@@ -363,13 +364,14 @@ codeunit 92029 "BET FN Webshop"
 
         // [WHEN] post positive adjustment
         Location.Get(BETFNWSChannel."Sales Location Code Webshop");
+        DateTimeBuffer := CurrentDateTime();
         AddStockForItemVariant(ItemVariant, Location, 1);
 
         // [THEN] webshop change queue entry must exist.
         WebshopChangeQueueEntryExists(Database::"Item Ledger Entry", ItemVariant."Item No.", ItemVariant.Code, '', BETFNWSChannel.Code, BETFNHTTPSetup."Update Stock Command");
 
         // [THEN] webshop item selection must be updated
-        BETFNLibraryWebshop.CheckWebshopSelectionInventoryUpdate(Database::Item, BETFNWSChannel.Code, ItemVariant."Item No.", RoundDateTime(CurrentDateTime(), 60000 * 5));
+        BETFNLibraryWebshop.CheckWebshopSelectionInventoryUpdate(Database::Item, BETFNWSChannel.Code, ItemVariant."Item No.", RoundDateTime(DateTimeBuffer, 60000 * 5));
     end;
 
     [Test]
