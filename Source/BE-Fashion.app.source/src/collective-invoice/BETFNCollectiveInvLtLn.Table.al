@@ -6,7 +6,7 @@ table 5407838 "BET FN Collective Inv Lt Ln"
 {
     // beterna MTH 08.10.18 Objekt erstellt aus bb
 
-    Caption = 'Invoice List Line';
+    Caption = 'Collective Invoice List Line';
     DrillDownPageID = "BET FN Collective Inv Lt Lns";
     LookupPageID = "BET FN Collective Inv Lt Lns";
 

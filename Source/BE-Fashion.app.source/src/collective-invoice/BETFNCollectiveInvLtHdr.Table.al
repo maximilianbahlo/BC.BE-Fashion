@@ -9,7 +9,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
     // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
     // beterna CLI 02.10.19 OPP-Modul entfernt, Table-Relation für Feld 3 Association No. entfernt
 
-    Caption = 'Invoice List Header';
+    Caption = 'Collective Invoice List Header';
     DrillDownPageID = "BET FN Collective Inv Lt Lt";
     LookupPageID = "BET FN Collective Inv Lt Lt";
 

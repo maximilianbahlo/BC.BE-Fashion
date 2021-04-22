@@ -1,6 +1,5 @@
 /// <summary>
 /// [collective-invoice]
-/// Modules: 
 /// </summary>
 codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 {
@@ -14,7 +13,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetDocuments(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         Customer_LT: Record Customer;
@@ -42,6 +40,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         //delete existing lines
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
+        InvoiceListLine_LT.LockTable();
         if not InvoiceListLine_LT.IsEmpty() then
             if not Confirm(ExistingLinesWillBeDeletedQst, false, InvoiceListHeader_PT."No.") then
                 exit;
@@ -49,12 +48,14 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         //deletes lines
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
+        InvoiceListLine_LT.LockTable();
         if not InvoiceListLine_LT.IsEmpty() then
             InvoiceListLine_LT.DeleteAll();
 
         //calc new line no.
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
+        InvoiceListLine_LT.LockTable();
         if InvoiceListLine_LT.FindLast() then
             NextLineNo_L := InvoiceListLine_LT."Line No." + 10000
         else
@@ -135,7 +136,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfDocumentIsInInvoiceList(SourceDocumentType_P: Integer; SourceDocumentNo_P: Code[20]): Boolean
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
@@ -148,7 +148,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         exit(not InvoiceListLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure PrintInvoiceList(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     begin
         InvoiceListHeader_PT.TestField(Status, InvoiceListHeader_PT.Status::Released);
@@ -157,7 +156,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         Report.RunModal(Report::"BET FN Collective Invoice List", true, false, InvoiceListHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure SendInvoiceListEMail(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         Customer_LT: Record Customer;
@@ -186,7 +184,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 
         Customer_LT.TestField("E-Mail");
 
-        ServerAttachmentFilePath_L := SaveReportAsPDF(5407830, InvoiceListHeader_PT);
+        ServerAttachmentFilePath_L := SaveReportAsPDF(Report::"BET FN Collective Invoice List", InvoiceListHeader_PT);
         Clear(DocumentMailing_LC);
         FileManagement.BLOBImportFromServerFile(TempBlob, ServerAttachmentFilePath_L);
         TempBlob.CreateInStream(AttachmentStream);
@@ -211,7 +209,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         Report.SaveAsPdf(ReportID, FilePath, RecordVariant);
     end;
 
-    [Scope('OnPrem')]
     procedure PrintAllDocuments(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         SalesInvoiceHeader2_LT: Record "Sales Invoice Header";
@@ -265,8 +262,11 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
-    procedure PrintAllDocumentsAsPDF(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
+    /// <summary>
+    /// Create and download a zip archive that contains all pdf documents.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT"></param>
+    procedure PrintAllDocumentsAsPDF2(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         ReportSelections_LT: Record "Report Selections";
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
@@ -274,17 +274,24 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         FileManagement_LC: Codeunit "File Management";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        Path_L: Text;
+        FileManagement: Codeunit "File Management";
+        // Path_L: Text;
         File_L: Text;
         SaveDocumentAsTxt: Label 'Save documents as';
         CreatingPDFDocumentsTxt: Label 'Creating PDF Documents for %1s...', Comment = '%1';
+        PDFOutStream: OutStream;
+        PDFInStream: InStream;
+        RecRef: RecordRef;
+        DataCompression: Codeunit "Data Compression";
+        ZipTempBlob: Codeunit "Temp Blob";
+        ZipInStream: InStream;
+        ZipOutStream: OutStream;
+        ToFile: Text;
+        TempBlob: Codeunit "Temp Blob";
     begin
-        Path_L := FileManagement_LC.BrowseForFolderDialog(SaveDocumentAsTxt, '', true);
-        if Path_L = '' then
-            exit;
+        DataCompression.CreateZipArchive;
 
-        //invoices
-        //print all a lines as PDF
+        // Sales Invoices
         ReportSelections_LT.Reset();
         ReportSelections_LT.SetRange(Usage, ReportSelections_LT.Usage::"S.Invoice");
         if ReportSelections_LT.FindSet() then begin
@@ -299,8 +306,15 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                             DialogMgt_LC.UpdateDialog(0);
                             SalesInvoiceHeader_LT.Get(InvoiceListLine_LT."Source Document No.");
                             SalesInvoiceHeader_LT.SetFilter("No.", SalesInvoiceHeader_LT."No.");
-                            File_L := Path_L + '\' + Format(SalesInvoiceHeader_LT."No.") + '_' + Format(CurrentDateTime(), 0, '<Year4><Month,2><Day,2>_<Hours24><Minutes,2><Seconds,2>') + '.pdf';
-                            Report.SaveAsPdf(ReportSelections_LT."Report ID", File_L, SalesInvoiceHeader_LT);
+
+                            // save report and add to zip
+                            File_L := Format(SalesInvoiceHeader_LT."No.") + '.pdf';
+                            RecRef.GetTable(SalesInvoiceHeader_LT);
+                            TempBlob.CreateOutStream(PDFOutStream);
+                            Report.SaveAs(ReportSelections_LT."Report ID", '', ReportFormat::Pdf, PDFOutStream, RecRef);
+                            TempBlob.CreateInStream(PDFInStream);
+                            DataCompression.AddEntry(PDFInStream, File_L);
+
                         until InvoiceListLine_LT.Next() = 0;
                         DialogMgt_LC.CloseDialog();
                     end;
@@ -324,18 +338,31 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                             DialogMgt_LC.UpdateDialog(0);
                             SalesCrMemoHeader_LT.Get(InvoiceListLine_LT."Source Document No.");
                             SalesCrMemoHeader_LT.SetFilter("No.", SalesCrMemoHeader_LT."No.");
-                            File_L := Path_L + '\' + Format(SalesCrMemoHeader_LT."No.") + '_' +
-                                        Format(CurrentDateTime(), 0, '<Year4><Month,2><Day,2>_<Hours24><Minutes,2><Seconds,2>') + '.pdf';
-                            Report.SaveAsPdf(ReportSelections_LT."Report ID", File_L, SalesCrMemoHeader_LT);
+
+                            // save report and add to zip
+                            File_L := Format(SalesCrMemoHeader_LT."No.") + '.pdf';
+                            RecRef.GetTable(SalesCrMemoHeader_LT);
+                            TempBlob.CreateOutStream(PDFOutStream);
+                            Report.SaveAs(ReportSelections_LT."Report ID", '', ReportFormat::Pdf, PDFOutStream, RecRef);
+                            TempBlob.CreateInStream(PDFInStream);
+                            DataCompression.AddEntry(PDFInStream, File_L);
+
                         until InvoiceListLine_LT.Next() = 0;
                         DialogMgt_LC.CloseDialog();
                     end;
                 end;
             until ReportSelections_LT.Next() = 0;
         end;
+
+        // download zip
+        ZipTempBlob.CreateOutStream(ZipOutStream);
+        DataCompression.SaveZipArchive(ZipOutStream);
+        DataCompression.CloseZipArchive();
+        ZipTempBlob.CreateInStream(ZipInStream);
+        ToFile := InvoiceListHeader_PT."No." + '.zip';
+        DownloadFromStream(ZipInStream, '', '', '', ToFile);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEDIINVOIC(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; AskConfirm_P: Boolean)
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
@@ -347,7 +374,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DocumentCreated_L: Boolean;
         Database_L: Integer;
-        CreateOUTINVOICTxt: Label 'Create OUT INVOIC ';
+        CreateOUTINVOICTxt: Label 'Create OUT INVOIC';
         NoDocumentCreatedMsg: Label 'No Document created.';
         DoYouWantToSendContainedDataQst: Label 'Do you really want to send the contained data as EDI INVOIC?';
     begin
@@ -407,7 +434,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCreateEDIINVOIC(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
@@ -438,13 +464,12 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
-    procedure CancelInvoicList(var InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; Cancel_P: Boolean; AskConfirm_P: Boolean)
+    procedure CancelInvoiceList(var InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; Cancel_P: Boolean; AskConfirm_P: Boolean)
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-        CancelCollectiveInvoiceQst: Label 'Do You really want to cancel the collective invoice "%1"?', Comment = '%1';
-        ResetCancelCollectiveInvoiceQst: Label 'Do You really want to reset the cancel for collecting invoice "%1"?', Comment = '%1';
+        CancelCollectiveInvoiceQst: Label 'Do you really want to cancel the collective invoice list ''%1''?', Comment = '%1';
+        ResetCancelCollectiveInvoiceQst: Label 'Do you really want to reset the cancel for collecting invoice list ''%1''?', Comment = '%1';
     begin
 
         InvoiceListHeader_PT.TestField(Status, InvoiceListHeader_PT.Status::Open);
@@ -490,7 +515,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseInvoiceList(var InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     begin
 
@@ -501,7 +525,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure ReOpenInvoiceList(var InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     begin
 

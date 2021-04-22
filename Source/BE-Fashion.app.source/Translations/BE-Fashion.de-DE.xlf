@@ -8146,8 +8146,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Collection Themes - Field Last Delivery Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 301477236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Invoice List Header</source>
-          <target state="translated">Rechnungslistenkopf</target>
+          <source>Collective Invoice List Header</source>
+          <target state="translated">Rechnungssammellistenkopf</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Collective Inv Lt Hdr - Property Caption</note>
         </trans-unit>
@@ -8242,8 +8243,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Collective Inv Lt Hdr - Field Status - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 1323046800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Invoice List Line</source>
-          <target state="translated">Rechnungslistenzeilen</target>
+          <source>Collective Invoice List Line</source>
+          <target state="translated">Rechnungssammellistenzeilen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Collective Inv Lt Ln - Property Caption</note>
         </trans-unit>
@@ -20411,7 +20413,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2143816763 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Collective Invoice Nos.</source>
-          <target state="translated">Rechnungslistennummern</target>
+          <target state="translated">Rechnungssammellistennummern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Collective Invoice Nos. - Property Caption</note>
         </trans-unit>
@@ -95655,21 +95657,21 @@
           <note from="Developer" annotates="general" priority="2">%1 Account Schedule Chart Setup Name, %2 Period Length, %3 Current time</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Chart Mgt Functions - Method UpdateStatusText_FN - NamedType MediumStatusTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2073555036 - Method 2293905340 - NamedType 1016690327" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do You really want to cancel the collective invoice "%1"?</source>
-          <target state="translated">Wollen Sie wirklich die Rechnungsliste "%1" stornieren?</target>
+        <trans-unit id="Codeunit 2073555036 - Method 2207529575 - NamedType 1016690327" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you really want to cancel the collective invoice list '%1'?</source>
+          <target state="translated">Wollen Sie wirklich die Rechnungssammelliste '%1' stornieren?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method CancelInvoicList - NamedType CancelCollectiveInvoiceQst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method CancelInvoiceList - NamedType CancelCollectiveInvoiceQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2073555036 - Method 2293905340 - NamedType 2751311132" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do You really want to reset the cancel for collecting invoice "%1"?</source>
-          <target state="translated">Wollen Sie wirklich den Storno für Rechnungsliste "%1" zurücksetzen?</target>
+        <trans-unit id="Codeunit 2073555036 - Method 2207529575 - NamedType 2751311132" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you really want to reset the cancel for collecting invoice list '%1'?</source>
+          <target state="translated">Wollen Sie wirklich den Storno für Rechnungssammelliste '%1' zurücksetzen?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method CancelInvoicList - NamedType ResetCancelCollectiveInvoiceQst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method CancelInvoiceList - NamedType ResetCancelCollectiveInvoiceQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2073555036 - Method 625684820 - NamedType 1187735690" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create OUT INVOIC </source>
-          <target state="translated">Errichte OUT INVOIC </target>
+          <source>Create OUT INVOIC</source>
+          <target state="translated">OUT INVOIC errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method CreateEDIINVOIC - NamedType CreateOUTINVOICTxt</note>
         </trans-unit>
@@ -95697,17 +95699,17 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method GetDocuments - NamedType ChooseFilterToGroupDocumentsErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2073555036 - Method 3215752112 - NamedType 1026777624" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 2073555036 - Method 966858426 - NamedType 1026777624" size-unit="char" translate="yes" xml:space="preserve">
           <source>Save documents as</source>
-          <target state="translated">Dokumente speichern unter</target>
+          <target state="translated">Beleg speichern als</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method PrintAllDocumentsAsPDF - NamedType SaveDocumentAsTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method PrintAllDocumentsAsPDF2 - NamedType SaveDocumentAsTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2073555036 - Method 3215752112 - NamedType 1289420417" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 2073555036 - Method 966858426 - NamedType 1289420417" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creating PDF Documents for %1s...</source>
-          <target state="translated">Erstelle PDF Dateien für %1en...</target>
+          <target state="translated">PDF Dateien für %1 erstellen...</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method PrintAllDocumentsAsPDF - NamedType CreatingPDFDocumentsTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Collective Inv Lt Mgt - Method PrintAllDocumentsAsPDF2 - NamedType CreatingPDFDocumentsTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2144094044 - Method 564090584 - NamedType 2831751687" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to creat a sale credit memo from commission document?</source>
@@ -96468,14 +96470,12 @@
         <trans-unit id="Codeunit 214188668 - Method 729790450 - NamedType 1210317888" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order</source>
           <target state="translated">Einkaufsbestellung</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Print Funcs - Method DoPrintPurchHeader_FN - NamedType OrderLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 214188668 - Method 729790450 - NamedType 1529251892" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Quote</source>
           <target state="translated">Einkaufsanfrage</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Print Funcs - Method DoPrintPurchHeader_FN - NamedType QuoteLbl</note>
         </trans-unit>
@@ -99103,7 +99103,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2967977427 - Method 782503459 - NamedType 1360973384" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN In Season Ctrlg Mgt - Method CreateGrossSalesPriceReductions - NamedType CalculateTxt</note>
         </trans-unit>
@@ -102283,7 +102283,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1936915340 - Method 1383204693 - NamedType 1360973384" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method InsertDetailLines - NamedType CalculateTxt</note>
         </trans-unit>
@@ -105265,7 +105265,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 201998516 - Method 3579298252 - NamedType 2882638935" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Availability for E-Commerce</source>
-          <target state="translated">Berechne Verfügbarkeiten für Webshop</target>
+          <target state="translated">Verfügbarkeiten für Webshop berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN WS Availability Mgt - Method CalcWebshopAvailability - NamedType CalculateAvailabilityTxt</note>
         </trans-unit>
@@ -112789,13 +112789,13 @@
         </trans-unit>
         <trans-unit id="Page 4259176588 - Action 1308964743 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Availability</source>
-          <target state="translated">Berechne Werte</target>
+          <target state="translated">Verfügbarkeit berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability List - Action Calculate Availability - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4259176588 - Action 1308964743 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Availability</source>
-          <target state="translated">Berechne Werte</target>
+          <target state="translated">Verfügbarkeit berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability List - Action Calculate Availability - Property Caption</note>
         </trans-unit>
@@ -120726,16 +120726,52 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collections List - Action Status Controlling - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Collective Invoice List Card</source>
-          <target state="translated">Rechnungssammellisten Karte</target>
+          <source>Collective Invoice List</source>
+          <target state="translated">Rechnungssammelliste</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1615455093 - Control 1350470392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1615455093 - Control 788258546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancellation</source>
+          <target state="translated">Stornierung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Cancel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1615455093 - Control 2937408041 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date and time of the cancellation.</source>
+          <target state="translated">Gibt das Datum und die Uhrzeit der Stornierung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Cancel DateTime - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1615455093 - Control 2469782446 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user that has cancelled the document.</source>
+          <target state="translated">Gibt den Benutzer an, der den Beleg storniert hat.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Cancel User ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1615455093 - Control 3844911025 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if document is canceled.</source>
+          <target state="translated">Gibt an, ob der Beleg storniert wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Canceled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1615455093 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
           <target state="translated">Allgemein</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Allgemein - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1615455093 - Control 2162308418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Association No.</source>
+          <target state="translated">Gibt 'Verbandsnr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Association No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1615455093 - Control 2965034906 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Bill-to Customer No.</source>
+          <target state="translated">Gibt 'Rech. an Deb.-Nr.-Filter' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Bill-to Customer No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Description.</source>
@@ -120755,21 +120791,10 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Filter - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1615455093 - Control 2162308418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Association No.</source>
-          <target state="translated">Gibt 'Verbandsnr.' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Association No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Control 2965034906 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Bill-to Customer No.</source>
-          <target state="translated">Gibt 'Rech. an Deb.-Nr.-Filter' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Bill-to Customer No. - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 1615455093 - Control 995090288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Date Filter.</source>
-          <target state="translated">Gibt 'Datumsfilter' an.</target>
+          <source>Specifies the date filter. All posted sales invoices and posted credit memos with a posting date within the filter will be added to the document.</source>
+          <target state="translated">Gibt den Datumsfilter an. Alle Geb. Verkaufsrechnungen und Geb. Verkaufsgutschriften mit einem Buchungsdatum innerhalb des Filters werden dem Dokument hinzugefügt.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Date Filter - Property ToolTip</note>
         </trans-unit>
@@ -120785,35 +120810,42 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Status - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1615455093 - Control 788258546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1615455093 - Action 1592581304 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add all posted sales invoices and posted credit memos that match the filter criteria.</source>
+          <target state="translated">Fügen Sie alle Geb. Verkaufsrechnungen und Geb. Verkaufsgutschriften hinzu, die den Filterkriterien entsprechen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Calculate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1615455093 - Action 1592581304 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate</source>
+          <target state="translated">Berechnen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Calculate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1615455093 - Action 2814023579 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel the collective invoice list.</source>
+          <target state="translated">Rechnungssammelliste stornieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Cancel Collective Invoice List - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1615455093 - Action 2814023579 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
           <target state="translated">Storno</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Cancel - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Cancel Collective Invoice List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1615455093 - Control 2937408041 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Cancel DateTime.</source>
-          <target state="translated">Gibt 'Storno Datum/Zeit' an.</target>
+        <trans-unit id="Page 1615455093 - Action 554959632 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create OUT INVOIC</source>
+          <target state="translated">OUT INVOIC errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Cancel DateTime - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Create EDI Data - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1615455093 - Control 2469782446 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Cancel User ID.</source>
-          <target state="translated">Gibt 'Storno Benutzer' an.</target>
+        <trans-unit id="Page 1615455093 - Action 554959632 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create OUT INVOIC</source>
+          <target state="translated">OUT INVOIC errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Cancel User ID - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Control 3844911025 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if document is canceled.</source>
-          <target state="translated">Gibt an, ob der Beleg storniert wird.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Canceled - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 1685792506 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Release</source>
-          <target state="translated">Freigeben</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Action5079232 - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Create EDI Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Action 530829447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Re&amp;open</source>
@@ -120839,111 +120871,73 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Release - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 1592581304 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculate</source>
-          <target state="translated">Berechne</target>
+        <trans-unit id="Page 1615455093 - Action 4118190214 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset the cancellation of the collective invoice list.</source>
+          <target state="translated">Stornierung der Rechnungssammelliste zurücksetzen.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Calculate - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Reset Cancellation - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 1592581304 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculate</source>
-          <target state="translated">Berechne</target>
+        <trans-unit id="Page 1615455093 - Action 4118190214 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset Cancellation</source>
+          <target state="translated">Storno zurücksetzen</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Calculate - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 1992939247 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Invoice List</source>
-          <target state="translated">Rechnungsliste stornieren</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Cancel Invoice List - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 1992939247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Invoice List</source>
-          <target state="translated">Rechnungsliste stornieren</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Cancel Invoice List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 554959632 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create EDI Data</source>
-          <target state="translated">Errichte EDI-Daten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Create EDI Data - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 554959632 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create EDI Data</source>
-          <target state="translated">Errichte EDI-Daten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Create EDI Data - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 1403607692 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reset Cancel Invoice List</source>
-          <target state="translated">Storno für Rechnungsliste zurücksetzen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Reset Cancel Invoice List - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 1403607692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reset Cancel Invoice List</source>
-          <target state="translated">Storno für Rechnungsliste zurücksetzen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Reset Cancel Invoice List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1615455093 - Action 4177216709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print</source>
-          <target state="translated">Drucken</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Druck - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Reset Cancellation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Action 139283227 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print all Documents in Invoice List</source>
-          <target state="translated">Alle Dokumente in Rechn.-liste drucken</target>
+          <source>Print all posted sales invoices and posted credit memos that are contained in the collective invoice list.</source>
+          <target state="translated">Alle Geb. Verkaufsrechnungen und Geb. Verkaufsgutschriften drucken, die in der Rechnungssammelliste enthalten sind.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action PrintAllDocumentsInList - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Action 139283227 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print all Documents in Invoice List</source>
-          <target state="translated">Alle Dokumente in Rechn.-liste drucken</target>
+          <source>Print Documents</source>
+          <target state="translated">Belege drucken</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action PrintAllDocumentsInList - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Action 2883479667 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print all Documents in Invoice List as PDF</source>
-          <target state="translated">Alle Dokumente in Rechn.-liste als PDF drucken</target>
+          <source>Download all posted sales invoices and posted credit memos that are contained in the collective invoice list as PDF.</source>
+          <target state="translated">Alle Geb. Verkaufsrechnungen und Geb. Verkaufsgutschriften, die in der Rechnungssammelliste enthalten sind, als PDF herunterladen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action PrintAllDocumentsInListAsPDF - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Action 2883479667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print all Documents in Invoice List as PDF</source>
-          <target state="translated">Alle Dokumente in Rechn.-liste als PDF drucken</target>
+          <source>Download Documents</source>
+          <target state="translated">Belege downloaden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action PrintAllDocumentsInListAsPDF - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Action 3412664806 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print Invoice List</source>
-          <target state="translated">Rechnungsliste drucken</target>
+          <source>Print the Collective Invoice List</source>
+          <target state="translated">Rechnungssammelliste drucken</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action PrintInvoiceList - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Action 3412664806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print Invoice List</source>
-          <target state="translated">Rechnungsliste drucken</target>
+          <source>Print</source>
+          <target state="translated">Drucken</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action PrintInvoiceList - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Action 2589647182 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send Invoice List E-Mail</source>
-          <target state="translated">Rechnungsliste per E-Mail senden</target>
+          <source>Send the collective invoice list as an e-mail attachment to the customer.</source>
+          <target state="translated">Die Rechnungssammelliste als E-Mail-Anhang an den Debitor senden.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action SendEmailPDF - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1615455093 - Action 2589647182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send Invoice List E-Mail</source>
-          <target state="translated">Rechnungsliste per E-Mail senden</target>
+          <source>Send as E-Mail</source>
+          <target state="translated">Per E-Mail senden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action SendEmailPDF - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4151017393 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Collective Invoice List Lines</source>
-          <target state="translated">Rechnungslistenzeilen</target>
+          <target state="translated">Rechnungssammellistenzeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Lns - Property Caption</note>
         </trans-unit>
@@ -136003,7 +135997,7 @@
         </trans-unit>
         <trans-unit id="Page 2691218005 - Action 1592581304 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Event Subscription Ovv - Action Calculate - Property Caption</note>
         </trans-unit>
@@ -141295,7 +141289,7 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 2143816763 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number-series for Collective Invoices.</source>
-          <target state="translated">Gibt die Nummernserie für Sammelrechnungen an.</target>
+          <target state="translated">Gibt die Nummernserie für Rechnungssammellisten an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Collective Invoice Nos. - Property ToolTip</note>
         </trans-unit>
@@ -163741,7 +163735,7 @@
         </trans-unit>
         <trans-unit id="Page 3713000362 - Action 1132690082 - Method 1377591017 - NamedType 1325816786" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Season Ctrlg Mtx - Action Create Reductions - Method OnAction - NamedType CalculateLbl</note>
         </trans-unit>
@@ -171241,13 +171235,13 @@
         </trans-unit>
         <trans-unit id="Page 15348114 - Action 1592581304 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Availability Mtx - Action Calculate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 15348114 - Action 1592581304 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Availability Mtx - Action Calculate - Property Caption</note>
         </trans-unit>
@@ -177391,7 +177385,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Action 1132690082 - Method 1377591017 - NamedType 1325816786" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Action Create Reductions - Method OnAction - NamedType CalculateLbl</note>
         </trans-unit>
@@ -208909,13 +208903,13 @@
         </trans-unit>
         <trans-unit id="Page 3053978452 - Action 1592581304 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Entry Analysis - Action Calculate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3053978452 - Action 1592581304 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Entry Analysis - Action Calculate - Property Caption</note>
         </trans-unit>
@@ -211831,7 +211825,7 @@
         </trans-unit>
         <trans-unit id="Page 1629058733 - Control 4165077937 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning View - Control Fixed Block - Property Caption</note>
         </trans-unit>
@@ -214639,7 +214633,7 @@
         </trans-unit>
         <trans-unit id="Page 3162047086 - Control 4165077937 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning View OTB - Control Fixed Block - Property Caption</note>
         </trans-unit>
@@ -233311,13 +233305,13 @@
         </trans-unit>
         <trans-unit id="Page 1086321930 - Action 1592581304 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Required Components - Action Calculate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1086321930 - Action 1592581304 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Required Components - Action Calculate - Property Caption</note>
         </trans-unit>
@@ -239989,7 +239983,7 @@
         </trans-unit>
         <trans-unit id="Page 2208507461 - Control 3417545379 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Per Loc And Prd2 - Control Start Calculation - Property Caption</note>
         </trans-unit>
@@ -254161,13 +254155,13 @@
         </trans-unit>
         <trans-unit id="Page 4032129180 - Method 1938410823 - NamedType 1325816786" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whole Sale Availability - Method Changes - NamedType CalculateLbl</note>
         </trans-unit>
         <trans-unit id="Page 4032129180 - Method 2155809465 - NamedType 1325816786" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whole Sale Availability - Method GetAvailability - NamedType CalculateLbl</note>
         </trans-unit>
@@ -254179,19 +254173,19 @@
         </trans-unit>
         <trans-unit id="Page 4032129180 - Method 3435539207 - NamedType 1325816786" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whole Sale Availability - Method Orders - NamedType CalculateLbl</note>
         </trans-unit>
         <trans-unit id="Page 4032129180 - Method 3798568075 - NamedType 1325816786" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whole Sale Availability - Method PurchOrders - NamedType CalculateLbl</note>
         </trans-unit>
         <trans-unit id="Page 4032129180 - Method 3888028548 - NamedType 1325816786" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate</source>
-          <target state="translated">Berechne</target>
+          <target state="translated">Berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whole Sale Availability - Method TheoreticalInventory - NamedType CalculateLbl</note>
         </trans-unit>
@@ -266364,8 +266358,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Chief Executive Info - Control Show Size Matrix - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2259054040 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Invoice List </source>
+          <source>Collective Invoice List</source>
           <target state="translated">Rechnungssammelliste</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Collective Invoice List - Property Caption</note>
         </trans-unit>
@@ -290222,14 +290217,12 @@
         <trans-unit id="PageExtension 1131956313 - Action 3855393639 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Send PDF directly as email</source>
           <target state="translated">PDF direkt als E-Mail senden</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN E-Mail Confirmation - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3855393639 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Send PDF as E-Mail</source>
           <target state="translated">PDF direkt als E-Mail senden</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN E-Mail Confirmation - Property Caption</note>
         </trans-unit>

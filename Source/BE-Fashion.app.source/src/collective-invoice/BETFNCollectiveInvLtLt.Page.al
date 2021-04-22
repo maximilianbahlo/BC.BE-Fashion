@@ -4,7 +4,6 @@
 /// </summary>
 page 5407839 "BET FN Collective Inv Lt Lt"
 {
-    // beterna MTH 11.10.2018 Objekt erstellt
 
     ApplicationArea = All;
     Caption = 'Collective Invoice Lists';
