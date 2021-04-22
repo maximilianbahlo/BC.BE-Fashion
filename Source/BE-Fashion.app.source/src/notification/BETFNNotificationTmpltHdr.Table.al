@@ -152,7 +152,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
                 Skip_L := false;
                 CommentLine_LT.Reset();
-                // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name musste entfernt werden, modul muss refactored werden.
+                // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name musste für AL entfernt werden. Wäre per enum möglich, wenn Modul noch benötigt.
 
                 CommentLine_LT.SetRange("No.", NotificationUseSetup_PT."Notification Template Code");
                 //CommentLine_LT.SetRange("Language Code",UserSetup_LT."Language Code");
@@ -204,23 +204,30 @@ table 5232610 "BET FN Notification Tmplt Hdr"
     [Scope('OnPrem')]
     procedure CreateSMTPMail(NotificationUseSetup_PT: Record "BET FN Notification Use Setup"; RecRef_P: RecordRef; var AdditionalText_PTT: Record "Comment Line" temporary)
     var
-        NOTTempReceipassigned_LT: Record "BET FN Notif Temp Rcpt Assgd";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
         NotificationTemplateHeader_LT: Record "BET FN Notification Tmplt Hdr";
+        NOTTempReceipassigned_LT: Record "BET FN Notif Temp Rcpt Assgd";
+        CommentLine_LT: Record "Comment Line";
+        EmailAccount: Record "Email Account";
         SenderUserSetup_LT: Record "User Setup";
         UserSetup_LT: Record "User Setup";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        CommentLine_LT: Record "Comment Line";
-        SMTPMail_LC: Codeunit "SMTP Mail";
         DocumentMailingFunctions_LC: Codeunit "BET FN Document Mailing Funcs";
-        Recipients: List of [Text];
-        MailCreated_L: Boolean;
+        Email: Codeunit Email;
+        EmailFeature: Codeunit "Email Feature";
+        EmailMessage: Codeunit "Email Message";
+        EmailScenario: Codeunit "Email Scenario";
+        SMTPMail_LC: Codeunit "SMTP Mail";
+        MailBodyCreated: Boolean;
         SenderUserID_L: Code[50];
-        SendResult_L: Text;
-        Link_L: Text;
+        NAVNotificationTxt: Label 'BC Notification: Process %1:, %2, %3', Comment = '%1, %2, %3';
+        Recipients: List of [Text];
         Recipients_LL: List of [Text];
-        NAVNotificationTxt: Label 'NAV Notification: Process %1:, %2, %3', Comment = '%1, %2, %3';
+        EmailBody: Text;
+        Link_L: Text;
+        SendResult_L: Text;
+        Subject: Text;
     begin
-        MailCreated_L := false;
+        MailBodyCreated := false;
 
         //Versender füllen------
         if NotificationUseSetup_PT."Sender User ID" <> '' then
@@ -232,6 +239,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
         NotificationTemplateHeader_LT.Get(NotificationUseSetup_PT."Notification Template Code");
 
+        // Create Body
         NOTTempReceipassigned_LT.Reset();
         NOTTempReceipassigned_LT.SetRange("Notification Template Code", NotificationUseSetup_PT."Notification Template Code");
         NOTTempReceipassigned_LT.SetFilter("User ID", '<>%1', '');
@@ -241,63 +249,73 @@ table 5232610 "BET FN Notification Tmplt Hdr"
                 Clear(Recipients_LL);
                 Recipients_LL.Add(UserSetup_LT."E-Mail");
                 if UserSetup_LT."E-Mail" <> '' then
-                    if not MailCreated_L then begin
-                        NotificationUseSetup_PT.CalcFields("Notification Template Desc."); //BEDAV SF 11.09.15
-                        if NotificationUseSetup_PT."Type of Use" = NotificationUseSetup_PT."Type of Use"::" " then
-                            SMTPMail_LC.CreateMessage(SenderUserSetup_LT."E-Mail",
-                                                      SenderUserSetup_LT."E-Mail",
-                                                      Recipients_LL,
-                                                      StrSubstNo(NAVNotificationTxt, NotificationTemplateHeader_LT.Description, NotificationUseSetup_PT.Code, NotificationUseSetup_PT."Notification Template Desc."),//Subject //BEDAV SF 11.09.15 Code+Descr.
-                                                      '')
-                        else
-                            SMTPMail_LC.CreateMessage(SenderUserSetup_LT."E-Mail",
-                                                      SenderUserSetup_LT."E-Mail",
-                                                      Recipients_LL,
-                                                      StrSubstNo(NAVNotificationTxt, Format(NotificationUseSetup_PT."Type of Use"), NotificationUseSetup_PT.Code, NotificationUseSetup_PT."Notification Template Desc."),//Subject //BEDAV SF 11.09.15  Code+Descr.),   //Subject
-                                                      '');
+                    if not MailBodyCreated then begin
 
                         CommentLine_LT.Reset();
-                        // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name option musste entfernt werden
+                        // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name musste für AL entfernt werden. Wäre per enum möglich, wenn Modul noch benötigt.
                         CommentLine_LT.SetRange("No.", NotificationUseSetup_PT."Notification Template Code");
                         if CommentLine_LT.FindSet(false, false) then
                             repeat
-                                SMTPMail_LC.AppendBody(CommentLine_LT.Comment);
+                                EmailBody := EmailBody + CommentLine_LT.Comment;
                             until CommentLine_LT.Next() = 0;
 
                         AdditionalText_PTT.Reset();
                         if AdditionalText_PTT.FindSet() then begin
-                            SMTPMail_LC.AppendBody('<br>');
+                            EmailBody := EmailBody + '<br>';
                             repeat
-                                SMTPMail_LC.AppendBody('<br>');
-                                SMTPMail_LC.AppendBody(AdditionalText_PTT.Comment);
+                                EmailBody := EmailBody + '<br>';
+                                EmailBody := EmailBody + AdditionalText_PTT.Comment;
                             until AdditionalText_PTT.Next() = 0;
                         end;
 
                         Link_L := GetThisUrl(RecRef_P, NotificationUseSetup_PT."Page No. to Show Rec in NAV");
-                        SMTPMail_LC.AppendBody('<br><br><a href="' + Link_L + '">' + LinkToTxt + ' ' + RecRef_P.Caption() + '</a>');
-                        SMTPMail_LC.AppendBody('<br>' + Link_L);
+                        EmailBody := EmailBody + '<br><br><a href="' + Link_L + '">' + LinkToTxt + ' ' + RecRef_P.Caption() + '</a>';
+                        EmailBody := EmailBody + '<br>' + Link_L;
                         FashionSetup_LT.Get();
-                        SMTPMail_LC.AppendBody('<br><br>' + StrSubstNo(MailWasSentAutomaticallyTxt, FashionSetup_LT."Noti.LinkAddress Legal Details"));
+                        EmailBody := EmailBody + '<br><br>' + StrSubstNo(MailWasSentAutomaticallyTxt, FashionSetup_LT."Noti.LinkAddress Legal Details");
 
-                        MailCreated_L := true;
+                        MailBodyCreated := true;
                     end else begin
                         Recipients.Add(UserSetup_LT."E-Mail");
-                        case NOTTempReceipassigned_LT."Receiver Type" of
-                            NOTTempReceipassigned_LT."Receiver Type"::"Action necessary":
-                                SMTPMail_LC.AddRecipients(Recipients);
-                            NOTTempReceipassigned_LT."Receiver Type"::Information:
-                                SMTPMail_LC.AddCC(Recipients);
-                        end;
+                        // OBSOLETE: EmailMessage.Create kann kein CC
+                        // case NOTTempReceipassigned_LT."Receiver Type" of
+                        //     NOTTempReceipassigned_LT."Receiver Type"::"Action necessary":
+                        //         SMTPMail_LC.AddRecipients(Recipients);
+                        //     NOTTempReceipassigned_LT."Receiver Type"::Information:
+                        //         SMTPMail_LC.AddCC(Recipients);
+                        // end;
                     end;
             until NOTTempReceipassigned_LT.Next() = 0;
 
-        if MailCreated_L then
-            if not SMTPMail_LC.Send() then
-                if GuiAllowed() then begin
-                    SendResult_L := SMTPMail_LC.GetLastSendMailErrorText();
-                    if SendResult_L <> '' then
-                        Message(SendResult_L);
-                end;
+        // Description
+        NotificationUseSetup_PT.CalcFields("Notification Template Desc.");
+        if NotificationUseSetup_PT."Type of Use" = NotificationUseSetup_PT."Type of Use"::" " then
+            Subject := StrSubstNo(NAVNotificationTxt, NotificationTemplateHeader_LT.Description, NotificationUseSetup_PT.Code, NotificationUseSetup_PT."Notification Template Desc.")
+        else
+            Subject := StrSubstNo(NAVNotificationTxt, Format(NotificationUseSetup_PT."Type of Use"), NotificationUseSetup_PT.Code, NotificationUseSetup_PT."Notification Template Desc.");
+
+        // Send E-Mail
+        if MailBodyCreated then begin
+            if EmailFeature.IsEnabled() then begin
+                EmailMessage.Create(Recipients, Subject, EmailBody, true);
+                EmailScenario.GetEmailAccount(Enum::"Email Scenario"::Notification, EmailAccount);
+                Email.Send(EmailMessage, EmailAccount."Account Id", EmailAccount.Connector)
+            end else begin
+                // OBSOLETE 
+                SMTPMail_LC.CreateMessage(SenderUserSetup_LT."E-Mail",
+                                          SenderUserSetup_LT."E-Mail",
+                                          Recipients_LL,
+                                          Subject,
+                                          '');
+
+                if not SMTPMail_LC.Send() then
+                    if GuiAllowed() then begin
+                        SendResult_L := SMTPMail_LC.GetLastSendMailErrorText();
+                        if SendResult_L <> '' then
+                            Message(SendResult_L);
+                    end;
+            end;
+        end;
     end;
 
     local procedure SetURL(var RecordLink_PT: Record "Record Link"; RecRef_P: RecordRef; PageNo_P: Integer)
