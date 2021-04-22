@@ -1662,14 +1662,14 @@
                                       <TablixCell />
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="SalesShipmentBufferPostingDate">
+                                          <Textbox Name="TempSalesShipmentBufferPostingDate">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!SalesShipmentBufferPostingDate.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempSalesShipmentBufferPostingDate.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -1680,7 +1680,7 @@
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>SalesShipmentBufferPostingDate</rd:DefaultName>
+                                            <rd:DefaultName>TempSalesShipmentBufferPostingDate</rd:DefaultName>
                                             <Style>
                                               <VerticalAlign>Top</VerticalAlign>
                                               <PaddingLeft>2pt</PaddingLeft>
@@ -1691,26 +1691,26 @@
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="SalesShipmentBufferQuantity">
+                                          <Textbox Name="TempSalesShipmentBufferQuantity">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!SalesShipmentBufferQuantity.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempSalesShipmentBufferQuantity.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!SalesShipmentBufferQuantityFormat.Value</Format>
+                                                      <Format>=Fields!TempSalesShipmentBufferQuantity.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>SalesShipmentBufferQuantity</rd:DefaultName>
+                                            <rd:DefaultName>TempSalesShipmentBufferQuantity</rd:DefaultName>
                                             <Style>
                                               <VerticalAlign>Top</VerticalAlign>
                                               <PaddingLeft>2pt</PaddingLeft>
@@ -18272,14 +18272,14 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                       <TablixCell />
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="SalesCrMemoLineMatrixEntry_CrossReferenceNo">
+                                          <Textbox Name="SalesCrMemoLineMatrixEntry_ItemReferenceNo">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=first(Fields!SalesCrMemoLineMatrixEntry_ItemReferenceNo_Caption.Value, "list1_Details_Group") &amp; " " &amp; Fields!SalesCrMemoLineMatrixEntry_CrossReferenceNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=first(Fields!SalesCrMemoLineMatrixEntry_ItemReferenceNo_Caption.Value, "list1_Details_Group") &amp; " " &amp; Fields!SalesCrMemoLineMatrixEntry_ItemReferenceNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -26549,7 +26549,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                           <TablixMember>
                                             <Group Name="Group3" />
                                             <Visibility>
-                                              <Hidden>=isnothing(Fields!SalesCrMemoLineMatrixEntry_CrossReferenceNo.Value)</Hidden>
+                                              <Hidden>=isnothing(Fields!SalesCrMemoLineMatrixEntry_ItemReferenceNo.Value)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                           <TablixMember>
