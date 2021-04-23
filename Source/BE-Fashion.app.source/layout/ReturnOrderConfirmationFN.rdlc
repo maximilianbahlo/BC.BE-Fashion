@@ -392,7 +392,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!No_SalesLineCaption.Value</Value>
+                                                    <Value>=Fields!No_TempSalesLineCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -426,7 +426,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Desc_SalesLineCaption.Value</Value>
+                                                    <Value>=Fields!Desc_TempSalesLineCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -454,14 +454,14 @@
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="SizeRun_SalesLineCaption">
+                                          <Textbox Name="SizeRun_TempSalesLineCaption">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!SizeRun_SalesLineCaption.Value</Value>
+                                                    <Value>=Fields!SizeRun_TempSalesLineCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -485,14 +485,14 @@
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="Size_SalesLineCaption">
+                                          <Textbox Name="Size_TempSalesLineCaption">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Size_SalesLineCaption.Value</Value>
+                                                    <Value>=Fields!Size_TempSalesLineCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -516,14 +516,14 @@
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="Colour_SalesLineCaption">
+                                          <Textbox Name="Colour_TempSalesLineCaption">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Colour_SalesLineCaption.Value</Value>
+                                                    <Value>=Fields!Colour_TempSalesLineCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -554,7 +554,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Qty_SalesLineCaption.Value</Value>
+                                                    <Value>=Fields!Qty_TempSalesLineCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -589,7 +589,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!UOM_SalesLineCaption.Value</Value>
+                                                    <Value>=Fields!UOM_TempSalesLineCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -660,7 +660,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!SalesLineLineDiscCaption.Value</Value>
+                                                    <Value>=Fields!TempSalesLineLineDiscCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1447,7 +1447,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Desc_SalesLine.Value</Value>
+                                                    <Value>=Fields!Desc_TempSalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1558,7 +1558,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!No_SalesLine.Value</Value>
+                                                    <Value>=Fields!No_TempSalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1590,7 +1590,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Desc_SalesLine.Value</Value>
+                                                    <Value>=Fields!Desc_TempSalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1617,14 +1617,14 @@
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="SizeRun_SalesLine">
+                                          <Textbox Name="SizeRun_TempSalesLine">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!SizeRun_SalesLine.Value</Value>
+                                                    <Value>=Fields!SizeRun_TempSalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1647,14 +1647,14 @@
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="Size_SalesLine">
+                                          <Textbox Name="Size_TempSalesLine">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Size_SalesLine.Value</Value>
+                                                    <Value>=Fields!Size_TempSalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1677,14 +1677,14 @@
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="Colour_SalesLine">
+                                          <Textbox Name="Colour_TempSalesLine">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Colour_SalesLine.Value &amp; " " &amp; Fields!ColourDescription_SalesLine.Value</Value>
+                                                    <Value>=Fields!Colour_TempSalesLine.Value &amp; " " &amp; Fields!ColourDescription_TempSalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1714,11 +1714,11 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Code.BlankZero(Fields!Qty_SalesLine.Value)</Value>
+                                                    <Value>=Code.BlankZero(Fields!Qty_TempSalesLine.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!Qty_SalesLineFormat.Value</Format>
+                                                      <Format>=Fields!Qty_TempSalesLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -1748,7 +1748,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!UOM_SalesLine.Value</Value>
+                                                    <Value>=Fields!UOM_TempSalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1782,11 +1782,11 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Code.BlankZero(Fields!UnitPrice_SalesLine.Value)</Value>
+                                                    <Value>=Code.BlankZero(Fields!UnitPrice_TempSalesLine.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!UnitPrice_SalesLineFormat.Value</Format>
+                                                      <Format>=Fields!UnitPrice_TempSalesLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -1817,11 +1817,11 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Code.BlankZero(Fields!LineDisc_SalesLine.Value)</Value>
+                                                    <Value>=Code.BlankZero(Fields!LineDisc_TempSalesLine.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!LineDisc_SalesLineFormat.Value</Format>
+                                                      <Format>=Fields!LineDisc_TempSalesLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -1852,11 +1852,11 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Code.BlankZero(Fields!SalesLineLineAmt.Value)</Value>
+                                                    <Value>=Code.BlankZero(Fields!TempSalesLineLineAmt.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!SalesLineLineAmtFormat.Value</Format>
+                                                      <Format>=Fields!TempSalesLineLineAmtFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -2698,7 +2698,7 @@
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
-                                                      <Format>=Fields!SalesLineInvDiscAmtFormat.Value</Format>
+                                                      <Format>=Fields!TempSalesLineInvDiscAmtFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -2903,7 +2903,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!SalesLineInvDiscAmtCaptn.Value</Value>
+                                                    <Value>=Fields!TempSalesLineInvDiscAmtCaptn.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2944,7 +2944,7 @@
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!SalesLineInvDiscAmtFormat.Value</Format>
+                                                      <Format>=Fields!TempSalesLineInvDiscAmtFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -2957,7 +2957,7 @@
                                             </Paragraphs>
                                             <ZIndex>18</ZIndex>
                                             <Visibility>
-                                              <Hidden>=iif(Fields!SalesLineInvDiscAmt.Value&lt;&gt;0,false,true)</Hidden>
+                                              <Hidden>=iif(Fields!TempSalesLineInvDiscAmt.Value&lt;&gt;0,false,true)</Hidden>
                                             </Visibility>
                                             <DataElementOutput>NoOutput</DataElementOutput>
                                             <Style>
@@ -7337,12 +7337,12 @@
                                   <TablixMember>
                                     <Group Name="table1_Group1">
                                       <GroupExpressions>
-                                        <GroupExpression>=Fields!SalesLineLineNo.Value</GroupExpression>
+                                        <GroupExpression>=Fields!TempSalesLineLineNo.Value</GroupExpression>
                                       </GroupExpressions>
                                     </Group>
                                     <SortExpressions>
                                       <SortExpression>
-                                        <Value>=Fields!SalesLineLineNo.Value</Value>
+                                        <Value>=Fields!TempSalesLineLineNo.Value</Value>
                                       </SortExpression>
                                     </SortExpressions>
                                     <TablixMembers>
@@ -7529,7 +7529,7 @@
                               <DataSetName>DataSet_Result</DataSetName>
                               <Filters>
                                 <Filter>
-                                  <FilterExpression>=Fields!SalesLineLineNo.Value</FilterExpression>
+                                  <FilterExpression>=Fields!TempSalesLineLineNo.Value</FilterExpression>
                                   <Operator>GreaterThan</Operator>
                                   <FilterValues>
                                     <FilterValue DataType="Integer">0</FilterValue>
@@ -7540,7 +7540,7 @@
                               <Height>10.43138cm</Height>
                               <Width>17.99cm</Width>
                               <Visibility>
-                                <Hidden>=isnothing(Fields!SalesLineLineNo.Value)</Hidden>
+                                <Hidden>=isnothing(Fields!TempSalesLineLineNo.Value)</Hidden>
                               </Visibility>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
@@ -20298,14 +20298,14 @@ Fields!PageCaption.Value &amp; Chr(177), 1)</Hidden>
                                       <TablixCell />
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="MatrixLine_Size_SalesLine">
+                                          <Textbox Name="MatrixLine_Size_TempSalesLine">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!MatrixLine_Size_SalesLine.Value</Value>
+                                                    <Value>=Fields!MatrixLine_Size_TempSalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -20431,14 +20431,14 @@ Fields!PageCaption.Value &amp; Chr(177), 1)</Hidden>
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="MatrixLine_Size_SalesLine2">
+                                          <Textbox Name="MatrixLine_Size_TempSalesLine2">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!MatrixLine_Size_SalesLine.Value</Value>
+                                                    <Value>=Fields!MatrixLine_Size_TempSalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -22016,14 +22016,14 @@ Fields!PageCaption.Value &amp; Chr(177), 1)</Hidden>
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="MatrixLine_SalesLineInvDiscAmtCaptn">
+                                          <Textbox Name="MatrixLine_TempSalesLineInvDiscAmtCaptn">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!MatrixLine_SalesLineInvDiscAmtCaptn.Value</Value>
+                                                    <Value>=Fields!MatrixLine_TempSalesLineInvDiscAmtCaptn.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
