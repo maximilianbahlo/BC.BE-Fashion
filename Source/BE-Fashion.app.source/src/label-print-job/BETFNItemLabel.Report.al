@@ -32,7 +32,7 @@ report 5079340 "BET FN Item Label"
                 column(EAN_; "Label Print Job Line".EAN)
                 {
                 }
-                column(EANBarcodePicture_; TempTempBlob_GTT.Blob)
+                column(EANBarcodePicture_; TempTenantMedia_GTT.Content)
                 {
                 }
                 column(UnitPrice_; UnitPrice_G)
@@ -102,9 +102,14 @@ report 5079340 "BET FN Item Label"
                 if "Label Print Job Line"."Label Price (LCY)" > "Label Print Job Line"."Unit Price" then
                     LabelPriceLCY_G := FormatPrice("Label Print Job Line"."Label Price (LCY)", "Label Print Job Line"."Currency Code");
 
-                Clear(TempTempBlob_GTT);
+                Clear(TempTenantMedia_GTT);
                 Clear(BarcodeScanMgt_LC);
-                // BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(TempBlob_GTT, "Label Print Job Line".EAN, false, 0, 0); #todo
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC, "Label Print Job Line".EAN, false, 0, 0);
+                if BarcodeTempBlob_GC.HasValue() then begin
+                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
+                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                    CopyStream(OutStream_L, InStream_L);
+                end;
             end;
         }
     }
@@ -138,15 +143,18 @@ report 5079340 "BET FN Item Label"
 
     var
         LabelPrintJobTrackingLine_GT: Record "BET FN Label Print Job Trkg Ln";
-        TempTempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
         CompanyInformation_GT: Record "Company Information";
         Brand_GT: Record "BET FN Brand";
+        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         UnitPrice_G: Text;
         LabelPriceLCY_G: Text;
         ItemColour_G: Text;
         CompanyName_G: Text;
         LotSerialNo_G: Text;
         TrackingExists_G: Boolean;
+        OutStream_L: OutStream;
+        InStream_L: InStream;
 
     local procedure FormatPrice(Price_P: Decimal; CurrencyCode_P: Code[10]): Text
     var
