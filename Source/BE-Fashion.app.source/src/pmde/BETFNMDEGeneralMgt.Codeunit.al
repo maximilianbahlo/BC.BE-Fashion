@@ -240,7 +240,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         end else begin
 
             ItemReference_LT.Reset();
-            ItemReference_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Reference Type", "Reference No.", "Discontinue Bar Code");
+            ItemReference_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Reference Type", "Reference No.");
             ItemReference_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
             ItemReference_LT.SetRange("Variant Code", ItemVariant_PT.Code);
             ItemReference_LT.SetRange("Reference Type", ItemReference_LT."Reference Type"::"Bar Code");
