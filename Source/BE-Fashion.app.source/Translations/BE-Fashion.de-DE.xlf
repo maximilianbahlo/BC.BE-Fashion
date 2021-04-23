@@ -8148,7 +8148,6 @@
         <trans-unit id="Table 301477236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Collective Invoice List Header</source>
           <target state="translated">Rechnungssammellistenkopf</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Collective Inv Lt Hdr - Property Caption</note>
         </trans-unit>
@@ -8245,7 +8244,6 @@
         <trans-unit id="Table 1323046800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Collective Invoice List Line</source>
           <target state="translated">Rechnungssammellistenzeilen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Collective Inv Lt Ln - Property Caption</note>
         </trans-unit>
@@ -46350,8 +46348,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Notification Tmplt Hdr - Method CreateNotification - NamedType ForInformationTxt</note>
         </trans-unit>
         <trans-unit id="Table 2903997115 - Method 2658002465 - NamedType 900874400" size-unit="char" translate="yes" xml:space="preserve">
-          <source>NAV Notification: Process %1:, %2, %3</source>
-          <target state="translated">NAV Benachrichtigung: %1:%2 %3</target>
+          <source>BC Notification: Process %1:, %2, %3</source>
+          <target state="translated">BC-Benachrichtigung: %1:%2 %3</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1, %2, %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Notification Tmplt Hdr - Method CreateSMTPMail - NamedType NAVNotificationTxt</note>
         </trans-unit>
@@ -101411,6 +101410,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Ln Func - Method CheckChangeOK_FN - NamedType AttributeChangeNotAllowedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3119559729 - NamedType 2712918880" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to post and print the order?</source>
+          <target state="translated">Wollen Sie den Auftrag buchen und drucken?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Order-P P - NamedType ConfirmPostQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2600870388 - NamedType 2712918880" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to post the order?</source>
+          <target state="translated">Wollen Sie den Auftrag buchen?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Order-P YN - NamedType ConfirmPostQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3514580476 - Method 2722531623 - NamedType 2125344745" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must first set up user %1 as a warehouse employee.</source>
           <target state="translated">Sie müssen den Benutzer %1 erst als Lagermitarbeiter einrichten.</target>
@@ -120794,7 +120805,6 @@
         <trans-unit id="Page 1615455093 - Control 995090288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the date filter. All posted sales invoices and posted credit memos with a posting date within the filter will be added to the document.</source>
           <target state="translated">Gibt den Datumsfilter an. Alle Geb. Verkaufsrechnungen und Geb. Verkaufsgutschriften mit einem Buchungsdatum innerhalb des Filters werden dem Dokument hinzugefügt.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Control Date Filter - Property ToolTip</note>
         </trans-unit>
@@ -120813,7 +120823,6 @@
         <trans-unit id="Page 1615455093 - Action 1592581304 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add all posted sales invoices and posted credit memos that match the filter criteria.</source>
           <target state="translated">Fügen Sie alle Geb. Verkaufsrechnungen und Geb. Verkaufsgutschriften hinzu, die den Filterkriterien entsprechen.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action Calculate - Property ToolTip</note>
         </trans-unit>
@@ -120886,7 +120895,6 @@
         <trans-unit id="Page 1615455093 - Action 139283227 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Print all posted sales invoices and posted credit memos that are contained in the collective invoice list.</source>
           <target state="translated">Alle Geb. Verkaufsrechnungen und Geb. Verkaufsgutschriften drucken, die in der Rechnungssammelliste enthalten sind.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action PrintAllDocumentsInList - Property ToolTip</note>
         </trans-unit>
@@ -120899,7 +120907,6 @@
         <trans-unit id="Page 1615455093 - Action 2883479667 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Download all posted sales invoices and posted credit memos that are contained in the collective invoice list as PDF.</source>
           <target state="translated">Alle Geb. Verkaufsrechnungen und Geb. Verkaufsgutschriften, die in der Rechnungssammelliste enthalten sind, als PDF herunterladen.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action PrintAllDocumentsInListAsPDF - Property ToolTip</note>
         </trans-unit>
@@ -120912,7 +120919,6 @@
         <trans-unit id="Page 1615455093 - Action 3412664806 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Print the Collective Invoice List</source>
           <target state="translated">Rechnungssammelliste drucken</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action PrintInvoiceList - Property ToolTip</note>
         </trans-unit>
@@ -120925,7 +120931,6 @@
         <trans-unit id="Page 1615455093 - Action 2589647182 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the collective invoice list as an e-mail attachment to the customer.</source>
           <target state="translated">Die Rechnungssammelliste als E-Mail-Anhang an den Debitor senden.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collective Inv Lt Crd - Action SendEmailPDF - Property ToolTip</note>
         </trans-unit>
@@ -266360,7 +266365,6 @@
         <trans-unit id="Report 2259054040 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Collective Invoice List</source>
           <target state="translated">Rechnungssammelliste</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Collective Invoice List - Property Caption</note>
         </trans-unit>
@@ -286847,6 +286851,30 @@
           <target state="translated">Gibt 'Größengang' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Jnl Ext - Control Size Run - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3275290093 - Action 3830182401 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2431002931">
+          <source>Update the involved item ledger entries with the counted inventory and print the Phys. Inventory Order Difference List report, which shows counted quantities compared to expected as negative or positive differences.</source>
+          <target state="translated">Aktualisiert die beteiligten Artikelposten mit dem gezählten Lagerbestand und druckt den Bericht "Inventurauftragsdifferenz - Übersicht" mit den erfassten Mengen im Vergleich zu den erwarteten negativen oder positiven Abweichungen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Ord Ext - Action BET FN Post and &amp;Print - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3275290093 - Action 3830182401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2431002931">
+          <source>Post and &amp;Print</source>
+          <target state="translated">Buchen und d&amp;rucken</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Ord Ext - Action BET FN Post and &amp;Print - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3275290093 - Action 1229611397 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2431002931">
+          <source>Update the involved item ledger entries with the counted inventory quantities.</source>
+          <target state="translated">Aktualisiert die beteiligten Artikelposten mit den gezählten Lagermengen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Ord Ext - Action BET FN Post - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3275290093 - Action 1229611397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2431002931">
+          <source>P&amp;ost</source>
+          <target state="translated">Bu&amp;chen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Ord Ext - Action BET FN Post - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3275290093 - Action 1220474804 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2431002931">
           <source>Calculate Inventory Deviances</source>

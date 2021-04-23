@@ -16,7 +16,6 @@ codeunit 5407542 "BET FN WS Interface"
     var
         ExportNotAllowedErr: Label 'Export not Allowed.';
 
-    [Scope('OnPrem')]
     procedure ItemExport(WebshopChannel_P: Code[20]; ItemNo_P: Code[20]; Incremental_P: Boolean; var ItemExport_PX: XMLport "BET FN Item Export")
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
@@ -47,7 +46,6 @@ codeunit 5407542 "BET FN WS Interface"
         ItemExport_PX.SetTableView(WebshopItemSelection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure ItemListExport(WebshopChannel_P: Code[20]; ChangedSince_P: DateTime; var ItemListExport_PX: XMLport "BET FN Item List Export")
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
@@ -73,7 +71,6 @@ codeunit 5407542 "BET FN WS Interface"
         ItemListExport_PX.SetTableView(WebshopItemSelection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure InventoryExport(WebshopChannel_P: Code[20]; ChangedSince_P: DateTime; ItemNo_P: Code[20]; Incremental_P: Boolean; var InventoryExport_PX: XMLport "BET FN Inventory Export")
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
@@ -114,7 +111,6 @@ codeunit 5407542 "BET FN WS Interface"
         InventoryExport_PX.SetTableView(WebshopItemSelection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure BranchInventoryExport(WebshopChannel_P: Code[20]; ItemNo_P: Code[20]; var BranchInventoryExport_PX: XMLport "BET FN Branch Inventory Export")
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
@@ -144,7 +140,6 @@ codeunit 5407542 "BET FN WS Interface"
         BranchInventoryExport_PX.SetTableView(WebshopItemSelection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure PriceExport(WebshopChannel_P: Code[20]; ChangedSince_P: DateTime; ItemNo_P: Code[20]; Incremental_P: Boolean; var PriceExport_PX: XMLport "BET FN Price Export")
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
@@ -181,7 +176,6 @@ codeunit 5407542 "BET FN WS Interface"
         PriceExport_PX.SetTableView(WebshopItemSelection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CategoryExport(WebshopChannel_P: Code[20]; CategoryCode_P: Code[10]; var CategoryExport_PX: XMLport "BET FN Category Export")
     var
         WebshopCategory_LT: Record "BET FN WS Category";
@@ -205,7 +199,6 @@ codeunit 5407542 "BET FN WS Interface"
         CategoryExport_PX.SetTableView(WebshopCategory_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure DynamicAttributeExport(WebshopChannel_P: Code[20]; AttributeCode_P: Code[10]; var DynamicAttributeExport_PX: XMLport "BET FN Dynamic Attribute Expt")
     var
         DynamicAttribute_LT: Record "BET FN Dynamic Attribute";
@@ -228,7 +221,6 @@ codeunit 5407542 "BET FN WS Interface"
         DynamicAttributeExport_PX.SetTableView(DynamicAttribute_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure FreeTextAttributeExport(WebshopChannel_P: Code[20]; FreeTextAttributeCode_P: Code[10]; var FreeTextAttributeExport_PX: XMLport "BET FN Free Text Attr Expt")
     var
         FreeTextAttribute_LT: Record "BET FN Free Text Attribute";
@@ -250,7 +242,6 @@ codeunit 5407542 "BET FN WS Interface"
         FreeTextAttributeExport_PX.SetTableView(FreeTextAttribute_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure VendorExport(WebshopChannel_P: Code[20]; VendorNo_P: Code[20]; ExportVendor_PX: XMLport "BET FN Vendor Export")
     var
         Vendor_LT: Record Vendor;
@@ -272,7 +263,6 @@ codeunit 5407542 "BET FN WS Interface"
         ExportVendor_PX.SetTableView(Vendor_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure BrandExport(WebshopChannel_P: Code[20]; BrandCode_P: Code[20]; var BrandExport_PX: XMLport "BET FN Brand Export")
     var
         Brand_LT: Record "BET FN Brand";
@@ -294,7 +284,6 @@ codeunit 5407542 "BET FN WS Interface"
         BrandExport_PX.SetTableView(Brand_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure VoucherExport(WebshopChannel_P: Code[20]; VoucherNo_P: Code[20])
     // var
     //     WebshopChannel_LT: Record "Webshop Channel";
@@ -313,7 +302,6 @@ codeunit 5407542 "BET FN WS Interface"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ContactExport(WebshopChannel_P: Code[20]; ContactNo_P: Code[20]; Incremental_P: Boolean; var ContactExport_PX: XMLport "BET FN Contact Export")
     var
         Contact_LT: Record Contact;
@@ -341,7 +329,6 @@ codeunit 5407542 "BET FN WS Interface"
         ContactExport_PX.SetTableView(Contact_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure OrderHistoryExport(WebshopChannel_P: Code[20]; ChangedSince_P: DateTime; OrderNo_P: Code[20]; var OrderHistoryExport_PX: XMLport "BET FN Order History Export")
     var
         WebshopOrderHistoryHeader_LT: Record "BET FN WS Order History Header";
@@ -370,7 +357,6 @@ codeunit 5407542 "BET FN WS Interface"
         OrderHistoryExport_PX.SetTableView(WebshopOrderHistoryHeader_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure DocumentStatusExport(WebshopChannel_P: Code[20]; OrderType: Integer; OrderNo_P: Code[20]; var Errortext_P: Text[80]): Boolean
     var
         WebshopDocumentHeader_LT: Record "BET FN WS Document Header";
@@ -424,7 +410,6 @@ codeunit 5407542 "BET FN WS Interface"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure ContactStatusExport(WebshopChannel_P: Code[20]; ContactNo_P: Code[20]; EMail_P: Text[50]; var Errortext_P: Text[80]): Code[20]
     var
         WebshopContact_LT: Record "BET FN WS Contact";
@@ -530,7 +515,6 @@ codeunit 5407542 "BET FN WS Interface"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure LocationExport(WebshopChannel_P: Code[20]; var LocationBranchExport_PX: XMLport "BET FN Location Branch Export")
     var
         Location_LT: Record Location;
@@ -556,7 +540,6 @@ codeunit 5407542 "BET FN WS Interface"
         LocationBranchExport_PX.SetTableView(Location_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure OrderImport(WebshopChannel_P: Code[20]; WebshopOrderImport_PX: XMLport "BET FN WS Order Import")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -567,7 +550,6 @@ codeunit 5407542 "BET FN WS Interface"
         WebshopOrderImport_PX.Import();
     end;
 
-    [Scope('OnPrem')]
     procedure ReturnImport(WebshopChannel_P: Code[20]; WebshopReturnImport_PX: XMLport "BET FN WS Return Import")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -578,7 +560,6 @@ codeunit 5407542 "BET FN WS Interface"
         WebshopReturnImport_PX.Import();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrUpdateSingleContact(WebshopChannel_P: Code[20]; WebshopContactImport_PX: XMLport "BET FN WS Contact Import"): Text[80]
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -589,7 +570,6 @@ codeunit 5407542 "BET FN WS Interface"
         WebshopContactImport_PX.Import();
     end;
 
-    [Scope('OnPrem')]
     procedure ReservationImport(WebshopChannel_P: Code[20]; WebshopReservationImport_PX: XMLport "BET FN WS Reservatio Import")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
