@@ -6,6 +6,59 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
 {
     actions
     {
+        // replace Post and Print with own action that uses SetSuppressCommit 
+        modify("Post and &Print")
+        {
+            Visible = false;
+            Enabled = false;
+        }
+        addafter("Post and &Print")
+        {
+            action("BET FN Post and &Print")
+            {
+                ApplicationArea = Warehouse;
+                Caption = 'Post and &Print';
+                Ellipsis = true;
+                Image = PostPrint;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ShortCutKey = 'Shift+F9';
+                ToolTip = 'Update the involved item ledger entries with the counted inventory and print the Phys. Inventory Order Difference List report, which shows counted quantities compared to expected as negative or positive differences.';
+
+                trigger OnAction()
+                begin
+                    CODEUNIT.Run(CODEUNIT::"BET FN Phys Invt Order-P P", Rec);
+                end;
+            }
+        }
+        // replace Post with own action that uses SetSuppressCommit
+        modify(Post)
+        {
+            Visible = false;
+            Enabled = false;
+        }
+        addafter(Post)
+        {
+            action("BET FN Post")
+            {
+                ApplicationArea = Warehouse;
+                Caption = 'P&ost';
+                Ellipsis = true;
+                Image = Post;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ShortCutKey = 'F9';
+                ToolTip = 'Update the involved item ledger entries with the counted inventory quantities.';
+
+                trigger OnAction()
+                begin
+                    CODEUNIT.Run(CODEUNIT::"BET FN Phys Invt Order-P YN", Rec);
+                end;
+            }
+        }
+
         addafter(CopyDocument)
         {
             action("BET FN CalcInventoryDeviances")
