@@ -328,47 +328,17 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
     local procedure SetText(var RecordLink: Record "Record Link"; NotificationText_P: Text)
     var
-        DotNet_Encoding_LC: Codeunit "BET FN DotNet Encoding FN";
-        DotNet_Array_LC: Codeunit DotNet_Array;
-        OStr: OutStream;
+        RecordLinkManagement: Codeunit "Record Link Management";
         s: Text;
         lf: Text;
-        Text_L: Text;
-        c1: Char;
-        c2: Char;
-        x: Integer;
-        y: Integer;
-        i: Integer;
+        c1: Byte;
     begin
+        // analog codeunit 454 "Job Queue - Send Notification"
         c1 := 13;
         lf[1] := c1;
 
-
-        //!!  IF Status = Status::Error THEN
-        //!!    s := StrSubstNo(ErrorText1,Description) + lf + ErrorText2 + ' ' + GetErrorMessage
-        //!!  ELSE
-        //!!    s := StrSubstNo(Text001,Description);
         s := NotificationText_P;
-
-        DotNet_Encoding_LC.UTF8();
-        DotNet_Encoding_LC.GetBytes(s, DotNet_Array_LC);
-
-        RecordLink.Note.CreateOutStream(OStr);
-        x := DotNet_Array_LC.Length() div 128;
-        if x > 1 then
-            y := DotNet_Array_LC.Length() - 128 * (x - 1)
-        else
-            y := DotNet_Array_LC.Length();
-        c1 := y;
-        OStr.Write(c1);
-        if x > 0 then begin
-            c2 := x;
-            OStr.Write(c2);
-        end;
-        for i := 0 to DotNet_Array_LC.Length() - 1 do begin
-            Text_L := DotNet_Array_LC.GetValueAsText(i);
-            OStr.Write(Text_L);
-        end;
+        RecordLinkManagement.WriteNote(RecordLink, s);
     end;
 }
 
