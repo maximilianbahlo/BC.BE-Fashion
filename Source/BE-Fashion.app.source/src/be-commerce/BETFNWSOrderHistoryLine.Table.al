@@ -49,8 +49,8 @@ table 5407567 "BET FN WS Order History Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Type';
-            OptionCaption = ',Cancel,Ship,Return,Credit';
-            OptionMembers = ,Cancel,Ship,Return,Credit;
+            OptionCaption = ',Cancel,Ship,Return,Credit,Invoice';
+            OptionMembers = ,Cancel,Ship,Return,Credit,Invoice;
         }
         field(13; "Posted Document No."; Code[20])
         {

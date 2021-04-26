@@ -46350,7 +46350,6 @@
         <trans-unit id="Table 2903997115 - Method 2658002465 - NamedType 900874400" size-unit="char" translate="yes" xml:space="preserve">
           <source>BC Notification: Process %1:, %2, %3</source>
           <target state="translated">BC-Benachrichtigung: %1:%2 %3</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1, %2, %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Notification Tmplt Hdr - Method CreateSMTPMail - NamedType NAVNotificationTxt</note>
         </trans-unit>
@@ -94409,8 +94408,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN WS Order History Line - Field Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 329289767 - Field 1878130204 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>,Cancel,Ship,Return,Credit</source>
-          <target state="translated">,Storno,Lieferung,Retoure,Gutschrift</target>
+          <source>,Cancel,Ship,Return,Credit,Invoice</source>
+          <target state="translated">,Storno,Lieferung,Retoure,Gutschrift,Rechnung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN WS Order History Line - Field Type - Property OptionCaption</note>
         </trans-unit>
