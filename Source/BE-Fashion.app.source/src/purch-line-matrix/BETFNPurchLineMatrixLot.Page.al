@@ -571,16 +571,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = Field21Editable_G;
                     Style = Strong;
-                    StyleExpr = Field1Emphasize_G;
+                    StyleExpr = Field21Emphasize_G;
                     Visible = Field21Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 1", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 21", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 1"));
+                        UpdateTotalsField(Rec.FieldNo("Field 21"));
                     end;
                 }
                 field("Field 22"; Rec."Field 22")
@@ -590,16 +590,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = Field22Editable_G;
                     Style = Strong;
-                    StyleExpr = Field2Emphasize_G;
+                    StyleExpr = Field22Emphasize_G;
                     Visible = Field22Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 2", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 22", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 2"));
+                        UpdateTotalsField(Rec.FieldNo("Field 22"));
                     end;
                 }
                 field("Field 23"; Rec."Field 23")
@@ -609,16 +609,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = Field23Editable_G;
                     Style = Strong;
-                    StyleExpr = Field3Emphasize_G;
+                    StyleExpr = Field23Emphasize_G;
                     Visible = Field23Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 3", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 23", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 3"));
+                        UpdateTotalsField(Rec.FieldNo("Field 23"));
                     end;
                 }
                 field("Field 24"; Rec."Field 24")
@@ -628,16 +628,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = Field24Editable_G;
                     Style = Strong;
-                    StyleExpr = Field4Emphasize_G;
+                    StyleExpr = Field24Emphasize_G;
                     Visible = Field24Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 4", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 24", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 4"));
+                        UpdateTotalsField(Rec.FieldNo("Field 24"));
                     end;
                 }
                 field("Field 25"; Rec."Field 25")
@@ -647,16 +647,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = Field25Editable_G;
                     Style = Strong;
-                    StyleExpr = Field5Emphasize_G;
+                    StyleExpr = Field25Emphasize_G;
                     Visible = Field25Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 5", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 25", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 5"));
+                        UpdateTotalsField(Rec.FieldNo("Field 25"));
                     end;
                 }
                 field("Field 26"; Rec."Field 26")
@@ -666,16 +666,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = Field26Editable_G;
                     Style = Strong;
-                    StyleExpr = Field6Emphasize_G;
+                    StyleExpr = Field26Emphasize_G;
                     Visible = Field26Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 6", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 26", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 6"));
+                        UpdateTotalsField(Rec.FieldNo("Field 26"));
                     end;
                 }
                 field("Field 27"; Rec."Field 27")
@@ -685,16 +685,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = Field27Editable_G;
                     Style = Strong;
-                    StyleExpr = Field7Emphasize_G;
+                    StyleExpr = Field27Emphasize_G;
                     Visible = Field27Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 7", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 27", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 7"));
+                        UpdateTotalsField(Rec.FieldNo("Field 27"));
                     end;
                 }
                 field("Field 28"; Rec."Field 28")
@@ -704,16 +704,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = Field28Editable_G;
                     Style = Strong;
-                    StyleExpr = Field8Emphasize_G;
+                    StyleExpr = Field28Emphasize_G;
                     Visible = Field28Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 8", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 28", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 8"));
+                        UpdateTotalsField(Rec.FieldNo("Field 28"));
                     end;
                 }
                 field("Field 29"; Rec."Field 29")
@@ -723,16 +723,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = Field29Editable_G;
                     Style = Strong;
-                    StyleExpr = Field9Emphasize_G;
+                    StyleExpr = Field29Emphasize_G;
                     Visible = Field29Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 9", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 29", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 9"));
+                        UpdateTotalsField(Rec.FieldNo("Field 29"));
                     end;
                 }
                 field("Field 30"; Rec."Field 30")
@@ -742,16 +742,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = Field30Editable_G;
                     Style = Strong;
-                    StyleExpr = Field10Emphasize_G;
+                    StyleExpr = Field30Emphasize_G;
                     Visible = Field30Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 10", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 30", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 10"));
+                        UpdateTotalsField(Rec.FieldNo("Field 30"));
                     end;
                 }
                 field("Field 31"; Rec."Field 31")
@@ -761,16 +761,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = Field31Editable_G;
                     Style = Strong;
-                    StyleExpr = Field11Emphasize_G;
+                    StyleExpr = Field31Emphasize_G;
                     Visible = Field31Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 11", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 31", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 11"));
+                        UpdateTotalsField(Rec.FieldNo("Field 31"));
                     end;
                 }
                 field("Field 32"; Rec."Field 32")
@@ -780,16 +780,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = Field32Editable_G;
                     Style = Strong;
-                    StyleExpr = Field12Emphasize_G;
+                    StyleExpr = Field32Emphasize_G;
                     Visible = Field32Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 12", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 32", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 12"));
+                        UpdateTotalsField(Rec.FieldNo("Field 32"));
                     end;
                 }
                 field("Field 33"; Rec."Field 33")
@@ -799,16 +799,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = Field33Editable_G;
                     Style = Strong;
-                    StyleExpr = Field13Emphasize_G;
+                    StyleExpr = Field33Emphasize_G;
                     Visible = Field33Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 13", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 33", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 13"));
+                        UpdateTotalsField(Rec.FieldNo("Field 33"));
                     end;
                 }
                 field("Field 34"; Rec."Field 34")
@@ -818,16 +818,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = Field34Editable_G;
                     Style = Strong;
-                    StyleExpr = Field14Emphasize_G;
+                    StyleExpr = Field34Emphasize_G;
                     Visible = Field34Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 14", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 34", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 14"));
+                        UpdateTotalsField(Rec.FieldNo("Field 34"));
                     end;
                 }
                 field("Field 35"; Rec."Field 35")
@@ -837,16 +837,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = Field35Editable_G;
                     Style = Strong;
-                    StyleExpr = Field15Emphasize_G;
+                    StyleExpr = Field35Emphasize_G;
                     Visible = Field35Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 15", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 35", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 15"));
+                        UpdateTotalsField(Rec.FieldNo("Field 35"));
                     end;
                 }
                 field("Field 36"; Rec."Field 36")
@@ -856,16 +856,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = Field36Editable_G;
                     Style = Strong;
-                    StyleExpr = Field16Emphasize_G;
+                    StyleExpr = Field36Emphasize_G;
                     Visible = Field36Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 16", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 36", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 16"));
+                        UpdateTotalsField(Rec.FieldNo("Field 36"));
                     end;
                 }
                 field("Field 37"; Rec."Field 37")
@@ -875,16 +875,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = Field37Editable_G;
                     Style = Strong;
-                    StyleExpr = Field17Emphasize_G;
-                    Visible = Field36Visible_G;
+                    StyleExpr = Field37Emphasize_G;
+                    Visible = Field37Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 17", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 37", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 17"));
+                        UpdateTotalsField(Rec.FieldNo("Field 37"));
                     end;
                 }
                 field("Field 38"; Rec."Field 38")
@@ -894,16 +894,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = Field38Editable_G;
                     Style = Strong;
-                    StyleExpr = Field18Emphasize_G;
+                    StyleExpr = Field38Emphasize_G;
                     Visible = Field38Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 18", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 38", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 18"));
+                        UpdateTotalsField(Rec.FieldNo("Field 38"));
                     end;
                 }
                 field("Field 39"; Rec."Field 39")
@@ -913,16 +913,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = Field39Editable_G;
                     Style = Strong;
-                    StyleExpr = Field19Emphasize_G;
+                    StyleExpr = Field39Emphasize_G;
                     Visible = Field39Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 19", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 39", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 19"));
+                        UpdateTotalsField(Rec.FieldNo("Field 39"));
                     end;
                 }
                 field("Field 40"; Rec."Field 40")
@@ -932,16 +932,16 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = Field40Editable_G;
                     Style = Strong;
-                    StyleExpr = Field20Emphasize_G;
+                    StyleExpr = Field40Emphasize_G;
                     Visible = Field40Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 20", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue(Rec."Field 40", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
-                        UpdateTotalsField(Rec.FieldNo("Field 20"));
+                        UpdateTotalsField(Rec.FieldNo("Field 40"));
                     end;
                 }
                 field("Lot Code"; Rec."Lot Code")
@@ -1019,7 +1019,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                         //BEDAV SF 18.03.16...
                         DisbandMatrix(false);
-                        DisbandMatrixFromActionMenü_G := true;
+                        DisbandMatrixFromActionMenue_G := true;
                         //...BEDAV SF 18.03.16
                         //STATT:
                         /*
@@ -1152,7 +1152,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
     trigger OnClosePage()
     begin
         //BEDAV SF 18.03.16...
-        if not DisbandMatrixFromActionMenü_G then
+        if not DisbandMatrixFromActionMenue_G then
             DisbandMatrix(true);
         //...BEDAV SF 18.03.16
     end;
@@ -1284,7 +1284,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         if PurchLinesExist() then
             DisplaySizes();
 
-        DisbandMatrixFromActionMenü_G := false;//BEDAV SF 18.03.16
+        DisbandMatrixFromActionMenue_G := false;//BEDAV SF 18.03.16
     end;
 
     var
@@ -1336,6 +1336,46 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field19Emphasize_G: Boolean;
         [InDataSet]
         Field20Emphasize_G: Boolean;
+        [InDataSet]
+        Field21Emphasize_G: Boolean;
+        [InDataSet]
+        Field22Emphasize_G: Boolean;
+        [InDataSet]
+        Field23Emphasize_G: Boolean;
+        [InDataSet]
+        Field24Emphasize_G: Boolean;
+        [InDataSet]
+        Field25Emphasize_G: Boolean;
+        [InDataSet]
+        Field26Emphasize_G: Boolean;
+        [InDataSet]
+        Field27Emphasize_G: Boolean;
+        [InDataSet]
+        Field28Emphasize_G: Boolean;
+        [InDataSet]
+        Field29Emphasize_G: Boolean;
+        [InDataSet]
+        Field30Emphasize_G: Boolean;
+        [InDataSet]
+        Field31Emphasize_G: Boolean;
+        [InDataSet]
+        Field32Emphasize_G: Boolean;
+        [InDataSet]
+        Field33Emphasize_G: Boolean;
+        [InDataSet]
+        Field34Emphasize_G: Boolean;
+        [InDataSet]
+        Field35Emphasize_G: Boolean;
+        [InDataSet]
+        Field36Emphasize_G: Boolean;
+        [InDataSet]
+        Field37Emphasize_G: Boolean;
+        [InDataSet]
+        Field38Emphasize_G: Boolean;
+        [InDataSet]
+        Field39Emphasize_G: Boolean;
+        [InDataSet]
+        Field40Emphasize_G: Boolean;
         LineTypeEmphasize_G: Boolean;
         [InDataSet]
         QuantityTotalEmphasize_G: Boolean;
@@ -1512,7 +1552,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         LotCountEditable_G: Boolean;
         SizeRunHide_G: Boolean;
         Description2StyleExpr_G: Boolean;
-        "DisbandMatrixFromActionMenü_G": Boolean;
+        DisbandMatrixFromActionMenue_G: Boolean;
 
     [Scope('OnPrem')]
     procedure SetupMatrixForm()
@@ -1547,6 +1587,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field8Emphasize_G := Emphasize_L;
         Field9Emphasize_G := Emphasize_L;
         Field10Emphasize_G := Emphasize_L;
+
         Field11Emphasize_G := Emphasize_L;
         Field12Emphasize_G := Emphasize_L;
         Field13Emphasize_G := Emphasize_L;
@@ -1557,6 +1598,28 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field18Emphasize_G := Emphasize_L;
         Field19Emphasize_G := Emphasize_L;
         Field20Emphasize_G := Emphasize_L;
+
+        Field21Emphasize_G := Emphasize_L;
+        Field22Emphasize_G := Emphasize_L;
+        Field23Emphasize_G := Emphasize_L;
+        Field24Emphasize_G := Emphasize_L;
+        Field25Emphasize_G := Emphasize_L;
+        Field26Emphasize_G := Emphasize_L;
+        Field27Emphasize_G := Emphasize_L;
+        Field28Emphasize_G := Emphasize_L;
+        Field29Emphasize_G := Emphasize_L;
+        Field30Emphasize_G := Emphasize_L;
+
+        Field31Emphasize_G := Emphasize_L;
+        Field32Emphasize_G := Emphasize_L;
+        Field33Emphasize_G := Emphasize_L;
+        Field34Emphasize_G := Emphasize_L;
+        Field35Emphasize_G := Emphasize_L;
+        Field36Emphasize_G := Emphasize_L;
+        Field37Emphasize_G := Emphasize_L;
+        Field38Emphasize_G := Emphasize_L;
+        Field39Emphasize_G := Emphasize_L;
+        Field40Emphasize_G := Emphasize_L;
 
         QuantityTotalEmphasize_G := Emphasize_L;
         AmountTotalEmphasize_G := Emphasize_L;
@@ -1608,6 +1671,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field8Visible_G := IntegerBuffer_L > 7;
         Field9Visible_G := IntegerBuffer_L > 8;
         Field10Visible_G := IntegerBuffer_L > 9;
+
         Field11Visible_G := IntegerBuffer_L > 10;
         Field12Visible_G := IntegerBuffer_L > 11;
         Field13Visible_G := IntegerBuffer_L > 12;
@@ -1618,6 +1682,28 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field18Visible_G := IntegerBuffer_L > 17;
         Field19Visible_G := IntegerBuffer_L > 18;
         Field20Visible_G := IntegerBuffer_L > 19;
+
+        Field21Visible_G := IntegerBuffer_L > 20;
+        Field22Visible_G := IntegerBuffer_L > 21;
+        Field23Visible_G := IntegerBuffer_L > 22;
+        Field24Visible_G := IntegerBuffer_L > 23;
+        Field25Visible_G := IntegerBuffer_L > 24;
+        Field26Visible_G := IntegerBuffer_L > 25;
+        Field27Visible_G := IntegerBuffer_L > 26;
+        Field28Visible_G := IntegerBuffer_L > 27;
+        Field29Visible_G := IntegerBuffer_L > 28;
+        Field30Visible_G := IntegerBuffer_L > 29;
+
+        Field31Visible_G := IntegerBuffer_L > 30;
+        Field32Visible_G := IntegerBuffer_L > 31;
+        Field33Visible_G := IntegerBuffer_L > 32;
+        Field34Visible_G := IntegerBuffer_L > 33;
+        Field35Visible_G := IntegerBuffer_L > 34;
+        Field36Visible_G := IntegerBuffer_L > 35;
+        Field37Visible_G := IntegerBuffer_L > 36;
+        Field38Visible_G := IntegerBuffer_L > 37;
+        Field39Visible_G := IntegerBuffer_L > 38;
+        Field40Visible_G := IntegerBuffer_L > 39;
     end;
 
     local procedure SetFieldsEditable()
