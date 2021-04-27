@@ -4794,6 +4794,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         RequestText_L: BigText;
         RequestText2_L: BigText;
         RequestText3_L: BigText;
+        Response: BigText;
         File_L: File;
         InStream_L: InStream;
         HttpMethod_L: Option GET,POST;
@@ -4819,14 +4820,20 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
 
         URL_L := 'http://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/';
-        if not SalMgt_LC.SendHttpRequestDotNet_Labelary(URL_L,
-                                                        RequestText_L,
-                                                        NewFilePath_P,
-                                                        HttpMethod_L::POST,
-                                                        TempHeaderValue_LTT,
-                                                        'application/x-www-form-urlencoded', // Content Type
-                                                        false,                               // Show Error
-                                                        false) then                          // Convert CodePage
+        TempHeaderValue_LTT.AddNewEntry('accept', 'application/pdf');
+        if not SalMgt_LC.SendHttpRequest(URL_L,
+                                        RequestText_L,
+                                        Response,
+                                        '',
+                                        '',
+                                        false,
+                                        HttpMethod_L::POST,
+                                        TempHeaderValue_LTT,
+                                        'application/x-www-form-urlencoded',
+                                        false,
+                                        false,
+                                        '',
+                                        Enum::"BET FN Shipping Agent"::Labelary) then
             Error(RequestWasNotPossibleErr, SalMgt_LC.GetLastHttpStatus(), GetLastErrorText());
 
         exit(true);
