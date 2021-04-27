@@ -86,4 +86,12 @@ enum 5079207 "BET FN Shipping Agent"
     {
         Caption = 'FedEx';
     }
+
+    /// <summary>
+    /// Labelary
+    /// </summary>
+    value(10; Labelary)
+    {
+        Caption = 'Labelary';
+    }
 }

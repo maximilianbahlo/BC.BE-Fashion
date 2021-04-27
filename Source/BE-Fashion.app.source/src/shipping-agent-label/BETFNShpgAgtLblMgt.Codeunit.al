@@ -2655,7 +2655,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         HttpResponseMessage_L: HttpResponseMessage;
         InStream: InStream;
         OutStream: OutStream;
-        JsonResponse: JsonObject;
         ResponseText, AuthString : Text;
         Format1Lbl: Label '%1:%2', Locked = true;
         Format2Lbl: Label 'Basic %1', Locked = true;
@@ -2723,188 +2722,106 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
-    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
-    procedure SendHttpRestRequest_DHL_Versenden(URL_P: Text; MsgType_P: Text; RequestParameter_P: Text; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean; WebRequestHost_P: Text): Boolean
+    /// <summary>
+    /// Sends a HTTP REST web request.
+    /// </summary>
+    /// <param name="Url">The URL of the web service.</param>
+    /// <param name="MessageType">The REST message type.</param>
+    /// <param name="RequestParameter">The web request parameter.</param>
+    /// <param name="Response">The web response returned.</param>
+    /// <param name="Username">The user name to authenticate.</param>
+    /// <param name="Password">The credential of the user name.</param>
+    /// <param name="BasicAuth">Whether to use basic authentication.</param>
+    /// <param name="HttpMethod">The HTTP method.</param>
+    /// <param name="TempRequestHeaderValue"></param>
+    /// <param name="ContentType">The content type of the web request.</param>
+    /// <param name="ShowError">Whether to display errors.</param>
+    /// <param name="ConvertCodePage">Whether to convert codepage.</param>
+    /// <param name="WebRequestHost">The web request host.</param>
+    /// <param name="ShippingAgent">The shipping agent to use.</param>
+    /// <returns>TRUE if successful, FALSE on error.</returns>/// 
+    procedure SendHttpRestRequest(Url: Text; MessageType: Text; RequestParameter: Text; var Response: BigText; Username: Text[50]; Password: Text[30]; BasicAuth: Boolean; HttpMethod: Option GET,POST; var TempRequestHeaderValue: Record "Name/Value Buffer" temporary; ContentType: Text; ShowError: Boolean; ConvertCodePage: Boolean; WebRequestHost: Text; ShippingAgent: Enum "BET FN Shipping Agent"): Boolean
     var
-        TempBlob_LC: Codeunit "Temp Blob";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        DotNet_Uri_LC: Codeunit "BET FN DotNet Uri FN";
-        OutStream_L: OutStream;
-        InStream_L: InStream;
-        ResponseText_L: Text;
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        HttpClient: HttpClient;
+        HttpContent: HttpContent;
+        HttpRequestHeaders, HttpContentHeaders : HttpHeaders;
+        HttpRequestMessage_L: HttpRequestMessage;
+        HttpResponseMessage_L: HttpResponseMessage;
+        InStream: InStream;
+        OutStream: OutStream;
+        ResponseText, AuthString : Text;
+        Request: BigText;
+        Format1Lbl: Label '%1:%2', Locked = true;
+        Format2Lbl: Label 'Basic %1', Locked = true;
+        ErrorMsg: Label 'The web service returned an error message:\\Status code: %1\Description: %2', Comment = '%1: value of status code, %2: description';
     begin
-        Clear(Response_P);
+        Clear(Response);
         LastHttpStatus_G := 0;
-        if URL_P = '' then
+
+        if Url = '' then
             exit;
 
-        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+        if not (HttpMethod in [HttpMethod::GET, HttpMethod::POST]) then
             exit;
 
-        if MsgType_P <> '' then
-            URL_P += '/' + MsgType_P;
+        if MessageType <> '' then
+            Url += '/' + MessageType;
 
-        URL_P := URL_P + RequestParameter_P;
+        Url := Url + RequestParameter;
 
-        DotNet_Uri_LC.EscapeUriString(URL_P);
-        HttpWebRequestMgt_LC.Initialize(URL_P);
-        HttpWebRequestMgt_LC.AddSecurityProtocolTls12();
+        TempBlob.CreateOutStream(OutStream);
+        OutStream.WriteText(RequestParameter);
+        TempBlob.CreateInStream(InStream);
+        HttpContent.WriteFrom(InStream);
+        HttpContent.GetHeaders(HttpContentHeaders);
+        HttpContentHeaders.Clear();
 
-        Message('%1: %2', User_P, Pwd_P);
+        HttpRequestMessage_L.SetRequestUri(Url);
 
-        // beterna KWE 12.07.19 - existiert nicht für HttpWebRequestMgt.
-        // IF WebRequestHost_P <> '' THEN
-        //  WebRequest.Host := WebRequestHost_P;
+        if BasicAuth then begin
+            if (Username <> '') and (Password <> '') then begin
+                AuthString := StrSubstNo(Format2Lbl, Base64Convert.ToBase64(StrSubstNo(Format1Lbl, Username, Password)));
+                HttpClient.DefaultRequestHeaders().Add('Authorization', AuthString);
+            end;
+        end;
 
-        if RqstHdrValue_PTT.FindSet() then
+        if WebRequestHost <> '' then begin
+            HttpClient.DefaultRequestHeaders.Add('Host', WebRequestHost);
+        end;
+
+        if ContentType <> '' then
+            HttpContentHeaders.Add('Content-Type', ContentType);
+
+        if TempRequestHeaderValue.FindSet() then
             repeat
-                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
-            until RqstHdrValue_PTT.Next() = 0;
+                HttpClient.DefaultRequestHeaders().Add(TempRequestHeaderValue.Name, TempRequestHeaderValue.Value);
+            until TempRequestHeaderValue.Next() = 0;
 
-        case HttpMethod_P of
-            HttpMethod_P::GET:
-                HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpMethod_P::POST:
-                begin
-                    HttpWebRequestMgt_LC.SetMethod('POST');
-                    HttpWebRequestMgt_LC.SetContentLength(StrLen(RequestParameter_P));
-                end;
+        case HttpMethod of
+            HttpMethod::GET:
+                HttpRequestMessage_L.Method('GET');
+            HttpMethod::POST:
+                HttpRequestMessage_L.Method('POST');
         end;
 
-        if User_P <> '' then
-            HttpWebRequestMgt_LC.AddBasicAuthentication(User_P, Pwd_P);
+        HttpRequestMessage_L.Content(HttpContent);
+        HttpClient.Send(HttpRequestMessage_L, HttpResponseMessage_L);
 
-        /*
-        IF StrLen(RequestParameter_P) <> 0 then begin
-        IF ContentType_P <> '' THEN
-          WebRequest.ContentType(ContentType_P);
-        WebRequest.ContentLength := StrLen(RequestParameter_P);
-        RequestStream := WebRequest.GetRequestStream;
-        RequestStream.Write(Encoding.UTF8.GetBytes(RequestParameter_P),0,StrLen(RequestParameter_P));
-        RequestStream.Close();
-        end;
-        */
-
-        if StrLen(RequestParameter_P) <> 0 then begin
-            if ContentType_P <> '' then
-                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
-
-            HttpWebRequestMgt_LC.SetContentLength(StrLen(RequestParameter_P));
-            TempBlob_LC.CreateOutStream(OutStream_L);
-            OutStream_L.WriteText(RequestParameter_P);
-            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        TempBlob.CreateInStream(InStream);
+        HttpContent := HttpResponseMessage_L.Content();
+        HttpContent.ReadAs(InStream);
+        while not InStream.EOS() do begin
+            InStream.ReadText(ResponseText);
+            Response.AddText(ResponseText);
         end;
 
-        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
-        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
-        while not InStream_L.EOS() do begin
-            InStream_L.ReadText(ResponseText_L);
-            Response_P.AddText(ResponseText_L);
-        end;
+        Request.AddText(RequestParameter);
+        InsertEntry(ShippingAgent, Request, HttpResponseMessage_L);
 
-        // WebResponse := WebRequest.GetResponse;
-        // HttpStatusCode := WebResponse.StatusCode;
-        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
-        // WebResponse.Close();
-        // IF ShowError_P THEN
-        //  Error(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        // exit(false);
-        // end;
-        //
-        // //IF WebResponse.ContentLength > 0 then begin
-        // ResponseStream := WebResponse.GetResponseStream;
-        //
-        // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
-        // IF (StrPos(LowerCase(WebResponse.ContentEncoding),'gzip') > 0) THEN
-        //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
-        // ELSE IF (StrPos(LowerCase(WebResponse.ContentEncoding),'deflate') > 0) THEN
-        //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
-        //
-        // IF ConvertCodePage_P THEN
-        //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
-        // ELSE
-        //  StreamReader := StreamReader.StreamReader(ResponseStream);
-        // Response_P.AddText(StreamReader.ReadToEnd);
-        //
-        // StreamReader.Close();
-        // ResponseStream.Close();
-        // StreamReader.Dispose();
-        // ResponseStream.Dispose();
-        // //end;
-        //
-        // WebResponse.Close();
-        exit(true);
-
-    end;
-    [Scope('OnPrem')]
-    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
-    procedure SendHttpRequestDotNet_Labelary(URL_P: Text; RequestBody_P: BigText; NewFilePath_P: Text; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
-    var
-        TempBlob_LC: Codeunit "Temp Blob";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        DotNet_Uri_LC: Codeunit "BET FN DotNet Uri FN";
-        FileMgt_LC: Codeunit "File Management";
-        File_L: File;
-        OutStream_L: OutStream;
-        InStream_L: InStream;
-        TempFileName_L: Text;
-    begin
-        LastHttpStatus_G := 0;
-        if URL_P = '' then
-            exit;
-
-        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
-            exit;
-
-        DotNet_Uri_LC.EscapeUriString(URL_P);
-        HttpWebRequestMgt_LC.Initialize(URL_P);
-
-        if RqstHdrValue_PTT.FindSet() then
-            repeat
-                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
-            until RqstHdrValue_PTT.Next() = 0;
-
-        case HttpMethod_P of
-            HttpMethod_P::GET:
-                HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpMethod_P::POST:
-                begin
-                    HttpWebRequestMgt_LC.SetMethod('POST');
-                    HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
-                end;
-        end;
-
-        HttpWebRequestMgt_LC.AddHeader('accept', 'application/pdf');
-
-        if RequestBody_P.Length() <> 0 then begin
-            if ContentType_P <> '' then
-                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
-
-            HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
-            TempBlob_LC.CreateOutStream(OutStream_L);
-            RequestBody_P.Write(OutStream_L);
-            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
-        end;
-
-        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
-        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
-
-        TempFileName_L := GetFileName(TemporaryPath(), 'NAV_ZPLCONV', 'TMP', true);
-        File_L.Create(TempFileName_L);
-        File_L.TextMode(false);
-        File_L.CreateOutStream(OutStream_L);
-        CopyStream(OutStream_L, InStream_L);
-        File_L.Close();
-
-        if GuiAllowed() then begin
-            FileMgt_LC.DownloadHandler(TempFileName_L, '', '', '', NewFilePath_P);
-            Erase(TempFileName_L);
-        end else
-            Rename(TempFileName_L, NewFilePath_P);
+        if not HttpResponseMessage_L.IsSuccessStatusCode() then
+            Error(ErrorMsg, HttpResponseMessage_L.HttpStatusCode(), HttpResponseMessage_L.ReasonPhrase());
 
         exit(true);
     end;
@@ -4794,6 +4711,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         RequestText_L: BigText;
         RequestText2_L: BigText;
         RequestText3_L: BigText;
+        Response: BigText;
         File_L: File;
         InStream_L: InStream;
         HttpMethod_L: Option GET,POST;
@@ -4819,14 +4737,20 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
 
         URL_L := 'http://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/';
-        if not SalMgt_LC.SendHttpRequestDotNet_Labelary(URL_L,
-                                                        RequestText_L,
-                                                        NewFilePath_P,
-                                                        HttpMethod_L::POST,
-                                                        TempHeaderValue_LTT,
-                                                        'application/x-www-form-urlencoded', // Content Type
-                                                        false,                               // Show Error
-                                                        false) then                          // Convert CodePage
+        TempHeaderValue_LTT.AddNewEntry('accept', 'application/pdf');
+        if not SalMgt_LC.SendHttpRequest(URL_L,
+                                        RequestText_L,
+                                        Response,
+                                        '',
+                                        '',
+                                        false,
+                                        HttpMethod_L::POST,
+                                        TempHeaderValue_LTT,
+                                        'application/x-www-form-urlencoded',
+                                        false,
+                                        false,
+                                        '',
+                                        Enum::"BET FN Shipping Agent"::Labelary) then
             Error(RequestWasNotPossibleErr, SalMgt_LC.GetLastHttpStatus(), GetLastErrorText());
 
         exit(true);
