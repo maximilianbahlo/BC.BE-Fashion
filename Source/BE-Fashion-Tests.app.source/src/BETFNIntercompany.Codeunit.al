@@ -1102,16 +1102,16 @@ codeunit 92009 "BET FN Intercompany"
         ICPartner2.Modify();
     end;
 
-    local procedure FindICOutboxTransaction(var ICOutboxTransaction: Record "IC Outbox Transaction"; ICPartnerCode: Code[20]; DocumentType: Enum "IC Transaction Document Type"; DocumentNo: Code[20]): Boolean
-    begin
-        // beterna SKe 18.06.2019
-        // Intercompany Outbox
-        // DocumentType:  ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt
-        ICOutboxTransaction.SetRange("IC Partner Code", ICPartnerCode);
-        ICOutboxTransaction.SetRange("Document Type", DocumentType);
-        ICOutboxTransaction.SetRange("Document No.", DocumentNo);
-        EXIT(ICOutboxTransaction.FindFirst());
-    end;
+    // local procedure FindICOutboxTransaction(var ICOutboxTransaction: Record "IC Outbox Transaction"; ICPartnerCode: Code[20]; DocumentType: Enum "IC Transaction Document Type"; DocumentNo: Code[20]): Boolean
+    // begin
+    //     // beterna SKe 18.06.2019
+    //     // Intercompany Outbox
+    //     // DocumentType:  ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt
+    //     ICOutboxTransaction.SetRange("IC Partner Code", ICPartnerCode);
+    //     ICOutboxTransaction.SetRange("Document Type", DocumentType);
+    //     ICOutboxTransaction.SetRange("Document No.", DocumentNo);
+    //     EXIT(ICOutboxTransaction.FindFirst());
+    // end;
 
     local procedure FindICInboxTransaction(var ICInboxTransaction: Record "IC Inbox Transaction"; ICPartnerCode: Code[20]; DocumentType: Enum "IC Transaction Document Type"; DocumentNo: Code[20]): Boolean
     begin
