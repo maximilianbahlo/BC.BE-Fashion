@@ -21,6 +21,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
         // Umlagerung innerhalb eines Lagerorts
         if (not PostItemJnlLine_L) and not (IsNotInternalWhseMovementBETFN(Rec)) then begin
+            ERROR('Internal whse posting via item jnl line is depreciated.');
             PostOnlyInternalWarehouse_FN(Rec, 0);
             PostOnlyInternalWarehouse_FN(Rec, 1);
         end;
@@ -379,6 +380,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
         WhseJournalLine_LT."Reason Code" := ItemJnlLine_PT."Reason Code";
 
+        FillWhseJnlLineBuffer(WhseJournalLine_LT, TempWhseJournalLine_GTT);
     end;
 
     local procedure FillWhseJnlLineBuffer(WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var WhseJournalLine_PTT: Record "Warehouse Journal Line" temporary)

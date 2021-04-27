@@ -5,12 +5,13 @@ codeunit 92017 "BET FN Warehouse"
     TestPermissions = NonRestrictive;
 
     var
+        Assert: Codeunit Assert;
         LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
         LibraryInventory: Codeunit "Library - Inventory";
-        LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryUtility: Codeunit "Library - Utility";
+        LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
         isInitialized: Boolean;
 
     trigger OnRun()
@@ -196,6 +197,74 @@ codeunit 92017 "BET FN Warehouse"
         BinContent.TestField("BET FN Item No 2", Item."No. 2");
     end;
 
+    [Test]
+    procedure UseItemJnlPostLineFN()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        Bin: Record Bin;
+        ItemJournalLine: Record "Item Journal Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        WarehouseEntry: Record "Warehouse Entry";
+        ILECountBeforePosting: Integer;
+        WhseEntryCountBeforePosting: Integer;
+    begin
+        // beterna SKe 27.04.2021
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Use codeunit 5079440 "Item Jnl.-Post Line FN" to post a item jnl line with whse posting.
+
+        Initialize();
+
+        // [GIVEN] Create location with bin
+        // LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        // LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
+        LibraryWarehouse.CreateFullWMSLocation(Location, 1);
+        Bin.Reset();
+        Bin.SetRange("Zone Code", 'PICK');
+        Bin.SetRange("Location Code", Location.Code);
+        Bin.FindFirst();
+
+        // [WHEN] Post pos. adjustment
+        WhseEntryCountBeforePosting := WarehouseEntry.Count;
+        ILECountBeforePosting := ItemLedgerEntry.Count;
+
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        CreateAndPostItemJournalLine2(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
+
+        // [THEN] ILE must exist
+        ItemLedgerEntry.Reset();
+        ItemLedgerEntry.SetRange("Location Code", Location.Code);
+        ItemLedgerEntry.SetRange("Item No.", Item."No.");
+        ItemLedgerEntry.SetRange("Variant Code", ItemVariant.Code);
+        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::"Positive Adjmt.");
+        ItemLedgerEntry.FindLast();
+
+        // [THEN] Whse Entry must exist
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetRange("Location Code", Location.Code);
+        WarehouseEntry.SetRange("Bin Code", Bin.Code);
+        WarehouseEntry.SetRange("Item No.", Item."No.");
+        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
+        WarehouseEntry.Setrange(Quantity, 1);
+        WarehouseEntry.SetRange("BET FN Item Ledger Entry No", ItemLedgerEntry."Entry No."); // wird mit durchgebucht
+        Assert.RecordIsNotEmpty(WarehouseEntry);
+
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetRange("Location Code", Location.Code);
+        WarehouseEntry.SetRange("Bin Code", Location."Adjustment Bin Code");
+        WarehouseEntry.SetRange("Item No.", Item."No.");
+        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
+        WarehouseEntry.Setrange(Quantity, -1);
+        Assert.RecordIsNotEmpty(WarehouseEntry);
+
+        ItemLedgerEntry.Reset();
+        Assert.AreEqual(ILECountBeforePosting + 1, ItemLedgerEntry.Count, 'Abweichung in Posten');
+
+        WarehouseEntry.Reset();
+        Assert.AreEqual(WhseEntryCountBeforePosting + 2, WarehouseEntry.Count, 'Abweichung in Posten'); // 1 adjustment bin, 1 pos. adjustment
+    end;
+
     #region helpers
 
     local procedure CreateAndPostItemJournalLine(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
@@ -208,6 +277,20 @@ codeunit 92017 "BET FN Warehouse"
         ItemJournalLine.Validate("Bin Code", Bin);
         ItemJournalLine.Modify();
         CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+    end;
+
+    local procedure CreateAndPostItemJournalLine2(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
+    var
+        ItemJournalLine: Record "Item Journal Line";
+    begin
+        // beterna SKe 30.07.2019
+        // Post Item Jnl Line with FN Posting codeunit.
+        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, ItemNo, LocationCode, Bin, Quantity);
+        ItemJournalLine.Validate("Entry Type", EntryType);
+        ItemJournalLine.Validate("Variant Code", VariantCode);
+        ItemJournalLine.Validate("Bin Code", Bin);
+        ItemJournalLine.Modify();
+        CODEUNIT.Run(CODEUNIT::"BET FN Item Journal Post Ln FN", ItemJournalLine);
     end;
 
     #endregion helpers
