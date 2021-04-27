@@ -2655,7 +2655,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         HttpResponseMessage_L: HttpResponseMessage;
         InStream: InStream;
         OutStream: OutStream;
-        JsonResponse: JsonObject;
         ResponseText, AuthString : Text;
         Format1Lbl: Label '%1:%2', Locked = true;
         Format2Lbl: Label 'Basic %1', Locked = true;
@@ -2716,6 +2715,110 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
 
         InsertEntry(ShippingAgent, RequestBody, HttpResponseMessage_L);
+
+        if not HttpResponseMessage_L.IsSuccessStatusCode() then
+            Error(ErrorMsg, HttpResponseMessage_L.HttpStatusCode(), HttpResponseMessage_L.ReasonPhrase());
+
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Sends a HTTP REST web request.
+    /// </summary>
+    /// <param name="Url">The URL of the web service.</param>
+    /// <param name="MessageType">The REST message type.</param>
+    /// <param name="RequestParameter">The web request parameter.</param>
+    /// <param name="Response">The web response returned.</param>
+    /// <param name="Username">The user name to authenticate.</param>
+    /// <param name="Password">The credential of the user name.</param>
+    /// <param name="BasicAuth">Whether to use basic authentication.</param>
+    /// <param name="HttpMethod">The HTTP method.</param>
+    /// <param name="TempRequestHeaderValue"></param>
+    /// <param name="ContentType">The content type of the web request.</param>
+    /// <param name="ShowError">Whether to display errors.</param>
+    /// <param name="ConvertCodePage">Whether to convert codepage.</param>
+    /// <param name="WebRequestHost">The web request host.</param>
+    /// <param name="ShippingAgent">The shipping agent to use.</param>
+    /// <returns>TRUE if successful, FALSE on error.</returns>/// 
+    procedure SendHttpRestRequest(Url: Text; MessageType: Text; RequestParameter: Text; var Response: BigText; Username: Text[50]; Password: Text[30]; BasicAuth: Boolean; HttpMethod: Option GET,POST; var TempRequestHeaderValue: Record "Name/Value Buffer" temporary; ContentType: Text; ShowError: Boolean; ConvertCodePage: Boolean; WebRequestHost: Text; ShippingAgent: Enum "BET FN Shipping Agent"): Boolean
+    var
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        HttpClient: HttpClient;
+        HttpContent: HttpContent;
+        HttpRequestHeaders, HttpContentHeaders : HttpHeaders;
+        HttpRequestMessage_L: HttpRequestMessage;
+        HttpResponseMessage_L: HttpResponseMessage;
+        InStream: InStream;
+        OutStream: OutStream;
+        ResponseText, AuthString : Text;
+        Request: BigText;
+        Format1Lbl: Label '%1:%2', Locked = true;
+        Format2Lbl: Label 'Basic %1', Locked = true;
+        ErrorMsg: Label 'The web service returned an error message:\\Status code: %1\Description: %2', Comment = '%1: value of status code, %2: description';
+    begin
+        Clear(Response);
+        LastHttpStatus_G := 0;
+
+        if Url = '' then
+            exit;
+
+        if not (HttpMethod in [HttpMethod::GET, HttpMethod::POST]) then
+            exit;
+
+        if MessageType <> '' then
+            Url += '/' + MessageType;
+
+        Url := Url + RequestParameter;
+
+        TempBlob.CreateOutStream(OutStream);
+        OutStream.WriteText(RequestParameter);
+        TempBlob.CreateInStream(InStream);
+        HttpContent.WriteFrom(InStream);
+        HttpContent.GetHeaders(HttpContentHeaders);
+        HttpContentHeaders.Clear();
+
+        HttpRequestMessage_L.SetRequestUri(Url);
+
+        if BasicAuth then begin
+            if (Username <> '') and (Password <> '') then begin
+                AuthString := StrSubstNo(Format2Lbl, Base64Convert.ToBase64(StrSubstNo(Format1Lbl, Username, Password)));
+                HttpClient.DefaultRequestHeaders().Add('Authorization', AuthString);
+            end;
+        end;
+
+        if WebRequestHost <> '' then begin
+            HttpClient.DefaultRequestHeaders.Add('Host', WebRequestHost);
+        end;
+
+        if ContentType <> '' then
+            HttpContentHeaders.Add('Content-Type', ContentType);
+
+        if TempRequestHeaderValue.FindSet() then
+            repeat
+                HttpClient.DefaultRequestHeaders().Add(TempRequestHeaderValue.Name, TempRequestHeaderValue.Value);
+            until TempRequestHeaderValue.Next() = 0;
+
+        case HttpMethod of
+            HttpMethod::GET:
+                HttpRequestMessage_L.Method('GET');
+            HttpMethod::POST:
+                HttpRequestMessage_L.Method('POST');
+        end;
+
+        HttpRequestMessage_L.Content(HttpContent);
+        HttpClient.Send(HttpRequestMessage_L, HttpResponseMessage_L);
+
+        TempBlob.CreateInStream(InStream);
+        HttpContent := HttpResponseMessage_L.Content();
+        HttpContent.ReadAs(InStream);
+        while not InStream.EOS() do begin
+            InStream.ReadText(ResponseText);
+            Response.AddText(ResponseText);
+        end;
+
+        Request.AddText(RequestParameter);
+        InsertEntry(ShippingAgent, Request, HttpResponseMessage_L);
 
         if not HttpResponseMessage_L.IsSuccessStatusCode() then
             Error(ErrorMsg, HttpResponseMessage_L.HttpStatusCode(), HttpResponseMessage_L.ReasonPhrase());

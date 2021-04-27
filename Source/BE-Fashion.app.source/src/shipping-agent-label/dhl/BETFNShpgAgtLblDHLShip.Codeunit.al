@@ -112,8 +112,7 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
                     ContentType_L := ''; //'text/xml;charset=UTF-8'; //'application/octet-stream';
 
                 //SalMgt_LC.SetRequestHeaderValue(HeaderValue_LTT,'Accept-Encoding','gzip,deflate');
-                if SalMgt_LC.SendHttpRestRequest_DHL_Versenden(
-                // if SalMgt_LC.SendHttpRequest(
+                if SalMgt_LC.SendHttpRestRequest(
                       URL_L,
                       MsgType_P,
                       Parameter_L,
@@ -126,7 +125,8 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
                       ContentType_L,                // Content Type
                       false,                        // Show Error
                       false,                        // Convert CodePage
-                      WebRequestHost_L) then begin
+                      WebRequestHost_L,
+                      Enum::"BET FN Shipping Agent"::"DHL Shipping") then begin
                     if ResponseText_L.Length() = 0 then
                         Error(NoResponseErr, MsgType_P);
                     ResponseFileName_L := SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P, ResponseText_L, MsgType_P);
