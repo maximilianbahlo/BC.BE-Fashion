@@ -974,7 +974,7 @@ codeunit 92029 "BET FN BE-Commerce"
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
-        BETFNCreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNInitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -988,7 +988,7 @@ codeunit 92029 "BET FN BE-Commerce"
             EXIT;
 
         // Create FN Demo Data
-        BETFNCreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
         BETFNInitializeBeFashion.EnableDefaultFNChecks();

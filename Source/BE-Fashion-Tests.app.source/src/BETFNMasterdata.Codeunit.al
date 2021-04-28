@@ -17,14 +17,14 @@ codeunit 92002 "BET FN Masterdata"
     [Test]
     procedure TestCreateFNItemAndVariant()
     var
-        ColoursAssigned: Record "BET FN Colours Assigned";
-        EAN: Record "BET FN EAN";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNEAN: Record "BET FN EAN";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         SalesPrice: Record "Sales Price";
-        SizeRunsAssigned: Record "BET FN Size Runs Assigned";
-        SizesAssigned: Record "BET FN Sizes Assigned";
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Item]
@@ -34,7 +34,7 @@ codeunit 92002 "BET FN Masterdata"
         Initialize();
 
         // [WHEN] Create FN item with item variant.
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [THEN] Item must be created wit Division, "Main Waregroup", "Item Category Code", ..
         Item.TESTFIELD("BET FN Division");
@@ -52,21 +52,21 @@ codeunit 92002 "BET FN Masterdata"
         ItemVariant.TESTFIELD("Description 2", Item."Description 2");
 
         // [THEN] Colours assigned must be created.
-        ColoursAssigned.Reset();
-        ColoursAssigned.SetRange("Item No.", Item."No.");
-        ColoursAssigned.SetRange("Colour Code", ItemVariant."BET FN Colour");
-        Assert.RecordIsNotEmpty(ColoursAssigned);
+        BETFNColoursAssigned.Reset();
+        BETFNColoursAssigned.SetRange("Item No.", Item."No.");
+        BETFNColoursAssigned.SetRange("Colour Code", ItemVariant."BET FN Colour");
+        Assert.RecordIsNotEmpty(BETFNColoursAssigned);
 
         // [THEN] Size runs assigned must be created.
-        SizeRunsAssigned.Reset();
-        SizeRunsAssigned.SetRange("Item No.", Item."No.");
-        SizeRunsAssigned.SetRange("Size Run", ItemVariant."BET FN Size Run");
-        Assert.RecordIsNotEmpty(SizeRunsAssigned);
+        BETFNSizeRunsAssigned.Reset();
+        BETFNSizeRunsAssigned.SetRange("Item No.", Item."No.");
+        BETFNSizeRunsAssigned.SetRange("Size Run", ItemVariant."BET FN Size Run");
+        Assert.RecordIsNotEmpty(BETFNSizeRunsAssigned);
 
-        SizesAssigned.Reset();
-        SizesAssigned.SetRange("Size Run", ItemVariant."BET FN Size Run");
-        SizesAssigned.SetRange(Size, ItemVariant."BET FN Size");
-        Assert.RecordIsNotEmpty(SizesAssigned);
+        BETFNSizesAssigned.Reset();
+        BETFNSizesAssigned.SetRange("Size Run", ItemVariant."BET FN Size Run");
+        BETFNSizesAssigned.SetRange(Size, ItemVariant."BET FN Size");
+        Assert.RecordIsNotEmpty(BETFNSizesAssigned);
 
         // [THEN] Sales Price must be created.
         SalesPrice.Reset();
@@ -74,9 +74,9 @@ codeunit 92002 "BET FN Masterdata"
         Assert.RecordIsNotEmpty(SalesPrice);
 
         // [THEN] EAN must be created.
-        EAN.Reset();
-        EAN.SetRange("Item No.", Item."No.");
-        Assert.RecordIsNotEmpty(EAN);
+        BETFNEAN.Reset();
+        BETFNEAN.SetRange("Item No.", Item."No.");
+        Assert.RecordIsNotEmpty(BETFNEAN);
     end;
 
     [Test]
@@ -118,14 +118,14 @@ codeunit 92002 "BET FN Masterdata"
     [Test]
     procedure TestCreateFNItemVariants()
     var
-        ColoursAssigned: Record "BET FN Colours Assigned";
-        EAN: Record "BET FN EAN";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNEAN: Record "BET FN EAN";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         SalesPrice: Record "Sales Price";
-        SizeRunsAssigned: Record "BET FN Size Runs Assigned";
-        SizesAssigned: Record "BET FN Sizes Assigned";
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
     begin
         // beterna CLI 25.02.2020
         // [FEATURE] [Item]
@@ -135,7 +135,7 @@ codeunit 92002 "BET FN Masterdata"
         Initialize();
 
         // [WHEN] Create a FN item with at least 11 item variants
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
 
         // [THEN] Item must be created wit Division, "Main Waregroup", "Item Category Code", ..
         Item.TESTFIELD("BET FN Division");
@@ -158,21 +158,21 @@ codeunit 92002 "BET FN Masterdata"
             ItemVariant.TestField("BET FN Sequence");
 
             // [THEN] Colours assigned must be created.
-            ColoursAssigned.Reset();
-            ColoursAssigned.SetRange("Item No.", Item."No.");
-            ColoursAssigned.SetRange("Colour Code", ItemVariant."BET FN Colour");
-            Assert.RecordIsNotEmpty(ColoursAssigned);
+            BETFNColoursAssigned.Reset();
+            BETFNColoursAssigned.SetRange("Item No.", Item."No.");
+            BETFNColoursAssigned.SetRange("Colour Code", ItemVariant."BET FN Colour");
+            Assert.RecordIsNotEmpty(BETFNColoursAssigned);
 
             // [THEN] Size runs assigned must be created.
-            SizeRunsAssigned.Reset();
-            SizeRunsAssigned.SetRange("Item No.", Item."No.");
-            SizeRunsAssigned.SetRange("Size Run", ItemVariant."BET FN Size Run");
-            Assert.RecordIsNotEmpty(SizeRunsAssigned);
+            BETFNSizeRunsAssigned.Reset();
+            BETFNSizeRunsAssigned.SetRange("Item No.", Item."No.");
+            BETFNSizeRunsAssigned.SetRange("Size Run", ItemVariant."BET FN Size Run");
+            Assert.RecordIsNotEmpty(BETFNSizeRunsAssigned);
 
-            SizesAssigned.Reset();
-            SizesAssigned.SetRange("Size Run", ItemVariant."BET FN Size Run");
-            SizesAssigned.SetRange(Size, ItemVariant."BET FN Size");
-            Assert.RecordIsNotEmpty(SizesAssigned);
+            BETFNSizesAssigned.Reset();
+            BETFNSizesAssigned.SetRange("Size Run", ItemVariant."BET FN Size Run");
+            BETFNSizesAssigned.SetRange(Size, ItemVariant."BET FN Size");
+            Assert.RecordIsNotEmpty(BETFNSizesAssigned);
         until ItemVariant.Next() = 0;
 
         // [THEN] Sales Price must be created.
@@ -181,15 +181,15 @@ codeunit 92002 "BET FN Masterdata"
         Assert.RecordIsNotEmpty(SalesPrice);
 
         // [THEN] EAN must be created.
-        EAN.Reset();
-        EAN.SetRange("Item No.", Item."No.");
-        Assert.RecordIsNotEmpty(EAN);
+        BETFNEAN.Reset();
+        BETFNEAN.SetRange("Item No.", Item."No.");
+        Assert.RecordIsNotEmpty(BETFNEAN);
     end;
 
     local procedure Initialize()
     var
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
     begin
         // beterna SKe 23.05.2019
         // Lazy Setup.
@@ -198,10 +198,10 @@ codeunit 92002 "BET FN Masterdata"
             EXIT;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // Activate FN default checks
-        InitializeBeFashion.EnableDefaultFNChecks();
+        BETFNInitializeBEFashion.EnableDefaultFNChecks();
 
         isInitialized_G := TRUE;
         Commit();

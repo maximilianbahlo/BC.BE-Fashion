@@ -6,7 +6,7 @@ codeunit 92022 "BET FN Price Management"
 
     var
         Assert: Codeunit Assert;
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
@@ -20,8 +20,8 @@ codeunit 92022 "BET FN Price Management"
     [Test]
     procedure CreatePriceManagementForOneItem()
     var
-        PriceManagement: Record "BET FN Price Mgt Header";
-        PriceManagementLine: Record "BET FN Price Mgt Line";
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         SalesPrice: Record "Sales Price";
@@ -34,28 +34,28 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
 
         // [GIVEN] Create new item and new price management document with retail cust. price group
-        LibraryInventoryFN.CreateItemFN(Item, ItemVariant);
-        CreatePriceManagementHeader(PriceManagement, 0D, '');
+        BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
 
         // [WHEN] Create new line
-        CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
-        PriceManagementLine.Validate("Perform Reduction", true);
-        PriceManagementLine.Modify(true);
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+        BETFNPriceMgtLine.Validate("Perform Reduction", true);
+        BETFNPriceMgtLine.Modify(true);
 
         // [THEN] Line must contain current sales price
-        FindFirstSalesPrice(SalesPrice, Item, ItemVariant, PriceManagement."Customer Price Group");
+        FindFirstSalesPrice(SalesPrice, Item, ItemVariant, BETFNPriceMgtHeader."Customer Price Group");
 
-        PriceManagementLine.Reset();
-        PriceManagementLine.SetRange("Document No.", PriceManagement."No.");
-        PriceManagementLine.FindLast();
-        PriceManagementLine.TestField("Curr. Gross Sales Price (LCY)", SalesPrice."Unit Price");
+        BETFNPriceMgtLine.Reset();
+        BETFNPriceMgtLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+        BETFNPriceMgtLine.FindLast();
+        BETFNPriceMgtLine.TestField("Curr. Gross Sales Price (LCY)", SalesPrice."Unit Price");
     end;
 
     [Test]
     procedure CreatePriceManagementForOneItemWithVariants()
     var
-        PriceManagement: Record "BET FN Price Mgt Header";
-        PriceManagementLine: Record "BET FN Price Mgt Line";
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         ItemVariant2: Record "Item Variant";
@@ -69,22 +69,22 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
-        CreatePriceManagementHeader(PriceManagement, 0D, '');
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
 
         // [WHEN] Create new line
-        CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
-        PriceManagementLine.Validate("Perform Reduction", true);
-        PriceManagementLine.Modify(true);
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+        BETFNPriceMgtLine.Validate("Perform Reduction", true);
+        BETFNPriceMgtLine.Modify(true);
 
         // [THEN] Line must contain current sales price
-        FindFirstSalesPrice(SalesPrice, Item, ItemVariant2, PriceManagement."Customer Price Group");
+        FindFirstSalesPrice(SalesPrice, Item, ItemVariant2, BETFNPriceMgtHeader."Customer Price Group");
 
-        PriceManagementLine.Reset();
-        PriceManagementLine.SetRange("Document No.", PriceManagement."No.");
-        PriceManagementLine.FindLast();
-        PriceManagementLine.TestField("Curr. Gross Sales Price (LCY)", SalesPrice."Unit Price");
-        PriceManagementLine.TestField("Variant Prices Exist", false);
+        BETFNPriceMgtLine.Reset();
+        BETFNPriceMgtLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+        BETFNPriceMgtLine.FindLast();
+        BETFNPriceMgtLine.TestField("Curr. Gross Sales Price (LCY)", SalesPrice."Unit Price");
+        BETFNPriceMgtLine.TestField("Variant Prices Exist", false);
     end;
 
     [Test]
@@ -105,7 +105,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
 
         // [GIVEN] Create new price mgt line
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(PriceManagement, 0D, '');
         CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
         PriceManagementLine.Validate("Perform Reduction", true);
@@ -157,7 +157,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0);
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(PriceManagement, 0D, '');
         AddItemVariantSalesPrices(Item, PriceManagement, 100);
         CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
@@ -209,7 +209,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0);
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(PriceManagement, 0D, '');
         AddItemVariantSalesPrices(Item, PriceManagement, 100);
         CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
@@ -254,7 +254,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0);
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(PriceManagement, 0D, '');
         AddItemVariantSalesPrices(Item, PriceManagement, 100);
         CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
@@ -300,7 +300,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
 
         // [GIVEN] Create new price management and reduce sales price by 10%
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(PriceManagement, 0D, '');
         AddItemVariantSalesPrices(Item, PriceManagement, 100);
         CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
@@ -362,7 +362,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
 
         // [GIVEN] Create new price management
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(PriceManagement, 0D, '');
         AddItemVariantSalesPrices(Item, PriceManagement, 100);
         AddStockForItem(Item, 100, PriceManagement."Customer Price Group");
@@ -417,22 +417,22 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
 
         // [GIVEN] Create price management with reduction date = workdate
-        LibraryInventoryFN.CreateItemFN(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
         CreatePriceManagementHeader(PriceManagement, WorkDate(), '');
 
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
         PriceManagementLine.Validate("Reduction Method", PriceManagementLine."Reduction Method"::"Reduction %");
         PriceManagementLine.Validate(Value, 10); // 10%
         PriceManagementLine.Modify(true);
 
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
         PriceManagementLine.Validate("Reduction Method", PriceManagementLine."Reduction Method"::"Reduction %");
         PriceManagementLine.Validate(Value, 10); // 10%
         PriceManagementLine.Modify(true);
 
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementLine(PriceManagement, PriceManagementLine, Item."No.");
         PriceManagementLine.Validate("Reduction Method", PriceManagementLine."Reduction Method"::"Reduction %");
         PriceManagementLine.Validate(Value, 10); // 10%
@@ -479,7 +479,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
 
         // [GIVEN] Create new price management
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(PriceManagement, 0D, '');
         AddItemVariantSalesPrices(Item, PriceManagement, 100);
         AddStockForItem(Item, 100, PriceManagement."Customer Price Group");
@@ -553,7 +553,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
 
         // [GIVEN] Create new price management
-        LibraryInventoryFN.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(PriceManagement, 0D, '');
 
         // Create variant prices

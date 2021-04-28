@@ -7,7 +7,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     TestPermissions = NonRestrictive;
 
     var
-        Assert: Codeunit Assert;
         LibraryPurchase: Codeunit "Library - Purchase";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
@@ -252,7 +251,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        SalesShpmtLine: Record "Sales Shipment Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
         SalesShipmentHeader: Record "Sales Shipment Header";
     begin
         // [FEATURE] [Sales] [invoiced-qty]
@@ -273,16 +272,16 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindSet();
         repeat
-            SalesShpmtLine.Reset();
-            SalesShpmtLine.SetRange("Order No.", SalesLine."Document No.");
-            SalesShpmtLine.SetRange("Order Line No.", SalesLine."Line No.");
-            SalesShpmtLine.FindFirst();
-            SalesShpmtLine.TestField("BET FN Complete in Invoice", true);
-            SalesShpmtLine.TestField("BET FN Quantity in Invoice", SalesShpmtLine."Quantity Invoiced");
+            SalesShipmentLine.Reset();
+            SalesShipmentLine.SetRange("Order No.", SalesLine."Document No.");
+            SalesShipmentLine.SetRange("Order Line No.", SalesLine."Line No.");
+            SalesShipmentLine.FindFirst();
+            SalesShipmentLine.TestField("BET FN Complete in Invoice", true);
+            SalesShipmentLine.TestField("BET FN Quantity in Invoice", SalesShipmentLine."Quantity Invoiced");
         until SalesLine.Next() = 0;
 
         // [THEN] Verify that sales shipment has "BET FN Shipped Not Invoiced" = false
-        SalesShipmentHeader.Get(SalesShpmtLine."Document No.");
+        SalesShipmentHeader.Get(SalesShipmentLine."Document No.");
         SalesShipmentHeader.TestField("BET FN Shipped Not Invoiced", false);
     end;
 
@@ -454,7 +453,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesHeader: Record "Sales Header";
         SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        SalesShpmtLine: Record "Sales Shipment Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         PostedSaleShipmentNo: Code[20];
     begin
@@ -474,10 +473,10 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesHeader2.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
         SalesGetShipment.SetSalesHeader(SalesHeader2);
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Document No.", PostedSaleShipmentNo);
-        IF NOT SalesShpmtLine.ISEMPTY THEN
-            SalesGetShipment.CreateInvLines(SalesShpmtLine);
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
+        IF NOT SalesShipmentLine.ISEMPTY THEN
+            SalesGetShipment.CreateInvLines(SalesShipmentLine);
 
         // [THEN] Sales shipment line is complete in invoice.
         SalesLine.Reset();
@@ -485,12 +484,12 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindSet();
         REPEAT
-            SalesShpmtLine.Reset();
-            SalesShpmtLine.SetRange("Order No.", SalesLine."Document No.");
-            SalesShpmtLine.SetRange("Order Line No.", SalesLine."Line No.");
-            SalesShpmtLine.FindFirst();
-            SalesShpmtLine.TESTFIELD("BET FN Complete In Invoice", TRUE);
-            SalesShpmtLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
+            SalesShipmentLine.Reset();
+            SalesShipmentLine.SetRange("Order No.", SalesLine."Document No.");
+            SalesShipmentLine.SetRange("Order Line No.", SalesLine."Line No.");
+            SalesShipmentLine.FindFirst();
+            SalesShipmentLine.TESTFIELD("BET FN Complete In Invoice", TRUE);
+            SalesShipmentLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
         UNTIL SalesLine.Next() = 0;
     end;
 
@@ -687,7 +686,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesHeader: Record "Sales Header";
         SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        SalesShpmtLine: Record "Sales Shipment Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         PostedSaleShipmentNo: Code[20];
     begin
@@ -707,32 +706,32 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesHeader2.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
         SalesGetShipment.SetSalesHeader(SalesHeader2);
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Document No.", PostedSaleShipmentNo);
-        SalesGetShipment.CreateInvLines(SalesShpmtLine);
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
+        SalesGetShipment.CreateInvLines(SalesShipmentLine);
 
         // [WHEN] Update quantity in sales line (invoice).
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
-        SalesShpmtLine.SetRange("Order Line No.", 10000);
-        SalesShpmtLine.FindFirst();
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Order No.", SalesHeader."No.");
+        SalesShipmentLine.SetRange("Order Line No.", 10000);
+        SalesShipmentLine.FindFirst();
 
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader2."No.");
         SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
-        SalesLine.SetRange("Shipment No.", SalesShpmtLine."Document No.");
-        SalesLine.SetRange("Shipment Line No.", SalesShpmtLine."Line No.");
+        SalesLine.SetRange("Shipment No.", SalesShipmentLine."Document No.");
+        SalesLine.SetRange("Shipment Line No.", SalesShipmentLine."Line No.");
         SalesLine.FindFirst();
         SalesLine.Validate(Quantity, SalesLine.Quantity - 1);
         SalesLine.MODIFY(TRUE);
 
         // [THEN] Sales shipment line quantity is updated.
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
-        SalesShpmtLine.SetRange("Order Line No.", 10000);
-        SalesShpmtLine.FindFirst();
-        SalesShpmtLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
-        SalesShpmtLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Order No.", SalesHeader."No.");
+        SalesShipmentLine.SetRange("Order Line No.", 10000);
+        SalesShipmentLine.FindFirst();
+        SalesShipmentLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
+        SalesShipmentLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
     end;
 
     [Test]
@@ -742,7 +741,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesHeader: Record "Sales Header";
         SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        SalesShpmtLine: Record "Sales Shipment Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         PostedSaleShipmentNo: Code[20];
     begin
@@ -762,39 +761,39 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesHeader2.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
         SalesGetShipment.SetSalesHeader(SalesHeader2);
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Document No.", PostedSaleShipmentNo);
-        SalesGetShipment.CreateInvLines(SalesShpmtLine);
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
+        SalesGetShipment.CreateInvLines(SalesShipmentLine);
 
         // [WHEN] Delete first sales line (invoice).
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
-        SalesShpmtLine.SetRange("Order Line No.", 10000);
-        SalesShpmtLine.FindFirst();
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Order No.", SalesHeader."No.");
+        SalesShipmentLine.SetRange("Order Line No.", 10000);
+        SalesShipmentLine.FindFirst();
 
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader2."No.");
         SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
-        SalesLine.SetRange("Shipment No.", SalesShpmtLine."Document No.");
-        SalesLine.SetRange("Shipment Line No.", SalesShpmtLine."Line No.");
+        SalesLine.SetRange("Shipment No.", SalesShipmentLine."Document No.");
+        SalesLine.SetRange("Shipment Line No.", SalesShipmentLine."Line No.");
         SalesLine.FindFirst();
         SalesLine.DELETE(TRUE);
 
         // [THEN] Sales shipment line is not "BET FN Complete in Invoice" and "BET FN Quantity in Invoice" is zero.
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
-        SalesShpmtLine.SetRange("Order Line No.", 10000);
-        SalesShpmtLine.FindFirst();
-        SalesShpmtLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
-        SalesShpmtLine.TESTFIELD("BET FN Quantity In Invoice", 0);
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Order No.", SalesHeader."No.");
+        SalesShipmentLine.SetRange("Order Line No.", 10000);
+        SalesShipmentLine.FindFirst();
+        SalesShipmentLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
+        SalesShipmentLine.TESTFIELD("BET FN Quantity In Invoice", 0);
     end;
 
 
     local procedure Initialize()
     var
         PurchaseHeader: Record "Purchase Header";
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
         LibraryVariableStorage.Clear();
@@ -807,19 +806,19 @@ codeunit 92039 "BET FN Invoiced Quantity"
             EXIT;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion.EnableDefaultFNChecks();
+        BETFNInitializeBEFashion.EnableDefaultFNChecks();
 
         // No unique bin codes
-        InitializeBeFashion.DisableUniqueBinCode();
+        BETFNInitializeBEFashion.DisableUniqueBinCode();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion.EnableNonGrossSalesPricenecess();
+        BETFNInitializeBEFashion.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion.DeleteItemJournalLines();
+        BETFNInitializeBEFashion.DeleteItemJournalLines();
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
