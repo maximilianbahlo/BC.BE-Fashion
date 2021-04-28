@@ -1,6 +1,5 @@
 /// <summary>
-/// 
-/// Modules: [shipping-agent-label]
+/// [shipping-agent-label]
 /// </summary>
 table 5232727 "BET FN Shipping Agt Lbl Setup"
 {

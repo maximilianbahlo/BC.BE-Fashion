@@ -1,3 +1,6 @@
+/// <summary>
+/// [be-code]
+/// </summary>
 table 5079221 "BET FN BE-Code Setup"
 {
     DataPerCompany = false;

@@ -1,9 +1,5 @@
 /// <summary>
 /// [fn-core]
-/// Modules: 
-/// </summary>
-/// <summary>
-/// 
 /// Modules: [scancheck]
 /// </summary>
 table 5079200 "BET FN Fashion Setup"
