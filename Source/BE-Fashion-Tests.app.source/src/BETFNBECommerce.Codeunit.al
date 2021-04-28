@@ -2,7 +2,7 @@
 /// General unit tests for be-commerce.
 /// [FEATURE] [be-commerce]
 /// </summary>
-codeunit 92029 "BET FN Webshop"
+codeunit 92029 "BET FN BE-Commerce"
 {
 
     Subtype = Test;
@@ -351,7 +351,6 @@ codeunit 92029 "BET FN Webshop"
         ItemVariant: Record "Item Variant";
         Location: Record Location;
         BETFNWSReleaseMgt: Codeunit "BET FN WS Release Mgt";
-        DateTimeBuffer: DateTime;
     begin
         // [FEATURE] [be-commerce]
         // [SCENARIO] Update the inventory for a webshop item.
@@ -364,14 +363,13 @@ codeunit 92029 "BET FN Webshop"
 
         // [WHEN] post positive adjustment
         Location.Get(BETFNWSChannel."Sales Location Code Webshop");
-        DateTimeBuffer := CurrentDateTime();
         AddStockForItemVariant(ItemVariant, Location, 1);
 
         // [THEN] webshop change queue entry must exist.
         WebshopChangeQueueEntryExists(Database::"Item Ledger Entry", ItemVariant."Item No.", ItemVariant.Code, '', BETFNWSChannel.Code, BETFNHTTPSetup."Update Stock Command");
 
         // [THEN] webshop item selection must be updated
-        BETFNLibraryWebshop.CheckWebshopSelectionInventoryUpdate(Database::Item, BETFNWSChannel.Code, ItemVariant."Item No.", RoundDateTime(DateTimeBuffer, 60000 * 5));
+        BETFNLibraryWebshop.CheckWebshopSelectionInventoryUpdate(Database::Item, BETFNWSChannel.Code, ItemVariant."Item No.", RoundDateTime(CurrentDateTime(), 60000 * 5));
     end;
 
     [Test]
@@ -976,7 +974,7 @@ codeunit 92029 "BET FN Webshop"
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNCreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNInitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -990,7 +988,7 @@ codeunit 92029 "BET FN Webshop"
             EXIT;
 
         // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        BETFNCreateFashionDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
         BETFNInitializeBeFashion.EnableDefaultFNChecks();
