@@ -320,6 +320,20 @@ page 5079450 "BET FN IN PRICAT"
                     ShortCutKey = 'Ctrl+7';
                 }
             }
+            action(DownloadFile)
+            {
+                ApplicationArea = All;
+                Caption = 'Download file';
+                ToolTip = 'Downloads the file';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                begin
+                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                end;
+            }
         }
     }
 }

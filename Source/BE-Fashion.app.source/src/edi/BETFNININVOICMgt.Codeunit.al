@@ -45,7 +45,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
         ConstKeyHeaderExtension_L: Text[6];
-        TempFileName_L: Text;
         FileIsOpen_L: Boolean;
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         ImportFromFileLbl: Label 'Import from file';
@@ -63,18 +62,12 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        if GuiAllowed() then begin
-            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P);
-        end else begin
-            TempFileName_L := FileName_P;
-        end;
-
         // BEDAV CZ 14.03.16...
         FileIsOpen_L := false;
         if EDISetup_LT."Use UTF-8 Files" then
-            FileIsOpen_L := ImportFile_L.Open(TempFileName_L, TextEncoding::UTF8)
+            FileIsOpen_L := ImportFile_L.Open(FileName_P, TextEncoding::UTF8)
         else
-            FileIsOpen_L := ImportFile_L.Open(TempFileName_L);
+            FileIsOpen_L := ImportFile_L.Open(FileName_P);
         // ...BEDAV CZ 14.03.16
 
         ImportFile_L.TextMode(true);
@@ -380,9 +373,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVOIC");
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN INVOIC Header", EDIEventJournal_LT."Event No.");
                             ImportFile_L.Close();
-                            if GuiAllowed() then
-                                Erase(TempFileName_L);
-                            exit;
                         end;
                 end;
 
@@ -403,7 +393,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN INVOIC");
 
-        EDIMgt_LC.ArchiveFile(FileName_P, TempFileName_L);
+        EDIMgt_LC.ArchiveFile(FileName_P);
 
         Commit();
 

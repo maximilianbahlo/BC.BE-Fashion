@@ -49,16 +49,6 @@ page 5079499 "BET FN EDI Event Journal"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
-                field("File Date"; Rec."File Date")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Date.';
-                }
-                field("File Time"; Rec."File Time")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Time.';
-                }
                 field("Start Time"; Rec."Start Time")
                 {
                     ApplicationArea = All;

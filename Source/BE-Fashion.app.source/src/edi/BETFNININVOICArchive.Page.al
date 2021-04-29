@@ -610,6 +610,23 @@ page 5079470 "BET FN IN INVOIC Archive"
                 }
             }
         }
+        area(Processing)
+        {
+            action(DownloadFile)
+            {
+                ApplicationArea = All;
+                Caption = 'Download file';
+                ToolTip = 'Downloads the file';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                begin
+                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                end;
+            }
+        }
     }
 }
 

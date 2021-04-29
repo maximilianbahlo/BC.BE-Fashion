@@ -19,22 +19,22 @@ page 5079418 "BET FN DragDrop Area"
                         CurrPage.DragDrop.Create();
                     end;
 
-                    trigger OnFileDropBegin(data: Text)
+                    trigger OnInitializeTransfer(Filename: Text)
                     begin
                         Clear(BETFNFileDropManagement);
-                        BETFNFileDropManagement.FileDropBegin(data);
-                        CurrPage.DragDrop.ReadyForData(data);
+                        BETFNFileDropManagement.InitializeTransfer(Filename);
+                        CurrPage.DragDrop.Transfer(Filename);
                     end;
 
-                    trigger OnFileDrop(data: Text)
+                    trigger OnTransfer(Data: Text)
                     begin
-                        BETFNFileDropManagement.FileDrop(data);
-                        CurrPage.DragDrop.ReadyForData(BETFNFileDropManagement.GetCurrentFileName());
+                        BETFNFileDropManagement.Transfer(Data);
+                        CurrPage.DragDrop.Transfer(BETFNFileDropManagement.GetCurrentFileName());
                     end;
 
-                    trigger OnFileDropEnd()
+                    trigger OnFinalizeTransfer()
                     begin
-                        BETFNFileDropManagement.FileDropEnd();
+                        BETFNFileDropManagement.FinalizeTransfer();
                         CurrPage.Update(false);
                     end;
                 }

@@ -52,16 +52,6 @@ table 5079487 "BET FN EDI Event Journal"
             DataClassification = CustomerContent;
             Caption = 'Event No.';
         }
-        field(12; "File Date"; Date)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'File Date';
-        }
-        field(13; "File Time"; Time)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'File Time';
-        }
         field(16; "Start Time"; Time)
         {
             DataClassification = CustomerContent;

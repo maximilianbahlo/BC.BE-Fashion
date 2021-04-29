@@ -2,6 +2,10 @@ var language = navigator.userLanguage || navigator.language;
 var dropAreaText = (language === "de" || language === "de-DE") ? "Hochzuladende Dateien hierhin verschieben" : "Move files here to upload";
 
 function Create() {
+    let controlAddIn = document.getElementById("controlAddIn");
+    controlAddIn.classList.add("fontstack-normal");
+    controlAddIn.innerHTML = "";
+
     var el = document.createElement("section");
     el.className = "DragDrop DragDrop-container";
 
@@ -12,7 +16,7 @@ function Create() {
     droparea.className = "droppable";
 
     var image = document.createElement("span");
-    image.className = "glyph glyph-open-file type-t2 droparea-image";
+    image.className = "droparea-image";
     image.setAttribute("aria-hidden", "true");
     droparea.appendChild(image);
 
@@ -38,12 +42,11 @@ function Create() {
 
     el.appendChild(article);
 
-    document.getElementById("controlAddIn").appendChild(el);
+    controlAddIn.appendChild(el);
 
-    console.log("handleDragDrop");
     handleDragDrop();
 }
 
-function ReadyForData(data) {
-    window.FileUploadQueue.readyForData(data);
+function Transfer(data) {
+    window.FileUploadQueue.transfer(data);
 }

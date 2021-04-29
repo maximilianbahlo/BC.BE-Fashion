@@ -197,6 +197,20 @@ page 5079424 "BET FN OUT SLSRPT"
                     end;
                 }
             }
+            action(DownloadFile)
+            {
+                ApplicationArea = All;
+                Caption = 'Download file';
+                ToolTip = 'Downloads the file';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                begin
+                    BETFNEDIMgt.DownloadExportFile(Rec."File Name");
+                end;
+            }
         }
     }
 }

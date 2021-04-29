@@ -326,6 +326,20 @@ page 5079461 "BET FN OUT ORDER"
                     end;
                 }
             }
+            action(DownloadFile)
+            {
+                ApplicationArea = All;
+                Caption = 'Download file';
+                ToolTip = 'Downloads the file';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                begin
+                    BETFNEDIMgt.DownloadExportFile(Rec."File Name");
+                end;
+            }
         }
     }
 }
