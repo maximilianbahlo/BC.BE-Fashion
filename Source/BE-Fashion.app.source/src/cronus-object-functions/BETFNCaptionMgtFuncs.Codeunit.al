@@ -200,7 +200,9 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
             if (CommaPosition_L > 0) then
                 DimFieldRef_L := CopyStr(DimFieldRef_L, 1, CommaPosition_L - 1);
 
-            FashionSetup_LT.Get();
+            if not FashionSetup_LT.Get() then
+                exit('');
+
             case DimFieldRef_L of
                 // Code Caption
                 '1':
