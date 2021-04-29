@@ -719,6 +719,22 @@ page 5079440 "BET FN EDI Setup"
                     // ...BEDAV FL 09.02.17
                 end;
             }
+            action(CheckFilePaths)
+            {
+                ApplicationArea = All;
+                Caption = 'Check file paths';
+                ToolTip = 'Check file paths.';
+                Image = AboutNav;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                    FilePathsValidMsg: Label 'EDI file paths are valid.';
+                begin
+                    if BETFNEDIMgt.CheckFilePaths() then
+                        Message(FilePathsValidMsg);
+                end;
+            }
         }
     }
 

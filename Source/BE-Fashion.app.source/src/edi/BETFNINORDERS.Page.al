@@ -501,6 +501,20 @@ page 5079458 "BET FN IN ORDERS"
                     end;
                 }
             }
+            action(DownloadFile)
+            {
+                ApplicationArea = All;
+                Caption = 'Download file';
+                ToolTip = 'Downloads the file';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                begin
+                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                end;
+            }
         }
     }
 }

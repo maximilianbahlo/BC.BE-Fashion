@@ -4,7 +4,6 @@ class FileUploadQueue {
         this.items = new Array();
         this.uploadInProgress = false;
         this.itemCount = 0;
-        this.elementId = "XpansionFramework";
         this.FileUploadState = {
             Begin: 0,
             Done: 1,
@@ -14,18 +13,19 @@ class FileUploadQueue {
             Unknown: 5
         };
         this.FileUploadEventType = {
-            Filename: "filename",
+            Initialize: "initialize",
             Progress: "progress",
             Status: "status"
         };
-        this.maxTransmissionRate = 26214400;
+        this.chunkSize = 26214400;
+        this.transferTimeout = 10;
     }
 
     indexOfName(name) {
-        var pos = -1;
+        let pos = -1;
 
-        this.items.forEach((u,i) => {
-            if(u.getName() === name) {
+        this.items.forEach((u, i) => {
+            if (u.getName() === name) {
                 pos = i;
                 return;
             }
@@ -39,7 +39,7 @@ class FileUploadQueue {
     }
 
     findUpload(name) {
-        var index = this.indexOfName(name);
+        let index = this.indexOfName(name);
 
         if (index >= 0) {
             return this.items[index];
@@ -47,7 +47,7 @@ class FileUploadQueue {
     }
 
     removeUpload(name) {
-        var index = this.indexOfName(name);
+        let index = this.indexOfName(name);
 
         if (index >= 0) {
             this.items.splice(index, 1);
@@ -59,9 +59,6 @@ class FileUploadQueue {
         this.itemCount++;
     };
 
-    setID(id) {
-        this.elementId = id;
-    }
 
     startSendData() {
         if (this.items.length > 0) {
@@ -71,7 +68,7 @@ class FileUploadQueue {
             this.dispatchEvent({
                 state: this.FileUploadState.InProgress,
                 text: upload.getName(),
-                type: this.FileUploadEventType.Filename
+                type: this.FileUploadEventType.Initialize
             });
 
             let reader = new FileReader();
@@ -87,10 +84,18 @@ class FileUploadQueue {
                     reader.upload.data = data;
                     reader.upload.length = data.length;
                     reader.upload.totalLength = data.length;
-                }
 
-                if (Microsoft) {
-                    Microsoft.Dynamics.NAV.InvokeExtensibilityMethod('OnFileDropBegin', [reader.upload.name]);
+                    if (reader.upload.file.size > 0) {
+                        Microsoft.Dynamics.NAV.InvokeExtensibilityMethod('OnInitializeTransfer', [reader.upload.name]);
+                    } else {
+                        this.uploadInProgress = false;
+                        this.dispatchEvent({
+                            state: this.FileUploadState.Done,
+                            text: "",
+                            type: this.FileUploadEventType.Progress
+                        });
+                        alert('Error: Cannot upload an empty file');
+                    }
                 }
             });
 
@@ -109,24 +114,24 @@ class FileUploadQueue {
 
     sendData() {
         if (this.currentData != null) {
-            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod('OnFileDrop', [this.currentData]);
+            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod('OnTransfer', [this.currentData]);
         } else {
-            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod('OnFileDropEnd', []);
+            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod('OnFinalizeTransfer', []);
             this.startSendData();
         }
     };
 
-    readyForData(name) {
+    transfer(name) {
         let upload = this.findUpload(name);
 
         if (upload != null) {
             if (upload.getLength() > 0) {
-                let currentLength = (upload.getLength() > this.maxTransmissionRate) ? this.maxTransmissionRate : upload.getLength();
+                let currentLength = (upload.getLength() > this.chunkSize) ? this.chunkSize : upload.getLength();
                 this.currentData = upload.getData().substr(0, currentLength);
-                
+
                 upload.setData((upload.getLength() > currentLength) ? upload.getData().substr(currentLength) : "");
                 upload.setLength(upload.getLength() - currentLength);
-                
+
                 let percentUploaded = Math.round(((upload.getTotalLength() - upload.getLength()) / upload.getTotalLength()) * 100);
                 this.dispatchEvent({
                     itemcount: this.itemCount,
@@ -136,7 +141,7 @@ class FileUploadQueue {
                     type: this.FileUploadEventType.Progress,
                 });
 
-                setTimeout(this.sendData(), 10);
+                setTimeout(this.sendData(), this.transferTimeout);
 
                 return;
             }
@@ -145,7 +150,7 @@ class FileUploadQueue {
         this.currentData = null;
         this.removeUpload(name);
 
-        setTimeout(this.sendData(), 10);
+        setTimeout(this.sendData(), this.transferTimeout);
     };
 
     dispatchEvent(FileUploadEventObject) {

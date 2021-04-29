@@ -3,16 +3,14 @@ function handleDragDrop() {
     let className = "hover";
 
     if (typeof window.FileReader === 'undefined') {
-        UpdateStatus('Error');
+        updateStatus('Error');
     }
 
-    console.log("test");
     window.FileUploadQueue = new FileUploadQueue();
-    window.FileUploadQueue.setID(this.elementId);
 
     droparea.addEventListener("dragenter", e => {
         e.preventDefault();
-        UpdateStatus(this.dropAreaHoverText());
+        updateStatus(this.dropAreaHoverText());
         return false;
     });
 
@@ -30,7 +28,7 @@ function handleDragDrop() {
 
     droparea.addEventListener("dragleave", () => {
         droparea.classList.remove(className);
-        UpdateStatus(dropAreaText);
+        updateStatus(dropAreaText);
         return false;
     });
 
@@ -47,11 +45,9 @@ function handleDragDrop() {
             window.FileUploadQueue = new FileUploadQueue();
 
             // Reset progress indicator on new file selection.
-            UpdateProgress(window.FileUploadQueue.FileUploadState.Unknown, 0);
+            updateProgress(window.FileUploadQueue.FileUploadState.Unknown, 0);
 
             let type = e.dataTransfer.types[0];
-            //this.fileUploadQueue = new FileUploadQueue();
-            //this.fileUploadQueue.setID(this.xElementID);
 
             // Currently only Text or Files (directory not fully supported yet)
             if (type === "Text" || type === "text/plain") {
@@ -80,68 +76,68 @@ function handleDragDrop() {
         let text = e.detail.text;
 
         switch (e.detail.type) {
+            case "initialize":
+                {
+                    updateFilename(text);
+                    break;
+                }
             case "progress":
                 {
-                    UpdateProgress(e.detail.state, e.detail.percent);
+                    updateProgress(e.detail.state, e.detail.percent);
                     text += " (" + e.detail.percent + "%)";
 
                     if (e.detail.state === window.FileUploadQueue.FileUploadState.Done) {
                         text = dropAreaText;
                         droparea.classList.remove(className);
-                        UpdateFilename('');
+                        updateFilename('');
                     } else if (e.detail.state === window.FileUploadQueue.FileUploadState.InProgress) {
                         text = dropareaProgressText(e.detail.itemcount, e.detail.itemlength);
                     }
 
-                    UpdateStatus(text);
+                    updateStatus(text);
                     break;
                 }
             case "status":
                 {
-                    UpdateStatus(text);
-                    break;
-                }
-            case "filename":
-                {
-                    UpdateFilename(e.detail.text);
+                    updateStatus(text);
                     break;
                 }
         }
     });
 }
 
-function UpdateFilename(text) {
+function updateFilename(text) {
     let filename = document.querySelector(".droparea-file");
     filename.innerText = text;
 }
 
-function UpdateStatus(text) {
+function updateStatus(text) {
     let status = document.querySelector(".droparea-text");
     status.innerText = text;
 }
 
-function UpdateProgress(state, percent) {
+function updateProgress(state, percent) {
     var className = "";
 
     switch (state) {
         case window.FileUploadQueue.FileUploadState.Error:
             {
-                className = "color-fill-alert";
+                className = "bgcolor-attention";
                 break;
             }
         case window.FileUploadQueue.FileUploadState.InProgress:
             {
-                className = "color-fill-accent-vivid-low loading";
+                className = "loading";
                 break;
             }
         case window.FileUploadQueue.FileUploadState.Success:
             {
-                className = "color-fill-accent-vivid-high";
+                className = "bgcolor-favorable";
                 break;
             }
         case window.FileUploadQueue.FileUploadState.Unknown:
             {
-                className = "color-fill-neutral-low";
+                className = "bgcolor-subordinate";
                 break;
             }
     }

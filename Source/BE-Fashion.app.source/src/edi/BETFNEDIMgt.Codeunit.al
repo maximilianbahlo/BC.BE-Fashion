@@ -1,6 +1,6 @@
 /// <summary>
-/// [edi]
-/// Modules: 
+/// 
+/// Modules: [edi]
 /// </summary>
 codeunit 5079459 "BET FN EDI Mgt"
 {
@@ -37,16 +37,18 @@ codeunit 5079459 "BET FN EDI Mgt"
         SkipError_G: Boolean;
         HideDialog_G: Boolean;
         SkipGetStamp_G: Boolean;
+        FileNotFoundErr: Label 'Could not find file';
+        DownloadFailedErr: Label 'Could not download file';
 
-    [Scope('OnPrem')]
     procedure UpdateFileBrowser(var EDIFileBrowser_PT: Record "BET FN EDI File Browser")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         EDISetup_LT: Record "BET FN EDI Setup";
-        TempFile_LTT: Record File temporary;
+        NameValueBuffer: Record "Name/Value Buffer";
+        FileManagement: Codeunit "File Management";
         NextLineNo_L: Integer;
-        FileName_L: Text[250];
         ImportPath_L: Text;
+        PathNotExistingErr: Label '%1 %2 does not exist. Please change the path in EDI Setup.', Comment = '%1: FieldCaption(), %2: "EDI Test Import Path"';
     begin
         EDISetup_LT.Get();
 
@@ -57,35 +59,27 @@ codeunit 5079459 "BET FN EDI Mgt"
         if FashionSetup_LT."Test Database" then begin
             EDISetup_LT.TestField("EDI Test Import Path");
             ImportPath_L := EDISetup_LT."EDI Test Import Path";
+            if not FileManagement.ServerDirectoryExists(ImportPath_L) then
+                Error(PathNotExistingErr, EDISetup_LT.FieldCaption("EDI Test Import Path"), EDISetup_LT."EDI Test Import Path");
         end else begin
             EDISetup_LT.TestField("EDI Import Path");
             ImportPath_L := EDISetup_LT."EDI Import Path";
+            if not FileManagement.ServerDirectoryExists(ImportPath_L) then
+                Error(PathNotExistingErr, EDISetup_LT.FieldCaption("EDI Import Path"), EDISetup_LT."EDI Import Path");
         end;
 
-        // beterna SKe 19.07.2019 ... auskommentiert für Business Central
-        // IF GUIALLOWED then begin
-        // //  DotNetFunctions_LC.GetFileListClient(ImportPath_L,TempFile_LTT);
-        // end else begin
-        // //  DotNetFunctions_LC.GetFileListServer(ImportPath_L,TempFile_LTT);
-        // end;
-        // ... beterna SKe 19.07.2019
+        FileManagement.GetServerDirectoryFilesList(NameValueBuffer, ImportPath_L);
 
-        TempFile_LTT.Reset();
-        if TempFile_LTT.Find('-') then begin
+        NameValueBuffer.Reset();
+        if NameValueBuffer.Find('-') then begin
             repeat
                 EDIFileBrowser_PT.Init();
                 NextLineNo_L := NextLineNo_L + 1;
                 EDIFileBrowser_PT."Entry No." := NextLineNo_L;
 
-                // Bei Temporärer File-Tabelle kann '\' am Ende der Pfadangabe fehlen
-                if CopyStr(TempFile_LTT.Path, StrLen(TempFile_LTT.Path), 1) <> '\' then
-                    FileName_L := TempFile_LTT.Path + '\' + TempFile_LTT.Name
-                else
-                    FileName_L := TempFile_LTT.Path + TempFile_LTT.Name;
-
-                GetFileInformations(FileName_L, EDIFileBrowser_PT);
+                GetFileInformations(NameValueBuffer.Name, EDIFileBrowser_PT);
                 EDIFileBrowser_PT.Insert();
-            until TempFile_LTT.Next() = 0;
+            until NameValueBuffer.Next() = 0;
         end;
     end;
 
@@ -163,25 +157,18 @@ codeunit 5079459 "BET FN EDI Mgt"
         ImportFile_L: File;
         Line_L: Text[1024];
         StringBuffer_L: Text[250];
-        TempFileName_L: Text;
         ErrorText_L: Text;
         FileOpen_L: Boolean;
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
 
-        // Hier erst UploadFileSilent und dann TempFile öffnen, verarbeiten, schließen und wieder löschen
-        if GuiAllowed() then
-            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P)
-        else
-            TempFileName_L := FileName_P;
-
         ImportFile_L.TextMode(true);
         // Fashion BEDAV YB 30.11.16 ...
         if EDISetup_LT."Use UTF-8 Files" then
-            FileOpen_L := ImportFile_L.Open(TempFileName_L, TextEncoding::UTF8)
+            FileOpen_L := ImportFile_L.Open(FileName_P, TextEncoding::UTF8)
         else
-            FileOpen_L := ImportFile_L.Open(TempFileName_L);
+            FileOpen_L := ImportFile_L.Open(FileName_P);
 
         if FileOpen_L then begin
             // ... Fashion BEDAV YB 30.11.16
@@ -230,12 +217,9 @@ codeunit 5079459 "BET FN EDI Mgt"
             // ... BEDAV CZ 15.03.16
 
             ImportFile_L.Close();
-            if GuiAllowed() then
-                Erase(TempFileName_L);
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetNextToken(var Line_P: Text[1024]; Separator_P: Text[1]): Text[250]
     var
         Token_L: Text[250];
@@ -253,7 +237,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(Ansi2Ascii(Token_L));
     end;
 
-    [Scope('OnPrem')]
     procedure Ansi2Ascii(_String: Text[250]): Text[250]
     begin
         // BEDAV USC 14.09.16 aus NAV 2016 übernommen
@@ -263,13 +246,11 @@ codeunit 5079459 "BET FN EDI Mgt"
             'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®ÁÂÀÊËÈÍÎÏÌÓßÔÒÚÛÙº'));
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertEDIDate(EDIDateString_P: Text[8]): Text[8]
     begin
         exit(CopyStr(EDIDateString_P, 7) + CopyStr(EDIDateString_P, 5, 2) + CopyStr(EDIDateString_P, 1, 4));
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertEDIQuantity(EDISignedQuantityString_P: Text[15]): Text[15]
     begin
         case CopyStr(EDISignedQuantityString_P, StrLen(EDISignedQuantityString_P)) of
@@ -282,7 +263,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertEDIPrice(EDIPriceString_P: Text[17]): Text[18]
     begin
         EDIPriceString_P := DelChr(EDIPriceString_P, '<', '0');
@@ -299,7 +279,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetUnitOfMeasure(EDIUnitOfMeasureString_P: Text[3]): Code[10]
     var
         UnitOfMeasure_LT: Record "Unit of Measure";
@@ -312,7 +291,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(UnitOfMeasure_LT.Code);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCurrency(EDICurrencyString_P: Text[3]): Code[10]
     var
         Currency_LT: Record Currency;
@@ -354,29 +332,8 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure FinishEventJournalEntry(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; FileName_P: Text[250]; Error_P: Boolean; ErrorText_P: Text; DocumentType_P: Integer)
     begin
         // BEDAV USC 03.07.15 aus Huber
-        if FileName_P <> '' then //begin
+        if FileName_P <> '' then
             EDIEventJournal_PT."File Name" := FileName_P;
-
-        // if not SkipGetStamp_G then begin // ... BEDAV BSF 31.03.16 ...
-
-        // beterna SKe 19.07.2019 ... auskommentiert für Business Central
-        //    IF GUIALLOWED THEN
-        //      DateTime_L := DotNetFunctions_LC.GetFileCreationTimeClient(FileName_P)
-        //    ELSE
-        //      DateTime_L := DotNetFunctions_LC.GetFileCreationTimeServer(FileName_P);
-        //    EDIEventJournal_PT."File Date" := DT2DATE(DateTime_L);
-        //    EDIEventJournal_PT."File Time" := DT2TIME(DateTime_L);
-        // ... beterna SKe 19.07.2019
-
-        // end;                             // ... BEDAV BSF 31.03.16 ...
-
-        //end;
-
-        /*statt:
-        EDIEventJournal_PT."File Name" := FileName_P;
-        BooleanBuffer_L := GETSTAMP(FileName_P,EDIEventJournal_PT."File Date",EDIEventJournal_PT."File Time");
-        */
-        // ...BEDAV USC 03.07.15
 
         EDIEventJournal_PT."Has Error" := Error_P;
         EDIEventJournal_PT."Error Text" := CopyStr(ErrorText_P, 1, MaxStrLen(EDIEventJournal_PT."Error Text"));
@@ -386,10 +343,8 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal_PT."Document Type" := DocumentType_P;     // BEDAV CZ 14.03.16
 
         EDIEventJournal_PT.Modify();
-
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertInternalDate(InternalDate_P: Date): Text[8]
     begin
         if InternalDate_P <> 0D then
@@ -400,7 +355,6 @@ codeunit 5079459 "BET FN EDI Mgt"
             exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertInternalQuantity(InternalSignedQuantity_P: Decimal): Text[30]
     begin
         if InternalSignedQuantity_P < 0 then
@@ -409,7 +363,6 @@ codeunit 5079459 "BET FN EDI Mgt"
             exit(Format(Round(InternalSignedQuantity_P, 1), 0, 1));
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertInternalPrice(InternalPrice_P: Decimal): Text[30]
     var
         DecLength_L: Integer;
@@ -448,7 +401,6 @@ codeunit 5079459 "BET FN EDI Mgt"
           StrLen(Format(InternalPrice_P * Multiplicator_L, 0, 1)) - (DecLength_L - 2)) + Filler_L);
     end;
 
-    [Scope('OnPrem')]
     procedure PadStringfromLeft(StringToPad_P: Text[250]; Filler_P: Text[1]; Length_P: Integer): Text[250]
     begin
         while StrLen(StringToPad_P) < Length_P do begin
@@ -458,7 +410,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(StringToPad_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFileName(MessageName_P: Text[6]; ILNReceiver_P: Code[13]; DocumentNo_P: Code[20]): Text[250]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -487,13 +438,11 @@ codeunit 5079459 "BET FN EDI Mgt"
           PadStringfromLeft(DelChr(Format(Time()), '=', '.,:/ '), '0', 6));
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSizeString(SizeRunCode_P: Code[10]; SizeCode_P: Code[10]): Text[35]
     begin
         exit(SizeRunCode_P + ' ' + SizeCode_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetEDIUnitOfMeasure(UnitOfMeasureCode_P: Code[10]): Text[3]
     var
         UnitOfMeasure_LT: Record "Unit of Measure";
@@ -503,7 +452,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(UnitOfMeasure_LT."BET FN EDI Unit Of Meas Code");
     end;
 
-    [Scope('OnPrem')]
     procedure GetEDICurrency(CurrencyCode_P: Code[10]): Text[3]
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -520,7 +468,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(Currency_LT."ISO Code");
     end;
 
-    [Scope('OnPrem')]
     procedure GetEDICountry(CountryCode_P: Code[10]): Text[3]
     var
         Country_LT: Record "Country/Region";
@@ -533,7 +480,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(Country_LT."ISO Code");
     end;
 
-    [Scope('OnPrem')]
     procedure GetVATID(ParticipantType_P: Integer; InternalParticipantNo_P: Code[20]; ReturnOwnVATID_P: Boolean): Text[20]
     var
         CompanyInfo_LT: Record "Company Information";
@@ -562,7 +508,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertInternalWeight(InternalWeight_P: Decimal): Text[21]
     var
         DecLength_L: Integer;
@@ -1380,9 +1325,9 @@ codeunit 5079459 "BET FN EDI Mgt"
                 end;
             // BEDAV BL 06.04.2016
             else begin
-                ErrorText_P := NoValidInputErr;
-                exit(false);
-            end;
+                    ErrorText_P := NoValidInputErr;
+                    exit(false);
+                end;
 
         end;
 
@@ -1913,7 +1858,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     end;
 
     [Scope('OnPrem')]
-    procedure ArchiveFile(var FileName_P: Text; var TempFileName_P: Text)
+    procedure ArchiveFile(var FileName_P: Text)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -1940,16 +1885,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         TimeStamp_L := Format(WorkDate(), 0, '<Closing><Year><Month,2><Day,2>') + Format(Time(), 0, '<Hours24><Minutes,2><Seconds,2>') + '_';
         ArchiveFileName_L := ArchivePath_L + TimeStamp_L + FileManagement_LC.GetFileName(FileName_P);
 
-        if GuiAllowed() then begin
-            // 1. Archivierung
-            FileManagement_LC.DownloadHandler(TempFileName_P, '', '', '', ArchiveFileName_L);
-            // 2. Temporäre Datei löschen
-            Erase(TempFileName_P);
-            // 3. Originaldatei löschen (ist Archiviert)
-            FileManagement_LC.DeleteClientFile(FileName_P);
-        end else begin
-            Rename(FileName_P, ArchiveFileName_L);
-        end;
+        Rename(FileName_P, ArchiveFileName_L);
     end;
 
     [Scope('OnPrem')]
@@ -2259,39 +2195,20 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
         EDISetup_LT.Get();
 
-        FileName_P := EDIMgt_LC.GetFileName(MessageName_P
-                                           , IDReceiver_P
-                                           , DocumentNo_P);
+        FileName_P := EDIMgt_LC.GetFileName(MessageName_P, IDReceiver_P, DocumentNo_P);
         LoopStartTime_L := Time();
-        if GuiAllowed() then begin
-            while FileManagement_LC.ClientFileExists(FileName_P) and (Time() - LoopStartTime_L < 10000) do begin
-                FileName_P := EDIMgt_LC.GetFileName(MessageName_P
-                                                   , IDReceiver_P
-                                                   , DocumentNo_P);
-            end;
-        end else begin
-            while Exists(FileName_P) and (Time() - LoopStartTime_L < 10000) do begin
-                FileName_P := EDIMgt_LC.GetFileName(MessageName_P
-                                                   , IDReceiver_P
-                                                   , DocumentNo_P);
-            end;
+
+        while Exists(FileName_P) and (Time() - LoopStartTime_L < 10000) do begin
+            FileName_P := EDIMgt_LC.GetFileName(MessageName_P, IDReceiver_P, DocumentNo_P);
         end;
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_PT, false);
-        if GuiAllowed() then begin
-            if FileManagement_LC.ClientFileExists(FileName_P) then begin
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
-                exit(false);
-            end;
-        end else begin
-            if Exists(FileName_P) then begin
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
-                exit(false);
-            end;
+        if Exists(FileName_P) then begin
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
+            exit(false);
         end;
 
-        TempFileName_P := TemporaryPath() +
-                          FileManagement_LC.GetFileName(FileName_P);
+        TempFileName_P := TemporaryPath() + FileManagement_LC.GetFileName(FileName_P);
 
         File_P.WriteMode(true);
         File_P.TextMode(true);
@@ -2410,6 +2327,169 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
 
         exit(not HasAtLeastOneError_L);
+    end;
+
+    /// <summary>
+    /// Downloads the specified import file.
+    /// </summary>
+    /// <param name="FilePath">The path to the import file.</param>
+    procedure DownloadImportFile(FilePath: Text)
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        FileManagement: Codeunit "File Management";
+        ArchivePath, FileName : Text;
+    begin
+        BETFNEDISetup.Get();
+        BETFNFashionSetup.Get();
+
+        if BETFNFashionSetup."Test Database" then begin
+            BETFNEDISetup.TestField("EDI Test Import Archive Path");
+            ArchivePath := BETFNEDISetup."EDI Test Import Archive Path";
+        end else begin
+            BETFNEDISetup.TestField("EDI Import Archive Path");
+            ArchivePath := BETFNEDISetup."EDI Import Archive Path";
+        end;
+
+        FileName := FileManagement.GetFileName(FilePath);
+        ArchivePath := FileManagement.CombinePath(ArchivePath, FileName);
+
+        if not FileManagement.ServerFileExists(ArchivePath) then
+            Error(FileNotFoundErr);
+
+        if not FileManagement.DownloadHandler(ArchivePath, '', '', '', FileName) then
+            Error(DownloadFailedErr);
+    end;
+
+    /// <summary>
+    /// Downloads the specified export file.
+    /// </summary>
+    /// <param name="FilePath">The path to the export file.</param>
+    procedure DownloadExportFile(FilePath: Text)
+    var
+        FileManagement: Codeunit "File Management";
+        AltPath, FileName, CurrentFilePath : Text;
+        DownloadNotification: Notification;
+        DownloadedFileLbl: Label 'Downloaded file %1.', Comment = '%1 = filepath';
+    begin
+        FileName := FileManagement.GetFileName(FilePath);
+
+        // Try exporting original file
+        if FileManagement.ServerFileExists(FilePath) then
+            CurrentFilePath := FilePath
+        else begin
+            // Find file in current export folder
+            AltPath := FileManagement.CombinePath(GetEDITestExportPath(true), FileName);
+            if FileManagement.ServerFileExists(AltPath) then
+                CurrentFilePath := AltPath
+            else begin
+                // Find file in current export archive folder
+                AltPath := FileManagement.CombinePath(GetEDITestExportArchivePath(true), FileName);
+                if FileManagement.ServerFileExists(AltPath) then
+                    CurrentFilePath := AltPath
+            end;
+        end;
+
+        if CurrentFilePath = '' then
+            Error(FileNotFoundErr);
+
+        if not FileManagement.DownloadHandler(CurrentFilePath, '', '', '', FileName) then
+            Error(DownloadFailedErr);
+
+        DownloadNotification.Message := StrSubstNo(DownloadedFileLbl, CurrentFilePath);
+        DownloadNotification.Scope := NotificationScope::LocalScope;
+        DownloadNotification.Send();
+    end;
+
+    /// <summary>
+    /// Checks if EDI file paths are set up correctly.
+    /// </summary>
+    /// <returns>true when every file path is valid</returns>
+    procedure CheckFilePaths(): Boolean
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        FileManagement: Codeunit "File Management";
+        PathDoesNotExistErr: Label 'Directory %1 does not exist.', Comment = '%1: The path to the directory';
+    begin
+        BETFNEDISetup.Get();
+        BETFNFashionSetup.Get();
+
+        if BETFNFashionSetup."Test Database" then begin
+            BETFNEDISetup.TestField("EDI Test Import Path");
+            BETFNEDISetup.TestField("EDI Test Import Archive Path");
+            BETFNEDISetup.TestField("EDI Test Export Path");
+            BETFNEDISetup.TestField("EDI Test Export Archive Path");
+
+            if not FileManagement.ServerDirectoryExists(BETFNEDISetup."EDI Test Import Path") then
+                Error(StrSubstNo(PathDoesNotExistErr, BETFNEDISetup."EDI Test Import Path"));
+            if not FileManagement.ServerDirectoryExists(BETFNEDISetup."EDI Test Import Archive Path") then
+                Error(StrSubstNo(PathDoesNotExistErr, BETFNEDISetup."EDI Test Import Archive Path"));
+            if not FileManagement.ServerDirectoryExists(BETFNEDISetup."EDI Test Export Path") then
+                Error(StrSubstNo(PathDoesNotExistErr, BETFNEDISetup."EDI Test Export Path"));
+            if not FileManagement.ServerDirectoryExists(BETFNEDISetup."EDI Test Export Archive Path") then
+                Error(StrSubstNo(PathDoesNotExistErr, BETFNEDISetup."EDI Test Export Archive Path"));
+        end else begin
+            BETFNEDISetup.TestField("EDI Import Path");
+            BETFNEDISetup.TestField("EDI Import Archive Path");
+            BETFNEDISetup.TestField("EDI Export Path");
+            BETFNEDISetup.TestField("EDI Export Archive Path");
+
+            if not FileManagement.ServerDirectoryExists(BETFNEDISetup."EDI Import Path") then
+                Error(StrSubstNo(PathDoesNotExistErr, BETFNEDISetup."EDI Import Path"));
+            if not FileManagement.ServerDirectoryExists(BETFNEDISetup."EDI Import Archive Path") then
+                Error(StrSubstNo(PathDoesNotExistErr, BETFNEDISetup."EDI Import Archive Path"));
+            if not FileManagement.ServerDirectoryExists(BETFNEDISetup."EDI Export Path") then
+                Error(StrSubstNo(PathDoesNotExistErr, BETFNEDISetup."EDI Export Path"));
+            if not FileManagement.ServerDirectoryExists(BETFNEDISetup."EDI Export Archive Path") then
+                Error(StrSubstNo(PathDoesNotExistErr, BETFNEDISetup."EDI Export Archive Path"));
+        end;
+
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Return EDI Export path.
+    /// </summary>
+    /// <returns>EDI export path for test/production</returns>
+    procedure GetEDITestExportPath(ThrowError: Boolean): Text
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.Get();
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Test Database" then begin
+            if ThrowError then
+                BETFNEDISetup.TestField("EDI Test Export Path");
+            exit(BETFNEDISetup."EDI Test Export Path");
+        end else begin
+            if ThrowError then
+                BETFNEDISetup.TestField("EDI Export Path");
+            exit(BETFNEDISetup."EDI Export Path");
+        end;
+    end;
+
+    /// <summary>
+    /// Return EDI Export Archive path.
+    /// </summary>
+    /// <returns>EDI export archive path for test/production</returns>
+    procedure GetEDITestExportArchivePath(ThrowError: Boolean): Text
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.Get();
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Test Database" then begin
+            if ThrowError then
+                BETFNEDISetup.TestField("EDI Test Export Archive Path");
+            exit(BETFNEDISetup."EDI Test Export Archive Path");
+        end else begin
+            if ThrowError then
+                BETFNEDISetup.TestField("EDI Export Archive Path");
+            exit(BETFNEDISetup."EDI Export Archive Path");
+        end;
     end;
 }
 

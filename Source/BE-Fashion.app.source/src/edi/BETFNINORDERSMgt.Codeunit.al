@@ -49,7 +49,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
-        TempFileName_L: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
@@ -74,19 +73,14 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        if GuiAllowed() then
-            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P)
-        else
-            TempFileName_L := FileName_P;
-
         ImportFile_L.TextMode(true);
 
         // BEDAV CZ 14.03.16...
         FileIsOpen_L := false;
         if EDISetup_LT."Use UTF-8 Files" then
-            FileIsOpen_L := ImportFile_L.Open(TempFileName_L, TextEncoding::UTF8) //BEDAV BL 02.01.2017 statt: FileName_P
+            FileIsOpen_L := ImportFile_L.Open(FileName_P, TextEncoding::UTF8) //BEDAV BL 02.01.2017 statt: FileName_P
         else
-            FileIsOpen_L := ImportFile_L.Open(TempFileName_L); //BEDAV BL 02.01.2017 statt: FileName_P
+            FileIsOpen_L := ImportFile_L.Open(FileName_P); //BEDAV BL 02.01.2017 statt: FileName_P
         //... BEDAV CZ 14.03.16
 
         if FileIsOpen_L then begin  // BEDAV CZ 14.03.16
@@ -222,9 +216,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDERS");
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDERS Header", EDIEventJournal_LT."Event No.");
                             ImportFile_L.Close();
-                            if GuiAllowed() then
-                                Erase(TempFileName_L);
-                            exit;
                         end;
                 end;
                 // Fashion BEDAV YB 30.11.16 ...
@@ -243,7 +234,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN ORDERS");
 
-        EDIMgt_LC.ArchiveFile(FileName_P, TempFileName_L);     // BEDAV CZ 14.03.16
+        EDIMgt_LC.ArchiveFile(FileName_P);     // BEDAV CZ 14.03.16
 
         Commit();
 

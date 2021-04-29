@@ -36,7 +36,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Line_L: Text[1024];
         RecordKey_L: Text[6];
         PreviousRecordKey_L: Text[6];
-        TempFileName_L: Text;
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         HeaderCreated_L: Boolean;
@@ -54,19 +53,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        if GuiAllowed() then
-            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P)
-        else
-            TempFileName_L := FileName_P;
-
         ImportFile_L.TextMode(true);
 
         // BEDAV CZ 14.03.16...
         FileIsOpen_L := false;
         if EDISetup_LT."Use UTF-8 Files" then
-            FileIsOpen_L := ImportFile_L.Open(TempFileName_L, TextEncoding::UTF8)
+            FileIsOpen_L := ImportFile_L.Open(FileName_P, TextEncoding::UTF8)
         else
-            FileIsOpen_L := ImportFile_L.Open(TempFileName_L);
+            FileIsOpen_L := ImportFile_L.Open(FileName_P);
         // ...BEDAV CZ 14.03.16
 
 
@@ -237,9 +231,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT");
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
                             ImportFile_L.Close();
-                            if GuiAllowed() then
-                                Erase(TempFileName_L);
-                            exit;
                         end;
                 end;
 
@@ -268,7 +259,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
 
 
-        EDIMgt_LC.ArchiveFile(FileName_P, TempFileName_L);
+        EDIMgt_LC.ArchiveFile(FileName_P);
 
         Commit();
 

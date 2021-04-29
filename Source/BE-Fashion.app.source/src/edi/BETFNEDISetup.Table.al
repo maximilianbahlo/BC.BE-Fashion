@@ -95,7 +95,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'IN INVRPT-Nos.';
             TableRelation = "No. Series";
         }
-        field(70; "EDI Import Path"; Text[100])
+        field(70; "EDI Import Path"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Import Path';
@@ -106,7 +106,7 @@ table 5079440 "BET FN EDI Setup"
                 CheckPath("EDI Import Path");
             end;
         }
-        field(71; "EDI Import Archive Path"; Text[100])
+        field(71; "EDI Import Archive Path"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Import Archive Path';
@@ -117,7 +117,7 @@ table 5079440 "BET FN EDI Setup"
                 CheckPath("EDI Import Archive Path");
             end;
         }
-        field(72; "EDI Export Path"; Text[100])
+        field(72; "EDI Export Path"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Export Path';
@@ -128,7 +128,7 @@ table 5079440 "BET FN EDI Setup"
                 CheckPath("EDI Export Path");
             end;
         }
-        field(73; "EDI Export Archive Path"; Text[100])
+        field(73; "EDI Export Archive Path"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Export Archive Path';
@@ -495,7 +495,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Process IN REMADV';
             Description = 'BEDAV CZ 10.02.16';
         }
-        field(163; "EDI Test Import Path"; Text[100])
+        field(163; "EDI Test Import Path"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Test Import Path';
@@ -506,7 +506,7 @@ table 5079440 "BET FN EDI Setup"
                 CheckPath("EDI Test Import Path");
             end;
         }
-        field(164; "EDI Test Import Archive Path"; Text[100])
+        field(164; "EDI Test Import Archive Path"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Test Import Archive Path';
@@ -517,7 +517,7 @@ table 5079440 "BET FN EDI Setup"
                 CheckPath("EDI Test Import Archive Path");
             end;
         }
-        field(165; "EDI Test Export Path"; Text[100])
+        field(165; "EDI Test Export Path"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Test Export Path';
@@ -528,7 +528,7 @@ table 5079440 "BET FN EDI Setup"
                 CheckPath("EDI Test Export Path");
             end;
         }
-        field(166; "EDI Test Export Archive Path"; Text[100])
+        field(166; "EDI Test Export Archive Path"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Test Export Archive Path';
@@ -678,116 +678,100 @@ table 5079440 "BET FN EDI Setup"
     {
     }
 
-    [Scope('OnPrem')]
     procedure CheckPath(var Path_P: Text[250])
     begin
         if Path_P <> '' then
             if CopyStr(Path_P, StrLen(Path_P), 1) <> '\' then
-                Path_P := Path_P + '\';
+                Path_P := CopyStr(Path_P + '\', 1, 250);
     end;
 
-    local procedure GetDate(): Date
-    begin
-        // BEDAV FL 09.02.17
-        exit(Today());
-    end;
-
-    [Scope('OnPrem')]
     procedure CalcDateArchiv_EDIErrorCodes(): Date
     begin
         // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
-        exit(CalcDate("Del. Date For. Error C. Arch.", GetDate()));
+        exit(CalcDate("Del. Date For. Error C. Arch.", Today()));
         // ...BEDAV FL 09.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDateArchiv_INPRICAT(): Date
     begin
         // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
-        exit(CalcDate("Del. Date For. IN PRICAT Arch.", GetDate()));
+        exit(CalcDate("Del. Date For. IN PRICAT Arch.", Today()));
         // ...BEDAV FL 09.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDateArchiv_INORDRSP(): Date
     begin
         // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
-        exit(CalcDate("Del. Date For. IN ORDRSP Arch.", GetDate()));
+        exit(CalcDate("Del. Date For. IN ORDRSP Arch.", Today()));
         // ...BEDAV FL 09.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDateArchiv_INDESADV(): Date
     begin
         // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
-        exit(CalcDate("Del. Date For. IN DESADV Arch.", GetDate()));
+        exit(CalcDate("Del. Date For. IN DESADV Arch.", Today()));
         // ...BEDAV FL 09.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDateArchiv_INREMADV(): Date
     begin
         // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
-        exit(CalcDate("Del. Date For. IN REMADV Arch.", GetDate()));
+        exit(CalcDate("Del. Date For. IN REMADV Arch.", Today()));
         // ...BEDAV FL 09.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDateArchiv_INSLSRPT(): Date
     begin
         // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
-        exit(CalcDate("Del. Date For. IN SLSRPT Arch.", GetDate()));
+        exit(CalcDate("Del. Date For. IN SLSRPT Arch.", Today()));
         // ...BEDAV FL 09.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDateArchiv_ININVOICE(): Date
     begin
         // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
-        exit(CalcDate("Del. Date For. IN INVOICE Arch", GetDate()));
+        exit(CalcDate("Del. Date For. IN INVOICE Arch", Today()));
         // ...BEDAV FL 09.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDateArchiv_INSINVRPT(): Date
     begin
         // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
-        exit(CalcDate("Del. Date For. IN INVRPT Arch.", GetDate()));
+        exit(CalcDate("Del. Date For. IN INVRPT Arch.", Today()));
         // ...BEDAV FL 09.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDateArchiv_INORDERS(): Date
     begin
         // beterna BL 16.03.2017 ...
         if not Get() then
             exit(0D);
 
-        exit(CalcDate("Del. Date For. IN ORDERS Arch.", GetDate()));
+        exit(CalcDate("Del. Date For. IN ORDERS Arch.", Today()));
         // ... beterna BL 16.03.2017
     end;
 }

@@ -8,6 +8,7 @@ page 5079441 "BET FN EDI File Browser"
     Caption = 'EDI File Browser';
     InsertAllowed = false;
     ModifyAllowed = false;
+    DeleteAllowed = false;
     PageType = List;
     SourceTable = "BET FN EDI File Browser";
     UsageCategory = Tasks;
@@ -55,6 +56,12 @@ page 5079441 "BET FN EDI File Browser"
         }
         area(factboxes)
         {
+            part(DragDrop; "BET FN EDI DragDrop Area")
+            {
+                ApplicationArea = All;
+                Visible = true;
+                UpdatePropagation = Both;
+            }
             systempart(Control1900383207; Links)
             {
                 ApplicationArea = All;
@@ -87,10 +94,10 @@ page 5079441 "BET FN EDI File Browser"
 
                     trigger OnAction()
                     var
-                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                     begin
                         Rec.Reset();
-                        EDIMgt_LC.UpdateFileBrowser(Rec);
+                        BETFNEDIMgt.UpdateFileBrowser(Rec);
                     end;
                 }
                 action("Import files")
@@ -104,11 +111,11 @@ page 5079441 "BET FN EDI File Browser"
 
                     trigger OnAction()
                     var
-                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                     begin
                         CurrPage.SetSelectionFilter(Rec);
-                        EDIMgt_LC.InitFileImportFromBrowser(Rec);
-                        EDIMgt_LC.UpdateFileBrowser(Rec);
+                        BETFNEDIMgt.InitFileImportFromBrowser(Rec);
+                        BETFNEDIMgt.UpdateFileBrowser(Rec);
                         Rec.Reset();
                     end;
                 }
@@ -118,9 +125,11 @@ page 5079441 "BET FN EDI File Browser"
 
     trigger OnOpenPage()
     var
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
     begin
-        EDIMgt_LC.UpdateFileBrowser(Rec);
+        BETFNEDIMgt.UpdateFileBrowser(Rec);
+        CurrPage.DragDrop.Page.SetRecord(Rec);
     end;
+
 }
 
