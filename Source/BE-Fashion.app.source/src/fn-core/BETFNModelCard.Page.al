@@ -1065,9 +1065,14 @@ page 5138671 "BET FN Model Card"
                         Image = ItemTrackingLines;
                         Promoted = true;
                         PromotedCategory = Category5;
-                        RunObject = Page "BET FN Inventory Matrix";
-                        RunPageLink = "Item No. Filter" = FIELD("No.");
-                        RunPageView = SORTING("Item No.", "Size Run", Colour);
+                        trigger OnAction()
+                        var
+                            BETFNInventoryMatrix_LP: Page "BET FN Inventory Matrix";
+                        begin
+                            BETFNInventoryMatrix_LP.SetItemNoFilter(rec."No.");
+                            BETFNInventoryMatrix_LP.SetOnlyItemWithInv(true);
+                            BETFNInventoryMatrix_LP.Run();
+                        end;
                     }
                     action("Advanced Inventory Information")
                     {

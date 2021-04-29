@@ -750,6 +750,8 @@ page 5079316 "BET FN Inventory Matrix"
 
             ShowInventory_G := true;
             StartCalcualtion();
+
+            CurrPage.SubForm.Page.ActivateFirstLine();//BEDAV TK 05.04.2016 Ticket 658
         end;
     end;
 
