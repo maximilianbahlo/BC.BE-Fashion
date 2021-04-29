@@ -933,7 +933,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposal_LQ.SetFilter(Filter_Ship_to_Country_Region, PickingProposalPresFilter_PT.GetFilter("Ship-to Country/Region Code"));
             PickingProposal_LQ.SetFilter(Filter_Order_Season, PickingProposalPresFilter_PT.GetFilter("Order Season"));
             PickingProposal_LQ.SetFilter(Filter_Order_Type_variable, PickingProposalPresFilter_PT.GetFilter("Order Type (variable)"));
-            PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', PickingProposal_LQ.Filter_Status::Released, PickingProposal_LQ.Filter_Status::"Pending Prepayment");
+            PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', enum::"Sales Document Status"::Released, enum::"Sales Document Status"::"Pending Prepayment");
             PickingProposal_LQ.SetFilter(Filter_Shipment_Method_Code, PickingProposalPresFilter_PT.GetFilter("Shipment Method Code"));
             PickingProposal_LQ.SetFilter(Filter_Shipping_Agent_Code, PickingProposalPresFilter_PT.GetFilter("Shipping Agent Code"));
             PickingProposal_LQ.SetFilter(Filter_Currency_Code, PickingProposalPresFilter_PT.GetFilter("Currency Code"));
@@ -971,7 +971,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposal_LQ.SetFilter(Filter_Ship_to_Country_Region, PickingProposalPresFilter_PT.GetFilter("Ship-to Country/Region Code"));
                 PickingProposal_LQ.SetFilter(Filter_Order_Season, PickingProposalPresFilter_PT.GetFilter("Order Season"));
                 PickingProposal_LQ.SetFilter(Filter_Order_Type_variable, PickingProposalPresFilter_PT.GetFilter("Order Type (variable)"));
-                PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', PickingProposal_LQ.Filter_Status::Released, PickingProposal_LQ.Filter_Status::"Pending Prepayment");
+                PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', enum::"Sales Document Status"::Released, enum::"Sales Document Status"::"Pending Prepayment");
                 PickingProposal_LQ.SetFilter(Filter_Shipment_Method_Code, PickingProposalPresFilter_PT.GetFilter("Shipment Method Code"));
                 PickingProposal_LQ.SetFilter(Filter_Shipping_Agent_Code, PickingProposalPresFilter_PT.GetFilter("Shipping Agent Code"));
                 PickingProposal_LQ.SetFilter(Filter_Currency_Code, PickingProposalPresFilter_PT.GetFilter("Currency Code"));
