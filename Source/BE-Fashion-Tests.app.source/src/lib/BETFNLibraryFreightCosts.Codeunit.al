@@ -70,10 +70,17 @@ codeunit 92027 "BET FN Library - Freight Costs"
     /// </summary>
     /// <param name="ShippingAgent"></param>
     procedure CreateNewShippingAgentWithResourceNo(var ShippingAgent: Record "Shipping Agent")
+    var
+        Resource: Record Resource;
     begin
         LibraryInventory.CreateShippingAgent(ShippingAgent);
         ShippingAgent."BET FN Resource No" := LibraryResource.CreateResourceNo();
         ShippingAgent.Modify();
+
+        Resource.Get(ShippingAgent."BET FN Resource No");
+        Resource.Validate("Gen. Prod. Posting Group", 'HANDEL');
+        Resource.Validate("VAT Prod. Posting Group", 'VAT19');
+        Resource.Modify(true);
     end;
 }
 

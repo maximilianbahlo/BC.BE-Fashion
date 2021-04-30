@@ -2,7 +2,7 @@ codeunit 92015 "BET FN Library - Advice"
 {
 
     var
-        LibraryPurchase: Codeunit "Library - Purchase";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         LibraryWarehouse: Codeunit "Library - Warehouse";
 
     trigger OnRun()
@@ -30,7 +30,7 @@ codeunit 92015 "BET FN Library - Advice"
     begin
         // beterna JZw 05.07.2019
         // Kreditor anlegen mit Avis Lagerort.
-        LibraryPurchase.CreateVendor(Vendor);
+        Vendor.get(BETFNLibraryPurchase.CreateVendorNo());
         CreateLocationCodeWithAdivce(Location);
         Vendor."Location Code" := Location.Code;
         Vendor.Modify();

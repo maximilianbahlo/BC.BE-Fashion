@@ -20,8 +20,11 @@ codeunit 92001 "BET FN Library - Inventory"
         SalesPrice: Record "Sales Price";
         Season: Record "BET FN Season";
         LibraryInventory: Codeunit "Library - Inventory";
+        LibraryERM: Codeunit "Library - ERM";
+        VATPostingSetup: Record "VAT Posting Setup";
+        GeneralPostingSetup: Record "General Posting Setup";
     begin
-        LibraryInventory.CreateItem(Item);
+        LibraryInventory.CreateItemWithoutVAT(Item);
 
         Item.Description := copystr(LibraryRandom.RandText(MAXSTRLEN(Item.Description)), 1, MaxStrLen(Item.Description));
         Item."Description 2" := copystr(LibraryRandom.RandText(MAXSTRLEN(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
@@ -31,6 +34,20 @@ codeunit 92001 "BET FN Library - Inventory"
         Item.Validate("VAT Prod. Posting Group", 'VAT19');
         Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
         Item.Validate("Inventory Posting Group", '1');
+
+        // LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup, VATPostingSetup."VAT Calculation Type"::"Normal VAT", 19);
+        // LibraryERM.FindGeneralPostingSetup(GeneralPostingSetup);
+
+        // Item.Validate("Gen. Prod. Posting Group", GeneralPostingSetup."Gen. Prod. Posting Group");
+        // Item.Validate("VAT Prod. Posting Group", VATPostingSetup."VAT Prod. Posting Group");
+        // Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
+        //Item.Validate("Inventory Posting Group", '1');
+
+        // LibraryERM.CreateGeneralPostingSetupInvt(GeneralPostingSetup);
+        // LibraryERM.SetGeneralPostingSetupPurchAccounts(GeneralPostingSetup);
+        // LibraryERM.SetGeneralPostingSetupSalesAccounts(GeneralPostingSetup);
+        // LibraryERM.SetGeneralPostingSetupMfgAccounts(GeneralPostingSetup);
+        // GeneralPostingSetup.MODIFY(TRUE);
 
         CreateBrand("Brand");
         Item.Validate("BET FN Brand", Brand.Code);

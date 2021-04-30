@@ -12,6 +12,7 @@ codeunit 92017 "BET FN Warehouse"
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         isInitialized: Boolean;
 
     trigger OnRun()
@@ -215,6 +216,7 @@ codeunit 92017 "BET FN Warehouse"
         // [SCENARIO] Use codeunit 5079440 "Item Jnl.-Post Line FN" to post a item jnl line with whse posting.
 
         Initialize();
+        InitializeBeFashion.EnableFNWhseEntryPosting();
 
         // [GIVEN] Create location with bin
         // LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
@@ -224,6 +226,9 @@ codeunit 92017 "BET FN Warehouse"
         Bin.SetRange("Zone Code", 'PICK');
         Bin.SetRange("Location Code", Location.Code);
         Bin.FindFirst();
+
+        // Setup Whse Journal
+        InitializeBeFashion.InitMDEWhseJournal(Location.Code);
 
         // [WHEN] Post pos. adjustment
         WhseEntryCountBeforePosting := WarehouseEntry.Count;
@@ -263,6 +268,9 @@ codeunit 92017 "BET FN Warehouse"
 
         WarehouseEntry.Reset();
         Assert.AreEqual(WhseEntryCountBeforePosting + 2, WarehouseEntry.Count, 'Abweichung in Posten'); // 1 adjustment bin, 1 pos. adjustment
+
+        // teardown
+        InitializeBeFashion.DisableFNWhseEntryPosting()
     end;
 
     #region helpers
@@ -300,7 +308,6 @@ codeunit 92017 "BET FN Warehouse"
         CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();

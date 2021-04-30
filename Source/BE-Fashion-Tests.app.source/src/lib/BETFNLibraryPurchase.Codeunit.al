@@ -24,7 +24,7 @@ codeunit 92006 "BET FN Library - Purchase"
         Counter: Integer;
     begin
         IF VendorNo_P = '' THEN
-            VendorNo_P := LibraryPurchase.CreateVendorNo();
+            VendorNo_P := CreateVendorNo();
         PurchaseHeader.SetHideValidationDialog(true);
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, VendorNo_P);
         OrderType.Reset();
@@ -57,7 +57,7 @@ codeunit 92006 "BET FN Library - Purchase"
         Counter: Integer;
     begin
         IF VendorNo_P = '' THEN
-            VendorNo_P := LibraryPurchase.CreateVendorNo();
+            VendorNo_P := CreateVendorNo();
         PurchaseHeader.SetHideValidationDialog(true);
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::"Return Order", VendorNo_P);
 
@@ -262,8 +262,6 @@ codeunit 92006 "BET FN Library - Purchase"
     /// Get purchase comment lines
     /// </summary>
     procedure GetPurchCommentLines(var PurchCommentLine: Record "Purch. Comment Line"; DocumentType: Enum "Purchase Comment Document Type"; Number: Code[20]; DocumentLineNo: Integer)
-    var
-        myInt: Integer;
     begin
         PurchCommentLine.SetRange("Document Type", DocumentType);
         PurchCommentLine.SetRange("No.", Number);
@@ -338,12 +336,12 @@ codeunit 92006 "BET FN Library - Purchase"
                     WhseActivityLine."Bin Code" := PlaceBinCode;
 
             WhseActivityLine.Modify();
-        until WhseActivityLine.Next = 0;
+        until WhseActivityLine.Next() = 0;
 
         Clear(WhseActivityHeader);
         WhseActivityHeader.SetRange(Type, ActivityType);
         WhseActivityHeader.SetRange("No.", WhseActivityLine."No.");
-        WhseActivityHeader.FindFirst;
+        WhseActivityHeader.FindFirst();
         if (ActivityType = ActivityType::"Put-away") or (ActivityType = ActivityType::Pick) then begin
             LibraryWarehouse.RegisterWhseActivity(WhseActivityHeader);
         end else
@@ -410,7 +408,7 @@ codeunit 92006 "BET FN Library - Purchase"
         Counter: Integer;
     begin
         if VendorNo = '' then
-            VendorNo := LibraryPurchase.CreateVendorNo();
+            VendorNo := CreateVendorNo();
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Invoice, VendorNo);
 
         PurchaseHeader.Validate("Location Code", LocationCode);
@@ -440,7 +438,7 @@ codeunit 92006 "BET FN Library - Purchase"
         Counter: Integer;
     begin
         if VendorNo = '' then
-            VendorNo := LibraryPurchase.CreateVendorNo();
+            VendorNo := CreateVendorNo();
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::"Credit Memo", VendorNo);
 
         PurchaseHeader.Validate("Location Code", LocationCode);
@@ -457,6 +455,11 @@ codeunit 92006 "BET FN Library - Purchase"
             PurchaseLine.Validate("Return Reason Code", ReturnReason.Code);
             PurchaseLine.Modify();
         end;
+    end;
+
+    procedure CreateVendorNo(): Code[20]
+    begin
+        exit(LibraryPurchase.CreateVendorWithVATBusPostingGroup('NATIONAL'));
     end;
 
 }

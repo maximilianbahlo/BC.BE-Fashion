@@ -1222,7 +1222,7 @@ codeunit 92009 "BET FN Intercompany"
 
     local procedure Initialize()
     var
-        ICSetup: Record "BET FN Intercompany Setup";
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
         InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -1241,10 +1241,11 @@ codeunit 92009 "BET FN Intercompany"
         // Keine VK-Preis-Prüfung für Zugänge
         InitializeBeFashion.EnableNonGrossSalesPricenecess();
 
-        ICSetup.Get();
-        ICSetup."Post Whse. Receipts" := TRUE;
-        ICSetup."Post Purchase Invoice" := TRUE;
-        ICSetup.Modify();
+        BETFNIntercompanySetup.Get();
+        BETFNIntercompanySetup."Post Whse. Receipts" := true;
+        BETFNIntercompanySetup."Post Purchase Invoice" := true;
+        BETFNIntercompanySetup."Post Purchase Credit Memo" := true;
+        BETFNIntercompanySetup.Modify();
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralPostingSetup();

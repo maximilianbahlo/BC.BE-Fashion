@@ -277,7 +277,7 @@ codeunit 92022 "BET FN Price Management"
             PriceManagementDetailLine.SetRange("Item No.", Item."No.");
             PriceManagementDetailLine.SetRange("Variant Code", ItemVariant.Code);
             PriceManagementDetailLine.FindFirst();
-            Assert.AreEqual(GetRoundedPrice(ReducedSalesPrice, PriceManagementDetailLine), PriceManagementDetailLine."New Gross Sales Price (LCY)", 'New rounded Gross Sales Price differs');
+            Assert.AreEqual(Round(GetRoundedPrice(ReducedSalesPrice, PriceManagementDetailLine), 2), Round(PriceManagementDetailLine."New Gross Sales Price (LCY)", 2), 'New rounded Gross Sales Price differs');
         until ItemVariant.Next() = 0;
     end;
 

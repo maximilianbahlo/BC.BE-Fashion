@@ -7,12 +7,13 @@ codeunit 92020 "BET FN Transfer Customer"
     var
         Assert: Codeunit Assert;
         LibrarySales: Codeunit "Library - Sales";
-        LibrarySalesFN: Codeunit "BET FN Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryPurchase: Codeunit "Library - Purchase";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         isInitialized: Boolean;
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
@@ -35,7 +36,7 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [WHEN] Create sales order.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [THEN] Sales order and customer must have transfer customer setup & data.
         Customer.Get(SalesHeader."Sell-to Customer No.");
@@ -61,7 +62,7 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [WHEN] Post sales order.
         PostSalesOrder(SalesHeader);
@@ -96,9 +97,9 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", BETFNLibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales order for transfer customer.
         PostSalesOrder(SalesHeader);
@@ -143,12 +144,12 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", BETFNLibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales order with qty. to ship = 1
-        LibrarySalesFN.SetQtyToShip(SalesHeader, 1);
+        BETFNLibrarySales.SetQtyToShip(SalesHeader, 1);
         LibrarySales.PostSalesDocument(SalesHeader, true, false);
 
         SalesLine.Reset();
@@ -190,7 +191,7 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [GIVEN] Create warehouse shipment
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -238,9 +239,9 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", BETFNLibraryPurchase.CreateVendorNo());
 
         // [GIVEN] Create warehouse shipment
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -297,7 +298,7 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, true, true);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
@@ -361,10 +362,10 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [GIVEN] Set qty. to ship = 0 in all sales lines except the first one.
-        LibrarySalesFN.SetPartDeliveryOnSalesOrderLines(SalesHeader);
+        BETFNLibrarySales.SetPartDeliveryOnSalesOrderLines(SalesHeader);
 
         // [WHEN] Post sales order.
         Clear(LibrarySales);
@@ -407,10 +408,10 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [GIVEN] Set qty. to ship = 0 in all sales lines except the first one.
-        LibrarySalesFN.SetPartDeliveryOnSalesOrderLines(SalesHeader);
+        BETFNLibrarySales.SetPartDeliveryOnSalesOrderLines(SalesHeader);
 
         // [WHEN] Post sales order.
         Clear(LibrarySales);
@@ -448,7 +449,7 @@ codeunit 92020 "BET FN Transfer Customer"
         Initialize();
 
         // [WHEN] Create sales order.
-        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
+        BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
 
         // [THEN] Sales Order and Customer must have Transfer Customer setup & data.
         Customer.Get(SalesHeader."Sell-to Customer No.");
@@ -473,9 +474,9 @@ codeunit 92020 "BET FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales return order.
-        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
+        BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", BETFNLibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales return order for transfer customer.
         PostSalesReturnOrder(SalesHeader);
@@ -519,12 +520,12 @@ codeunit 92020 "BET FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales return order.
-        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
+        BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", BETFNLibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales return order for transfer customer.
-        LibrarySalesFN.SetReturnQtyToReceive(SalesHeader, 1);
+        BETFNLibrarySales.SetReturnQtyToReceive(SalesHeader, 1);
         LibrarySales.PostSalesDocument(SalesHeader, true, false);
 
         SalesLine.Reset();
@@ -564,7 +565,7 @@ codeunit 92020 "BET FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
+        BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
 
         // [GIVEN] Create warehouse receive
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -609,9 +610,9 @@ codeunit 92020 "BET FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales return order.
-        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
+        BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", BETFNLibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales return order for transfer customer.
         PostSalesReturnOrder(SalesHeader);
@@ -653,7 +654,7 @@ codeunit 92020 "BET FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, true);
+        BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, true);
 
         // [GIVEN] Create warehouse receive
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -702,7 +703,7 @@ codeunit 92020 "BET FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
+        BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
 
         // [GIVEN] Double the quantity so there is a higher quantity defined as there is inventory
         MultiplyQtyInSalesDocument(SalesHeader, 2);
@@ -784,15 +785,15 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
 
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", BETFNLibraryPurchase.CreateVendorNo());
 
         // [GIVEN] Create warehouse shipment. Create and register pick. Post whse shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        WarehouseShipmentHeader.Get(LibrarySalesFN.FindWhseShipmentNo(WarehouseShipmentLine."Source Document"::"Sales Order", SalesHeader."No."));
+        WarehouseShipmentHeader.Get(BETFNLibrarySales.FindWhseShipmentNo(WarehouseShipmentLine."Source Document"::"Sales Order", SalesHeader."No."));
         LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
         BETFNLibraryWarehouse.RegisterWarehouseActivity(SalesHeader."No.", WarehouseActivityLine."Activity Type"::Pick);
 
@@ -853,15 +854,15 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
-        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
 
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", BETFNLibraryPurchase.CreateVendorNo());
 
         // [GIVEN] Create warehouse shipment. Create and register pick. Post whse shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        WarehouseShipmentHeader.Get(LibrarySalesFN.FindWhseShipmentNo(WarehouseShipmentLine."Source Document"::"Sales Order", SalesHeader."No."));
+        WarehouseShipmentHeader.Get(BETFNLibrarySales.FindWhseShipmentNo(WarehouseShipmentLine."Source Document"::"Sales Order", SalesHeader."No."));
         LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
         BETFNLibraryWarehouse.RegisterWarehouseActivity(SalesHeader."No.", WarehouseActivityLine."Activity Type"::Pick);
 
@@ -1131,14 +1132,14 @@ codeunit 92020 "BET FN Transfer Customer"
 
     local procedure PostSalesOrder(var SalesHeader: Record "Sales Header")
     begin
-        LibrarySalesFN.InitQtyToShipInSalesOrder(SalesHeader);
+        BETFNLibrarySales.InitQtyToShipInSalesOrder(SalesHeader);
         Clear(LibrarySales);
         LibrarySales.PostSalesDocument(SalesHeader, true, false);
     end;
 
     local procedure PostSalesReturnOrder(var SalesHeader: Record "Sales Header")
     begin
-        LibrarySalesFN.InitReturnQtyToReceiveInSalesReturnOrder(SalesHeader);
+        BETFNLibrarySales.InitReturnQtyToReceiveInSalesReturnOrder(SalesHeader);
         Clear(LibrarySales);
         LibrarySales.PostSalesDocument(SalesHeader, true, false);
     end;
@@ -1490,6 +1491,7 @@ codeunit 92020 "BET FN Transfer Customer"
         InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -1498,6 +1500,9 @@ codeunit 92020 "BET FN Transfer Customer"
 
         if isInitialized then
             exit;
+
+        // Create FN Demo Data
+        CreateFashionDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
         InitializeBeFashion.EnableDefaultFNChecks();

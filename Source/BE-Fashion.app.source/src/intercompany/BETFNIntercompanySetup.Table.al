@@ -43,7 +43,6 @@ table 5232605 "BET FN Intercompany Setup"
         }
         field(12; "Use Fashion IC"; Boolean)
         {
-
             Caption = 'Use Fashion IC';
             DataClassification = CustomerContent;
             Description = 'beterna SKe 27.06.2019';

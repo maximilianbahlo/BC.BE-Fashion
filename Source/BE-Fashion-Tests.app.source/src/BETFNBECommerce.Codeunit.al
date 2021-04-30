@@ -414,7 +414,7 @@ codeunit 92029 "BET FN BE-Commerce"
         Location.Modify();
 
         // [GIVEN] purchase webshop item and post warehouse receipt
-        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, LibraryPurchase.CreateVendorNo());
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, BETFNLibraryPurchase.CreateVendorNo());
         PurchaseHeader.validate("Location Code", BETFNWSChannel."Sales Location Code Webshop");
         PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
         PurchaseHeader.Modify();
@@ -499,7 +499,7 @@ codeunit 92029 "BET FN BE-Commerce"
         Location.Modify();
 
         // [GIVEN] purchase webshop item and post warehouse receipt
-        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, LibraryPurchase.CreateVendorNo());
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, BETFNLibraryPurchase.CreateVendorNo());
         PurchaseHeader.validate("Location Code", BETFNWSChannel."Sales Location Code Webshop");
         PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
         PurchaseHeader.Modify();

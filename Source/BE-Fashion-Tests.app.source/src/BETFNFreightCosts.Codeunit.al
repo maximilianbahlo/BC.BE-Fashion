@@ -286,6 +286,7 @@ codeunit 92026 "BET FN Freight Costs"
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -294,6 +295,9 @@ codeunit 92026 "BET FN Freight Costs"
 
         if isInitialized then
             exit;
+
+        // Create FN Demo Data
+        CreateFashionDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
         InitializeBeFashion.EnableDefaultFNChecks();

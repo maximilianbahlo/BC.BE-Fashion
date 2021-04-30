@@ -806,7 +806,7 @@ codeunit 92005 "BET FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
-        Vendor.Get(LibraryPurchase.CreateVendorNo());
+        Vendor.Get(LibraryPurchaseFN.CreateVendorNo());
         LibraryEDIFN.CreateEDIPartner(EDIPartner);
         Vendor."BET FN EDI Partner Code" := EDIPartner.Code;
         Vendor.Modify();
@@ -854,7 +854,7 @@ codeunit 92005 "BET FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
-        Vendor.Get(LibraryPurchase.CreateVendorNo());
+        Vendor.Get(LibraryPurchaseFN.CreateVendorNo());
         LibraryEDIFN.CreateEDIPartner(EDIPartner);
         Vendor."BET FN EDI Partner Code" := EDIPartner.Code;
         Vendor.Modify();
@@ -1337,7 +1337,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [WHEN] Trigger RecreateSalesLines() by validating new customer no. Store existing comm. lines in buffer
         PurchaseHeader.SetHideValidationDialog(true);
-        PurchaseHeader.Validate("Pay-to Vendor No.", LibraryPurchase.CreateVendorNo());
+        PurchaseHeader.Validate("Pay-to Vendor No.", LibraryPurchaseFN.CreateVendorNo());
         PurchaseHeader.Modify();
 
         // [THEN] Commission lines must be restored for new purchase line line nos (using 10000-steps).

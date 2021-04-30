@@ -3,7 +3,9 @@ codeunit 92008 "BET FN Library - IC FN"
 
     var
         LibrarySales: Codeunit "Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibraryPurchase: Codeunit "Library - Purchase";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         LibraryERM: Codeunit "Library - ERM";
 
     trigger OnRun()
@@ -14,7 +16,8 @@ codeunit 92008 "BET FN Library - IC FN"
     var
         Customer: Record Customer;
     begin
-        LibrarySales.CreateCustomer(Customer);
+        // LibrarySales.CreateCustomer(Customer);
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
         Customer.Validate("IC Partner Code", ICPartnerCode);
         Customer.Validate(Blocked, Blocked);
         Customer.Validate("Location Code", LocationCode);
@@ -27,7 +30,8 @@ codeunit 92008 "BET FN Library - IC FN"
     var
         Vendor: Record Vendor;
     begin
-        LibraryPurchase.CreateVendor(Vendor);
+        // LibraryPurchase.CreateVendor(Vendor);
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
         Vendor.Validate(Blocked, Blocked);
         Vendor.Validate("IC Partner Code", ICPartnerCode);
         Vendor.Validate("Location Code", LocationCode);

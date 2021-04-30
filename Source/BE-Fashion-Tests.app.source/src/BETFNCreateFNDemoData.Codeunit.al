@@ -1,7 +1,8 @@
 codeunit 92019 "BET FN Create FN Demo Data"
 {
+
     var
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibraryERM: Codeunit "Library - ERM";
 
     trigger OnRun()
@@ -52,7 +53,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         SetupAdviceProcess();
 
         // Setup reports
-        SetupReports()
+        SetupReports();
     end;
 
     local procedure InsertSetupTables()
@@ -114,35 +115,35 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // beterna SKe 18.12.2019
         // Creates FN Unit of Measure codes
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'DOSE', 'Dose', '');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'DOSE', 'Dose', '');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'GR', 'Gramm', 'GRM');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'GR', 'Gramm', 'GRM');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'KG', 'Kilogramm', 'KGM');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'KG', 'Kilogramm', 'KGM');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'KILOMETER', 'Kilometer', 'KMT');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'KILOMETER', 'Kilometer', 'KMT');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'L', 'Liter', 'LTR');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'L', 'Liter', 'LTR');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'METER', 'Meter', 'MTR');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'METER', 'Meter', 'MTR');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'PAAR', 'Paar', 'PR');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'PAAR', 'Paar', 'PR');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'PAKET', 'Paket', 'PA');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'PAKET', 'Paket', 'PA');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'PALETTE', 'Palette', 'PF');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'PALETTE', 'Palette', 'PF');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'SCHACHTEL', 'Schachtel', '');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'SCHACHTEL', 'Schachtel', '');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'STK/10', '10 Stück', '');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'STK/10', '10 Stück', '');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'STK/100', '100 Stück', '');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'STK/100', '100 Stück', '');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'STÜCK', 'Stück', 'PCE');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'STÜCK', 'Stück', 'PCE');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'STUNDE', 'Stunde', 'HUR');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'STUNDE', 'Stunde', 'HUR');
         clear(UnitOfMeasure);
-        LibraryInventoryFN.CreateUnitOfMeasureCode(UnitOfMeasure, 'TAG', 'Tag', 'DAY');
+        BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'TAG', 'Tag', 'DAY');
     end;
 
     procedure CreatePostingGroupSetup()
@@ -169,65 +170,65 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // Create VAT Product Posting Groups
         clear(VATProdPostingGroup);
-        LibraryInventoryFN.CreateVATProdPostingGroup(VATProdPostingGroup, 'EUST', 'Einfuhrumsatzsteuer');
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProdPostingGroup, 'EUST', 'Einfuhrumsatzsteuer');
         clear(VATProdPostingGroup);
-        LibraryInventoryFN.CreateVATProdPostingGroup(VATProdPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.');
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProdPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.');
         clear(VATProdPostingGroup);
-        LibraryInventoryFN.CreateVATProdPostingGroup(VATProdPostingGroup, 'VAT19', 'Diverse mit MwSt. 19 %');
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProdPostingGroup, 'VAT19', 'Diverse mit MwSt. 19 %');
         clear(VATProdPostingGroup);
-        LibraryInventoryFN.CreateVATProdPostingGroup(VATProdPostingGroup, 'VAT7', 'Diverse mit MwSt. 7 %');
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProdPostingGroup, 'VAT7', 'Diverse mit MwSt. 7 %');
 
         // Create Gen. Product Posting Groups
         clear(GenProdPostingGroup);
-        LibraryInventoryFN.CreateGenProdPostingGroup(GenProdPostingGroup, 'HANDEL', 'HANDEL', 'VAT19', true);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'HANDEL', 'HANDEL', 'VAT19', true);
         clear(GenProdPostingGroup);
-        LibraryInventoryFN.CreateGenProdPostingGroup(GenProdPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.', 'OHNE MWST', true);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.', 'OHNE MWST', true);
         clear(GenProdPostingGroup);
-        LibraryInventoryFN.CreateGenProdPostingGroup(GenProdPostingGroup, 'PRODUKTION', 'Bearbeitungen', '', true);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'PRODUKTION', 'Bearbeitungen', '', true);
         clear(GenProdPostingGroup);
-        LibraryInventoryFN.CreateGenProdPostingGroup(GenProdPostingGroup, 'ROHMAT', 'Rohmaterialien', 'VAT19', true);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'ROHMAT', 'Rohmaterialien', 'VAT19', true);
         clear(GenProdPostingGroup);
-        LibraryInventoryFN.CreateGenProdPostingGroup(GenProdPostingGroup, 'SERVICES', 'Ressourcen usw.', 'VAT19', true);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'SERVICES', 'Ressourcen usw.', 'VAT19', true);
         clear(GenProdPostingGroup);
-        LibraryInventoryFN.CreateGenProdPostingGroup(GenProdPostingGroup, 'SONST', 'Diverse mit MwSt.', 'VAT19', true);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'SONST', 'Diverse mit MwSt.', 'VAT19', true);
 
         // Create VAT Business Posting Groups
         clear(GenProdPostingGroup);
-        LibraryInventoryFN.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EU', 'Debitoren und Kreditoren in EU');
+        BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EU', 'Debitoren und Kreditoren in EU');
         clear(GenProdPostingGroup);
-        LibraryInventoryFN.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EXPORT', 'Sonstige Debitoren und Kreditoren (nicht EU)');
+        BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EXPORT', 'Sonstige Debitoren und Kreditoren (nicht EU)');
         clear(GenProdPostingGroup);
-        LibraryInventoryFN.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'NATIONAL', 'Inländ. Debitoren und Kreditoren');
+        BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'NATIONAL', 'Inländ. Debitoren und Kreditoren');
 
         // Create Inventory Posting Groups
         clear(InventoryPostingGroup);
-        LibraryInventoryFN.CreateInventoryPostingGroup(InventoryPostingGroup, '1', 'Handelsware');
+        BETFNLibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup, '1', 'Handelsware');
         clear(InventoryPostingGroup);
-        LibraryInventoryFN.CreateInventoryPostingGroup(InventoryPostingGroup, '2', 'Eigenproduktion');
+        BETFNLibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup, '2', 'Eigenproduktion');
         clear(InventoryPostingGroup);
-        LibraryInventoryFN.CreateInventoryPostingGroup(InventoryPostingGroup, '3', 'Rohmaterial');
+        BETFNLibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup, '3', 'Rohmaterial');
 
         // Create VAT Product Posting Groups
         Clear(VATProductPostingGroup);
-        LibraryInventoryFN.CreateVATProdPostingGroup(VATProductPostingGroup, 'EUST', 'Einfuhrumsatzsteuer');
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'EUST', 'Einfuhrumsatzsteuer');
         Clear(VATProductPostingGroup);
-        LibraryInventoryFN.CreateVATProdPostingGroup(VATProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.');
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.');
         Clear(VATProductPostingGroup);
-        LibraryInventoryFN.CreateVATProdPostingGroup(VATProductPostingGroup, 'VAT19', 'Diverse mit MwSt. 19 %');
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'VAT19', 'Diverse mit MwSt. 19 %');
         Clear(VATProductPostingGroup);
-        LibraryInventoryFN.CreateVATProdPostingGroup(VATProductPostingGroup, 'VAT7', 'Diverse mit MwSt. 7 %');
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'VAT7', 'Diverse mit MwSt. 7 %');
 
         // Create Gen. Business Posting Group
         Clear(GenBusinessPostingGroup);
-        LibraryInventoryFN.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'EU', 'Debitoren und Kreditoren in EU', 'EU');
+        BETFNLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'EU', 'Debitoren und Kreditoren in EU', 'EU');
         Clear(GenBusinessPostingGroup);
-        LibraryInventoryFN.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'EXPORT', 'Sonstige Debitoren und Kreditoren (nicht EU)', 'EXPORT');
+        BETFNLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'EXPORT', 'Sonstige Debitoren und Kreditoren (nicht EU)', 'EXPORT');
         Clear(GenBusinessPostingGroup);
-        LibraryInventoryFN.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'INNERBETR', 'Intercompany', '');
+        BETFNLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'INNERBETR', 'Intercompany', '');
         Clear(GenBusinessPostingGroup);
-        LibraryInventoryFN.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'KBS', 'Komponentenbeistellung', '');
+        BETFNLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'KBS', 'Komponentenbeistellung', '');
         Clear(GenBusinessPostingGroup);
-        LibraryInventoryFN.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'NATIONAL', 'Inländ. Debitoren und Kreditoren', 'NATIONAL');
+        BETFNLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'NATIONAL', 'Inländ. Debitoren und Kreditoren', 'NATIONAL');
 
         // Create G/L Accounts #todo SKR03
         clear(GLAccount);
@@ -235,31 +236,31 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // Create VAT Posting Setup
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, '', 'OHNE MWST', 0, 'OHNE MWST');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, '', 'OHNE MWST', 0, 'OHNE MWST');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup.Modify();
 
         // "" - OHNE MWST
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, '', 'OHNE MWST', 0, 'OHNE MWST');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, '', 'OHNE MWST', 0, 'OHNE MWST');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup.Modify();
 
         // "" - VAT19
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, '', 'VAT19', 0, 'OHNE MWST');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, '', 'VAT19', 0, 'OHNE MWST');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup.Modify();
 
         // "" - VAT7
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, '', 'VAT7', 0, 'OHNE MWST');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, '', 'VAT7', 0, 'OHNE MWST');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup.Modify();
 
         // EU - OHNE MWST
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'EU', 'OHNE MWST', 0, 'OHNE MWST');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EU', 'OHNE MWST', 0, 'OHNE MWST');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -268,7 +269,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // EU - VAT19
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'EU', 'VAT19', 0, 'VAT19');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EU', 'VAT19', 0, 'VAT19');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -277,7 +278,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // EU - VAT7
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'EU', 'VAT7', 0, 'VAT7');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EU', 'VAT7', 0, 'VAT7');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -286,7 +287,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // EXPORT - OHNE MWST
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'EXPORT', 'OHNE MWST', 0, 'OHNE MWST');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EXPORT', 'OHNE MWST', 0, 'OHNE MWST');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -295,7 +296,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // EXPORT - VAT19
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'EXPORT', 'VAT19', 0, 'VAT19');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EXPORT', 'VAT19', 0, 'VAT19');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -304,7 +305,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // EXPORT - VAT7
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'EXPORT', 'VAT7', 0, 'VAT7');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EXPORT', 'VAT7', 0, 'VAT7');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -313,7 +314,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // NATIONAL - EUST
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'NATIONAL', 'EUST', 0, 'EUST');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'NATIONAL', 'EUST', 0, 'EUST');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -322,7 +323,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // NATIONAL - OHNE MWST
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'NATIONAL', 'OHNE MWST', 0, 'OHNE MWST');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'NATIONAL', 'OHNE MWST', 0, 'OHNE MWST');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -331,7 +332,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // NATIONAL - VAT19
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'NATIONAL', 'VAT19', 19, 'VAT19');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'NATIONAL', 'VAT19', 19, 'VAT19');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -340,7 +341,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // NATIONAL - VAT7
         Clear(VATPostingSetup);
-        LibraryInventoryFN.CreateVATPostingSetup(VATPostingSetup, 'NATIONAL', 'VAT7', 7, 'VAT7');
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'NATIONAL', 'VAT7', 7, 'VAT7');
         VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
         VATPostingSetup."Sales VAT Account" := GLAccount."No.";
         VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
@@ -350,7 +351,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // General Posting Setup
         // "" - HANDEL
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -377,7 +378,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "" - OHNE MWST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'OHNE MWST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'OHNE MWST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -404,7 +405,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "" - PRODUKTION
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'PRODUKTION');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'PRODUKTION');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -431,7 +432,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "" - ROHMAT
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'ROHMAT');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'ROHMAT');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -458,7 +459,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "" - SONST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'SONST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'SONST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -485,7 +486,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EU" - HANDEL
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -512,7 +513,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EU" - OHNE MWST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'OHNE MWST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'OHNE MWST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -539,7 +540,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EU" - PRODUKTION
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'PRODUKTION');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'PRODUKTION');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -566,7 +567,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EU" - ROHMAT
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'ROHMAT');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'ROHMAT');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -593,7 +594,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EU" - SERVICES
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'SERVICES');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'SERVICES');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -620,7 +621,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EU" - SONST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'SONST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'SONST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -647,7 +648,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EXPORT" - HANDEL
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -674,7 +675,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EXPORT" - OHNE MWST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'OHNE MWST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'OHNE MWST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -701,7 +702,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EXPORT" - PRODUKTION
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'PRODUKTION');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'PRODUKTION');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -728,7 +729,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EXPORT" - ROHMAT
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'ROHMAT');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'ROHMAT');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -755,7 +756,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EXPORT" - SERVICES
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'SERVICES');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'SERVICES');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -782,7 +783,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EXPORT" - SONST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'SONST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'SONST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -809,7 +810,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "INNERBETR" - HANDEL
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -836,7 +837,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "INNERBETR" - OHNE MWST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'OHNE MWST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'OHNE MWST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -863,7 +864,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "INNERBETR" - ROHMAT
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'ROHMAT');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'ROHMAT');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -890,7 +891,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "INNERBETR" - SONST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'SONST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'SONST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -917,7 +918,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "KBS" - HANDEL
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'KBS', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'KBS', 'HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -944,7 +945,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "KBS" - ROHMAT
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'KBS', 'ROHMAT');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'KBS', 'ROHMAT');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -971,7 +972,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "NATIONAL" - HANDEL
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -998,7 +999,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "NATIONAL" - OHNE MWST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'OHNE MWST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'OHNE MWST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -1025,7 +1026,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "NATIONAL" - PRODUKTION
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'PRODUKTION');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'PRODUKTION');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -1052,7 +1053,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "NATIONAL" - ROHMAT
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'ROHMAT');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'ROHMAT');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -1079,7 +1080,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "NATIONAL" - SERVICES
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'SERVICES');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'SERVICES');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -1106,7 +1107,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "NATIONAL" - SONST
         Clear(GeneralPostingSetup);
-        LibraryInventoryFN.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'SONST');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'SONST');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -1133,17 +1134,17 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // Create Customer Posting Groups
         Clear(CustomerPostingGroup);
-        LibraryInventoryFN.CreateCustomerPostingGroup(CustomerPostingGroup, 'AUSLAND', 'Ausland');
+        BETFNLibraryInventory.CreateCustomerPostingGroup(CustomerPostingGroup, 'AUSLAND', 'Ausland');
         CustomerPostingGroup."Receivables Account" := GLAccount."No.";
         CustomerPostingGroup.Modify();
 
         Clear(CustomerPostingGroup);
-        LibraryInventoryFN.CreateCustomerPostingGroup(CustomerPostingGroup, 'EU', 'EU');
+        BETFNLibraryInventory.CreateCustomerPostingGroup(CustomerPostingGroup, 'EU', 'EU');
         CustomerPostingGroup."Receivables Account" := GLAccount."No.";
         CustomerPostingGroup.Modify();
 
         Clear(CustomerPostingGroup);
-        LibraryInventoryFN.CreateCustomerPostingGroup(CustomerPostingGroup, 'INLAND', 'Inland');
+        BETFNLibraryInventory.CreateCustomerPostingGroup(CustomerPostingGroup, 'INLAND', 'Inland');
         CustomerPostingGroup."Receivables Account" := GLAccount."No.";
         CustomerPostingGroup.Modify();
 
@@ -1159,20 +1160,20 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // beterna SKe 18.12.2019
         // Create FN Customer Price Groups
         // Code: Description_P: CurrencyCode: VATProdPostGrPrice_P:  AllowInvoiceDisc_P:AllowLineDisc_P: PriceInclVAT_P:
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_AT', 'Online Shop Österreich', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_CH', 'Online Shop Schweiz', 'CHF', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_DE', 'Online Shop Deutschland ', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_AT', 'Outlet AT', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_CH', 'Outlet CH', 'CHF', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_DE', ' Outlet DE', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL', 'Einzelhandel Deutschland', '', 'NATIONAL', false, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_AT', 'Retail AT', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_CH', 'Retail CH', 'CHF', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_DE', 'Retail DE', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS', 'Großhandel Deutschland', '', '', true, true, false);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-AT', 'Großhandel Österreich', '', '', true, true, false);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-CH', 'Großhandel Schweiz', 'CHF', '', true, true, false);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-GB', 'Großhandel Großbritannien', '', '', true, true, false);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_AT', 'Online Shop Österreich', '', '', true, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_CH', 'Online Shop Schweiz', 'CHF', '', true, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_DE', 'Online Shop Deutschland ', '', '', true, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_AT', 'Outlet AT', '', '', true, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_CH', 'Outlet CH', 'CHF', '', true, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_DE', ' Outlet DE', '', '', true, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL', 'Einzelhandel Deutschland', '', 'NATIONAL', false, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_AT', 'Retail AT', '', '', true, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_CH', 'Retail CH', 'CHF', '', true, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_DE', 'Retail DE', '', '', true, true, true);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS', 'Großhandel Deutschland', '', '', true, true, false);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-AT', 'Großhandel Österreich', '', '', true, true, false);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-CH', 'Großhandel Schweiz', 'CHF', '', true, true, false);
+        BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-GB', 'Großhandel Großbritannien', '', '', true, true, false);
 
         FashionSetup.Get();
         FashionSetup."Retail Price Group" := 'RETAIL';
@@ -1187,9 +1188,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // beterna SKe 18.12.2019
         // Create FN currencies
         Clear(Currency);
-        LibraryInventoryFN.CreateCurrency(Currency, 'CHF', 'Schweizer Franken');
+        BETFNLibraryInventory.CreateCurrency(Currency, 'CHF', 'Schweizer Franken');
         Clear(Currency);
-        LibraryInventoryFN.CreateCurrency(Currency, 'USD', 'US-Dollar');
+        BETFNLibraryInventory.CreateCurrency(Currency, 'USD', 'US-Dollar');
     end;
 
     local procedure CreateNoSeries()
@@ -1208,63 +1209,63 @@ codeunit 92019 "BET FN Create FN Demo Data"
         SalesReceivablesSetup.Get();
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'DEB', 'Debitor', true, true, 'D00010', 'D99990');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'DEB', 'Debitor', true, true, 'D00010', 'D99990');
         SalesReceivablesSetup."Customer Nos." := 'DEB';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-ANGEB', 'Verkaufsangebot', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-ANGEB', 'Verkaufsangebot', true, false, '1001', '1999');
         SalesReceivablesSetup."Quote Nos." := 'V-ANGEB';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-RAHMEN', 'Rahmenauftrag', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-RAHMEN', 'Rahmenauftrag', true, false, '1001', '1999');
         SalesReceivablesSetup."Blanket Order Nos." := 'V-RAHMEN';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-AUFTR-1', 'Verkaufsauftrag', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-AUFTR-1', 'Verkaufsauftrag', true, false, '1001', '1999');
         SalesReceivablesSetup."Order Nos." := 'V-AUFTR-1';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'S-RETORD', 'Verkaufsreklamation', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'S-RETORD', 'Verkaufsreklamation', true, false, '1001', '1999');
         SalesReceivablesSetup."Return Order Nos." := 'S-RETORD';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-RG', 'Verkaufsrechnung', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-RG', 'Verkaufsrechnung', true, false, '1001', '1999');
         SalesReceivablesSetup."Invoice Nos." := 'V-RG';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-RG+', 'Geb. Verkaufsrechnung', true, false, '103001', '103999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-RG+', 'Geb. Verkaufsrechnung', true, false, '103001', '103999');
         SalesReceivablesSetup."Posted Invoice Nos." := 'V-RG+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-GS', 'Verkaufsgutschrift', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-GS', 'Verkaufsgutschrift', true, false, '1001', '1999');
         SalesReceivablesSetup."Credit Memo Nos." := 'V-GS';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-GS+', 'Geb. Verkaufsgutschrift', true, false, '104001', '104999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-GS+', 'Geb. Verkaufsgutschrift', true, false, '104001', '104999');
         SalesReceivablesSetup."Posted Credit Memo Nos." := 'V-GS+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-LIEF', 'Verkaufslieferung', true, false, '102001', '102999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-LIEF', 'Verkaufslieferung', true, false, '102001', '102999');
         SalesReceivablesSetup."Posted Shipment Nos." := 'V-LIEF';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-EING', 'Geb. Verkaufseingang', true, false, '107001', '107999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-EING', 'Geb. Verkaufseingang', true, false, '107001', '107999');
         SalesReceivablesSetup."Posted Return Receipt Nos." := 'V-EING';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-MAHN', 'Mahnung', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-MAHN', 'Mahnung', true, false, '1001', '1999');
         SalesReceivablesSetup."Reminder Nos." := 'V-MAHN';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-MAHN+', 'Registrierte Mahnung', true, false, '105001', '105999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-MAHN+', 'Registrierte Mahnung', true, false, '105001', '105999');
         SalesReceivablesSetup."Issued Reminder Nos." := 'V-MAHN+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-ZINSRG', 'Zinsrechnung', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-ZINSRG', 'Zinsrechnung', true, false, '1001', '1999');
         SalesReceivablesSetup."Fin. Chrg. Memo Nos." := 'V-ZINSRG';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'V-ZINSRG+', 'Registrierte Zinsrechnungen', true, false, '106001', '106999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-ZINSRG+', 'Registrierte Zinsrechnungen', true, false, '106001', '106999');
         SalesReceivablesSetup."Issued Fin. Chrg. M. Nos." := 'V-ZINSRG+';
 
         SalesReceivablesSetup."Posted Prepmt. Inv. Nos." := 'V-RG+';
@@ -1275,51 +1276,51 @@ codeunit 92019 "BET FN Create FN Demo Data"
         WarehouseSetup.Get();
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-EING', 'Wareneingang', true, false, 'EING000001', 'EING999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-EING', 'Wareneingang', true, false, 'EING000001', 'EING999999');
         WarehouseSetup."Whse. Receipt Nos." := 'LOG-EING';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-AUSG', 'Gebuchter Wareneingang', true, false, 'GEWE000001', 'GEWE999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-AUSG', 'Gebuchter Wareneingang', true, false, 'GEWE000001', 'GEWE999999');
         WarehouseSetup."Whse. Ship Nos." := 'LOG-AUSG';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-EANF', 'Einlagerung', true, false, 'EINL000001', 'EINL999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-EANF', 'Einlagerung', true, false, 'EINL000001', 'EINL999999');
         WarehouseSetup."Whse. Internal Put-away Nos." := 'LOG-EANF';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-KANF', 'Interne Kommiss.-Anforderung', true, false, 'KA000001', 'KA999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-KANF', 'Interne Kommiss.-Anforderung', true, false, 'KA000001', 'KA999999');
         WarehouseSetup."Whse. Pick Nos." := 'LOG-KANF';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-EINL', 'Einlagerung', true, false, 'EINL000001', 'EINL999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-EINL', 'Einlagerung', true, false, 'EINL000001', 'EINL999999');
         WarehouseSetup."Whse. Put-away Nos." := 'LOG-EINL';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-KOMM', 'Kommissionierung', true, false, 'KOMM000001', 'KOMM999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-KOMM', 'Kommissionierung', true, false, 'KOMM000001', 'KOMM999999');
         WarehouseSetup."Whse. Pick Nos." := 'LOG-KOMM';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-EING+', 'Gebuchter Wareneingang', true, false, 'GEWE000001', 'GEWE999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-EING+', 'Gebuchter Wareneingang', true, false, 'GEWE000001', 'GEWE999999');
         WarehouseSetup."Posted Whse. Receipt Nos." := 'LOG-EING+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-AUSG+', 'Gebuchter Warenausgang', true, false, 'GEWA000001', 'GEWA999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-AUSG+', 'Gebuchter Warenausgang', true, false, 'GEWA000001', 'GEWA999999');
         WarehouseSetup."Posted Whse. Shipment Nos." := 'LOG-AUSG+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-EINL+', 'Reg Einlagerung', true, false, 'REINL00001', 'REINL99999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-EINL+', 'Reg Einlagerung', true, false, 'REINL00001', 'REINL99999');
         WarehouseSetup."Registered Whse. Pick Nos." := 'LOG-EINL+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-KOMM+', 'Registr. Kommissionierung', true, false, 'REGK000001', 'REGK999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-KOMM+', 'Registr. Kommissionierung', true, false, 'REGK000001', 'REGK999999');
         WarehouseSetup."Whse. Movement Nos." := 'LOG-KOMM+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-LPUML', 'Registr. Lagerpl.-Umlagerung', true, false, 'RELU000001', 'RELU999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-LPUML', 'Registr. Lagerpl.-Umlagerung', true, false, 'RELU000001', 'RELU999999');
         WarehouseSetup."Registered Whse. Movement Nos." := 'LOG-LPUML';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LOG-LPUML+', 'Registr. Lagerpl.-Umlagerung', true, false, 'RELU000001', 'RELU999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LOG-LPUML+', 'Registr. Lagerpl.-Umlagerung', true, false, 'RELU000001', 'RELU999999');
         WarehouseSetup."Whse. Receipt Nos." := 'LOG-LPUML+';
 
         WarehouseSetup.Modify();
@@ -1328,58 +1329,58 @@ codeunit 92019 "BET FN Create FN Demo Data"
         PurchasesPayablesSetup.Get();
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'KRED', 'Kreditor', true, false, '70300', '70500');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'KRED', 'Kreditor', true, false, '70300', '70500');
         PurchasesPayablesSetup."Vendor Nos." := 'KRED';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'E-ANFR', 'Einkaufsanfrage', true, false, '70300', '70500');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-ANFR', 'Einkaufsanfrage', true, false, '70300', '70500');
         PurchasesPayablesSetup."Quote Nos." := 'E-ANFR';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'E-RAHMEN', 'Rahmenbestellung', true, false, '70300', '70500');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-RAHMEN', 'Rahmenbestellung', true, false, '70300', '70500');
         PurchasesPayablesSetup."Blanket Order Nos." := 'E-RAHMEN';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'E-BEST', 'Bestellung', true, false, '70300', '70500');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-BEST', 'Bestellung', true, false, '70300', '70500');
         PurchasesPayablesSetup."Order Nos." := 'E-BEST';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'EK-REKL', 'Einkaufsreklamation', true, false, '70300', '70500');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'EK-REKL', 'Einkaufsreklamation', true, false, '70300', '70500');
         PurchasesPayablesSetup."Return Order Nos." := 'EK-REKL';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'E-RG', 'Einkaufsrechnung', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-RG', 'Einkaufsrechnung', true, false, '1001', '1999');
         PurchasesPayablesSetup."Invoice Nos." := 'E-RG';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'E-RG+', 'Geb. Einkaufsrechnung', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-RG+', 'Geb. Einkaufsrechnung', true, false, '1001', '1999');
         PurchasesPayablesSetup."Posted Invoice Nos." := 'E-RG+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'E-GS', 'Einkaufsgutschrift', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-GS', 'Einkaufsgutschrift', true, false, '1001', '1999');
         PurchasesPayablesSetup."Credit Memo Nos." := 'E-GS';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'E-GS+', 'Geb. Einkaufsgutschrift', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-GS+', 'Geb. Einkaufsgutschrift', true, false, '1001', '1999');
         PurchasesPayablesSetup."Posted Credit Memo Nos." := 'E-GS+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'E-LIEF', 'Einkaufslieferung', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-LIEF', 'Einkaufslieferung', true, false, '1001', '1999');
         PurchasesPayablesSetup."Posted Receipt Nos." := 'E-LIEF';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'E-AUSG', 'Geb. Einkaufsausgang', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-AUSG', 'Geb. Einkaufsausgang', true, false, '1001', '1999');
         PurchasesPayablesSetup."Posted Return Shpt. Nos." := 'E-AUSG';
 
         PurchasesPayablesSetup."Posted Prepmt. Inv. Nos." := 'E-RG+';
         PurchasesPayablesSetup."Posted Prepmt. Cr. Memo Nos." := 'E-GS+';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'EKLIEFANM', 'Einkaufslieferanmahnung', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'EKLIEFANM', 'Einkaufslieferanmahnung', true, false, '1001', '1999');
         PurchasesPayablesSetup."Delivery Reminder Nos." := 'EKLIEFANM';
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'EKLIEFANM+', 'Reg. Einkaufslieferanmahnung', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'EKLIEFANM+', 'Reg. Einkaufslieferanmahnung', true, false, '1001', '1999');
         PurchasesPayablesSetup."Issued Delivery Reminder Nos." := 'EKLIEFANM+';
 
         PurchasesPayablesSetup.Modify();
@@ -1388,36 +1389,36 @@ codeunit 92019 "BET FN Create FN Demo Data"
         InventorySetup.Get();
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'ARTIKEL', 'Fashion Artikel', true, false, '5000000', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ARTIKEL', 'Fashion Artikel', true, false, '5000000', '');
         InventorySetup."Item Nos." := NoSeries.Code;
         InventorySetup."Nonstock Item Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'U-AUFTR', 'Umlagerungsauftrag', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'U-AUFTR', 'Umlagerungsauftrag', true, false, '1001', '1999');
         InventorySetup."Transfer Order Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'U-AUSG', 'Umlagerungsausgang', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'U-AUSG', 'Umlagerungsausgang', true, false, '1001', '1999');
         InventorySetup."Posted Transfer Shpt. Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'U-EING', 'Umlagerungseingang', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'U-EING', 'Umlagerungseingang', true, false, '1001', '1999');
         InventorySetup."Posted Transfer Rcpt. Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LAG-EINLAG', 'Lagereinlagerung', true, false, 'LEIN000001', 'LEIN999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-EINLAG', 'Lagereinlagerung', true, false, 'LEIN000001', 'LEIN999999');
         InventorySetup."Inventory Put-away Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LAG-EINL+', 'Gebuchte Lagereinlagerung', true, false, 'GLEI000001', 'GLEI999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-EINL+', 'Gebuchte Lagereinlagerung', true, false, 'GLEI000001', 'GLEI999999');
         InventorySetup."Posted Invt. Put-away Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LAG-KOMM', 'Lagerkommissionierung', true, false, 'LKOM000001', 'LKOM999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-KOMM', 'Lagerkommissionierung', true, false, 'LKOM000001', 'LKOM999999');
         InventorySetup."Inventory Pick Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LAG-KOMM+', 'Gebuchte Lagerkommissionierung', true, false, 'GLKO000001', 'GLKO999999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-KOMM+', 'Gebuchte Lagerkommissionierung', true, false, 'GLKO000001', 'GLKO999999');
         InventorySetup."Posted Invt. Pick Nos." := NoSeries.Code;
 
         // Clear(NoSeries);
@@ -1446,95 +1447,95 @@ codeunit 92019 "BET FN Create FN Demo Data"
         FashionSetup.Get();
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'EAN', 'Nummernserie EAN-Codes', true, false, '200000000000', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'EAN', 'Nummernserie EAN-Codes', true, false, '200000000000', '');
         FashionSetup."EAN Codes" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'PRODPLAN', 'Nummernserie PRODPLAN', true, false, 'PP00000', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'PRODPLAN', 'Nummernserie PRODPLAN', true, false, 'PP00000', '');
         FashionSetup.Productplanning := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'KOMMRECH', 'Nummernserie KOMMRECH', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'KOMMRECH', 'Nummernserie KOMMRECH', true, false, '1001', '1999');
         FashionSetup."Consignment Invoices" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'ORDOP', 'Nummernserie ORDOP', true, false, 'OP00000', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORDOP', 'Nummernserie ORDOP', true, false, 'OP00000', '');
         FashionSetup.Replenishments := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'PACKAGE', 'Paket', true, false, 'P000001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'PACKAGE', 'Paket', true, false, 'P000001', '');
         FashionSetup.Packages := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'NOS', 'NOS Vorschläge', true, false, 'NOSV00001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'NOS', 'NOS Vorschläge', true, false, 'NOSV00001', '');
         FashionSetup."NOS Proposal" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'WGV600', 'Sortimente', true, false, '600-0000', '600-9999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'WGV600', 'Sortimente', true, false, '600-0000', '600-9999');
         FashionSetup.Bundle := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'AVIS', 'Avis', true, false, 'ADV00001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'AVIS', 'Avis', true, false, 'ADV00001', '');
         FashionSetup.Advices := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'AVIS+', 'Avis gebucht', true, false, 'ADVP00001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'AVIS+', 'Avis gebucht', true, false, 'ADVP00001', '');
         FashionSetup."Posted Advice Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'WE_BUCH', 'Nummernserie WE_BUCH', true, false, 'RB00000', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'WE_BUCH', 'Nummernserie WE_BUCH', true, false, 'RB00000', '');
         FashionSetup."Receipt Book" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'VERTEILUNG', 'VT00000', true, false, 'VT00000', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'VERTEILUNG', 'VT00000', true, false, 'VT00000', '');
         FashionSetup.Distributions := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT', 'AS00000', true, false, 'AS00000', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT', 'AS00000', true, false, 'AS00000', '');
         FashionSetup."Retail Price Reductions" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT+', 'GAS000000', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT+', 'GAS000000', true, false, '1001', '1999');
         FashionSetup."Posted Retail Price Reductions" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'BONI', 'BO00000', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'BONI', 'BO00000', true, false, '1001', '1999');
         FashionSetup.Gratifications := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'GBO', 'Geb. Bonusbelege', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'GBO', 'Geb. Bonusbelege', true, false, '1001', '1999');
         FashionSetup."Posted Gratifications" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'INVABSCH', 'Nummernserie INVABSCH', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INVABSCH', 'Nummernserie INVABSCH', true, false, '1001', '1999');
         FashionSetup.Stocktakings := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'INVFACHKON', 'Nummernserie INVFACHKON', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INVFACHKON', 'Nummernserie INVFACHKON', true, false, '1001', '1999');
         FashionSetup."Stocktaking Bin Check" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'DRUCKJOB', 'Nummernserie DRUCKJOB', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'DRUCKJOB', 'Nummernserie DRUCKJOB', true, false, '1001', '1999');
         FashionSetup."Label Print Job Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'ZUTEILUNG', 'Nummernserie ZUTEILUNG', true, false, 'ZT00000', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ZUTEILUNG', 'Nummernserie ZUTEILUNG', true, false, 'ZT00000', '');
         FashionSetup.Allocations := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'KORRSTORNO', 'Korrekturbelege', true, false, 'KS00000', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'KORRSTORNO', 'Korrekturbelege', true, false, 'KS00000', '');
         FashionSetup."Sales Order Corrections" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'KORRSTO+', 'Geb. Korrekturbelege', true, false, 'GKS00001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'KORRSTO+', 'Geb. Korrekturbelege', true, false, 'GKS00001', '');
         FashionSetup."Posted Sales Order Corrections" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'VKVERTEILE', 'Verkaufsverteiler', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'VKVERTEILE', 'Verkaufsverteiler', true, false, '1001', '1999');
         FashionSetup."Sales Distribution" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Umschichtungsbelege', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Umschichtungsbelege', true, false, '1001', '1999');
         FashionSetup.Redistribution := NoSeries.Code;
 
         // Clear(NoSeries);
@@ -1542,35 +1543,35 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // FashionSetup."Group Ident Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LIEFERKETT', '', true, false, '1001', '1999');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LIEFERKETT', '', true, false, '1001', '1999');
         FashionSetup."Process Chain Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'ORDERVORSC', 'Ordervorschlag', true, false, 'OV000001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORDERVORSC', 'Ordervorschlag', true, false, 'OV000001', '');
         FashionSetup."Order Proposal Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'ORDSPLIT', '', true, false, 'OS000001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORDSPLIT', '', true, false, 'OS000001', '');
         FashionSetup."Delivery Distribution Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LAG-KORR', 'Lagerkorrektur', true, false, 'LK000001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-KORR', 'Lagerkorrektur', true, false, 'LK000001', '');
         FashionSetup."Logistic Corr. Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'LAG-KORR+', '', true, false, 'LKG00001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-KORR+', '', true, false, 'LKG00001', '');
         FashionSetup."Posted Logistic Corr. Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'L - FREIGHT', 'Ladeliste Logistik', true, false, 'LL0000001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'L - FREIGHT', 'Ladeliste Logistik', true, false, 'LL0000001', '');
         FashionSetup."Freight List Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'L - FREIGHT+', 'Ladeliste Registriert Logistik', true, false, 'RLL0000001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'L - FREIGHT+', 'Ladeliste Registriert Logistik', true, false, 'RLL0000001', '');
         FashionSetup."Registered Freight List Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'COLLINVOIC', 'Sammelrechnungsliste', true, false, 'CI000001', '');
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'COLLINVOIC', 'Sammelrechnungsliste', true, false, 'CI000001', '');
         FashionSetup."Collective Invoice Nos." := NoSeries.Code;
 
         FashionSetup.Modify();
@@ -1595,19 +1596,19 @@ codeunit 92019 "BET FN Create FN Demo Data"
     begin
         // beterna SKe 20.12.2019
         // Create FN Order Types
-        LibraryInventoryFN.CreateOrderType(OrderType, OrderType.Type::Purchase, 'PREORDER', 'Vororder', false, false);
+        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Purchase, 'PREORDER', 'Vororder', false, false);
         Clear(OrderType);
-        LibraryInventoryFN.CreateOrderType(OrderType, OrderType.Type::Purchase, 'REORDER', 'Nachorder', false, false);
+        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Purchase, 'REORDER', 'Nachorder', false, false);
         Clear(OrderType);
-        LibraryInventoryFN.CreateOrderType(OrderType, OrderType.Type::Purchase, 'ROH', 'Rohmaterial', false, false);
+        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Purchase, 'ROH', 'Rohmaterial', false, false);
         Clear(OrderType);
-        LibraryInventoryFN.CreateOrderType(OrderType, OrderType.Type::Purchase, 'SAMPLE', 'Mustereinkauf', false, false);
+        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Purchase, 'SAMPLE', 'Mustereinkauf', false, false);
         Clear(OrderType);
-        LibraryInventoryFN.CreateOrderType(OrderType, OrderType.Type::Sale, 'SAMPLE', 'Musterlieferung an Kunden', false, false);
+        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Sale, 'SAMPLE', 'Musterlieferung an Kunden', false, false);
         Clear(OrderType);
-        LibraryInventoryFN.CreateOrderType(OrderType, OrderType.Type::Sale, 'SOFORT', 'Sofortauftrag', true, false);
+        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Sale, 'SOFORT', 'Sofortauftrag', true, false);
         Clear(OrderType);
-        LibraryInventoryFN.CreateOrderType(OrderType, OrderType.Type::Sale, 'VORORDER', 'Vororder', false, false);
+        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Sale, 'VORORDER', 'Vororder', false, false);
 
         // use order types in test data
         FashionSetup.Get();
@@ -1631,7 +1632,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         FashionSetup.Get();
 
         // 01
-        LibraryInventoryFN.CreateLocation(Location, '01', 'Zentrallager Großhandel', false, false, false, true, true); //WE/WA
+        BETFNLibraryInventory.CreateLocation(Location, '01', 'Zentrallager Großhandel', false, false, false, true, true); //WE/WA
         Location.Address := 'Bornaer Str. 19';
         Location.Validate("Post Code", '04229');
         Location.Validate(City, 'Leipzig');
@@ -1654,7 +1655,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // 02
         clear(Location);
-        LibraryInventoryFN.CreateLocation(Location, '02', 'Zentralllager Einzelhandel', false, false, false, true, true); //WE/WA
+        BETFNLibraryInventory.CreateLocation(Location, '02', 'Zentralllager Einzelhandel', false, false, false, true, true); //WE/WA
         Location.Address := 'Bornaer Str. 19';
         Location.Validate("Post Code", '04229');
         Location.Validate(City, 'Leipzig');

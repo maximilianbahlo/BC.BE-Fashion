@@ -1,6 +1,6 @@
 /// <summary>
 /// COD wird genutzt zur Aktivierung, Initialisierung, Deaktivierung von Fashion Tests in CRONUS-Standardfunktionen.
-/// COD wird nicht (!) genutzt zur Testdatenerstellung -> CreateFashionDemoData.Codeunit.al
+/// COD wird nicht (!) genutzt zur Testdatenerstellung -> Codeunit "BET FN Create FN Demo Data"
 /// </summary>
 codeunit 92025 "BET FN Initialize BE-Fashion"
 {
@@ -8,6 +8,9 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
     trigger OnRun()
     begin
     end;
+
+    var
+        LibraryWarehouse: Codeunit "Library - Warehouse";
 
     /// <summary>
     /// Grundlegende Fashion Einrichtung aktivieren
@@ -56,6 +59,11 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
 
         // Warenausgang
         EnableInitQtyToShipInWhseShipment();
+        EnableWarehouseShimentChecks();
+        EnableCompleteWhseShipment();
+
+        // Wareneingang
+        EnableCompleteWhseReceipts();
 
         // Reklagrund in Verkaufsgutschrif & -reklamation
         EnableReturnReasonInSalesDocs();
@@ -80,9 +88,6 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
 
         // Warehouse Setup
         InitWarehouseSetup();
-
-        // Warenausgang
-        EnableWarehouseShimentChecks();
 
         // Fashion IC
         EnableFashionIC();
@@ -118,6 +123,11 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
 
         // Warenausgang
         DisableInitQtyToShipInWhseShipment();
+        DisableWarehouseShimentChecks();
+        DisableCompleteWhseShipment();
+
+        // Wareneingang
+        DisableCompleteWhseReceipts();
 
         // Reklagrund in Verkaufsgutschrif & -reklamation
         DisableReturnReasonInSalesDocs();
@@ -141,9 +151,6 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
         DisableExpRecDateInPurchOrder();
         DisableOrderDateInPurchOrder();
         DisablePurchOrderReleaseChecks();
-
-        // Warenausgang
-        DisableWarehouseShimentChecks();
 
         // Fashion IC
         DisableFashionIC();
@@ -459,6 +466,25 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
         end;
     end;
 
+    /// <summary>
+    /// Create warehouse journal template and batch name for be-warehouse setup.
+    /// </summary>
+    procedure InitMDEWhseJournal(LocationCode: Code[10])
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        WarehouseJournalTemplate: Record "Warehouse Journal Template";
+        WarehouseJournalBatch: Record "Warehouse Journal Batch";
+    begin
+        // beterna SKe 29.05.2019
+        // Vorgabelänge für Lagerplatzcode deaktivieren
+        BETFNBEWarehouseSetup.Get();
+        LibraryWarehouse.CreateWhseJournalTemplate(WarehouseJournalTemplate, WarehouseJournalTemplate.Type::Item);
+        LibraryWarehouse.CreateWhseJournalBatch(WarehouseJournalBatch, WarehouseJournalTemplate.Name, LocationCode);
+        BETFNBEWarehouseSetup."MDE Whse. J. Template" := WarehouseJournalTemplate.Name;
+        BETFNBEWarehouseSetup."MDE Whse. J. Batch Name" := WarehouseJournalBatch.Name;
+        BETFNBEWarehouseSetup.Modify();
+    end;
+
     procedure EnableExpRecDateInPurchOrder()
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -740,6 +766,24 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
         FashionSetup.Modify();
     end;
 
+    procedure EnableCompleteWhseReceipts()
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+    begin
+        FashionSetup.Get();
+        FashionSetup."Complete Whse. Receipts" := true;
+        FashionSetup.Modify();
+    end;
+
+    procedure DisableCompleteWhseReceipts()
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+    begin
+        FashionSetup.Get();
+        FashionSetup."Complete Whse. Receipts" := false;
+        FashionSetup.Modify();
+    end;
+
     procedure EnableUseCalendarForSale()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -774,6 +818,30 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
         FashionSetup_LT.Get();
         FashionSetup_LT."Use Calendar for Purchase" := false;
         FashionSetup_LT.Modify();
+    end;
+
+    /// <summary>
+    /// Nachgelagerte FN Whse Buchung aktivieren
+    /// </summary>
+    procedure EnableFNWhseEntryPosting()
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+    begin
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := true;
+        BETFNBEWarehouseSetup.Modify();
+    end;
+
+    /// <summary>
+    /// Nachgelagerte FN Whse Buchung deaktivieren
+    /// </summary>
+    procedure DisableFNWhseEntryPosting()
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+    begin
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := false;
+        BETFNBEWarehouseSetup.Modify();
     end;
 
 }

@@ -442,7 +442,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICInboxTransaction_LT.SetRange("Transaction No.", ICInboxTransaction_PT."Transaction No.");
         ICInboxTransaction_LT.SetRange("IC Partner Code", ICInboxTransaction_PT."IC Partner Code");
         ICInboxTransaction_LT.SetRange("Transaction Source", ICInboxTransaction_PT."Transaction Source");
-        ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_PT."Document Type"); // statt "Document Type" - eigene FN-Typen
+        ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_PT."Document Type");
         ICInboxTransaction_LT.LockTable();
         if ICInboxTransaction_LT.Find('-') then begin
             if ICInboxTransaction_LT."Line Action" = ICInboxTransaction_LT."Line Action"::"No Action" then begin
@@ -500,11 +500,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                             Error(CannotDeleteWasAlreadyAdvisedOrPostedErr, NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
                     end;
                 else begin
-                    if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then begin
-                        Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
-                        Error(CannotChangeWasAlreadyAdvisedOrPostedErr, Field_LT."Field Caption", NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                        if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then begin
+                            Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
+                            Error(CannotChangeWasAlreadyAdvisedOrPostedErr, Field_LT."Field Caption", NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                        end;
                     end;
-                end;
             end;
         end else begin
             SalesLine_LT.CalcFields("BET FN Outstanding Qty In Whse");
@@ -529,16 +529,16 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                             Error(CannotDeleteWasAlreadyAllocatedOrPostedErr, NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
                     end;
                 else begin
-                    // BEDAV USC 06.07.15...
-                    // statt: IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN
-                    if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
-                        (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0)
-                    then begin
-                        // ...BEDAV USC 06.07.15
-                        Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
-                        Error(CannotChangeWasAlreadyAllocatedOrPostedErr, Field_LT."Field Caption", NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                        // BEDAV USC 06.07.15...
+                        // statt: IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN
+                        if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
+                            (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0)
+                        then begin
+                            // ...BEDAV USC 06.07.15
+                            Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
+                            Error(CannotChangeWasAlreadyAllocatedOrPostedErr, Field_LT."Field Caption", NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                        end;
                     end;
-                end;
             end;
         end;
     end;
@@ -1656,6 +1656,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
         SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
         SalesInvoiceLine_LT.SetFilter("Shipment No.", '<>%1', '');
+        SalesInvoiceLine_LT.LockTable();
         if SalesInvoiceLine_LT.Find('-') then begin
             repeat
                 if not TempSalesShipmentHeader_LTT.Get(SalesInvoiceLine_LT."Shipment No.") then begin
@@ -1711,6 +1712,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 if CurrentWhseRcptNo_P <> '' then
                     ICInboxTransaction_LT.SetFilter("BET FN Warehouse Receipt No", '<>%1', CurrentWhseRcptNo_P);
 
+                ICInboxTransaction_LT.LockTable();
                 if not ICInboxTransaction_LT.IsEmpty() then
                     exit(false);
 
@@ -2403,11 +2405,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                     end;
                 else begin
-                    if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then begin
-                        Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
-                        Error(YouCannotChangeAlreadyAdvisedOrPostedErr, Field_LT."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
+                        if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then begin
+                            Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
+                            Error(YouCannotChangeAlreadyAdvisedOrPostedErr, Field_LT."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
+                        end;
                     end;
-                end;
             end;
         end else begin
             SalesLine_LT.CalcFields("BET FN Outstanding Qty In Whse");
@@ -2430,14 +2432,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                             Error(YouCannotDeleteAlreadyAllocatedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
                     end;
                 else begin
-                    // beterna IC TB 04.09.17 ...
-                    //IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then begin
-                    if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0) then begin
-                        // ... beterna IC TB 04.09.17
-                        Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
-                        Error(YouCannotChangeAlreadyAllocatedOrPostedErr, Field_LT."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
+                        // beterna IC TB 04.09.17 ...
+                        //IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then begin
+                        if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0) then begin
+                            // ... beterna IC TB 04.09.17
+                            Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
+                            Error(YouCannotChangeAlreadyAllocatedOrPostedErr, Field_LT."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
+                        end;
                     end;
-                end;
             end;
         end;
     end;

@@ -3,6 +3,7 @@ codeunit 92000 "BET FN Library - Sales"
     var
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryPurchase: Codeunit "Library - Purchase";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         LibraryUtility: Codeunit "Library - Utility";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
@@ -11,6 +12,7 @@ codeunit 92000 "BET FN Library - Sales"
         LibraryERM: Codeunit "Library - ERM";
         LibrarySales: Codeunit "Library - Sales";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
 
     trigger OnRun()
     begin
@@ -32,7 +34,7 @@ codeunit 92000 "BET FN Library - Sales"
         Counter: Integer;
     begin
         IF CustomerCode_P = '' THEN
-            CustomerCode_P := LibrarySales.CreateCustomerNo();
+            CustomerCode_P := CreateCustomerNo();
 
         SalesHeader.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerCode_P);
@@ -81,10 +83,10 @@ codeunit 92000 "BET FN Library - Sales"
         Counter: Integer;
     begin
         IF CustomerCode_P = '' THEN
-            CustomerCode_P := LibrarySales.CreateCustomerNo();
+            CustomerCode_P := CreateCustomerNo();
 
         SalesHeader.SetHideValidationDialog(true);
-        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::"Return Order", LibrarySales.CreateCustomerNo());
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::"Return Order", CustomerCode_P);
         SalesHeader.Validate("Location Code", LocationCode);
 
         // Use retail customer price group
@@ -344,7 +346,6 @@ codeunit 92000 "BET FN Library - Sales"
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
         Location: Record Location;
-        Location2: Record Location;
         OrderType: Record "BET FN Order Type";
         SalesLine: Record "Sales Line";
         Quantity: Decimal;
@@ -356,14 +357,14 @@ codeunit 92000 "BET FN Library - Sales"
         // Transfer-from  -> require Shipment
 
         // Create customer with transfer location code
-        Customer.Get(LibrarySales.CreateCustomerNo());
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
         Customer."BET FN Transfer Customer" := true;
         Customer."BET FN Transfer Cust Loc Code" := Location.Code;
         Customer.Modify();
 
         // Set "Transfer with Invoice/Cr. Memo"
         if TransfWithInvoiceCrMemo then begin
-            Location.Validate("BET FN Buying From Vendor No", LibraryPurchase.CreateVendorNo());
+            Location.Validate("BET FN Buying From Vendor No", BETFNLibraryPurchase.CreateVendorNo());
             Location.Validate("BET FN Sell To Customer No", Customer."No.");
             Location."BET FN Trans With Inv Cr Memo" := true;
             Location.Modify();
@@ -431,14 +432,14 @@ codeunit 92000 "BET FN Library - Sales"
             LibraryWarehouse.CreateLocationWMS(Location2, false, false, false, true, false);  // Transfer-to  -> require receive yyy
 
         // Create customer with transfer location code
-        Customer.Get(LibrarySales.CreateCustomerNo());
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
         Customer."BET FN Transfer Customer" := true;
         Customer."BET FN Transfer Cust Loc Code" := Location.Code;
         Customer.Modify();
 
         // Set "Transfer with Invoice/Cr. Memo"
         if TransfWithInvoiceCrMemo then begin
-            Location.Validate("BET FN Buying From Vendor No", LibraryPurchase.CreateVendorNo());
+            Location.Validate("BET FN Buying From Vendor No", BETFNLibraryPurchase.CreateVendorNo());
             Location.Validate("BET FN Sell To Customer No", Customer."No.");
             Location."BET FN Trans With Inv Cr Memo" := true;
             Location.Modify();
@@ -615,9 +616,12 @@ codeunit 92000 "BET FN Library - Sales"
     /// </summary>
     /// <param name="PurchaseHeader"></param>
     /// <param name="SalesHeader"></param>
-    procedure CreateDropShipmentPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header")
+    procedure CreateDropShipmentPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; VendorNo: Code[20])
     begin
-        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, '');
+        if VendorNo = '' then
+            VendorNo := BETFNLibraryPurchase.CreateVendorNo();
+
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, VendorNo);
         PurchaseHeader.Validate("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
         PurchaseHeader.Validate("Ship-to Code", SalesHeader."Ship-to Code");
         PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
@@ -662,7 +666,7 @@ codeunit 92000 "BET FN Library - Sales"
         Counter: Integer;
     begin
         if CustomerCode_P = '' then
-            CustomerCode_P := LibrarySales.CreateCustomerNo();
+            CustomerCode_P := CreateCustomerNo();
 
         LibrarySales.CreateSalesHeader(SalesHeader_PT, SalesHeader_PT."Document Type"::"Credit Memo", CustomerCode_P);
         SalesHeader_PT.Validate("Location Code", LocationCode_P);
@@ -700,7 +704,7 @@ codeunit 92000 "BET FN Library - Sales"
         Counter: Integer;
     begin
         if CustomerCode_P = '' then
-            CustomerCode_P := LibrarySales.CreateCustomerNo();
+            CustomerCode_P := CreateCustomerNo();
 
         LibrarySales.CreateSalesHeader(SalesHeader_PT, SalesHeader_PT."Document Type"::Invoice, CustomerCode_P);
         SalesHeader_PT.Validate("Location Code", LocationCode_P);
@@ -725,7 +729,7 @@ codeunit 92000 "BET FN Library - Sales"
     begin
         WarehouseShipmentLine.SetRange("Source Document", SourceDocument);
         WarehouseShipmentLine.SetRange("Source No.", SourceNo);
-        WarehouseShipmentLine.FindFirst;
+        WarehouseShipmentLine.FindFirst();
         exit(WarehouseShipmentLine."No.");
     end;
 
@@ -736,12 +740,17 @@ codeunit 92000 "BET FN Library - Sales"
     begin
         WarehouseActivityLine.SetRange("Source No.", SourceNo);
         WarehouseActivityLine.SetRange("Activity Type", Type);
-        WarehouseActivityLine.FindFirst;
+        WarehouseActivityLine.FindFirst();
 
         WarehouseActivityHeader.SetRange(Type, Type);
         WarehouseActivityHeader.SetRange("No.", WarehouseActivityLine."No.");
-        WarehouseActivityHeader.FindFirst;
+        WarehouseActivityHeader.FindFirst();
         LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
+    end;
+
+    procedure CreateCustomerNo(): Code[20]
+    begin
+        exit(LibrarySales.CreateCustomerWithVATBusPostingGroup('NATIONAL'));
     end;
 }
 

@@ -5,18 +5,19 @@ codeunit 92011 "BET FN Transfer Documents"
     Subtype = Test;
 
     var
+        Assert: Codeunit Assert;
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibraryTransferFN: Codeunit "BET FN Library - Transfer";
-        LibraryWarehouse: Codeunit "Library - Warehouse";
-        LibraryVariableStorage: Codeunit "Library - Variable Storage";
-        LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
+        LibraryERM: Codeunit "Library - ERM";
+        LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryInventory: Codeunit "Library - Inventory";
         LibrarySales: Codeunit "Library - Sales";
-        LibraryERM: Codeunit "Library - ERM";
-        LibraryPurchase: Codeunit "Library - Purchase";
+        LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryUtility: Codeunit "Library - Utility";
-        Assert: Codeunit Assert;
+        LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
         IsInitialized_G: Boolean;
 
     [Test]
@@ -244,8 +245,8 @@ codeunit 92011 "BET FN Transfer Documents"
         LibraryERM.CreateCountryRegion(CountryRegion);
         ToLocation."Country/Region Code" := CountryRegion.Code;
         ToLocation."BET FN Trans With Inv Cr Memo" := TRUE;
-        ToLocation.Validate("BET FN Sell To Customer No", LibrarySales.CreateCustomerNo());
-        ToLocation.Validate("BET FN Buying From Vendor No", LibraryPurchase.CreateVendorNo());
+        ToLocation.Validate("BET FN Sell To Customer No", BETFNLibrarySales.CreateCustomerNo());
+        ToLocation.Validate("BET FN Buying From Vendor No", BETFNLibraryPurchase.CreateVendorNo());
         ToLocation.Modify();
 
         // [GIVEN] UA mit Reklamationsgrund erstellen

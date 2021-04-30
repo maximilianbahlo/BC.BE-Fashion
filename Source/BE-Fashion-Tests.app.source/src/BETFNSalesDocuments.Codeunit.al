@@ -17,6 +17,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         isInitialized: Boolean;
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1 = field, %2 = value, %3  = table';
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
@@ -420,7 +421,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data. mit FN Lagerplatzbuchung.
         Initialize();
-        EnableFNWhseEntryPosting();
+        InitializeBeFashion.EnableFNWhseEntryPosting();
 
         // [GIVEN] Lagerort mit Lagerplätzen anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
@@ -480,7 +481,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        DisableFNWhseEntryPosting();
+        InitializeBeFashion.DisableFNWhseEntryPosting();
     end;
 
     [Test]
@@ -505,7 +506,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data. mit FN Lagerplatzbuchung.
         Initialize();
-        EnableFNWhseEntryPosting();
+        InitializeBeFashion.EnableFNWhseEntryPosting();
 
         // [GIVEN] Lagerort mit Lagerplätzen anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
@@ -572,7 +573,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        DisableFNWhseEntryPosting();
+        InitializeBeFashion.DisableFNWhseEntryPosting();
     end;
 
     [Test]
@@ -605,7 +606,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data. mit FN Lagerplatzbuchung.
         Initialize();
-        EnableFNWhseEntryPosting();
+        InitializeBeFashion.EnableFNWhseEntryPosting();
 
         // [GIVEN] 3 Verkaufsaufträge anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
@@ -711,7 +712,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        DisableFNWhseEntryPosting();
+        InitializeBeFashion.DisableFNWhseEntryPosting();
     end;
 
     [Test]
@@ -721,7 +722,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         WhseShipNo: Code[20];
     begin
         // beterna SKe 11.07.2019
@@ -778,7 +778,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Verkaufsauftrag Debitor mit Sperrgrund für erstellen.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        Customer.Get(LibrarySales.CreateCustomerNo());
+        Customer.Get(LibrarySalesFN.CreateCustomerNo());
         LibrarySalesFN.CreateCustomerBlockReason(CustomerBlockReason, FALSE, FALSE, TRUE, 0);
         Customer."BET FN Customer Block Rsn Code" := CustomerBlockReason.Code;
         Customer.Modify();
@@ -825,7 +825,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Verkaufsauftrag & Warenausgang für Debitor mit EDI Partner und aktiver OUT ORDRSP Erstellung anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        Customer.Get(LibrarySales.CreateCustomerNo());
+        Customer.Get(LibrarySalesFN.CreateCustomerNo());
         LibraryEDIFN.CreateEDIPartner(EDIPartner);
         Customer."BET FN EDI Partner Code" := EDIPartner.Code;
         Customer.Modify();
@@ -874,7 +874,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Create Customer with same Customer Price Group as Sales Price
-        CustomerNo := LibrarySales.CreateCustomerNo();
+        CustomerNo := LibrarySalesFN.CreateCustomerNo();
 
         SalesPrice.Reset();
         SalesPrice.SetRange("Sales Type", SalesPrice."Sales Type"::"Customer Price Group");
@@ -912,7 +912,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine2: Record "Sales Line";
         SalesPrice: Record "Sales Price";
         SalesPrice2: Record "Sales Price";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         CustomerNo: Code[20];
     begin
         // beterna SKe 06.08.2019
@@ -934,7 +933,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryInventoryFN.CreateSalesPrice(SalesPrice2, Item."No.", SalesPrice."Sales Type"::"Customer Price Group", SalesPrice."Sales Code", CALCDATE('<+7d>', WorkDate()), '', '', '', 0, LibraryRandom.RandDecInRange(101, 120, 2));
 
         // [GIVEN] Create Customer with same customer price group as sales prices
-        CustomerNo := LibrarySales.CreateCustomerNo();
+        CustomerNo := LibrarySalesFN.CreateCustomerNo();
 
         Customer.Get(CustomerNo);
         Customer.Validate("Customer Price Group", SalesPrice."Sales Code");
@@ -1151,7 +1150,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [WHEN] Trigger RecreateSalesLines() by validating new customer no.
         SalesHeader.SetHideValidationDialog(true);
-        Customer.Get(LibrarySales.CreateCustomerNo());
+        Customer.Get(LibrarySalesFN.CreateCustomerNo());
         Customer.Validate("BET FN Agent No", Agent.Code);
         Customer.Modify();
         SalesHeader.Validate("Sell-to Customer No.", Customer."No.");
@@ -2050,7 +2049,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
     begin
         // beterna SKe 11.05.2020
         // [FEATURE] [Sales]
@@ -2246,7 +2244,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order
         Initialize();
-        DisableFNWhseEntryPosting();
+        InitializeBeFashion.DisableFNWhseEntryPosting();
 
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
         LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
@@ -2299,7 +2297,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order
         Initialize();
-        EnableFNWhseEntryPosting();
+        InitializeBeFashion.EnableFNWhseEntryPosting();
 
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
         LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
@@ -2366,7 +2364,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySalesFN.CreateDropShipmentSalesLines(SalesHeader);
 
         // [GIVEN] Create drop shipment purchase order.
-        LibrarySalesFN.CreateDropShipmentPurchaseOrder(PurchaseHeader, SalesHeader);
+        LibrarySalesFN.CreateDropShipmentPurchaseOrder(PurchaseHeader, SalesHeader, '');
 
         // [WHEN] Receive purchase order (post).
         LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
@@ -2408,7 +2406,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [WHEN] Create sales order.
         LibraryWarehouse.CreateLocationWMS(Location_LT, false, false, false, false, false);
         LibrarySalesFN.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, false, '');
-        SalesHeader_LT.Validate("Shipment Date", Today);
+        SalesHeader_LT.Validate("Shipment Date", WorkDate());
         SalesHeader_LT.Modify();
 
         // [THEN] Check if sales lines have the same shipment date as the sales header
@@ -2439,11 +2437,10 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         NoSeriesManagement: Codeunit NoSeriesManagement;
         SalesGetShipment: Codeunit "Sales-Get Shipment";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         CustomerCode: Code[20];
         PostedSaleShipmentNo: Code[20];
         PostedSaleShipmentNo2: Code[20];
-        ShipmentNoTxt: Label 'Shipment No. %1 (%2):', Comment = '%1';
+        ShipmentNoTxt: Label 'Shipment No. %1 (%2):', Comment = '%1 %2';
         Description: Text;
     begin
         // beterna SKe 11.02.2021
@@ -2455,7 +2452,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] Create 1st sales order, create & post warehouse shipment.
-        CustomerCode := LibrarySales.CreateCustomerNo();
+        CustomerCode := LibrarySalesFN.CreateCustomerNo();
         LibraryInventory.CreateShippingAgent(ShippingAgent);
 
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
@@ -2672,30 +2669,6 @@ codeunit 92003 "BET FN Sales Documents"
         WhsePostShipmentFN.RUN(WarehouseShipmentLine);  // FN Buchungsfunktion
     end;
 
-    /// <summary>
-    /// Nachgelagerte FN Whse Buchung aktivieren
-    /// </summary>
-    procedure EnableFNWhseEntryPosting()
-    var
-        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
-    begin
-        BEWarehouseSetup.Get();
-        BEWarehouseSetup."Fashion Whse. Entry Posting" := true;
-        BEWarehouseSetup.Modify();
-    end;
-
-    /// <summary>
-    /// Nachgelagerte FN Whse Buchung aktivieren
-    /// </summary>
-    procedure DisableFNWhseEntryPosting()
-    var
-        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
-    begin
-        BEWarehouseSetup.Get();
-        BEWarehouseSetup."Fashion Whse. Entry Posting" := false;
-        BEWarehouseSetup.Modify();
-    end;
-
     local procedure VerifyGLEntry(DocumentNo: Code[20]; Amount: Decimal)
     var
         GLEntry: Record "G/L Entry";
@@ -2787,7 +2760,6 @@ codeunit 92003 "BET FN Sales Documents"
     var
         SalesHeader: Record "Sales Header";
         CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
