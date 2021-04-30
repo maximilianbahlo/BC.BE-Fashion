@@ -6,18 +6,18 @@ codeunit 92003 "BET FN Sales Documents"
 
     var
         Assert: Codeunit Assert;
-        LibraryEDIFN: Codeunit "BET FN Library - EDI";
+        BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         LibraryInventory: Codeunit "Library - Inventory";
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibraryPurchase: Codeunit "Library - Purchase";
         LibraryRandom: Codeunit "Library - Random";
         LibrarySales: Codeunit "Library - Sales";
-        LibrarySalesFN: Codeunit "BET FN Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
         isInitialized: Boolean;
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1 = field, %2 = value, %3  = table';
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
@@ -44,7 +44,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
 
         // [WHEN] Create Sales Order.
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [THEN] Verify Sales Order created.
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
@@ -84,7 +84,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
 
         // [GIVEN] Create Sales Order.
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Delete Sales Order.
         SalesHeader.DELETE(TRUE);
@@ -116,7 +116,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Release sales order.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -147,7 +147,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
 
         // [GIVEN] Create sales Order.
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
@@ -183,7 +183,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Post sales order as ship and invoice.
         PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
@@ -220,7 +220,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Release sales order, create & post warehouse shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -229,8 +229,8 @@ codeunit 92003 "BET FN Sales Documents"
         PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // Post warehouse document as ship.
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
 
         // [THEN] Verify posted quantity in shipment document. Compare posted whse shipment line and sales line.
         SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
@@ -274,15 +274,15 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order and post warehouse shipment with sales invoice creation.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with shipment
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // Post warehouse document as ship.
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, TRUE);
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, TRUE);
 
         // [THEN] Verify "Quantity Posted" in shipment document.
         SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
@@ -342,7 +342,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [WHEN] Create sales return order.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [THEN] Verify that sales return order was created.
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
@@ -367,7 +367,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create Sales Return Order.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [WHEN] Release Sales Return Order.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -391,7 +391,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [WHEN] Create Sales Return Order and post & invoice.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
         LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE); // Ship, Invoice
 
         // [THEN] Verify posting of Sales Return Order, G/L Entry, Customer Ledger Entry, Value Entry and VAT Entry.
@@ -421,13 +421,13 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data. mit FN Lagerplatzbuchung.
         Initialize();
-        InitializeBeFashion.EnableFNWhseEntryPosting();
+        BETFNInitializeBEFashion.EnableFNWhseEntryPosting();
 
         // [GIVEN] Lagerort mit Lagerplätzen anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
 
         // [GIVEN] Verkaufsauftrag anlegen
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, TRUE, ''); // Use Bins
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, TRUE, ''); // Use Bins
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
@@ -481,7 +481,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        InitializeBeFashion.DisableFNWhseEntryPosting();
+        BETFNInitializeBEFashion.DisableFNWhseEntryPosting();
     end;
 
     [Test]
@@ -506,13 +506,13 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data. mit FN Lagerplatzbuchung.
         Initialize();
-        InitializeBeFashion.EnableFNWhseEntryPosting();
+        BETFNInitializeBEFashion.EnableFNWhseEntryPosting();
 
         // [GIVEN] Lagerort mit Lagerplätzen anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
 
         // [GIVEN] Verkaufsauftrag anlegen
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, TRUE, ''); // Use Bins
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, TRUE, ''); // Use Bins
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
@@ -528,8 +528,8 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // Post Warehouse Document as Ship.
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
 
         // [THEN] Verify Sales Shipment Line Count with Sales Line Count.
         SalesShipmentHeader.Get(PostedSaleShipmentNo);
@@ -573,7 +573,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        InitializeBeFashion.DisableFNWhseEntryPosting();
+        BETFNInitializeBEFashion.DisableFNWhseEntryPosting();
     end;
 
     [Test]
@@ -593,7 +593,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         WarehouseSourceFilter: Record "Warehouse Source Filter";
-        WarehouseJournalLineBuffer: Codeunit "BET FN Warehouse Jnl Ln Buf";
+        BETFNWarehouseJnlLnBuf: Codeunit "BET FN Warehouse Jnl Ln Buf";
         ILECountBeforePosting: Integer;
         SalesLineCount: Integer;
         SalesLineCount2: Integer;
@@ -606,13 +606,13 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data. mit FN Lagerplatzbuchung.
         Initialize();
-        InitializeBeFashion.EnableFNWhseEntryPosting();
+        BETFNInitializeBEFashion.EnableFNWhseEntryPosting();
 
         // [GIVEN] 3 Verkaufsaufträge anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
         // 1st Sales Order
         SalesHeader3.SetHideValidationDialog(TRUE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, TRUE, ''); // Use Bins
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, TRUE, ''); // Use Bins
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
@@ -621,7 +621,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // 2nd Sales Order
         SalesHeader3.SetHideValidationDialog(TRUE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader2, Location.Code, TRUE, ''); // Use Bins
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader2, Location.Code, TRUE, ''); // Use Bins
         LibrarySales.ReleaseSalesDocument(SalesHeader2);
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader2."No.");
@@ -629,9 +629,9 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLineCount2 := SalesLine.Count;
 
         // 3rd Sales Order
-        CLEAR(LibrarySalesFN);
+        CLEAR(BETFNLibrarySales);
         SalesHeader3.SetHideValidationDialog(TRUE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader3, Location.Code, TRUE, ''); // Use Bins
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader3, Location.Code, TRUE, ''); // Use Bins
         LibrarySales.ReleaseSalesDocument(SalesHeader3);
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader3."No.");
@@ -642,7 +642,7 @@ codeunit 92003 "BET FN Sales Documents"
         ILECountBeforePosting := ItemLedgerEntry.Count;
 
         // [WHEN] Create and Post Warehouse Shipment for multiple Sales Orders
-        LibrarySalesFN.CreateWarehouseShipmentHeader_FN(WarehouseShipmentHeader, SalesHeader."Location Code");
+        BETFNLibrarySales.CreateWarehouseShipmentHeader_FN(WarehouseShipmentHeader, SalesHeader."Location Code");
         LibraryWarehouse.CreateWarehouseSourceFilter(WarehouseSourceFilter, WarehouseSourceFilter.Type::Outbound);
         WarehouseSourceFilter.Validate("Source No. Filter", SalesHeader."No." + '|' + SalesHeader2."No." + '|' + SalesHeader3."No.");
         WarehouseSourceFilter.Modify();
@@ -666,7 +666,7 @@ codeunit 92003 "BET FN Sales Documents"
         PostWarehouseShipment(WarehouseShipmentHeader."No.", FALSE);
 
         // [THEN] Global Buffer is empty after posting
-        WarehouseJournalLineBuffer.GetWhseJnlLinesFromBuffer_FN(WarehouseJournalLine);
+        BETFNWarehouseJnlLnBuf.GetWhseJnlLinesFromBuffer_FN(WarehouseJournalLine);
         Assert.Compare(WarehouseJournalLine.COUNT, 0);
 
         // [THEN] Find 3 Sales Shipments
@@ -712,7 +712,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        InitializeBeFashion.DisableFNWhseEntryPosting();
+        BETFNInitializeBEFashion.DisableFNWhseEntryPosting();
     end;
 
     [Test]
@@ -731,11 +731,11 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Setup FN demonstration data.
         Initialize();
         LibrarySales.SetStockoutWarning(FALSE);
-        InitializeBeFashion.EnableInitQtyToShipInWhseShipment();
+        BETFNInitializeBEFashion.EnableInitQtyToShipInWhseShipment();
 
         // [WHEN] Create sales order and create/release warehouse shipment
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
         WhseShipNo := ReleaseWarehouseDocument(SalesHeader."No.");
@@ -754,14 +754,14 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
+        BETFNInitializeBEFashion.DisableInitQtyToShipInWhseShipment();
     end;
 
     [Test]
     procedure SalesOrderWhseShipmentForBlockedCustomer()
     var
         Customer: Record Customer;
-        CustomerBlockReason: Record "BET FN Customer Block Reason";
+        BETFNCustomerBlockReason: Record "BET FN Customer Block Reason";
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         NoSeriesManagement: Codeunit NoSeriesManagement;
@@ -778,20 +778,20 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Verkaufsauftrag Debitor mit Sperrgrund für erstellen.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        Customer.Get(LibrarySalesFN.CreateCustomerNo());
-        LibrarySalesFN.CreateCustomerBlockReason(CustomerBlockReason, FALSE, FALSE, TRUE, 0);
-        Customer."BET FN Customer Block Rsn Code" := CustomerBlockReason.Code;
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
+        BETFNLibrarySales.CreateCustomerBlockReason(BETFNCustomerBlockReason, FALSE, FALSE, TRUE, 0);
+        Customer."BET FN Customer Block Rsn Code" := BETFNCustomerBlockReason.Code;
         Customer.Modify();
 
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, Customer."No.");
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, Customer."No.");
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // [WHEN] WA freigeben/buchen
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        ASSERTERROR LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        ASSERTERROR BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
 
         // [THEN] Fehlermeldung verhindert Freigabe
         if System.GlobalLanguage() = 1031 then begin // support de-de error message
@@ -809,8 +809,8 @@ codeunit 92003 "BET FN Sales Documents"
     procedure CreateOUTORDRSPOnWarehouseRelease()
     var
         Customer: Record Customer;
-        EDIExportHandler: Record "BET FN EDI Export Handler";
-        EDIPartner: Record "BET FN EDI Partner";
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+        BETFNEDIPartner: Record "BET FN EDI Partner";
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         NoSeriesManagement: Codeunit NoSeriesManagement;
@@ -825,14 +825,14 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Verkaufsauftrag & Warenausgang für Debitor mit EDI Partner und aktiver OUT ORDRSP Erstellung anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        Customer.Get(LibrarySalesFN.CreateCustomerNo());
-        LibraryEDIFN.CreateEDIPartner(EDIPartner);
-        Customer."BET FN EDI Partner Code" := EDIPartner.Code;
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        Customer."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Customer.Modify();
-        EDIPartner."Create OUT ORDRSP" := TRUE;
-        EDIPartner.Modify();
+        BETFNEDIPartner."Create OUT ORDRSP" := TRUE;
+        BETFNEDIPartner.Modify();
 
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, Customer."No.");
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, Customer."No.");
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
@@ -842,11 +842,11 @@ codeunit 92003 "BET FN Sales Documents"
         ReleaseWarehouseDocument(SalesHeader."No.");
 
         // [THEN] Es wurde ein EDI Export Posten erstellt
-        EDIExportHandler.Reset();
-        EDIExportHandler.SetRange("Source Type", DATABASE::"Sales Header");
-        EDIExportHandler.SetRange("Source Subtype", SalesHeader."Document Type");
-        EDIExportHandler.SetRange("Source No.", SalesHeader."No.");
-        Assert.RecordIsNotEmpty(EDIExportHandler);
+        BETFNEDIExportHandler.Reset();
+        BETFNEDIExportHandler.SetRange("Source Type", DATABASE::"Sales Header");
+        BETFNEDIExportHandler.SetRange("Source Subtype", SalesHeader."Document Type");
+        BETFNEDIExportHandler.SetRange("Source No.", SalesHeader."No.");
+        Assert.RecordIsNotEmpty(BETFNEDIExportHandler);
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
@@ -871,10 +871,10 @@ codeunit 92003 "BET FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Item. Sales Price has Suggested Retail Price.
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Create Customer with same Customer Price Group as Sales Price
-        CustomerNo := LibrarySalesFN.CreateCustomerNo();
+        CustomerNo := BETFNLibrarySales.CreateCustomerNo();
 
         SalesPrice.Reset();
         SalesPrice.SetRange("Sales Type", SalesPrice."Sales Type"::"Customer Price Group");
@@ -920,20 +920,20 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data..
         Initialize();
-        InitializeBeFashion.EnableSalesPricePerShipmentDate();
+        BETFNInitializeBEFashion.EnableSalesPricePerShipmentDate();
 
         // [GIVEN] Create item with 2 sales prices for same customer price group. 1st starts today and end today+6d, 2nd starts in today+7d.
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         SalesPrice.Reset();
         SalesPrice.SetRange("Item No.", Item."No.");
         SalesPrice.SetRange("Price Includes VAT", TRUE);
         SalesPrice.FindFirst();
         SalesPrice."Ending Date" := CALCDATE('<+6d>', WorkDate());
         SalesPrice.Modify();
-        LibraryInventoryFN.CreateSalesPrice(SalesPrice2, Item."No.", SalesPrice."Sales Type"::"Customer Price Group", SalesPrice."Sales Code", CALCDATE('<+7d>', WorkDate()), '', '', '', 0, LibraryRandom.RandDecInRange(101, 120, 2));
+        BETFNLibraryInventory.CreateSalesPrice(SalesPrice2, Item."No.", SalesPrice."Sales Type"::"Customer Price Group", SalesPrice."Sales Code", CALCDATE('<+7d>', WorkDate()), '', '', '', 0, LibraryRandom.RandDecInRange(101, 120, 2));
 
         // [GIVEN] Create Customer with same customer price group as sales prices
-        CustomerNo := LibrarySalesFN.CreateCustomerNo();
+        CustomerNo := BETFNLibrarySales.CreateCustomerNo();
 
         Customer.Get(CustomerNo);
         Customer.Validate("Customer Price Group", SalesPrice."Sales Code");
@@ -960,7 +960,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        InitializeBeFashion.DisableSalesPricePerShipmentDate();
+        BETFNInitializeBEFashion.DisableSalesPricePerShipmentDate();
     end;
 
     procedure CreateBinAndBinContent(var Bin: Record Bin; LocationCode: Code[10]; ItemNo: Code[20]; UnitOfMeasure: Code[10]; IsDefault: Boolean)
@@ -981,8 +981,8 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        Agent: Record "BET FN Agent";
-        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNAgent: Record "BET FN Agent";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
         NoOfDocComLines: Decimal;
         NoOfSalesLines: Decimal;
     begin
@@ -997,9 +997,9 @@ codeunit 92003 "BET FN Sales Documents"
         // Create location.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN.CreateAgent(Agent);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        SalesHeader.Validate("BET FN Agent No", Agent.Code);
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
         SalesHeader.Modify();
 
         // [WHEN] Release sales order
@@ -1014,29 +1014,29 @@ codeunit 92003 "BET FN Sales Documents"
             SalesLine.TESTFIELD("BET FN Agent No", SalesHeader."BET FN Agent No");
 
             // check existence (on sales line insert)
-            DocumentCommissionLine.Reset();
-            DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
-            DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
-            DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
-            DocumentCommissionLine.FindFirst();
-            DocumentCommissionLine.TESTFIELD("Agent No.", SalesLine."BET FN Agent No");
-            DocumentCommissionLine.TestField("Commission Code", Agent."Commission Code");
-            DocumentCommissionLine.TestField("Commission %", Agent."Commission %");
-            DocumentCommissionLine.TestField("Original Commission Code", DocumentCommissionLine."Commission Code");
-            DocumentCommissionLine.TestField("Original Commission %", DocumentCommissionLine."Commission %");
-            DocumentCommissionLine.TestField("Main Agent", true);
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
+            BETFNDocumentCommissionLn.FindFirst();
+            BETFNDocumentCommissionLn.TESTFIELD("Agent No.", SalesLine."BET FN Agent No");
+            BETFNDocumentCommissionLn.TestField("Commission Code", BETFNAgent."Commission Code");
+            BETFNDocumentCommissionLn.TestField("Commission %", BETFNAgent."Commission %");
+            BETFNDocumentCommissionLn.TestField("Original Commission Code", BETFNDocumentCommissionLn."Commission Code");
+            BETFNDocumentCommissionLn.TestField("Original Commission %", BETFNDocumentCommissionLn."Commission %");
+            BETFNDocumentCommissionLn.TestField("Main Agent", true);
 
             // check calculation (on release)
-            DocumentCommissionLine.TESTFIELD(Amount, SalesLine.Amount);
-            DocumentCommissionLine.TESTFIELD("Amount Including VAT", SalesLine."Amount Including VAT");
-            DocumentCommissionLine.TESTFIELD("Discount %", SalesLine."Line Discount %");
+            BETFNDocumentCommissionLn.TESTFIELD(Amount, SalesLine.Amount);
+            BETFNDocumentCommissionLn.TESTFIELD("Amount Including VAT", SalesLine."Amount Including VAT");
+            BETFNDocumentCommissionLn.TESTFIELD("Discount %", SalesLine."Line Discount %");
 
         UNTIL SalesLine.Next() = 0;
 
-        DocumentCommissionLine.Reset();
-        DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
-        DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := DocumentCommissionLine.Count;
+        BETFNDocumentCommissionLn.Reset();
+        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
         NoOfSalesLines := SalesLine.Count;
         Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
 
@@ -1050,8 +1050,8 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        Agent: Record "BET FN Agent";
-        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNAgent: Record "BET FN Agent";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
     begin
         // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [Commission]
@@ -1064,9 +1064,9 @@ codeunit 92003 "BET FN Sales Documents"
         // Create location.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN.CreateAgent(Agent);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        SalesHeader.Validate("BET FN Agent No", Agent.Code);
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
         SalesHeader.Modify();
 
         // [GIVEN] Release sales order
@@ -1081,22 +1081,22 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindSet();
         repeat
-            DocumentCommissionLine.Reset();
-            DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
-            DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
-            DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
-            DocumentCommissionLine.FindSet();
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
+            BETFNDocumentCommissionLn.FindSet();
             repeat
-                DocumentCommissionLine.TestField(Amount, 0);
-                DocumentCommissionLine.TestField("Amount Including VAT", 0);
-                DocumentCommissionLine.TestField("Discount Amount", 0);
-                DocumentCommissionLine.TestField("Currency Code", '');
-                DocumentCommissionLine.TestField("Posting Date", 0D);
-                DocumentCommissionLine.TestField("Calculated Commission %", 0);
-                DocumentCommissionLine.TestField("Commission Amount", 0);
-                DocumentCommissionLine.TestField("Base Amount", 0);
-                DocumentCommissionLine.TestField(Status, DocumentCommissionLine.Status::Open);
-            until DocumentCommissionLine.Next() = 0;
+                BETFNDocumentCommissionLn.TestField(Amount, 0);
+                BETFNDocumentCommissionLn.TestField("Amount Including VAT", 0);
+                BETFNDocumentCommissionLn.TestField("Discount Amount", 0);
+                BETFNDocumentCommissionLn.TestField("Currency Code", '');
+                BETFNDocumentCommissionLn.TestField("Posting Date", 0D);
+                BETFNDocumentCommissionLn.TestField("Calculated Commission %", 0);
+                BETFNDocumentCommissionLn.TestField("Commission Amount", 0);
+                BETFNDocumentCommissionLn.TestField("Base Amount", 0);
+                BETFNDocumentCommissionLn.TestField(Status, BETFNDocumentCommissionLn.Status::Open);
+            until BETFNDocumentCommissionLn.Next() = 0;
         until SalesLine.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done.
@@ -1111,8 +1111,8 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         SalesLine2: Record "Sales Line";
         Location: Record Location;
-        Agent: Record "BET FN Agent";
-        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNAgent: Record "BET FN Agent";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
         NoOfSalesLines: Decimal;
         NoOfDocComLines: Decimal;
     begin
@@ -1127,8 +1127,8 @@ codeunit 92003 "BET FN Sales Documents"
         // Create location
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         // Create agent
-        LibrarySalesFN.CreateAgent(Agent);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // [GIVEN] Renumber sales line line nos (simulate AutoSplitKey).
         SalesLine.Reset();
@@ -1145,13 +1145,13 @@ codeunit 92003 "BET FN Sales Documents"
         NoOfSalesLines := SalesLine.Count;
 
         // validate agent no. to trigger commission line creation
-        SalesHeader.Validate("BET FN Agent No", Agent.Code);
+        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
         SalesHeader.Modify();
 
         // [WHEN] Trigger RecreateSalesLines() by validating new customer no.
         SalesHeader.SetHideValidationDialog(true);
-        Customer.Get(LibrarySalesFN.CreateCustomerNo());
-        Customer.Validate("BET FN Agent No", Agent.Code);
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
+        Customer.Validate("BET FN Agent No", BETFNAgent.Code);
         Customer.Modify();
         SalesHeader.Validate("Sell-to Customer No.", Customer."No.");
         SalesHeader.Modify();
@@ -1162,17 +1162,17 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindSet();
         repeat
-            DocumentCommissionLine.Reset();
-            DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
-            DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
-            DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
-            DocumentCommissionLine.FindFirst();
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
+            BETFNDocumentCommissionLn.FindFirst();
         until SalesLine.Next() = 0;
 
-        DocumentCommissionLine.Reset();
-        DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
-        DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := DocumentCommissionLine.Count;
+        BETFNDocumentCommissionLn.Reset();
+        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
         Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
 
         // Tear Down: Cleanup of Setup Done.
@@ -1199,8 +1199,8 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order with agent.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateAgent(BETFNAgent);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
         SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
         SalesHeader.Modify();
 
@@ -1208,7 +1208,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.ReopenSalesDocument(SalesHeader);
 
         // [WHEN] Change agent
-        LibrarySalesFN.CreateAgent(BETFNAgent2);
+        BETFNLibrarySales.CreateAgent(BETFNAgent2);
         SalesHeader.Validate("BET FN Agent No", BETFNAgent2.Code);
         SalesHeader.Modify();
 
@@ -1247,8 +1247,8 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        Agent: Record "BET FN Agent";
-        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNAgent: Record "BET FN Agent";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
     begin
         // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [Commission]
@@ -1261,9 +1261,9 @@ codeunit 92003 "BET FN Sales Documents"
         // Create location.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN.CreateAgent(Agent);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        SalesHeader.Validate("BET FN Agent No", Agent.Code);
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
         SalesHeader.Modify();
 
         // [WHEN] Change agent on first sales line.
@@ -1272,31 +1272,31 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindFirst();
-        CLEAR(Agent);
-        LibrarySalesFN.CreateAgent(Agent);
-        SalesLine.Validate("BET FN Agent No", Agent.Code);
+        CLEAR(BETFNAgent);
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        SalesLine.Validate("BET FN Agent No", BETFNAgent.Code);
         SalesLine.Modify();
 
         // [THEN] commission line must be updated with new agent.
-        DocumentCommissionLine.Reset();
-        DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
-        DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
-        DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
-        DocumentCommissionLine.FindFirst();
-        DocumentCommissionLine.TestField("Agent No.", SalesLine."BET FN Agent No");
-        DocumentCommissionLine.TestField("Commission Code", Agent."Commission Code");
-        DocumentCommissionLine.TestField("Commission %", Agent."Commission %");
-        DocumentCommissionLine.TestField("Original Commission Code", DocumentCommissionLine."Commission Code");
-        DocumentCommissionLine.TestField("Original Commission %", DocumentCommissionLine."Commission %");
-        DocumentCommissionLine.TestField("Main Agent", true);
+        BETFNDocumentCommissionLn.Reset();
+        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+        BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
+        BETFNDocumentCommissionLn.FindFirst();
+        BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
+        BETFNDocumentCommissionLn.TestField("Commission Code", BETFNAgent."Commission Code");
+        BETFNDocumentCommissionLn.TestField("Commission %", BETFNAgent."Commission %");
+        BETFNDocumentCommissionLn.TestField("Original Commission Code", BETFNDocumentCommissionLn."Commission Code");
+        BETFNDocumentCommissionLn.TestField("Original Commission %", BETFNDocumentCommissionLn."Commission %");
+        BETFNDocumentCommissionLn.TestField("Main Agent", true);
     end;
 
     [Test]
     procedure SalesOrderCreationWithCommissionAndUpdateCommissionCode()
     var
-        Agent: Record "BET FN Agent";
+        BETFNAgent: Record "BET FN Agent";
         BETFNCommission: Record "BET FN Commission";
-        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
@@ -1310,9 +1310,9 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order with commission lines.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateAgent(Agent);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        SalesHeader.Validate("BET FN Agent No", Agent.Code);
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
         SalesHeader.Modify();
 
         // [WHEN] Release sales order
@@ -1326,7 +1326,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.FindSet();
         REPEAT
             Clear(BETFNCommission);
-            LibrarySalesFN.CreateCommission(BETFNCommission);
+            BETFNLibrarySales.CreateCommission(BETFNCommission);
             SalesLine.validate("BET FN Commission Code", BETFNCommission.Code);
             SalesLine.Modify(true);
         UNTIL SalesLine.Next() = 0;
@@ -1340,21 +1340,21 @@ codeunit 92003 "BET FN Sales Documents"
             SalesLine.TESTFIELD("BET FN Agent No", SalesHeader."BET FN Agent No");
 
             // check existence (on sales line insert)
-            DocumentCommissionLine.Reset();
-            DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
-            DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
-            DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
-            DocumentCommissionLine.FindFirst();
-            DocumentCommissionLine.TESTFIELD("Agent No.", SalesLine."BET FN Agent No");
-            DocumentCommissionLine.TestField("Commission Code", SalesLine."BET FN Commission Code");
-            DocumentCommissionLine.TestField("Commission %", 0);
-            DocumentCommissionLine.TestField("Manual Commission", true);
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
+            BETFNDocumentCommissionLn.FindFirst();
+            BETFNDocumentCommissionLn.TESTFIELD("Agent No.", SalesLine."BET FN Agent No");
+            BETFNDocumentCommissionLn.TestField("Commission Code", SalesLine."BET FN Commission Code");
+            BETFNDocumentCommissionLn.TestField("Commission %", 0);
+            BETFNDocumentCommissionLn.TestField("Manual Commission", true);
         UNTIL SalesLine.Next() = 0;
 
-        DocumentCommissionLine.Reset();
-        DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
-        DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := DocumentCommissionLine.Count;
+        BETFNDocumentCommissionLn.Reset();
+        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
         NoOfSalesLines := SalesLine.Count;
         Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
 
@@ -1370,7 +1370,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SalesLine2: Record "Sales Line";
-        SubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
+        BETFNSubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
@@ -1381,13 +1381,13 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales return order.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [WHEN] Create substitute order for all sales return order lines (page action on subform).
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, TRUE);
+        BETFNSubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, TRUE);
 
         // [THEN] Verify substitute order created.
         SalesHeader2.Reset();
@@ -1422,7 +1422,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        SubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
+        BETFNSubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
@@ -1433,13 +1433,13 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales return order.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Create substitute order for all sales return order lines (page action on subform).
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, TRUE);
+        BETFNSubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, TRUE);
 
         // [WHEN] Delete substitute order.
         SalesHeader2.Reset();
@@ -1466,7 +1466,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        SubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
+        BETFNSubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
@@ -1477,13 +1477,13 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales return order.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Create substitute order for all sales return order lines (page action on subform).
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, TRUE);
+        BETFNSubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, TRUE);
 
         // [WHEN] Delete source sales order.
         SalesHeader.DELETE(TRUE);
@@ -1524,7 +1524,7 @@ codeunit 92003 "BET FN Sales Documents"
         Location.Modify();
 
         // [GIVEN] Create Sales Order.
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Find first created sales line
         SalesLine.Reset();
@@ -1552,7 +1552,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create Sales Order.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Trigger amount calculation
         SalesLine.Reset();
@@ -1588,7 +1588,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create Sales Order.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Trigger amount calculation
         SalesLine.Reset();
@@ -1627,7 +1627,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create Sales Order.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Cancel sales order.
         SalesLine.Reset();
@@ -1657,7 +1657,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create Sales Order.
         Initialize();
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Find first sales line.
         SalesLine.Reset();
@@ -1675,7 +1675,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
+        BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [AdvText]
@@ -1685,7 +1685,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order for items with adv text.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader, Location.Code, '');
 
         // [WHEN] Loop through sales lines.
         SalesLine.Reset();
@@ -1694,11 +1694,11 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.FindSet();
         REPEAT
             // [THEN] Adv text must be copied to sales line.
-            AdvancedTextMgtHeader.Reset();
-            AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
-            AdvancedTextMgtHeader.SetRange("Source Field 2", SalesLine."Document No.");
-            AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
-            Assert.RecordIsNotEmpty(AdvancedTextMgtHeader);
+            BETFNAdvancedTextMgtHdr.Reset();
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", SalesLine."Document No.");
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+            Assert.RecordIsNotEmpty(BETFNAdvancedTextMgtHdr);
         UNTIL SalesLine.Next() = 0;
     end;
 
@@ -1708,7 +1708,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
+        BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [AdvText]
@@ -1717,7 +1717,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create sales order for items with adv text.
         Initialize();
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Adv texts must be copied to sales lines.
         SalesLine.Reset();
@@ -1725,11 +1725,11 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindSet();
         REPEAT
-            AdvancedTextMgtHeader.Reset();
-            AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
-            AdvancedTextMgtHeader.SetRange("Source Field 2", SalesLine."Document No.");
-            AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
-            AdvancedTextMgtHeader.FindFirst();
+            BETFNAdvancedTextMgtHdr.Reset();
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", SalesLine."Document No.");
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+            BETFNAdvancedTextMgtHdr.FindFirst();
         UNTIL SalesLine.Next() = 0;
 
         // [WHEN] Delete sales line.
@@ -1739,11 +1739,11 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.DELETEALL(TRUE);
 
         // [THEN] Adv text must be deleted.
-        AdvancedTextMgtHeader.Reset();
-        AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
-        AdvancedTextMgtHeader.SetRange("Source Field 2", SalesLine."Document No.");
-        AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
-        Assert.RecordIsEmpty(AdvancedTextMgtHeader);
+        BETFNAdvancedTextMgtHdr.Reset();
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", SalesLine."Document No.");
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+        Assert.RecordIsEmpty(BETFNAdvancedTextMgtHdr);
     end;
 
     [Test]
@@ -1753,7 +1753,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         Location: Record Location;
         Item: Record Item;
-        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
+        BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
         ItemVariant: Record "Item Variant";
     begin
         // beterna SKe 12.09.2019
@@ -1763,10 +1763,10 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create sales order for items with adv text.
         Initialize();
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Create new item.
-        LibraryInventoryFN.CreateItemFN(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
 
         // [WHEN] Find first sales line and change item no.
         SalesLine.Reset();
@@ -1776,11 +1776,11 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.Validate("No.", Item."No.");
 
         // [THEN] Adv text for sales line must be deleted because new item has no adv. text.
-        AdvancedTextMgtHeader.Reset();
-        AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
-        AdvancedTextMgtHeader.SetRange("Source Field 2", SalesLine."Document No.");
-        AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
-        Assert.RecordIsEmpty(AdvancedTextMgtHeader);
+        BETFNAdvancedTextMgtHdr.Reset();
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", SalesLine."Document No.");
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+        Assert.RecordIsEmpty(BETFNAdvancedTextMgtHdr);
     end;
 
     [Test]
@@ -1798,7 +1798,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create Sales Order.
         Initialize();
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [GIVEN] Add weights to item variant in last sales line.
         SalesLine.Reset();
@@ -1836,7 +1836,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create Sales Order.
         Initialize();
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [GIVEN] Outstanding amount equals amount.
         SalesLine.Reset();
@@ -1889,7 +1889,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create sales order.
         Initialize();
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [GIVEN] Add +10.00 to unit price for all order lines.
         AddToUnitPrice := 10;
@@ -1919,7 +1919,7 @@ codeunit 92003 "BET FN Sales Documents"
         UNTIL SalesLine.Next() = 0;
 
         // [WHEN] Create fashion sales return order for sales order.
-        LibrarySalesFN.CreateSalesReturnOrderForSalesOrder_FN(SalesRetOrdHeader, SalesHeader);
+        BETFNLibrarySales.CreateSalesReturnOrderForSalesOrder_FN(SalesRetOrdHeader, SalesHeader);
 
         // [THEN] Sales return order line must use unit price from posted sales invoice instead of regular price.
         SalesLine.Reset();
@@ -1952,7 +1952,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create sales return order.
         Initialize();
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Add 10% whole discount.
         Discount := 10.0;
@@ -2006,7 +2006,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create sales order with warehouse shipment
         LibrarySales.SetStockoutWarning(false);
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
@@ -2023,7 +2023,7 @@ codeunit 92003 "BET FN Sales Documents"
         until WarehouseShipmentLine.Next() = 0;
 
         // [WHEN] Post warehouse shipment
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Warehouse shipment must be deleted
         SalesLine.Reset();
@@ -2057,12 +2057,12 @@ codeunit 92003 "BET FN Sales Documents"
         Initialize();
 
         // [GIVEN] Disable FashionSetup."Complete Whse. Shipment"
-        InitializeBeFashion.DisableCompleteWhseShipment();
+        BETFNInitializeBEFashion.DisableCompleteWhseShipment();
 
         // [GIVEN] Create sales order with warehouse shipment
         LibrarySales.SetStockoutWarning(false);
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
@@ -2079,7 +2079,7 @@ codeunit 92003 "BET FN Sales Documents"
         until WarehouseShipmentLine.Next() = 0;
 
         // [WHEN] Post warehouse shipment
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Warehouse shipment must NOT be deleted
         SalesLine.Reset();
@@ -2096,7 +2096,7 @@ codeunit 92003 "BET FN Sales Documents"
         until SalesLine.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done.
-        InitializeBeFashion.EnableCompleteWhseShipment();
+        BETFNInitializeBEFashion.EnableCompleteWhseShipment();
     end;
 
     [Test]
@@ -2116,7 +2116,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create sales order with warehouse shipment
         LibrarySales.SetStockoutWarning(false);
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // add a line discount
         SalesLine.Reset();
@@ -2132,8 +2132,8 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Post warehouse shipment
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] FN fields on posted warehouse shipment lines must be filled
         SalesLine.Reset();
@@ -2170,7 +2170,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create sales order with warehouse shipment
         LibrarySales.SetStockoutWarning(false);
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
@@ -2182,8 +2182,8 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
         WarehouseShipmentHeader.FindLast();
 
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] FN fields on posted warehouse shipment header must be filled
         PostedWhseShipmentHeader.Reset();
@@ -2244,16 +2244,16 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order
         Initialize();
-        InitializeBeFashion.DisableFNWhseEntryPosting();
+        BETFNInitializeBEFashion.DisableFNWhseEntryPosting();
 
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
 
         // [WHEN] Post Sales Order with Warehouse Shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Check warehouse entries
         SalesLine.Reset();
@@ -2297,16 +2297,16 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order
         Initialize();
-        InitializeBeFashion.EnableFNWhseEntryPosting();
+        BETFNInitializeBEFashion.EnableFNWhseEntryPosting();
 
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
 
         // [WHEN] Post Sales Order with Warehouse Shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Check Warehouse Entries
         SalesLine.Reset();
@@ -2354,17 +2354,17 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
 
         // [GIVEN] Create drop shipment sales Order.
-        LibrarySalesFN.CreateSalesOrderWithShipToAddress(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesOrderWithShipToAddress(SalesHeader, Location.Code, '');
 
         SalesHeader."Invoice Discount Calculation" := SalesHeader."Invoice Discount Calculation"::Amount;
         SalesHeader."Invoice Discount Value" := 1.0;
-        SalesHeader.Validate("Currency Code", LibrarySalesFN.CreateCurrency());
+        SalesHeader.Validate("Currency Code", BETFNLibrarySales.CreateCurrency());
         SalesHeader.Modify();
 
-        LibrarySalesFN.CreateDropShipmentSalesLines(SalesHeader);
+        BETFNLibrarySales.CreateDropShipmentSalesLines(SalesHeader);
 
         // [GIVEN] Create drop shipment purchase order.
-        LibrarySalesFN.CreateDropShipmentPurchaseOrder(PurchaseHeader, SalesHeader, '');
+        BETFNLibrarySales.CreateDropShipmentPurchaseOrder(PurchaseHeader, SalesHeader, '');
 
         // [WHEN] Receive purchase order (post).
         LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
@@ -2390,7 +2390,7 @@ codeunit 92003 "BET FN Sales Documents"
     [Test]
     procedure ShipmentDateWithoutCalendar()
     var
-        InitializeBeFashion_LC: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
         Location_LT: Record Location;
@@ -2401,11 +2401,11 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Set "Use Calendar for Sale" = false in fashion setup.
         Initialize();
-        InitializeBeFashion_LC.DisableUseCalendarForSale();
+        BETFNInitializeBEFashion.DisableUseCalendarForSale();
 
         // [WHEN] Create sales order.
         LibraryWarehouse.CreateLocationWMS(Location_LT, false, false, false, false, false);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, false, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, false, '');
         SalesHeader_LT.Validate("Shipment Date", WorkDate());
         SalesHeader_LT.Modify();
 
@@ -2420,7 +2420,7 @@ codeunit 92003 "BET FN Sales Documents"
         until SalesLine_LT.Next() = 0;
 
         // Teardown
-        InitializeBeFashion_LC.EnableUseCalendarForSale();
+        BETFNInitializeBEFashion.EnableUseCalendarForSale();
     end;
 
     [Test]
@@ -2452,20 +2452,20 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] Create 1st sales order, create & post warehouse shipment.
-        CustomerCode := LibrarySalesFN.CreateCustomerNo();
+        CustomerCode := BETFNLibrarySales.CreateCustomerNo();
         LibraryInventory.CreateShippingAgent(ShippingAgent);
 
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, CustomerCode);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, CustomerCode);
         SalesHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
         SalesHeader.Modify();
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
         PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
         // Post first warehouse shipment
-        InitializeBeFashion.EnableInitQtyToShipInWhseShipment(); // init with zero
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 10000); //ship only first line
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNInitializeBEFashion.EnableInitQtyToShipInWhseShipment(); // init with zero
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 10000); //ship only first line
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // get first posted warehouse shipment no.
         PostedWhseShipmentLine.Reset();
@@ -2479,8 +2479,8 @@ codeunit 92003 "BET FN Sales Documents"
         PostedSaleShipmentNo2 := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
 
         // Post warehouse document as ship.
-        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0); //ship all other lines
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0); //ship all other lines
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // get 2nd posted warehouse shipment no.
         PostedWhseShipmentLine2.Reset();
@@ -2516,7 +2516,7 @@ codeunit 92003 "BET FN Sales Documents"
         Assert.RecordIsNotEmpty(SalesLine);
 
         // teardown
-        InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
+        BETFNInitializeBEFashion.DisableInitQtyToShipInWhseShipment();
     end;
 
     [Test]
@@ -2536,7 +2536,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // [WHEN] Ship sales order (post and invoice).
         LibrarySales.PostSalesDocument(SalesHeader, true, true);
@@ -2587,7 +2587,7 @@ codeunit 92003 "BET FN Sales Documents"
         Location."BET FN Allow SalesInv ItemShpt" := true;
         Location.Modify();
 
-        LibrarySalesFN.CreateSalesInvoice(SalesHeader, Location.Code, '');
+        BETFNLibrarySales.CreateSalesInvoice(SalesHeader, Location.Code, '');
 
         // [WHEN] Post sales credit memo
         PostedSalesInvoiceCode := LibrarySales.PostSalesDocument(SalesHeader, true, true); // Ship, Invoice
@@ -2647,7 +2647,7 @@ codeunit 92003 "BET FN Sales Documents"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt";
+        BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
@@ -2665,8 +2665,8 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentLine.Reset();
         WarehouseShipmentLine.SetRange("No.", DocumentNo);
         WarehouseShipmentLine.FindFirst();
-        WhsePostShipmentFN.BETFNSetCreateInvoice(CreateInvoice_P);
-        WhsePostShipmentFN.RUN(WarehouseShipmentLine);  // FN Buchungsfunktion
+        BETFNWarehousePostShpt.BETFNSetCreateInvoice(CreateInvoice_P);
+        BETFNWarehousePostShpt.RUN(WarehouseShipmentLine);  // FN Buchungsfunktion
     end;
 
     local procedure VerifyGLEntry(DocumentNo: Code[20]; Amount: Decimal)
@@ -2759,7 +2759,7 @@ codeunit 92003 "BET FN Sales Documents"
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
@@ -2772,22 +2772,22 @@ codeunit 92003 "BET FN Sales Documents"
             EXIT;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion.EnableDefaultFNChecks();
-        InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
+        BETFNInitializeBEFashion.EnableDefaultFNChecks();
+        BETFNInitializeBEFashion.DisableInitQtyToShipInWhseShipment();
 
         // No unique bin codes
-        InitializeBeFashion.DisableUniqueBinCode();
+        BETFNInitializeBEFashion.DisableUniqueBinCode();
 
-        InitializeBeFashion.EnableCompleteWhseShipment();
+        BETFNInitializeBEFashion.EnableCompleteWhseShipment();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion.EnableNonGrossSalesPricenecess();
+        BETFNInitializeBEFashion.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion.DeleteItemJournalLines();
+        BETFNInitializeBEFashion.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

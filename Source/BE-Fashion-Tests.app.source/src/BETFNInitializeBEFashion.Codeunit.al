@@ -9,9 +9,6 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
     begin
     end;
 
-    var
-        LibraryWarehouse: Codeunit "Library - Warehouse";
-
     /// <summary>
     /// Grundlegende Fashion Einrichtung aktivieren
     /// </summary>
@@ -189,236 +186,236 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
 
     procedure EnableSalesOrderReleaseChecks()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Verkaufsauftrag
-        FashionSetup.Get();
-        FashionSetup."Use Order Type (Variable) Sal." := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Order Type (Variable) Sal." := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableSalesOrderReleaseChecks()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Verkaufsauftrag
-        FashionSetup.Get();
-        FashionSetup."Use Order Type (Variable) Sal." := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Order Type (Variable) Sal." := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnablePurchOrderReleaseChecks()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Einkaufsbestellung
-        FashionSetup.Get();
-        FashionSetup."Use Order Type (Variable) Pur." := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Order Type (Variable) Pur." := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisablePurchOrderReleaseChecks()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 05.07.2019
         // Einkaufsbestellung
-        FashionSetup.Get();
-        FashionSetup."Use Order Type (Variable) Pur." := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Order Type (Variable) Pur." := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableCentralWhseAsDefaultLocationInSalesOrder()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Centr. Whse. Def. Loc. In SO" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Centr. Whse. Def. Loc. In SO" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableCentralWhseAsDefaultLocationInSalesOrder()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Centr. Whse. Def. Loc. In SO" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Centr. Whse. Def. Loc. In SO" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableItemHierarchy()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Division used" := true;
-        FashionSetup."Main Waregroups used" := true;
-        FashionSetup."Use Item Category" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Division used" := true;
+        BETFNFashionSetup."Main Waregroups used" := true;
+        BETFNFashionSetup."Use Item Category" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableItemHierarchy()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Division used" := false;
-        FashionSetup."Main Waregroups used" := false;
-        FashionSetup."Use Item Category" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Division used" := false;
+        BETFNFashionSetup."Main Waregroups used" := false;
+        BETFNFashionSetup."Use Item Category" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableFNItemVariant()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Use FN Item Variant" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use FN Item Variant" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableFNItemVariant()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Use FN Item Variant" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use FN Item Variant" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableInitQtyToShipInWhseShipment()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Init. Whse. Qty. to Ship" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Init. Whse. Qty. to Ship" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableInitQtyToShipInWhseShipment()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Init. Whse. Qty. to Ship" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Init. Whse. Qty. to Ship" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableReturnReasonInSalesDocs()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Check Sales Doc. Ret. Reason" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Sales Doc. Ret. Reason" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableReturnReasonInSalesDocs()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Check Sales Doc. Ret. Reason" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Sales Doc. Ret. Reason" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableUnitPriceCheckInSalesDocument()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Check Sales Doc. Unit Price" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Sales Doc. Unit Price" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableUnitPriceCheckInSalesDocument()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Check Sales Doc. Unit Price" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Sales Doc. Unit Price" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnablePostWithEmptVATBusPosGrAllowed()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup.PostWithEmptVATBusPosGrAllowed := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.PostWithEmptVATBusPosGrAllowed := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisablePostWithEmptVATBusPosGrAllowed()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup.PostWithEmptVATBusPosGrAllowed := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.PostWithEmptVATBusPosGrAllowed := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableBrandCheck()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Marken
-        FashionSetup.Get();
-        FashionSetup."Brands used" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Brands used" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableBrandCheck()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Marken
-        FashionSetup.Get();
-        FashionSetup."Brands used" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Brands used" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableWarehouseShimentChecks()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 20.06.2019
         // Warenausgang
-        FashionSetup.Get();
-        FashionSetup."Check Whse. Ship. Status" := true;
-        FashionSetup."Check Whse. Ship Ship. Agent" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Whse. Ship. Status" := true;
+        BETFNFashionSetup."Check Whse. Ship Ship. Agent" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableWarehouseShimentChecks()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 20.06.2019
         // Warenausgang
-        FashionSetup.Get();
-        FashionSetup."Check Whse. Ship. Status" := false;
-        FashionSetup."Check Whse. Ship Ship. Agent" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Whse. Ship. Status" := false;
+        BETFNFashionSetup."Check Whse. Ship Ship. Agent" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DeleteItemJournalLines()
@@ -451,102 +448,83 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
 
     procedure DisableDefaultBinLength()
     var
-        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
-    begin
-        // beterna SKe 29.05.2019
-        // Vorgabelänge für Lagerplatzcode deaktivieren
-        if BEWarehouseSetup.Get() then begin
-            BEWarehouseSetup."Field Length Bin Level 1" := 0;
-            BEWarehouseSetup."Field Length Bin Level 2" := 0;
-            BEWarehouseSetup."Field Length Bin Level 3" := 0;
-            BEWarehouseSetup."Field Length Bin Level 4" := 0;
-            BEWarehouseSetup."Field Length Bin Level 5" := 0;
-            BEWarehouseSetup."Field Length Bin Level 6" := 0;
-            BEWarehouseSetup.Modify();
-        end;
-    end;
-
-    /// <summary>
-    /// Create warehouse journal template and batch name for be-warehouse setup.
-    /// </summary>
-    procedure InitMDEWhseJournal(LocationCode: Code[10])
-    var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
-        WarehouseJournalTemplate: Record "Warehouse Journal Template";
-        WarehouseJournalBatch: Record "Warehouse Journal Batch";
     begin
         // beterna SKe 29.05.2019
         // Vorgabelänge für Lagerplatzcode deaktivieren
-        BETFNBEWarehouseSetup.Get();
-        LibraryWarehouse.CreateWhseJournalTemplate(WarehouseJournalTemplate, WarehouseJournalTemplate.Type::Item);
-        LibraryWarehouse.CreateWhseJournalBatch(WarehouseJournalBatch, WarehouseJournalTemplate.Name, LocationCode);
-        BETFNBEWarehouseSetup."MDE Whse. J. Template" := WarehouseJournalTemplate.Name;
-        BETFNBEWarehouseSetup."MDE Whse. J. Batch Name" := WarehouseJournalBatch.Name;
-        BETFNBEWarehouseSetup.Modify();
+        if BETFNBEWarehouseSetup.Get() then begin
+            BETFNBEWarehouseSetup."Field Length Bin Level 1" := 0;
+            BETFNBEWarehouseSetup."Field Length Bin Level 2" := 0;
+            BETFNBEWarehouseSetup."Field Length Bin Level 3" := 0;
+            BETFNBEWarehouseSetup."Field Length Bin Level 4" := 0;
+            BETFNBEWarehouseSetup."Field Length Bin Level 5" := 0;
+            BETFNBEWarehouseSetup."Field Length Bin Level 6" := 0;
+            BETFNBEWarehouseSetup.Modify();
+        end;
     end;
 
     procedure EnableExpRecDateInPurchOrder()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 29.05.2019
         // Erw. WE-Datum EK-Bestellung
-        FashionSetup.Get();
-        FashionSetup."Check PO Exp. Rec. Date" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check PO Exp. Rec. Date" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableExpRecDateInPurchOrder()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 29.05.2019
         // Erw. WE-Datum EK-Bestellung
-        FashionSetup.Get();
-        FashionSetup."Check PO Exp. Rec. Date" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check PO Exp. Rec. Date" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableOrderDateInPurchOrder()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 29.05.2019
         // Bestelldatum EK-Bestellung
-        FashionSetup.Get();
-        FashionSetup."Check PO Order Date" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check PO Order Date" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableOrderDateInPurchOrder()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 29.05.2019
         // Bestelldatum EK-Bestellung
-        FashionSetup.Get();
-        FashionSetup."Check PO Order Date" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check PO Order Date" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableReturnReasonInPurchaseDocs()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Check Purch Doc. Ret. Reason" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Doc. Ret. Reason" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableReturnReasonInPurchaseDocs()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
-        FashionSetup.Get();
-        FashionSetup."Check Purch Doc. Ret. Reason" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Purch Doc. Ret. Reason" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DeleteWhseDocs()
@@ -567,83 +545,77 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
         WarehouseReceiptLine.DeleteAll();
     end;
 
-
     procedure SetDefBinLengthToMax()
     var
-        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Bin: Record Bin;
     begin
         // beterna SKe 07.06.2019
         // Standard Bin-Länge 20 Stellen
-        BEWarehouseSetup.Get();
-        BEWarehouseSetup."Field Length Bin Level 1" := MaxStrLen(Bin.Code);
-        BEWarehouseSetup."Field Length Bin Level 2" := 0;
-        BEWarehouseSetup."Field Length Bin Level 3" := 0;
-        BEWarehouseSetup."Field Length Bin Level 4" := 0;
-        BEWarehouseSetup."Field Length Bin Level 5" := 0;
-        BEWarehouseSetup."Field Length Bin Level 6" := 0;
-        BEWarehouseSetup.Modify();
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup."Field Length Bin Level 1" := MaxStrLen(Bin.Code);
+        BETFNBEWarehouseSetup."Field Length Bin Level 2" := 0;
+        BETFNBEWarehouseSetup."Field Length Bin Level 3" := 0;
+        BETFNBEWarehouseSetup."Field Length Bin Level 4" := 0;
+        BETFNBEWarehouseSetup."Field Length Bin Level 5" := 0;
+        BETFNBEWarehouseSetup."Field Length Bin Level 6" := 0;
+        BETFNBEWarehouseSetup.Modify();
     end;
-
 
     procedure InitWarehouseSetup()
     var
-        WhseSetup: Record "Warehouse Setup";
+        WarehouseSetup: Record "Warehouse Setup";
     begin
         // beterna SKe 14.06.2019
         // Logistik Einrichtung
-        WhseSetup.Get();
-        WhseSetup."Shipment Posting Policy" := WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error";
-        WhseSetup."Receipt Posting Policy" := WhseSetup."Receipt Posting Policy"::"Stop and show the first posting error";
-        WhseSetup.Modify();
+        WarehouseSetup.Get();
+        WarehouseSetup."Shipment Posting Policy" := WarehouseSetup."Shipment Posting Policy"::"Stop and show the first posting error";
+        WarehouseSetup."Receipt Posting Policy" := WarehouseSetup."Receipt Posting Policy"::"Stop and show the first posting error";
+        WarehouseSetup.Modify();
     end;
-
 
     procedure EnableFashionIC()
     var
-        ICSetup: Record "BET FN Intercompany Setup";
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
         // beterna SKe 27.06.2019
         // Fashion IC aktivieren
-        ICSetup.Get();
-        ICSetup."Use Fashion IC" := true;
-        ICSetup.Modify();
+        BETFNIntercompanySetup.Get();
+        BETFNIntercompanySetup."Use Fashion IC" := true;
+        BETFNIntercompanySetup.Modify();
     end;
-
 
     procedure DisableFashionIC()
     var
-        ICSetup: Record "BET FN Intercompany Setup";
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
         // beterna SKe 27.06.2019
         // Fashion IC deaktivieren
-        ICSetup.Get();
-        ICSetup."Use Fashion IC" := false;
-        ICSetup.Modify();
+        BETFNIntercompanySetup.Get();
+        BETFNIntercompanySetup."Use Fashion IC" := false;
+        BETFNIntercompanySetup.Modify();
     end;
-
 
     procedure EnablePostDirectTransferWithFN()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna CLI 08.07.2019
         // Direkte Umlagerung mit FN aktivieren
-        FashionSetup.Get();
-        FashionSetup."Post direct Transfer with FN" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Post direct Transfer with FN" := true;
+        BETFNFashionSetup.Modify();
     end;
-
 
     procedure DisablePostDirectTransferWithFN()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna CLI 08.07.2019
         // Direkte Umlagerung mit FN deaktivieren
-        FashionSetup.Get();
-        FashionSetup."Post direct Transfer with FN" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Post direct Transfer with FN" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableArchiveDocuments()
@@ -660,164 +632,160 @@ codeunit 92025 "BET FN Initialize BE-Fashion"
         SalesReceivablesSetup.Modify();
     end;
 
-
     procedure EnableSalesPricePerShipmentDate()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 06.08.2019
         // Verkaufspreis per Warenausg.-Datum
-        FashionSetup.Get();
-        FashionSetup."Sales Price per Shipment Date" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Sales Price per Shipment Date" := true;
+        BETFNFashionSetup.Modify();
     end;
-
 
     procedure DisableSalesPricePerShipmentDate()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 06.08.2019
         // Verkaufspreis per Warenausg.-Datum
-        FashionSetup.Get();
-        FashionSetup."Sales Price per Shipment Date" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Sales Price per Shipment Date" := false;
+        BETFNFashionSetup.Modify();
     end;
-
 
     procedure EnableItemVariantMandatoryForBOM()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 08.08.2019
         // Artikelvariantenpflicht in Stückliste
-        FashionSetup.Get();
-        FashionSetup."Item Variant mandatory for BOM" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Item Variant mandatory for BOM" := true;
+        BETFNFashionSetup.Modify();
     end;
-
 
     procedure DisableItemVariantMandatoryForBOM()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 08.08.2019
         // Artikelvariantenpflicht in Stückliste
-        FashionSetup.Get();
-        FashionSetup."Item Variant mandatory for BOM" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Item Variant mandatory for BOM" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableNonGrossSalesPricenecess()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 23.12.2019
         // Verkaufspreispflicht in Verkaufsbelegen deaktivieren
-        FashionSetup.Get();
-        FashionSetup."Non Gross Sales Price necess." := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Non Gross Sales Price necess." := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableNonGrossSalesPricenecess()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 23.12.2019
         // Verkaufspreispflicht in Verkaufsbelegen deaktivieren
-        FashionSetup.Get();
-        FashionSetup."Non Gross Sales Price necess." := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Non Gross Sales Price necess." := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableUniqueBinCode()
     var
-        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
-        BEWarehouseSetup.Get();
-        BEWarehouseSetup."Unique Bin Code" := false;
-        BEWarehouseSetup.Modify();
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup."Unique Bin Code" := false;
+        BETFNBEWarehouseSetup.Modify();
     end;
 
     procedure EnableUniqueBinCode()
     var
-        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
-        BEWarehouseSetup.Get();
-        BEWarehouseSetup."Unique Bin Code" := false;
-        BEWarehouseSetup.Modify();
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup."Unique Bin Code" := false;
+        BETFNBEWarehouseSetup.Modify();
     end;
 
     procedure EnableCompleteWhseShipment()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup.Get();
-        FashionSetup."Complete Whse. Shipment" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Complete Whse. Shipment" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableCompleteWhseShipment()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup.Get();
-        FashionSetup."Complete Whse. Shipment" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Complete Whse. Shipment" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableCompleteWhseReceipts()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup.Get();
-        FashionSetup."Complete Whse. Receipts" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Complete Whse. Receipts" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableCompleteWhseReceipts()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup.Get();
-        FashionSetup."Complete Whse. Receipts" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Complete Whse. Receipts" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableUseCalendarForSale()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Use Calendar for Sale" := true;
-        FashionSetup_LT.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Calendar for Sale" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableUseCalendarForSale()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Use Calendar for Sale" := false;
-        FashionSetup_LT.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Calendar for Sale" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure EnableUseCalendarForPurchase()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Use Calendar for Purchase" := true;
-        FashionSetup_LT.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Calendar for Purchase" := true;
+        BETFNFashionSetup.Modify();
     end;
 
     procedure DisableUseCalendarForPurchase()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Use Calendar for Purchase" := false;
-        FashionSetup_LT.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Calendar for Purchase" := false;
+        BETFNFashionSetup.Modify();
     end;
 
     /// <summary>

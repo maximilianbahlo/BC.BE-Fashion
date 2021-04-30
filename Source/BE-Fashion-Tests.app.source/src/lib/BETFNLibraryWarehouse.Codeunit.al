@@ -148,4 +148,23 @@ codeunit 92057 "BET FN Library - Warehouse"
         WarehouseActivityHeader.FindFirst();
         LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
     end;
+
+    /// <summary>
+    /// Create warehouse journal template and batch name for be-warehouse setup.
+    /// </summary>
+    procedure InitMDEWhseJournal(LocationCode: Code[10])
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        WarehouseJournalTemplate: Record "Warehouse Journal Template";
+        WarehouseJournalBatch: Record "Warehouse Journal Batch";
+    begin
+        // beterna SKe 29.05.2019
+        // Vorgabelänge für Lagerplatzcode deaktivieren
+        BETFNBEWarehouseSetup.Get();
+        LibraryWarehouse.CreateWhseJournalTemplate(WarehouseJournalTemplate, WarehouseJournalTemplate.Type::Item);
+        LibraryWarehouse.CreateWhseJournalBatch(WarehouseJournalBatch, WarehouseJournalTemplate.Name, LocationCode);
+        BETFNBEWarehouseSetup."MDE Whse. J. Template" := WarehouseJournalTemplate.Name;
+        BETFNBEWarehouseSetup."MDE Whse. J. Batch Name" := WarehouseJournalBatch.Name;
+        BETFNBEWarehouseSetup.Modify();
+    end;
 }

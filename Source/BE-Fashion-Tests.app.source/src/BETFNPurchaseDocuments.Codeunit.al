@@ -11,9 +11,9 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibraryPurchaseFN: Codeunit "BET FN Library - Purchase";
-        LibraryEDIFN: Codeunit "BET FN Library - EDI";
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+        BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibraryCosting: Codeunit "Library - Costing";
         isInitialized: Boolean;
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
@@ -39,7 +39,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [WHEN] Einkaufsbestellung anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [THEN] Einkaufsbestellung muss angelegt sein
         PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
@@ -65,7 +65,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Einkaufsbestellung errichten
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Einkaufsbestellung freigegeben
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -99,7 +99,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         PurchaseHeader.TESTFIELD(Status, PurchaseHeader.Status::Released);
 
@@ -149,7 +149,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Einkaufsbestellung anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Delete Purchase Order.
         PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
@@ -184,7 +184,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Einkaufsbestellung anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
@@ -218,7 +218,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Einkaufsbestellung anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
@@ -258,14 +258,14 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Einkaufsbestellung mit Wareneingang anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, TRUE, FALSE); // Require Receive
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
         PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), FALSE);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
         // [WHEN] Wareneingang buchen
-        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
 
         // Verify Quantity Posted Receipt Document.
         // [THEN] EK-Lieferung muss existieren
@@ -373,7 +373,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Einkaufsbestellung mit Wareneingang anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, TRUE, FALSE); // Require Receive
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
         PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), FALSE);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -385,7 +385,7 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseReceiptHeader.Modify();
 
         // [WHEN] Wareneingang buchen
-        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, TRUE);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, TRUE);
 
         // [THEN] EK-Lieferung muss existieren
         PurchRcptLine.Reset();
@@ -432,7 +432,7 @@ codeunit 92005 "BET FN Purchase Documents"
     [Test]
     procedure PurchaseOrderWarehouseReceiveWithFNWhsePosting_FN()
     var
-        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Bin: Record Bin;
         ItemLedgerEntry: Record "Item Ledger Entry";
         Location: Record Location;
@@ -457,13 +457,13 @@ codeunit 92005 "BET FN Purchase Documents"
         Initialize();
 
         // Disable FN posting
-        BEWarehouseSetup.Get();
-        BEWarehouseSetup."Fashion Whse. Entry Posting" := true;
-        BEWarehouseSetup.Modify();
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := true;
+        BETFNBEWarehouseSetup.Modify();
 
         // [GIVEN] Einkaufsbestellung und Lagerort mit Lagerplätzen anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, TRUE, FALSE); // Require Receive
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         // Create Bin for each Purchase Line
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
@@ -501,7 +501,7 @@ codeunit 92005 "BET FN Purchase Documents"
         ILECountBeforePosting := ItemLedgerEntry.Count;
 
         // [WHEN] Wareneingang buchen
-        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
 
         // [THEN] EK-Lieferung muss existieren
         PurchRcptLine.Reset();
@@ -616,7 +616,7 @@ codeunit 92005 "BET FN Purchase Documents"
     [Test]
     procedure PurchaseOrderWarehouseReceiveWithBins()
     var
-        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Bin: Record Bin;
         ItemLedgerEntry: Record "Item Ledger Entry";
         Location: Record Location;
@@ -639,13 +639,13 @@ codeunit 92005 "BET FN Purchase Documents"
         Initialize();
 
         // Disable FN posting
-        BEWarehouseSetup.Get();
-        BEWarehouseSetup."Fashion Whse. Entry Posting" := false;
-        BEWarehouseSetup.Modify();
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := false;
+        BETFNBEWarehouseSetup.Modify();
 
         // [GIVEN] Einkaufsbestellung und Lagerort mit Lagerplätzen anlegen
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, true, false); // Require Receive
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         // Create Bin for each Purchase Line
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
@@ -680,7 +680,7 @@ codeunit 92005 "BET FN Purchase Documents"
         WhseEntryCountBeforePosting := WarehouseEntry.Count;
 
         // [WHEN] Wareneingang buchen
-        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] EK-Lieferung muss existieren
         PurchRcptLine.Reset();
@@ -794,9 +794,9 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         Vendor: Record Vendor;
-        EDIPartner: Record "BET FN EDI Partner";
-        EDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
-        EDIExportHandler: Record "BET FN EDI Export Handler";
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
     begin
         // beterna SKe 05.07.2019
         // [FEATURE] [Purchase] [EDI]
@@ -806,34 +806,34 @@ codeunit 92005 "BET FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
-        Vendor.Get(LibraryPurchaseFN.CreateVendorNo());
-        LibraryEDIFN.CreateEDIPartner(EDIPartner);
-        Vendor."BET FN EDI Partner Code" := EDIPartner.Code;
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor.Modify();
 
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
 
-        EDIPartner."Create OUT ORDER" := TRUE;
-        EDIPartner.Modify();
+        BETFNEDIPartner."Create OUT ORDER" := TRUE;
+        BETFNEDIPartner.Modify();
 
         // AUftragsart EDI Partner zuordnen
-        EDIPartnerOrderType.Init();
-        EDIPartnerOrderType."EDI Partner Code" := EDIPartner.Code;
-        EDIPartnerOrderType."Order Type" := EDIPartnerOrderType."Order Type"::Purchase;
-        EDIPartnerOrderType."Order Code" := PurchaseHeader."BET FN Order Type Variable";
-        EDIPartnerOrderType."Create OUT ORDER" := EDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
-        EDIPartnerOrderType.Insert();
+        BETFNEDIPartnerOrderType.Init();
+        BETFNEDIPartnerOrderType."EDI Partner Code" := BETFNEDIPartner.Code;
+        BETFNEDIPartnerOrderType."Order Type" := BETFNEDIPartnerOrderType."Order Type"::Purchase;
+        BETFNEDIPartnerOrderType."Order Code" := PurchaseHeader."BET FN Order Type Variable";
+        BETFNEDIPartnerOrderType."Create OUT ORDER" := BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
+        BETFNEDIPartnerOrderType.Insert();
 
         // [WHEN] Freigabe der Einkaufsbestellung
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [THEN] EDI Export Posten erstellt
-        EDIExportHandler.Reset();
-        EDIExportHandler.SetRange("Source Type", DATABASE::"Purchase Header");
-        EDIExportHandler.SetRange("Source Subtype", PurchaseHeader."Document Type");
-        EDIExportHandler.SetRange("Source No.", PurchaseHeader."No.");
-        Assert.RecordIsNotEmpty(EDIExportHandler);
+        BETFNEDIExportHandler.Reset();
+        BETFNEDIExportHandler.SetRange("Source Type", DATABASE::"Purchase Header");
+        BETFNEDIExportHandler.SetRange("Source Subtype", PurchaseHeader."Document Type");
+        BETFNEDIExportHandler.SetRange("Source No.", PurchaseHeader."No.");
+        Assert.RecordIsNotEmpty(BETFNEDIExportHandler);
     end;
 
     [Test]
@@ -842,9 +842,9 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         Vendor: Record Vendor;
-        EDIPartner: Record "BET FN EDI Partner";
-        EDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
-        EDIExportHandler: Record "BET FN EDI Export Handler";
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
     begin
         // beterna SKe 05.07.2019
         // [FEATURE] [Purchase]
@@ -854,24 +854,24 @@ codeunit 92005 "BET FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
-        Vendor.Get(LibraryPurchaseFN.CreateVendorNo());
-        LibraryEDIFN.CreateEDIPartner(EDIPartner);
-        Vendor."BET FN EDI Partner Code" := EDIPartner.Code;
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor.Modify();
 
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
 
-        EDIPartner."Create OUT ORDER" := TRUE;
-        EDIPartner.Modify();
+        BETFNEDIPartner."Create OUT ORDER" := TRUE;
+        BETFNEDIPartner.Modify();
 
         // AUftragsart EDI Partner zuordnen
-        EDIPartnerOrderType.Init();
-        EDIPartnerOrderType."EDI Partner Code" := EDIPartner.Code;
-        EDIPartnerOrderType."Order Type" := EDIPartnerOrderType."Order Type"::Purchase;
-        EDIPartnerOrderType."Order Code" := PurchaseHeader."BET FN Order Type Variable";
-        EDIPartnerOrderType."Create OUT ORDER" := EDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
-        EDIPartnerOrderType.Insert();
+        BETFNEDIPartnerOrderType.Init();
+        BETFNEDIPartnerOrderType."EDI Partner Code" := BETFNEDIPartner.Code;
+        BETFNEDIPartnerOrderType."Order Type" := BETFNEDIPartnerOrderType."Order Type"::Purchase;
+        BETFNEDIPartnerOrderType."Order Code" := PurchaseHeader."BET FN Order Type Variable";
+        BETFNEDIPartnerOrderType."Create OUT ORDER" := BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
+        BETFNEDIPartnerOrderType.Insert();
 
         // [GIVEN] Einkaufsbestellung mit "Send as EDI" = false markieren
         PurchaseHeader."BET FN Send as EDI" := FALSE;
@@ -881,11 +881,11 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [THEN] EDI Export Posten erstellt
-        EDIExportHandler.Reset();
-        EDIExportHandler.SetRange("Source Type", DATABASE::"Purchase Header");
-        EDIExportHandler.SetRange("Source Subtype", PurchaseHeader."Document Type");
-        EDIExportHandler.SetRange("Source No.", PurchaseHeader."No.");
-        Assert.RecordIsEmpty(EDIExportHandler);
+        BETFNEDIExportHandler.Reset();
+        BETFNEDIExportHandler.SetRange("Source Type", DATABASE::"Purchase Header");
+        BETFNEDIExportHandler.SetRange("Source Subtype", PurchaseHeader."Document Type");
+        BETFNEDIExportHandler.SetRange("Source No.", PurchaseHeader."No.");
+        Assert.RecordIsEmpty(BETFNEDIExportHandler);
     end;
 
     [Test]
@@ -909,7 +909,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Einkaufsbestellung anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
@@ -998,7 +998,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
-        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
+        BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [AdvText]
@@ -1008,7 +1008,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Create purchase order for items with adv text
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Loop through sales lines
         PurchaseLine.Reset();
@@ -1017,11 +1017,11 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.FindSet();
         REPEAT
             // [THEN] Adv text must be copied to purchase line
-            AdvancedTextMgtHeader.Reset();
-            AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
-            AdvancedTextMgtHeader.SetRange("Source Field 2", PurchaseLine."Document No.");
-            AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
-            Assert.RecordIsNotEmpty(AdvancedTextMgtHeader);
+            BETFNAdvancedTextMgtHdr.Reset();
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", PurchaseLine."Document No.");
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+            Assert.RecordIsNotEmpty(BETFNAdvancedTextMgtHdr);
         UNTIL PurchaseLine.Next() = 0;
     end;
 
@@ -1031,7 +1031,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
-        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
+        BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [AdvText]
@@ -1041,7 +1041,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Create purchase order for items with adv text
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader, Location.Code, '');
 
         // [GIVEN] Adv texts must be copied to purchase lines
         PurchaseLine.Reset();
@@ -1049,11 +1049,11 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.FindSet();
         REPEAT
-            AdvancedTextMgtHeader.Reset();
-            AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
-            AdvancedTextMgtHeader.SetRange("Source Field 2", PurchaseLine."Document No.");
-            AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
-            AdvancedTextMgtHeader.FindFirst();
+            BETFNAdvancedTextMgtHdr.Reset();
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", PurchaseLine."Document No.");
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+            BETFNAdvancedTextMgtHdr.FindFirst();
         UNTIL PurchaseLine.Next() = 0;
 
         // [WHEN] Delete purchase line
@@ -1063,11 +1063,11 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.DELETEALL(TRUE);
 
         // [THEN] Adv text must be deleted
-        AdvancedTextMgtHeader.Reset();
-        AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
-        AdvancedTextMgtHeader.SetRange("Source Field 2", PurchaseLine."Document No.");
-        AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
-        Assert.RecordIsEmpty(AdvancedTextMgtHeader);
+        BETFNAdvancedTextMgtHdr.Reset();
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", PurchaseLine."Document No.");
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+        Assert.RecordIsEmpty(BETFNAdvancedTextMgtHdr);
     end;
 
     [Test]
@@ -1076,7 +1076,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
-        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
+        BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
         ItemVariant: Record "Item Variant";
         Item: Record Item;
     begin
@@ -1088,10 +1088,10 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Create purchase order for items with adv text
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader, Location.Code, '');
 
         // [GIVEN] Create new item without Adv Texts
-        LibraryInventoryFN.CreateItemFN(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
 
         // [WHEN] Find first sales line and change item no.
         PurchaseLine.Reset();
@@ -1102,11 +1102,11 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.MODIFY(TRUE);
 
         // [THEN] Adv text for sales line must be deleted because new item has no adv. text
-        AdvancedTextMgtHeader.Reset();
-        AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
-        AdvancedTextMgtHeader.SetRange("Source Field 2", PurchaseLine."Document No.");
-        AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
-        Assert.RecordIsEmpty(AdvancedTextMgtHeader);
+        BETFNAdvancedTextMgtHdr.Reset();
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", PurchaseLine."Document No.");
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+        Assert.RecordIsEmpty(BETFNAdvancedTextMgtHdr);
     end;
 
     [Test]
@@ -1117,7 +1117,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine: Record "Purchase Line";
         PurchasePrice: Record "Purchase Price";
         Vendor: Record Vendor;
-        PurchPriceCalcFunctions: Codeunit "BET FN Purchase Pr Calc Funcs";
+        BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
     begin
         // beterna SKe 30.09.2019
         // [SCENARIO] Check fashion purchase price finding
@@ -1125,7 +1125,7 @@ codeunit 92005 "BET FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create item
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Create vendor
         LibraryPurchase.CreateVendor(Vendor);
@@ -1136,7 +1136,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchasePrice.Modify();
 
         // [WHEN] Execute GetPurchPrice_FN()
-        PurchPriceCalcFunctions.GetPurchPrice_FN(PurchaseLine, Vendor."No.", Item."No.", ItemVariant, '', WorkDate(), '', '');
+        BETFNPurchasePrCalcFuncs.GetPurchPrice_FN(PurchaseLine, Vendor."No.", Item."No.", ItemVariant, '', WorkDate(), '', '');
 
         // [THEN] Purchase price equals purchase price on item
         Assert.AreEqual(Item."Unit Cost", PurchaseLine."Direct Unit Cost", 'Unit Prices not equal');
@@ -1158,11 +1158,11 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Create purchase order and receive
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
 
         // [WHEN] Create new purchase invoice and add all purchase receipt lines
-        LibraryPurchaseFN.InvoicePostedPurchaseOrder_FN(PurchaseHeader2, PurchaseHeader);
+        BETFNLibraryPurchase.InvoicePostedPurchaseOrder_FN(PurchaseHeader2, PurchaseHeader);
 
         // [THEN] First line of purchase invoice must be a description line
         PurchaseLine.Reset();
@@ -1177,12 +1177,12 @@ codeunit 92005 "BET FN Purchase Documents"
     [Test]
     procedure PurchaseOrderCreationWithCommission()
     var
-        Agent: Record "BET FN Agent";
-        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNAgent: Record "BET FN Agent";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        LibrarySalesFN: Codeunit "BET FN Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         NoOfDocComLines: Decimal;
         NoOfPurchLines: Decimal;
     begin
@@ -1196,9 +1196,9 @@ codeunit 92005 "BET FN Purchase Documents"
         // Create location.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN.CreateAgent(Agent);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
-        PurchaseHeader.Validate("BET FN Agent No", Agent.Code);
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        PurchaseHeader.Validate("BET FN Agent No", BETFNAgent.Code);
         PurchaseHeader.Modify();
 
         // [WHEN] Release purchase order
@@ -1213,24 +1213,24 @@ codeunit 92005 "BET FN Purchase Documents"
             PurchaseLine.TESTFIELD("BET FN Agent No", PurchaseHeader."BET FN Agent No");
 
             // check existance (on purchase line insert)
-            DocumentCommissionLine.Reset();
-            DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
-            DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
-            DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
-            DocumentCommissionLine.FindFirst();
-            DocumentCommissionLine.TESTFIELD("Agent No.", PurchaseLine."BET FN Agent No");
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
+            BETFNDocumentCommissionLn.SetRange("Document Line No.", PurchaseLine."Line No.");
+            BETFNDocumentCommissionLn.FindFirst();
+            BETFNDocumentCommissionLn.TESTFIELD("Agent No.", PurchaseLine."BET FN Agent No");
 
             // check calculation (on release)
-            DocumentCommissionLine.TESTFIELD(Amount, PurchaseLine.Amount);
-            DocumentCommissionLine.TESTFIELD("Amount Including VAT", PurchaseLine."Amount Including VAT");
-            DocumentCommissionLine.TESTFIELD("Discount %", PurchaseLine."Line Discount %");
+            BETFNDocumentCommissionLn.TESTFIELD(Amount, PurchaseLine.Amount);
+            BETFNDocumentCommissionLn.TESTFIELD("Amount Including VAT", PurchaseLine."Amount Including VAT");
+            BETFNDocumentCommissionLn.TESTFIELD("Discount %", PurchaseLine."Line Discount %");
 
         UNTIL PurchaseLine.Next() = 0;
 
-        DocumentCommissionLine.Reset();
-        DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
-        NoOfDocComLines := DocumentCommissionLine.Count;
+        BETFNDocumentCommissionLn.Reset();
+        BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
+        BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
         NoOfPurchLines := PurchaseLine.Count;
         Assert.AreEqual(NoOfPurchLines, NoOfDocComLines, 'no. of commission lines not identical');
     end;
@@ -1238,12 +1238,12 @@ codeunit 92005 "BET FN Purchase Documents"
     [Test]
     procedure PurchaseOrderCreationWithCommissionAndReopenSO()
     var
-        Agent: Record "BET FN Agent";
-        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNAgent: Record "BET FN Agent";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        LibrarySalesFN: Codeunit "BET FN Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
     begin
         // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [Commission]
@@ -1255,9 +1255,9 @@ codeunit 92005 "BET FN Purchase Documents"
         // Create location.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN.CreateAgent(Agent);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
-        PurchaseHeader.Validate("BET FN Agent No", Agent.Code);
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        PurchaseHeader.Validate("BET FN Agent No", BETFNAgent.Code);
         PurchaseHeader.Modify();
 
         // [GIVEN] Release purchase order
@@ -1272,35 +1272,35 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.FindSet();
         repeat
-            DocumentCommissionLine.Reset();
-            DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
-            DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
-            DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
-            DocumentCommissionLine.FindSet();
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
+            BETFNDocumentCommissionLn.SetRange("Document Line No.", PurchaseLine."Line No.");
+            BETFNDocumentCommissionLn.FindSet();
             repeat
-                DocumentCommissionLine.TestField(Amount, 0);
-                DocumentCommissionLine.TestField("Amount Including VAT", 0);
-                DocumentCommissionLine.TestField("Discount Amount", 0);
-                DocumentCommissionLine.TestField("Currency Code", '');
-                DocumentCommissionLine.TestField("Posting Date", 0D);
-                DocumentCommissionLine.TestField("Calculated Commission %", 0);
-                DocumentCommissionLine.TestField("Commission Amount", 0);
-                DocumentCommissionLine.TestField("Base Amount", 0);
-                DocumentCommissionLine.TestField(Status, DocumentCommissionLine.Status::Open);
-            until DocumentCommissionLine.Next() = 0;
+                BETFNDocumentCommissionLn.TestField(Amount, 0);
+                BETFNDocumentCommissionLn.TestField("Amount Including VAT", 0);
+                BETFNDocumentCommissionLn.TestField("Discount Amount", 0);
+                BETFNDocumentCommissionLn.TestField("Currency Code", '');
+                BETFNDocumentCommissionLn.TestField("Posting Date", 0D);
+                BETFNDocumentCommissionLn.TestField("Calculated Commission %", 0);
+                BETFNDocumentCommissionLn.TestField("Commission Amount", 0);
+                BETFNDocumentCommissionLn.TestField("Base Amount", 0);
+                BETFNDocumentCommissionLn.TestField(Status, BETFNDocumentCommissionLn.Status::Open);
+            until BETFNDocumentCommissionLn.Next() = 0;
         until PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure PurchaseOrderCreationWithCommissionAndRecreatePurchaseLines()
     var
-        Agent: Record "BET FN Agent";
-        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNAgent: Record "BET FN Agent";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         PurchaseLine2: Record "Purchase Line";
-        LibrarySalesFN: Codeunit "BET FN Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         NoOfDocComLines: Decimal;
         NoOfPurchLines: Decimal;
     begin
@@ -1314,8 +1314,8 @@ codeunit 92005 "BET FN Purchase Documents"
         // Create location.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN.CreateAgent(Agent);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [GIVEN] Renumber purchase line line nos (simulate AutoSplitKey).
         PurchaseLine.Reset();
@@ -1332,12 +1332,12 @@ codeunit 92005 "BET FN Purchase Documents"
         NoOfPurchLines := PurchaseLine.Count;
 
         // validate agent no. to trigger commission line creation
-        PurchaseHeader.Validate("BET FN Agent No", Agent.Code);
+        PurchaseHeader.Validate("BET FN Agent No", BETFNAgent.Code);
         PurchaseHeader.Modify();
 
         // [WHEN] Trigger RecreateSalesLines() by validating new customer no. Store existing comm. lines in buffer
         PurchaseHeader.SetHideValidationDialog(true);
-        PurchaseHeader.Validate("Pay-to Vendor No.", LibraryPurchaseFN.CreateVendorNo());
+        PurchaseHeader.Validate("Pay-to Vendor No.", BETFNLibraryPurchase.CreateVendorNo());
         PurchaseHeader.Modify();
 
         // [THEN] Commission lines must be restored for new purchase line line nos (using 10000-steps).
@@ -1346,29 +1346,29 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.FindSet();
         repeat
-            DocumentCommissionLine.Reset();
-            DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
-            DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
-            DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
-            DocumentCommissionLine.FindFirst();
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
+            BETFNDocumentCommissionLn.SetRange("Document Line No.", PurchaseLine."Line No.");
+            BETFNDocumentCommissionLn.FindFirst();
         until PurchaseLine.Next() = 0;
 
-        DocumentCommissionLine.Reset();
-        DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
-        NoOfDocComLines := DocumentCommissionLine.Count;
+        BETFNDocumentCommissionLn.Reset();
+        BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
+        BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
         Assert.AreEqual(NoOfPurchLines, NoOfDocComLines, 'no. of commission lines not identical');
     end;
 
     [Test]
     procedure PurchaseOrderCreationWithCommissionAndLineUpdates()
     var
-        Agent: Record "BET FN Agent";
-        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        BETFNAgent: Record "BET FN Agent";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        LibrarySalesFN: Codeunit "BET FN Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
     begin
         // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [Commission]
@@ -1380,8 +1380,8 @@ codeunit 92005 "BET FN Purchase Documents"
         // Create location.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN.CreateAgent(Agent);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Change agent on first purchase line.
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -1389,25 +1389,25 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.FindFirst();
-        CLEAR(Agent);
-        LibrarySalesFN.CreateAgent(Agent);
-        PurchaseLine.Validate("BET FN Agent No", Agent.Code);
+        CLEAR(BETFNAgent);
+        BETFNLibrarySales.CreateAgent(BETFNAgent);
+        PurchaseLine.Validate("BET FN Agent No", BETFNAgent.Code);
         PurchaseLine.Modify();
 
         // [THEN] commission line must be updated with new agent.
-        DocumentCommissionLine.Reset();
-        DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
-        DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
-        DocumentCommissionLine.FindFirst();
-        Assert.AreEqual(Agent."Commission %", DocumentCommissionLine."Commission %", 'Commission % not identical');
-        Assert.AreEqual(PurchaseLine."BET FN Agent No", DocumentCommissionLine."Agent No.", 'Agent No. not identical');
+        BETFNDocumentCommissionLn.Reset();
+        BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
+        BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
+        BETFNDocumentCommissionLn.SetRange("Document Line No.", PurchaseLine."Line No.");
+        BETFNDocumentCommissionLn.FindFirst();
+        Assert.AreEqual(BETFNAgent."Commission %", BETFNDocumentCommissionLn."Commission %", 'Commission % not identical');
+        Assert.AreEqual(PurchaseLine."BET FN Agent No", BETFNDocumentCommissionLn."Agent No.", 'Agent No. not identical');
     end;
 
     [Test]
     procedure CheckCompleteWhseReceipts()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
@@ -1423,13 +1423,13 @@ codeunit 92005 "BET FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Enable FashionSetup."Complete Whse. Receipts"
-        FashionSetup.Get();
-        FashionSetup."Complete Whse. Receipts" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Complete Whse. Receipts" := true;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Create Purchase Order with warehouse receipt
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -1448,7 +1448,7 @@ codeunit 92005 "BET FN Purchase Documents"
         until WarehouseReceiptLine.Next() = 0;
 
         // [WHEN] Post warehouse receipt
-        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Warehouse shipment must be deleted
         PurchaseLine.Reset();
@@ -1468,7 +1468,7 @@ codeunit 92005 "BET FN Purchase Documents"
     [Test]
     procedure CheckDoNotCompleteWhseReceipts()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
@@ -1484,13 +1484,13 @@ codeunit 92005 "BET FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Disable FashionSetup."Complete Whse. Receipts"
-        FashionSetup.Get();
-        FashionSetup."Complete Whse. Receipts" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Complete Whse. Receipts" := false;
+        BETFNFashionSetup.Modify();
 
         // [GIVEN] Create Purchase Order with warehouse receipt
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -1509,7 +1509,7 @@ codeunit 92005 "BET FN Purchase Documents"
         until WarehouseReceiptLine.Next() = 0;
 
         // [WHEN] Post warehouse receipt
-        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Warehouse receipt must NOT be deleted
         PurchaseLine.Reset();
@@ -1544,14 +1544,14 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Create Purchase Order
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
         // [WHEN] Post Warehouse Receipt
-        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Amount LCY fields must be calculated.
         PurchaseLine.Reset();
@@ -1594,7 +1594,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Create Purchase Order without direct unit cost
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
 
@@ -1611,7 +1611,7 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
         // [WHEN] Post Warehouse Receipt
-        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Amount LCY fields must be zero.
         PurchaseLine.Reset();
@@ -1721,8 +1721,8 @@ codeunit 92005 "BET FN Purchase Documents"
     local procedure Initialize()
     var
         PurchaseHeader: Record "Purchase Header";
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
         LibraryVariableStorage.Clear();
@@ -1735,19 +1735,19 @@ codeunit 92005 "BET FN Purchase Documents"
             EXIT;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion.EnableDefaultFNChecks();
+        BETFNInitializeBEFashion.EnableDefaultFNChecks();
 
         // No unique bin codes
-        InitializeBeFashion.DisableUniqueBinCode();
+        BETFNInitializeBEFashion.DisableUniqueBinCode();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion.EnableNonGrossSalesPricenecess();
+        BETFNInitializeBEFashion.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion.DeleteItemJournalLines();
+        BETFNInitializeBEFashion.DeleteItemJournalLines();
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();

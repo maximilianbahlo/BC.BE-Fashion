@@ -6,13 +6,14 @@ codeunit 92017 "BET FN Warehouse"
 
     var
         Assert: Codeunit Assert;
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         LibraryInventory: Codeunit "Library - Inventory";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
         isInitialized: Boolean;
 
     trigger OnRun()
@@ -40,7 +41,7 @@ codeunit 92017 "BET FN Warehouse"
         LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
 
         // [GIVEN] Zugangsbuchung für einen Artikel
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         Bin.Get(Location.Code, Bin.Code);
@@ -91,7 +92,7 @@ codeunit 92017 "BET FN Warehouse"
         LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
 
         // [WHEN] Post pos. adjustment
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         // [THEN] Fashion attributes must be filled on warehouse entry
@@ -124,7 +125,7 @@ codeunit 92017 "BET FN Warehouse"
         Initialize();
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
         LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         Bin.Get(Location.Code, Bin.Code);
@@ -185,7 +186,7 @@ codeunit 92017 "BET FN Warehouse"
         LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
 
         // [WHEN] Post pos. adjustment
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         // [THEN] Fashion attributes must be filled on warehouse entry
@@ -205,7 +206,6 @@ codeunit 92017 "BET FN Warehouse"
         ItemVariant: Record "Item Variant";
         Location: Record Location;
         Bin: Record Bin;
-        ItemJournalLine: Record "Item Journal Line";
         ItemLedgerEntry: Record "Item Ledger Entry";
         WarehouseEntry: Record "Warehouse Entry";
         ILECountBeforePosting: Integer;
@@ -216,7 +216,7 @@ codeunit 92017 "BET FN Warehouse"
         // [SCENARIO] Use codeunit 5079440 "Item Jnl.-Post Line FN" to post a item jnl line with whse posting.
 
         Initialize();
-        InitializeBeFashion.EnableFNWhseEntryPosting();
+        BETFNInitializeBEFashion.EnableFNWhseEntryPosting();
 
         // [GIVEN] Create location with bin
         // LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
@@ -228,13 +228,13 @@ codeunit 92017 "BET FN Warehouse"
         Bin.FindFirst();
 
         // Setup Whse Journal
-        InitializeBeFashion.InitMDEWhseJournal(Location.Code);
+        BETFNLibraryWarehouse.InitMDEWhseJournal(Location.Code);
 
         // [WHEN] Post pos. adjustment
         WhseEntryCountBeforePosting := WarehouseEntry.Count;
         ILECountBeforePosting := ItemLedgerEntry.Count;
 
-        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         CreateAndPostItemJournalLine2(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         // [THEN] ILE must exist
@@ -270,7 +270,7 @@ codeunit 92017 "BET FN Warehouse"
         Assert.AreEqual(WhseEntryCountBeforePosting + 2, WarehouseEntry.Count, 'Abweichung in Posten'); // 1 adjustment bin, 1 pos. adjustment
 
         // teardown
-        InitializeBeFashion.DisableFNWhseEntryPosting()
+        BETFNInitializeBEFashion.DisableFNWhseEntryPosting()
     end;
 
     #region helpers
@@ -305,7 +305,7 @@ codeunit 92017 "BET FN Warehouse"
 
     local procedure Initialize()
     var
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
     begin
@@ -316,16 +316,16 @@ codeunit 92017 "BET FN Warehouse"
             EXIT;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion.EnableDefaultFNChecks();
+        BETFNInitializeBEFashion.EnableDefaultFNChecks();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion.EnableNonGrossSalesPricenecess();
+        BETFNInitializeBEFashion.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion.DeleteItemJournalLines();
+        BETFNInitializeBEFashion.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

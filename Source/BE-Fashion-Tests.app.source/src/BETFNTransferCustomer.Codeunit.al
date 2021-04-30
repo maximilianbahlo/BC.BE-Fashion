@@ -12,7 +12,6 @@ codeunit 92020 "BET FN Transfer Customer"
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        LibraryPurchase: Codeunit "Library - Purchase";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         isInitialized: Boolean;
@@ -956,7 +955,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt";
+        BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
@@ -972,8 +971,8 @@ codeunit 92020 "BET FN Transfer Customer"
 
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        WhsePostShipmentFN.BETFNSetCreateInvoice(CreateInvoice_P);
-        WhsePostShipmentFN.Run(WarehouseShipmentLine);
+        BETFNWarehousePostShpt.BETFNSetCreateInvoice(CreateInvoice_P);
+        BETFNWarehousePostShpt.Run(WarehouseShipmentLine);
     end;
 
     /// <summary>
@@ -985,32 +984,32 @@ codeunit 92020 "BET FN Transfer Customer"
     local procedure ReceiveWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt";
+        BETFNWarehousePostRcpt: Codeunit "BET FN Warehouse Post Rcpt";
     begin
         WarehouseReceiptLine.SetRange("Source No.", DocumentNo);
         if LineNo_P > 0 then
             WarehouseReceiptLine.SetRange("Source Line No.", LineNo_P);
         WarehouseReceiptLine.FindFirst();
 
-        WhsePostReceiptFN.SetCreateInvoice_FN(CreateInvoice_P);
-        WhsePostReceiptFN.Run(WarehouseReceiptLine);
+        BETFNWarehousePostRcpt.SetCreateInvoice_FN(CreateInvoice_P);
+        BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
     end;
 
     local procedure TestIfBufferIsEmpty()
     var
         PostAsInvoicePurchHeader: Record "Purchase Header";
         PostAsInvoiceSalesHeader: Record "Sales Header";
-        TransferCustomerBuffer: Codeunit "BET FN Transfer Customer Buf";
+        BETFNTransferCustomerBuf: Codeunit "BET FN Transfer Customer Buf";
         HeaderCreated: Boolean;
         InvoiceLineNo: Integer;
         BufferNotEmptyErr: Label 'Posting Buffer not empty';
     begin
         HeaderCreated := false;
         InvoiceLineNo := 0;
-        TransferCustomerBuffer.GetHeaderCreated(HeaderCreated);
-        TransferCustomerBuffer.GetPostAsInvoiceSalesHeader(PostAsInvoiceSalesHeader);
-        TransferCustomerBuffer.GetPostAsInvoicePurchHeader(PostAsInvoicePurchHeader);
-        TransferCustomerBuffer.GetInvoiceLineNo(InvoiceLineNo);
+        BETFNTransferCustomerBuf.GetHeaderCreated(HeaderCreated);
+        BETFNTransferCustomerBuf.GetPostAsInvoiceSalesHeader(PostAsInvoiceSalesHeader);
+        BETFNTransferCustomerBuf.GetPostAsInvoicePurchHeader(PostAsInvoicePurchHeader);
+        BETFNTransferCustomerBuf.GetInvoiceLineNo(InvoiceLineNo);
         if not HeaderCreated = false then
             Error(BufferNotEmptyErr);
         if PostAsInvoiceSalesHeader."No." <> '' then
