@@ -33,7 +33,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
         TimeStamp_L: Text[14];
-        TempFileName_L: Text;
         FileNameWithoutPath_L: Text;
         ArchiveFileName_L: Text[250];
         CouldNotBeOpenedErr: Label 'Could not be opened.';
@@ -50,11 +49,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         ConstKeySum_L := 'REMSUM';
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
-
-        if GuiAllowed() then
-            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P)
-        else
-            TempFileName_L := FileName_P;
 
         ImportFile_L.TextMode(true);
         if ImportFile_L.Open(FileName_P) then begin
@@ -152,9 +146,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), 15);
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN REMADV Header", EDIEventJournal_LT."Event No.");
                             ImportFile_L.Close();
-                            if GuiAllowed() then
-                                Erase(TempFileName_L);
-                            exit;
                         end;
                 end;
 
@@ -176,18 +167,9 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         ArchiveFileName_L := EDISetup_LT."EDI Import Archive Path" + TimeStamp_L + CopyStr(FileName_P, StrLen(EDISetup_LT."EDI Import Path") + 1);
         Rename(FileName_P, ArchiveFileName_L);
         FileNameWithoutPath_L := FileManagement_LC.GetFileName(FileName_P);
-        if GuiAllowed() then begin
-            // 1. Archivierung
-            FileManagement_LC.DownloadHandler(TempFileName_L, '', '', '', EDISetup_LT."EDI Import Archive Path" + TimeStamp_L + FileNameWithoutPath_L);
-            // 2. Temporäre Datei löschen
-            Erase(TempFileName_L);
-            // 3. Originaldatei löschen (ist Archiviert)
-            FileManagement_LC.DeleteClientFile(FileName_P);
-        end else begin
-            Copy(FileName_P, EDISetup_LT."EDI Import Archive Path" + TimeStamp_L + FileNameWithoutPath_L);
-            Erase(FileName_P);
-        end;
 
+        Copy(FileName_P, EDISetup_LT."EDI Import Archive Path" + TimeStamp_L + FileNameWithoutPath_L);
+        Erase(FileName_P);
 
         TempINREMADVHeader_LTT.Reset();
         if TempINREMADVHeader_LTT.Find('-') then

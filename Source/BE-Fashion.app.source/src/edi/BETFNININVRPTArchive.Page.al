@@ -525,6 +525,23 @@ page 5407780 "BET FN IN INVRPT Archive"
                 end;
             }
         }
+        area(Processing)
+        {
+            action(DownloadFile)
+            {
+                ApplicationArea = All;
+                Caption = 'Download file';
+                ToolTip = 'Downloads the file';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                begin
+                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                end;
+            }
+        }
     }
 
     [Scope('OnPrem')]

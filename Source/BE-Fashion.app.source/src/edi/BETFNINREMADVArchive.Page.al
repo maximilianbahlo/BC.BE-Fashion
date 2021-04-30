@@ -207,6 +207,23 @@ page 5232596 "BET FN IN REMADV Archive"
 
     actions
     {
+        area(Processing)
+        {
+            action(DownloadFile)
+            {
+                ApplicationArea = All;
+                Caption = 'Download file';
+                ToolTip = 'Downloads the file';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                begin
+                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                end;
+            }
+        }
     }
 }
 
