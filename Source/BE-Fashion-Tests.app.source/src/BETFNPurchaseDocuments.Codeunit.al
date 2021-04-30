@@ -1,4 +1,4 @@
-// [FEATURE] [Purchase] [Invoice] [Return] [Credit Memo] [Archive] [EDI] [FN WHS] [AdvText]
+// [FEATURE] [Purchase] [Invoice] [Return] [Credit Memo] [Archive] [edi] [FN WHS] [adv-text]
 codeunit 92005 "BET FN Purchase Documents"
 {
     Subtype = Test;
@@ -799,7 +799,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
     begin
         // beterna SKe 05.07.2019
-        // [FEATURE] [Purchase] [EDI]
+        // [FEATURE] [Purchase] [edi]
         // [SCENARIO] Einkaufsbestellung anlegen & freigeben, OUT ORDER erstellen
 
         // [GIVEN] FN Test Setup.
@@ -1001,7 +1001,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 23.09.2019
-        // [FEATURE] [Purchase] [AdvText]
+        // [FEATURE] [Purchase] [adv-text]
         // [SCENARIO] Create purchase order for an item that has advanced texts (textbausteine). Check if texts are copied to purchase order.
 
         Initialize();
@@ -1034,7 +1034,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 23.09.2019
-        // [FEATURE] [Purchase] [AdvText]
+        // [FEATURE] [Purchase] [adv-text]
         // [SCENARIO] Create purchase order for an item that has advanced texts (textbausteine). Delete purchase line and check if adv text gets deleted.
 
         Initialize();
@@ -1081,7 +1081,7 @@ codeunit 92005 "BET FN Purchase Documents"
         Item: Record Item;
     begin
         // beterna SKe 23.09.2019
-        // [FEATURE] [Purchase] [AdvText]
+        // [FEATURE] [Purchase] [adv-text]
         // [SCENARIO] Create purchase order for an item that has advanced texts (textbausteine). Update purchase line with new item.
 
         Initialize();
@@ -1187,7 +1187,7 @@ codeunit 92005 "BET FN Purchase Documents"
         NoOfPurchLines: Decimal;
     begin
         // beterna SKe 06.02.2020
-        // [FEATURE] [Purchase] [Commission]
+        // [FEATURE] [Purchase] [commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines
         // [GIVEN] Setup FN demonstration data
         Initialize();
@@ -1246,7 +1246,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
     begin
         // beterna SKe 06.02.2020
-        // [FEATURE] [Purchase] [Commission]
+        // [FEATURE] [Purchase] [commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines. Reopen purchase order to delete commission lines.
         // [GIVEN] Setup FN demonstration data
         Initialize();
@@ -1305,7 +1305,7 @@ codeunit 92005 "BET FN Purchase Documents"
         NoOfPurchLines: Decimal;
     begin
         // beterna SKe 06.02.2020
-        // [FEATURE] [Purchase] [Commission]
+        // [FEATURE] [Purchase] [commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines. Trigger RecreateSalesLines() an check newly created commission lines.
 
         Initialize();
@@ -1371,7 +1371,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
     begin
         // beterna SKe 06.02.2020
-        // [FEATURE] [Purchase] [Commission]
+        // [FEATURE] [Purchase] [commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines. Change purchase line data to see if com. lines get updated.
         // [GIVEN] Setup FN demonstration data.
         Initialize();
@@ -1722,7 +1722,7 @@ codeunit 92005 "BET FN Purchase Documents"
     var
         PurchaseHeader: Record "Purchase Header";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
-        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
         LibraryVariableStorage.Clear();
@@ -1738,16 +1738,16 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNInitializeBEFashion.EnableDefaultFNChecks();
+        BETFNHelpersInitialize.EnableDefaultFNChecks();
 
         // No unique bin codes
-        BETFNInitializeBEFashion.DisableUniqueBinCode();
+        BETFNHelpersInitialize.DisableUniqueBinCode();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        BETFNInitializeBEFashion.EnableNonGrossSalesPricenecess();
+        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        BETFNInitializeBEFashion.DeleteItemJournalLines();
+        BETFNHelpersInitialize.DeleteItemJournalLines();
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();

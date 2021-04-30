@@ -277,7 +277,7 @@ codeunit 92022 "BET FN Price Management"
             BETFNPriceMgtDetailLine.SetRange("Item No.", Item."No.");
             BETFNPriceMgtDetailLine.SetRange("Variant Code", ItemVariant.Code);
             BETFNPriceMgtDetailLine.FindFirst();
-            Assert.AreEqual(GetRoundedPrice(ReducedSalesPrice, BETFNPriceMgtDetailLine), BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)", 'New rounded Gross Sales Price differs');
+            Assert.AreEqual(Round(GetRoundedPrice(ReducedSalesPrice, BETFNPriceMgtDetailLine), 2), Round(BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)", 2), 'New rounded Gross Sales Price differs');
         until ItemVariant.Next() = 0;
     end;
 
@@ -825,7 +825,7 @@ codeunit 92022 "BET FN Price Management"
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
-        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -837,13 +837,13 @@ codeunit 92022 "BET FN Price Management"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNInitializeBEFashion.EnableDefaultFNChecks();
+        BETFNHelpersInitialize.EnableDefaultFNChecks();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        BETFNInitializeBEFashion.EnableNonGrossSalesPricenecess();
+        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        BETFNInitializeBEFashion.DeleteItemJournalLines();
+        BETFNHelpersInitialize.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

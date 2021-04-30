@@ -26,13 +26,13 @@ codeunit 92018 "BET FN Package"
         // [GIVEN] Create and release sales order, create warehouse shipment.        
         LibrarySales.SetStockoutWarning(FALSE);
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Propose quantites for manual package
-        LibrarySalesFN.GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
-        LibraryPackageFN.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader);
+        BETFNLibrarySales.GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
+        BETFNLibraryPackage.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader);
 
         // [THEN] "Quantity for manual Package" must be filled
         WarehouseShipmentLine.Reset();
@@ -62,14 +62,14 @@ codeunit 92018 "BET FN Package"
         // [GIVEN] Create and release sales order, create warehouse shipment.        
         LibrarySales.SetStockoutWarning(FALSE);
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Create manual package
-        LibrarySalesFN.GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
-        LibraryPackageFN.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader);
-        LibraryPackageFN.CreateManualPackageForWhseShipment(WarehouseShipmentHeader);
+        BETFNLibrarySales.GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
+        BETFNLibraryPackage.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader);
+        BETFNLibraryPackage.CreateManualPackageForWhseShipment(WarehouseShipmentHeader);
 
         // [THEN] "Quantity for manual Package" must be filled
         WarehouseShipmentLine.Reset();
@@ -88,7 +88,7 @@ codeunit 92018 "BET FN Package"
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
-        PackageHeaderArchive: Record "BET FN Package Header Archive";
+        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS] [Package]
@@ -99,22 +99,22 @@ codeunit 92018 "BET FN Package"
         // [GIVEN] Create and release sales order, create warehouse shipment.        
         LibrarySales.SetStockoutWarning(FALSE);
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [GIVEN] Create manual package
-        LibrarySalesFN.GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
-        LibraryPackageFN.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader);
-        LibraryPackageFN.CreateManualPackageForWhseShipment(WarehouseShipmentHeader);
+        BETFNLibrarySales.GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
+        BETFNLibraryPackage.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader);
+        BETFNLibraryPackage.CreateManualPackageForWhseShipment(WarehouseShipmentHeader);
 
         // [WHEN] Post warehouse shipment
-        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Package archive must exist
-        PackageHeaderArchive.Reset();
-        PackageHeaderArchive.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
-        Assert.RecordIsNotEmpty(PackageHeaderArchive);
+        BETFNPackageHeaderArchive.Reset();
+        BETFNPackageHeaderArchive.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
+        Assert.RecordIsNotEmpty(BETFNPackageHeaderArchive);
     end;
 
     #region handler
@@ -131,8 +131,8 @@ codeunit 92018 "BET FN Package"
     local procedure Initialize()
     var
         PurchaseHeader: Record "Purchase Header";
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
         LibraryVariableStorage.Clear();
@@ -145,16 +145,16 @@ codeunit 92018 "BET FN Package"
             EXIT;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion.EnableDefaultFNChecks();
+        BETFNHelpersInitialize.EnableDefaultFNChecks();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion.EnableNonGrossSalesPricenecess();
+        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion.DeleteItemJournalLines();
+        BETFNHelpersInitialize.DeleteItemJournalLines();
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
@@ -173,8 +173,8 @@ codeunit 92018 "BET FN Package"
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibrarySales: Codeunit "Library - Sales";
-        LibrarySalesFN: Codeunit "BET FN Library - Sales";
-        LibraryPackageFN: Codeunit "BET FN Library - Package";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        BETFNLibraryPackage: Codeunit "BET FN Library - Package";
         isInitialized: Boolean;
 
 }

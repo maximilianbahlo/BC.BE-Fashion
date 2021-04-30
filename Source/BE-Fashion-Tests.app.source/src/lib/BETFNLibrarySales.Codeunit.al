@@ -24,11 +24,11 @@ codeunit 92000 "BET FN Library - Sales"
     procedure CreateSalesOrder_FN(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; UseBins_P: Boolean; CustomerCode_P: Code[20])
     var
         Bin: Record Bin;
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
-        OrderType: Record "BET FN Order Type";
+        BETFNOrderType: Record "BET FN Order Type";
         SalesLine: Record "Sales Line";
         Quantity: Decimal;
         Counter: Integer;
@@ -38,14 +38,14 @@ codeunit 92000 "BET FN Library - Sales"
 
         SalesHeader.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerCode_P);
-        CreateOrderType_FN(OrderType, TRUE);
-        SalesHeader."BET FN Order Type Variable" := OrderType.Code;
+        CreateOrderType_FN(BETFNOrderType, TRUE);
+        SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         SalesHeader.Validate("Location Code", LocationCode);
 
         // Use retail customer price group
         IF SalesHeader."Customer Price Group" = '' THEN BEGIN
-            FashionSetup.Get();
-            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
+            BETFNFashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", BETFNFashionSetup."Retail Price Group");
         END;
         SalesHeader.Modify();
 
@@ -75,7 +75,7 @@ codeunit 92000 "BET FN Library - Sales"
     /// <param name="CustomerCode_P"></param>
     procedure CreateSalesReturnOrder_FN(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; CustomerCode_P: Code[20])
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         ReturnReason: Record "Return Reason";
@@ -91,8 +91,8 @@ codeunit 92000 "BET FN Library - Sales"
 
         // Use retail customer price group
         IF SalesHeader."Customer Price Group" = '' THEN BEGIN
-            FashionSetup.Get();
-            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
+            BETFNFashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", BETFNFashionSetup."Retail Price Group");
         END;
 
         SalesHeader.Modify();
@@ -114,7 +114,7 @@ codeunit 92000 "BET FN Library - Sales"
     /// <param name="SalesOrderHeader"></param>
     procedure CreateSalesReturnOrderForSalesOrder_FN(var SalesHeader: Record "Sales Header"; SalesOrderHeader: Record "Sales Header")
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ReturnReason: Record "Return Reason";
         SalesLine: Record "Sales Line";
         SalesLineOrder: Record "Sales Line";
@@ -125,8 +125,8 @@ codeunit 92000 "BET FN Library - Sales"
 
         // Use retail customer price group
         IF SalesHeader."Customer Price Group" = '' THEN BEGIN
-            FashionSetup.Get();
-            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
+            BETFNFashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", BETFNFashionSetup."Retail Price Group");
         END;
         SalesHeader.Modify();
 
@@ -184,70 +184,70 @@ codeunit 92000 "BET FN Library - Sales"
     /// <summary>
     /// Create Order Type
     /// </summary>
-    procedure CreateOrderType_FN(var OrderType: Record "BET FN Order Type"; UpdateFashionSetup: Boolean)
+    procedure CreateOrderType_FN(var BETFNOrderType: Record "BET FN Order Type"; UpdateFashionSetup: Boolean)
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        OrderType.Init();
-        OrderType.Code := LibraryUtility.GenerateRandomCode(OrderType.FIELDNO(Code), DATABASE::"BET FN Order Type");
-        OrderType.Type := OrderType.Type::Sale;
-        OrderType.Insert();
+        BETFNOrderType.Init();
+        BETFNOrderType.Code := LibraryUtility.GenerateRandomCode(BETFNOrderType.FIELDNO(Code), DATABASE::"BET FN Order Type");
+        BETFNOrderType.Type := BETFNOrderType.Type::Sale;
+        BETFNOrderType.Insert();
 
         // Update FN Setup
         IF UpdateFashionSetup THEN BEGIN
-            FashionSetup.Get();
-            FashionSetup."Sales Preorder Order Type" := OrderType.Code;
-            FashionSetup."Sales Reorder Order Type" := OrderType.Code;
-            FashionSetup.Modify();
+            BETFNFashionSetup.Get();
+            BETFNFashionSetup."Sales Preorder Order Type" := BETFNOrderType.Code;
+            BETFNFashionSetup."Sales Reorder Order Type" := BETFNOrderType.Code;
+            BETFNFashionSetup.Modify();
         END;
     end;
 
     /// <summary>
     /// Create Type of Send Document for Customer
     /// </summary>
-    procedure CreateTypeOfSendDocument_FN(var TypeofSendDocument: Record "BET FN Type Of Send Document"; Type: Option Invoice,"Cr.Memo"; InPackage_P: Boolean; Letter_P: Boolean; EMail_P: Boolean; EDI_P: Boolean)
+    procedure CreateTypeOfSendDocument_FN(var BETFNTypeofSendDocument: Record "BET FN Type Of Send Document"; Type: Option Invoice,"Cr.Memo"; InPackage: Boolean; Letter: Boolean; EMail: Boolean; EDI: Boolean)
     begin
-        TypeofSendDocument.Init();
-        TypeofSendDocument.Code := LibraryUtility.GenerateRandomCode(TypeofSendDocument.FIELDNO(Code), DATABASE::"BET FN Type Of Send Document");
-        TypeofSendDocument.Type := Type;
-        TypeofSendDocument."In Package" := InPackage_P;
-        TypeofSendDocument.Letter := Letter_P;
-        TypeofSendDocument."E-Mail" := EMail_P;
-        TypeofSendDocument.EDI := EDI_P;
-        TypeofSendDocument.Insert();
+        BETFNTypeofSendDocument.Init();
+        BETFNTypeofSendDocument.Code := LibraryUtility.GenerateRandomCode(BETFNTypeofSendDocument.FIELDNO(Code), DATABASE::"BET FN Type Of Send Document");
+        BETFNTypeofSendDocument.Type := Type;
+        BETFNTypeofSendDocument."In Package" := InPackage;
+        BETFNTypeofSendDocument.Letter := Letter;
+        BETFNTypeofSendDocument."E-Mail" := EMail;
+        BETFNTypeofSendDocument.EDI := EDI;
+        BETFNTypeofSendDocument.Insert();
     end;
 
     /// <summary>
     /// Create Customer Block Reason
     /// </summary>
-    procedure CreateCustomerBlockReason(var CustomerBlockReason: Record "BET FN Customer Block Reason"; BlockOrder: Boolean; BlockAllocation_P: Boolean; BlockShipment_P: Boolean; CustomerBlock_P: Integer)
+    procedure CreateCustomerBlockReason(var BETFNCustomerBlockReason: Record "BET FN Customer Block Reason"; BlockOrder: Boolean; BlockAllocation_P: Boolean; BlockShipment_P: Boolean; CustomerBlock_P: Integer)
     begin
-        CustomerBlockReason.Init();
-        CustomerBlockReason.Code := LibraryUtility.GenerateRandomCode(CustomerBlockReason.FIELDNO(Code), DATABASE::"BET FN Customer Block Reason");
-        CustomerBlockReason."Block Order" := BlockOrder;
-        CustomerBlockReason."Block Allocation" := BlockAllocation_P;
-        CustomerBlockReason."Block Shipment" := BlockShipment_P;
-        CustomerBlockReason."Customer Block" := CustomerBlock_P; // ,Ship,Invoice,All
-        CustomerBlockReason.Insert();
+        BETFNCustomerBlockReason.Init();
+        BETFNCustomerBlockReason.Code := LibraryUtility.GenerateRandomCode(BETFNCustomerBlockReason.FIELDNO(Code), DATABASE::"BET FN Customer Block Reason");
+        BETFNCustomerBlockReason."Block Order" := BlockOrder;
+        BETFNCustomerBlockReason."Block Allocation" := BlockAllocation_P;
+        BETFNCustomerBlockReason."Block Shipment" := BlockShipment_P;
+        BETFNCustomerBlockReason."Customer Block" := CustomerBlock_P; // ,Ship,Invoice,All
+        BETFNCustomerBlockReason.Insert();
     end;
 
     /// <summary>
     /// Create Agent
     /// </summary>
-    /// <param name="Agent"></param>
-    procedure CreateAgent(var Agent: Record "BET FN Agent")
+    /// <param name="BETFNAgent"></param>
+    procedure CreateAgent(var BETFNAgent: Record "BET FN Agent")
     var
         BETFNCommission: Record "BET FN Commission";
     begin
-        Agent.Init();
-        Agent.Code := LibraryUtility.GenerateRandomCode(Agent.FIELDNO(Code), DATABASE::"BET FN Agent");
-        Agent.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(Agent.Description)), 1, MaxStrLen(Agent.Description));
-        Agent."Commission %" := LibraryRandom.RandInt(99); // 1% - 99%
-        Agent."Commission Code" := BETFNCommission.Code;
+        BETFNAgent.Init();
+        BETFNAgent.Code := LibraryUtility.GenerateRandomCode(BETFNAgent.FIELDNO(Code), DATABASE::"BET FN Agent");
+        BETFNAgent.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNAgent.Description)), 1, MaxStrLen(BETFNAgent.Description));
+        BETFNAgent."Commission %" := LibraryRandom.RandInt(99); // 1% - 99%
+        BETFNAgent."Commission Code" := BETFNCommission.Code;
         // Agent."Accounting Type"
         // Agent."Assigned No."
         // Agent."G/L Account Commission"
-        Agent.Insert();
+        BETFNAgent.Insert();
     end;
 
     /// <summary>
@@ -270,8 +270,8 @@ codeunit 92000 "BET FN Library - Sales"
         ItemVariant: Record "Item Variant";
         Item: Record Item;
         SalesLine: Record "Sales Line";
-        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
-        AdvancedTextMgtLine: Record "BET FN Advanced Text Mgt Ln";
+        BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
+        BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln";
         Counter: Integer;
         Quantity: Decimal;
     begin
@@ -285,7 +285,7 @@ codeunit 92000 "BET FN Library - Sales"
 
         FOR Counter := 1 TO 1 DO BEGIN
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-            BETFNLibraryInventory.CreateAdvTextMgtForItem(Item, AdvancedTextMgtHeader, AdvancedTextMgtLine);
+            BETFNLibraryInventory.CreateAdvTextMgtForItem(Item, BETFNAdvancedTextMgtHdr, BETFNAdvancedTextMgtLn);
             Quantity := 1;
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
         END;
@@ -312,7 +312,7 @@ codeunit 92000 "BET FN Library - Sales"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt";
+        BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
@@ -330,8 +330,8 @@ codeunit 92000 "BET FN Library - Sales"
 
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        WhsePostShipmentFN.BETFNSetCreateInvoice(CreateInvoice_P);
-        WhsePostShipmentFN.RUN(WarehouseShipmentLine);  // FN Buchungsfunktion
+        BETFNWarehousePostShpt.BETFNSetCreateInvoice(CreateInvoice_P);
+        BETFNWarehousePostShpt.RUN(WarehouseShipmentLine);  // FN Buchungsfunktion
     end;
 
     /// <summary>
@@ -341,12 +341,12 @@ codeunit 92000 "BET FN Library - Sales"
     var
         Bin: Record Bin;
         Customer: Record Customer;
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
         Location: Record Location;
-        OrderType: Record "BET FN Order Type";
+        BETFNOrderType: Record "BET FN Order Type";
         SalesLine: Record "Sales Line";
         Quantity: Decimal;
         Counter: Integer;
@@ -371,17 +371,17 @@ codeunit 92000 "BET FN Library - Sales"
         end;
 
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, Customer."No.");
-        OrderType.Reset();
-        OrderType.SetRange(Type, OrderType.Type::Sale);
-        OrderType.SetRange("Check Availability", false);
-        CreateOrderType_FN(OrderType, true);
-        SalesHeader."BET FN Order Type Variable" := OrderType.Code;
+        BETFNOrderType.Reset();
+        BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Sale);
+        BETFNOrderType.SetRange("Check Availability", false);
+        CreateOrderType_FN(BETFNOrderType, true);
+        SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         SalesHeader.Validate("Location Code", TransferFromLocation.Code);
 
         // Use retail customer price group
         if SalesHeader."Customer Price Group" = '' then begin
-            FashionSetup.Get();
-            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
+            BETFNFashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", BETFNFashionSetup."Retail Price Group");
         end;
         SalesHeader.Modify();
 
@@ -413,7 +413,7 @@ codeunit 92000 "BET FN Library - Sales"
     var
         Bin: Record Bin;
         Customer: Record Customer;
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
@@ -450,8 +450,8 @@ codeunit 92000 "BET FN Library - Sales"
 
         // Use retail customer price group
         if SalesHeader."Customer Price Group" = '' then begin
-            FashionSetup.Get();
-            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
+            BETFNFashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", BETFNFashionSetup."Retail Price Group");
         end;
 
         SalesHeader.Modify();
@@ -662,7 +662,7 @@ codeunit 92000 "BET FN Library - Sales"
         ItemVariant: Record "Item Variant";
         SalesLine: Record "Sales Line";
         ReturnReason: Record "Return Reason";
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Counter: Integer;
     begin
         if CustomerCode_P = '' then
@@ -673,8 +673,8 @@ codeunit 92000 "BET FN Library - Sales"
 
         // Use retail customer price group
         if SalesHeader_PT."Customer Price Group" = '' then begin
-            FashionSetup.Get();
-            SalesHeader_PT.Validate("Customer Price Group", FashionSetup."Retail Price Group");
+            BETFNFashionSetup.Get();
+            SalesHeader_PT.Validate("Customer Price Group", BETFNFashionSetup."Retail Price Group");
         end;
 
         SalesHeader_PT.Modify();
@@ -700,7 +700,7 @@ codeunit 92000 "BET FN Library - Sales"
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         SalesLine: Record "Sales Line";
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Counter: Integer;
     begin
         if CustomerCode_P = '' then
@@ -711,8 +711,8 @@ codeunit 92000 "BET FN Library - Sales"
 
         // Use retail customer price group
         if SalesHeader_PT."Customer Price Group" = '' then begin
-            FashionSetup.Get();
-            SalesHeader_PT.Validate("Customer Price Group", FashionSetup."Retail Price Group");
+            BETFNFashionSetup.Get();
+            SalesHeader_PT.Validate("Customer Price Group", BETFNFashionSetup."Retail Price Group");
         end;
 
         SalesHeader_PT.Modify();

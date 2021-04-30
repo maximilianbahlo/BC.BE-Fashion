@@ -1,10 +1,8 @@
-codeunit 92008 "BET FN Library - IC FN"
+codeunit 92008 "BET FN Library - Intercompany"
 {
 
     var
-        LibrarySales: Codeunit "Library - Sales";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
-        LibraryPurchase: Codeunit "Library - Purchase";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         LibraryERM: Codeunit "Library - ERM";
 

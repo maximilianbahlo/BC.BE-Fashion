@@ -58,14 +58,14 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
     local procedure InsertSetupTables()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
-        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
-        ICSetup: Record "BET FN Intercompany Setup";
-        WhseSetup: Record "Warehouse Setup";
-        EDISetup: Record "BET FN EDI Setup";
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        WarehouseSetup: Record "Warehouse Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
-        QualityCheckSetup: Record "BET FN Quality Check Setup";
+        BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
         GeneralLedgerSetup: Record "General Ledger Setup";
         InventorySetup: Record "Inventory Setup";
         CompanyInformation: Record "Company Information";
@@ -73,17 +73,17 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // beterna SKe 18.12.2019
         // Creates initial empty setup records
         // FN
-        if not FashionSetup.Get() then
-            FashionSetup.Insert();
+        if not BETFNFashionSetup.Get() then
+            BETFNFashionSetup.Insert();
 
-        if not BEWarehouseSetup.Get() then
-            BEWarehouseSetup.Insert();
+        if not BETFNBEWarehouseSetup.Get() then
+            BETFNBEWarehouseSetup.Insert();
 
-        if not EDISetup.Get() then
-            EDISetup.Insert();
+        if not BETFNEDISetup.Get() then
+            BETFNEDISetup.Insert();
 
-        if not QualityCheckSetup.Get() then
-            QualityCheckSetup.Insert();
+        if not BETFNQualityCheckSetup.Get() then
+            BETFNQualityCheckSetup.Insert();
 
         // CRONUS
         if not SalesReceivablesSetup.Get() then
@@ -92,11 +92,11 @@ codeunit 92019 "BET FN Create FN Demo Data"
         if not PurchasesPayablesSetup.Get() then
             PurchasesPayablesSetup.Insert();
 
-        if not ICSetup.Get() then
-            ICSetup.Insert();
+        if not BETFNIntercompanySetup.Get() then
+            BETFNIntercompanySetup.Insert();
 
-        if not WhseSetup.Get() then
-            WhseSetup.Insert();
+        if not WarehouseSetup.Get() then
+            WarehouseSetup.Insert();
 
         if not GeneralLedgerSetup.Get() then
             GeneralLedgerSetup.Insert();
@@ -149,55 +149,54 @@ codeunit 92019 "BET FN Create FN Demo Data"
     procedure CreatePostingGroupSetup()
     var
         CustomerPostingGroup: Record "Customer Posting Group";
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         GLAccount: Record "G/L Account";
         GenBusinessPostingGroup: Record "Gen. Business Posting Group";
-        GenProdPostingGroup: Record "Gen. Product Posting Group";
+        GenProductPostingGroup: Record "Gen. Product Posting Group";
         GeneralPostingSetup: Record "General Posting Setup";
         InventoryPostingGroup: Record "Inventory Posting Group";
         VATBusinessPostingGroup: Record "VAT Business Posting Group";
         VATPostingSetup: Record "VAT Posting Setup";
-        VATProdPostingGroup: Record "VAT Product Posting Group";
         VATProductPostingGroup: Record "VAT Product Posting Group";
     begin
         // beterna SKe 18.12.2019
         // Creates FN Posting Group Setup
 
         // update Fashion Setup
-        FashionSetup.Get();
-        FashionSetup."PostWithemptGen.Bus.PosGr.allo" := true;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."PostWithemptGen.Bus.PosGr.allo" := true;
+        BETFNFashionSetup.Modify();
 
         // Create VAT Product Posting Groups
-        clear(VATProdPostingGroup);
-        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProdPostingGroup, 'EUST', 'Einfuhrumsatzsteuer');
-        clear(VATProdPostingGroup);
-        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProdPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.');
-        clear(VATProdPostingGroup);
-        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProdPostingGroup, 'VAT19', 'Diverse mit MwSt. 19 %');
-        clear(VATProdPostingGroup);
-        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProdPostingGroup, 'VAT7', 'Diverse mit MwSt. 7 %');
+        clear(VATProductPostingGroup);
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'EUST', 'Einfuhrumsatzsteuer');
+        clear(VATProductPostingGroup);
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.');
+        clear(VATProductPostingGroup);
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'VAT19', 'Diverse mit MwSt. 19 %');
+        clear(VATProductPostingGroup);
+        BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'VAT7', 'Diverse mit MwSt. 7 %');
 
         // Create Gen. Product Posting Groups
-        clear(GenProdPostingGroup);
-        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'HANDEL', 'HANDEL', 'VAT19', true);
-        clear(GenProdPostingGroup);
-        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.', 'OHNE MWST', true);
-        clear(GenProdPostingGroup);
-        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'PRODUKTION', 'Bearbeitungen', '', true);
-        clear(GenProdPostingGroup);
-        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'ROHMAT', 'Rohmaterialien', 'VAT19', true);
-        clear(GenProdPostingGroup);
-        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'SERVICES', 'Ressourcen usw.', 'VAT19', true);
-        clear(GenProdPostingGroup);
-        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProdPostingGroup, 'SONST', 'Diverse mit MwSt.', 'VAT19', true);
+        clear(GenProductPostingGroup);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'HANDEL', 'HANDEL', 'VAT19', true);
+        clear(GenProductPostingGroup);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.', 'OHNE MWST', true);
+        clear(GenProductPostingGroup);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'PRODUKTION', 'Bearbeitungen', '', true);
+        clear(GenProductPostingGroup);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'ROHMAT', 'Rohmaterialien', 'VAT19', true);
+        clear(GenProductPostingGroup);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'SERVICES', 'Ressourcen usw.', 'VAT19', true);
+        clear(GenProductPostingGroup);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'SONST', 'Diverse mit MwSt.', 'VAT19', true);
 
         // Create VAT Business Posting Groups
-        clear(GenProdPostingGroup);
+        clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EU', 'Debitoren und Kreditoren in EU');
-        clear(GenProdPostingGroup);
+        clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EXPORT', 'Sonstige Debitoren und Kreditoren (nicht EU)');
-        clear(GenProdPostingGroup);
+        clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'NATIONAL', 'Inländ. Debitoren und Kreditoren');
 
         // Create Inventory Posting Groups
@@ -1155,7 +1154,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
     local procedure CreateCustomerPriceGroups()
     var
         CustomerPriceGroup: Record "Customer Price Group";
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 18.12.2019
         // Create FN Customer Price Groups
@@ -1175,10 +1174,10 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-CH', 'Großhandel Schweiz', 'CHF', '', true, true, false);
         BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-GB', 'Großhandel Großbritannien', '', '', true, true, false);
 
-        FashionSetup.Get();
-        FashionSetup."Retail Price Group" := 'RETAIL';
-        FashionSetup."Whole Sale Price List" := 'PRICELIST';
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Retail Price Group" := 'RETAIL';
+        BETFNFashionSetup."Whole Sale Price List" := 'PRICELIST';
+        BETFNFashionSetup.Modify();
     end;
 
     local procedure CreateCurrencies()
@@ -1195,7 +1194,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
     local procedure CreateNoSeries()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         InventorySetup: Record "Inventory Setup";
         NoSeries: Record "No. Series";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
@@ -1444,99 +1443,99 @@ codeunit 92019 "BET FN Create FN Demo Data"
         InventorySetup.Modify();
 
         // Fashion Setup;
-        FashionSetup.Get();
+        BETFNFashionSetup.Get();
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'EAN', 'Nummernserie EAN-Codes', true, false, '200000000000', '');
-        FashionSetup."EAN Codes" := NoSeries.Code;
+        BETFNFashionSetup."EAN Codes" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'PRODPLAN', 'Nummernserie PRODPLAN', true, false, 'PP00000', '');
-        FashionSetup.Productplanning := NoSeries.Code;
+        BETFNFashionSetup.Productplanning := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'KOMMRECH', 'Nummernserie KOMMRECH', true, false, '1001', '1999');
-        FashionSetup."Consignment Invoices" := NoSeries.Code;
+        BETFNFashionSetup."Consignment Invoices" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORDOP', 'Nummernserie ORDOP', true, false, 'OP00000', '');
-        FashionSetup.Replenishments := NoSeries.Code;
+        BETFNFashionSetup.Replenishments := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'PACKAGE', 'Paket', true, false, 'P000001', '');
-        FashionSetup.Packages := NoSeries.Code;
+        BETFNFashionSetup.Packages := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'NOS', 'NOS Vorschläge', true, false, 'NOSV00001', '');
-        FashionSetup."NOS Proposal" := NoSeries.Code;
+        BETFNFashionSetup."NOS Proposal" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'WGV600', 'Sortimente', true, false, '600-0000', '600-9999');
-        FashionSetup.Bundle := NoSeries.Code;
+        BETFNFashionSetup.Bundle := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'AVIS', 'Avis', true, false, 'ADV00001', '');
-        FashionSetup.Advices := NoSeries.Code;
+        BETFNFashionSetup.Advices := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'AVIS+', 'Avis gebucht', true, false, 'ADVP00001', '');
-        FashionSetup."Posted Advice Nos." := NoSeries.Code;
+        BETFNFashionSetup."Posted Advice Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'WE_BUCH', 'Nummernserie WE_BUCH', true, false, 'RB00000', '');
-        FashionSetup."Receipt Book" := NoSeries.Code;
+        BETFNFashionSetup."Receipt Book" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'VERTEILUNG', 'VT00000', true, false, 'VT00000', '');
-        FashionSetup.Distributions := NoSeries.Code;
+        BETFNFashionSetup.Distributions := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT', 'AS00000', true, false, 'AS00000', '');
-        FashionSetup."Retail Price Reductions" := NoSeries.Code;
+        BETFNFashionSetup."Retail Price Reductions" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT+', 'GAS000000', true, false, '1001', '1999');
-        FashionSetup."Posted Retail Price Reductions" := NoSeries.Code;
+        BETFNFashionSetup."Posted Retail Price Reductions" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'BONI', 'BO00000', true, false, '1001', '1999');
-        FashionSetup.Gratifications := NoSeries.Code;
+        BETFNFashionSetup.Gratifications := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'GBO', 'Geb. Bonusbelege', true, false, '1001', '1999');
-        FashionSetup."Posted Gratifications" := NoSeries.Code;
+        BETFNFashionSetup."Posted Gratifications" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INVABSCH', 'Nummernserie INVABSCH', true, false, '1001', '1999');
-        FashionSetup.Stocktakings := NoSeries.Code;
+        BETFNFashionSetup.Stocktakings := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INVFACHKON', 'Nummernserie INVFACHKON', true, false, '1001', '1999');
-        FashionSetup."Stocktaking Bin Check" := NoSeries.Code;
+        BETFNFashionSetup."Stocktaking Bin Check" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'DRUCKJOB', 'Nummernserie DRUCKJOB', true, false, '1001', '1999');
-        FashionSetup."Label Print Job Nos." := NoSeries.Code;
+        BETFNFashionSetup."Label Print Job Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ZUTEILUNG', 'Nummernserie ZUTEILUNG', true, false, 'ZT00000', '');
-        FashionSetup.Allocations := NoSeries.Code;
+        BETFNFashionSetup.Allocations := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'KORRSTORNO', 'Korrekturbelege', true, false, 'KS00000', '');
-        FashionSetup."Sales Order Corrections" := NoSeries.Code;
+        BETFNFashionSetup."Sales Order Corrections" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'KORRSTO+', 'Geb. Korrekturbelege', true, false, 'GKS00001', '');
-        FashionSetup."Posted Sales Order Corrections" := NoSeries.Code;
+        BETFNFashionSetup."Posted Sales Order Corrections" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'VKVERTEILE', 'Verkaufsverteiler', true, false, '1001', '1999');
-        FashionSetup."Sales Distribution" := NoSeries.Code;
+        BETFNFashionSetup."Sales Distribution" := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Umschichtungsbelege', true, false, '1001', '1999');
-        FashionSetup.Redistribution := NoSeries.Code;
+        BETFNFashionSetup.Redistribution := NoSeries.Code;
 
         // Clear(NoSeries);
         // LibraryInventoryFN.CreateNoSeriesCode(NoSeries, '', '', true, false, '1001', '1999');
@@ -1544,92 +1543,92 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LIEFERKETT', '', true, false, '1001', '1999');
-        FashionSetup."Process Chain Nos." := NoSeries.Code;
+        BETFNFashionSetup."Process Chain Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORDERVORSC', 'Ordervorschlag', true, false, 'OV000001', '');
-        FashionSetup."Order Proposal Nos." := NoSeries.Code;
+        BETFNFashionSetup."Order Proposal Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORDSPLIT', '', true, false, 'OS000001', '');
-        FashionSetup."Delivery Distribution Nos." := NoSeries.Code;
+        BETFNFashionSetup."Delivery Distribution Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-KORR', 'Lagerkorrektur', true, false, 'LK000001', '');
-        FashionSetup."Logistic Corr. Nos." := NoSeries.Code;
+        BETFNFashionSetup."Logistic Corr. Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-KORR+', '', true, false, 'LKG00001', '');
-        FashionSetup."Posted Logistic Corr. Nos." := NoSeries.Code;
+        BETFNFashionSetup."Posted Logistic Corr. Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'L - FREIGHT', 'Ladeliste Logistik', true, false, 'LL0000001', '');
-        FashionSetup."Freight List Nos." := NoSeries.Code;
+        BETFNFashionSetup."Freight List Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'L - FREIGHT+', 'Ladeliste Registriert Logistik', true, false, 'RLL0000001', '');
-        FashionSetup."Registered Freight List Nos." := NoSeries.Code;
+        BETFNFashionSetup."Registered Freight List Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'COLLINVOIC', 'Sammelrechnungsliste', true, false, 'CI000001', '');
-        FashionSetup."Collective Invoice Nos." := NoSeries.Code;
+        BETFNFashionSetup."Collective Invoice Nos." := NoSeries.Code;
 
-        FashionSetup.Modify();
+        BETFNFashionSetup.Modify();
     end;
 
     procedure SetupAdviceProcess()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 20.12.2019
         // Setup Advice Process
-        FashionSetup.Get();
-        FashionSetup."Dif. AdviceGenB. Posting Group" := 'NATIONAL';
-        FashionSetup."Dif. Advice Reason Code" := 'AVISDIFF';
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Dif. AdviceGenB. Posting Group" := 'NATIONAL';
+        BETFNFashionSetup."Dif. Advice Reason Code" := 'AVISDIFF';
+        BETFNFashionSetup.Modify();
     end;
 
     local procedure CreateOrderTypes()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
-        OrderType: Record "BET FN Order Type";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNOrderType: Record "BET FN Order Type";
     begin
         // beterna SKe 20.12.2019
         // Create FN Order Types
-        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Purchase, 'PREORDER', 'Vororder', false, false);
-        Clear(OrderType);
-        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Purchase, 'REORDER', 'Nachorder', false, false);
-        Clear(OrderType);
-        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Purchase, 'ROH', 'Rohmaterial', false, false);
-        Clear(OrderType);
-        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Purchase, 'SAMPLE', 'Mustereinkauf', false, false);
-        Clear(OrderType);
-        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Sale, 'SAMPLE', 'Musterlieferung an Kunden', false, false);
-        Clear(OrderType);
-        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Sale, 'SOFORT', 'Sofortauftrag', true, false);
-        Clear(OrderType);
-        BETFNLibraryInventory.CreateOrderType(OrderType, OrderType.Type::Sale, 'VORORDER', 'Vororder', false, false);
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'PREORDER', 'Vororder', false, false);
+        Clear(BETFNOrderType);
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'REORDER', 'Nachorder', false, false);
+        Clear(BETFNOrderType);
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'ROH', 'Rohmaterial', false, false);
+        Clear(BETFNOrderType);
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'SAMPLE', 'Mustereinkauf', false, false);
+        Clear(BETFNOrderType);
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SAMPLE', 'Musterlieferung an Kunden', false, false);
+        Clear(BETFNOrderType);
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SOFORT', 'Sofortauftrag', true, false);
+        Clear(BETFNOrderType);
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'VORORDER', 'Vororder', false, false);
 
         // use order types in test data
-        FashionSetup.Get();
-        FashionSetup."Use Order Type (Variable) Sal." := true;
-        FashionSetup."Sales Preorder Order Type" := 'VORORDER';
-        FashionSetup."Sales Reorder Order Type" := 'SOFORT';
-        FashionSetup."Use Order Type (Variable) Pur." := true;
-        FashionSetup."Purch. Preorder Order Type" := 'PREORDER';
-        FashionSetup."Purch. Reorder Order Type" := 'REORDER';
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Order Type (Variable) Sal." := true;
+        BETFNFashionSetup."Sales Preorder Order Type" := 'VORORDER';
+        BETFNFashionSetup."Sales Reorder Order Type" := 'SOFORT';
+        BETFNFashionSetup."Use Order Type (Variable) Pur." := true;
+        BETFNFashionSetup."Purch. Preorder Order Type" := 'PREORDER';
+        BETFNFashionSetup."Purch. Reorder Order Type" := 'REORDER';
+        BETFNFashionSetup.Modify();
     end;
 
     local procedure CreateLocations()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
     begin
         // beterna SKe 20.12.2019
         // Create FN Locations
 
-        FashionSetup.Get();
+        BETFNFashionSetup.Get();
 
         // 01
         BETFNLibraryInventory.CreateLocation(Location, '01', 'Zentrallager Großhandel', false, false, false, true, true); //WE/WA
@@ -1651,7 +1650,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // Location."Avail. Loc. Group Sales" := 'V01VK';
         // Location."Avail. Loc. Group Inventory" := 'V01BS'
         Location.Modify();
-        FashionSetup."Central Warehouse Whole Sale" := Location.Code;
+        BETFNFashionSetup."Central Warehouse Whole Sale" := Location.Code;
 
         // 02
         clear(Location);
@@ -1674,9 +1673,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // Location."Avail. Loc. Group Sales" := 'V01VK';
         // Location."Avail. Loc. Group Inventory" := 'V01BS'
         Location.Modify();
-        FashionSetup."Central Warehouse Retail" := Location.Code;
+        BETFNFashionSetup."Central Warehouse Retail" := Location.Code;
 
-        FashionSetup.Modify();
+        BETFNFashionSetup.Modify();
     end;
 
     local procedure CreateGeneralLedgerSetupSettings()

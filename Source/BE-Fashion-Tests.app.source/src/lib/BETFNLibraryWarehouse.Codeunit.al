@@ -80,7 +80,7 @@ codeunit 92057 "BET FN Library - Warehouse"
         ItemJournalTemplate: Record "Item Journal Template";
         ItemJournalBatch: Record "Item Journal Batch";
         CalculateWhseAdjustmentRep: Report "Calculate Whse. Adjustment";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+        NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
         LibraryAssembly.SetupItemJournal(ItemJournalTemplate, ItemJournalBatch);
         ItemJournalLine.Validate("Journal Template Name", ItemJournalBatch."Journal Template Name");
@@ -89,7 +89,7 @@ codeunit 92057 "BET FN Library - Warehouse"
         Commit();
         CalculateWhseAdjustmentRep.SetItemJnlLine(ItemJournalLine);
         if DocumentNo = '' then
-            DocumentNo := NoSeriesMgt.GetNextNo(ItemJournalBatch."No. Series", NewPostingDate, false);
+            DocumentNo := NoSeriesManagement.GetNextNo(ItemJournalBatch."No. Series", NewPostingDate, false);
         CalculateWhseAdjustmentRep.InitializeRequest(NewPostingDate, DocumentNo);
         if Item.HasFilter then
             TmpItem.CopyFilters(Item)
@@ -107,8 +107,8 @@ codeunit 92057 "BET FN Library - Warehouse"
     var
         ItemJournalLine: Record "Item Journal Line";
         TmpItem: Record Item;
-        CalcWhseAdjmt: Report "Calculate Whse. Adjustment";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+        CalculateWhseAdjustmentRep: Report "Calculate Whse. Adjustment";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
         DocumentNo: Text[20];
     begin
         Clear(ItemJournalLine);
@@ -117,10 +117,10 @@ codeunit 92057 "BET FN Library - Warehouse"
         ItemJournalLine.Validate("Journal Batch Name", ItemJournalBatch.Name);
 
         Commit();
-        CalcWhseAdjmt.SetItemJnlLine(ItemJournalLine);
+        CalculateWhseAdjustmentRep.SetItemJnlLine(ItemJournalLine);
         if (DocumentNo = '') and (ItemJournalBatch."No. Series" <> '') then
-            DocumentNo := NoSeriesMgt.GetNextNo(ItemJournalBatch."No. Series", WorkDate(), false);
-        CalcWhseAdjmt.InitializeRequest(WorkDate(), DocumentNo);
+            DocumentNo := NoSeriesManagement.GetNextNo(ItemJournalBatch."No. Series", WorkDate(), false);
+        CalculateWhseAdjustmentRep.InitializeRequest(WorkDate(), DocumentNo);
         if Item.HasFilter then
             TmpItem.CopyFilters(Item)
         else begin
@@ -129,9 +129,9 @@ codeunit 92057 "BET FN Library - Warehouse"
             TmpItem.SetRange("Variant Filter", ItemVariant.Code);
         end;
 
-        CalcWhseAdjmt.SetTableView(TmpItem);
-        CalcWhseAdjmt.UseRequestPage(false);
-        CalcWhseAdjmt.RunModal();
+        CalculateWhseAdjustmentRep.SetTableView(TmpItem);
+        CalculateWhseAdjustmentRep.UseRequestPage(false);
+        CalculateWhseAdjustmentRep.RunModal();
     end;
 
     procedure RegisterWarehouseActivity(SourceNo: Code[20]; Type: Option)

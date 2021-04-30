@@ -9,12 +9,12 @@ codeunit 92026 "BET FN Freight Costs"
 
     var
         LibrarySales: Codeunit "Library - Sales";
-        LibrarySalesFN: Codeunit "BET FN Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        LibraryFreightCosts: Codeunit "BET FN Library - Freight Costs";
+        BETFNLibraryFreightCosts: Codeunit "BET FN Library - Freight Costs";
         isInitialized: Boolean;
 
     [Test]
@@ -26,7 +26,7 @@ codeunit 92026 "BET FN Freight Costs"
         ShipmentMethod: Record "Shipment Method";
         ShippingAgent: Record "Shipping Agent";
         ShippingAgentServices: Record "Shipping Agent Services";
-        ShippingCost: Record "BET FN Shipping Cost";
+        BETFNShippingCost: Record "BET FN Shipping Cost";
     begin
         // beterna SKe 01.09.2020
         // [FEATURE] [Sales] [freight-costs]
@@ -37,11 +37,11 @@ codeunit 92026 "BET FN Freight Costs"
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // [GIVEN] Create new Shipping Agent with shipping costs = 10 for package with weight = 10.
         AddShippingAgentToSalesOrder(SalesHeader, ShippingAgent, ShippingAgentServices);
-        LibraryFreightCosts.CreateShippingCosts(ShippingCost, ShippingCost."Type of Calculation"::Weight, ShippingAgent.Code, ShippingAgentServices.Code, '', '', 10, 10, ShippingCost."Inland/Abroad"::Inland);
+        BETFNLibraryFreightCosts.CreateShippingCosts(BETFNShippingCost, BETFNShippingCost."Type of Calculation"::Weight, ShippingAgent.Code, ShippingAgentServices.Code, '', '', 10, 10, BETFNShippingCost."Inland/Abroad"::Inland);
 
         // [GIVEN] Create shipment method with "Calculate Freight".
         AddShipmentMethodToSalesOrder(SalesHeader, ShipmentMethod);
@@ -56,7 +56,7 @@ codeunit 92026 "BET FN Freight Costs"
         ShipWarehouseDocument(SalesHeader."No.", 0, true);
 
         // [THEN] Sales invoice must exist with freight costs = 10.
-        FindFreightCostsSalesLine(ShippingAgent."BET FN Resource No", ShippingCost.Costs);
+        FindFreightCostsSalesLine(ShippingAgent."BET FN Resource No", BETFNShippingCost.Costs);
 
         // [THEN] Posted Whse Additional Costs for 1 package with unit price = 10 must exist.
         FindPostedWhseAdditionalCosts(SalesHeader."No.", ShippingAgent."BET FN Resource No", 1, 10);
@@ -70,7 +70,7 @@ codeunit 92026 "BET FN Freight Costs"
         SalesLine: Record "Sales Line";
         ShippingAgent: Record "Shipping Agent";
         ShippingAgentServices: Record "Shipping Agent Services";
-        ShippingCost: Record "BET FN Shipping Cost";
+        BETFNShippingCost: Record "BET FN Shipping Cost";
         ShipmentMethod: Record "Shipment Method";
     begin
         // beterna SKe 01.09.2020
@@ -82,18 +82,18 @@ codeunit 92026 "BET FN Freight Costs"
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // [GIVEN] Create new Shipping Agent with Resource No..
         AddShippingAgentToSalesOrder(SalesHeader, ShippingAgent, ShippingAgentServices);
-        LibraryFreightCosts.CreateShippingCosts(ShippingCost, ShippingCost."Type of Calculation"::Weight, ShippingAgent.Code, ShippingAgentServices.Code, '', '', 10, 10, ShippingCost."Inland/Abroad"::Inland);
+        BETFNLibraryFreightCosts.CreateShippingCosts(BETFNShippingCost, BETFNShippingCost."Type of Calculation"::Weight, ShippingAgent.Code, ShippingAgentServices.Code, '', '', 10, 10, BETFNShippingCost."Inland/Abroad"::Inland);
 
         // [GIVEN] Create shipment method with "Calculate Freight".
         AddShipmentMethodToSalesOrder(SalesHeader, ShipmentMethod);
 
         // [GIVEN] Add freight cost sales line with unit pice = 10.
         Clear(SalesLine);
-        LibrarySalesFN.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Resource, ShippingAgent."BET FN Resource No", '', 1, 10);
+        BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Resource, ShippingAgent."BET FN Resource No", '', 1, 10);
 
         // [WHEN] Post sales order with warehouse shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -102,7 +102,7 @@ codeunit 92026 "BET FN Freight Costs"
         ShipWarehouseDocument(SalesHeader."No.", 0, true);
 
         // [THEN] Sales invoice line with freight costs = 10 must exist.
-        FindFreightCostsSalesLine(ShippingAgent."BET FN Resource No", ShippingCost.Costs);
+        FindFreightCostsSalesLine(ShippingAgent."BET FN Resource No", BETFNShippingCost.Costs);
     end;
 
     [Test]
@@ -112,7 +112,7 @@ codeunit 92026 "BET FN Freight Costs"
         SalesHeader: Record "Sales Header";
         ShippingAgent: Record "Shipping Agent";
         ShippingAgentServices: Record "Shipping Agent Services";
-        WhseAdditionalCosts: Record "BET FN Warehouse Add Cst";
+        BETFNWarehouseAddCst: Record "BET FN Warehouse Add Cst";
         ShipmentMethod: Record "Shipment Method";
     begin
         // beterna SKe 02.09.2020
@@ -124,7 +124,7 @@ codeunit 92026 "BET FN Freight Costs"
 
         // [GIVEN] Create sales order with whse shipment.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // Create new Shipping Agent with Resource No.
         AddShippingAgentToSalesOrder(SalesHeader, ShippingAgent, ShippingAgentServices);
@@ -136,7 +136,7 @@ codeunit 92026 "BET FN Freight Costs"
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [GIVEN] Add whse additional cost for whse shipment.
-        LibraryFreightCosts.CreateWhseAdditionalCost(WhseAdditionalCosts, FindLastWhseShipmentNo(SalesHeader."No."), ShippingAgent."BET FN Resource No", 1, 10);
+        BETFNLibraryFreightCosts.CreateWhseAdditionalCost(BETFNWarehouseAddCst, FindLastWhseShipmentNo(SalesHeader."No."), ShippingAgent."BET FN Resource No", 1, 10);
 
         // [WHEN] Post warehouse document as ship.
         FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
@@ -153,7 +153,7 @@ codeunit 92026 "BET FN Freight Costs"
 
     local procedure AddShipmentMethodToSalesOrder(var SalesHeader: Record "Sales Header"; var ShipmentMethod: Record "Shipment Method");
     begin
-        LibraryFreightCosts.CreateShipmentMethod(ShipmentMethod);
+        BETFNLibraryFreightCosts.CreateShipmentMethod(ShipmentMethod);
         SalesHeader.VALIDATE("Shipment Method Code", ShipmentMethod.Code);
         SalesHeader.Modify();
     end;
@@ -162,7 +162,7 @@ codeunit 92026 "BET FN Freight Costs"
     var
         ShippingTime: DateFormula;
     begin
-        LibraryFreightCosts.CreateNewShippingAgentWithResourceNo(ShippingAgent);
+        BETFNLibraryFreightCosts.CreateNewShippingAgentWithResourceNo(ShippingAgent);
 
         Evaluate(ShippingTime, '<1d>');
         LibraryInventory.CreateShippingAgentService(ShippingAgentServices, ShippingAgent.Code, ShippingTime);
@@ -184,10 +184,10 @@ codeunit 92026 "BET FN Freight Costs"
 
     local procedure CreateSinglePackageForWhseShipment(SalesOrderNo: Code[20]; Weight_P: Decimal; ShipMethodCode_P: Code[10])
     var
-        PackageHeader: Record "BET FN Package Header";
+        BETFNPackageHeader: Record "BET FN Package Header";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        GeneralScanMgt: Codeunit "BET FN General Scan Mgt";
+        BETFNGeneralScanMgt: Codeunit "BET FN General Scan Mgt";
     begin
         // Create a single package for a warehouse shipment.
         WarehouseShipmentLine.Reset();
@@ -201,13 +201,13 @@ codeunit 92026 "BET FN Freight Costs"
         WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
         WarehouseShipmentHeader.Validate("Shipment Method Code", ShipMethodCode_P);
 
-        GeneralScanMgt.CreateManualPackage(WarehouseShipmentHeader, false, false);
+        BETFNGeneralScanMgt.CreateManualPackage(WarehouseShipmentHeader, false, false);
 
-        PackageHeader.Reset();
-        PackageHeader.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
-        PackageHeader.FindFirst();
-        PackageHeader.Weight := Weight_P;
-        PackageHeader.Modify();
+        BETFNPackageHeader.Reset();
+        BETFNPackageHeader.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
+        BETFNPackageHeader.FindFirst();
+        BETFNPackageHeader.Weight := Weight_P;
+        BETFNPackageHeader.Modify();
     end;
 
     local procedure FindFreightCostsSalesLine(ResourceNo: Code[20]; UnitPrice_P: Decimal)
@@ -225,7 +225,7 @@ codeunit 92026 "BET FN Freight Costs"
 
     local procedure FindPostedWhseAdditionalCosts(SalesOrderNo: Code[20]; ResourceNo: Code[20]; Qty_P: Decimal; UnitPrice_P: Decimal)
     var
-        PostedWhseAdditionalCosts: Record "BET FN Posted Whse Add Cst";
+        BETFNPostedWhseAddCst: Record "BET FN Posted Whse Add Cst";
         PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
     begin
         // Find posted additional costs.
@@ -233,13 +233,13 @@ codeunit 92026 "BET FN Freight Costs"
         PostedWhseShipmentLine.SetRange("Source Document", PostedWhseShipmentLine."Source Document"::"Sales Order");
         PostedWhseShipmentLine.SetRange("Source No.", SalesOrderNo);
         PostedWhseShipmentLine.FindFirst();
-        PostedWhseAdditionalCosts.Reset();
-        PostedWhseAdditionalCosts.SetRange("Posted Warehouse Shipment No.", PostedWhseShipmentLine."No.");
-        PostedWhseAdditionalCosts.FindFirst();
-        PostedWhseAdditionalCosts.TestField("Is Freight", true);
-        PostedWhseAdditionalCosts.TestField(Quantity, Qty_P);
-        PostedWhseAdditionalCosts.TestField(Resource, ResourceNo);
-        PostedWhseAdditionalCosts.TestField("Unit Price", UnitPrice_P);
+        BETFNPostedWhseAddCst.Reset();
+        BETFNPostedWhseAddCst.SetRange("Posted Warehouse Shipment No.", PostedWhseShipmentLine."No.");
+        BETFNPostedWhseAddCst.FindFirst();
+        BETFNPostedWhseAddCst.TestField("Is Freight", true);
+        BETFNPostedWhseAddCst.TestField(Quantity, Qty_P);
+        BETFNPostedWhseAddCst.TestField(Resource, ResourceNo);
+        BETFNPostedWhseAddCst.TestField("Unit Price", UnitPrice_P);
     end;
 
     local procedure FillQtyToShipInWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer)
@@ -262,7 +262,7 @@ codeunit 92026 "BET FN Freight Costs"
     var
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt";
+        BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         // WA buchen
@@ -274,8 +274,8 @@ codeunit 92026 "BET FN Freight Costs"
         WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        WhsePostShipmentFN.BETFNSetCreateInvoice(CreateInvoice_P);
-        WhsePostShipmentFN.Run(WarehouseShipmentLine);  // FN Buchungsfunktion
+        BETFNWarehousePostShpt.BETFNSetCreateInvoice(CreateInvoice_P);
+        BETFNWarehousePostShpt.Run(WarehouseShipmentLine);  // FN Buchungsfunktion
     end;
 
     #endregion helpers
@@ -285,8 +285,8 @@ codeunit 92026 "BET FN Freight Costs"
         SalesHeader: Record "Sales Header";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -297,19 +297,19 @@ codeunit 92026 "BET FN Freight Costs"
             exit;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion.EnableDefaultFNChecks();
+        BETFNHelpersInitialize.EnableDefaultFNChecks();
 
-        InitializeBeFashion.EnableCompleteWhseShipment();
-        InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
+        BETFNHelpersInitialize.EnableCompleteWhseShipment();
+        BETFNHelpersInitialize.DisableInitQtyToShipInWhseShipment();
 
         // No unique bin codes
-        InitializeBeFashion.DisableUniqueBinCode();
+        BETFNHelpersInitialize.DisableUniqueBinCode();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion.DeleteItemJournalLines();
+        BETFNHelpersInitialize.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

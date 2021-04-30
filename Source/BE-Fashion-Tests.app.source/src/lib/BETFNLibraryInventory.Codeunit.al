@@ -14,15 +14,12 @@ codeunit 92001 "BET FN Library - Inventory"
     /// </summary>
     procedure CreateItemFN(var Item: Record Item; var ItemVariant: Record "Item Variant")
     var
-        Brand: Record "BET FN Brand";
+        BETFNBrand: Record "BET FN Brand";
         CustomerPriceGroup: Record "Customer Price Group";
         ItemCategory: Record "Item Category";
         SalesPrice: Record "Sales Price";
-        Season: Record "BET FN Season";
+        BETFNSeason: Record "BET FN Season";
         LibraryInventory: Codeunit "Library - Inventory";
-        LibraryERM: Codeunit "Library - ERM";
-        VATPostingSetup: Record "VAT Posting Setup";
-        GeneralPostingSetup: Record "General Posting Setup";
     begin
         LibraryInventory.CreateItemWithoutVAT(Item);
 
@@ -49,11 +46,11 @@ codeunit 92001 "BET FN Library - Inventory"
         // LibraryERM.SetGeneralPostingSetupMfgAccounts(GeneralPostingSetup);
         // GeneralPostingSetup.MODIFY(TRUE);
 
-        CreateBrand("Brand");
-        Item.Validate("BET FN Brand", Brand.Code);
+        CreateBrand(BETFNBrand);
+        Item.Validate("BET FN Brand", BETFNBrand.Code);
 
-        CreateSeason(Season);
-        Item.Validate("BET FN Season", Season.Code);
+        CreateSeason(BETFNSeason);
+        Item.Validate("BET FN Season", BETFNSeason.Code);
 
         CreateItemCategory(ItemCategory, Item);
         Item.Validate("BET FN Division", ItemCategory."BET FN Division");
@@ -79,10 +76,10 @@ codeunit 92001 "BET FN Library - Inventory"
     /// </summary>
     procedure CreateItemVariantFN(var ItemVariant: Record "Item Variant"; ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10])
     var
-        CreateVariantsandmore: Codeunit "BET FN Create Vrnts And More";
+        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
         VariantCode: Code[10];
     begin
-        VariantCode := CreateVariantsandmore.CreateNewVariant(ItemNo, ColourCode, SizeRunCode, SizeCode);
+        VariantCode := BETFNCreateVrntsAndMore.CreateNewVariant(ItemNo, ColourCode, SizeRunCode, SizeCode);
         ItemVariant.Reset();
         ItemVariant.SetRange("Item No.", ItemNo);
         ItemVariant.SetRange(Code, VariantCode);
@@ -96,31 +93,31 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <param name="ItemVariant"></param>
     procedure CreateItemWithVariant(var Item: Record Item; var ItemVariant: Record "Item Variant")
     var
-        Colour: Record "BET FN Colour";
-        ColoursAssigned: Record "BET FN Colours Assigned";
-        EAN: Record "BET FN EAN";
-        SizeRunsAssigned: Record "BET FN Size Runs Assigned";
-        SizeRunsTotal: Record "BET FN Size Runs Total";
-        SizesTotal: Record "BET FN Sizes Total";
+        BETFNColour: Record "BET FN Colour";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNEAN: Record "BET FN EAN";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNSizesTotal: Record "BET FN Sizes Total";
     begin
         // Item
         CreateItemFN(Item, ItemVariant);
 
         // Size Run, Sizes
-        CreateFullSizeRun(SizesTotal, SizeRunsTotal);
-        SizeRunsAssigned.Init();
-        SizeRunsAssigned."Size Run" := SizeRunsTotal.Code;
-        SizeRunsAssigned."Item No." := Item."No.";
-        SizeRunsAssigned.Insert(true);
+        CreateFullSizeRun(BETFNSizesTotal, BETFNSizeRunsTotal);
+        BETFNSizeRunsAssigned.Init();
+        BETFNSizeRunsAssigned."Size Run" := BETFNSizeRunsTotal.Code;
+        BETFNSizeRunsAssigned."Item No." := Item."No.";
+        BETFNSizeRunsAssigned.Insert(true);
 
         // Colour
-        CreateColour(Colour);
-        CreateAssignedColour(ColoursAssigned, Item, Colour);
+        CreateColour(BETFNColour);
+        CreateAssignedColour(BETFNColoursAssigned, Item, BETFNColour);
 
-        CreateItemVariantFN(ItemVariant, Item."No.", Colour.Code, SizeRunsTotal.Code, SizesTotal.Code);
+        CreateItemVariantFN(ItemVariant, Item."No.", BETFNColour.Code, BETFNSizeRunsTotal.Code, BETFNSizesTotal.Code);
 
         // EAN
-        CreateEAN(ItemVariant, EAN);
+        CreateEAN(ItemVariant, BETFNEAN);
     end;
 
     /// <summary>
@@ -130,160 +127,160 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <param name="ItemVariant"></param>
     procedure CreateItemWithDifferentVariants(var Item: Record Item; var ItemVariant: Record "Item Variant"; CountMax: Integer)
     var
-        Colour: Record "BET FN Colour";
-        ColoursAssigned: Record "BET FN Colours Assigned";
-        EAN: Record "BET FN EAN";
-        SizeRunsAssigned: Record "BET FN Size Runs Assigned";
-        SizeRunsTotal: Record "BET FN Size Runs Total";
-        SizesTotal: Record "BET FN Sizes Total";
+        BETFNColour: Record "BET FN Colour";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNEAN: Record "BET FN EAN";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNSizesTotal: Record "BET FN Sizes Total";
         Counter: Integer;
     begin
         // Item
         CreateItemFN(Item, ItemVariant);
 
         // Size Run, Sizes
-        CreateFullSizeRun(SizesTotal, SizeRunsTotal);
-        SizeRunsAssigned.Init();
-        SizeRunsAssigned."Size Run" := SizeRunsTotal.Code;
-        SizeRunsAssigned."Item No." := Item."No.";
-        SizeRunsAssigned.Insert(true);
+        CreateFullSizeRun(BETFNSizesTotal, BETFNSizeRunsTotal);
+        BETFNSizeRunsAssigned.Init();
+        BETFNSizeRunsAssigned."Size Run" := BETFNSizeRunsTotal.Code;
+        BETFNSizeRunsAssigned."Item No." := Item."No.";
+        BETFNSizeRunsAssigned.Insert(true);
 
         if CountMax = 0 then
             CountMax := LibraryRandom.RandIntInRange(11, 20);
         for Counter := 1 to CountMax do begin
             // Colour
-            CreateColour(Colour);
-            CreateAssignedColour(ColoursAssigned, Item, Colour);
-            CreateItemVariantFN(ItemVariant, Item."No.", Colour.Code, SizeRunsTotal.Code, SizesTotal.Code);
+            CreateColour(BETFNColour);
+            CreateAssignedColour(BETFNColoursAssigned, Item, BETFNColour);
+            CreateItemVariantFN(ItemVariant, Item."No.", BETFNColour.Code, BETFNSizeRunsTotal.Code, BETFNSizesTotal.Code);
 
             // EAN
-            CreateEAN(ItemVariant, EAN);
+            CreateEAN(ItemVariant, BETFNEAN);
         end;
     end;
 
     /// <summary>
     /// Create Size
     /// </summary>
-    procedure CreateSize(var SizesTotal: Record "BET FN Sizes Total")
+    procedure CreateSize(var BETFNSizesTotal: Record "BET FN Sizes Total")
     begin
-        SizesTotal.Init();
-        SizesTotal.Validate(Code, LibraryUtility.GenerateRandomCode(SizesTotal.FIELDNO(Code), DATABASE::"BET FN Sizes Total"));
-        SizesTotal.Insert(true);
+        BETFNSizesTotal.Init();
+        BETFNSizesTotal.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNSizesTotal.FIELDNO(Code), DATABASE::"BET FN Sizes Total"));
+        BETFNSizesTotal.Insert(true);
     end;
 
     /// <summary>
     /// Create Size Run
     /// </summary>
-    procedure CreateSizeRun(var SizeRunsTotal: Record "BET FN Size Runs Total")
+    procedure CreateSizeRun(var BETFNSizeRunsTotal: Record "BET FN Size Runs Total")
     begin
-        SizeRunsTotal.Init();
-        SizeRunsTotal.Validate(Code, LibraryUtility.GenerateRandomCode(SizeRunsTotal.FIELDNO(Code), DATABASE::"BET FN Size Runs Total"));
-        SizeRunsTotal.Insert(true);
+        BETFNSizeRunsTotal.Init();
+        BETFNSizeRunsTotal.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNSizeRunsTotal.FIELDNO(Code), DATABASE::"BET FN Size Runs Total"));
+        BETFNSizeRunsTotal.Insert(true);
     end;
 
     /// <summary>
     /// Create Size Run with Sizes.
     /// </summary>
-    procedure CreateFullSizeRun(var SizesTotal: Record "BET FN Sizes Total"; var SizeRunsTotal: Record "BET FN Size Runs Total")
+    procedure CreateFullSizeRun(var BETFNSizesTotal: Record "BET FN Sizes Total"; var BETFNSizeRunsTotal: Record "BET FN Size Runs Total")
     var
-        SizesAssigned: Record "BET FN Sizes Assigned";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
     begin
         // beterna SKe 23.05.2019
         // Create Size Run with Sizes
         // Size Run
-        CreateSizeRun(SizeRunsTotal);
+        CreateSizeRun(BETFNSizeRunsTotal);
 
         // Size
-        CreateSize(SizesTotal);
+        CreateSize(BETFNSizesTotal);
 
         // Assigned sizes
-        SizesAssigned.Init();
-        SizesAssigned."Size Run" := SizeRunsTotal.Code;
-        SizesAssigned.Size := SizesTotal.Code;
-        SizesAssigned.Insert(true);
+        BETFNSizesAssigned.Init();
+        BETFNSizesAssigned."Size Run" := BETFNSizeRunsTotal.Code;
+        BETFNSizesAssigned.Size := BETFNSizesTotal.Code;
+        BETFNSizesAssigned.Insert(true);
     end;
 
     /// <summary>
     /// Create Colour
     /// </summary>
-    /// <param name="Colour"></param>
-    procedure CreateColour(var Colour: Record "BET FN Colour")
+    /// <param name="BETFNColour"></param>
+    procedure CreateColour(var BETFNColour: Record "BET FN Colour")
     begin
-        Colour.Init();
-        Colour.Validate(Code, LibraryUtility.GenerateRandomCode(Colour.FIELDNO(Code), DATABASE::"BET FN Colour"));
-        Colour.Insert(true);
+        BETFNColour.Init();
+        BETFNColour.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNColour.FIELDNO(Code), DATABASE::"BET FN Colour"));
+        BETFNColour.Insert(true);
     end;
 
     /// <summary>
     /// Create Statistic Colour.
     /// </summary>
-    /// <param name="StatisticColour"></param>
-    procedure CreateStatisticColour(var StatisticColour: Record "BET FN Statistic Colour")
+    /// <param name="BETFNStatisticColour"></param>
+    procedure CreateStatisticColour(var BETFNStatisticColour: Record "BET FN Statistic Colour")
     begin
-        StatisticColour.Init();
-        StatisticColour.Validate(Code, LibraryUtility.GenerateRandomCode(StatisticColour.FIELDNO(Code), DATABASE::"BET FN Statistic Colour"));
-        StatisticColour.Insert();
+        BETFNStatisticColour.Init();
+        BETFNStatisticColour.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNStatisticColour.FIELDNO(Code), DATABASE::"BET FN Statistic Colour"));
+        BETFNStatisticColour.Insert();
     end;
 
     /// <summary>
     /// Create Colour Assigned.
     /// </summary>
-    /// <param name="ColoursAssigned"></param>
+    /// <param name="BETFNColoursAssigned"></param>
     /// <param name="Item"></param>
     /// <param name="Colour"></param>
-    procedure CreateAssignedColour(var ColoursAssigned: Record "BET FN Colours Assigned"; Item: Record Item; Colour: Record "BET FN Colour")
+    procedure CreateAssignedColour(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; Item: Record Item; BETFNColour: Record "BET FN Colour")
     begin
-        ColoursAssigned.Init();
-        ColoursAssigned.Validate("Item No.", Item."No.");
-        ColoursAssigned.Validate("Colour Code", Colour.Code);
-        ColoursAssigned.Insert(true);
+        BETFNColoursAssigned.Init();
+        BETFNColoursAssigned.Validate("Item No.", Item."No.");
+        BETFNColoursAssigned.Validate("Colour Code", BETFNColour.Code);
+        BETFNColoursAssigned.Insert(true);
     end;
 
     /// <summary>
     /// Create a brand.
     /// </summary>
-    /// <param name="Brand"></param>
-    procedure CreateBrand(var Brand: Record "BET FN Brand")
+    /// <param name="BETFNBrand"></param>
+    procedure CreateBrand(var BETFNBrand: Record "BET FN Brand")
     begin
-        Brand.Init();
-        Brand.Validate(Code, LibraryUtility.GenerateRandomCode(Brand.FIELDNO(Code), DATABASE::"BET FN Brand"));
-        Brand.Insert(true);
+        BETFNBrand.Init();
+        BETFNBrand.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNBrand.FIELDNO(Code), DATABASE::"BET FN Brand"));
+        BETFNBrand.Insert(true);
     end;
 
     /// <summary>
     /// Create Season
     /// </summary>
-    /// <param name="Season"></param>
-    procedure CreateSeason(var Season: Record "BET FN Season")
+    /// <param name="BETFNSeason"></param>
+    procedure CreateSeason(var BETFNSeason: Record "BET FN Season")
     begin
-        Season.Init();
-        Season.Validate(Code, LibraryUtility.GenerateRandomCode(Season.FIELDNO(Code), DATABASE::"BET FN Season"));
-        Season.Insert(true);
+        BETFNSeason.Init();
+        BETFNSeason.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNSeason.FIELDNO(Code), DATABASE::"BET FN Season"));
+        BETFNSeason.Insert(true);
     end;
 
     /// <summary>
     /// Division
     /// </summary>
-    procedure CreateDivision(var Division: Record "BET FN Division")
+    procedure CreateDivision(var BETFNDivision: Record "BET FN Division")
     begin
-        Division.Init();
-        Division.Validate(Code, LibraryUtility.GenerateRandomCode(Division.FIELDNO(Code), DATABASE::"BET FN Division"));
-        Division.Insert(true);
+        BETFNDivision.Init();
+        BETFNDivision.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNDivision.FIELDNO(Code), DATABASE::"BET FN Division"));
+        BETFNDivision.Insert(true);
     end;
 
     /// <summary>
     /// Create Main Waregroup
     /// </summary>
-    /// <param name="MainWaregroup"></param>
-    procedure CreateMainWaregroup(var MainWaregroup: Record "BET FN Main Waregroup")
+    /// <param name="BETFNMainWaregroup"></param>
+    procedure CreateMainWaregroup(var BETFNMainWaregroup: Record "BET FN Main Waregroup")
     var
-        Division: Record "BET FN Division";
+        BETFNDivision: Record "BET FN Division";
     begin
-        CreateDivision(Division);
-        MainWaregroup.Init();
-        MainWaregroup.Validate(Code, LibraryUtility.GenerateRandomCode(MainWaregroup.FIELDNO(Code), DATABASE::"BET FN Main Waregroup"));
-        MainWaregroup.Validate(Division, Division.Code);
-        MainWaregroup.Insert();
+        CreateDivision(BETFNDivision);
+        BETFNMainWaregroup.Init();
+        BETFNMainWaregroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNMainWaregroup.FIELDNO(Code), DATABASE::"BET FN Main Waregroup"));
+        BETFNMainWaregroup.Validate(Division, BETFNDivision.Code);
+        BETFNMainWaregroup.Insert();
     end;
 
     /// <summary>
@@ -291,12 +288,12 @@ codeunit 92001 "BET FN Library - Inventory"
     /// </summary>
     procedure CreateItemCategory(var ItemCategory: Record "Item Category"; Item: Record Item)
     var
-        MainWaregroup: Record "BET FN Main Waregroup";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
     begin
-        CreateMainWaregroup(MainWaregroup);
+        CreateMainWaregroup(BETFNMainWaregroup);
         ItemCategory.Init();
-        ItemCategory.Validate("BET FN Division", MainWaregroup.Division);
-        ItemCategory.Validate("BET FN Main Waregroup", MainWaregroup.Code);
+        ItemCategory.Validate("BET FN Division", BETFNMainWaregroup.Division);
+        ItemCategory.Validate("BET FN Main Waregroup", BETFNMainWaregroup.Code);
         ItemCategory.Validate(Code, LibraryUtility.GenerateRandomCode(ItemCategory.FIELDNO(Code), DATABASE::"Item Category"));
         ItemCategory.Validate("BET FN Def Gen Prod Post Gr", Item."Gen. Prod. Posting Group");
         ItemCategory.Validate("BET FN Def Inventory Post Gr", Item."Inventory Posting Group");
@@ -371,51 +368,51 @@ codeunit 92001 "BET FN Library - Inventory"
     /// Create Advanced Text Mgt (Textbaustein)
     /// </summary>
     /// <param name="Item"></param>
-    /// <param name="AdvancedTextMgtHeader"></param>
+    /// <param name="BETFNAdvancedTextMgtHdr"></param>
     /// <param name="AdvancedTextMgtLine"></param>
-    procedure CreateAdvTextMgtForItem(var Item: Record Item; var AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr"; var AdvancedTextMgtLine: Record "BET FN Advanced Text Mgt Ln")
+    procedure CreateAdvTextMgtForItem(var Item: Record Item; var BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr"; var BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln")
     begin
         Item."Automatic Ext. Texts" := TRUE;
         Item.Modify();
 
-        AdvancedTextMgtHeader.Init();
-        AdvancedTextMgtHeader."Entry No." := 0;
-        AdvancedTextMgtHeader.Insert(true);
-        AdvancedTextMgtHeader."Manually Text" := TRUE;
-        AdvancedTextMgtHeader."Originally Table No." := DATABASE::Item;
-        AdvancedTextMgtHeader."Source Table" := DATABASE::Item;
-        AdvancedTextMgtHeader."Source Field 1" := Item."No.";
-        AdvancedTextMgtHeader."Text Category Code" := 'FNTEST';
-        AdvancedTextMgtHeader.Validate("All Language Codes", TRUE);
-        AdvancedTextMgtHeader."Sales Quote" := TRUE;
-        AdvancedTextMgtHeader."Sales Invoice" := TRUE;
-        AdvancedTextMgtHeader."Sales Order" := TRUE;
-        AdvancedTextMgtHeader."Sales Credit Memo" := TRUE;
-        AdvancedTextMgtHeader."Sales Blanket Order" := TRUE;
-        AdvancedTextMgtHeader."Sales Return Order" := TRUE;
-        AdvancedTextMgtHeader."Prepmt. Sales Invoice" := TRUE;
-        AdvancedTextMgtHeader."Prepmt. Sales Credit Memo" := TRUE;
-        AdvancedTextMgtHeader."Purchase Quote" := TRUE;
-        AdvancedTextMgtHeader."Purchase Invoice" := TRUE;
-        AdvancedTextMgtHeader."Purchase Order" := TRUE;
-        AdvancedTextMgtHeader."Purchase Credit Memo" := TRUE;
-        AdvancedTextMgtHeader."Purchase Blanket Order" := TRUE;
-        AdvancedTextMgtHeader."Purchase Return Order" := TRUE;
-        AdvancedTextMgtHeader."Prepmt. Purchase Invoice" := TRUE;
-        AdvancedTextMgtHeader."Prepmt. Purchase Credit Memo" := TRUE;
-        AdvancedTextMgtHeader.Modify();
+        BETFNAdvancedTextMgtHdr.Init();
+        BETFNAdvancedTextMgtHdr."Entry No." := 0;
+        BETFNAdvancedTextMgtHdr.Insert(true);
+        BETFNAdvancedTextMgtHdr."Manually Text" := TRUE;
+        BETFNAdvancedTextMgtHdr."Originally Table No." := DATABASE::Item;
+        BETFNAdvancedTextMgtHdr."Source Table" := DATABASE::Item;
+        BETFNAdvancedTextMgtHdr."Source Field 1" := Item."No.";
+        BETFNAdvancedTextMgtHdr."Text Category Code" := 'FNTEST';
+        BETFNAdvancedTextMgtHdr.Validate("All Language Codes", TRUE);
+        BETFNAdvancedTextMgtHdr."Sales Quote" := TRUE;
+        BETFNAdvancedTextMgtHdr."Sales Invoice" := TRUE;
+        BETFNAdvancedTextMgtHdr."Sales Order" := TRUE;
+        BETFNAdvancedTextMgtHdr."Sales Credit Memo" := TRUE;
+        BETFNAdvancedTextMgtHdr."Sales Blanket Order" := TRUE;
+        BETFNAdvancedTextMgtHdr."Sales Return Order" := TRUE;
+        BETFNAdvancedTextMgtHdr."Prepmt. Sales Invoice" := TRUE;
+        BETFNAdvancedTextMgtHdr."Prepmt. Sales Credit Memo" := TRUE;
+        BETFNAdvancedTextMgtHdr."Purchase Quote" := TRUE;
+        BETFNAdvancedTextMgtHdr."Purchase Invoice" := TRUE;
+        BETFNAdvancedTextMgtHdr."Purchase Order" := TRUE;
+        BETFNAdvancedTextMgtHdr."Purchase Credit Memo" := TRUE;
+        BETFNAdvancedTextMgtHdr."Purchase Blanket Order" := TRUE;
+        BETFNAdvancedTextMgtHdr."Purchase Return Order" := TRUE;
+        BETFNAdvancedTextMgtHdr."Prepmt. Purchase Invoice" := TRUE;
+        BETFNAdvancedTextMgtHdr."Prepmt. Purchase Credit Memo" := TRUE;
+        BETFNAdvancedTextMgtHdr.Modify();
 
-        AdvancedTextMgtLine.Init();
-        AdvancedTextMgtLine."Advanced Text Mgt. No." := AdvancedTextMgtHeader."Entry No.";
-        AdvancedTextMgtLine.Text := copystr(LibraryRandom.RandText(MAXSTRLEN(AdvancedTextMgtLine.Text)), 1, MaxStrLen(AdvancedTextMgtLine.Text));
-        AdvancedTextMgtLine.Insert(true);
+        BETFNAdvancedTextMgtLn.Init();
+        BETFNAdvancedTextMgtLn."Advanced Text Mgt. No." := BETFNAdvancedTextMgtHdr."Entry No.";
+        BETFNAdvancedTextMgtLn.Text := copystr(LibraryRandom.RandText(MAXSTRLEN(BETFNAdvancedTextMgtLn.Text)), 1, MaxStrLen(BETFNAdvancedTextMgtLn.Text));
+        BETFNAdvancedTextMgtLn.Insert(true);
     end;
 
     /// <summary>
     /// Create internal "instore EAN" for item variant
     /// https://de.wikipedia.org/wiki/European_Article_Number#Instore-Artikelnummern_(ehem._EAN-Codes)
     /// </summary>
-    procedure CreateEAN(ItemVariant: Record "Item Variant"; EAN: Record "BET FN EAN")
+    procedure CreateEAN(ItemVariant: Record "Item Variant"; BETFNEAN: Record "BET FN EAN")
     var
         // EAN: Record "BET FN EAN";
         StrNumber: Text;
@@ -538,11 +535,11 @@ codeunit 92001 "BET FN Library - Inventory"
         // FakeEAN[99] := '1761277913019';
         // FakeEAN[100] := '5892948171370';
 
-        EAN.Init();
-        EAN.Validate(Code, StrNumber);
-        EAN."Item No." := ItemVariant."Item No.";
-        EAN."Variant Code" := ItemVariant.Code;
-        EAN.Insert(true);
+        BETFNEAN.Init();
+        BETFNEAN.Validate(Code, StrNumber);
+        BETFNEAN."Item No." := ItemVariant."Item No.";
+        BETFNEAN."Variant Code" := ItemVariant.Code;
+        BETFNEAN.Insert(true);
     end;
 
     /// <summary>
@@ -567,28 +564,28 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <summary>
     /// Create VAT Product Posting Group
     /// </summary>
-    procedure CreateVATProdPostingGroup(var VATProdPostingGroup: Record "VAT Product Posting Group"; VATProdPostGrCode: Code[20]; Description: Text[50])
+    procedure CreateVATProdPostingGroup(var VATProductPostingGroup: Record "VAT Product Posting Group"; VATProdPostGrCode: Code[20]; Description: Text[50])
     begin
-        if not VATProdPostingGroup.Get(VATProdPostGrCode) then begin
-            VATProdPostingGroup.Init();
-            VATProdPostingGroup.Validate(Code, VATProdPostGrCode);
-            VATProdPostingGroup.Description := Description;
-            VATProdPostingGroup.Insert(true);
+        if not VATProductPostingGroup.Get(VATProdPostGrCode) then begin
+            VATProductPostingGroup.Init();
+            VATProductPostingGroup.Validate(Code, VATProdPostGrCode);
+            VATProductPostingGroup.Description := Description;
+            VATProductPostingGroup.Insert(true);
         end;
     end;
 
     /// <summary>
     /// Create Gen. Product Posting Group.
     /// </summary>
-    procedure CreateGenProdPostingGroup(var GenProdPostingGroup: Record "Gen. Product Posting Group"; GenProdPostGroupCode: Code[20]; Description: Text[50]; DefVATPrPostGrCode: Code[10]; AutoInsertDefault: Boolean)
+    procedure CreateGenProdPostingGroup(var GenProductPostingGroup: Record "Gen. Product Posting Group"; GenProdPostGroupCode: Code[20]; Description: Text[50]; DefVATPrPostGrCode: Code[10]; AutoInsertDefault: Boolean)
     begin
-        if not GenProdPostingGroup.Get(GenProdPostGroupCode) then begin
-            GenProdPostingGroup.Init();
-            GenProdPostingGroup.Validate(Code, GenProdPostGroupCode);
-            GenProdPostingGroup.Description := Description;
-            GenProdPostingGroup.Validate("Def. VAT Prod. Posting Group", DefVATPrPostGrCode);
-            GenProdPostingGroup.Validate("Auto Insert Default", AutoInsertDefault);
-            GenProdPostingGroup.Insert(true);
+        if not GenProductPostingGroup.Get(GenProdPostGroupCode) then begin
+            GenProductPostingGroup.Init();
+            GenProductPostingGroup.Validate(Code, GenProdPostGroupCode);
+            GenProductPostingGroup.Description := Description;
+            GenProductPostingGroup.Validate("Def. VAT Prod. Posting Group", DefVATPrPostGrCode);
+            GenProductPostingGroup.Validate("Auto Insert Default", AutoInsertDefault);
+            GenProductPostingGroup.Insert(true);
         end;
     end;
 
@@ -695,16 +692,16 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <summary>
     /// Create Order Type
     /// </summary>
-    procedure CreateOrderType(var OrderType: Record "BET FN Order Type"; OrderTypeType: Option Purchase,Sale; OrdTypeCode: Code[10]; Description: Text[30]; CheckAvail: Boolean; CheckSeasCol: Boolean)
+    procedure CreateOrderType(var BETFNOrderType: Record "BET FN Order Type"; OrderTypeType: Option Purchase,Sale; OrdTypeCode: Code[10]; Description: Text[30]; CheckAvail: Boolean; CheckSeasCol: Boolean)
     begin
-        if not OrderType.Get(OrderTypeType, OrdTypeCode) then begin
-            OrderType.Init();
-            OrderType.Code := OrdTypeCode;
-            OrderType.Description := Description;
-            OrderType.Type := OrderTypeType;
-            OrderType."Check Availability" := CheckAvail;
-            OrderType."Check Season Colours" := CheckSeasCol;
-            OrderType.Insert();
+        if not BETFNOrderType.Get(OrderTypeType, OrdTypeCode) then begin
+            BETFNOrderType.Init();
+            BETFNOrderType.Code := OrdTypeCode;
+            BETFNOrderType.Description := Description;
+            BETFNOrderType.Type := OrderTypeType;
+            BETFNOrderType."Check Availability" := CheckAvail;
+            BETFNOrderType."Check Season Colours" := CheckSeasCol;
+            BETFNOrderType.Insert();
         end;
     end;
 

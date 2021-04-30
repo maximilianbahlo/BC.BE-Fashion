@@ -11,9 +11,9 @@ codeunit 92021 "BET FN Library - Package"
     /// <param name="WarehouseShipmentHeader"></param>
     procedure ProposeQuantitiesForManualPackage(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
-        GeneralScanMgt: Codeunit "BET FN General Scan Mgt";
+        BETFNGeneralScanMgt: Codeunit "BET FN General Scan Mgt";
     begin
-        GeneralScanMgt.PropposalQtyManualPackage(WarehouseShipmentHeader, false);
+        BETFNGeneralScanMgt.PropposalQtyManualPackage(WarehouseShipmentHeader, false);
     end;
 
     /// <summary>
@@ -22,9 +22,9 @@ codeunit 92021 "BET FN Library - Package"
     /// <param name="WarehouseShipmentHeader"></param>
     procedure CreateManualPackageForWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
-        GeneralScanMgt: Codeunit "BET FN General Scan Mgt";
+        BETFNGeneralScanMgt: Codeunit "BET FN General Scan Mgt";
     begin
-        GeneralScanMgt.CreateManualPackage(WarehouseShipmentHeader, false, false);
+        BETFNGeneralScanMgt.CreateManualPackage(WarehouseShipmentHeader, false, false);
     end;
 
 }

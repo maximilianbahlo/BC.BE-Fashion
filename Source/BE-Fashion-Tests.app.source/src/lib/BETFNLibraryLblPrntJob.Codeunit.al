@@ -3,99 +3,99 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
     var
         LibraryUtility: Codeunit "Library - Utility";
         LibraryRandom: Codeunit "Library - Random";
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
 
-    procedure CreateLabelPrintJob(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
+    procedure CreateLabelPrintJob(var BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
         Item: Record Item;
         ItemVariant: Record "Item Variant";
-        LabelPrintJobLine: Record "BET FN Label Print Job Line";
+        BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
         Index: Integer;
         Quantity: Decimal;
     begin
-        CreateLabelPrintJobHeader(LabelPrintJobHeader);
+        CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader);
 
         for Index := 1 to 1 + LibraryRandom.RandInt(8) do begin
-            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(10);
-            CreateLabelPrintJobLine(LabelPrintJobLine, LabelPrintJobHeader, Item."No.", ItemVariant.Code, Quantity);
+            CreateLabelPrintJobLine(BETFNLabelPrintJobLine, BETFNLabelPrintJobHeader, Item."No.", ItemVariant.Code, Quantity);
         end;
     end;
 
-    procedure CreateLabelPrintJobHeader(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
+    procedure CreateLabelPrintJobHeader(var BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
-        LabelType: Record "BET FN Label Type";
+        BETFNLabelType: Record "BET FN Label Type";
         Printer: Text[250];
     begin
         // beterna THK 23.04.20
-        CreateLabelType(LabelType);
+        CreateLabelType(BETFNLabelType);
         Printer := GetFirstPrinter();
 
         if Printer = '' then
             Printer := CopyStr(LibraryRandom.RandText(MaxStrLen(Printer)), 1, MaxStrLen(Printer));
 
-        LabelPrintJobHeader.Init();
-        LabelPrintJobHeader."No." := '';
-        LabelPrintJobHeader.Insert(true);
+        BETFNLabelPrintJobHeader.Init();
+        BETFNLabelPrintJobHeader."No." := '';
+        BETFNLabelPrintJobHeader.Insert(true);
 
-        LabelPrintJobHeader.Validate("Label Type", LabelType.Code);
-        LabelPrintJobHeader."Printer Name" := Printer;
-        LabelPrintJobHeader.Modify();
+        BETFNLabelPrintJobHeader.Validate("Label Type", BETFNLabelType.Code);
+        BETFNLabelPrintJobHeader."Printer Name" := Printer;
+        BETFNLabelPrintJobHeader.Modify();
     end;
 
 
-    procedure CreateLabelPrintJobLine(var LabelPrintJobLine: Record "BET FN Label Print Job Line"; LabelPrintJobHeader: Record "BET FN Label Print Job Header"; ItemNo: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal)
+    procedure CreateLabelPrintJobLine(var BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line"; BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header"; ItemNo: Code[20]; VariantCode: Code[10]; Quantity: Decimal)
     var
-        RecRefR: RecordRef;
+        RecRef: RecordRef;
     begin
         // beterna THK 23.04.20
-        LabelPrintJobLine.Init();
-        LabelPrintJobLine."Document No." := LabelPrintJobHeader."No.";
-        RecRefR.GetTable(LabelPrintJobLine);
-        LabelPrintJobLine."Line No." := LibraryUtility.GetNewLineNo(RecRefR, LabelPrintJobLine.FieldNo("Line No."));
+        BETFNLabelPrintJobLine.Init();
+        BETFNLabelPrintJobLine."Document No." := BETFNLabelPrintJobHeader."No.";
+        RecRef.GetTable(BETFNLabelPrintJobLine);
+        BETFNLabelPrintJobLine."Line No." := LibraryUtility.GetNewLineNo(RecRef, BETFNLabelPrintJobLine.FieldNo("Line No."));
 
-        LabelPrintJobLine.Validate("Item No.", ItemNo);
-        LabelPrintJobLine.Validate("Variant Code", VariantCode_P);
-        LabelPrintJobLine.Validate(Quantity, Quantity_P);
-        LabelPrintJobLine.Insert();
+        BETFNLabelPrintJobLine.Validate("Item No.", ItemNo);
+        BETFNLabelPrintJobLine.Validate("Variant Code", VariantCode);
+        BETFNLabelPrintJobLine.Validate(Quantity, Quantity);
+        BETFNLabelPrintJobLine.Insert();
     end;
 
 
-    procedure ReleaseLabelPrintJob(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
+    procedure ReleaseLabelPrintJob(var BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
-        LabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
     begin
-        LabelPrintJobMgt.Release(LabelPrintJobHeader, true);
+        BETFNLabelPrintJobMgt.Release(BETFNLabelPrintJobHeader, true);
     end;
 
 
-    procedure ReOpenLabelPrintJob(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
+    procedure ReOpenLabelPrintJob(var BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
-        LabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
     begin
-        LabelPrintJobMgt.ReOpen(LabelPrintJobHeader, true);
+        BETFNLabelPrintJobMgt.ReOpen(BETFNLabelPrintJobHeader, true);
     end;
 
 
-    procedure PrintLabelPrintJob(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
+    procedure PrintLabelPrintJob(var BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
-        LabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
     begin
-        LabelPrintJobMgt.PrintLabels(LabelPrintJobHeader, TRUE);
+        BETFNLabelPrintJobMgt.PrintLabels(BETFNLabelPrintJobHeader, TRUE);
         //LabelPrintJobMgt.Preview(LabelPrintJobHeader);
     end;
 
     /// <summary>
     /// Create Label Type
     /// </summary>
-    /// <param name="LabelType"></param>
-    procedure CreateLabelType(var LabelType: Record "BET FN Label Type")
+    /// <param name="BETFNLabelType"></param>
+    procedure CreateLabelType(var BETFNLabelType: Record "BET FN Label Type")
     begin
-        LabelType.Init();
-        LabelType.Code := LibraryUtility.GenerateRandomCode(LabelType.FieldNo(Code), DATABASE::"BET FN Label Type");
-        LabelType.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(LabelType.Description)), 1, 30);
-        LabelType.Process := LabelType.Process::"Self printing";
-        LabelType.Insert();
+        BETFNLabelType.Init();
+        BETFNLabelType.Code := LibraryUtility.GenerateRandomCode(BETFNLabelType.FieldNo(Code), DATABASE::"BET FN Label Type");
+        BETFNLabelType.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNLabelType.Description)), 1, 30);
+        BETFNLabelType.Process := BETFNLabelType.Process::"Self printing";
+        BETFNLabelType.Insert();
     end;
 
     /// <summary>

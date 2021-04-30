@@ -10,11 +10,11 @@ codeunit 92012 "BET FN Library - EDI"
     /// <summary>
     /// EDI Partner anlegen
     /// </summary>
-    procedure CreateEDIPartner(var EDIPartner: Record "BET FN EDI Partner")
+    procedure CreateEDIPartner(var BETFNEDIPartner: Record "BET FN EDI Partner")
     begin
-        EDIPartner.Init();
-        EDIPartner.Code := LibraryUtility.GenerateRandomCode(EDIPartner.FIELDNO(Code), DATABASE::"BET FN EDI Partner");
-        EDIPartner.Insert();
+        BETFNEDIPartner.Init();
+        BETFNEDIPartner.Code := LibraryUtility.GenerateRandomCode(BETFNEDIPartner.FIELDNO(Code), DATABASE::"BET FN EDI Partner");
+        BETFNEDIPartner.Insert();
     end;
 }
 

@@ -1,38 +1,13 @@
 /// <summary>
 /// COD wird genutzt zur Aktivierung, Initialisierung, Deaktivierung von Fashion Tests in CRONUS-Standardfunktionen.
 /// COD wird nicht (!) genutzt zur Testdatenerstellung -> Codeunit "BET FN Create FN Demo Data"
+/// 
 /// </summary>
-codeunit 92025 "BET FN Initialize BE-Fashion"
+codeunit 5079260 "BET FN Helpers - Initialize"
 {
 
     trigger OnRun()
     begin
-    end;
-
-    /// <summary>
-    /// Grundlegende Fashion Einrichtung aktivieren
-    /// </summary>
-    procedure EnableFNChecksForTestingWithConfirm()
-    var
-        EnableDefValuesQst: Label 'Set Fashion Setup to default values?';
-        OverwriteExistSetupQst: Label 'Overwrite existing setup?';
-    begin
-        if Confirm(EnableDefValuesQst, false) then
-            if Confirm(OverwriteExistSetupQst) then
-                EnableDefaultFNChecks();
-    end;
-
-    /// <summary>
-    /// Grundlegende Fashion Einrichtung deaktivieren
-    /// </summary>
-    procedure DisableFNChecksForTestingWithConfirm()
-    var
-        DisableDefValuesQst: Label 'Deactivate default values in Fashion Setup?';
-        OverwriteExistSetupQst: Label 'Overwrite existing setup?';
-    begin
-        if Confirm(DisableDefValuesQst, false) then
-            if Confirm(OverwriteExistSetupQst) then
-                DisableDefaultFNChecks();
     end;
 
     /// <summary>

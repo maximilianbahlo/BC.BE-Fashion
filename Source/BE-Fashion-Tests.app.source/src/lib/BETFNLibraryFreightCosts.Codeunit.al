@@ -13,18 +13,18 @@ codeunit 92027 "BET FN Library - Freight Costs"
     /// <summary>
     /// Create shippig costs for shipping agent.
     /// </summary>
-    procedure CreateShippingCosts(var ShippingCost: Record "BET FN Shipping Cost"; TypeOfCalc: Option; ShipAgentCode: Code[20]; ShipAgentServiceCode_P: Code[10]; ShippingUnit_P: Code[10]; CountryCode_P: Code[10]; UpToValue_P: Decimal; Costs: Decimal; InlAbroad_P: Option)
+    procedure CreateShippingCosts(var BETFNShippingCost: Record "BET FN Shipping Cost"; TypeOfCalc: Option; ShipAgentCode: Code[20]; ShipAgentServiceCode: Code[10]; ShippingUnit: Code[10]; CountryCode: Code[10]; UpToValue: Decimal; Costs: Decimal; InlAbroad: Option)
     begin
-        ShippingCost.Init();
-        ShippingCost."Type of Calculation" := TypeOfCalc;
-        ShippingCost."Shipping Agent Code" := ShipAgentCode;
-        ShippingCost."Shipping Agent Service Code" := ShipAgentServiceCode_P;
-        ShippingCost."Shipping Unit" := ShippingUnit_P;
-        ShippingCost."Country Code" := CountryCode_P;
-        ShippingCost."Weightto/Volumeto/No.ofShUnit" := UpToValue_P;
-        ShippingCost.Costs := Costs;
-        ShippingCost."Inland/Abroad" := InlAbroad_P;
-        ShippingCost.Insert();
+        BETFNShippingCost.Init();
+        BETFNShippingCost."Type of Calculation" := TypeOfCalc;
+        BETFNShippingCost."Shipping Agent Code" := ShipAgentCode;
+        BETFNShippingCost."Shipping Agent Service Code" := ShipAgentServiceCode;
+        BETFNShippingCost."Shipping Unit" := ShippingUnit;
+        BETFNShippingCost."Country Code" := CountryCode;
+        BETFNShippingCost."Weightto/Volumeto/No.ofShUnit" := UpToValue;
+        BETFNShippingCost.Costs := Costs;
+        BETFNShippingCost."Inland/Abroad" := InlAbroad;
+        BETFNShippingCost.Insert();
     end;
 
     /// <summary>
@@ -42,27 +42,27 @@ codeunit 92027 "BET FN Library - Freight Costs"
     /// <summary>
     /// Create warehouse additional cost for a warehouse shipment
     /// </summary>
-    procedure CreateWhseAdditionalCost(var WhseAdditionalCosts: Record "BET FN Warehouse Add Cst"; WhseShipmentNo: Code[20]; ResourceNo_P: Code[20]; Quantity_P: Decimal; UnitPrice_P: Decimal)
+    procedure CreateWhseAdditionalCost(var BETFNWarehouseAddCst: Record "BET FN Warehouse Add Cst"; WhseShipmentNo: Code[20]; ResourceNo: Code[20]; Quantity: Decimal; UnitPrice_P: Decimal)
     var
-        ExistWhseAdditionalCosts: Record "BET FN Warehouse Add Cst";
+        ExistBETFNWarehouseAddCst: Record "BET FN Warehouse Add Cst";
         NextLineNo: Integer;
     begin
-        ExistWhseAdditionalCosts.Reset();
-        ExistWhseAdditionalCosts.SetRange("Warehouse Shipment No.", WhseShipmentNo);
-        if ExistWhseAdditionalCosts.FindLast() then
-            NextLineNo := ExistWhseAdditionalCosts."Line No." + 10000
+        ExistBETFNWarehouseAddCst.Reset();
+        ExistBETFNWarehouseAddCst.SetRange("Warehouse Shipment No.", WhseShipmentNo);
+        if ExistBETFNWarehouseAddCst.FindLast() then
+            NextLineNo := ExistBETFNWarehouseAddCst."Line No." + 10000
         else
             NextLineNo := 10000;
 
-        WhseAdditionalCosts.Init();
-        WhseAdditionalCosts."Warehouse Shipment No." := WhseShipmentNo;
-        WhseAdditionalCosts."Line No." := NextLineNo;
-        WhseAdditionalCosts.Validate(Resource, ResourceNo_P);
-        WhseAdditionalCosts.Quantity := Quantity_P;
-        WhseAdditionalCosts."Unit Price" := UnitPrice_P;
-        WhseAdditionalCosts."Source Type" := WhseAdditionalCosts."Source Type"::Manually;
-        WhseAdditionalCosts."Is Freight" := true;
-        WhseAdditionalCosts.Insert();
+        BETFNWarehouseAddCst.Init();
+        BETFNWarehouseAddCst."Warehouse Shipment No." := WhseShipmentNo;
+        BETFNWarehouseAddCst."Line No." := NextLineNo;
+        BETFNWarehouseAddCst.Validate(Resource, ResourceNo);
+        BETFNWarehouseAddCst.Quantity := Quantity;
+        BETFNWarehouseAddCst."Unit Price" := UnitPrice_P;
+        BETFNWarehouseAddCst."Source Type" := BETFNWarehouseAddCst."Source Type"::Manually;
+        BETFNWarehouseAddCst."Is Freight" := true;
+        BETFNWarehouseAddCst.Insert();
     end;
 
     /// <summary>

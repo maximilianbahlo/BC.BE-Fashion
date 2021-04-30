@@ -1,7 +1,7 @@
 codeunit 92007 C_132204_LibraryWhse_EH
 {
     var
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryInventoryFN: Codeunit "BET FN Library - Inventory";
 
     trigger OnRun()
     begin
@@ -11,7 +11,7 @@ codeunit 92007 C_132204_LibraryWhse_EH
     local procedure OnAfterCreateLocationCodeAndName_FN(var Location: Record Location)
     begin
         // Einstandspreispflicht Lagerort deaktivieren
-        LibraryInventoryFN.DisableUnitCostRequired(Location);
+        BETFNLibraryInventoryFN.DisableUnitCostRequired(Location);
     end;
 }
 

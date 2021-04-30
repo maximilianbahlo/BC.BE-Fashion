@@ -8,7 +8,7 @@ codeunit 92011 "BET FN Transfer Documents"
         Assert: Codeunit Assert;
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
-        LibraryTransferFN: Codeunit "BET FN Library - Transfer";
+        BETFNLibraryTransfer: Codeunit "BET FN Library - Transfer";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERM: Codeunit "Library - ERM";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -28,7 +28,7 @@ codeunit 92011 "BET FN Transfer Documents"
         InTransitLocation: Record Location;
         FromLocation: Record Location;
         ToLocation: Record Location;
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna CLI 04.07.19
         // [FEATURE] [Transfer]
@@ -39,15 +39,15 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [WHEN] Create Transfer Order
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, FALSE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, FALSE);
 
         // [THEN] Transfer Order created with FN Fields
         TransferHeader.Get(TransferHeader."No.");
         TransferHeader.TESTFIELD("BET FN Creation From User");
         TransferHeader.TESTFIELD("BET FN Creation Date");
         TransferHeader.TESTFIELD("BET FN Creation Time");
-        FashionSetup.Get();
-        IF FashionSetup."Gen. Bus. Posting Group Tr." <> '' THEN
+        BETFNFashionSetup.Get();
+        IF BETFNFashionSetup."Gen. Bus. Posting Group Tr." <> '' THEN
             TransferHeader.TESTFIELD("BET FN General Bus Post Gr");
 
         TransferLine.Reset();
@@ -75,7 +75,7 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [GIVEN] Create and Release Transfer Order
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, FALSE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, FALSE);
 
         // [WHEN] Release Transfer Order
         LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
@@ -107,7 +107,7 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [GIVEN] UA erstellen
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, TRUE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, TRUE);
         LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
 
         // [WHEN] UA Ausgang buchen
@@ -184,7 +184,7 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [GIVEN] UA erstellen
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, TRUE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, TRUE);
         LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
 
         // [WHEN] UA Eingang buchen
@@ -225,7 +225,7 @@ codeunit 92011 "BET FN Transfer Documents"
         ReturnReason: Record "Return Reason";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         TransferHeader: Record "Transfer Header";
-        TransferOrderWithoutTransfer: Codeunit "BET FN TransfOrd Without Trans";
+        BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
     begin
         // beterna SKe 30.07.2019
         // [FEATURE] [Transfer] [Innercompany]
@@ -250,14 +250,14 @@ codeunit 92011 "BET FN Transfer Documents"
         ToLocation.Modify();
 
         // [GIVEN] UA mit Reklamationsgrund erstellen
-        LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, '', FALSE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, '', FALSE);
         LibraryERM.CreateReturnReasonCode(ReturnReason);
         TransferHeader.Validate("BET FN Return Reason Code", ReturnReason.Code);
         TransferHeader.Modify();
 
         // [WHEN] UA buchen (ohne Transit)
-        TransferOrderWithoutTransfer.SetHideValidationDialog(true);
-        TransferOrderWithoutTransfer.run(TransferHeader);
+        BETFNTransfOrdWithoutTrans.SetHideValidationDialog(true);
+        BETFNTransfOrdWithoutTrans.run(TransferHeader);
 
         // [THEN] Geb. Verkaufsrechnung prüfen
         SalesInvoiceHeader.Reset();
@@ -293,7 +293,7 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [GIVEN] Create Transfer Order
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, FALSE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, FALSE);
 
         // [WHEN] Geschäftsbuchungsgruppe auf Transfer Header aktualisieren
         LibraryERM.CreateGenBusPostingGroup(GenBusinessPostingGroup);
@@ -343,7 +343,7 @@ codeunit 92011 "BET FN Transfer Documents"
         LibraryWarehouse.CreateLocationWMS(ToLocation, true, false, false, false, false);
 
         // [GIVEN] Create transfer order
-        LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
 
         // [GIVEN] Add inventory to from-location
         TransferLine.Reset();
@@ -465,7 +465,7 @@ codeunit 92011 "BET FN Transfer Documents"
         LibraryWarehouse.CreateLocationWMS(ToLocation, false, false, false, false, false);
 
         // [GIVEN] Create transfer order
-        LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
 
         // [GIVEN] Add inventory to from location
         TransferLine.Reset();
@@ -585,7 +585,7 @@ codeunit 92011 "BET FN Transfer Documents"
         LibraryWarehouse.CreateLocationWMS(ToLocation, true, false, false, false, false);
 
         // [GIVEN] Create transfer order
-        LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
 
         // [GIVEN] Add inventory to from location
         TransferLine.Reset();
@@ -676,9 +676,9 @@ codeunit 92011 "BET FN Transfer Documents"
 
     procedure PostTransferOrderWithoutTransfer(var TransferHeader: Record "Transfer Header")
     var
-        TransferOrderWithoutTransfer: Codeunit "BET FN TransfOrd Without Trans";
+        BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
     begin
-        TransferOrderWithoutTransfer.Run(TransferHeader);
+        BETFNTransfOrdWithoutTrans.Run(TransferHeader);
     end;
 
     #endregion helpers
@@ -695,8 +695,8 @@ codeunit 92011 "BET FN Transfer Documents"
 
     local procedure Initialize_FN()
     var
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -705,16 +705,16 @@ codeunit 92011 "BET FN Transfer Documents"
             EXIT;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion.EnableDefaultFNChecks();
+        BETFNHelpersInitialize.EnableDefaultFNChecks();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion.EnableNonGrossSalesPricenecess();
+        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion.DeleteItemJournalLines();
+        BETFNHelpersInitialize.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

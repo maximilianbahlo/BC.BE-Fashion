@@ -10,11 +10,11 @@ codeunit 92016 "BET FN Archive Management"
 
     var
         LibrarySales: Codeunit "Library - Sales";
-        LibrarySalesFN: Codeunit "BET FN Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        LibraryPurchaseFN: Codeunit "BET FN Library - Purchase";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         isInitialized: Boolean;
 
     [Test]
@@ -35,7 +35,7 @@ codeunit 92016 "BET FN Archive Management"
 
         // [GIVEN] Einkaufsbestellung anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Einkaufsbestellung 2x archivieren
         ArchiveManagement.StorePurchDocument(PurchaseHeader, FALSE);
@@ -97,7 +97,7 @@ codeunit 92016 "BET FN Archive Management"
 
         // [GIVEN] Verkaufsauftrag anlegen
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Verkaufsauftrag 2x archivieren
         ArchiveManagement.StoreSalesDocument(SalesHeader, FALSE);
@@ -147,8 +147,8 @@ codeunit 92016 "BET FN Archive Management"
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
@@ -161,13 +161,13 @@ codeunit 92016 "BET FN Archive Management"
             EXIT;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion.EnableDefaultFNChecks();
+        BETFNHelpersInitialize.EnableDefaultFNChecks();
 
         // Artikel-BuchblŽñtter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion.DeleteItemJournalLines();
+        BETFNHelpersInitialize.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

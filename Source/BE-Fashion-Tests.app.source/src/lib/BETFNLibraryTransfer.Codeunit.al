@@ -4,7 +4,7 @@ codeunit 92010 "BET FN Library - Transfer"
     var
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
 
     /// <summary>
     /// Fashion Transfer Header
@@ -21,7 +21,7 @@ codeunit 92010 "BET FN Library - Transfer"
     begin
         LibraryWarehouse.CreateTransferHeader(TransferHeader, FromLocation, ToLocation_P, InTransitLocation_P);
         FOR Counter := 1 TO 1 + LibraryRandom.RandInt(8) DO BEGIN
-            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
             IF PostTransfer_P THEN
                 CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", Quantity, LibraryRandom.RandIntInRange(10, 20), FromLocation, ItemVariant.Code);  // beterna CLI 08.07.19

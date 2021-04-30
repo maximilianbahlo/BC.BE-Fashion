@@ -774,13 +774,13 @@ codeunit 92020 "BET FN Transfer Customer"
         WarehouseActivityLine: Record "Warehouse Activity Line";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
     begin
         // beterna SKe 19.03.2021
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check sales shipment and sales invoice.
         Initialize();
-        BETFNInitializeBEFashion.DisableDefaultBinLength();
+        BETFNHelpersInitialize.DisableDefaultBinLength();
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
@@ -824,7 +824,7 @@ codeunit 92020 "BET FN Transfer Customer"
         TestIfBufferIsEmpty();
 
         // teardown
-        BETFNInitializeBEFashion.SetDefBinLengthToMax();
+        BETFNHelpersInitialize.SetDefBinLengthToMax();
     end;
 
     [Test]
@@ -840,7 +840,7 @@ codeunit 92020 "BET FN Transfer Customer"
         WarehouseEntry: Record "Warehouse Entry";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        BETFNInitializeBEFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
         ILECountBeforePosting: Integer;
         SalesLineCount: Integer;
         WhseEntryCountBeforePosting: Integer;
@@ -849,7 +849,7 @@ codeunit 92020 "BET FN Transfer Customer"
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check created entries. FN Ticket #1543 Bug #13297.
         Initialize();
-        BETFNInitializeBEFashion.DisableDefaultBinLength();
+        BETFNHelpersInitialize.DisableDefaultBinLength();
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
@@ -922,7 +922,7 @@ codeunit 92020 "BET FN Transfer Customer"
         TestIfBufferIsEmpty();
 
         // teardown
-        BETFNInitializeBEFashion.SetDefBinLengthToMax();
+        BETFNHelpersInitialize.SetDefBinLengthToMax();
     end;
 
     #region helpers
@@ -1440,11 +1440,11 @@ codeunit 92020 "BET FN Transfer Customer"
 
     local procedure SetFilterEmptyLines(FilterEmptyLines: Boolean)
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup.Get();
-        FashionSetup."Filter empty lines (Sales)" := FilterEmptyLines;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Filter empty lines (Sales)" := FilterEmptyLines;
+        BETFNFashionSetup.Modify();
     end;
 
     local procedure MultiplyQtyInSalesDocument(var SalesHeader: Record "Sales Header"; Factor: Integer)
@@ -1485,12 +1485,12 @@ codeunit 92020 "BET FN Transfer Customer"
 
     local procedure Initialize()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         SalesHeader: Record "Sales Header";
-        InitializeBeFashion: Codeunit "BET FN Initialize BE-Fashion";
+        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
-        CreateFashionDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -1501,23 +1501,23 @@ codeunit 92020 "BET FN Transfer Customer"
             exit;
 
         // Create FN Demo Data
-        CreateFashionDemoData.Run();
+        BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion.EnableDefaultFNChecks();
+        BETFNHelpersInitialize.EnableDefaultFNChecks();
 
-        FashionSetup.Get();
-        FashionSetup."Filter empty lines (Sales)" := false;
-        FashionSetup.Modify();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Filter empty lines (Sales)" := false;
+        BETFNFashionSetup.Modify();
 
-        InitializeBeFashion.DisableCompleteWhseShipment();
-        InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
+        BETFNHelpersInitialize.DisableCompleteWhseShipment();
+        BETFNHelpersInitialize.DisableInitQtyToShipInWhseShipment();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion.EnableNonGrossSalesPricenecess();
+        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion.DeleteItemJournalLines();
+        BETFNHelpersInitialize.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();
