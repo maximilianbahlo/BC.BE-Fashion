@@ -512,5 +512,136 @@ codeunit 5079200 "BET FN Fashion Initialize"
             NoSeriesLine_LT.Insert();
         end;
     end;
+
+    /// <summary>
+    /// Standard Fashionchecks aktivieren
+    /// </summary>
+    procedure EnableDefaultFNChecks()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        // Lagerortpflicht
+        BETFNHelpersSetup.EnableLocationMandatory();
+
+        // Verkaufsauftrag
+        BETFNHelpersSetup.EnableSalesOrderReleaseChecks();
+        BETFNHelpersSetup.EnableCentralWhseAsDefaultLocationInSalesOrder();
+        BETFNHelpersSetup.EnableUnitPriceCheckInSalesDocument();
+
+        // Artikelhierarchie
+        BETFNHelpersSetup.EnableItemHierarchy();
+
+        // FN Artikelvariante
+        BETFNHelpersSetup.EnableFNItemVariant();
+
+        // Warenausgang
+        BETFNHelpersSetup.EnableInitQtyToShipInWhseShipment();
+        BETFNHelpersSetup.EnableWarehouseShimentChecks();
+        BETFNHelpersSetup.EnableCompleteWhseShipment();
+
+        // Wareneingang
+        BETFNHelpersSetup.EnableCompleteWhseReceipts();
+
+        // Reklagrund in Verkaufsgutschrif & -reklamation
+        BETFNHelpersSetup.EnableReturnReasonInSalesDocs();
+
+        // Reklagrund in Einkaufsgutschrif & -reklamation
+        BETFNHelpersSetup.EnableReturnReasonInPurchaseDocs();
+
+        // Buchungsgruppen
+        BETFNHelpersSetup.DisablePostWithEmptVATBusPosGrAllowed(); // Buchung ohne Buchungsgruppe verbieten
+
+        // Marke
+        BETFNHelpersSetup.EnableBrandCheck();
+
+        // EK-Bestellung
+        BETFNHelpersSetup.EnableExpRecDateInPurchOrder();
+        BETFNHelpersSetup.EnableOrderDateInPurchOrder();
+        BETFNHelpersSetup.EnablePurchOrderReleaseChecks();
+
+        // BE.Warehouse Setup
+        // Vorgabelänge für Lagerplatzcode deaktivieren
+        BETFNHelpersSetup.DisableDefaultBinLength();
+
+        // Warehouse Setup
+        BETFNHelpersSetup.InitWarehouseSetup();
+
+        // Fashion IC
+        BETFNHelpersSetup.EnableFashionIC();
+
+        // Direkte Umlagerung mit FN aktivieren
+        BETFNHelpersSetup.EnablePostDirectTransferWithFN();
+
+        // Artikelvariantenpflicht in Stückliste
+        BETFNHelpersSetup.EnableItemVariantMandatoryForBOM();
+
+        // Verkaufspreispflicht in Verkaufsbelegen aktivieren
+        BETFNHelpersSetup.DisableNonGrossSalesPricenecess();
+    end;
+
+    /// <summary>
+    /// Standard Fashionchecks deaktivieren
+    /// </summary>
+    procedure DisableDefaultFNChecks()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        // Lagerortpflicht
+        BETFNHelpersSetup.DisableLocationMandatory();
+
+        // Verkaufsauftrag
+        BETFNHelpersSetup.DisableSalesOrderReleaseChecks();
+        BETFNHelpersSetup.DisableCentralWhseAsDefaultLocationInSalesOrder();
+        BETFNHelpersSetup.DisableUnitPriceCheckInSalesDocument();
+
+        // Artikelhierarchie
+        BETFNHelpersSetup.DisableItemHierarchy();
+
+        // FN Artikelvariante
+        BETFNHelpersSetup.DisableFNItemVariant();
+
+        // Warenausgang
+        BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
+        BETFNHelpersSetup.DisableWarehouseShimentChecks();
+        BETFNHelpersSetup.DisableCompleteWhseShipment();
+
+        // Wareneingang
+        BETFNHelpersSetup.DisableCompleteWhseReceipts();
+
+        // Reklagrund in Verkaufsgutschrif & -reklamation
+        BETFNHelpersSetup.DisableReturnReasonInSalesDocs();
+
+        // Reklagrund in Einkaufsgutschrif & -reklamation
+        BETFNHelpersSetup.DisableReturnReasonInPurchaseDocs();
+
+        // Buchungsgruppen
+        BETFNHelpersSetup.EnablePostWithEmptVATBusPosGrAllowed(); // Buchung ohne Buchungsgruppe erlauben
+
+        // Marke
+        BETFNHelpersSetup.DisableBrandCheck();
+
+        // Buchen ohne Einstandspreis erlauben
+        BETFNHelpersSetup.AllowPostingWithoutUnitCostOnAllLocations();
+
+        // Vorgabelänge für Lagerplatzcode deaktivieren
+        BETFNHelpersSetup.DisableDefaultBinLength();
+
+        // EK-Bestellung
+        BETFNHelpersSetup.DisableExpRecDateInPurchOrder();
+        BETFNHelpersSetup.DisableOrderDateInPurchOrder();
+        BETFNHelpersSetup.DisablePurchOrderReleaseChecks();
+
+        // Fashion IC
+        BETFNHelpersSetup.DisableFashionIC();
+
+        // Direkte Umlagerung mit FN deaktivieren
+        BETFNHelpersSetup.DisablePostDirectTransferWithFN();
+
+        // Artikelvariantenpflicht in Stückliste
+        BETFNHelpersSetup.DisableItemVariantMandatoryForBOM();
+
+        // Verkaufspreispflicht in Verkaufsbelegen aktivieren
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
+    end;
 }
 

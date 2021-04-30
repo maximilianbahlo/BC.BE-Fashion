@@ -986,12 +986,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure SkipUpdateDates(var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        FashionSetupMgt_LC: Codeunit "BET FN Fashion Setup Mgt";
+        BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
     begin
         // beterna SKe 19.09.2019
         // Skip date updates in sales order
         IsHandled_P := false;
-        FashionSetupMgt_LC.GetFashionSetup(FashionSetup_LT);
+        BETFNHelpersSetup_LC.GetFashionSetup(FashionSetup_LT);
         if not FashionSetup_LT."Use Calendar for Sale" then
             IsHandled_P := true;
     end;

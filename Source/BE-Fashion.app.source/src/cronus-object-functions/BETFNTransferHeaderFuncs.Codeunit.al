@@ -46,7 +46,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     procedure FillFNFieldsOnInitRecord(var TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        FashionSetupMgt_LC: Codeunit "BET FN Fashion Setup Mgt";
+        BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
     begin
         // beterna SKe 26.07.2019
         // FN Felder füllen bei InitRecord() auf Transfer Header
@@ -55,7 +55,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferHeader_PT."BET FN Creation Date" := WorkDate();
         TransferHeader_PT."BET FN Creation Time" := Time();
         // Geschäftsbuchungsgruppe Umlagerung
-        FashionSetupMgt_LC.GetFashionSetup(FashionSetup_LT);
+        BETFNHelpersSetup_LC.GetFashionSetup(FashionSetup_LT);
         TransferHeader_PT."BET FN General Bus Post Gr" := FashionSetup_LT."Gen. Bus. Posting Group Tr."; // BEDAV CZ 22.04.15
     end;
 

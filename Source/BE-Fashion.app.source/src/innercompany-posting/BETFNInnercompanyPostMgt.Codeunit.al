@@ -133,7 +133,7 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         PurchPost_LC: Codeunit "Purch.-Post";
         SalesPost_LC: Codeunit "Sales-Post";
         ItemCostManagement_LC: Codeunit ItemCostManagement;
-        FashionSetupMgt_LC: Codeunit "BET FN Fashion Setup Mgt";
+        BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
         NextLineNo_L: Integer;
         AVGCost_LCY_L: Decimal;
         AVGCost_ACY_L: Decimal;
@@ -310,7 +310,7 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
                         AVGCost_LCY_L := Item_LT."Last Direct Cost";  //EK Preis aus Artikel
 
                     // AVGCost_LCY_L darf nicht 0 sein, da die Verkaufsrechnung sonst nicht freigegeben werden kann
-                    FashionSetupMgt_LC.GetFashionSetup(FashionSetup_LT);
+                    BETFNHelpersSetup_LC.GetFashionSetup(FashionSetup_LT);
                     if FashionSetup_LT."Check Sales Doc. Unit Price" and (AVGCost_LCY_L = 0) then
                         Error(NoAverageCostFoundErr, Item_LT."No.");
 

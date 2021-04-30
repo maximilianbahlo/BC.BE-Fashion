@@ -395,13 +395,13 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     procedure SetDefaultReturnLocation(var PurchaseHeader_PT: Record "Purchase Header"; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        FashionSetupMgt_LC: Codeunit "BET FN Fashion Setup Mgt";
+        BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
         UserSetupMgt_LC: Codeunit "User Setup Management";
     begin
         // beterna SKe 20.09.2019
         // Update Location Code to default return location
         IsHandled_P := false;
-        FashionSetupMgt_LC.GetFashionSetup(FashionSetup_LT);
+        BETFNHelpersSetup_LC.GetFashionSetup(FashionSetup_LT);
         if PurchaseHeader_PT.IsCreditDocType() and (FashionSetup_LT."Default Return Location" <> '') then begin
             PurchaseHeader_PT.Validate(PurchaseHeader_PT."Location Code", UserSetupMgt_LC.GetLocation(1, FashionSetup_LT."Default Return Location", PurchaseHeader_PT."Responsibility Center"));
             IsHandled_P := true;

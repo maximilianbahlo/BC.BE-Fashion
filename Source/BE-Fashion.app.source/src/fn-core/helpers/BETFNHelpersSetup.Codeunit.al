@@ -1,140 +1,12 @@
 /// <summary>
-/// COD wird genutzt zur Aktivierung, Initialisierung, Deaktivierung von Fashion Tests in CRONUS-Standardfunktionen.
-/// COD wird nicht (!) genutzt zur Testdatenerstellung -> Codeunit "BET FN Create FN Demo Data"
-/// 
+/// This codeunit contains helper functions related to setups.
+/// [fn-core] [setup]
 /// </summary>
-codeunit 5079260 "BET FN Helpers - Initialize"
+codeunit 5079260 "BET FN Helpers - Setup"
 {
 
     trigger OnRun()
     begin
-    end;
-
-    /// <summary>
-    /// Standard Fashionchecks aktivieren
-    /// </summary>
-    procedure EnableDefaultFNChecks()
-    begin
-        // Lagerortpflicht
-        EnableLocationMandatory();
-
-        // Verkaufsauftrag
-        EnableSalesOrderReleaseChecks();
-        EnableCentralWhseAsDefaultLocationInSalesOrder();
-        EnableUnitPriceCheckInSalesDocument();
-
-        // Artikelhierarchie
-        EnableItemHierarchy();
-
-        // FN Artikelvariante
-        EnableFNItemVariant();
-
-        // Warenausgang
-        EnableInitQtyToShipInWhseShipment();
-        EnableWarehouseShimentChecks();
-        EnableCompleteWhseShipment();
-
-        // Wareneingang
-        EnableCompleteWhseReceipts();
-
-        // Reklagrund in Verkaufsgutschrif & -reklamation
-        EnableReturnReasonInSalesDocs();
-
-        // Reklagrund in Einkaufsgutschrif & -reklamation
-        EnableReturnReasonInPurchaseDocs();
-
-        // Buchungsgruppen
-        DisablePostWithEmptVATBusPosGrAllowed(); // Buchung ohne Buchungsgruppe verbieten
-
-        // Marke
-        EnableBrandCheck();
-
-        // EK-Bestellung
-        EnableExpRecDateInPurchOrder();
-        EnableOrderDateInPurchOrder();
-        EnablePurchOrderReleaseChecks();
-
-        // BE.Warehouse Setup
-        // Vorgabelänge für Lagerplatzcode deaktivieren
-        DisableDefaultBinLength();
-
-        // Warehouse Setup
-        InitWarehouseSetup();
-
-        // Fashion IC
-        EnableFashionIC();
-
-        // Direkte Umlagerung mit FN aktivieren
-        EnablePostDirectTransferWithFN();
-
-        // Artikelvariantenpflicht in Stückliste
-        EnableItemVariantMandatoryForBOM();
-
-        // Verkaufspreispflicht in Verkaufsbelegen aktivieren
-        DisableNonGrossSalesPricenecess();
-    end;
-
-    /// <summary>
-    /// Standard Fashionchecks deaktivieren
-    /// </summary>
-    procedure DisableDefaultFNChecks()
-    begin
-        // Lagerortpflicht
-        DisableLocationMandatory();
-
-        // Verkaufsauftrag
-        DisableSalesOrderReleaseChecks();
-        DisableCentralWhseAsDefaultLocationInSalesOrder();
-        DisableUnitPriceCheckInSalesDocument();
-
-        // Artikelhierarchie
-        DisableItemHierarchy();
-
-        // FN Artikelvariante
-        DisableFNItemVariant();
-
-        // Warenausgang
-        DisableInitQtyToShipInWhseShipment();
-        DisableWarehouseShimentChecks();
-        DisableCompleteWhseShipment();
-
-        // Wareneingang
-        DisableCompleteWhseReceipts();
-
-        // Reklagrund in Verkaufsgutschrif & -reklamation
-        DisableReturnReasonInSalesDocs();
-
-        // Reklagrund in Einkaufsgutschrif & -reklamation
-        DisableReturnReasonInPurchaseDocs();
-
-        // Buchungsgruppen
-        EnablePostWithEmptVATBusPosGrAllowed(); // Buchung ohne Buchungsgruppe erlauben
-
-        // Marke
-        DisableBrandCheck();
-
-        // Buchen ohne Einstandspreis erlauben
-        AllowPostingWithoutUnitCostOnAllLocations();
-
-        // Vorgabelänge für Lagerplatzcode deaktivieren
-        DisableDefaultBinLength();
-
-        // EK-Bestellung
-        DisableExpRecDateInPurchOrder();
-        DisableOrderDateInPurchOrder();
-        DisablePurchOrderReleaseChecks();
-
-        // Fashion IC
-        DisableFashionIC();
-
-        // Direkte Umlagerung mit FN deaktivieren
-        DisablePostDirectTransferWithFN();
-
-        // Artikelvariantenpflicht in Stückliste
-        DisableItemVariantMandatoryForBOM();
-
-        // Verkaufspreispflicht in Verkaufsbelegen aktivieren
-        EnableNonGrossSalesPricenecess();
     end;
 
     procedure EnableLocationMandatory()
@@ -143,6 +15,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 27.05.2019
         // Lagerortpflicht
+        InventorySetup.LockTable();
         InventorySetup.Get();
         InventorySetup."Location Mandatory" := true;
         InventorySetup.Modify();
@@ -154,6 +27,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 27.05.2019
         // Lagerortpflicht
+        InventorySetup.LockTable();
         InventorySetup.Get();
         InventorySetup."Location Mandatory" := false;
         InventorySetup.Modify();
@@ -165,6 +39,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 27.05.2019
         // Verkaufsauftrag
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Order Type (Variable) Sal." := true;
         BETFNFashionSetup.Modify();
@@ -176,6 +51,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 27.05.2019
         // Verkaufsauftrag
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Order Type (Variable) Sal." := false;
         BETFNFashionSetup.Modify();
@@ -187,6 +63,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 27.05.2019
         // Einkaufsbestellung
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Order Type (Variable) Pur." := true;
         BETFNFashionSetup.Modify();
@@ -198,6 +75,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 05.07.2019
         // Einkaufsbestellung
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Order Type (Variable) Pur." := false;
         BETFNFashionSetup.Modify();
@@ -208,6 +86,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Centr. Whse. Def. Loc. In SO" := true;
         BETFNFashionSetup.Modify();
@@ -218,6 +97,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Centr. Whse. Def. Loc. In SO" := false;
         BETFNFashionSetup.Modify();
@@ -228,6 +108,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Division used" := true;
         BETFNFashionSetup."Main Waregroups used" := true;
@@ -240,6 +121,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Division used" := false;
         BETFNFashionSetup."Main Waregroups used" := false;
@@ -252,6 +134,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use FN Item Variant" := true;
         BETFNFashionSetup.Modify();
@@ -262,6 +145,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use FN Item Variant" := false;
         BETFNFashionSetup.Modify();
@@ -272,6 +156,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Init. Whse. Qty. to Ship" := true;
         BETFNFashionSetup.Modify();
@@ -282,6 +167,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Init. Whse. Qty. to Ship" := false;
         BETFNFashionSetup.Modify();
@@ -292,6 +178,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Ret. Reason" := true;
         BETFNFashionSetup.Modify();
@@ -302,6 +189,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Ret. Reason" := false;
         BETFNFashionSetup.Modify();
@@ -312,6 +200,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Unit Price" := true;
         BETFNFashionSetup.Modify();
@@ -322,6 +211,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Unit Price" := false;
         BETFNFashionSetup.Modify();
@@ -332,6 +222,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup.PostWithEmptVATBusPosGrAllowed := true;
         BETFNFashionSetup.Modify();
@@ -342,6 +233,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup.PostWithEmptVATBusPosGrAllowed := false;
         BETFNFashionSetup.Modify();
@@ -353,6 +245,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 27.05.2019
         // Marken
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Brands used" := true;
         BETFNFashionSetup.Modify();
@@ -364,6 +257,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 27.05.2019
         // Marken
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Brands used" := false;
         BETFNFashionSetup.Modify();
@@ -375,6 +269,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 20.06.2019
         // Warenausgang
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Whse. Ship. Status" := true;
         BETFNFashionSetup."Check Whse. Ship Ship. Agent" := true;
@@ -387,6 +282,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 20.06.2019
         // Warenausgang
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Whse. Ship. Status" := false;
         BETFNFashionSetup."Check Whse. Ship Ship. Agent" := false;
@@ -411,13 +307,14 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         Location.Modify();
     end;
 
-    local procedure AllowPostingWithoutUnitCostOnAllLocations()
+    procedure AllowPostingWithoutUnitCostOnAllLocations()
     var
         Location: Record Location;
     begin
         // beterna SKe 29.05.2019
         // Buchung ohne Einstandspreis auf allen Lagerorten erlauben
         Location.Reset();
+        Location.LockTable();
         Location.ModifyAll("BET FN No Check Unit Cost Nec", true);
     end;
 
@@ -427,6 +324,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 29.05.2019
         // Vorgabelänge für Lagerplatzcode deaktivieren
+        BETFNBEWarehouseSetup.LockTable();
         if BETFNBEWarehouseSetup.Get() then begin
             BETFNBEWarehouseSetup."Field Length Bin Level 1" := 0;
             BETFNBEWarehouseSetup."Field Length Bin Level 2" := 0;
@@ -444,6 +342,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 29.05.2019
         // Erw. WE-Datum EK-Bestellung
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check PO Exp. Rec. Date" := true;
         BETFNFashionSetup.Modify();
@@ -455,6 +354,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 29.05.2019
         // Erw. WE-Datum EK-Bestellung
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check PO Exp. Rec. Date" := false;
         BETFNFashionSetup.Modify();
@@ -466,6 +366,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 29.05.2019
         // Bestelldatum EK-Bestellung
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check PO Order Date" := true;
         BETFNFashionSetup.Modify();
@@ -477,6 +378,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 29.05.2019
         // Bestelldatum EK-Bestellung
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check PO Order Date" := false;
         BETFNFashionSetup.Modify();
@@ -487,6 +389,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Purch Doc. Ret. Reason" := true;
         BETFNFashionSetup.Modify();
@@ -497,6 +400,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Purch Doc. Ret. Reason" := false;
         BETFNFashionSetup.Modify();
@@ -527,6 +431,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 07.06.2019
         // Standard Bin-Länge 20 Stellen
+        BETFNBEWarehouseSetup.LockTable();
         BETFNBEWarehouseSetup.Get();
         BETFNBEWarehouseSetup."Field Length Bin Level 1" := MaxStrLen(Bin.Code);
         BETFNBEWarehouseSetup."Field Length Bin Level 2" := 0;
@@ -543,6 +448,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 14.06.2019
         // Logistik Einrichtung
+        WarehouseSetup.LockTable();
         WarehouseSetup.Get();
         WarehouseSetup."Shipment Posting Policy" := WarehouseSetup."Shipment Posting Policy"::"Stop and show the first posting error";
         WarehouseSetup."Receipt Posting Policy" := WarehouseSetup."Receipt Posting Policy"::"Stop and show the first posting error";
@@ -554,7 +460,8 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
         // beterna SKe 27.06.2019
-        // Fashion IC aktivieren
+        // [intercompany] Fashion IC aktivieren
+        BETFNIntercompanySetup.LockTable();
         BETFNIntercompanySetup.Get();
         BETFNIntercompanySetup."Use Fashion IC" := true;
         BETFNIntercompanySetup.Modify();
@@ -565,7 +472,8 @@ codeunit 5079260 "BET FN Helpers - Initialize"
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
         // beterna SKe 27.06.2019
-        // Fashion IC deaktivieren
+        // [intercompany] Fashion IC deaktivieren
+        BETFNIntercompanySetup.LockTable();
         BETFNIntercompanySetup.Get();
         BETFNIntercompanySetup."Use Fashion IC" := false;
         BETFNIntercompanySetup.Modify();
@@ -577,6 +485,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna CLI 08.07.2019
         // Direkte Umlagerung mit FN aktivieren
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Post direct Transfer with FN" := true;
         BETFNFashionSetup.Modify();
@@ -588,6 +497,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna CLI 08.07.2019
         // Direkte Umlagerung mit FN deaktivieren
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Post direct Transfer with FN" := false;
         BETFNFashionSetup.Modify();
@@ -599,6 +509,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 17.07.2019
         // Belege standardmäßig archivieren
+        SalesReceivablesSetup.LockTable();
         SalesReceivablesSetup.Get();
         SalesReceivablesSetup."Archive Quotes" := SalesReceivablesSetup."Archive Quotes"::Always;
         SalesReceivablesSetup."Archive Orders" := true;
@@ -613,6 +524,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 06.08.2019
         // Verkaufspreis per Warenausg.-Datum
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Sales Price per Shipment Date" := true;
         BETFNFashionSetup.Modify();
@@ -624,6 +536,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 06.08.2019
         // Verkaufspreis per Warenausg.-Datum
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Sales Price per Shipment Date" := false;
         BETFNFashionSetup.Modify();
@@ -635,6 +548,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 08.08.2019
         // Artikelvariantenpflicht in Stückliste
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Item Variant mandatory for BOM" := true;
         BETFNFashionSetup.Modify();
@@ -646,6 +560,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 08.08.2019
         // Artikelvariantenpflicht in Stückliste
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Item Variant mandatory for BOM" := false;
         BETFNFashionSetup.Modify();
@@ -657,6 +572,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 23.12.2019
         // Verkaufspreispflicht in Verkaufsbelegen deaktivieren
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Non Gross Sales Price necess." := true;
         BETFNFashionSetup.Modify();
@@ -668,6 +584,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     begin
         // beterna SKe 23.12.2019
         // Verkaufspreispflicht in Verkaufsbelegen deaktivieren
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Non Gross Sales Price necess." := false;
         BETFNFashionSetup.Modify();
@@ -677,6 +594,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
+        BETFNBEWarehouseSetup.LockTable();
         BETFNBEWarehouseSetup.Get();
         BETFNBEWarehouseSetup."Unique Bin Code" := false;
         BETFNBEWarehouseSetup.Modify();
@@ -686,6 +604,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
+        BETFNBEWarehouseSetup.LockTable();
         BETFNBEWarehouseSetup.Get();
         BETFNBEWarehouseSetup."Unique Bin Code" := false;
         BETFNBEWarehouseSetup.Modify();
@@ -695,6 +614,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Complete Whse. Shipment" := true;
         BETFNFashionSetup.Modify();
@@ -704,6 +624,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Complete Whse. Shipment" := false;
         BETFNFashionSetup.Modify();
@@ -713,6 +634,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Complete Whse. Receipts" := true;
         BETFNFashionSetup.Modify();
@@ -722,6 +644,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Complete Whse. Receipts" := false;
         BETFNFashionSetup.Modify();
@@ -731,6 +654,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Calendar for Sale" := true;
         BETFNFashionSetup.Modify();
@@ -740,6 +664,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Calendar for Sale" := false;
         BETFNFashionSetup.Modify();
@@ -749,6 +674,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Calendar for Purchase" := true;
         BETFNFashionSetup.Modify();
@@ -758,6 +684,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.LockTable();
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Calendar for Purchase" := false;
         BETFNFashionSetup.Modify();
@@ -770,6 +697,7 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
+        BETFNBEWarehouseSetup.LockTable();
         BETFNBEWarehouseSetup.Get();
         BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := true;
         BETFNBEWarehouseSetup.Modify();
@@ -782,10 +710,26 @@ codeunit 5079260 "BET FN Helpers - Initialize"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
+        BETFNBEWarehouseSetup.LockTable();
         BETFNBEWarehouseSetup.Get();
         BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := false;
         BETFNBEWarehouseSetup.Modify();
     end;
+
+    /// <summary>
+    /// Returns the current BE-Fashion Setup.
+    /// </summary>
+    /// <param name="FashionSetup_PT">current BE-Fashion Setup</param>
+    procedure GetFashionSetup(var FashionSetup_PT: Record "BET FN Fashion Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for BE-Fashion. Please open Page "Fashion Setup" to configure BE-Fashion.';
+    begin
+        // beterna SKe 26.07.2019
+        // Fashion Setup laden
+        if not FashionSetup_PT.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
 
 }
 
