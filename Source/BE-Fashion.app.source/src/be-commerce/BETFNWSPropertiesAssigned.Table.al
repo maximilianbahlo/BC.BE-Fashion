@@ -54,7 +54,7 @@ table 5407557 "BET FN WS Properties Assigned"
             ELSE
             IF ("Destination Type" = CONST(5138719)) "BET FN Attachment Type".Code
             ELSE
-            IF ("Destination Type" = CONST(8)) Language.Code
+            IF ("Destination Type" = CONST(8)) Language.Code where("BET FN WS Description Language" = const(true))
             ELSE
             IF ("Destination Type" = CONST(9)) "Country/Region".Code
             ELSE

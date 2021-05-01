@@ -19,6 +19,13 @@ page 5407577 "BET FN WS Properties Assgnt"
         {
             repeater(Group)
             {
+                field("Destination Type"; Rec."Destination Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Destination Type.';
+                    Editable = false;
+                    visible = false;
+                }
                 field("Destination Type Description"; Rec."Destination Type Description")
                 {
                     ApplicationArea = All;
