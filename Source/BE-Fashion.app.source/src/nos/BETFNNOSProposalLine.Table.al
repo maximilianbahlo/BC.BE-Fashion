@@ -1634,8 +1634,17 @@ table 5079375 "BET FN NOS Proposal Line"
         LotLine_PT.Validate("Total Quantity");
     end;
 
-    [Scope('OnPrem')]
-    procedure GetSalesPrice(var LotLine_PT: Record "BET FN NOS Proposal Line")
+    local procedure GetSalesPrice(var LotLine: Record "BET FN NOS Proposal Line")
+    var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+    begin
+        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
+            GetSalesPricev16(LotLine)
+        else
+            GetSalesPricev15(LotLine)
+    end;
+
+    local procedure GetSalesPricev15(var LotLine_PT: Record "BET FN NOS Proposal Line")
     var
         SalesPrice_LT: Record "Sales Price";
     begin
@@ -1651,6 +1660,28 @@ table 5079375 "BET FN NOS Proposal Line"
             SalesPrice_LT.SetRange(SalesPrice_LT."Ending Date");
             if SalesPrice_LT.Find('+') then
                 LotLine_PT."Unit Price" := SalesPrice_LT."Unit Price";
+        end;
+    end;
+
+    local procedure GetSalesPricev16(var LotLine_PT: Record "BET FN NOS Proposal Line")
+    var
+        PriceListLine: Record "Price List Line";
+    begin
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", LotLine_PT."Item No.");
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", LotLine_PT."Price Group");
+        PriceListLine.SetFilter(PriceListLine."Starting Date", '<=%1', LotLine_PT."Start Date");
+        PriceListLine.SetFilter(PriceListLine."Ending Date", '<=%1', LotLine_PT."Start Date");
+        if PriceListLine.Find('+') then
+            LotLine_PT."Unit Price" := PriceListLine."Unit Price"
+        else begin
+            PriceListLine.SetRange(PriceListLine."Starting Date");
+            PriceListLine.SetRange(PriceListLine."Ending Date");
+            if PriceListLine.Find('+') then
+                LotLine_PT."Unit Price" := PriceListLine."Unit Price";
         end;
     end;
 }
