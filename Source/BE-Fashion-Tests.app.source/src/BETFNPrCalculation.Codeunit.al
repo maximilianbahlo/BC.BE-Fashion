@@ -74,7 +74,6 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         LibraryVariableStorage.Clear();
