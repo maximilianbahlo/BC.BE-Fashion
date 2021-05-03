@@ -237,6 +237,15 @@ page 5079402 "BET FN WS Channel Card"
                                   "Source Code 1" = FIELD(Code),
                                   "Destination Type" = CONST(6);
             }
+            action("Assigned Shipping Agent IDs")
+            {
+                ApplicationArea = All;
+                Caption = 'Assigned Shipping Agent IDs';
+                Tooltip = 'Specifies the Assigned Shipping Agent IDs';
+                Image = Track;
+                RunObject = page "BET FN WS Shipping Agent IDs";
+                RunPageLink = "Webshop Channel Code" = field(Code);
+            }
             action("Payment Types")
             {
                 ApplicationArea = All;

@@ -269,8 +269,8 @@ table 5407546 "BET FN WS Category"
         else
             for Index_L := 1 to WebshopCategory_PT.Level - 1 do
                 WebshopCategory_PT."Show Code" := WebshopCategory_PT."Show Code" + '- ';
-
-        WebshopCategory_PT."Show Code" := WebshopCategory_PT."Show Code" + WebshopCategory_PT.Code;
+        if WebshopCategory_PT.Level <> 1 then
+            WebshopCategory_PT."Show Code" := WebshopCategory_PT."Show Code" + WebshopCategory_PT.Code;
     end;
 
     [Scope('OnPrem')]
