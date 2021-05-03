@@ -10,10 +10,10 @@ codeunit 92004 C_132204_LibraryWarehouse_EH
     [EventSubscriber(ObjectType::Codeunit, 132204, 'OnAfterCreateLocationWMS', '', false, false)]
     local procedure OnAfterCreateLocationWMS(var Location: Record Location; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
     var
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // Buchung ohne Einstandspreis erlauben
-        BETFNHelpersInitialize.SetNoUnitCostAllowedOnLocation(Location);
+        BETFNHelpersSetup.SetNoUnitCostAllowedOnLocation(Location);
     end;
 }
 

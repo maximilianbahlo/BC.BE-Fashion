@@ -199,8 +199,8 @@ codeunit 92023 "BET FN Label Print Job"
 
     procedure Initialize()
     var
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         if IsInitialized then
             exit;
@@ -209,7 +209,7 @@ codeunit 92023 "BET FN Label Print Job"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
 
         IsInitialized := true;
     end;

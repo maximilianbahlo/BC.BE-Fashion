@@ -774,13 +774,13 @@ codeunit 92020 "BET FN Transfer Customer"
         WarehouseActivityLine: Record "Warehouse Activity Line";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // beterna SKe 19.03.2021
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check sales shipment and sales invoice.
         Initialize();
-        BETFNHelpersInitialize.DisableDefaultBinLength();
+        BETFNHelpersSetup.DisableDefaultBinLength();
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
@@ -824,7 +824,7 @@ codeunit 92020 "BET FN Transfer Customer"
         TestIfBufferIsEmpty();
 
         // teardown
-        BETFNHelpersInitialize.SetDefBinLengthToMax();
+        BETFNHelpersSetup.SetDefBinLengthToMax();
     end;
 
     [Test]
@@ -840,7 +840,7 @@ codeunit 92020 "BET FN Transfer Customer"
         WarehouseEntry: Record "Warehouse Entry";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         ILECountBeforePosting: Integer;
         SalesLineCount: Integer;
         WhseEntryCountBeforePosting: Integer;
@@ -849,7 +849,7 @@ codeunit 92020 "BET FN Transfer Customer"
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check created entries. FN Ticket #1543 Bug #13297.
         Initialize();
-        BETFNHelpersInitialize.DisableDefaultBinLength();
+        BETFNHelpersSetup.DisableDefaultBinLength();
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
@@ -922,7 +922,7 @@ codeunit 92020 "BET FN Transfer Customer"
         TestIfBufferIsEmpty();
 
         // teardown
-        BETFNHelpersInitialize.SetDefBinLengthToMax();
+        BETFNHelpersSetup.SetDefBinLengthToMax();
     end;
 
     #region helpers
@@ -1487,10 +1487,11 @@ codeunit 92020 "BET FN Transfer Customer"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         SalesHeader: Record "Sales Header";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -1504,20 +1505,20 @@ codeunit 92020 "BET FN Transfer Customer"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
 
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Filter empty lines (Sales)" := false;
         BETFNFashionSetup.Modify();
 
-        BETFNHelpersInitialize.DisableCompleteWhseShipment();
-        BETFNHelpersInitialize.DisableInitQtyToShipInWhseShipment();
+        BETFNHelpersSetup.DisableCompleteWhseShipment();
+        BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        BETFNHelpersInitialize.DeleteItemJournalLines();
+        BETFNHelpersSetup.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

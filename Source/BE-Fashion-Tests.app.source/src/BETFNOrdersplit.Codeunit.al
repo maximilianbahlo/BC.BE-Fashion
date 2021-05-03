@@ -391,8 +391,9 @@ codeunit 92043 "BET FN Order Split"
     var
         PurchaseHeader: Record "Purchase Header";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -407,16 +408,16 @@ codeunit 92043 "BET FN Order Split"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
 
         // No unique bin codes
-        BETFNHelpersInitialize.DisableUniqueBinCode();
+        BETFNHelpersSetup.DisableUniqueBinCode();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        BETFNHelpersInitialize.DeleteItemJournalLines();
+        BETFNHelpersSetup.DeleteItemJournalLines();
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();

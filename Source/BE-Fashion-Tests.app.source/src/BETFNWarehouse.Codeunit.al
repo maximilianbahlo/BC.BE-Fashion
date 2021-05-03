@@ -6,7 +6,7 @@ codeunit 92017 "BET FN Warehouse"
 
     var
         Assert: Codeunit Assert;
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         LibraryInventory: Codeunit "Library - Inventory";
@@ -216,7 +216,7 @@ codeunit 92017 "BET FN Warehouse"
         // [SCENARIO] Use codeunit 5079440 "Item Jnl.-Post Line FN" to post a item jnl line with whse posting.
 
         Initialize();
-        BETFNHelpersInitialize.EnableFNWhseEntryPosting();
+        BETFNHelpersSetup.EnableFNWhseEntryPosting();
 
         // [GIVEN] Create location with bin
         // LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
@@ -270,7 +270,7 @@ codeunit 92017 "BET FN Warehouse"
         Assert.AreEqual(WhseEntryCountBeforePosting + 2, WarehouseEntry.Count, 'Abweichung in Posten'); // 1 adjustment bin, 1 pos. adjustment
 
         // teardown
-        BETFNHelpersInitialize.DisableFNWhseEntryPosting()
+        BETFNHelpersSetup.DisableFNWhseEntryPosting()
     end;
 
     #region helpers
@@ -306,8 +306,9 @@ codeunit 92017 "BET FN Warehouse"
     local procedure Initialize()
     var
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
-        LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
+        LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -319,13 +320,13 @@ codeunit 92017 "BET FN Warehouse"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        BETFNHelpersInitialize.DeleteItemJournalLines();
+        BETFNHelpersSetup.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

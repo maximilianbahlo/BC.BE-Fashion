@@ -1224,8 +1224,9 @@ codeunit 92009 "BET FN Intercompany"
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         // beterna SKe 17.06.2019
         //ClearGlobalVariables;
@@ -1236,10 +1237,10 @@ codeunit 92009 "BET FN Intercompany"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
         BETFNIntercompanySetup.Get();
         BETFNIntercompanySetup."Post Whse. Receipts" := true;

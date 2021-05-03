@@ -74,7 +74,8 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -86,7 +87,7 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
 
         // FN Preisfindung aktivieren
         LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");

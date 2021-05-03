@@ -975,7 +975,8 @@ codeunit 92029 "BET FN BE-Commerce"
     var
         SalesHeader: Record "Sales Header";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
@@ -991,19 +992,19 @@ codeunit 92029 "BET FN BE-Commerce"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
-        BETFNHelpersInitialize.DisableInitQtyToShipInWhseShipment();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
+        BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
 
         // No unique bin codes
-        BETFNHelpersInitialize.DisableUniqueBinCode();
+        BETFNHelpersSetup.DisableUniqueBinCode();
 
-        BETFNHelpersInitialize.EnableCompleteWhseShipment();
+        BETFNHelpersSetup.EnableCompleteWhseShipment();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        BETFNHelpersInitialize.DeleteItemJournalLines();
+        BETFNHelpersSetup.DeleteItemJournalLines();
 
         // delete existing webshop channels
         BETFNWSChannel.Reset();

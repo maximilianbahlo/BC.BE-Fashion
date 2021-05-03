@@ -285,7 +285,8 @@ codeunit 92026 "BET FN Freight Costs"
         SalesHeader: Record "Sales Header";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
     begin
         LibraryVariableStorage.Clear();
@@ -300,16 +301,16 @@ codeunit 92026 "BET FN Freight Costs"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
 
-        BETFNHelpersInitialize.EnableCompleteWhseShipment();
-        BETFNHelpersInitialize.DisableInitQtyToShipInWhseShipment();
+        BETFNHelpersSetup.EnableCompleteWhseShipment();
+        BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
 
         // No unique bin codes
-        BETFNHelpersInitialize.DisableUniqueBinCode();
+        BETFNHelpersSetup.DisableUniqueBinCode();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        BETFNHelpersInitialize.DeleteItemJournalLines();
+        BETFNHelpersSetup.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

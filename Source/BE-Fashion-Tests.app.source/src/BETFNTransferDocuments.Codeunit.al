@@ -696,7 +696,8 @@ codeunit 92011 "BET FN Transfer Documents"
     local procedure Initialize_FN()
     var
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -708,13 +709,13 @@ codeunit 92011 "BET FN Transfer Documents"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        BETFNHelpersInitialize.DeleteItemJournalLines();
+        BETFNHelpersSetup.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

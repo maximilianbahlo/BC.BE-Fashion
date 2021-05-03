@@ -189,7 +189,7 @@ codeunit 92002 "BET FN Masterdata"
     local procedure Initialize()
     var
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         // beterna SKe 23.05.2019
         // Lazy Setup.
@@ -201,7 +201,7 @@ codeunit 92002 "BET FN Masterdata"
         BETFNCreateFNDemoData.Run();
 
         // Activate FN default checks
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
 
         isInitialized_G := TRUE;
         Commit();

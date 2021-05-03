@@ -51,7 +51,7 @@ codeunit 92036 "BET FN BE-Code"
         // [THEN] BECodeRegister Content exists
         BETFNBECodeRegister.SetRange(Content, ItemIdentifier);
         BETFNBECodeRegister.SetRange("Request Failed", false);
-        BETFNBECodeRegister.FindFirst();
+        Assert.RecordIsNotEmpty(BETFNBECodeRegister);
     end;
 
     local procedure InitializeBECodeSetup(var BETFNBECodeSetup: Record "BET FN BE-Code Setup"): Text

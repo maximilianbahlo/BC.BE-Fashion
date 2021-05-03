@@ -16,10 +16,10 @@ codeunit 92013 C_132250_LibraryTestInitialize
     [EventSubscriber(ObjectType::Codeunit, 132250, 'OnTestInitialize', '', false, false)]
     local procedure OnTestInitialize(CallerCodeunitID: Integer)
     var
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         // FN Tests für CRONUS-Tests deaktivieren
-        BETFNHelpersInitialize.DisableDefaultFNChecks()
+        BETFNFashionInitialize.DisableDefaultFNChecks()
     end;
 }
 

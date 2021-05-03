@@ -17,7 +17,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        BETFNHelpersInitialize: Codeunit "BET FN Helpers - Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         isInitialized: Boolean;
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1 = field, %2 = value, %3  = table';
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
@@ -421,7 +421,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data. mit FN Lagerplatzbuchung.
         Initialize();
-        BETFNHelpersInitialize.EnableFNWhseEntryPosting();
+        BETFNHelpersSetup.EnableFNWhseEntryPosting();
 
         // [GIVEN] Lagerort mit Lagerplätzen anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
@@ -481,7 +481,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        BETFNHelpersInitialize.DisableFNWhseEntryPosting();
+        BETFNHelpersSetup.DisableFNWhseEntryPosting();
     end;
 
     [Test]
@@ -506,7 +506,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data. mit FN Lagerplatzbuchung.
         Initialize();
-        BETFNHelpersInitialize.EnableFNWhseEntryPosting();
+        BETFNHelpersSetup.EnableFNWhseEntryPosting();
 
         // [GIVEN] Lagerort mit Lagerplätzen anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
@@ -573,7 +573,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        BETFNHelpersInitialize.DisableFNWhseEntryPosting();
+        BETFNHelpersSetup.DisableFNWhseEntryPosting();
     end;
 
     [Test]
@@ -606,7 +606,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data. mit FN Lagerplatzbuchung.
         Initialize();
-        BETFNHelpersInitialize.EnableFNWhseEntryPosting();
+        BETFNHelpersSetup.EnableFNWhseEntryPosting();
 
         // [GIVEN] 3 Verkaufsaufträge anlegen
         LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
@@ -712,7 +712,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        BETFNHelpersInitialize.DisableFNWhseEntryPosting();
+        BETFNHelpersSetup.DisableFNWhseEntryPosting();
     end;
 
     [Test]
@@ -731,7 +731,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Setup FN demonstration data.
         Initialize();
         LibrarySales.SetStockoutWarning(FALSE);
-        BETFNHelpersInitialize.EnableInitQtyToShipInWhseShipment();
+        BETFNHelpersSetup.EnableInitQtyToShipInWhseShipment();
 
         // [WHEN] Create sales order and create/release warehouse shipment
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
@@ -754,7 +754,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        BETFNHelpersInitialize.DisableInitQtyToShipInWhseShipment();
+        BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
     end;
 
     [Test]
@@ -920,7 +920,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data..
         Initialize();
-        BETFNHelpersInitialize.EnableSalesPricePerShipmentDate();
+        BETFNHelpersSetup.EnableSalesPricePerShipmentDate();
 
         // [GIVEN] Create item with 2 sales prices for same customer price group. 1st starts today and end today+6d, 2nd starts in today+7d.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -960,7 +960,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-        BETFNHelpersInitialize.DisableSalesPricePerShipmentDate();
+        BETFNHelpersSetup.DisableSalesPricePerShipmentDate();
     end;
 
     procedure CreateBinAndBinContent(var Bin: Record Bin; LocationCode: Code[10]; ItemNo: Code[20]; UnitOfMeasure: Code[10]; IsDefault: Boolean)
@@ -2057,7 +2057,7 @@ codeunit 92003 "BET FN Sales Documents"
         Initialize();
 
         // [GIVEN] Disable FashionSetup."Complete Whse. Shipment"
-        BETFNHelpersInitialize.DisableCompleteWhseShipment();
+        BETFNHelpersSetup.DisableCompleteWhseShipment();
 
         // [GIVEN] Create sales order with warehouse shipment
         LibrarySales.SetStockoutWarning(false);
@@ -2096,7 +2096,7 @@ codeunit 92003 "BET FN Sales Documents"
         until SalesLine.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done.
-        BETFNHelpersInitialize.EnableCompleteWhseShipment();
+        BETFNHelpersSetup.EnableCompleteWhseShipment();
     end;
 
     [Test]
@@ -2244,7 +2244,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order
         Initialize();
-        BETFNHelpersInitialize.DisableFNWhseEntryPosting();
+        BETFNHelpersSetup.DisableFNWhseEntryPosting();
 
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
@@ -2297,7 +2297,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create sales order
         Initialize();
-        BETFNHelpersInitialize.EnableFNWhseEntryPosting();
+        BETFNHelpersSetup.EnableFNWhseEntryPosting();
 
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
@@ -2400,7 +2400,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Set "Use Calendar for Sale" = false in fashion setup.
         Initialize();
-        BETFNHelpersInitialize.DisableUseCalendarForSale();
+        BETFNHelpersSetup.DisableUseCalendarForSale();
 
         // [WHEN] Create sales order.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
@@ -2419,7 +2419,7 @@ codeunit 92003 "BET FN Sales Documents"
         until SalesLine.Next() = 0;
 
         // Teardown
-        BETFNHelpersInitialize.EnableUseCalendarForSale();
+        BETFNHelpersSetup.EnableUseCalendarForSale();
     end;
 
     [Test]
@@ -2461,7 +2461,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
         PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
         // Post first warehouse shipment
-        BETFNHelpersInitialize.EnableInitQtyToShipInWhseShipment(); // init with zero
+        BETFNHelpersSetup.EnableInitQtyToShipInWhseShipment(); // init with zero
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 10000); //ship only first line
         BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
@@ -2514,7 +2514,7 @@ codeunit 92003 "BET FN Sales Documents"
         Assert.RecordIsNotEmpty(SalesLine);
 
         // teardown
-        BETFNHelpersInitialize.DisableInitQtyToShipInWhseShipment();
+        BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
     end;
 
     [Test]
@@ -2760,6 +2760,7 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -2773,19 +2774,19 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNCreateFNDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        BETFNHelpersInitialize.EnableDefaultFNChecks();
-        BETFNHelpersInitialize.DisableInitQtyToShipInWhseShipment();
+        BETFNFashionInitialize.EnableDefaultFNChecks();
+        BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
 
         // No unique bin codes
-        BETFNHelpersInitialize.DisableUniqueBinCode();
+        BETFNHelpersSetup.DisableUniqueBinCode();
 
-        BETFNHelpersInitialize.EnableCompleteWhseShipment();
+        BETFNHelpersSetup.EnableCompleteWhseShipment();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        BETFNHelpersInitialize.EnableNonGrossSalesPricenecess();
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        BETFNHelpersInitialize.DeleteItemJournalLines();
+        BETFNHelpersSetup.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();
