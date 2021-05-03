@@ -662,6 +662,7 @@ page 5079369 "BET FN Create Variants View"
         CreatedVariants_L: Integer;
         DeletedVariants_L: Integer;
         FieldNo_L: Integer;
+        CreatedVariantCode_L: Code[10];
         MultipleVariantsFoundErr: Label 'Multiple variants found.';
         VariantsCreatedDeletedMsg: Label '%1 variant(s) created, %2 variant(s) deleted.', Comment = '%1 %2';
         UpdateItemVariantsQst: Label 'Update item variants?';
@@ -684,9 +685,13 @@ page 5079369 "BET FN Create Variants View"
                         if not CheckIfVariantExists(CreateVariants_LT."Item No.", CreateVariants_LT."Size Run", SizeCode_L,
                            CreateVariants_LT.Colour)
                         then begin
-                            CreateVariants_LC.CreateNewVariant(CreateVariants_LT."Item No.", CreateVariants_LT.Colour,
+                            CreatedVariantCode_L := CreateVariants_LC.CreateNewVariant(CreateVariants_LT."Item No.", CreateVariants_LT.Colour,
                               CreateVariants_LT."Size Run", SizeCode_L);
                             CreatedVariants_L := CreatedVariants_L + 1;
+
+                            // check if prices should be added
+                            CheckIfPurchasePriceExists(CreateVariants_LT."Item No.", CreatedVariantCode_L);
+                            CheckIfSalesPriceExists(CreateVariants_LT."Item No.", CreatedVariantCode_L);
                         end;
                     end else begin
                         ItemVariant_LT.Reset();
@@ -871,5 +876,58 @@ page 5079369 "BET FN Create Variants View"
         FieldEditable39_G := 38 < SizeRunsTotal_LT."No. of Sizes";
         FieldEditable40_G := 39 < SizeRunsTotal_LT."No. of Sizes";
     end;
+
+    /// <summary>
+    /// Create notification if item variant has no sales price.
+    /// </summary>
+    /// <param name="ItemNo">item no.</param>
+    /// <param name="VariantCode">variant code</param>
+    local procedure CheckIfSalesPriceExists(ItemNo: Code[20]; VariantCode: Code[10])
+    var
+        NoSalesPrice: Label 'Item %1 is using variant-dependent sales prices. For variant %1 a price may have to be added.';
+        SPNotification: Notification;
+    begin
+        if VariantPriceListLineExists(Enum::"Price Type"::Sale) then begin
+            SPNotification.Scope := SPNotification.Scope::LocalScope;
+            SPNotification.Message := StrSubstNo(NoSalesPrice, ItemNo, VariantCode);
+            SPNotification.Send();
+        end;
+    end;
+
+    /// <summary>
+    /// Create notification if item variant has no purchase price.
+    /// </summary>
+    /// <param name="ItemNo">item no.</param>
+    /// <param name="VariantCode">variant code</param>
+    local procedure CheckIfPurchasePriceExists(ItemNo: Code[20]; VariantCode: Code[10])
+    var
+        NoSalesPrice: Label 'Item %1 is using variant-dependent purchases prices. For variant %1 a price may have to be added.';
+        SPNotification: Notification;
+    begin
+        if VariantPriceListLineExists(Enum::"Price Type"::Purchase) then begin
+            SPNotification.Scope := SPNotification.Scope::LocalScope;
+            SPNotification.Message := StrSubstNo(NoSalesPrice, ItemNo, VariantCode);
+            SPNotification.Send();
+        end;
+    end;
+
+    /// <summary>
+    /// Find price list line for the given parameters.
+    /// </summary>
+    /// <param name="PriceType">Price Type</param>
+    /// <returns>true if price list line exists</returns>
+    local procedure VariantPriceListLineExists(PriceType: Enum "Price Type"): Boolean
+    var
+        PriceListLine: Record "Price List Line";
+    begin
+        PriceListLine.Reset();
+        PriceListLine.SetRange(Status, PriceListLine.Status::Active);
+        PriceListLine.SetRange("Price Type", PriceType);
+        PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Any);
+        PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, WorkDate());
+        PriceListLine.SetFilter("Variant Code", '<>%1', '');
+        exit(not PriceListLine.IsEmpty());
+    end;
+
 }
 
