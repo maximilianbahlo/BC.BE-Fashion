@@ -416,24 +416,15 @@ page 5079310 "BET FN Item Distribution"
     }
 
     trigger OnAfterGetRecord()
-    var
-        DistribLinePurch_LT: Record "BET FN Distribution Line Purch";
+
     begin
-        DistribLinePurch_LT.Reset();
-        DistribLinePurch_LT.SetRange("Allocation Type", Rec."Allocation Type");
-        DistribLinePurch_LT.SetRange("Distribution No.", Rec."No.");
-        DistribLinePurch_LT.SetRange("Line Type", DistribLinePurch_LT."Line Type"::Size);
-        DistribLinePurch_LT.SetRange("Item No.", Rec."Item No.");
-        DistribLinePurch_LT.SetRange(Colour, Rec.Colour);
-        if DistribLinePurch_LT.Find('-') then
-            CurrPage.DistribSubform.Page.ShowSize(DistribLinePurch_LT);
+        SetEditable();
+    end;
 
-        CurrPage.DistribSubform.Page.SetColumnVisible(Rec."Distribution Option");
+    trigger OnAfterGetCurrRecord()
 
-        Editable_G := Rec."Allocation Type" = Rec."Allocation Type"::Inventory;
-        DistrEnabled_G := not (Rec."Distribution Option" in [Rec."Distribution Option"::"Shop Class", Rec."Distribution Option"::Proposal]);
-        RestEnabled_G := (not Rec."Distribute Rests") and (Rec."Distribution Option" in [Rec."Distribution Option"::Ranking, Rec."Distribution Option"::"Shop Class", Rec."Distribution Option"::"Packing Unit"]);
-        CreateTransfOrderVisible_G := Rec."Allocation Type" <> Rec."Allocation Type"::Purchase;
+    begin
+        SetEditable();
     end;
 
     trigger OnOpenPage()
@@ -460,6 +451,27 @@ page 5079310 "BET FN Item Distribution"
         DistributionLine_LT.SetRange("Allocation Type", Rec."Allocation Type");
         DistributionLine_LT.SetRange("Distribution No.", Rec."No.");
         DistributionLine_LT.DeleteAll();
+    end;
+
+    local procedure SetEditable()
+    var
+        DistribLinePurch_LT: Record "BET FN Distribution Line Purch";
+    begin
+        DistribLinePurch_LT.Reset();
+        DistribLinePurch_LT.SetRange("Allocation Type", Rec."Allocation Type");
+        DistribLinePurch_LT.SetRange("Distribution No.", Rec."No.");
+        DistribLinePurch_LT.SetRange("Line Type", DistribLinePurch_LT."Line Type"::Size);
+        DistribLinePurch_LT.SetRange("Item No.", Rec."Item No.");
+        DistribLinePurch_LT.SetRange(Colour, Rec.Colour);
+        if DistribLinePurch_LT.Find('-') then
+            CurrPage.DistribSubform.Page.ShowSize(DistribLinePurch_LT);
+
+        CurrPage.DistribSubform.Page.SetColumnVisible(Rec."Distribution Option");
+
+        Editable_G := Rec."Allocation Type" = Rec."Allocation Type"::Inventory;
+        DistrEnabled_G := not (Rec."Distribution Option" in [Rec."Distribution Option"::"Shop Class", Rec."Distribution Option"::Proposal]);
+        RestEnabled_G := (not Rec."Distribute Rests") and (Rec."Distribution Option" in [Rec."Distribution Option"::Ranking, Rec."Distribution Option"::"Shop Class", Rec."Distribution Option"::"Packing Unit"]);
+        CreateTransfOrderVisible_G := Rec."Allocation Type" <> Rec."Allocation Type"::Purchase;
     end;
 }
 

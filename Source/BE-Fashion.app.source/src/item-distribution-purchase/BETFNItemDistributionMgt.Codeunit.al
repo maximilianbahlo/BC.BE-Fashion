@@ -224,13 +224,13 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         PurchaseLine_LT.SetFilter("BET FN Size", '<>%1', '');
                         if PurchaseLine_LT.FindSet(true, false) then begin
                             repeat
-                              if not TEMPSizesAssigned_LTT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size") then begin
-                                  SizesAssigned_LT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size");
+                                if not TEMPSizesAssigned_LTT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size") then begin
+                                    SizesAssigned_LT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size");
 
-                                  TEMPSizesAssigned_LTT.Init();
-                                  TEMPSizesAssigned_LTT := SizesAssigned_LT;
-                                  TEMPSizesAssigned_LTT.Insert();
-                              end;
+                                    TEMPSizesAssigned_LTT.Init();
+                                    TEMPSizesAssigned_LTT := SizesAssigned_LT;
+                                    TEMPSizesAssigned_LTT.Insert();
+                                end;
                             until PurchaseLine_LT.Next() = 0;
                         end;
                     end;
@@ -1294,6 +1294,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                             end;
                         until ShopClassesAssigned_LT.Next() = 0;
 
+
                     TEMPShopClass_LTT.Reset();
                     TEMPShopClass_LTT.SetCurrentKey(Sequence);
                     TEMPShopClass_LTT.FindSet(false, false);
@@ -1314,27 +1315,28 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         ShopClassesAssigned_LT.Reset();
                         ShopClassesAssigned_LT.SetRange("Item Category Code", Item_LT."Item Category Code");
                         ShopClassesAssigned_LT.SetRange("Shop Class Code", TEMPShopClass_LTT.Code);
-                        if ShopClassesAssigned_LT.FindSet(false, false) then
+                        if ShopClassesAssigned_LT.FindSet(false, false) then begin
                             repeat
                                 Location_LT.Get(ShopClassesAssigned_LT."Location Code");
-                                if not Location_LT."BET FN Active" then
+                                if not Location_LT."BET FN Active" then begin
                                     if not TEMPLocation_PTT.Get(Location_LT.Code) then begin
                                         TEMPLocation_PTT.Init();
                                         TEMPLocation_PTT := Location_LT;
                                         TEMPLocation_PTT.Insert();
-                                    end
-                                    else begin
-                                        // Filiale
-                                        CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
-
-                                        DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
-                                        DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and Location_LT."BET FN Direct Shipment";
-                                        DistributionLine_LT."Location Code" := Location_LT.Code;
-                                        DistributionLine_LT."Shop Class Code" := ShopClassesAssigned_LT."Shop Class Code";
-                                        DistributionLine_LT.Ranking := 1;
-                                        DistributionLine_LT.Modify();
                                     end;
+                                end else begin
+                                    // Filiale
+                                    CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
+
+                                    DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
+                                    DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and Location_LT."BET FN Direct Shipment";
+                                    DistributionLine_LT."Location Code" := Location_LT.Code;
+                                    DistributionLine_LT."Shop Class Code" := ShopClassesAssigned_LT."Shop Class Code";
+                                    DistributionLine_LT.Ranking := 1;
+                                    DistributionLine_LT.Modify();
+                                end;
                             until ShopClassesAssigned_LT.Next() = 0;
+                        end;
                     until TEMPShopClass_LTT.Next() = 0;
                 end;
             else
@@ -1343,27 +1345,28 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     BranchRankLine_LT.SetCurrentKey(Sequence);
                     BranchRankLine_LT.SetRange(Code, DistributionHeader_PT."Distribution Key");
                     BranchRankLine_LT.Ascending(false);
-                    if BranchRankLine_LT.Find('-') then
+                    if BranchRankLine_LT.Find('-') then begin
                         repeat
                             Location_LT.Get(BranchRankLine_LT."Location Code");
-                            if not Location_LT."BET FN Active" then
+                            if not Location_LT."BET FN Active" then begin
                                 if not TEMPLocation_PTT.Get(Location_LT.Code) then begin
                                     TEMPLocation_PTT.Init();
                                     TEMPLocation_PTT := Location_LT;
                                     TEMPLocation_PTT.Insert();
-                                end
-                                else begin
-                                    // Filiale
-                                    CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
-
-                                    DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
-                                    DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and BranchRankLine_LT."Direct Shipment";
-                                    DistributionLine_LT."Location Code" := BranchRankLine_LT."Location Code";
-                                    DistributionLine_LT.Ranking := BranchRankLine_LT.Ranking;
-                                    DistributionLine_LT.Category := BranchRankLine_LT.Category;
-                                    DistributionLine_LT.Modify();
                                 end;
+                            end else begin
+                                // Filiale
+                                CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
+
+                                DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
+                                DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and BranchRankLine_LT."Direct Shipment";
+                                DistributionLine_LT."Location Code" := BranchRankLine_LT."Location Code";
+                                DistributionLine_LT.Ranking := BranchRankLine_LT.Ranking;
+                                DistributionLine_LT.Category := BranchRankLine_LT.Category;
+                                DistributionLine_LT.Modify();
+                            end;
                         until BranchRankLine_LT.Next() = 0;
+                    end;
                 end else begin
                     Location_LT.Reset();
                     Location_LT.SetCurrentKey("BET FN Ranking", "BET FN Sequence");
