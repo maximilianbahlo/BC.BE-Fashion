@@ -1,4 +1,4 @@
-// [FEATURE] [price-calculation]
+// [FEATURE] [fn core] [price-calculation]
 codeunit 92058 "BET FN Pr Calculation"
 {
 
@@ -12,8 +12,10 @@ codeunit 92058 "BET FN Pr Calculation"
         LibrarySales: Codeunit "Library - Sales";
         LibraryERM: Codeunit "Library - ERM";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         isInitialized: Boolean;
 
+    #region price list
     [Test]
     procedure CheckCurrCodeFromCustPriceGroup()
     var
@@ -69,6 +71,213 @@ codeunit 92058 "BET FN Pr Calculation"
         ASSERTERROR PriceListHeader.Validate("Currency Code", Currency2.Code);
     end;
 
+    #endregion price list
+
+    #region sales price calculation
+
+    [Test]
+    procedure GetSalesPrice()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        CurrentSalesPrice: Decimal;
+        FoundSalesPrice: Decimal;
+    begin
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] Check if GetSalesPrice_FN() finds the curent sales price of an item.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+
+        // [GIVEN] Create Item.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [WHEN] Execute GetSalesPrice_FN()
+        // find default price line that has been created for the item
+        FindFirstActiveSalesPriceForItem(PriceListLine, '', PriceListLine."Source Type"::"Customer Price Group", 'WS', Item."No.", '');
+        CurrentSalesPrice := PriceListLine."Unit Price";
+
+        // use fn wrapper function GetSalesPrice_FN() to find sales price
+        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetCurrentSalesPrice('', Item."No.", ItemVariant.Code, '', '', 'WS', WorkDate());
+
+        // [THEN] Sales price exists and has the same value
+        Assert.AreEqual(FoundSalesPrice, CurrentSalesPrice, 'prices not equal');
+
+        // teardown
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
+    procedure GetSalesPriceForItemVariant()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        PriceListLine2: Record "Price List Line";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        CurrentSalesPrice: Decimal;
+        FoundSalesPrice: Decimal;
+    begin
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] Check if GetSalesPrice_FN() finds the curent sales price of an item variant.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+
+        // [GIVEN] Create Item.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [GIVEN] Add variant price
+        // find default price line that has been created for the item
+        FindFirstActiveSalesPriceForItem(PriceListLine, '', PriceListLine."Source Type"::"Customer Price Group", 'WS', Item."No.", '');
+
+        // add sales price = 10 for last item variant
+        CurrentSalesPrice := 10;
+        CreatePriceListLine(PriceListLine2, PriceListLine."Price List Code", PriceListLine."Price Type"::Sale, PriceListLine."Source Type"::"Customer Price Group", '', 'WS', PriceListLine."Asset Type"::Item, Item."No.", ItemVariant.Code, CurrentSalesPrice, PriceListLine.Status::Active);
+
+        // [WHEN] Execute GetSalesPrice_FN()
+        // use fn wrapper function GetSalesPrice_FN() to find sales price
+        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetCurrentSalesPrice('', Item."No.", ItemVariant.Code, '', '', 'WS', WorkDate());
+
+        // [THEN] Sales price exists and has the same value (10)
+        Assert.AreEqual(CurrentSalesPrice, FoundSalesPrice, 'prices not equal');
+
+        // teardown
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
+    procedure GetGrossSalesPriceForLocation()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        Location: Record Location;
+        CustomerPriceGroup: Record "Customer Price Group";
+        PriceListHeader: Record "Price List Header";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
+        CurrentSalesPrice: Decimal;
+        FoundSalesPrice: Decimal;
+    begin
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] Check if GetGrossSalesPriceForLocation_FN() finds the curent sales price of an item.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+
+        // [GIVEN] Create Item.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [GIVEN] Create location and add customer price group
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
+        Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
+        Location.Modify();
+
+        // [GIVEN] Create new price list for item and customer price group
+        CurrentSalesPrice := 10;
+        BETFNLibraryInventory.CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", CurrentSalesPrice);
+
+        // [WHEN] Execute GetGrossSalesPriceForLocation_FN()
+        // use fn wrapper function GetGrossSalesPriceForLocation_FN() to find sales price
+        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN(Enum::"Sales Line Type"::Item, Item."No.", ItemVariant.Code, Location.Code, WorkDate());
+
+        // [THEN] Sales price exists and has the same value
+        Assert.AreEqual(CurrentSalesPrice, FoundSalesPrice, 'prices not equal');
+
+        // teardown
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    #endregion sales price calculation
+
+    #region helper
+
+    /// <summary>
+    /// Find the first active sale price list line for the given parameters.
+    /// </summary>
+    /// <param name="PriceListLine"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="SourceType"></param>
+    /// <param name="SourceNo"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="VariantCode"></param>
+    local procedure FindFirstActiveSalesPriceForItem(var PriceListLine: Record "Price List Line"; CurrencyCode: Code[10]; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; VariantCode: Code[20]);
+    begin
+        FindFirstPriceLine(PriceListLine, CurrencyCode, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, VariantCode, PriceListLine.Status::Active);
+    end;
+
+    /// <summary>
+    /// Find the first price list line for the given parameters.
+    /// </summary>
+    /// <param name="PriceListLine"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="PriceType"></param>
+    /// <param name="SourceType"></param>
+    /// <param name="SourceNo"></param>
+    /// <param name="PriceAssetType"></param>
+    /// <param name="AssetNo"></param>
+    /// <param name="VariantCode"></param>
+    /// <param name="PriceStatus"></param>
+    local procedure FindFirstPriceLine(var PriceListLine: Record "Price List Line"; CurrencyCode: Code[10]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[20]; PriceStatus: Enum "Price Status")
+    begin
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceType);
+        PriceListLine.SetRange(Status, PriceStatus);
+        PriceListLine.setrange("Asset Type", PriceAssetType);
+        PriceListLine.SetRange("Asset No.", AssetNo);
+        if VariantCode <> '' then
+            PriceListLine.SetRange("Source Type", SourceType);
+        PriceListLine.SetRange("Source No.", SourceNo);
+        if CurrencyCode <> '' then
+            PriceListLine.SetRange("Currency Code", CurrencyCode);
+        PriceListLine.FindFirst();
+    end;
+
+    /// <summary>
+    /// Create a price list line for the given params.
+    /// </summary>
+    /// <param name="PriceListLine"></param>
+    /// <param name="PriceListCode"></param>
+    /// <param name="PriceType"></param>
+    /// <param name="SourceType"></param>
+    /// <param name="ParentSourceNo"></param>
+    /// <param name="SourceNo"></param>
+    /// <param name="AssetType"></param>
+    /// <param name="AssetNo"></param>
+    /// <param name="UnitPrice"></param>
+    local procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AssetType: enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; UnitPrice: Decimal; Status: Enum "Price Status")
+    begin
+        PriceListLine.Init();
+        PriceListLine."Line No." := 0;
+        PriceListLine."Price List Code" := PriceListCode;
+        PriceListLine."Price Type" := PriceType;
+        PriceListLine.Validate("Source Type", SourceType);
+        PriceListLine.Validate("Parent Source No.", ParentSourceNo);
+        PriceListLine.Validate("Source No.", SourceNo);
+        PriceListLine.Validate("Asset Type", AssetType);
+        PriceListLine.Validate("Asset No.", AssetNo);
+        if VariantCode <> '' then
+            PriceListLine.Validate("Variant Code", VariantCode);
+        PriceListLine.Validate("Amount Type", PriceListLine."Amount Type"::Price);
+        case PriceType of
+            PriceType::Sale:
+                PriceListLine.Validate("Unit Price", UnitPrice);
+            PriceType::Purchase:
+                PriceListLine.Validate("Unit Cost", UnitPrice);
+        end;
+        PriceListLine.Status := Status;
+        PriceListLine.Insert(true);
+    end;
+
+    #endregion helper
+
     local procedure Initialize()
     var
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
@@ -89,7 +298,7 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNFashionInitialize.EnableDefaultFNChecks();
 
         // FN Preisfindung aktivieren
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
+        // LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

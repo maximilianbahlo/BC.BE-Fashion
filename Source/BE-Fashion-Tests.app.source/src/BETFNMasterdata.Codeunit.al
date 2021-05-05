@@ -11,6 +11,7 @@ codeunit 92002 "BET FN Masterdata"
 
     var
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         Assert: Codeunit Assert;
         isInitialized_G: Boolean;
 
@@ -24,7 +25,7 @@ codeunit 92002 "BET FN Masterdata"
         SalesPrice: Record "Sales Price";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
-        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
+        PriceListLine: Record "Price List Line";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Item]
@@ -68,10 +69,27 @@ codeunit 92002 "BET FN Masterdata"
         BETFNSizesAssigned.SetRange(Size, ItemVariant."BET FN Size");
         Assert.RecordIsNotEmpty(BETFNSizesAssigned);
 
-        // [THEN] Sales Price must be created.
+        // [THEN] V15 Sales Price must be created.
         SalesPrice.Reset();
         SalesPrice.SetRange("Item No.", Item."No.");
         Assert.RecordIsNotEmpty(SalesPrice);
+
+        // [THEN] V16 Sales Price must be created.
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", 'RETAIL');
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        Assert.RecordIsNotEmpty(PriceListLine);
+
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", 'WS');
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        Assert.RecordIsNotEmpty(PriceListLine);
 
         // [THEN] EAN must be created.
         BETFNEAN.Reset();

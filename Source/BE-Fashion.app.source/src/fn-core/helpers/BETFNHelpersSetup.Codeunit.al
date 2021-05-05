@@ -1,6 +1,6 @@
 /// <summary>
 /// This codeunit contains helper functions related to setups.
-/// [fn-core] [setup]
+/// [fn-core] [helpers]
 /// </summary>
 codeunit 5079260 "BET FN Helpers - Setup"
 {
