@@ -1284,7 +1284,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
         ModelNo_G: Code[20];
         ModelNo2_G: Code[20];
         ModelColour_G: Code[35];
-        SizeCaptions_G: array[20] of Code[30];
+        SizeCaptions_G: array[40] of Code[30];
         [InDataSet]
         FieldsEmphasize_G: Boolean;
         [InDataSet]
