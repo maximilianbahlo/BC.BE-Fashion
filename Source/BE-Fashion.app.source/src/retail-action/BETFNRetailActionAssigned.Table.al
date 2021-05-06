@@ -263,38 +263,23 @@ table 5079257 "BET FN Retail Action Assigned"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
-    procedure FashionCreateSalesPriceLines(Campaign_PT: Record Campaign)
+    procedure FashionCreateSalesPriceLines(Campaign: Record Campaign)
     var
-        RetailAction_LT: Record "BET FN Retail Action Assigned";
-        SalesPrice_LT: Record "Sales Price";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         ActivatePricesQst: Label 'Activate Prices?';
     begin
         if not Confirm(ActivatePricesQst, false) then
             exit;
 
-        Campaign_PT.TestField(Campaign_PT."BET FN Price Relevant");
-        RetailAction_LT.Reset();
-        RetailAction_LT.SetRange(RetailAction_LT.Action, Campaign_PT."No.");
-        if RetailAction_LT.Find('-') then
-            repeat
-                RetailAction_LT.TestField("Unit Price");
-                RetailAction_LT.TestField("Campaign Unit Price");
-                SalesPrice_LT.Init();
-                SalesPrice_LT.Validate("Item No.", RetailAction_LT."Item No.");
-                SalesPrice_LT."Sales Type" := SalesPrice_LT."Sales Type"::Campaign;
-                SalesPrice_LT."Sales Code" := RetailAction_LT.Action;
-                SalesPrice_LT."Starting Date" := Campaign_PT."Starting Date";
-                SalesPrice_LT."Currency Code" := RetailAction_LT."Currency Code";
-                //SalesPrice_LT."Unit Price" := RetailAction_LT."Unit Price";
-                SalesPrice_LT."Unit Price" := RetailAction_LT."Campaign Unit Price";  // beterna FD 05.09.18
-                SalesPrice_LT."Price Includes VAT" := RetailAction_LT."Price Includes VAT";
-                SalesPrice_LT."Ending Date" := Campaign_PT."Ending Date";
-                if SalesPrice_LT.Insert() then;
-            until RetailAction_LT.Next() = 0;
+        Campaign.TestField(Campaign."BET FN Price Relevant");
+
+
+        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
+            CreateSalesPriceLinesV16(Campaign)
+        else
+            CreateSalesPriceLinesV15(Campaign);
     end;
 
-    [Scope('OnPrem')]
     procedure TestStatusOpen()
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
@@ -303,13 +288,86 @@ table 5079257 "BET FN Retail Action Assigned"
         RetailActionMgt_LC.TestStatusOpen_RA(Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcExpectedReceiptDate(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
         // beterna FD 05.09.18
         RetailActionMgt_LC.CalcExpectedReceiptDate(RetailActionAssigned_PT);
+    end;
+
+    local procedure CreateSalesPriceLinesV15(Campaign_PT: Record Campaign)
+    var
+        RetailAction_LT: Record "BET FN Retail Action Assigned";
+        SalesPrice_LT: Record "Sales Price";
+    begin
+        RetailAction_LT.Reset();
+        RetailAction_LT.SetRange(RetailAction_LT.Action, Campaign_PT."No.");
+        if RetailAction_LT.Find('-') then
+            repeat
+                RetailAction_LT.TestField("Unit Price");
+                RetailAction_LT.TestField("Campaign Unit Price");
+                SalesPrice_LT.Init();
+                SalesPrice_LT.Validate("Item No.", RetailAction_LT."Item No.");
+                SalesPrice_LT.validate("Sales Type", SalesPrice_LT."Sales Type"::Campaign);
+                SalesPrice_LT.validate("Sales Code", RetailAction_LT.Action);
+                SalesPrice_LT.validate("Starting Date", Campaign_PT."Starting Date");
+                SalesPrice_LT."Currency Code" := RetailAction_LT."Currency Code";
+                //SalesPrice_LT."Unit Price" := RetailAction_LT."Unit Price";
+                SalesPrice_LT."Unit Price" := RetailAction_LT."Campaign Unit Price";  // beterna FD 05.09.18
+                SalesPrice_LT."Price Includes VAT" := RetailAction_LT."Price Includes VAT";
+                SalesPrice_LT."Ending Date" := Campaign_PT."Ending Date";
+                SalesPrice_LT.Insert(true);
+            until RetailAction_LT.Next() = 0;
+    end;
+
+    local procedure CreateSalesPriceLinesV16(Campaign: Record Campaign)
+    var
+        RetailAction: Record "BET FN Retail Action Assigned";
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        NextLineNo: Integer;
+    begin
+        RetailAction.Reset();
+        RetailAction.SetRange(RetailAction.Action, Campaign."No.");
+        if RetailAction.FindSet(true, false) then
+            BETFNHelpersPriceCalc.CreateOrUseDefaultPriceListHeader(PriceListHeader,
+                                                            '', // Description
+                                                            PriceListHeader."Source Group"::Customer, // SourceGroup
+                                                            PriceListHeader."Source Type"::Campaign, // SourceType
+                                                            Campaign."No.", // SourceNo
+                                                            PriceListHeader."Price Type"::Sale, // PriceType
+                                                            RetailAction."Currency Code", // CurrencyCode
+                                                            Campaign."Starting Date", // StartingDate
+                                                            0D, // EndingDate
+                                                            PriceListHeader.Status::Active, // PriceStatus
+                                                            PriceListHeader."Amount Type"::Any, // AmountType
+                                                            true); // SkipModify
+        // #todo 18.1: flag für abweichende Zeilen setzen
+        PriceListHeader.Modify();
+        NextLineNo := BETFNHelpersPriceCalc.GetNextLineNo(PriceListHeader);
+        repeat
+            RetailAction.TestField("Unit Price");
+            RetailAction.TestField("Campaign Unit Price");
+
+            BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
+                                                    NextLineNo, // LineNo
+                                                    PriceListHeader.Code, // PriceListCode
+                                                    PriceListHeader."Price Type", // PriceType
+                                                    PriceListHeader."Source Type", // SourceType
+                                                    '', // ParentSourceNo
+                                                    Campaign."No.", // SourceNo
+                                                    PriceListHeader."Amount Type", // AmountType
+                                                    PriceListLine."Asset Type"::Item, // AssetType
+                                                    RetailAction."Item No.", // AssetNo
+                                                    '', // VariantCode
+                                                    RetailAction."Campaign Starting Date", // StartingDate
+                                                    0D, // EndingDate
+                                                    RetailAction."Unit Price", // PriceValue
+                                                    0, // DiscountValue
+                                                    PriceListHeader.Status);
+        until RetailAction.Next() = 0;
     end;
 }
 

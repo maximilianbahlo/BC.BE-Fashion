@@ -800,8 +800,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         key(BETFNKey12; "Shipment Date", Status, "Location Code", "Responsibility Center")
         {
         }
-        key(BETFNKey1; "BET FN Attached To Blk Ord No")
-        {
-        }
+        // key(BETFNKey13; "BET FN Attached To Blk Ord No")
+        // {
+        // }
     }
 }
