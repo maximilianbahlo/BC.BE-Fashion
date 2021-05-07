@@ -1,7 +1,7 @@
 /// <summary>
 /// 
 /// 
-/// Modules: [master-data-creation]
+/// Modules: [core-data-creation]
 /// </summary>
 page 5079369 "BET FN Create Variants View"
 {

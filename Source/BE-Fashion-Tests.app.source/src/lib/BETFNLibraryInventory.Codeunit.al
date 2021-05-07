@@ -57,7 +57,7 @@ codeunit 92001 "BET FN Library - Inventory"
         CreateSeason(BETFNSeason);
         Item.Validate("BET FN Season", BETFNSeason.Code);
 
-        CreateItemCategory(ItemCategory, Item);
+        CreateFullItemCategoryForItem(ItemCategory, Item);
         Item.Validate("BET FN Division", ItemCategory."BET FN Division");
         Item.Validate("BET FN Main Waregroup", ItemCategory."BET FN Main Waregroup");
         Item.Validate("Item Category Code", ItemCategory.Code);
@@ -301,9 +301,33 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Item Category,
+    /// Create full item category setup with assigned main waregroup and division 
     /// </summary>
-    procedure CreateItemCategory(var ItemCategory: Record "Item Category"; Item: Record Item)
+    procedure CreateFullItemCategoryForItem(var ItemCategory: Record "Item Category"; Item: Record Item)
+    begin
+        CreateItemCategory(ItemCategory);
+        ItemCategory.Validate("BET FN Def Gen Prod Post Gr", Item."Gen. Prod. Posting Group");
+        ItemCategory.Validate("BET FN Def Inventory Post Gr", Item."Inventory Posting Group");
+        ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", Item."VAT Bus. Posting Gr. (Price)");
+        ItemCategory.Modify(true);
+    end;
+
+    /// <summary>
+    /// Create full item category setup with assigned main waregroup and division 
+    /// </summary>
+    procedure CreateFullItemCategory(var ItemCategory: Record "Item Category")
+    begin
+        CreateItemCategory(ItemCategory);
+        ItemCategory.Validate("BET FN Def Gen Prod Post Gr", 'HANDEL');
+        ItemCategory.Validate("BET FN Def Inventory Post Gr", '1');
+        ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", 'NATIONAL');
+        ItemCategory.Modify(true);
+    end;
+
+    /// <summary>
+    /// Create item category
+    /// </summary>
+    procedure CreateItemCategory(var ItemCategory: Record "Item Category")
     var
         BETFNMainWaregroup: Record "BET FN Main Waregroup";
     begin
@@ -312,10 +336,6 @@ codeunit 92001 "BET FN Library - Inventory"
         ItemCategory.Validate("BET FN Division", BETFNMainWaregroup.Division);
         ItemCategory.Validate("BET FN Main Waregroup", BETFNMainWaregroup.Code);
         ItemCategory.Validate(Code, LibraryUtility.GenerateRandomCode(ItemCategory.FIELDNO(Code), DATABASE::"Item Category"));
-        ItemCategory.Validate("BET FN Def Gen Prod Post Gr", Item."Gen. Prod. Posting Group");
-        ItemCategory.Validate("BET FN Def Inventory Post Gr", Item."Inventory Posting Group");
-        ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", Item."VAT Bus. Posting Gr. (Price)");
-        ItemCategory.Validate("BET FN Def Inventory Post Gr", Item."Inventory Posting Group");
         ItemCategory.Insert(true);
     end;
 

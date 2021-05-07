@@ -1,5 +1,5 @@
 /// <summary>
-/// [master-data-creation]
+/// [core-data-creation]
 /// Modules: 
 /// </summary>
 codeunit 5079305 "BET FN Create Vrnts And More"

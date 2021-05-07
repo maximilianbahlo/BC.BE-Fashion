@@ -1,5 +1,5 @@
 /// <summary>
-/// [master-data-creation]
+/// [core-data-creation]
 /// Modules: 
 /// </summary>
 table 5079345 "BET FN Barcode Key EAN"

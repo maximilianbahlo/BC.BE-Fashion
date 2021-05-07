@@ -1,5 +1,5 @@
 /// <summary>
-/// [master-data-creation]
+/// [core-data-creation]
 /// Modules: 
 /// </summary>
 table 5079203 "BET FN Create Variants"
