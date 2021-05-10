@@ -66,7 +66,7 @@ stages:
   displayName: Publish all apps
   jobs:
   - job: CopySources
-    condition: not(or(eq(variables['Build.Reason'], 'Schedule'),eq(variables['Build.Reason'], 'Manual')))
+    condition: not(eq(variables['Build.Reason'], 'Manual'))
     steps:
     - task: DeleteFiles@1
       inputs:
