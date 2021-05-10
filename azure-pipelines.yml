@@ -20,7 +20,7 @@ stages:
       - checkout: self
         path: src
   - job: Environment
-    condition: or(eq(variables['Build.Reason'], 'Schedule'),eq(variables['Build.Reason'], 'Manual'))
+    condition: eq(variables['Build.Reason'], 'Manual')
     steps:
     - task: InlinePowershell@1
       displayName: 'Get BC.DevToolkit'
