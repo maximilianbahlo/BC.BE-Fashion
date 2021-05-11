@@ -66,34 +66,34 @@ stages:
       displayName: 'InstallNavContainer' 
       inputs:
         filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
-        arguments: >
-                  /-BaseFolder $(Agent.BuildDirectory)
-                  /-ArtifactVersion $(ArtifactVersion)
-                  /-ArtifactCountry $(ArtifactCountry)
-                  /-ArtifactType $(ArtifactType)
-                  /-ArtifactStorageAccount $(ArtifactStorageAccount)
-                  /-ArtifactSelect $(ArtifactSelect)
-                  /-AuthMethode $(AuthMethode)
-                  /-DevDomain $(DevDomain)
-                  /-DevGroup $(DevGroup)
-                  /-ProjectName $(ProjectName)
-                  /-GitRepository $(GitRepository)
-                  /-RepoBranch $(RepoBranch)
-                  /-WebClientPort $(WebClientPort)
-                  /-SecureWebClientPort $(SecureWebClientPort)
-                  /-FileSharePort $(FileSharePort)
-                  /-ManagementServicesPort $(ManagementServicesPort)
-                  /-ClientServicesPort $(ClientServicesPort)
-                  /-SoapServicesPort $(SoapServicesPort)
-                  /-ODataServicesPort $(ODataServicesPort)
-                  /-DeveloperServicesPort $(DeveloperServicesPort)
-                  /-DatabasePort $(DatabasePort)
-                  /-SqlImage $(SqlImage)
-                  /-artifactBasePath "c:\bcartifacts.cache"
-                  /-IsPipeline
-                  /-BCMemoryLimit $(BCMemoryLimit)
-                  /-SQLMemoryLimit $(SQLMemoryLimit)
-                  /-PW $(PW)
+        arguments: >-
+                   /-BaseFolder $(Agent.BuildDirectory)
+                   /-ArtifactVersion $(ArtifactVersion)
+                   /-ArtifactCountry $(ArtifactCountry)
+                   /-ArtifactType $(ArtifactType)
+                   /-ArtifactStorageAccount $(ArtifactStorageAccount)
+                   /-ArtifactSelect $(ArtifactSelect)
+                   /-AuthMethode $(AuthMethode)
+                   /-DevDomain $(DevDomain)
+                   /-DevGroup $(DevGroup)
+                   /-ProjectName $(ProjectName)
+                   /-GitRepository $(GitRepository)
+                   /-RepoBranch $(RepoBranch)
+                   /-WebClientPort $(WebClientPort)
+                   /-SecureWebClientPort $(SecureWebClientPort)
+                   /-FileSharePort $(FileSharePort)
+                   /-ManagementServicesPort $(ManagementServicesPort)
+                   /-ClientServicesPort $(ClientServicesPort)
+                   /-SoapServicesPort $(SoapServicesPort)
+                   /-ODataServicesPort $(ODataServicesPort)
+                   /-DeveloperServicesPort $(DeveloperServicesPort)
+                   /-DatabasePort $(DatabasePort)
+                   /-SqlImage $(SqlImage)
+                   /-artifactBasePath "c:\bcartifacts.cache"
+                   /-IsPipeline
+                   /-BCMemoryLimit $(BCMemoryLimit)
+                   /-SQLMemoryLimit $(SQLMemoryLimit)
+                   /-PW $(PW)
         errorActionPreference: 'continue'
         
 - stage: publish
