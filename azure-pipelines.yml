@@ -77,8 +77,6 @@ stages:
                    /-DevDomain $(DevDomain)
                    /-DevGroup $(DevGroup)
                    /-ProjectName $(ProjectName)
-                   /-GitRepository $(SourcesDirectory)
-                   /-RepoBranch $(SourceBranchName)
                    /-WebClientPort $(WebClientPort)
                    /-SecureWebClientPort $(SecureWebClientPort)
                    /-FileSharePort $(FileSharePort)
