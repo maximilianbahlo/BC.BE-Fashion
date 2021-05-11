@@ -113,3 +113,19 @@ stages:
         testResultsFiles: '*.xml'
         searchFolder: '$(Agent.BuildDirectory)\TestResults\'
         testRunTitle: 'BE-Fashion Tests'
+        
+- stage: artifacts
+  displayName: Publish Build Artifacts
+  jobs:
+  - job: Befashion
+    displayName: 'BE-Fashion Tests'
+    steps:
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
+        Contents: '**\*.app'
+        TargetFolder: $(Build.ArtifactStagingDirectory)
+    - task: PublishPipelineArtifact@1
+      inputs:
+        targetPath: '$(Build.ArtifactStagingDirectory)'
+        publishLocation: 'pipeline'
