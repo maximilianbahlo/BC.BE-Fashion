@@ -20,7 +20,7 @@ stages:
       - checkout: self
         path: src
   - job: Environment
-    condition: or(eq(variables['Build.Reason'], 'Schedule'),eq(variables['Build.Reason'], 'Manual'))
+    condition: eq(variables['Build.Reason'], 'Manual')
     steps:
     - task: InlinePowershell@1
       displayName: 'Get BC.DevToolkit'
@@ -56,17 +56,48 @@ stages:
         RemoveSourceFolder: true
     - task: PowerShell@2
       displayName: 'InstallNavContainer'
+      enabled: false
       inputs:
         filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\CallInstallNavContainer.ps1'
         arguments: '-SourcesDirectory $(Build.SourcesDirectory) -SourceBranchName $(Build.SourceBranchName) -BaseFolder $(Agent.BuildDirectory) -DevToolkitDirectory ${{ variables.devtoolkitdir }} -DatabaseBackup $(DatabaseBackup)'
         errorActionPreference: 'continue'
-        ignoreLASTEXITCODE: true        
+        ignoreLASTEXITCODE: true
+    - task: PowerShell@2
+      displayName: 'InstallNavContainer' 
+      inputs:
+        filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
+        arguments: >-
+                   -BaseFolder "$(Agent.BuildDirectory)\"
+                   -ArtifactVersion $(ArtifactVersion)
+                   -ArtifactCountry $(ArtifactCountry)
+                   -ArtifactType $(ArtifactType)
+                   -ArtifactStorageAccount $(ArtifactStorageAccount)
+                   -ArtifactSelect $(ArtifactSelect)
+                   -AuthMethode $(AuthMethode)
+                   -ProjectName $(ProjectName)
+                   -WebClientPort $(WebClientPort)
+                   -SecureWebClientPort $(SecureWebClientPort)
+                   -FileSharePort $(FileSharePort)
+                   -ManagementServicesPort $(ManagementServicesPort)
+                   -ClientServicesPort $(ClientServicesPort)
+                   -SoapServicesPort $(SoapServicesPort)
+                   -ODataServicesPort $(ODataServicesPort)
+                   -DeveloperServicesPort $(DeveloperServicesPort)
+                   -DatabasePort $(DatabasePort)
+                   -SqlImage $(SqlImage)
+                   -artifactBasePath "c:\bcartifacts.cache"
+                   -IsPipeline
+                   -GitRepository $(Build.SourcesDirectory)
+                   -BCMemoryLimit $(BCMemoryLimit)
+                   -SQLMemoryLimit $(SQLMemoryLimit)
+                   -PW $(PW)
+        errorActionPreference: 'continue'
         
 - stage: publish
   displayName: Publish all apps
   jobs:
   - job: CopySources
-    condition: not(or(eq(variables['Build.Reason'], 'Schedule'),eq(variables['Build.Reason'], 'Manual')))
+    condition: not(eq(variables['Build.Reason'], 'Manual'))
     steps:
     - task: DeleteFiles@1
       inputs:
@@ -113,20 +144,19 @@ stages:
         testResultsFiles: '*.xml'
         searchFolder: '$(Agent.BuildDirectory)\TestResults\'
         testRunTitle: 'BE-Fashion Tests'
-
-- stage: setup
-  displayName: Add users
+        
+- stage: artifacts
+  displayName: Publish Build Artifacts
   jobs:
   - job: Befashion
-    displayName: 'Add users'
-    condition: or(eq(variables['Build.Reason'], 'Schedule'),eq(variables['Build.Reason'], 'Manual'))
+    displayName: 'BE-Fashion Tests'
     steps:
-    - task: PowerShell@2
-      displayName: 'Add BE-Fashion\Readers'
+    - task: CopyFiles@2
       inputs:
-        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Add-AzureDevopsUserToDatabase.ps1'
-        arguments: '-AzureDevOpsPAT $(UserPAT) -OrganizationName $(OrganizationName) -ProjecName $(System.TeamProject) -GroupName $(GroupName) -PermissionSetId $(PermissionSetId)'
-        errorActionPreference: 'continue'
-        ignoreLASTEXITCODE: true
-
-
+        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
+        Contents: '**\*.app'
+        TargetFolder: $(Build.ArtifactStagingDirectory)
+    - task: PublishPipelineArtifact@1
+      inputs:
+        targetPath: '$(Build.ArtifactStagingDirectory)'
+        publishLocation: 'pipeline'
