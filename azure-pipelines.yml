@@ -113,20 +113,3 @@ stages:
         testResultsFiles: '*.xml'
         searchFolder: '$(Agent.BuildDirectory)\TestResults\'
         testRunTitle: 'BE-Fashion Tests'
-
-- stage: setup
-  displayName: Add users
-  jobs:
-  - job: Befashion
-    displayName: 'Add users'
-    condition: or(eq(variables['Build.Reason'], 'Schedule'),eq(variables['Build.Reason'], 'Manual'))
-    steps:
-    - task: PowerShell@2
-      displayName: 'Add BE-Fashion\Readers'
-      inputs:
-        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Add-AzureDevopsUserToDatabase.ps1'
-        arguments: '-AzureDevOpsPAT $(UserPAT) -OrganizationName $(OrganizationName) -ProjecName $(System.TeamProject) -GroupName $(GroupName) -PermissionSetId $(PermissionSetId)'
-        errorActionPreference: 'continue'
-        ignoreLASTEXITCODE: true
-
-
