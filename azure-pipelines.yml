@@ -87,6 +87,7 @@ stages:
                    -SqlImage $(SqlImage)
                    -artifactBasePath "c:\bcartifacts.cache"
                    -IsPipeline
+                   -GitRepository $(SourcesDirectory)
                    -BCMemoryLimit $(BCMemoryLimit)
                    -SQLMemoryLimit $(SQLMemoryLimit)
                    -PW $(PW)
