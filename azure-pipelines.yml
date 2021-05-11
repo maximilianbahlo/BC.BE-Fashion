@@ -74,8 +74,6 @@ stages:
                    /-ArtifactStorageAccount $(ArtifactStorageAccount)
                    /-ArtifactSelect $(ArtifactSelect)
                    /-AuthMethode $(AuthMethode)
-                   /-DevDomain $(DevDomain)
-                   /-DevGroup $(DevGroup)
                    /-ProjectName $(ProjectName)
                    /-WebClientPort $(WebClientPort)
                    /-SecureWebClientPort $(SecureWebClientPort)
