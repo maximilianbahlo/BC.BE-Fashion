@@ -67,7 +67,7 @@ stages:
       inputs:
         filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
         arguments: >-
-                   -BaseFolder $(Agent.BuildDirectory)
+                   -BaseFolder "$(Agent.BuildDirectory)\"
                    -ArtifactVersion $(ArtifactVersion)
                    -ArtifactCountry $(ArtifactCountry)
                    -ArtifactType $(ArtifactType)
