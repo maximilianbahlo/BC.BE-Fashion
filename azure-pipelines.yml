@@ -96,8 +96,7 @@ stages:
 - stage: publish
   displayName: Publish all apps
   jobs:
-  - job: CopySources
-    condition: not(eq(variables['Build.Reason'], 'Manual'))
+  - job: CopySources    
     steps:
     - task: DeleteFiles@1
       inputs:
@@ -120,7 +119,7 @@ stages:
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
-        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'    
+        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1 -SkipUninstall'    
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
 
