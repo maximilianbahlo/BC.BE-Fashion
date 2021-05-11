@@ -56,11 +56,45 @@ stages:
         RemoveSourceFolder: true
     - task: PowerShell@2
       displayName: 'InstallNavContainer'
+      enabled: false
       inputs:
         filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\CallInstallNavContainer.ps1'
         arguments: '-SourcesDirectory $(Build.SourcesDirectory) -SourceBranchName $(Build.SourceBranchName) -BaseFolder $(Agent.BuildDirectory) -DevToolkitDirectory ${{ variables.devtoolkitdir }} -DatabaseBackup $(DatabaseBackup)'
         errorActionPreference: 'continue'
-        ignoreLASTEXITCODE: true        
+        ignoreLASTEXITCODE: true
+    - task: PowerShell@2
+      displayName: 'InstallNavContainer' 
+      inputs:
+        filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
+        arguments: >
+                  /-BaseFolder $(Agent.BuildDirectory)
+                  /-ArtifactVersion $(ArtifactVersion)
+                  /-ArtifactCountry $(ArtifactCountry)
+                  /-ArtifactType $(ArtifactType)
+                  /-ArtifactStorageAccount $(ArtifactStorageAccount)
+                  /-ArtifactSelect $(ArtifactSelect)
+                  /-AuthMethode $(AuthMethode)
+                  /-DevDomain $(DevDomain)
+                  /-DevGroup $(DevGroup)
+                  /-ProjectName $(ProjectName)
+                  /-GitRepository $(GitRepository)
+                  /-RepoBranch $(RepoBranch)
+                  /-WebClientPort $(WebClientPort)
+                  /-SecureWebClientPort $(SecureWebClientPort)
+                  /-FileSharePort $(FileSharePort)
+                  /-ManagementServicesPort $(ManagementServicesPort)
+                  /-ClientServicesPort $(ClientServicesPort)
+                  /-SoapServicesPort $(SoapServicesPort)
+                  /-ODataServicesPort $(ODataServicesPort)
+                  /-DeveloperServicesPort $(DeveloperServicesPort)
+                  /-DatabasePort $(DatabasePort)
+                  /-SqlImage $(SqlImage)
+                  /-artifactBasePath "c:\bcartifacts.cache"
+                  /-IsPipeline
+                  /-BCMemoryLimit $(BCMemoryLimit)
+                  /-SQLMemoryLimit $(SQLMemoryLimit)
+                  /-PW $(PW)
+        errorActionPreference: 'continue'
         
 - stage: publish
   displayName: Publish all apps
