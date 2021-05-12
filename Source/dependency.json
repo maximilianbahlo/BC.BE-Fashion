@@ -90,8 +90,8 @@
         "Version": "18.0.23013.23795",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
-        "Scope": "Global",
-        "AppFile": "C:\\Applications\\TestFramework\\PerformanceToolkit\\Microsoft_Performance Toolkit.app",
+        "Scope": "Tenant",
+        "AppFile": "C:\\Applications\\testframework\\performancetoolkit\\Microsoft_Performance Toolkit.app",
         "NavAppSyncMode": "Add"
     }
 ]
