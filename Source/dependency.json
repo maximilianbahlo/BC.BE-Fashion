@@ -86,12 +86,12 @@
     },
     {
         "Id": "75f1590f-55c5-4501-ae63-bada5534e852",
-        "Name": "Business Central Performance Toolkit",
+        "Name": "Performance Toolkit",
         "Version": "18.0.23013.23795",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
-        "AppFile": "C:\\Applications\\TestFramework\\PerformanceToolkit\\Microsoft_Business Central Performance Toolkit.app",
+        "AppFile": "C:\\Applications\\TestFramework\\PerformanceToolkit\\Microsoft_Performance Toolkit.app",
         "NavAppSyncMode": "Add"
     }
 ]
