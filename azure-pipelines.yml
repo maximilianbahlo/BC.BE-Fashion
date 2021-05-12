@@ -133,10 +133,10 @@ stages:
     steps:
     - task: CopyFiles@2
       inputs:
-        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
+        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         Contents: |
-          BE-Fashion.app.source\*.app
-          BE-Fashion-Tests.app.source\*.app
+          **\BE-Fashion.app.source\*.app
+          **\BE-Fashion-Tests.app.source\*.app
         TargetFolder: $(Build.ArtifactStagingDirectory)
     - task: PublishPipelineArtifact@1
       inputs:
