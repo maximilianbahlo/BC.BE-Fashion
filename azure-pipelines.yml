@@ -119,7 +119,7 @@ stages:
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
-        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1 -SkipUninstall'    
+        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'    
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
 
