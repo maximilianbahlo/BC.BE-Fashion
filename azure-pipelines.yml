@@ -55,14 +55,6 @@ stages:
         Contents: '*'
         RemoveSourceFolder: true
     - task: PowerShell@2
-      displayName: 'InstallNavContainer'
-      enabled: false
-      inputs:
-        filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\CallInstallNavContainer.ps1'
-        arguments: '-SourcesDirectory $(Build.SourcesDirectory) -SourceBranchName $(Build.SourceBranchName) -BaseFolder $(Agent.BuildDirectory) -DevToolkitDirectory ${{ variables.devtoolkitdir }} -DatabaseBackup $(DatabaseBackup)'
-        errorActionPreference: 'continue'
-        ignoreLASTEXITCODE: true
-    - task: PowerShell@2
       displayName: 'InstallNavContainer' 
       inputs:
         filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
@@ -100,12 +92,9 @@ stages:
     steps:
     - task: DeleteFiles@1
       inputs:
-        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
+        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         Contents: '*'
-    - task: DeleteFiles@1
-      inputs:
-        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\AddIns\'
-        Contents: '*'
+
     - task: CopyFiles@2
       inputs:
         SourceFolder: '$(Build.SourcesDirectory)'
