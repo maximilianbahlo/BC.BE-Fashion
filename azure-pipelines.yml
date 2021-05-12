@@ -128,8 +128,8 @@ stages:
 - stage: artifacts
   displayName: Publish Build Artifacts
   jobs:
-  - job: Befashion
-    displayName: 'BE-Fashion Tests'
+  - job: artifacts
+    displayName: 'Publish Artifacts'
     steps:
     - task: CopyFiles@2
       inputs:
