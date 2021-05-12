@@ -14,11 +14,6 @@ stages:
 - stage: environment
   displayName: Create BC.DevToolkit containers
   jobs:
-  - job: Checkout
-    displayName: 'Checkout files'
-    steps:
-      - checkout: self
-        path: src
   - job: Environment
     condition: eq(variables['Build.Reason'], 'Manual')
     steps:
@@ -88,6 +83,11 @@ stages:
 - stage: publish
   displayName: Publish all apps
   jobs:
+  - job: Checkout
+    displayName: 'Checkout repo'
+    steps:
+    - checkout: self
+      path: '$(Build.Repository.Name)'
   - job: CopySources    
     steps:
     - task: DeleteFiles@1
