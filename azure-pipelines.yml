@@ -99,7 +99,8 @@ stages:
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
-        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'    
+        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
+        arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency.json"'
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
 
