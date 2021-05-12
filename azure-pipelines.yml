@@ -80,15 +80,13 @@ stages:
                    -PW $(PW)
         errorActionPreference: 'continue'
         
-- stage: publish
-  displayName: Publish all apps
+- stage: build
+  displayName: Build
   jobs:
-  - job: Checkout
-    displayName: 'Checkout repo'
+  - job: build
+    displayName: 'build'
     steps:
     - checkout: self
-  - job: CopySources    
-    steps:
     - task: DeleteFiles@1
       inputs:
         SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
@@ -99,10 +97,6 @@ stages:
         Contents: '**'
         TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\$(Build.Repository.Name)\'
         OverWrite: true
-  - job: Publish
-    condition: succeededOrFailed()
-    dependsOn: CopySources
-    steps:
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
