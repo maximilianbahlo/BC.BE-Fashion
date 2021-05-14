@@ -111,6 +111,7 @@ stages:
         arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json" -BuildID $(Build.BuildId)'
         errorActionPreference: 'Stop'
     - task: InlinePowershell@1
+      displayName: Set Build-ID
       inputs:
         Script: |
           # be-fashion
@@ -196,3 +197,4 @@ stages:
         vstsFeedPackagePublish: 'be-fashion-build'
         versionOption: 'patch'
         packagePublishDescription: 'BE-Fashion build'
+        vstsPackageVersion: $(Build.BuildId)
