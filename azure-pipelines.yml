@@ -98,16 +98,49 @@ stages:
         OverWrite: true
     - task: PowerShell@2
       displayName: 'Tag BE-Fashion'
+      enabled: false
       inputs:
         filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Set-BuildVersion.ps1'
         arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json" -BuildID $(Build.BuildId)'
         errorActionPreference: 'Stop'
     - task: PowerShell@2
       displayName: 'Tag BE-Fashion-Tests'
+      enabled: false
       inputs:
         filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Set-BuildVersion.ps1'
         arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json" -BuildID $(Build.BuildId)'
         errorActionPreference: 'Stop'
+    - task: InlinePowershell@1
+      inputs:
+        Script: |
+          # be-fashion
+          $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\BE-Fashion.app.source\app.json"
+          $appJSON = @{}
+          $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
+          # update version
+          $appJSON.Version = $appJSON.Version+$(Build.BuildId)
+          $appJSON | ConvertTo-Json | Set-Content $appJSONPath
+          
+          # be-fashion-test
+          $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)Source\BE-Fashion-Tests.app.source\app.json"
+          $appJSON2 = @{}
+          $appJSON2 = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
+          # update version tag in dependencies
+          $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-Fashion" }
+          $depNode.Version = 'test'
+          # update version tag
+          $appJSON2.Version = $appJSON.Version+$(Build.BuildId)
+          $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
+          
+          #update version tagsdependency.json
+          $dependencyJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\dependency.json"
+          $dependencyJSON = @{}
+          $dependencyJSON = (Get-Content -Path $dependencyJSONPath) | ConvertFrom-Json
+          $appNode = $dependencyJSON | where { $_.Name -eq "BE-Fashion" }
+          $appNode.Version = $appJSON.Version
+          $appNode2 = $dependencyJSON | where { $_.Name -eq "BE-Fashion Tests" }
+          $appNode2.Version = $appJSON2.Version
+          $dependencyJSON | ConvertTo-Json | Set-Content $dependencyJSONPath
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
