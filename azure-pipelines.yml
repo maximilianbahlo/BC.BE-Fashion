@@ -10,6 +10,8 @@ variables:
 - name: devtoolkitdir
   value: BC.DevToolkit
 
+name: $(TeamProject)_$(Build.DefinitionName)_$(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
+
 stages:
 - stage: environment
   displayName: Create BC.DevToolkit containers
@@ -86,6 +88,7 @@ stages:
   - job: build
     steps:
     - checkout: self
+    - script: echo '$(Build.BuildNumber)'
     - task: DeleteFiles@1
       inputs:
         SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
