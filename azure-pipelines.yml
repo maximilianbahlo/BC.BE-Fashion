@@ -88,7 +88,6 @@ stages:
   - job: build
     steps:
     - checkout: self
-    - script: echo '$(Build.BuildNumber)'
     - task: DeleteFiles@1
       inputs:
         SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
@@ -99,6 +98,18 @@ stages:
         Contents: '**'
         TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         OverWrite: true
+    - task: PowerShell@2
+      displayName: 'Tag BE-Fashion'
+      inputs:
+        filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Set-BuildVersion.ps1'
+        arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json" -BuildID $(Build.BuildNumber)'
+        errorActionPreference: 'Stop'
+    - task: PowerShell@2
+      displayName: 'Tag BE-Fashion-Tests'
+      inputs:
+        filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Set-BuildVersion.ps1'
+        arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json" -BuildID $(Build.BuildNumber)'
+        errorActionPreference: 'Stop'
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
