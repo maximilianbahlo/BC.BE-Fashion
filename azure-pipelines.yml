@@ -126,7 +126,7 @@ stages:
           $appJSON2 = @{}
           $appJSON2 = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
           # update version tag in dependencies
-          $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-Fashion" }
+          $depNode = $appJSON2.dependencies | where { $_.Name -eq "BE-Fashion" }
           $depNode.version = $appJSON.version
           # update version tag
           $appJSON2.version = $appJSON2.version+$(Build.BuildId)
