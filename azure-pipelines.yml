@@ -148,5 +148,6 @@ stages:
         publishDirectory: '$(Build.ArtifactStagingDirectory)'
         feedsToUsePublish: 'internal'
         vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/baca3742-1f76-4791-8c53-acbdb68cdc42'
-        vstsFeedPackagePublish: 'BE-Fashion'
+        vstsFeedPackagePublish: 'be-fashion-build'
         versionOption: 'patch'
+        packagePublishDescription: 'BE-Fashion build'
