@@ -118,7 +118,7 @@ stages:
           $appJSON = @{}
           $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
           # update version
-          $appJSON.Version = $appJSON.Version+$(Build.BuildId)
+          $appJSON.version = $appJSON.Version+$(Build.BuildId)
           $appJSON | ConvertTo-Json | Set-Content $appJSONPath
           
           # be-fashion-test
@@ -129,7 +129,7 @@ stages:
           $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-Fashion" }
           $depNode.Version = $appJSON.Version
           # update version tag
-          $appJSON2.Version = $appJSON.Version+$(Build.BuildId)
+          $appJSON2.version = $appJSON.Version+$(Build.BuildId)
           $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
           
           #update version tagsdependency.json
