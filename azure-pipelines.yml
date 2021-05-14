@@ -114,7 +114,7 @@ stages:
       inputs:
         Script: |
           # be-fashion
-          $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\BE-Fashion.app.source\app.json"
+          $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json"
           $appJSON = @{}
           $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
           # update version
@@ -122,7 +122,7 @@ stages:
           $appJSON | ConvertTo-Json | Set-Content $appJSONPath
           
           # be-fashion-test
-          $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)Source\BE-Fashion-Tests.app.source\app.json"
+          $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json"
           $appJSON2 = @{}
           $appJSON2 = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
           # update version tag in dependencies
