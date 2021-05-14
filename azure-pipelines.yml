@@ -10,8 +10,6 @@ variables:
 - name: devtoolkitdir
   value: BC.DevToolkit
 
-name: $(TeamProject)_$(Build.DefinitionName)_$(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
-
 stages:
 - stage: environment
   displayName: Create BC.DevToolkit containers
@@ -102,13 +100,13 @@ stages:
       displayName: 'Tag BE-Fashion'
       inputs:
         filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Set-BuildVersion.ps1'
-        arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json" -BuildID $(Build.BuildNumber)'
+        arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json" -BuildID $(Build.BuildId)'
         errorActionPreference: 'Stop'
     - task: PowerShell@2
       displayName: 'Tag BE-Fashion-Tests'
       inputs:
         filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Set-BuildVersion.ps1'
-        arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json" -BuildID $(Build.BuildNumber)'
+        arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json" -BuildID $(Build.BuildId)'
         errorActionPreference: 'Stop'
     - task: PowerShell@2
       displayName: 'PublishAllApps'
