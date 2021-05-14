@@ -118,7 +118,7 @@ stages:
           $appJSON = @{}
           $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
           # update version
-          $appJSON.version = $appJSON.Version+$(Build.BuildId)
+          $appJSON.version = $appJSON.version+$(Build.BuildId)
           $appJSON | ConvertTo-Json | Set-Content $appJSONPath
           
           # be-fashion-test
@@ -127,9 +127,9 @@ stages:
           $appJSON2 = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
           # update version tag in dependencies
           $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-Fashion" }
-          $depNode.Version = $appJSON.Version
+          $depNode.version = $appJSON.version
           # update version tag
-          $appJSON2.version = $appJSON.Version+$(Build.BuildId)
+          $appJSON2.version = $appJSON2.version+$(Build.BuildId)
           $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
           
           #update version tagsdependency.json
@@ -137,9 +137,9 @@ stages:
           $dependencyJSON = @{}
           $dependencyJSON = (Get-Content -Path $dependencyJSONPath) | ConvertFrom-Json
           $appNode = $dependencyJSON | where { $_.Name -eq "BE-Fashion" }
-          $appNode.Version = $appJSON.Version
+          $appNode.Version = $appJSON.version
           $appNode2 = $dependencyJSON | where { $_.Name -eq "BE-Fashion Tests" }
-          $appNode2.Version = $appJSON2.Version
+          $appNode2.Version = $appJSON2.version
           $dependencyJSON | ConvertTo-Json | Set-Content $dependencyJSONPath
     - task: PowerShell@2
       displayName: 'PublishAllApps'
