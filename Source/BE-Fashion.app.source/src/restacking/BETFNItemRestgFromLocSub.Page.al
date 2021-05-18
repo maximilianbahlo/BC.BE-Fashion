@@ -123,7 +123,7 @@ page 5581073 "BET FN Item Restg From Loc Sub"
             {
                 Caption = 'Show sales margin calculation';
                 ApplicationArea = All;
-                ToolTip = 'Show sales margin calculation.';
+                ToolTip = 'Show sales margin calculation';
 
                 trigger OnAction()
                 var

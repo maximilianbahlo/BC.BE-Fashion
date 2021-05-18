@@ -259,7 +259,7 @@ page 5581071 "BET FN Item Restg"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ToolTip = '3. Get Receiving Locations action.';
+                    ToolTip = '3. Get Receiving Locations';
 
                     trigger OnAction()
                     var
@@ -276,7 +276,7 @@ page 5581071 "BET FN Item Restg"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ToolTip = '4. Calculate Inbound Quantities.';
+                    ToolTip = '4. Calculate Inbound Quantities';
 
                     trigger OnAction()
                     var
@@ -293,7 +293,7 @@ page 5581071 "BET FN Item Restg"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ToolTip = '5. Release for Scanning.';
+                    ToolTip = '5. Release for Scanning';
 
                     trigger OnAction()
                     var
@@ -314,7 +314,7 @@ page 5581071 "BET FN Item Restg"
                 Promoted = true;
                 PromotedCategory = "Report";
                 PromotedIsBig = true;
-                ToolTip = 'Print Scan Request for Locations.';
+                ToolTip = 'Print Scan Request for Locations';
 
                 trigger OnAction()
                 var

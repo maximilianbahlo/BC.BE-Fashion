@@ -178,7 +178,7 @@ page 5581075 "BET FN Item Restg OutbndQtySub"
                 PromotedIsBig = true;
                 Visible = NOT ShowOnlyRelevantLines_G;
                 ApplicationArea = All;
-                ToolTip = 'Only with Inventory.';
+                ToolTip = 'Only with Inventory';
 
                 trigger OnAction()
                 begin
@@ -194,7 +194,7 @@ page 5581075 "BET FN Item Restg OutbndQtySub"
                 PromotedIsBig = true;
                 Visible = ShowOnlyRelevantLines_G;
                 ApplicationArea = All;
-                ToolTip = 'Show all Lines.';
+                ToolTip = 'Show all Lines';
 
                 trigger OnAction()
                 begin

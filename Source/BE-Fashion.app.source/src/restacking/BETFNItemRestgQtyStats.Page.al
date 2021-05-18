@@ -97,7 +97,7 @@ page 5581078 "BET FN Item Restg Qty Stats"
                     Caption = 'Calculate Values';
                     Image = Calculate;
                     ApplicationArea = All;
-                    ToolTip = 'Calculate Values.';
+                    ToolTip = 'Calculate Values';
 
                     trigger OnAction()
                     begin

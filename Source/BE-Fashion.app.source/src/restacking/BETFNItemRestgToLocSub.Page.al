@@ -92,7 +92,7 @@ page 5581074 "BET FN Item Restg To Loc Sub"
                               "Location Code" = FIELD("Location Code");
                 RunPageView = SORTING("Document No.", "Item No.", Colour, "Location Code");
                 ApplicationArea = All;
-                ToolTip = 'Item Colours to receive.';
+                ToolTip = 'Item Colours to receive';
             }
             action("Update sales rate and receiving sequence")
             {
@@ -102,7 +102,7 @@ page 5581074 "BET FN Item Restg To Loc Sub"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ApplicationArea = All;
-                ToolTip = 'Update sales rate and receiving sequence.';
+                ToolTip = 'Update sales rate and receiving sequence';
 
                 trigger OnAction()
                 var
