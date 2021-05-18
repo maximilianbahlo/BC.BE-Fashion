@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: [scancheck]
+/// Modules: [scancheck] [restacking]
 /// </summary>
 page 5079200 "BET FN Fashion Setup"
 {
@@ -651,11 +651,17 @@ page 5079200 "BET FN Fashion Setup"
                     Tooltip = 'Specifies the number-series for Collective Invoices.';
                 }
                 #region [scancheck]
-                field("Scan Check Nos."; Rec."Scan Check Nos.")
+                field("Restacking Nos."; Rec."Restacking Nos.")
                 {
-                    ToolTip = 'Specifies the Scan Check Nos.';
+                    ToolTip = 'Specifies the Restacking Nos.';
                 }
                 #endregion [scancheck]
+                #region [restacking]
+                field("Restacking Scan Nos."; Rec."Restacking Scan Nos.")
+                {
+                    ToolTip = 'Specifies the Restacking Scan Nos.';
+                }
+                #endregion [restacking]
             }
             group(Dimensions)
             {

@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: [scancheck]
+/// Modules: [scancheck] [restacking]
 /// </summary>
 table 5079200 "BET FN Fashion Setup"
 {
@@ -1114,6 +1114,20 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "No. Series";
         }
         #endregion [scancheck]
+        #region [restacking]
+        field(5581070; "Restacking Nos."; code[10])
+        {
+            Caption = 'Restacking Nos.';
+            DataClassification = ToBeClassified;
+            TableRelation = "No. Series";
+        }
+        field(5581071; "Restacking Scan Nos."; code[10])
+        {
+            Caption = 'Restacking Scan Nos.';
+            DataClassification = ToBeClassified;
+            TableRelation = "No. Series";
+        }
+        #endregion [restacking]
     }
 
     keys
