@@ -1494,13 +1494,6 @@ page 5232620 "BET FN Fashion Role Center"
                     Tooltip = 'Item Distributions';
                     RunObject = Page "BET FN Item Distribution List";
                 }
-                action("Redistribution List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Redistributions';
-                    Tooltip = 'Redistributions';
-                    RunObject = Page "BET FN Redistribution List";
-                }
                 action("NOS Proposal List")
                 {
                     ApplicationArea = All;

@@ -68,15 +68,6 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     RunObject = Page "Transfer Order";
                     RunPageMode = Create;
                 }
-                action("Redistribution Document")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Redistribution Document';
-                    Tooltip = 'Redistribution Document';
-                    Image = NewTransferOrder;
-                    RunObject = Page "BET FN Redistribution Document";
-                    RunPageMode = Create;
-                }
                 action("Price Management")
                 {
                     ApplicationArea = All;
@@ -85,18 +76,6 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     Image = NewDocument;
                     RunObject = Page "BET FN Price Mgt";
                     RunPageMode = Create;
-                }
-            }
-            group(Tasks)
-            {
-                Caption = 'Tasks';
-                action("Prepare Redistribution")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Prepare Redistribution';
-                    Tooltip = 'Prepare Redistribution';
-                    Image = CalculateShipment;
-                    RunObject = Report "BET FN Prepare Redistribution";
                 }
             }
         }
@@ -129,13 +108,6 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 Caption = 'Transfers';
                 Tooltip = 'Transfers';
                 RunObject = Page "Transfer Orders";
-            }
-            action(Redistributions)
-            {
-                ApplicationArea = All;
-                Caption = 'Redistributions';
-                Tooltip = 'Redistributions';
-                RunObject = Page "BET FN Redistribution List";
             }
             action("Price Management Locations")
             {
