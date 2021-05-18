@@ -188,6 +188,7 @@ stages:
       inputs:
         targetPath: '$(Build.ArtifactStagingDirectory)'
         publishLocation: 'pipeline'
+        artifactName: $(Build.BuildNumber)
     - task: UniversalPackages@0
       inputs:
         command: 'publish'
