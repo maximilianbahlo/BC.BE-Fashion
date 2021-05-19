@@ -106,7 +106,7 @@ stages:
           $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
           # update version
           $appJSON.version = $appJSON.version+$(Build.BuildId)
-          $appJSON.description = $appJSON.description + "\\n\\nBuild No.: " + $(Build.BuildId)
+          $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
           $appJSON | ConvertTo-Json | Set-Content $appJSONPath
           
           # be-fashion-test
@@ -118,7 +118,7 @@ stages:
           $depNode.version = $appJSON.version
           # update version tag
           $appJSON2.version = $appJSON2.version+$(Build.BuildId)
-          $appJSON2.description = $appJSON.description + "\\n\\nBuild No.: " + $(Build.BuildId)
+          $appJSON2.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
           $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
           
           #update version tagsdependency.json
