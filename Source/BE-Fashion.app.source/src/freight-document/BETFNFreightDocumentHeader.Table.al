@@ -447,7 +447,7 @@ table 5079332 "BET FN Freight Document Header"
             NoSeriesManagement_LC.InitSeries(FashionSetup_LT."Freight List Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
 
-        if "Shipment Date Filter" <> '' then
+        if "Shipment Date Filter" = '' then
             "Shipment Date Filter" := Format(WorkDate());
 
         GetCompanyInformationForSenderInformation(Rec);
@@ -458,6 +458,13 @@ table 5079332 "BET FN Freight Document Header"
     trigger OnModify()
     begin
         TestField(Status, Status::Open);
+    end;
+
+    trigger OnRename()
+    var
+        Rename_Err: Label 'Rename not allowed';
+    begin
+        Error(Rename_Err);
     end;
 
     [Scope('OnPrem')]
