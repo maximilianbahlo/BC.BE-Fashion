@@ -364,10 +364,10 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
         field(1003; "All Lines are posted"; Boolean)
         {
 
-            CalcFormula = Min("BET FN Freight Doc Ln Arch"."Logistic Document posted" WHERE("Document No." = FIELD("No."),
-                                                                                                "Logistic Document posted" = CONST(false)));
+            CalcFormula = -Exist("BET FN Freight Doc Ln Arch" WHERE("Document No." = FIELD("No."),
+                                                                    "Logistic Document posted" = CONST(false)));
             Caption = 'All Lines are posted';
-            Description = 'FF';
+            Description = 'FF, beterna CLI 19.05.21';
             Editable = false;
             FieldClass = FlowField;
         }

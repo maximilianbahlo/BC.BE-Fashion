@@ -199,15 +199,16 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
                             repeat
                                 WarehouseShipmentLine_LT.Reset();
                                 WarehouseShipmentLine_LT.SetRange("No.", TempWarehouseShipmentHeader_LTT."No.");
-                                WarehouseShipmentLine_LT.FindSet(true, false);
+                                if WarehouseShipmentLine_LT.FindSet(true, false) then begin  // possibly already posted if several packages
 
-                                //Alle Paketzeilen zu einem WA
-                                ModFreightDocumentLineArchive_LT.Reset();
-                                ModFreightDocumentLineArchive_LT.SetRange("Document No.", FreightDocumentHeaderArchive_PT."No.");
-                                ModFreightDocumentLineArchive_LT.SetRange(Type, ModFreightDocumentLineArchive_LT.Type::Package);
-                                ModFreightDocumentLineArchive_LT.SetRange("Logistic Document", TempWarehouseShipmentHeader_LTT."No.");
+                                    //Alle Paketzeilen zu einem WA
+                                    ModFreightDocumentLineArchive_LT.Reset();
+                                    ModFreightDocumentLineArchive_LT.SetRange("Document No.", FreightDocumentHeaderArchive_PT."No.");
+                                    ModFreightDocumentLineArchive_LT.SetRange(Type, ModFreightDocumentLineArchive_LT.Type::Package);
+                                    ModFreightDocumentLineArchive_LT.SetRange("Logistic Document", TempWarehouseShipmentHeader_LTT."No.");
 
-                                PostWhseShipment(ModFreightDocumentLineArchive_LT, WarehouseShipmentLine_LT); //enhtält Commit
+                                    PostWhseShipment(ModFreightDocumentLineArchive_LT, WarehouseShipmentLine_LT); //enhtält Commit
+                                end;
                             until TempWarehouseShipmentHeader_LTT.Next() = 0;
                         end;
                     //Warehouse
@@ -215,12 +216,13 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
                         begin
                             WarehouseShipmentLine_LT.Reset();
                             WarehouseShipmentLine_LT.SetRange("No.", FreightDocumentLineArchive_LT."Source No.");
-                            WarehouseShipmentLine_LT.FindSet(true, false);
+                            if WarehouseShipmentLine_LT.FindSet(true, false) then begin
 
-                            ModFreightDocumentLineArchive_LT.Get(FreightDocumentLineArchive_LT."Document No.", FreightDocumentLineArchive_LT."Line No.");
-                            ModFreightDocumentLineArchive_LT.SetRecFilter();
+                                ModFreightDocumentLineArchive_LT.Get(FreightDocumentLineArchive_LT."Document No.", FreightDocumentLineArchive_LT."Line No.");
+                                ModFreightDocumentLineArchive_LT.SetRecFilter();
 
-                            PostWhseShipment(ModFreightDocumentLineArchive_LT, WarehouseShipmentLine_LT);//enhtält Commit
+                                PostWhseShipment(ModFreightDocumentLineArchive_LT, WarehouseShipmentLine_LT);//enhtält Commit
+                            end;
                         end;
                 end;
             until FreightDocumentLineArchive_LT.Next() = 0;
