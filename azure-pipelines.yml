@@ -96,20 +96,6 @@ stages:
         Contents: '**'
         TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         OverWrite: true
-    - task: PowerShell@2
-      displayName: 'Tag BE-Fashion'
-      enabled: false
-      inputs:
-        filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Set-BuildVersion.ps1'
-        arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json" -BuildID $(Build.BuildId)'
-        errorActionPreference: 'Stop'
-    - task: PowerShell@2
-      displayName: 'Tag BE-Fashion-Tests'
-      enabled: false
-      inputs:
-        filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Set-BuildVersion.ps1'
-        arguments: '-appJSONPath "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json" -BuildID $(Build.BuildId)'
-        errorActionPreference: 'Stop'
     - task: InlinePowershell@1
       displayName: Set Build-ID
       inputs:
@@ -188,14 +174,3 @@ stages:
       inputs:
         targetPath: '$(Build.ArtifactStagingDirectory)'
         publishLocation: 'pipeline'
-        artifactName: $(Build.BuildId)
-    - task: UniversalPackages@0
-      inputs:
-        command: 'publish'
-        publishDirectory: '$(Build.ArtifactStagingDirectory)'
-        feedsToUsePublish: 'internal'
-        vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/baca3742-1f76-4791-8c53-acbdb68cdc42'
-        vstsFeedPackagePublish: 'be-fashion-build'
-        versionOption: 'patch'
-        packagePublishDescription: 'BE-Fashion build'
-        vstsPackageVersion: $(Build.BuildId)
