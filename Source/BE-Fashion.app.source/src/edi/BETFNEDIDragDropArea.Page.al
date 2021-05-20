@@ -1,7 +1,6 @@
 /// <summary>
+/// [edi]
 /// Defines a drag and drop area for importing EDI files.
-/// 
-/// Modules: [edi]
 /// </summary>
 page 5079471 "BET FN EDI DragDrop Area"
 {
