@@ -61,7 +61,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                     column(CompanyInfo2Picture; CompanyInfo2.Picture)
                     {
                     }
-                    column(CompanyInfo_Picture; CompanyInfo.Picture)
+                    column(CompanyInfo3Picture; CompanyInfo3.Picture)
                     {
                     }
                     column(CompanyInfo1Picture; CompanyInfo1.Picture)
@@ -2478,7 +2478,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         //beterna LS 15.06.2018...
         if PrintCompanyLogo_G then
             FashionLayoutMgt_GC.SetLogoPosition(SalesSetup."Logo Position on Documents",
-                                                CompanyInfo, CompanyInfo1, CompanyInfo2);
+                                                CompanyInfo3, CompanyInfo1, CompanyInfo2);
         //...beterna LS 15.06.2018 statt:
         // FN TB 20.05.14 ... aus OnInitReport verschoben
         // IF PrintCompanyLogo_G THEN
@@ -2511,6 +2511,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         CompanyInfo: Record "Company Information";
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
+        CompanyInfo3: Record "Company Information";
         SalesSetup: Record "Sales & Receivables Setup";
         TempVATAmountLine: Record "VAT Amount Line" temporary;
         TempPrepmtVATAmountLine: Record "VAT Amount Line" temporary;
