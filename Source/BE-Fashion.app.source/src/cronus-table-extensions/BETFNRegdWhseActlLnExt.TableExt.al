@@ -66,13 +66,13 @@ tableextension 5232690 "BET FN Regd Whse Actl Ln Ext" extends "Registered Whse. 
         field(5232661; "BET FN Picking Carriage No"; Code[10])
         {
             Caption = 'Picking Carriage Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Picking Carriage Header"."No.";
         }
         field(5232662; "BET FN Picking Container No"; Code[10])
         {
             Caption = 'Picking Container No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Picking Carriage Line"."Container No." WHERE("Document No." = FIELD("BET FN Picking Carriage No"));
         }
         #endregion [pmde]

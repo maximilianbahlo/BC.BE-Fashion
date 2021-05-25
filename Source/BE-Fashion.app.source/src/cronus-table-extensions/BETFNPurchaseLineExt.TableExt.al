@@ -1036,7 +1036,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         field(5079200; "BET FN Vendor Item No."; Text[50])
         {
             Caption = 'BET FN Vendor Item No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             trigger OnValidate()
             var
                 Item_LT: Record Item;

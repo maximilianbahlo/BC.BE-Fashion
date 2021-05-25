@@ -268,14 +268,14 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         field(5407530; "BET FN Picking Type"; Option)
         {
             Caption = 'Picking Type';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             OptionCaption = 'Single Order,Multi Order,One Order Item';
             OptionMembers = "Single Order","Multi Order","One Item Order";
         }
         field(5407531; "BET FN Whse Document Type"; Option)
         {
             Caption = 'Whse. Document Type';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Editable = false;
             OptionCaption = ' ,Receipt,Shipment,Internal Put-away,Internal Pick,Production,Movement Worksheet,,Assembly';
             OptionMembers = " ",Receipt,Shipment,"Internal Put-away","Internal Pick",Production,"Movement Worksheet",,Assembly;
@@ -283,7 +283,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         field(5407532; "BET FN Whse Document No"; Code[20])
         {
             Caption = 'Whse. Document No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = IF ("BET FN Whse Document Type" = CONST(Receipt)) "Posted Whse. Receipt Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
@@ -301,7 +301,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         field(5407533; "BET FN Picking Carriage No"; Code[10])
         {
             Caption = 'Picking Carriage No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Picking Carriage Header"."No.";
         }
         #endregion [pmde]

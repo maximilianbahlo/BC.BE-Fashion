@@ -1109,7 +1109,7 @@ table 5079200 "BET FN Fashion Setup"
         field(5407861; "Scan Check Nos."; Code[10])
         {
             Caption = 'Scan Check Nos.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 06.04.20';
             TableRelation = "No. Series";
         }
@@ -1118,13 +1118,13 @@ table 5079200 "BET FN Fashion Setup"
         field(5581070; "Restacking Nos."; code[10])
         {
             Caption = 'Restacking Nos.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         field(5581071; "Restacking Scan Nos."; code[10])
         {
             Caption = 'Restacking Scan Nos.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         #endregion [restacking]

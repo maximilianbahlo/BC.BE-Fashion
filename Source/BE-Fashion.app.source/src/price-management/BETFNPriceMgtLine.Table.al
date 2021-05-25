@@ -467,7 +467,7 @@ table 5079252 "BET FN Price Mgt Line"
         field(5407705; "Rounded Price Code"; Code[10])
         {
             Caption = 'Rounded Price Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "BET FN Rounded Prices Header".Code;
         }

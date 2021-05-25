@@ -296,20 +296,24 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 field("Picking Type"; Rec."BET FN Picking Type")
                 {
                     ToolTip = 'Specifies the Picking Type.';
+                    ApplicationArea = All;
                 }
                 field("Shipping No. Series"; Rec."Shipping No. Series")
                 {
                     Importance = Additional;
                     ToolTip = 'Specifies the Shipping No. Series.';
+                    ApplicationArea = All;
                 }
                 field("Shipping No."; Rec."Shipping No.")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Shipping No.';
+                    ApplicationArea = All;
                 }
                 field("Zone for Picking"; Rec."BET FN Zone For Picking")
                 {
                     ToolTip = 'Specifies the Zone for Picking.';
+                    ApplicationArea = All;
                 }
             }
             #endregion [pmde]

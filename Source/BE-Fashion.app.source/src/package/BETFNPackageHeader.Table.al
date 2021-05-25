@@ -385,20 +385,20 @@ table 5079415 "BET FN Package Header"
         field(5407570; "Warehouse Activity No."; Code[20])
         {
             Caption = 'Warehouse Activity No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 16.04.20 @PMDE';
             TableRelation = "Warehouse Activity Header";
         }
         field(5407571; "Is Picking Container"; Boolean)
         {
             Caption = 'Is Picking Container';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 25.04.20 @PMDE';
         }
         field(5407572; "Picking Container Picture"; BLOB)
         {
             Caption = 'Picking Container Picture';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 25.04.20 @PMDE';
             SubType = Bitmap;
         }

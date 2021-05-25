@@ -290,6 +290,7 @@ page 5232567 "BET FN Package Archive"
                     PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+                    ApplicationArea = All;
 
                     trigger OnAction()
                     var

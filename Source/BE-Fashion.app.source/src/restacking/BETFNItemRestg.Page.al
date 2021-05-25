@@ -42,6 +42,7 @@ page 5581071 "BET FN Item Restg"
             {
                 Caption = 'Item Colours';
                 SubPageLink = "Document No." = FIELD("No.");
+                ApplicationArea = All;
             }
             group("Base Datas")
             {
@@ -52,29 +53,34 @@ page 5581071 "BET FN Item Restg"
                     Caption = 'Give Away Locations';
                     SubPageLink = "Document No." = FIELD("No.");
                     SubPageView = SORTING("Document No.");
+                    ApplicationArea = All;
                 }
                 part("Receiving Locations"; "BET FN Item Restg To Loc Sub")
                 {
                     Caption = 'Receiving Locations';
                     SubPageLink = "Document No." = FIELD("No.");
                     SubPageView = SORTING("Document No.");
+                    ApplicationArea = All;
                 }
             }
             part(BETFNItemRestgOutbndQtySub; "BET FN Item Restg OutbndQtySub")
             {
                 Caption = 'Give Away Quantities';
                 SubPageLink = "Document No." = FIELD("No.");
+                ApplicationArea = All;
             }
             part(BETFNRestgInboundQtys; "BET FN Item Restg InbndQtySub")
             {
                 Caption = 'Receiving Quantities';
                 SubPageLink = "Document No." = FIELD("No.");
+                ApplicationArea = All;
             }
             part(ScannRequest; "BET FN Item Restg Scan RqstSub")
             {
                 Caption = 'Scan Requests';
                 SubPageLink = "Document No." = FIELD("No.");
                 SubPageView = SORTING("Document No.");
+                ApplicationArea = All;
             }
             group("Calculation Filter")
             {
@@ -186,6 +192,7 @@ page 5581071 "BET FN Item Restg"
                 Promoted = true;
                 PromotedCategory = "Report";
                 ToolTip = 'Outbound Qty.';
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -202,6 +209,7 @@ page 5581071 "BET FN Item Restg"
                 Promoted = true;
                 PromotedCategory = "Report";
                 ToolTip = 'Inbound Qty.';
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -225,6 +233,7 @@ page 5581071 "BET FN Item Restg"
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ToolTip = '1. Get Item Colours.';
+                    ApplicationArea = All;
 
                     trigger OnAction()
                     var
@@ -242,6 +251,7 @@ page 5581071 "BET FN Item Restg"
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ToolTip = '2. Calculate Give Away Locations and Outbound Quantities.';
+                    ApplicationArea = All;
 
                     trigger OnAction()
                     var
@@ -260,6 +270,7 @@ page 5581071 "BET FN Item Restg"
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ToolTip = '3. Get Receiving Locations';
+                    ApplicationArea = All;
 
                     trigger OnAction()
                     var
@@ -277,6 +288,7 @@ page 5581071 "BET FN Item Restg"
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ToolTip = '4. Calculate Inbound Quantities';
+                    ApplicationArea = All;
 
                     trigger OnAction()
                     var
@@ -294,6 +306,7 @@ page 5581071 "BET FN Item Restg"
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ToolTip = '5. Release for Scanning';
+                    ApplicationArea = All;
 
                     trigger OnAction()
                     var
@@ -315,6 +328,7 @@ page 5581071 "BET FN Item Restg"
                 PromotedCategory = "Report";
                 PromotedIsBig = true;
                 ToolTip = 'Print Scan Request for Locations';
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

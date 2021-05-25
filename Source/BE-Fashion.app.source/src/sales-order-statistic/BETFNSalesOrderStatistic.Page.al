@@ -285,6 +285,7 @@ page 5232541 "BET FN Sales Order Statistic"
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
                             Editable = false;
+                            ApplicationArea = All;
                         }
                         field("Amount LCY Shipped"; AmountLCYShipped_G)
                         {
@@ -293,6 +294,7 @@ page 5232541 "BET FN Sales Order Statistic"
                             Tooltip = 'Specifies the shipped Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
+                            ApplicationArea = All;
                         }
                     }
                     group(Invoiced)
@@ -306,6 +308,7 @@ page 5232541 "BET FN Sales Order Statistic"
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
                             Editable = false;
+                            ApplicationArea = All;
                         }
                         field("Amount LCY Invoiced"; AmountLCYInvoiced_G)
                         {
@@ -314,6 +317,7 @@ page 5232541 "BET FN Sales Order Statistic"
                             Tooltip = 'Specifies the invoiced Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
+                            ApplicationArea = All;
                         }
                     }
                     group("Whs. Ship.")
@@ -327,6 +331,7 @@ page 5232541 "BET FN Sales Order Statistic"
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
                             Editable = false;
+                            ApplicationArea = All;
                         }
                         field("Amount LCY In Whse. Shipm."; AmountLCYInWhsShipm_G)
                         {
@@ -335,6 +340,7 @@ page 5232541 "BET FN Sales Order Statistic"
                             Tooltip = 'Specifies the Amount (LCY) in Warehouse Shipments.';
                             BlankZero = true;
                             Editable = false;
+                            ApplicationArea = All;
                         }
                     }
                 }

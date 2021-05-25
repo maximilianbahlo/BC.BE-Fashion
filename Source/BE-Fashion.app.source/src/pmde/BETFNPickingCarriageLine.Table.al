@@ -13,18 +13,18 @@ table 5407683 "BET FN Picking Carriage Line"
         field(1; "Document No."; Code[10])
         {
             Caption = 'Document No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Picking Carriage Header"."No.";
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(10; Barcode; Code[20])
         {
             Caption = 'Barcode';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -34,7 +34,7 @@ table 5407683 "BET FN Picking Carriage Line"
         field(11; "Container No."; Code[20])
         {
             Caption = 'Container No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             NotBlank = true;
 
             trigger OnValidate()
@@ -52,7 +52,7 @@ table 5407683 "BET FN Picking Carriage Line"
         field(20; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -64,7 +64,7 @@ table 5407683 "BET FN Picking Carriage Line"
         field(21; "RGB Value (Red)"; Integer)
         {
             Caption = 'RGB Value (Red)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -75,7 +75,7 @@ table 5407683 "BET FN Picking Carriage Line"
         field(22; "RGB Value (Green)"; Integer)
         {
             Caption = 'RGB Value (Green)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -86,7 +86,7 @@ table 5407683 "BET FN Picking Carriage Line"
         field(23; "RGB Value (Blue)"; Integer)
         {
             Caption = 'RGB Value (Blue)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -97,7 +97,7 @@ table 5407683 "BET FN Picking Carriage Line"
         field(35; Picture; BLOB)
         {
             Caption = 'Picture';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             SubType = Bitmap;
         }
     }

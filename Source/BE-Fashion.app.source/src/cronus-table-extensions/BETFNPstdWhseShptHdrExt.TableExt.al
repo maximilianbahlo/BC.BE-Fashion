@@ -297,7 +297,7 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         field(5407530; "BET FN Picking Type"; Option)
         {
             Caption = 'Picking Type';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             OptionCaption = 'Single Order,Multi Order,One Item Order';
             OptionMembers = "Single Order","Multi Order","One Item Order";
         }

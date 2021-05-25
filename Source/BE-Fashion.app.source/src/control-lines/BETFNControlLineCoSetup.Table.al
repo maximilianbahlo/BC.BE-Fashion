@@ -57,7 +57,7 @@ table 5232608 "BET FN Control Line Co Setup"
         field(16; "Show in MDE Log.Control Center"; Boolean)
         {
             Caption = 'Show in MDE Log.Control Center';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 05.05.20@PMDE';
         }
         #endregion [pmde]

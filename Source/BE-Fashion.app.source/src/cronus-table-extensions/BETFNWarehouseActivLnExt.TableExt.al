@@ -176,13 +176,13 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         field(5232661; "BET FN Picking Carriage No"; Code[10])
         {
             Caption = 'Picking Carriage Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Picking Carriage Header"."No.";
         }
         field(5232662; "Picking Container No."; Code[10])
         {
             Caption = 'Picking Container No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Picking Carriage Line".Barcode WHERE("Document No." = FIELD("BET FN Picking Carriage No"),
                                                                    Barcode = FIELD("Picking Container No."));
         }

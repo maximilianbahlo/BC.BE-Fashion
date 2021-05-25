@@ -235,7 +235,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(5407705; "Rounded Price Code"; Code[10])
         {
             Caption = 'Rounded Price Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Rounded Prices Header".Code;
 
             trigger OnValidate()

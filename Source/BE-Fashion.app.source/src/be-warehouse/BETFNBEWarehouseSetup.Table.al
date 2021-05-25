@@ -8,6 +8,7 @@ table 5232650 "BET FN BE Warehouse Setup"
 
     Caption = 'BE.Warehouse Setup';
     LookupPageID = "BET FN BE Warehouse Setup";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -214,68 +215,68 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(32; "Phys. Invt. W. T. Name"; Code[10])
         {
             Caption = 'Phys. Invt. Whse. Tmpl. Name';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna THK 29.04.20 PMDE';
             TableRelation = "Warehouse Journal Template" WHERE(Type = CONST("Physical Inventory"));
         }
         field(33; "Phys. Invt. W. B. Name"; Code[10])
         {
             Caption = 'Phys. Invt. Whse. Jnl. Batch Name';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna THK 29.04.20 PMDE';
             TableRelation = "Warehouse Journal Batch".Name WHERE("Journal Template Name" = FIELD("Phys. Invt. W. T. Name"));
         }
         field(34; "Item Jnl. Template Name"; Code[10])
         {
             Caption = 'Item Jnl. Template Name';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.20 PMDE';
             TableRelation = "Item Journal Template";
         }
         field(35; "Item Jnl. Batch Name"; Code[10])
         {
             Caption = 'Item Jnl. Batch Name';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.20 PMDE';
             TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Item Jnl. Template Name"));
         }
         field(36; "Whse. Cor. J. Template"; Code[10])
         {
             Caption = 'Whse. Correction J. Template';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.20 PMDE';
             TableRelation = "Warehouse Journal Template";
         }
         field(37; "Whse. Cor. J. Batch Name"; Code[10])
         {
             Caption = 'MDE Whse. J. Batch Name';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.20 PMDE';
             TableRelation = "Warehouse Journal Batch".Name WHERE("Journal Template Name" = FIELD("Whse. Cor. J. Template"));
         }
         field(600; "Mulit Order Max.No.Of.Pos.Whse"; Integer)
         {
             Caption = 'Mulit Order Max. No. Of. Positiones in Whse. Shipments';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 23.04.20 PMDE';
         }
         field(601; "Mulit Order Max.No.Of.Qty.Whse"; Integer)
         {
             Caption = 'Mulit Order Max. No. Of. Quantity in Whse. Shipments';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 23.04.20 PMDE';
         }
         field(602; "MDE Default Shipping Unit"; Code[10])
         {
             Caption = 'MDE Default Shipping Unit';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 29.04.20 PMDE';
             TableRelation = "BET FN Shipping Unit";
         }
         field(603; "Activate One Item Orders"; Boolean)
         {
             Caption = 'Activate One Item Orders';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 29.04.20 PMDE';
 
             trigger OnValidate()
@@ -289,25 +290,25 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(604; "No. of. Order per Pick"; Integer)
         {
             Caption = 'No. of. Order per Pick';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 29.04.20 PMDE';
         }
         field(605; "No.of.Whse. Activity(Single)"; Integer)
         {
             Caption = 'No.of.Whse. Activity(Single)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 06.05.20 PMDE';
         }
         field(606; "No.of.Whse. Activity(Multi)"; Integer)
         {
             Caption = 'No.of.Whse. Activity(Multi)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 06.05.20 PMDE';
         }
         field(607; "No.of.Whse. Activity(One Item)"; Integer)
         {
             Caption = 'No.of.Whse. Activity(One Item)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna SFI 06.05.20 PMDE';
         }
         #endregion [pmde]

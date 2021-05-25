@@ -12,6 +12,7 @@ pageextension 5079263 "BET FN Language List" extends Languages
             field("BET FN WS Description Language"; rec."BET FN WS Description Language")
             {
                 ToolTip = 'Specifies the Webshop Description Language.';
+                ApplicationArea = All;
             }
             #endregion [be-commerce]
         }

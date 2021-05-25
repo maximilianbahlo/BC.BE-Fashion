@@ -654,12 +654,14 @@ page 5079200 "BET FN Fashion Setup"
                 field("Restacking Nos."; Rec."Restacking Nos.")
                 {
                     ToolTip = 'Specifies the Restacking Nos.';
+                    ApplicationArea = All;
                 }
                 #endregion [scancheck]
                 #region [restacking]
                 field("Restacking Scan Nos."; Rec."Restacking Scan Nos.")
                 {
                     ToolTip = 'Specifies the Restacking Scan Nos.';
+                    ApplicationArea = All;
                 }
                 #endregion [restacking]
             }

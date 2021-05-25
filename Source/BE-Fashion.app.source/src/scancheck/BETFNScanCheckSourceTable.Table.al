@@ -9,6 +9,7 @@
 table 5407680 "BET FN Scan Check Source Table"
 {
     Caption = 'Scan Check Source Table';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -18,6 +19,7 @@ table 5407680 "BET FN Scan Check Source Table"
             Caption = 'Source Table No.';
             NotBlank = true;
             TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -56,6 +58,7 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Sum Item';
             Description = 'Summenzeile je Artikel automatisch anlegen';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -66,6 +69,7 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Sum Colour';
             Description = 'Summenzeile je Artikelfarbe automatisch anlegen';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -76,6 +80,7 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Sum Item Variant';
             Description = 'Summenzeile je Artikelvariante automatisch anlegen (sinnvoll bei Seriennummern)';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -88,16 +93,19 @@ table 5407680 "BET FN Scan Check Source Table"
             Description = 'Standardansicht beim Öffnen der Scanpage';
             OptionCaption = 'Tree,Item,Colour,Variant,SKU';
             OptionMembers = Tree,Item,Colour,Variant,SKU;
+            DataClassification = CustomerContent;
         }
         field(14; "Create also for empty document"; Boolean)
         {
             Caption = 'Create also for empty document';
             Description = 'Scanbeleg auch anlegen, wenn keine Zeilen vorhanden (z.B. für Anlage einer Filialumlagerung)';
+            DataClassification = CustomerContent;
         }
         field(20; "Allow complete confirmation"; Boolean)
         {
             Caption = 'Allow complete confirmation';
             Description = 'Funktion Komplettbestätigung anzeigen';
+            DataClassification = CustomerContent;
         }
         field(21; "Allow unknown SKU"; Option)
         {
@@ -105,11 +113,13 @@ table 5407680 "BET FN Scan Check Source Table"
             Description = 'Erfassung von SKU die nicht im Beleg ist';
             OptionCaption = 'Yes,No,Optional (Default Yes),Optional (Default No)';
             OptionMembers = Yes,No,OptionalYes,OptionalNo;
+            DataClassification = CustomerContent;
         }
         field(22; "Allow to change Variant"; Boolean)
         {
             Caption = 'Allow to change Variant';
             Description = 'Variantenänderung im Beleg ermöglichen';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -124,12 +134,14 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Allow manual quantity input';
             Description = 'Feld erfasste Menge editierbar';
+            DataClassification = CustomerContent;
         }
         field(30; "Info Field No. 1"; Integer)
         {
             Caption = 'Infofeldnr. 1';
             Description = 'Infofeld';
             TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -141,11 +153,13 @@ table 5407680 "BET FN Scan Check Source Table"
             Caption = 'Infofeldname 1';
             Description = 'Caption Infofeld';
             Editable = false;
+            DataClassification = CustomerContent;
         }
         field(32; "Info Field No. 2"; Integer)
         {
             Caption = 'Infofeldnr. 2';
             TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -156,11 +170,13 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Infofeldname 2';
             Editable = false;
+            DataClassification = CustomerContent;
         }
         field(34; "Info Field No. 3"; Integer)
         {
             Caption = 'Infofeldnr. 3';
             TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -171,11 +187,13 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Infofeldname 3';
             Editable = false;
+            DataClassification = CustomerContent;
         }
         field(36; "Info Field No. 4"; Integer)
         {
             Caption = 'Infofeldnr. 4';
             TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -186,18 +204,21 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Infofeldname 4';
             Editable = false;
+            DataClassification = CustomerContent;
         }
         field(40; "Correction Journal Template"; Code[10])
         {
             Caption = 'Correction Journal Template';
             Description = 'Vorgabe Korrekturbuchblatt (u.a. Abschlussfunktion Umlagerungseingang)';
             TableRelation = "Item Journal Template";
+            DataClassification = CustomerContent;
         }
         field(41; "Correction Journal Batch"; Code[10])
         {
             Caption = 'Correction Journal Batch';
             Description = 'Vorgabe Korrekturbuchblatt (u.a. Abschlussfunktion Umlagerungseingang)';
             TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Correction Journal Template"));
+            DataClassification = CustomerContent;
         }
     }
 

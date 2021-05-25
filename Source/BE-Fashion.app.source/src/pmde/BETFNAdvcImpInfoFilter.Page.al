@@ -21,15 +21,18 @@ page 5079411 "BET FN Advc Imp Info Filter"
                 {
                     Caption = 'Location Filter';
                     TableRelation = Location;
+                    ApplicationArea = All;
                 }
                 field(BuyFromVendorNoFilter_G; BuyFromVendorNoFilter_G)
                 {
                     Caption = 'Buy-from Vendor No. Filter';
                     TableRelation = Vendor;
+                    ApplicationArea = All;
                 }
                 field(ExpectedReceiptDateFilter_G; ExpectedReceiptDateFilter_G)
                 {
                     Caption = 'Expected Receipt Date Filter';
+                    ApplicationArea = All;
 
                     trigger OnValidate()
                     begin
@@ -42,9 +45,11 @@ page 5079411 "BET FN Advc Imp Info Filter"
         {
             systempart(Control5079204; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079205; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

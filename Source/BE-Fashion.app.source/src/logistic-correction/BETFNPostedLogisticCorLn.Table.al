@@ -182,7 +182,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(26; "Zone Code"; Code[10])
         {
             Caption = 'Zone Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.2020';
             TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
 
@@ -196,7 +196,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(27; "Bin Code"; Code[20])
         {
             Caption = 'Bin Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.2020';
             TableRelation = IF ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
                                                                           "Zone Code" = FIELD("Zone Code"))

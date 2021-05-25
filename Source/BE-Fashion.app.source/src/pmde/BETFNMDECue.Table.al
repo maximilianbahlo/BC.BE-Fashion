@@ -10,7 +10,7 @@ table 5407685 "BET FN MDE Cue"
         field(1; "Primary Key"; Integer)
         {
             Caption = 'Primary Key';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(2; "Location Filter"; Code[10])
         {

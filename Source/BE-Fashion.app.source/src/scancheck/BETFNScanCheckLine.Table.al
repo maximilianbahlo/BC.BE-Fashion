@@ -9,57 +9,69 @@
 table 5407679 "BET FN Scan Check Line"
 {
     Caption = 'Scan Check Line';
+    DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            DataClassification = CustomerContent;
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            DataClassification = CustomerContent;
         }
         field(10; "Source Type"; Integer)
         {
             Caption = 'Source Type';
+            DataClassification = CustomerContent;
         }
         field(11; "Source Subtype"; Option)
         {
             Caption = 'Source Subtype';
             OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
             OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
+            DataClassification = CustomerContent;
         }
         field(12; "Source ID"; Code[20])
         {
             Caption = 'Source ID';
+            DataClassification = CustomerContent;
         }
         field(13; "Source Batch Name"; Code[10])
         {
             Caption = 'Source Batch Name';
+            DataClassification = CustomerContent;
         }
         field(14; "Source Prod. Order Line"; Integer)
         {
             Caption = 'Source Prod. Order Line';
+            DataClassification = CustomerContent;
         }
         field(15; "Source Ref. No."; Integer)
         {
             Caption = 'Source Ref. No.';
+            DataClassification = CustomerContent;
         }
         field(20; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            DataClassification = CustomerContent;
         }
         field(21; "New Location Code"; Code[10])
         {
             Caption = 'New Location Code';
             TableRelation = Location;
+            DataClassification = CustomerContent;
         }
         field(22; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -70,6 +82,7 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -96,20 +109,24 @@ table 5407679 "BET FN Scan Check Line"
         field(24; "Serial No."; Code[20])
         {
             Caption = 'Serial No.';
+            DataClassification = CustomerContent;
         }
         field(25; "Lot No."; Code[20])
         {
             Caption = 'Lot No.';
+            DataClassification = CustomerContent;
         }
         field(26; "Item Ledger Entry No."; Integer)
         {
             Caption = 'Item Ledger Entry No.';
             TableRelation = "Item Ledger Entry";
+            DataClassification = CustomerContent;
         }
         field(30; "Qty. Expected"; Decimal)
         {
             Caption = 'Qty. Expected';
             DecimalPlaces = 0 : 5;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -123,6 +140,7 @@ table 5407679 "BET FN Scan Check Line"
             Caption = 'Qty. Recorded';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -145,24 +163,29 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Qty. Difference';
             DecimalPlaces = 0 : 5;
+            DataClassification = CustomerContent;
         }
         field(33; "Has Difference"; Boolean)
         {
             Caption = 'Has Difference';
+            DataClassification = CustomerContent;
         }
         field(34; "Manually created"; Boolean)
         {
             Caption = 'Manually created';
+            DataClassification = CustomerContent;
         }
         field(40; Comment; Text[50])
         {
             Caption = 'Comment';
+            DataClassification = CustomerContent;
         }
         field(50; "Line Type"; Option)
         {
             Caption = 'Line Type';
             OptionCaption = ' ,Item,Colour,Variant,SKU';
             OptionMembers = " ",Item,Colour,Variant,SKU;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -183,22 +206,27 @@ table 5407679 "BET FN Scan Check Line"
         field(51; Indentation; Integer)
         {
             Caption = 'Indentation';
+            DataClassification = CustomerContent;
         }
         field(52; "Item Line No."; Integer)
         {
             Caption = 'Item Line No.';
+            DataClassification = CustomerContent;
         }
         field(53; "Item Colour Line No."; Integer)
         {
             Caption = 'Colour Line No.';
+            DataClassification = CustomerContent;
         }
         field(54; "Item Variant Line No."; Integer)
         {
             Caption = 'Variant Line No.';
+            DataClassification = CustomerContent;
         }
         field(60; "Line processed"; Boolean)
         {
             Caption = 'Line processed';
+            DataClassification = CustomerContent;
         }
         field(100; "Item Description"; Text[100])
         {
@@ -218,34 +246,40 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Picture';
             Description = 'beterna DAN 28.02.18';
+            DataClassification = CustomerContent;
         }
         field(103; "Variant Text"; Text[50])
         {
             Caption = 'Variant Text';
             Description = 'beterna DAN 28.02.18';
+            DataClassification = CustomerContent;
         }
         field(5079205; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             Description = 'FN';
             TableRelation = "BET FN Size Runs Total";
+            DataClassification = CustomerContent;
         }
         field(5079207; Size; Code[10])
         {
             Caption = 'Size';
             Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            DataClassification = CustomerContent;
         }
         field(5079208; "Sequence Size"; Integer)
         {
             Caption = 'Sequence Size';
             Description = 'FN';
+            DataClassification = CustomerContent;
         }
         field(5079215; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'FN';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -280,6 +314,7 @@ table 5407679 "BET FN Scan Check Line"
             Description = 'FN';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            DataClassification = CustomerContent;
         }
     }
 

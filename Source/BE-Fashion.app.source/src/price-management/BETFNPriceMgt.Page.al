@@ -95,10 +95,12 @@ page 5079252 "BET FN Price Mgt"
                 field("Use Rounded Prices"; Rec."Use Rounded Prices")
                 {
                     ToolTip = 'Specifies if rounded prices should be used.';
+                    ApplicationArea = All;
                 }
                 field("Rounded Price Code"; Rec."Rounded Price Code")
                 {
                     ToolTip = 'Specifies the Rounded Price Code.';
+                    ApplicationArea = All;
 
                     trigger OnValidate()
                     begin
