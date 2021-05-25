@@ -3498,7 +3498,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
     procedure GetNewShipToAddressCode(CustomerNo_P: Code[20]) ReturnCode_R: Code[10]
     var
         ShiptoAddress_LT: Record "Ship-to Address";
-        FormatTxt: Label '001';
     begin
         // neuen Code für eine Lieferadresse erzeugen
         ShiptoAddress_LT.Reset();
@@ -3510,7 +3509,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             ReturnCode_R := IncStr(ShiptoAddress_LT.Code);
 
         if ReturnCode_R = '' then
-            ReturnCode_R := FormatTxt;
+            ReturnCode_R := '0001';
     end;
 
     procedure GetCurrencyPrecision(CurrencyCode_P: Code[10]) ReturnValue_R: Decimal

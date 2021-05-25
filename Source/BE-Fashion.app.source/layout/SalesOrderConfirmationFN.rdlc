@@ -12806,102 +12806,7 @@
                             </Tablix>
                             <Rectangle Name="HeaderFirstPage">
                               <ReportItems>
-                                <Rectangle Name="Rectangle1">
-                                  <ReportItems>
-                                    <Image Name="CompanyInfo_Picture1">
-                                      <Source>Database</Source>
-                                      <Value>=Fields!CompanyInfo_Picture.Value</Value>
-                                      <MIMEType>image/bmp</MIMEType>
-                                      <Sizing>FitProportional</Sizing>
-                                      <Height>2.78cm</Height>
-                                      <Width>6.16cm</Width>
-                                      <Visibility>
-                                        <Hidden>=iif(isnothing(Fields!CompanyInfo_Picture.Value),true,false)</Hidden>
-                                      </Visibility>
-                                      <DataElementOutput>NoOutput</DataElementOutput>
-                                      <Style>
-                                        <Border>
-                                          <Style>None</Style>
-                                        </Border>
-                                      </Style>
-                                    </Image>
-                                    <Image Name="CompanyInfo1_Picture1">
-                                      <Source>Database</Source>
-                                      <Value>=Fields!CompanyInfo1Picture.Value</Value>
-                                      <MIMEType>image/bmp</MIMEType>
-                                      <Sizing>FitProportional</Sizing>
-                                      <Left>5.915cm</Left>
-                                      <Height>2.78cm</Height>
-                                      <Width>6.16cm</Width>
-                                      <ZIndex>1</ZIndex>
-                                      <Visibility>
-                                        <Hidden>=iif(isnothing(Fields!CompanyInfo1Picture.Value),true,false)</Hidden>
-                                      </Visibility>
-                                      <DataElementOutput>NoOutput</DataElementOutput>
-                                      <Style>
-                                        <Border>
-                                          <Style>None</Style>
-                                        </Border>
-                                      </Style>
-                                    </Image>
-                                    <Image Name="CompanyInfo2_Picture1">
-                                      <Source>Database</Source>
-                                      <Value>=Fields!CompanyInfo2Picture.Value</Value>
-                                      <MIMEType>image/bmp</MIMEType>
-                                      <Sizing>FitProportional</Sizing>
-                                      <Left>11.83cm</Left>
-                                      <Height>2.78cm</Height>
-                                      <Width>6.16cm</Width>
-                                      <ZIndex>2</ZIndex>
-                                      <Visibility>
-                                        <Hidden>=iif(isnothing(Fields!CompanyInfo2Picture.Value),true,false)</Hidden>
-                                      </Visibility>
-                                      <DataElementOutput>NoOutput</DataElementOutput>
-                                      <Style>
-                                        <Border>
-                                          <Style>None</Style>
-                                        </Border>
-                                      </Style>
-                                    </Image>
-                                    <Textbox Name="Abstandhalter">
-                                      <CanGrow>true</CanGrow>
-                                      <KeepTogether>true</KeepTogether>
-                                      <Paragraphs>
-                                        <Paragraph>
-                                          <TextRuns>
-                                            <TextRun>
-                                              <Value EvaluationMode="Auto" />
-                                              <Style />
-                                            </TextRun>
-                                          </TextRuns>
-                                          <Style />
-                                        </Paragraph>
-                                      </Paragraphs>
-                                      <Left>0.3175cm</Left>
-                                      <Height>2.78cm</Height>
-                                      <Width>0.5cm</Width>
-                                      <ZIndex>3</ZIndex>
-                                      <Style>
-                                        <Border>
-                                          <Style>None</Style>
-                                        </Border>
-                                        <PaddingLeft>2pt</PaddingLeft>
-                                        <PaddingRight>2pt</PaddingRight>
-                                        <PaddingTop>2pt</PaddingTop>
-                                        <PaddingBottom>2pt</PaddingBottom>
-                                      </Style>
-                                    </Textbox>
-                                  </ReportItems>
-                                  <KeepTogether>true</KeepTogether>
-                                  <Height>2.78cm</Height>
-                                  <Width>17.99cm</Width>
-                                  <Style>
-                                    <Border>
-                                      <Style>None</Style>
-                                    </Border>
-                                  </Style>
-                                </Rectangle>
-                                <Rectangle Name="Fensterumschlag_Fenster">
+                               <Rectangle Name="Fensterumschlag_Fenster">
                                   <ReportItems>
                                     <Textbox Name="CustAddr_6_1">
                                       <KeepTogether>true</KeepTogether>
@@ -14461,6 +14366,82 @@
                                   <ZIndex>23</ZIndex>
                                   <Style>
                                     <VerticalAlign>Middle</VerticalAlign>
+                                  </Style>
+                                </Textbox>
+                                <Image Name="CompanyInfo3Picture1">
+                                  <Source>Database</Source>
+                                  <Value>=System.Convert.ToBase64String(Fields!CompanyInfo3Picture.Value)</Value>
+                                  <MIMEType>image/bmp</MIMEType>
+                                  <Sizing>FitProportional</Sizing>
+                                  <Height>2.65cm</Height>
+                                  <Width>6.16cm</Width>
+                                  <ZIndex>23</ZIndex>
+                                  <Visibility>
+                                    <Hidden>=Microsoft.VisualBasic.Interaction.iif(Microsoft.VisualBasic.Information.IsNothing(Fields!CompanyInfo3Picture.Value) = True, True, False)</Hidden>
+                                  </Visibility>
+                                  <DataElementOutput>NoOutput</DataElementOutput>
+                                  <Style>
+                                    <Border>
+                                      <Style>None</Style>
+                                    </Border>
+                                  </Style>
+                                </Image>
+                                <Image Name="CompanyInfo1Picture1">
+                                  <Source>Database</Source>
+                                  <Value>=Convert.ToBase64String(Fields!CompanyInfo1Picture.Value)</Value>
+                                  <MIMEType>image/bmp</MIMEType>
+                                  <Sizing>FitProportional</Sizing>
+                                  <Left>5.915cm</Left>
+                                  <Height>2.65cm</Height>
+                                  <Width>6.16cm</Width>
+                                  <ZIndex>24</ZIndex>
+                                  <Visibility>
+                                    <Hidden>=iif(IsNothing(Fields!CompanyInfo1Picture.Value)= TRUE,TRUE,FALSE)</Hidden>
+                                  </Visibility>
+                                  <DataElementOutput>NoOutput</DataElementOutput>
+                                  <Style />
+                                </Image>
+                                <Image Name="CompanyInfo2Picture1">
+                                  <Source>Database</Source>
+                                  <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
+                                  <MIMEType>image/bmp</MIMEType>
+                                  <Sizing>FitProportional</Sizing>
+                                  <Left>11.83cm</Left>
+                                  <Height>2.65cm</Height>
+                                  <Width>6.16cm</Width>
+                                  <ZIndex>25</ZIndex>
+                                  <Visibility>
+                                    <Hidden>=iif(IsNothing(Fields!CompanyInfo2Picture.Value) = TRUE,TRUE,FALSE)</Hidden>
+                                  </Visibility>
+                                  <DataElementOutput>NoOutput</DataElementOutput>
+                                  <Style />
+                                </Image>
+                                <Textbox Name="Abstandhalter">
+                                  <CanGrow>true</CanGrow>
+                                  <KeepTogether>true</KeepTogether>
+                                  <Paragraphs>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value EvaluationMode="Auto" />
+                                          <Style />
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style />
+                                    </Paragraph>
+                                  </Paragraphs>
+                                  <Left>1.76cm</Left>
+                                  <Height>2.65cm</Height>
+                                  <Width>0.5cm</Width>
+                                  <ZIndex>26</ZIndex>
+                                  <Style>
+                                    <Border>
+                                      <Style>None</Style>
+                                    </Border>
+                                    <PaddingLeft>2pt</PaddingLeft>
+                                    <PaddingRight>2pt</PaddingRight>
+                                    <PaddingTop>2pt</PaddingTop>
+                                    <PaddingBottom>2pt</PaddingBottom>
                                   </Style>
                                 </Textbox>
                               </ReportItems>
@@ -31787,6 +31768,12 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
       </Page>
     </ReportSection>
   </ReportSections>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -31916,8 +31903,8 @@ End Function</Code>
         <Field Name="CompanyInfo2Picture">
           <DataField>CompanyInfo2Picture</DataField>
         </Field>
-        <Field Name="CompanyInfo_Picture">
-          <DataField>CompanyInfo_Picture</DataField>
+        <Field Name="CompanyInfo3Picture">
+          <DataField>CompanyInfo3Picture</DataField>
         </Field>
         <Field Name="CompanyInfo1Picture">
           <DataField>CompanyInfo1Picture</DataField>

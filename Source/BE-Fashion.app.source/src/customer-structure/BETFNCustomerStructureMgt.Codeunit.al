@@ -472,7 +472,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
             ShipToAddress_LT.LockTable();
             ShipToAddress_LT.SetRange("Customer No.", ShiptoAddress_PT."Customer No.");
             if not ShipToAddress_LT.Find('+') then
-                ShiptoAddress_PT.Code := '001'
+                ShiptoAddress_PT.Code := '0001'
             else
                 ShiptoAddress_PT.Code := IncStr(ShipToAddress_LT.Code);
         end;
