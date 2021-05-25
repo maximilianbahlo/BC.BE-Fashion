@@ -69,7 +69,6 @@ page 5407807 "BET FN Restacking Statistics"
         QtyInRestacking_G: Decimal;
         NoOfTransfersInRestacking_G: Integer;
 
-    [Scope('OnPrem')]
     procedure UpdateRestackingStatistics()
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";

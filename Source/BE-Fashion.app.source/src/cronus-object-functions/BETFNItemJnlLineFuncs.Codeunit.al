@@ -19,7 +19,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInItemJrnlLineFromSalesLine(var ItemJournalLine_PT: Record "Item Journal Line"; SalesLine_PT: Record "Sales Line")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -90,7 +89,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Is Innercompany Posting" := SalesLine_PT."BET FN Is Innercompany Posting"; //Fashion BEDAV TJ 08.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInItemJrnlLineFromPurchLine(var ItemJournalLine_PT: Record "Item Journal Line"; PurchLine_PT: Record "Purchase Line")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -162,7 +160,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Is Innercompany Posting" := PurchLine_PT."BET FN Is Innercompany Posting"; //Fashion BEDAV TJ 08.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFromOrigValueEntryToItemJnlLine_FN(var ItemJnlLine_PT: Record "Item Journal Line"; ValueEntry_PT: Record "Value Entry")
     begin
         // beterna CLI 03.04.2019
@@ -204,7 +201,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInItemJnlLineFromSalesHeader(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header")
     begin
         // beterna SKe 24.04.2019
@@ -225,7 +221,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         //...Fashion BEDAV TJ 13.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInItemJnlLineFromPurchHeader(var ItemJournalLine_PT: Record "Item Journal Line"; PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna KWE 05.08.2019
@@ -239,7 +234,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure InitFields_FN(ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna KWE 05.08.2019
@@ -271,7 +265,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariant_FN(var JournalLine_PT: Record "Item Journal Line")
     var
         Variant_LT: Record "Item Variant";
@@ -321,7 +314,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                 end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetEANValues_FN(EANNo_P: Code[20]; var JournalLine_PT: Record "Item Journal Line")
     var
         EAN_LT: Record "BET FN EAN";
@@ -338,7 +330,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN_FN(var ItemJournalLine_PT: Record "Item Journal Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -353,7 +344,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ShowNewDimensions_FN(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         DimensionManagement_LC: Codeunit DimensionManagement;
@@ -367,7 +357,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."New Shortcut Dimension 1 Code", ItemJournalLine_PT."New Shortcut Dimension 2 Code");
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPrices_FN(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -385,7 +374,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewDim_FN(var ItemJournalLine_PT: Record "Item Journal Line"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20])
     var
         DimensionManagement_LC: Codeunit DimensionManagement;
@@ -417,14 +405,12 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateVariantCode(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna CLI 30.10.19
         ItemJnlLine_PT.Validate("Variant Code");
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInItemJnlLineFromItem(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item);
     var
         SalesReceivablesSetup_LT: Record "Sales & Receivables Setup";
@@ -466,7 +452,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine."BET FN FDim10" := Item."BET FN FDim10";
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInItemJnlLineFromItemVariant(var ItemJournalLine_PT: Record "Item Journal Line"; var xItemJournalLine_PT: Record "Item Journal Line");
     var
         ItemVariant_LT: Record "Item Variant";
@@ -493,7 +478,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateFNDimForItemNo(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -518,7 +502,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillGenBusPostingGroup(var ItemJnlLine_PT: Record "Item Journal Line");
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -531,7 +514,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPricesForPostingDate(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -539,7 +521,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPricesForLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -547,7 +528,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPricesForNewLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -555,7 +535,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure ClearDiscountAmountGross(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -565,7 +544,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJnlLine_PT."BET FN Discount Amount Gs LCY" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDimensionsForLocation(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 28.01.2020
@@ -583,7 +561,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDimensionsForSalespersPurchCode(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 28.01.2020
@@ -595,7 +572,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
               Database::Location, ItemJournalLine_PT."New Location Code");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDimensionsForNewLocation(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 28.01.2020
@@ -614,7 +590,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfVariantBlockedForPurchase(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -631,7 +606,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetZoneCodeForBin(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         Bin_LT: Record Bin;
@@ -643,7 +617,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."BET FN Zone Code" := '';
     end;
 
-    [Scope('OnPrem')]
     procedure GetNewZoneCodeForNewBin(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         Bin_LT: Record Bin;
@@ -655,7 +628,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."BET FN New Zone Code" := '';
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDimensionsForNo(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 28.01.2020
@@ -678,7 +650,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetUnitAmount_FN(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     var
         GLSetup: Record "General Ledger Setup";

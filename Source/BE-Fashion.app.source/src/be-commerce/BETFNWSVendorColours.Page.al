@@ -104,7 +104,6 @@ page 5407576 "BET FN WS Vendor Colours"
     var
         WebshopDescription_G: Text[50];
 
-    [Scope('OnPrem')]
     procedure GetDescription()
     var
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
@@ -113,7 +112,6 @@ page 5407576 "BET FN WS Vendor Colours"
         WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(Database::"BET FN Vendor Colour", Rec."Vendor No.", Rec."Vendor Colour Code", '', '', Rec.FieldNo("Vendor Colour Description"));
     end;
 
-    [Scope('OnPrem')]
     procedure LookUpDescription()
     var
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";

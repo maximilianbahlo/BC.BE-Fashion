@@ -178,7 +178,6 @@ table 5079248 "BET FN Gratification Line"
     end;
 
 
-    [Scope('OnPrem')]
     procedure SelectDetailLinesForModification(GratificationLine_PT: Record "BET FN Gratification Line"; Gratification_P: Decimal)
     var
         GratificationDetailLines_LT: Record "BET FN Gratification Dtl Lns";

@@ -38,41 +38,35 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         TempSalTracking_GTT: Record "BET FN Shipping Agt Trkg Buf" temporary;
         RunMode_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetMode_getAuth()
     begin
         RunMode_G := 99;
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_storeOrders(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 10;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_getParcelLifeCycle(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 20;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_getZipCodeRules(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 30;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_getParcelShopFinder(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 40;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_getTrackingData(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 50;
@@ -1148,7 +1142,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
             until SalLine_PTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetResponseLabelBuffer(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         SalHeader_PTT.Reset();
@@ -1173,7 +1166,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
             until TempSalLine_GTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetResponseTrackingBuffer(var SalTracking_PTT: Record "BET FN Shipping Agt Trkg Buf" temporary)
     begin
         SalTracking_PTT.Reset();

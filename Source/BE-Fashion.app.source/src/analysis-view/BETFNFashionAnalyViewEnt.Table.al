@@ -79,7 +79,6 @@ table 5079340 "BET FN Fashion Analy View Ent"
     var
         AnalysisView_GT: Record "BET FN Fashion Analysis View";
 
-    [Scope('OnPrem')]
     procedure GetCaptionClass(AnalysisViewDimType_P: Integer): Text[250]
     var
         Dimension1ValueCodeTxt: Label '1,5,,Dimension 1 Value Code';

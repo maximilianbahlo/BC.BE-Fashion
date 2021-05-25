@@ -260,7 +260,6 @@ table 5079396 "BET FN Replenishment Header"
     var
         ReplenishmentHeader_GT: Record "BET FN Replenishment Header";
 
-    [Scope('OnPrem')]
     procedure AssistEdit(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -281,7 +280,6 @@ table 5079396 "BET FN Replenishment Header"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfLinesExists(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; ThrowErrorIfLinesExists_P: Boolean): Boolean
     var
         ReplenishmentLine_LT: Record "BET FN Replenishment Line";

@@ -901,7 +901,6 @@ page 5079457 "BET FN Availability Editing"
         "Field 20Visible": Boolean;
         SizeFieldFormat_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetCWText()
     var
         CWTxt: Label 'CW %1.', Comment = '%1';
@@ -912,7 +911,6 @@ page 5079457 "BET FN Availability Editing"
             CWText_G := StrSubstNo(CWTxt, Date2DWY(Rec.Date, 2));
     end;
 
-    [Scope('OnPrem')]
     procedure SetFormParameters(SalesLine_PT: Record "Sales Line"; CurrentMatrixBuffer_PT: Record "BET FN Matrix Buffer"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     begin
         SalesLine_GT := SalesLine_PT;
@@ -946,7 +944,6 @@ page 5079457 "BET FN Availability Editing"
         TempAvailabilityMatrixLine_GTT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure IsBold(AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"): Boolean
     begin
         exit((AvailabilityMatrixLine_PT."Line Type" in [AvailabilityMatrixLine_PT."Line Type"::Order,
@@ -955,32 +952,27 @@ page 5079457 "BET FN Availability Editing"
           (AvailabilityMatrixLine_PT."Start Date" = 0D)));
     end;
 
-    [Scope('OnPrem')]
     procedure IsEditable(AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"): Boolean
     begin
         exit(AvailabilityMatrixLine_PT."Line Type" in [AvailabilityMatrixLine_PT."Line Type"::"To ship",
           AvailabilityMatrixLine_PT."Line Type"::Order]);
     end;
 
-    [Scope('OnPrem')]
     procedure IsGreen(AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"): Boolean
     begin
         exit(AvailabilityMatrixLine_PT."Line Type" = AvailabilityMatrixLine_PT."Line Type"::Order);
     end;
 
-    [Scope('OnPrem')]
     procedure IsBlue(AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"): Boolean
     begin
         exit(AvailabilityMatrixLine_PT."Line Type" = AvailabilityMatrixLine_PT."Line Type"::"To ship");
     end;
 
-    [Scope('OnPrem')]
     procedure IsRed(AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"): Boolean
     begin
         exit(AvailabilityMatrixLine_PT."Line Type" = AvailabilityMatrixLine_PT."Line Type"::Remaining);
     end;
 
-    [Scope('OnPrem')]
     procedure DistributeOrderQuantity(CurrentAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailMatrixLineShow_PT: Record "BET FN Availability Matrix Ln"; FieldNo_P: Integer; OrderQuantityCode_P: Code[10])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1095,7 +1087,6 @@ page 5079457 "BET FN Availability Editing"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAvailability(CurrentAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; CalledByFieldNo_P: Integer): Code[10]
     var
         RecRef_LTR: RecordRef;
@@ -1189,7 +1180,6 @@ page 5079457 "BET FN Availability Editing"
             exit(Format(CurrInputDec_L));
     end;
 
-    [Scope('OnPrem')]
     procedure DisplaySizes()
     var
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
@@ -1233,7 +1223,6 @@ page 5079457 "BET FN Availability Editing"
         "Field 20Visible" := IntegerBuffer_L > 19;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateTotals(CurrentAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln")
     var
         RecRef_LTR: RecordRef;
@@ -1265,13 +1254,11 @@ page 5079457 "BET FN Availability Editing"
         AvailabilityMatrixLine_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure GetHasChanged(): Boolean
     begin
         exit(HasChanged_G);
     end;
 
-    [Scope('OnPrem')]
     procedure SetOrderQuantities(SalesLine_PT: Record "Sales Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailabilityMatrixLine2_PT: Record "BET FN Availability Matrix Ln")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1413,7 +1400,6 @@ page 5079457 "BET FN Availability Editing"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DisbandIntoMatrixBuffer(SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -1554,7 +1540,6 @@ page 5079457 "BET FN Availability Editing"
         HasChanged_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure GetUpdatedMatrixBuffer(var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     begin
         MatrixBuffer_PT.Reset();
@@ -1570,7 +1555,6 @@ page 5079457 "BET FN Availability Editing"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateRemQuantity(OldAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; CurrentAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; FieldNo_P: Integer)
     var
         RecRefOld_LTR: RecordRef;
@@ -1648,7 +1632,6 @@ page 5079457 "BET FN Availability Editing"
         RecRefRemaining_LTR.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteQuantitiesToShip(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailMatrixLineShow_PT: Record "BET FN Availability Matrix Ln")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1720,7 +1703,6 @@ page 5079457 "BET FN Availability Editing"
         UpdateTotals(AvailMatrixLineShow_PT, AvailMatrixLineShow_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetCompleteShipmentDate(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailMatrixLineShow_PT: Record "BET FN Availability Matrix Ln")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1830,7 +1812,6 @@ page 5079457 "BET FN Availability Editing"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FilterAdditionalDateLines()
     begin
         if ShowAdditionalDateLines_G then
@@ -1839,19 +1820,16 @@ page 5079457 "BET FN Availability Editing"
             Rec.SetRange("Additional Date Line", false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetSuspendAvailCheck(SetSuspendAvailCheck_P: Boolean)
     begin
         SuspendAvailCheck_G := SetSuspendAvailCheck_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CallDisband()
     begin
         DisbandIntoMatrixBuffer(SalesLine_GT, TempAvailMatrixLineShow_GTT, TempMatrixBuffer_GTT);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateAvailability()
     var
         TempAvailMatrixLineParam_LTT: Record "BET FN Availability Matrix Ln" temporary;

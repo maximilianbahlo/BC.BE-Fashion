@@ -12,7 +12,6 @@ codeunit 5407859 "BET FN External Link Mgt"
         Message(OpenPageReturnCode(Database::Item));
     end;
 
-    [Scope('OnPrem')]
     procedure GetPath(TableID_P: Integer; Code_P: Code[20]): Text
     var
         ExternalLink_LT: Record "BET FN External Link";
@@ -26,7 +25,6 @@ codeunit 5407859 "BET FN External Link Mgt"
         exit(FullPath_L);
     end;
 
-    [Scope('OnPrem')]
     procedure OpenPageReturnCode(SourceTableID_P: Integer): Code[20]
     var
         ExternalLink_LT: Record "BET FN External Link";

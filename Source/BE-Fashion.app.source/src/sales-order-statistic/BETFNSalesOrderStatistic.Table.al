@@ -400,7 +400,6 @@ table 5079411 "BET FN Sales Order Statistic"
     {
     }
 
-    [Scope('OnPrem')]
     procedure OpenFilterPageAsRunModal(CustomerNoAsFilter_P: Code[20])
     var
         SalesOrderStatistic_LT: Record "BET FN Sales Order Statistic";
@@ -421,7 +420,6 @@ table 5079411 "BET FN Sales Order Statistic"
         SalesOrderStatisticFilter_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure OpenSalesOrderStatistik(DocumentNoFilter_P: Text; SelltoCustomerNoFilter_P: Text; LocationCodeFilter_P: Text; OrderTypeFilter_P: Text; StatusFilter_P: Text; OrderSeasonFilter_P: Text; ShipmentDateFilter_P: Text; ItemNoFilter_P: Text; ItemNo2Filter_P: Text; BrandFilter_P: Text; ColourFilter_P: Text; SizeRunFilter_P: Text; AgentFilter_P: Text; LatestWhsShipmentDateFilter_P: Text; CancelReasonFilter_P: Text)
     var
         SalesOrderStatistic_LT: Record "BET FN Sales Order Statistic";
@@ -455,7 +453,6 @@ table 5079411 "BET FN Sales Order Statistic"
         SalesOrderStatistic_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLinesWithQuery(var SalesOrderStatisticFilter_PT: Record "BET FN Sales Order Statistic"; var SalesOrderStatisticTemp_PT: Record "BET FN Sales Order Statistic")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -547,7 +544,6 @@ table 5079411 "BET FN Sales Order Statistic"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQtyInWhseShipment(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";

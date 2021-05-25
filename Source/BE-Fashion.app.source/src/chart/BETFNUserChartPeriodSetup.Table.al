@@ -48,7 +48,6 @@ table 5407512 "BET FN User Chart Period Setup"
     {
     }
 
-    [Scope('OnPrem')]
     procedure SetPeriod(Which_P: Option " ",Next,Previous)
     var
         BusinessChartBuffer_LT: Record "Business Chart Buffer";
@@ -67,7 +66,6 @@ table 5407512 "BET FN User Chart Period Setup"
         Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetPeriodLength(PeriodLength_P: Option)
     begin
         Get(UserId());

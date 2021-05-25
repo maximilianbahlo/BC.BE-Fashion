@@ -263,7 +263,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
     {
     }
 
-    [Scope('OnPrem')]
     procedure ShowDimensions()
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -271,7 +270,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         DimMgt_LC.ShowDimensionSet("Dimension Set ID", StrSubstNo('%1 %2 %3', TableCaption(), "Document No.", "Line No."));
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCosts()
     var
         ItemJnlLine: Record "Item Journal Line";

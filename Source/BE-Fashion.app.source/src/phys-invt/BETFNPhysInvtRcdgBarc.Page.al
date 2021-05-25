@@ -316,7 +316,6 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         [InDataSet]
         RecordingNoVisible: Boolean;
 
-    [Scope('OnPrem')]
     procedure CallProcessing()
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -410,7 +409,6 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         Input_G := '';
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemJournalLine(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         ItemJournalLine_PT.Reset();
@@ -428,7 +426,6 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         ItemJournalLine_PT."Location Code" := LocationCode_G;
     end;
 
-    [Scope('OnPrem')]
     procedure GetPhysInvRecordingLine(var PhysInvRecordingLine_PT: Record "Phys. Invt. Record Line")
     begin
         PhysInvRecordingLine_PT.Init();
@@ -440,7 +437,6 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         PhysInvRecordingLine_PT."Person Recorded" := UpperCase(UserId());
     end;
 
-    [Scope('OnPrem')]
     procedure GetStocktAreaProtEntry(var StocktShelfProtEntry_PT: Record "BET FN Stock Shlf Prot Ent")
     begin
         StocktShelfProtEntry_PT.Init();
@@ -451,7 +447,6 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         StocktShelfProtEntry_PT."User ID" := UpperCase(UserId());
     end;
 
-    [Scope('OnPrem')]
     procedure SetFormParameters(JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; IsJournal_P: Boolean; OrderNo_P: Code[20]; RecordingNo_P: Integer; IsRecording_P: Boolean; ProtocolNo_P: Code[20]; IsProtocol_P: Boolean)
     begin
         JournalTemplateName_G := JournalTemplateName_P;

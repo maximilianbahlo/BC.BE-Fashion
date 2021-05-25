@@ -11,7 +11,6 @@ codeunit 5138709 "BET FN Sales Cr Memo Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure DeletePstdDocCommissionLines_FN(SalesCrMemoLine_PT: Record "Sales Cr.Memo Line")
     var
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";

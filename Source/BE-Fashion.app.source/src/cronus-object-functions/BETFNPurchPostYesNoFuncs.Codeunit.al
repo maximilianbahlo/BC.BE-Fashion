@@ -11,7 +11,6 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure PurchPostYesNo_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 13.05.19
@@ -37,7 +36,6 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     local procedure CallPurchPostWithSupressedCommit_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchSetup_LT: Record "Purchases & Payables Setup";

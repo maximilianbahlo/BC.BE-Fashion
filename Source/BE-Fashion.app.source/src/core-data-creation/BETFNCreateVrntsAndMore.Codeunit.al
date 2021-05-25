@@ -33,7 +33,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         InsertStatisticRecords(Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewEAN(LastEAN_P: Code[12]): Code[13]
     var
         EANString_L: Code[20];
@@ -46,7 +45,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         exit(EANString_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewVariant(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]) FashNewVariant: Code[10]
     var
         Item_LT: Record Item;
@@ -123,7 +121,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         OnAfterInsertNewVariant(Variant_LT, Item_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertEANRecord(ItemJournalLine_PT: Record "Item Journal Line")
     var
         EAN2_LT: Record "BET FN EAN";
@@ -205,7 +202,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertStatisticRecords(ItemJournalLine_PT: Record "Item Journal Line")
     var
         WareGroupSizeRuns_LT: Record "BET FN Item Category Size Run";
@@ -227,7 +223,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CodeEAN(NumberCode_P: Code[20]) Barcode: Text[20]
     var
         FashionBarCodeKey_LT: Record "BET FN Barcode Key EAN";
@@ -293,7 +288,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure Code39(OldString_P: Code[20]) NewString: Code[20]
     var
         StringLength_L: Integer;
@@ -337,7 +331,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
 
     end;
 
-    [Scope('OnPrem')]
     procedure Code39WithCheckSum(InputBarcode_P: Text[50]; var OutputBarcode_P: Text[50])
     var
         StrLen_L: Integer;
@@ -553,7 +546,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure Code2of5Interleaved(TextString_P: Text[30]) TextString: Text[30]
     var
         StrLenDec_L: Decimal;
@@ -614,7 +606,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         // 33 ... 99        033 ... 099
     end;
 
-    [Scope('OnPrem')]
     procedure Code93(TextString_P: Text[30]): Text[30]
     var
         i_L: Integer;
@@ -713,7 +704,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         exit(TextString_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateVariantsPerSizeOrColour(ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; ColourCode_P: Code[35]; SizeCode_P: Code[10])
     var
         Item_LT: Record Item;
@@ -796,7 +786,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure Code128(InputText_P: Text[250]) BarcodeString_R: Text[250]
     var
         StartChar_L: Char;

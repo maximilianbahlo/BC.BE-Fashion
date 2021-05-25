@@ -197,7 +197,6 @@ table 5407553 "BET FN Free Text Attr Assgd"
     var
         WebshopMgt_GC: Codeunit "BET FN WS Mgt";
 
-    [Scope('OnPrem')]
     procedure CopyFreeTextAttributeToItems(var FreeTextAttributeAssigned_PT: Record "BET FN Free Text Attr Assgd")
     var
         Item_LT: Record Item;
@@ -228,7 +227,6 @@ table 5407553 "BET FN Free Text Attr Assgd"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFreeTextAttributeToChannels(var FreeTextAttributeAssigned_PT: Record "BET FN Free Text Attr Assgd")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";

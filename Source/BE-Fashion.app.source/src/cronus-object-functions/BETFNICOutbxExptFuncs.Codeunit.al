@@ -11,7 +11,6 @@ codeunit 5079452 "BET FN IC Outbx Expt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CallSendToInternalPartner_FN(var ICOutboxTransaction_PT: Record "IC Outbox Transaction")
     var
         ICOutboxExport_LC: Codeunit "IC Outbox Export";

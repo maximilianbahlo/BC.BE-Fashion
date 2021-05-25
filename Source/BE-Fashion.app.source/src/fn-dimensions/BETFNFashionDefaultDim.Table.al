@@ -245,7 +245,6 @@ table 5079368 "BET FN Fashion Default Dim"
     end;
 
 
-    [Scope('OnPrem')]
     procedure GetCaption(): Text[250]
     var
         ObjTransl_LT: Record "Object Translation";
@@ -279,7 +278,6 @@ table 5079368 "BET FN Fashion Default Dim"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure FashDimNeedInput(TableNo_P: Integer; Code_P: Code[20]; var DimEdit_P: array[10] of Boolean)
     var
         FashDefDim_LT: Record "BET FN Fashion Default Dim";
@@ -325,7 +323,6 @@ table 5079368 "BET FN Fashion Default Dim"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FashDimCaptions(var DimCaption_P: array[10] of Text[30])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -344,7 +341,6 @@ table 5079368 "BET FN Fashion Default Dim"
         BuildString(DimCaption_P, 10, FashionSetup_LT.FDim10, '');
     end;
 
-    [Scope('OnPrem')]
     procedure FashDimCapDescr(var DimCapDescr_P: array[10] of Text[30])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

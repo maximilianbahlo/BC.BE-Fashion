@@ -28,7 +28,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         DialogMgt_GC: Codeunit "BET FN Dialog Mgt";
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SendPurchHeaderAsEDI(var PurchHeader_PT: Record "Purchase Header")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -53,7 +52,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                                         EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release"); // OUT Order Erstellung bei Release
     end;
 
-    [Scope('OnPrem')]
     procedure SendSalesHeaderAsEDI(SalesHeader_LT: Record "Sales Header")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -82,7 +80,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                                     1);
     end;
 
-    [Scope('OnPrem')]
     procedure SendWhseShipHeaderAsEDI(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -99,7 +96,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                                     2);
     end;
 
-    [Scope('OnPrem')]
     procedure CancelExportEntry(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         CancelExportEntriesQst: Label 'Do you really want to cancel %1 Export Entries?', Comment = '%1';
@@ -121,7 +117,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfExportEntryExist(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     begin
         //Prüfen, ob bereits ein Export Entry existiert....
@@ -135,7 +130,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(EDIExportHandler_PT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSendEdiDocument(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ",Release,"Whse. Shipment Creation","Whse. Shipment Post"; var ErrorText_P: Text): Boolean
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -624,7 +618,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEdiExportHandlerEntry(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; Status_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post"): Boolean
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -658,7 +651,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateExportDocumentForOutDesadv(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -724,7 +716,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateExportDocumentForOutInvoic(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -773,7 +764,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateExportDocumentForOutOrders(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -809,7 +799,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateExportDocumentForOutOrdrsp(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -844,7 +833,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateExportDocumentForOutPricat(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -941,7 +929,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateExportDocumentForOutSlsrpt(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -974,7 +961,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteEntriesStatusCreate(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer)
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -1015,7 +1001,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         // ...BEDAV BL 20.05.2016
     end;
 
-    [Scope('OnPrem')]
     procedure EDIExportReturnShipment(PurchaseHeader_PT: Record "Purchase Header"; RetShptHdrNo_P: Code[20])
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -1028,7 +1013,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Return Shipment Header", 0, RetShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
     end;
 
-    [Scope('OnPrem')]
     procedure ExportOutDesadv(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
@@ -1062,7 +1046,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ExportOutInvoic(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
@@ -1096,7 +1079,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ExportOutInvrpt(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
@@ -1129,7 +1111,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ExportOutOrders(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
@@ -1163,7 +1144,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ExportOutOrdrsp(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
@@ -1197,7 +1177,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ExportOutPricat(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
@@ -1232,7 +1211,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ExportOutSlsrpt(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
@@ -1265,7 +1243,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure OpenDocuments(EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
@@ -1333,7 +1310,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OpenSourceDocument(EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIExportHeader_LT: Record "BET FN EDI Export Header";
@@ -1472,7 +1448,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessEntryForCreation(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     begin
         case EDIExportHandler_PT."EDI Document Type" of
@@ -1493,7 +1468,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessEntryForExport(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     begin
         // Exportiert für alle Datensätze, die Status = Status::Export haben die Export-Container....
@@ -1540,13 +1514,11 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         EDIExportHandler_PT.SetRange("EDI Document Type");
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure StartCalcEntries(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -1575,7 +1547,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartCalcEntriesForCreate(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -1584,7 +1555,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         StartCalcEntries(EDIExportHandler_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure StartCalcEntriesForExport()
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -1659,7 +1629,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateEDIExportEntryForCrMemo(var PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -1681,7 +1650,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateStatusEdiExportHandler(EntryNo_P: Integer; Status_P: Option " ",Create,Export,Processed)
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";

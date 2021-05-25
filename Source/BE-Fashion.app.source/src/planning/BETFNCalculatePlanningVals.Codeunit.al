@@ -29,7 +29,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         NegativeInventoryNotPossibleErr: Label 'Negativer Bestand ist nicht zulässig.';
         FixPriceMustNotBeZeroErr: Label 'Fixierter Preis %1 darf nicht 0 sein.', Comment = '%1';
 
-    [Scope('OnPrem')]
     procedure EnterFromViewTable(var PlanView_RT: Record "BET FN Planning View"; FieldNo_P: Integer; CurrFieldNo_P: Integer; PlanView_xRec_VP: Record "BET FN Planning View")
     var
         PlanningOrderNotFoundErr: Label 'Planungsbeleg nicht gefunden.';
@@ -52,7 +51,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartCalculation(var PlanView_RT: Record "BET FN Planning View"; FieldNo_P: Integer; CurrFieldNo_P: Integer; PlanView_xRec_VP: Record "BET FN Planning View")
     var
         EB_old_L: Decimal;
@@ -905,7 +903,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         BerechneSonstigePreise(PlanView_RT);    // Preise: VK mit PÄ VK/EK Endbestand
     end;
 
-    [Scope('OnPrem')]
     procedure StartCalculationControlDoc(var PlanView_RT: Record "BET FN Planning View"; FieldNo_P: Integer; CurrFieldNo_P: Integer; PlanView_xRec_VP: Record "BET FN Planning View")
     begin
         //### separate Berechnung für Kontrollbeleg (Stand 26.06.09: nur EK-Werte)
@@ -956,7 +953,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure BerechneVK(var PlanView_RT: Record "BET FN Planning View"; CalcClosingInv_P: Boolean; FieldNo_P: Integer)
     begin
         PlanKorrekturVK(PlanView_RT);
@@ -993,7 +989,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure BerechneEK(var PlanView_RT: Record "BET FN Planning View"; CalcClosingInv_P: Boolean)
     begin
         PlanView_RT."Plan Cost Inv. Change" := PlanView_RT."Plan Cost Am. Purchase" - PlanView_RT."Plan Cost of Sales";
@@ -1007,7 +1002,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure BerechneMengen(var PlanView_RT: Record "BET FN Planning View"; CalcClosingInv_P: Boolean)
     begin
         PlanView_RT."Plan Qty. Inv. Change" := PlanView_RT."Plan Qty. Purchase" - PlanView_RT."Plan Qty. Sale";
@@ -1025,7 +1019,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure BerechneSpannen(var PlanView_RT: Record "BET FN Planning View")
     begin
         //PlanSpannegeplUmsatz(PlanView_RT);   //### "Plan Sp% Umsatz mit PÄ"
@@ -1035,7 +1028,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         PlanSpanneEndbestand(PlanView_RT);
     end;
 
-    [Scope('OnPrem')]
     procedure BerechnePreise(var PlanView_RT: Record "BET FN Planning View")
     begin
         //### VK-Preise berechnen
@@ -1095,7 +1087,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure "Berechne_PÄ_int"(var PlanView_RT: Record "BET FN Planning View"; FieldNo_P: Integer)
     begin
         //### 3er Block PÄ...
@@ -1155,7 +1146,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end; // case
     end;
 
-    [Scope('OnPrem')]
     procedure Berechne_VK_int(var PlanView_RT: Record "BET FN Planning View")
     begin
         //### VK-Umsatz => EK vs. Spanne, Menge vs. Preis (bei Preis od. Spanne ändert sich nichts)
@@ -1214,7 +1204,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure Berechne_EK_int(var PlanView_RT: Record "BET FN Planning View"; PlanView_xRec_VP: Record "BET FN Planning View")
     begin
         case DepMatrix_GT."Cost Value (Margin)" of
@@ -1260,7 +1249,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure Berechne_Mengen_int(var PlanView_RT: Record "BET FN Planning View"; PlanView_xRec_VP: Record "BET FN Planning View"; FieldNo_P: Integer)
     begin
         case DepMatrix_GT.Quantity of
@@ -1351,7 +1339,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure "SetzeEndbeständeNull"(var PlanView_RT: Record "BET FN Planning View"; PlanView_xRec_VP: Record "BET FN Planning View")
     begin
         if PlanView_RT."Plan Qty. Closing Inv." < 0 then begin
@@ -1376,7 +1363,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure VKBerechneAusUmsatz(var PlanView_RT: Record "BET FN Planning View")
     begin
         if PlanDoc_GT."Correct Inventory" then begin
@@ -1397,7 +1383,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure VKBerechneAusWE(var PlanView_RT: Record "BET FN Planning View")
     begin
         case PlanDoc_GT."Fixed Value" of
@@ -1415,7 +1400,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure EKBerechneAusWE(var PlanView_RT: Record "BET FN Planning View")
     begin
         case PlanDoc_GT."Fixed Value" of
@@ -1429,7 +1413,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure MengeBerechneAusWE(var PlanView_RT: Record "BET FN Planning View")
     begin
         case PlanDoc_GT."Fixed Value" of
@@ -1443,7 +1426,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure PlanKorrekturVK(var PlanView_RT: Record "BET FN Planning View")
     begin
         if Round(PlanView_RT."Ref. Sales Amount", 0.01) <> 0 then
@@ -1452,7 +1434,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
             PlanView_RT."Plan Sal. Am. Difference %" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure PlanKorrekturMenge(var PlanView_RT: Record "BET FN Planning View")
     begin
         if PlanDoc_GT."Document Type" = PlanDoc_GT."Document Type"::"Planning Document" then begin
@@ -1468,13 +1449,11 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure "PlanPÄVKausWert"(var PlanView_RT: Record "BET FN Planning View")
     begin
         PlanView_RT."Plan Sales Discount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Amount";
     end;
 
-    [Scope('OnPrem')]
     procedure "PlanPÄ%"(var PlanView_RT: Record "BET FN Planning View")
     begin
         if Round(PlanView_RT."Plan Sal. Am. incl. Discount", 0.01) <> 0 then
@@ -1483,7 +1462,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
             PlanView_RT."Plan Sales Discount %" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure PlanSpanneerzUmsatz(var PlanView_RT: Record "BET FN Planning View")
     begin
         if Round(PlanView_RT."Plan Cost of Sales", 0.01) <> 0 then
@@ -1495,7 +1473,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                 PlanView_RT."Plan Calc. Sales %" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure PlanSpannegeplUmsatz(var PlanView_RT: Record "BET FN Planning View")
     begin
         if Round(PlanView_RT."Plan Cost of Sales", 0.01) <> 0 then
@@ -1507,7 +1484,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                 PlanView_RT."Plan Calc. Sales incl. Disc. %" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure PlanSpanneLimit(var PlanView_RT: Record "BET FN Planning View")
     begin
         if Round(PlanView_RT."Plan Cost Am. Purchase", 0.01) <> 0 then
@@ -1519,7 +1495,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                 PlanView_RT."Plan Calc. Purchase %" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure PlanSpanneBestand(var PlanView_RT: Record "BET FN Planning View")
     begin
         if Round(PlanView_RT."Plan Cost Closing Inv.", 0.01) <> 0 then
@@ -1540,7 +1515,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure PlanSpanneEndbestand(var PlanView_RT: Record "BET FN Planning View")
     begin
         if Round(PlanView_RT."Plan Cost Closing Inv.", 0.01) <> 0 then
@@ -1552,7 +1526,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
             PlanView_RT."Plan Calc. Closing Inv. %" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure BerechneLUG(var PlanView_RT: Record "BET FN Planning View")
     begin
         //### LUG nur nach EK
@@ -1566,7 +1539,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure VJBerechneAlles(var PlanView_RT: Record "BET FN Planning View")
     begin
         PlanKorrekturVK(PlanView_RT);
@@ -1697,7 +1669,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure BerechneSonstigePreise(var PlanView_RT: Record "BET FN Planning View")
     begin
         if Round(PlanView_RT."Plan Qty. Sale", 1) <> 0 then
@@ -1714,7 +1685,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
-    [Scope('OnPrem')]
     procedure RecReset(var RecView_RT: Record "BET FN Planning View"; xRecView_PT: Record "BET FN Planning View")
     begin
         RecView_RT := xRecView_PT;
@@ -1722,7 +1692,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         exit;
     end;
 
-    [Scope('OnPrem')]
     procedure Berechne_WE_Kalk(var PlanView_RT: Record "BET FN Planning View")
     begin
         if (Round(PlanView_RT."Plan Cost Am. Purchase", 0.01) <> 0) and
@@ -1732,7 +1701,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
             BerechneSPausVKundEK(PlanView_RT."Plan Calc. Purchase %", PlanView_RT."Plan Sales Am. Purchase", PlanView_RT."Plan Cost Am. Purchase");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckValidityEK(var PlanView_PT: Record "BET FN Planning View"; PlanView_xRec_PT: Record "BET FN Planning View")
     begin
         if DepMatrix_GT."Cost Value (Margin)" = DepMatrix_GT."Cost Value (Margin)"::Margin then begin
@@ -1746,7 +1714,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         //...
     end;
 
-    [Scope('OnPrem')]
     procedure BerechneEKausVKundSP(var EK_R: Decimal; VK_P: Decimal; SP_P: Decimal)
     begin
         //### BEDAV LINK 120326...
@@ -1761,7 +1728,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         //### ...BEDAV LINK 120326
     end;
 
-    [Scope('OnPrem')]
     procedure BerechneVKausEKundSP(var VK_R: Decimal; EK_P: Decimal; SP_P: Decimal)
     begin
         //### BEDAV LINK 120326...
@@ -1776,7 +1742,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         //### ...BEDAV LINK 120326
     end;
 
-    [Scope('OnPrem')]
     procedure BerechneSPausVKundEK(var SP_R: Decimal; VK_P: Decimal; EK_P: Decimal)
     begin
         //### BEDAV LINK 120326...
@@ -1794,14 +1759,12 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         //### ...BEDAV LINK 120326
     end;
 
-    [Scope('OnPrem')]
     procedure SetPlanDoc(PlanDoc_PT: Record "BET FN Planning Document")
     begin
         //### BEDAV LINK 120326 : für separaten Aufruf der Kalkulationsberechnungen aus Masken:
         PlanDoc_GT := PlanDoc_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcTotalPlanSalesAmount(var PlanView_RT: Record "BET FN Planning View"; UpdatePercentage_P: Boolean): Decimal
     var
         PlanCube_LT: Record "BET FN Planning Value Cube";
@@ -1846,7 +1809,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         //### ...BEDAV ASH 160107
     end;
 
-    [Scope('OnPrem')]
     procedure CalcClosingInventory(var PlanView_RT: Record "BET FN Planning View")
     begin
         //### Berechnung Endbestände EK, VK, Menge

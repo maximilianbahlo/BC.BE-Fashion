@@ -143,7 +143,6 @@ table 5138672 "BET FN Colour Position Matrix"
     end;
 
 
-    [Scope('OnPrem')]
     procedure ErrichteFarbmatrix(ItemCode_P: Code[10])
     var
         ColourPosMx_LT: Record "BET FN Colour Position Matrix";

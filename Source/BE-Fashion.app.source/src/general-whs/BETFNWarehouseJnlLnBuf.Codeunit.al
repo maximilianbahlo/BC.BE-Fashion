@@ -24,7 +24,6 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         GotBEWarehouseSetup_G: Boolean;
         ItemEntryRelationCreated_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure FashionWhsePostingForWhseShipment_FN(var PostedWhseShptLine: Record "Posted Whse. Shipment Line"; var TempHandlingSpecification: Record "Tracking Specification"; var IsPosted: Boolean)
     var
         Location_LT: Record Location;
@@ -142,7 +141,6 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
                 ItemUnitOfMeasure_GT.Init();
     end;
 
-    [Scope('OnPrem')]
     procedure FashionWhsePostingForWhseReceive_FN(var PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; var TempTrackingSpecification_PTT: Record "Tracking Specification" temporary; var IsHandled_P: Boolean)
     var
         Location_LT: Record Location;
@@ -323,7 +321,6 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         WMSMgt.CheckWhseJnlLine(TempWhseJnlLine, 0, 0, false);
     end;
 
-    [Scope('OnPrem')]
     procedure FashionWhsePosting_FN(var TempWhseJnlLine_PTT: Record "Warehouse Journal Line" temporary; var TempWhseTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     var
         NextLineNo_L: Integer;
@@ -349,7 +346,6 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         TempWhseJournalLine_GTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure GetWhseJnlLinesFromBuffer_FN(var WarehouseJournalLine_PTT: Record "Warehouse Journal Line" temporary)
     begin
         // beterna SKe 06.06.2019
@@ -385,7 +381,6 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ClearBuffer()
     begin
         // beterna SKe 07.06.2019

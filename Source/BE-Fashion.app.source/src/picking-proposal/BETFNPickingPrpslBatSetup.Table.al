@@ -310,21 +310,18 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
     {
     }
 
-    [Scope('OnPrem')]
     procedure SetDocumentDate(var PickingProposalBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup")
     begin
         CalcDates(PickingProposalBatchSetup_PT, WorkDate(), PickingProposalBatchSetup_PT.NextDocumentDate);
         PickingProposalBatchSetup_PT.Modify(false);
     end;
 
-    [Scope('OnPrem')]
     procedure IncreaseDocumentDate(var PickingProposalBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup")
     begin
         CalcDates(PickingProposalBatchSetup_PT, PickingProposalBatchSetup_PT.NextDocumentDate + 1, PickingProposalBatchSetup_PT.NextDocumentDate);
         PickingProposalBatchSetup_PT.Modify(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDates(PickingProposalBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup"; Date_P: Date; var NextDocDate_P: Date): Date
     var
         Day_L: Integer;

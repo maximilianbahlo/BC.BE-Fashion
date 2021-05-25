@@ -524,7 +524,6 @@ page 5079308 "BET FN Whole Sale Avail Subp"
         [InDataSet]
         DestinationNoVisible: Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Whole Sale Availability")
     begin
         Clear(SizeCaption_G);
@@ -573,7 +572,6 @@ page 5079308 "BET FN Whole Sale Avail Subp"
         // ...beterna CLI 18.11.2018
     end;
 
-    [Scope('OnPrem')]
     procedure ShowColumn(Type_P: Option Inventory,Availability,TheoInventory,SalesOrder)
     begin
         case Type_P of
@@ -616,7 +614,6 @@ page 5079308 "BET FN Whole Sale Avail Subp"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text[30]
     begin
         if SizeCaption_G[FieldNo_P] = '' then

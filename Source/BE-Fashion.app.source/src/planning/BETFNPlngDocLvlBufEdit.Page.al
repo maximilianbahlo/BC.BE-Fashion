@@ -133,7 +133,6 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
         [InDataSet]
         WeightEditable_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetActive()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -154,7 +153,6 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure SetAllActive()
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";

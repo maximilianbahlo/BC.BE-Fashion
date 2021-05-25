@@ -49,28 +49,24 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
         TempSalLine_GTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
         RunMode_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetMode_ReadServiceGroups(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 10;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_GenerateLabel(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 20;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_ReadBasicServices(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 80;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_ReadAdditionalServices(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 60;
@@ -579,7 +575,6 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
             until SalLine_PTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetResponseLabelBuffer(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         SalHeader_PTT.Reset();

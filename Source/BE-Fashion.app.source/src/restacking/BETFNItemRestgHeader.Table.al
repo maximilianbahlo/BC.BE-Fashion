@@ -242,7 +242,6 @@ table 5581070 "BET FN Item Restg Header"
         "Created by user" := UserId;
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldBETFNItemRestgHeader_PT: Record "BET FN Item Restg Header"): Boolean
     var
         BETFNItemRestgHeader_LT: Record "BET FN Item Restg Header";

@@ -614,7 +614,6 @@ report 5407612 "BET FN Brief Information Dyn"
         DetailID_G: Integer;
         GroupingID_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

@@ -20,13 +20,11 @@ codeunit 5079251 "BET FN Posting Price Mgt"
         Code(PriceManagement_LT);
     end;
 
-    [Scope('OnPrem')]
     local procedure "Code"(PriceManagement_PT: Record "BET FN Price Mgt Header")
     begin
         PostPriceManagement(PriceManagement_PT);
     end;
 
-    [Scope('OnPrem')]
     local procedure PostPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -146,7 +144,6 @@ codeunit 5079251 "BET FN Posting Price Mgt"
         OnAfterPostPriceManagement(PriceManagement_PT);
     end;
 
-    [Scope('OnPrem')]
     local procedure InsertPriceMgtEntries(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PostedPriceManagement_PT: Record "BET FN Posted Price Mgt Header"; var NextEntryNo_P: Integer)
     var
         PriceManagementEntry_LT: Record "BET FN Price Mgt Entry";
@@ -174,7 +171,6 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     local procedure CreatePostedDocument(var PriceManagement_PT: Record "BET FN Price Mgt Header"; var PostedPriceManagement_PT: Record "BET FN Posted Price Mgt Header")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
@@ -206,7 +202,6 @@ codeunit 5079251 "BET FN Posting Price Mgt"
             until PriceManagementLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     local procedure CreatePostedDetailLines(var PostedPriceManagement_PT: Record "BET FN Posted Price Mgt Header"; var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     var
         PstdPriceMgtDetailLine_LT: Record "BET FN Posted Price Mgt Dtl Ln";
@@ -225,7 +220,6 @@ codeunit 5079251 "BET FN Posting Price Mgt"
         PstdPriceMgtDetailLine_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     local procedure DeletePriceManagement(PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceManagement_LT: Record "BET FN Price Mgt Header";

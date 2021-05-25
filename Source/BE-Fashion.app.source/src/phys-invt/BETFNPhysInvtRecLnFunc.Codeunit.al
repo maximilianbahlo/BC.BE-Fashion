@@ -20,7 +20,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariant_FN(var PhysInvRecLine_PT: Record "Phys. Invt. Record Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -49,7 +48,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         ;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckChangeOK_FN(var PhysInvRecLine_PT: Record "Phys. Invt. Record Line"; xPhysInvRecLine_PT: Record "Phys. Invt. Record Line")
     var
         AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
@@ -60,7 +58,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure GetEANValues_FN(EANNo_P: Code[20]; var PhysInvRecLine_PT: Record "Phys. Invt. Record Line")
     var
         EAN_LT: Record "BET FN EAN";
@@ -83,7 +80,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN_FN(var PhysInvRecLine_PT: Record "Phys. Invt. Record Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -98,7 +94,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         // ...BEDAV SF 22.02.16
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFielsOnPhysInvtRecordLine(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
     begin
         // beterna CLI 23.08.19 aus TAB5878 "Phys. Invt. Record Line" OnInsert
@@ -107,7 +102,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         PhysInvtRecordLine_PT."Time Recorded" := Time();
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFielsOnPhysInvtRecordLineFromTempRec(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line"; TempPhysInvtRecordLine_PT: Record "Phys. Invt. Record Line" temporary)
     begin
         // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Item No. OnValidate
@@ -123,7 +117,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         PhysInvtRecordLine_PT."BET FN Source Subline No" := TempPhysInvtRecordLine_PT."BET FN Source Subline No";
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateItemNo_FN(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
     var
         Item_LT: Record Item;
@@ -134,7 +127,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateVariantCode_FN(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
     var
         ItemVariant_LT: Record "Item Variant";

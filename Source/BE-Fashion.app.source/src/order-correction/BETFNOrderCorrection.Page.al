@@ -327,7 +327,6 @@ page 5079261 "BET FN Order Correction"
         [InDataSet]
         CancelReasonDescVISIBLE_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure EnableFields()
     begin
         case Rec.Type of

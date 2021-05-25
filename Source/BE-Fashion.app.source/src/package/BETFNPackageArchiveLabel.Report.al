@@ -250,7 +250,6 @@ report 5079462 "BET FN Package Archive Label"
         TargetShipToBranch_G: Text[50];
         ShippingAgentText_G: Text[250];
 
-    [Scope('OnPrem')]
     procedure SetPackageCount(CountPackages_P: Boolean; CurrentPackageNo_P: Integer; PackageCount_P: Integer)
     begin
         CountPackages_G := CountPackages_P;

@@ -15,7 +15,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetEDIPartnerSeason(EDIPartnerCode_P: Code[10]; SeasonCodeInternal_P: Code[10]): Text[30]
     var
         EDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
@@ -27,7 +26,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure GetEDIPartnerProductGroup(EDIPartnerCode_P: Code[10]; ItemNo_P: Code[20]): Text[30]
     var
         EDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
@@ -55,7 +53,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure GetEDIPartnerItemHierarchy(EDIPartnerCode_P: Code[10]; ItemNo_P: Code[20]): Text[30]
     var
         EDIPartnerItemHirarchyConv_LT: Record "BET FN EDI Ptnr ItemHrchy Conv";
@@ -83,7 +80,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure GetEDIPartnerOrderTypeFromINOrderType(EDIPartnerCode_P: Code[10]; INORDERSOrderType_P: Code[10]; OrderDate_P: Date; ShipmentDate_P: Date; var TransferCustomer_P: Boolean; var NoSalesOrderRelease_P: Boolean): Code[10]
     var
         EDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
@@ -110,7 +106,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure CopyEDIPartner(var EDIPartner_PT: Record "BET FN EDI Partner")
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -250,7 +245,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetEdiPartnerCode(SourceNo_P: Code[20]; SourceType_P: Integer) EdiParticipantCode_RP: Code[10]
     var
         Customer_LT: Record Customer;
@@ -287,7 +281,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEdiPartnerAdhocImport(SourceType_P: Integer; EdiPartnerCode_P: Code[10]): Boolean
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -315,7 +308,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEdiPartnerBlocked(SourceType_P: Integer; EdiPartnerCode_P: Code[10]): Boolean
     var
         EDIPartner_LT: Record "BET FN EDI Partner";

@@ -69,7 +69,6 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         LinkToTxt: Label 'Link to';
         MailWasSentAutomaticallyTxt: Label 'This mail was sent automatically.<br>The legal details are under %1.', Comment = '%1';
 
-    [Scope('OnPrem')]
     procedure GetThisUrl(RecRef_P: RecordRef; PageNo_P: Integer): Text
     var
         ActiveSession_LT: Record "Active Session";
@@ -81,7 +80,6 @@ table 5232610 "BET FN Notification Tmplt Hdr"
              CompanyName() + '/runpage?page=' + Format(PageNo_P) + '&bookmark=' + Format(RecRef_P.RecordId(), 0, 10) + '&mode=view');
     end;
 
-    [Scope('OnPrem')]
     procedure SendNOT(NotificationCode_P: Code[20]; RecRef_P: RecordRef; var AdditionalText_PTT: Record "Comment Line" temporary)
     var
         NotificationUseSetup_LT: Record "BET FN Notification Use Setup";
@@ -115,7 +113,6 @@ table 5232610 "BET FN Notification Tmplt Hdr"
             CreateSMTPMail(NotificationUseSetup_LT, RecRef_P, AdditionalText_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNotification(NotificationUseSetup_PT: Record "BET FN Notification Use Setup"; RecRef_P: RecordRef; var AdditionalText_PTT: Record "Comment Line" temporary)
     var
         RecordLink_LT: Record "Record Link";
@@ -201,7 +198,6 @@ table 5232610 "BET FN Notification Tmplt Hdr"
             until NOTTempReceipassigned_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSMTPMail(NotificationUseSetup_PT: Record "BET FN Notification Use Setup"; RecRef_P: RecordRef; var AdditionalText_PTT: Record "Comment Line" temporary)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

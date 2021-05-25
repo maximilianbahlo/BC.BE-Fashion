@@ -17,7 +17,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetDefaultCustomerBlockReasonOnCustomer(var Rec: Record Customer; RunTrigger: Boolean)
     begin
         //Aufruf über CU 5407802 T_18_Customer_EH
@@ -29,7 +28,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         Rec.Modify(); // beterna SFI 13.08.18
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateCustomerBlockReasonOnCustomer(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
     begin
         //Aufruf über CU 5407802 T_18_Customer_EH
@@ -41,7 +39,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         UpdateCustomerBlocks(Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateChangeLogEntryForSalesHeader(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     begin
         //Aufruf über CU 5407803 T_36_SalesHeader_EH
@@ -52,7 +49,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CreateChangeLogEntry(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.", xRec."BET FN Customer Block Rsn Code", Rec."BET FN Customer Block Rsn Code", Rec."Sell-to Customer No.", Rec."Bill-to Customer No.");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateChangeLogEntryForWhseShipHeader(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     begin
         //Aufruf über CU 5407807 T_7320_WhseShptHeader_EH
@@ -62,7 +58,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CreateChangeLogEntry(Database::"Warehouse Shipment Header", 0, Rec."No.", xRec."BET FN Customer Block Rsn Code", Rec."BET FN Customer Block Rsn Code", Rec."BET FN Destination No", '');
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCustomerBlockedOnBeforeReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     begin
         //Aufruf über CU5407804 C_414_ReleaseSalesDoc_EH
@@ -72,7 +67,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CheckCustomerBlockOnSalesHeader(SalesHeader, 1);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCustomerBlockedOnBeforePostSalesDoc(var SalesHeader: Record "Sales Header")
     begin
         //Aufruf über CU 5407797 C_80_SalesPost_EH
@@ -82,7 +76,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CheckCustomerBlockOnSalesHeader(SalesHeader, 2);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCustomerBlockedOnBeforeReleaseWhseShpt(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     begin
         //Aufruf über CU 5407806 C_7310_WhseShptRelease_EH
@@ -92,7 +85,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CheckCustomerBlockOnWhseShpt(WhseShptHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCustomerBlockedOnBeforePostWhseShpt(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     begin
         //Aufruf über CU 5407805 C_5763_WhsePostShpt_EH
@@ -102,7 +94,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CheckCustomerBlockOnWhseShpt(WhseShptHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallChangeCustomerBlockOnSalesHeader(var Rec: Record "Sales Header")
     begin
         //Aufruf über CU 5407809 P_5079400_FNSalesOrder_EH
@@ -112,7 +103,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         ChangeCustomerBlockOnSalesHeader(Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure CallChangeCustomerBlockOnWhseShpt(var Rec: Record "Warehouse Shipment Header")
     begin
         //Aufruf über CU 5407808 P_7335_WhseShpt_EH

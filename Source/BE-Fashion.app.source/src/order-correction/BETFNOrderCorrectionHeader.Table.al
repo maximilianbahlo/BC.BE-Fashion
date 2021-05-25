@@ -270,7 +270,6 @@ table 5079261 "BET FN Order Correction Header"
         CorrectionDoc_GT: Record "BET FN Order Correction Header";
         NoSeriesMngmt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldCorrectionDoc_PT: Record "BET FN Order Correction Header"): Boolean
     begin
         CorrectionDoc_GT := Rec;
@@ -288,7 +287,6 @@ table 5079261 "BET FN Order Correction Header"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLinesExists(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; ShowError_P: Boolean)
     var
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
@@ -305,7 +303,6 @@ table 5079261 "BET FN Order Correction Header"
                 Message(ChangeNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; FieldNo_P: Integer)
     var
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";

@@ -158,7 +158,6 @@ page 5407598 "BET FN Item Properties Cockpit"
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
-    [Scope('OnPrem')]
     procedure SetTempRecord(var ItemPropertiesCheckBuffer_PTT: Record "BET FN Item Properties Chk Buf" temporary)
     begin
         if ItemPropertiesCheckBuffer_PTT.FindSet() then

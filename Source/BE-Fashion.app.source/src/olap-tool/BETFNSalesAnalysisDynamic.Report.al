@@ -451,7 +451,6 @@ report 5407611 "BET FN Sales Analysis Dynamic"
         RequestID_G: Integer;
         ObjectID_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

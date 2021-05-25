@@ -253,7 +253,6 @@ table 5138689 "BET FN Admeasurement Scale"
         Item_GT: Record Item;
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(): Boolean
     begin
         // beterna FD 21.06.17
@@ -263,7 +262,6 @@ table 5138689 "BET FN Admeasurement Scale"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TestNoSeries()
     begin
         // beterna FD 21.06.17
@@ -271,7 +269,6 @@ table 5138689 "BET FN Admeasurement Scale"
         PDMSetup_GT.TestField("Admeasurement Scale Nos.");
     end;
 
-    [Scope('OnPrem')]
     procedure GetNoSeriesCode(): Code[20]
     begin
         // beterna FD 21.06.17
@@ -279,7 +276,6 @@ table 5138689 "BET FN Admeasurement Scale"
         exit(PDMSetup_GT."Admeasurement Scale Nos.");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateAdmeasurement(Item_PT: Record Item)
     var
         AdmeasurementHeader_LT: Record "BET FN Admeasurement Scale";
@@ -308,7 +304,6 @@ table 5138689 "BET FN Admeasurement Scale"
             until SizeRunsAss_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewVersion(var OldAdmeasurementHeader_LT: Record "BET FN Admeasurement Scale")
     var
         AdmeasurementHeader_LT: Record "BET FN Admeasurement Scale";
@@ -361,7 +356,6 @@ table 5138689 "BET FN Admeasurement Scale"
         Message(VersionIsCurrentlyActiveVersionMsg, AdmeasurementHeader_LT."Version No.", OldAdmeasurementHeader_LT.TableCaption(), OldAdmeasurementHeader_LT."Item No.", OldAdmeasurementHeader_LT."Size Run");
     end;
 
-    [Scope('OnPrem')]
     procedure TransferTemplate(var AdmeasureHeader_PT: Record "BET FN Admeasurement Scale")
     var
         AdmeasureLine_LT: Record "BET FN Admeasurement Scale Ln";
@@ -468,7 +462,6 @@ table 5138689 "BET FN Admeasurement Scale"
         until AdmeasureTemplateLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetStatus(var AdmeasurementScale_PT: Record "BET FN Admeasurement Scale"; Status_P: Option Open,Released)
     begin
         AdmeasurementScale_PT.Validate(Status, Status_P);

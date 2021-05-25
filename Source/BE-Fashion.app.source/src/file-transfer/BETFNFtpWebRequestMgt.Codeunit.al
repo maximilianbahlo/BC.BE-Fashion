@@ -122,7 +122,6 @@ codeunit 5407596 "BET FN Ftp Web Request Mgt"
         exit(FtpWebRequestHelper.GetFtpWebRequestText(FtpWebRequest, RequestText));
     end;
 
-    [Scope('OnPrem')]
     procedure GetResponse(var ResponseInStream: InStream; var FtpStatusCode: DotNet FtpStatusCode; var ResponseHeaders: DotNet NameValueCollection): Boolean
     var
         FtpWebRequestHelper: Codeunit "BET FN Ftp Web Request Helper";
@@ -132,7 +131,6 @@ codeunit 5407596 "BET FN Ftp Web Request Mgt"
             ResponseHeaders, GlobalProgressDialogEnabled));
     end;
 
-    [Scope('OnPrem')]
     procedure GetResponseStream(var ResponseInStream: InStream): Boolean
     var
         FtpWebRequestHelper: Codeunit "BET FN Ftp Web Request Helper";

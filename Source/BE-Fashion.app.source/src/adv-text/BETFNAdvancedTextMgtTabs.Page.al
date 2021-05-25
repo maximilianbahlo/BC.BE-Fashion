@@ -117,7 +117,6 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
     var
         TableCaption_G: Text[250];
 
-    [Scope('OnPrem')]
     procedure GetTableCaption()
     var
         Object_LT: Record "Object";

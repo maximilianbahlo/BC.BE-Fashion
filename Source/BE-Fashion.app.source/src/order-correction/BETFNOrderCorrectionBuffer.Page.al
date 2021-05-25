@@ -259,7 +259,6 @@ page 5079233 "BET FN Order Correction Buffer"
         SourceNoAddressVISIBLE_G: Boolean;
         ItemsInfoFieldsVISIBLE_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowFields()
     begin
         SourceNoAddressVISIBLE_G := Rec."Line Type" = Rec."Line Type"::"Source No.";

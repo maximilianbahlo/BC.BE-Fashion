@@ -14,7 +14,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure EditText(Item_PT: Record Item; ColourCode_P: Code[35]; LanguageCode_P: Code[10]; Type_P: Integer; WebshopChannel_P: Code[20]): Boolean
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -179,7 +178,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetText(Item_PT: Record Item; ColourCode_P: Code[35]; LanguageCode_P: Code[10]; Type_P: Integer; WebshopChannel_P: Code[20]; var TableTranslation_PT: Record "BET FN Table Translation"): Boolean
     begin
         // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
@@ -196,7 +194,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
             exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetTexts(Item_PT: Record Item; ColourCode_P: Code[35]; LanguageCode_P: Code[10]; WebshopChannel_P: Code[20]; var TableTranslation_PTT: Record "BET FN Table Translation" temporary): Boolean
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -214,7 +211,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure FindOrCreateText(Item_PT: Record Item; ColourCode_P: Code[35]; LanguageCode_P: Code[10]; Type_P: Integer; WebshopChannel_P: Code[20]; var TableTranslation_PT: Record "BET FN Table Translation")
     var
         WebshopChannelMustBeFilledErr: Label 'Webshop Channel must be filled.';
@@ -237,7 +233,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillTextArrays(var TextArray_P: array[10] of Text[1024]; var ExistsArray_P: array[10] of Boolean; Item_PT: Record Item; ColourCode_P: Code[35]; LanguageCode_P: Code[10]; WebshopChannel_P: Code[20])
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -261,7 +256,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetMetaTitle(Item_PT: Record Item; Language_P: Code[10]; WebshopChannel_P: Code[20]): Text[250]
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -276,7 +270,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
             exit(TableTranslation_LT.Text);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFirstLanguageChannelFromItem(Item_PT: Record Item; Language_PT: Code[10]; var WebshopChannel_P: Code[20]): Boolean
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -297,7 +290,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetWebshopDescription(Database_P: Integer; Code1_P: Code[20]; Code2_P: Code[35]; Code3_P: Code[20]; Language_P: Code[10]; FieldNo_P: Integer): Text[250]
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -387,7 +379,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
             exit(TableTranslation_LT.Text);
     end;
 
-    [Scope('OnPrem')]
     procedure LookUpWebshopDescription(Database_P: Integer; Code1_P: Code[20]; Code2_P: Code[35]; Code3_P: Code[20]; Language_P: Code[10]; LookUpdMode_P: Boolean; Editable_P: Boolean; FieldNo_P: Integer)
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -482,7 +473,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
         TableTranslations_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteWebshopDescriptions(Database_P: Integer; Code1_P: Code[20]; Code2_P: Code[35]; Code3_P: Code[20]; Language_P: Code[10])
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -572,7 +562,6 @@ codeunit 5407544 "BET FN WS Text Mgt"
             TableTranslation_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure CopyWebshopDescriptions(SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[35]; SourceCode3_P: Code[20]; SourceLanguage_P: Code[10]; DestinationType_P: Integer; DestinationCode1_P: Code[20]; DestinationCode2_P: Code[35]; DestinationCode3_P: Code[20])
     var
         TableTranslation_LT: Record "BET FN Table Translation";

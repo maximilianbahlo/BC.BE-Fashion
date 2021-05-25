@@ -425,7 +425,6 @@ page 5079398 "BET FN Price Lt Whl Sale Subp"
         [InDataSet]
         "Size 20Visible": Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowCard()
     var
         PrLine_LT: Record "BET FN Price List Ln Whl Sale";
@@ -435,7 +434,6 @@ page 5079398 "BET FN Price Lt Whl Sale Subp"
         Page.RunModal(Page::"BET FN Price List Line As Card", PrLine_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSizeCulumn(WithSizes_P: Boolean)
     begin
         if WithSizes_P then begin

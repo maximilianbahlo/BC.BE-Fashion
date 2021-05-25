@@ -83,7 +83,6 @@ page 5079230 "BET FN Season"
             CurrPage.Editable(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter_FN(): Text
     var
         Season_LT: Record "BET FN Season";

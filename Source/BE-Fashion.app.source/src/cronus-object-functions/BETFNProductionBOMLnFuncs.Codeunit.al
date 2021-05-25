@@ -129,7 +129,6 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CopyExternalTextLines_FN(ProductionBOMLine_PT: Record "Production BOM Line")
     var
         ExtendedTextLine_LT: Record "Extended Text Line";
@@ -170,7 +169,6 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
             until ExtendedTextLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateAmounts_FN(var Rec: Record "Production BOM Line")
     begin
         // beterna KWE 03.01.2020

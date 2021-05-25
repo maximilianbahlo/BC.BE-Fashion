@@ -295,7 +295,6 @@ report 5079453 "BET FN ORDRSP Comparison"
         PositionCaptionLbl: Label 'Position';
         CurrReport_PAGENO_Control1000000085CaptionLbl: Label 'Page';
 
-    [Scope('OnPrem')]
     procedure UebergibORDRSPHeader(BTEORDRSPHeader: Record "BET FN IN ORDRSP Header")
     begin
         BTEORDRSPHeaderGlob := BTEORDRSPHeader;

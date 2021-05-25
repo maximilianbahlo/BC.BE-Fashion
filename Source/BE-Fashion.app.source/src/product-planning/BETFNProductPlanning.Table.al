@@ -170,7 +170,6 @@ table 5079305 "BET FN Product Planning"
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
         CompanyName_G: Text[30];
 
-    [Scope('OnPrem')]
     procedure FindPlan(ItemNo_P: Code[20]; ColourCode_P: Code[35]; VendorNo_P: Code[20]; DivisCode_P: Code[10]; ItemCatCode_P: Code[20]; SeasCode_P: Code[10]; FirstDeliveryDate_P: Date; var PlanningCode_P: Code[10]) FullAvailabDate: Date
     var
         Item_LT: Record Item;
@@ -289,7 +288,6 @@ table 5079305 "BET FN Product Planning"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldPlanning_PT: Record "BET FN Product Planning"): Boolean
     var
         ProdPlanning_LT: Record "BET FN Product Planning";
@@ -305,13 +303,11 @@ table 5079305 "BET FN Product Planning"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetCompanyName(CompanyName_P: Text[30])
     begin
         CompanyName_G := CompanyName_P;
     end;
 
-    [Scope('OnPrem')]
     procedure PlanExistsForItem(Item_PT: Record Item; var ProdPlanning_PT: Record "BET FN Product Planning") Found: Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

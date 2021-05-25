@@ -8,7 +8,6 @@ codeunit 5232573 "BET FN Zone Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure BinIsMultiPicking_FN(LocationCode_P: Code[10]; Bin_P: Code[20]; ShowError_P: Boolean): Boolean
     var
         Bin_LT: Record Bin;

@@ -27,7 +27,6 @@ codeunit 5079410 "BET FN Item Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure OpenItemDetailsPage(Item_PT: Record Item)
     var
         PDMSetup_LT: Record "BET FN PDM Setup";
@@ -49,7 +48,6 @@ codeunit 5079410 "BET FN Item Functions"
             Page.Run(Page::"Item Card", Item_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateWeights(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -70,7 +68,6 @@ codeunit 5079410 "BET FN Item Functions"
             until ItemVariant_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyDefaultValuesFromItemCategory(var Item_PT: Record Item; var xItem_PT: Record Item)
     var
         ItemCategory_LT: Record "Item Category";
@@ -86,7 +83,6 @@ codeunit 5079410 "BET FN Item Functions"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEANCards_FN(Item_PT: Record Item)
     var
         Vendor_LT: Record Vendor;
@@ -202,7 +198,6 @@ codeunit 5079410 "BET FN Item Functions"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckValidateFDim_FN(ItemNo_P: Code[20])
     var
         SalesLine_LT: Record "Sales Line";
@@ -246,7 +241,6 @@ codeunit 5079410 "BET FN Item Functions"
             Error(EntriesExistErr, TransferLine_LT.TableCaption());
     end;
 
-    [Scope('OnPrem')]
     procedure ItemSizesInText_FN(ItemNo: Code[20]): Text[1024]
     var
         SizesAssi_LT: Record "BET FN Sizes Assigned";
@@ -289,7 +283,6 @@ codeunit 5079410 "BET FN Item Functions"
         exit(SizesText_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckTransactionData_FN(ItemNo_P: Code[20]): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -330,7 +323,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEditIngredients_FN(var Item_PT: Record Item; var xItem_PT: Record Item): Boolean
     var
         PDMSetup_LT: Record "BET FN PDM Setup";
@@ -347,7 +339,6 @@ codeunit 5079410 "BET FN Item Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfItemNo2IsUnique(Item_PT: Record Item)
     var
         Item_LT: Record Item;
@@ -368,7 +359,6 @@ codeunit 5079410 "BET FN Item Functions"
         // ...Fashion BEDAV LT 20.04.15
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfChangedIdentNoTypeIsAllowed(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         FashSetup_LT: Record "BET FN Fashion Setup";
@@ -424,7 +414,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteRelatedData_FN(var Item_PT: Record Item)
     var
         OverSize_LT: Record "BET FN Item Oversizes";
@@ -535,7 +524,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim1(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -552,7 +540,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim1"), xItem_PT."BET FN FDim1", Item_PT."BET FN FDim1");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim2_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -569,7 +556,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim2"), xItem_PT."BET FN FDim2", Item_PT."BET FN FDim2");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim3_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -586,7 +572,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim3"), xItem_PT."BET FN FDim3", Item_PT."BET FN FDim3");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim4_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -602,7 +587,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim4"), xItem_PT."BET FN FDim4", Item_PT."BET FN FDim4");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim5_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -618,7 +602,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim5"), xItem_PT."BET FN FDim5", Item_PT."BET FN FDim5");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim6_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -634,7 +617,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim6"), xItem_PT."BET FN FDim6", Item_PT."BET FN FDim6");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim7_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -650,7 +632,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim7"), xItem_PT."BET FN FDim7", Item_PT."BET FN FDim7");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim8_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -666,7 +647,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim8"), xItem_PT."BET FN FDim8", Item_PT."BET FN FDim8");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim9_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -682,7 +662,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim9"), xItem_PT."BET FN FDim9", Item_PT."BET FN FDim9");
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateFDim10_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -698,7 +677,6 @@ codeunit 5079410 "BET FN Item Functions"
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim10"), xItem_PT."BET FN FDim10", Item_PT."BET FN FDim10");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfChangeOfPurchTypeIsAllowed(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         PurchReceiptLine_LT: Record "Purch. Rcpt. Line";
@@ -718,7 +696,6 @@ codeunit 5079410 "BET FN Item Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetProvidingUnitOfMeasure(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.08.2019
@@ -732,7 +709,6 @@ codeunit 5079410 "BET FN Item Functions"
         // ...beterna MTH 11.09.18
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateDepositoryItem_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -748,7 +724,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateNoCheckUnitCostNecessary_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         PostWithoutUnitCostQst: Label 'Post any Pos. Adjustment without Unit Cost for Item %1. Continue?', Comment = '%1';
@@ -763,7 +738,6 @@ codeunit 5079410 "BET FN Item Functions"
         // ... beterna SFI 08.06.18
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateWebshopItem_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
@@ -781,7 +755,6 @@ codeunit 5079410 "BET FN Item Functions"
         // ...Fashion [be-commerce]
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateRetailConsigmentType_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
@@ -792,7 +765,6 @@ codeunit 5079410 "BET FN Item Functions"
         ConsignmentMgt_LC.ChangePostingGroupsForItemConsignment(Item_PT, true);  // BEDAV CZ 12.02.16
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateItemCategoryCode_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemCategory_LT: Record "Item Category";
@@ -874,7 +846,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateVendorNo_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         Vendor_LT: Record Vendor;
@@ -893,7 +864,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeValidateBaseUnitOfMeasure_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.08.2019

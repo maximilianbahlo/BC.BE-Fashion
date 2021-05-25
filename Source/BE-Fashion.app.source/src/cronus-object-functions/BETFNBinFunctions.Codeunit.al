@@ -11,7 +11,6 @@ codeunit 5232574 "BET FN Bin Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeValidateCode_FN(var Bin_PT: Record Bin; var xBin_PT: Record Bin; CurrFieldNo_P: Integer)
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";

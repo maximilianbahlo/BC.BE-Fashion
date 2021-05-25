@@ -26,7 +26,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         NoRowsSelectedForOrderProposalErr: Label 'No rows were selected for order proposal %1 to create replenishment documents.', Comment = '%1';
         CreateOrdersLbl: Label 'Create Orders...\#1###############################', Comment = '%1';
 
-    [Scope('OnPrem')]
     procedure CreateReplenishmentDoc(var OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
     var
         OrderProposalLine_LT: Record "BET FN Order Proposal Line";
@@ -53,7 +52,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchOrders(OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
     var
         OrderProposalLine_LT: Record "BET FN Order Proposal Line";
@@ -93,7 +91,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             Window_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchOrderHeader(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; var PurchHeader_PT: Record "Purchase Header"; var LineNo_P: Integer; ReplenDate_P: Date)
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -127,7 +124,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchOrderHeader(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; var PurchHeader_PT: Record "Purchase Header"; ReplenDate_P: Date)
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
@@ -152,7 +148,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchHeader_PT.Modify(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchOrderLine(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; PurchHeader_PT: Record "Purchase Header"; var LineNo_P: Integer)
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -172,7 +167,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchaseLine_LT.Modify(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrderProposal(var OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
     var
         OrderProposalLine_LT: Record "BET FN Order Proposal Line";
@@ -267,7 +261,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             Window_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure WriteSumLine(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; var SumItem_PTT: Record Item temporary; var LineNo_P: Integer) Return: Decimal
     var
         OrderProposalLine_LT: Record "BET FN Order Proposal Line";
@@ -333,7 +326,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure BuildBuffer(OrderProposalHeader_PT: Record "BET FN Order Proposal Header"; var OrderProposalLine_PTT: Record "BET FN Order Proposal Line" temporary)
     var
         Item_LT: Record Item;
@@ -497,7 +489,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         // ...beterna MTH 17.08.18
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchOrderQty(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date): Decimal
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -507,7 +498,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         exit(PurchaseLine_LT."Outstanding Qty. (Base)");
     end;
 
-    [Scope('OnPrem')]
     procedure GetAdviceQty(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date): Decimal
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -517,7 +507,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         exit(AdviceLine_LT."Outstanding Quantity (Base)");        // beterna MTH 10.09.18 Basismenge
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchCompQty(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date): Decimal
     var
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
@@ -534,7 +523,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         exit(PurchaseComponentLine_LT."Outstanding Quantity (Base)");
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilter37(var SalesLine_PT: Record "Sales Line"; OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date)
     begin
         SalesLine_PT.Reset();
@@ -547,7 +535,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         SalesLine_PT.SetRange("Shipment Date", 0D, ToDate_P);
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilter39(var PurchaseLine_PT: Record "Purchase Line"; OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date)
     begin
         PurchaseLine_PT.Reset();
@@ -560,7 +547,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchaseLine_PT.SetRange("Expected Receipt Date", 0D, ToDate_P);
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilter5079407(var AdviceLine_PT: Record "BET FN Advice Line"; OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date)
     begin
         AdviceLine_PT.Reset();
@@ -573,7 +559,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         AdviceLine_PT.SetRange("Expected Receipt Date", 0D, ToDate_P);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowOrders(OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -583,7 +568,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         Page.RunModal(Page::"Purchase Order List", PurchHeader_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSalesOrderLines(OrderProposalLine_PT: Record "BET FN Order Proposal Line")
     var
         SalesLine_LT: Record "Sales Line";
@@ -599,7 +583,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         SalesOrders_LF.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowPurchOrderLines(OrderProposalLine_PT: Record "BET FN Order Proposal Line")
     var
         OrderProposalHeader_LT: Record "BET FN Order Proposal Header";
@@ -614,7 +597,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchaseOrders_LF.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowAdviceLines(OrderProposalLine_PT: Record "BET FN Order Proposal Line")
     var
         OrderProposalHeader_LT: Record "BET FN Order Proposal Header";
@@ -629,7 +611,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         AdviceLine_LF.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteLines(var OrderProposalLine_PT: Record "BET FN Order Proposal Line")
     var
         OrderProposalLine_LT: Record "BET FN Order Proposal Line";

@@ -161,7 +161,6 @@ page 5079499 "BET FN EDI Event Journal"
         }
     }
 
-    [Scope('OnPrem')]
     procedure OpenDocuments()
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
@@ -269,7 +268,6 @@ page 5079499 "BET FN EDI Event Journal"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OpenArchivedDocuments()
     var
         INPRICATLineArchive_LT: Record "BET FN IN PRICAT Line Archive";

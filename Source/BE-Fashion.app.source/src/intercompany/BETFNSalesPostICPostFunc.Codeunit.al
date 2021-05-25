@@ -64,7 +64,6 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
     /// Check if sales header can be posted via intercompany.
     /// </summary>
     /// <param name="SalesHeader_PT"></param>
-    [Scope('OnPrem')]
     procedure CheckICDocument(SalesHeader_PT: Record "Sales Header")
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";

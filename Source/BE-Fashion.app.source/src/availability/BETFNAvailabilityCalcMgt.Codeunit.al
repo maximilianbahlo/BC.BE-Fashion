@@ -48,7 +48,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         DebugLevel_G: Integer;
         ToSkipSkipCalculation_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure InitCalculation(SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLineTemp_PT: Record "BET FN Availability Matrix Ln"; IsEditable_P: Boolean; SizeCode_P: Code[10])
     var
         TempSizeBuffer_LTT: Record "BET FN Sizes Assigned" temporary;
@@ -135,7 +134,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         DeleteEmptyAvailLine(AvailabilityMatrixLineTemp_PT, IsEditable_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSizeBuffer(var SizeBuffer_PT: Record "BET FN Sizes Assigned"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10])
     var
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
@@ -199,7 +197,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetFullAvailDate(var FullAvailDate_P: Date; var PlanCode_P: Code[20]; ItemNo_P: Code[20]; ColourCode_P: Code[35]; VendorNo_P: Code[20]; DivisionCode_P: Code[10]; ItemCatCode_P: Code[20]; SeasonCode_P: Code[10]; NextWeek_P: Date; CompanyName_P: Text[30])
     var
         Item_LT: Record Item;
@@ -235,7 +232,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             FullAvailDate_P := 0D;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDateBuffer(var AvailDateBuffer_PT: Record "BET FN Availability Date Buf"; ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; FullAvailDate_P: Date; PlanCode_P: Code[20]; CompanyName_P: Text[30]; LocationCode_P: Code[10])
     var
         PurchLine_LT: Record "Purchase Line";
@@ -626,7 +622,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         //...BEDAV SF 14.06.16
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateValues(CompanyName_P: Text[30]; var SizeBuffer_PT: Record "BET FN Sizes Assigned"; ToDate_P: Date; var AvailDateBuffer_PT: Record "BET FN Availability Date Buf"; NextWeek_P: Date; FullAvailDate_P: Date; PlanCode_P: Code[20]; SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLineTemp_PT: Record "BET FN Availability Matrix Ln"; var NextLineNo_P: Integer)
     var
         ValueEntry_LT: Record "Value Entry";
@@ -1248,7 +1243,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQtyLine(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var NextLineNo_P: Integer; TypeOfLine_P: Integer; LineDate_P: Date; QtyArray_P: array[40] of Code[10]; FromDate_P: Date; ToDate_P: Date; Description_P: Text[50]; SalesLine_PT: Record "Sales Line")
     var
         Item_LT: Record Item;
@@ -1344,7 +1338,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AvailabilityMatrixLine_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CopyAvailabilityMatrixLineTemp(var CopyFromRecord_PT: Record "BET FN Availability Matrix Ln"; var CopyToRecord_PT: Record "BET FN Availability Matrix Ln")
     begin
         CopyToRecord_PT.Reset();
@@ -1360,7 +1353,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SumAvailability(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; SizeCode_P: Code[10])
     var
         TempAMLineOrder_LTT: Record "BET FN Availability Matrix Ln" temporary;
@@ -1482,7 +1474,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         TempAMLinePrev_LTT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateAvailability(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; SizeCode_P: Code[10])
     var
         TempAMLineAvail_LTT: Record "BET FN Availability Matrix Ln" temporary;
@@ -1659,7 +1650,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         TempAMLineNext_LTT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteEmptyAvailLine(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; IsEditable_P: Boolean)
     var
         TempAMLineAvail_LTT: Record "BET FN Availability Matrix Ln" temporary;
@@ -1701,7 +1691,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetQtyFromSalesLineMatrix(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; ActiveSalesOrderNo_P: Code[20]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
     var
         SalesLine_LT: Record "Sales Line";
@@ -1750,7 +1739,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(DecimalSumBuffer_L);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFirstShpmtDateFromSlsMatrix(CurrentMatrixBuffer_PT: Record "BET FN Matrix Buffer"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Date
     begin
         MatrixBuffer_PT.Reset();
@@ -1764,7 +1752,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(MatrixBuffer_PT."Delivery Date");
     end;
 
-    [Scope('OnPrem')]
     procedure SetLastShpmtDate(var SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -1809,7 +1796,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ModifyTempRecord(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; FieldRef_PFR: FieldRef)
     begin
         case FieldRef_PFR.Number() of
@@ -1901,7 +1887,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AvailabilityMatrixLine_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSalesInvoicesFromOrder(SalesOrderNo_P: Code[20])
     var
         TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
@@ -1925,7 +1910,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Page.Run(Page::"Posted Sales Invoices", TempSalesInvoiceHeader_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowPostWhsShipFromOrder(SalesOrderNo_P: Code[20])
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
@@ -1951,7 +1935,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Page.Run(Page::"Posted Whse. Shipment List", TempPostedWhseShipmentHeader_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSalesOrdersFromInvoice(InvoiceNo_P: Code[20])
     var
         TempSalesHeader_LTT: Record "Sales Header" temporary;
@@ -1975,7 +1958,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Page.Run(Page::"Sales List", TempSalesHeader_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowArchSalesOrdersFromInvoice(InvoiceNo_P: Code[20])
     var
         TempSalesHeaderArchive_LTT: Record "Sales Header Archive" temporary;
@@ -2006,7 +1988,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Page.Run(Page::"Sales List Archive", TempSalesHeaderArchive_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowPurchInvoicesFromOrder(PurchOrderNo_P: Code[20])
     var
         TempPurchInvoiceHeader_LTT: Record "Purch. Inv. Header" temporary;
@@ -2030,7 +2011,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Page.Run(Page::"Posted Purchase Invoices", TempPurchInvoiceHeader_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowPurchOrdersFromInvoice(InvoiceNo_P: Code[20])
     var
         TempPurchHeader_LTT: Record "Purchase Header" temporary;
@@ -2054,7 +2034,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Page.Run(Page::"Purchase List", TempPurchHeader_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowArchPurchOrdersFromInvoice(InvoiceNo_P: Code[20])
     var
         TempPurchHeaderArchive_LTT: Record "Purchase Header Archive" temporary;
@@ -2085,7 +2064,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Page.Run(Page::"Purchase List Archive", TempPurchHeaderArchive_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariantAvailability(ItemVariant_PT: Record "Item Variant"; ShipmentDate_P: Date; LocationCode_P: Code[10]): Decimal
     var
         SalesLine_LT: Record "Sales Line";
@@ -2122,7 +2100,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(QtyAvailable_L);
     end;
 
-    [Scope('OnPrem')]
     procedure GetAllocatedQuantity(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
     var
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
@@ -2161,7 +2138,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(WhseShpmtLine_LT."Qty. Outstanding");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfVariantExists(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; CurrentAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; FieldNo_P: Integer): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -2201,7 +2177,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(not ItemVariant_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure InitFilters(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; CompanyName_P: Text[30]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
     begin
         ValueEntry_PT.Reset();
@@ -2259,7 +2234,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         //...BEDAV SF 14.06.16
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemFilter(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; ItemNo_P: Code[20]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
     begin
         ValueEntry_PT.SetRange("Item No.", ItemNo_P);
@@ -2283,7 +2257,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         //...BEDAV SF 14.06.16
     end;
 
-    [Scope('OnPrem')]
     procedure SetVariantFilter(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; VariantCode_P: Code[10]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
     begin
         ValueEntry_PT.SetRange("Variant Code", VariantCode_P);
@@ -2307,7 +2280,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         //...BEDAV SF 14.06.16
     end;
 
-    [Scope('OnPrem')]
     procedure SetLocationFilter(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; LocationFilter_P: Text[250]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
     begin
         ValueEntry_PT.SetFilter("Location Code", LocationFilter_P);
@@ -2331,7 +2303,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         //...BEDAV SF 14.06.16
     end;
 
-    [Scope('OnPrem')]
     procedure SetDateFilter(var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; DateFilter_P: Text[250]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
     begin
         if DateFilter_P <> '' then begin
@@ -2381,7 +2352,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariantCode(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]): Code[10]
     var
         ItemVariant_LT: Record "Item Variant";
@@ -2409,7 +2379,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePrecalculation(ShowAllColours_P: Boolean; IsCalledFromTempAvailMatrix_P: Boolean; var WholeSaleAvailabilityFilter_PT: Record "BET FN Whole Sale Availability"; var WholeSaleAvailabilityTemp_PT: Record "BET FN Whole Sale Availability")
     var
         Item_LT: Record Item;
@@ -2684,7 +2653,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         until Item_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SkipCalculation(var AvailDateBuffer_PT: Record "BET FN Availability Date Buf"; SalesLine_PT: Record "Sales Line"; SizeCode_P: Code[10]; CompanyName_P: Text[30]): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -2767,7 +2735,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetQuantityInJournalLines(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
     // var
     //     ItemJnlLinePosTrans_LT: Record "Item Journal Line";
@@ -2807,7 +2774,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetFullAvail(var Text_P: Text[1024])
     var
         DecimalBuffer_L: Decimal;
@@ -2820,13 +2786,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             Text_P := HyphenTxt;//----
     end;
 
-    [Scope('OnPrem')]
     procedure SetDebugLevel(DebugLevel_P: Integer)
     begin
         DebugLevel_G := DebugLevel_P;
     end;
 
-    [Scope('OnPrem')]
     procedure DefaultItemHasNoItemVariant(ItemNo_P: Code[20]): Boolean
     var
         Item_LT: Record Item;
@@ -2842,7 +2806,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(ItemVariant_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSalesCrMemoFromReturnOrder(SalesReturnOrderNo_P: Code[20])
     var
         TempSalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;

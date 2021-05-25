@@ -368,7 +368,6 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
         OutstQty_G: Decimal;
         QtyInv_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure CreateLines(var SOToShipStat_PT: Record "BET FN Sales Ords Shp Stats")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -452,7 +451,6 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
         TempSOToShipStat_GTT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CalcValues()
     begin
         TempSOToShipStat_GTT.CalcSums("Order Quantity Total",

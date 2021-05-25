@@ -11,7 +11,6 @@ codeunit 5079210 "BET FN Lot Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure DisbandLotLine(var LotLine_PT: Record "BET FN Lot Line"; var LotSizeLine_PT: Record "BET FN Lot Line"; FieldNo_P: Integer)
     var
         RecRefSize_LTR: RecordRef;
@@ -29,7 +28,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         LotLine_PT."Total Quantity (Colour,Base)" := GetTotalsLotColourLine(LotLine_PT."Item No.", LotLine_PT."Lot Code", LotLine_PT.Colour, LotLine_PT."Size Run");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLotDetailLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; ItemVariantCode_P: Code[10]; Quantity_P: Decimal)
     var
         LotHeader_LT: Record "BET FN Lot Header";
@@ -47,7 +45,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         UpdateLotHeader(LotHeader_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertLotDetailLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; ItemVariantCode_P: Code[10]; Quantity_P: Decimal; LotVariantCode_P: Code[10])
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
@@ -71,7 +68,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         LotDetailLine_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ModifyLotDetailLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; VariantCode_P: Code[10]; Quantity_P: Decimal)
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
@@ -83,7 +79,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteLotDetailLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; VariantCode_P: Code[10])
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
@@ -92,7 +87,6 @@ codeunit 5079210 "BET FN Lot Mgt"
             LotDetailLine_LT.Delete(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant(ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]): Code[10]
     var
         ItemVar_LT: Record "Item Variant";
@@ -108,7 +102,6 @@ codeunit 5079210 "BET FN Lot Mgt"
             exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure CreateTempLotLines(ItemNo_P: Code[20]; LotCode_P: Code[10]; var LotLine_PT: Record "BET FN Lot Line"; SizeRun_P: Code[10]; var LotSizeLine_PT: Record "BET FN Lot Line"; AllColours_P: Boolean)
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
@@ -172,7 +165,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLotSizeLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; var LotLine_PT: Record "BET FN Lot Line"; SizeRun_P: Code[10]; var NextLineNo_P: Integer; var SizeLineNo_P: Integer)
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -250,7 +242,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLot(Item_PT: Record Item)
     var
         LotHeader_LT: Record "BET FN Lot Header";
@@ -272,7 +263,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         Page.Run(Page::"BET FN Lot Card", LotHeader_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLotHeader(var LotHeader_PT: Record "BET FN Lot Header"; ItemNo_P: Code[20]; LotCode_P: Code[10]; SizeRunGroup_P: Code[10]; SizeRun_P: Code[10])
     begin
         LotHeader_PT.Init();
@@ -287,7 +277,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         LotHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure GetLotColoutText(ItemNo_P: Code[20]; LotCode_P: Code[10]) ColourText_R: Text
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
@@ -340,7 +329,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         exit(LotDetailLine_LT.Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteLotFromSalesLine_FN(SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";

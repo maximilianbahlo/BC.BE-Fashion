@@ -35,7 +35,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         CalcNoOfBranches_G: Boolean;
         CalledFromPriceManagement_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure InsertInSeasonFromItemLedgerEntry(var ItemLedgerEntry: Record "Item Ledger Entry")
     var
         InSeasonItemTracking_LT: Record "BET FN In Season Item Trkg";
@@ -144,7 +143,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateMatrix(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"): Boolean
     var
         FilterControllingMatrix_LT: Record "BET FN In Season Ctrlg Mtx";
@@ -646,7 +644,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetFirstSalesPriceLine(Item_PT: Record Item; ColourCode_P: Code[35]): Decimal
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -678,7 +675,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         //  exit(PostedWhseReceiptLine_LT."Posting Date");
     end;
 
-    [Scope('OnPrem')]
     procedure CallCreateReduction(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; CompressionType_P: Option "Item Category",Item,"Item Colour",SKU; HideValidationDialog_P: Boolean): Boolean
     var
         Item_LT: Record Item;
@@ -826,7 +822,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ControllingMatrix_PT.ModifyAll("In Gross Sales Price Reduction", true);
     end;
 
-    [Scope('OnPrem')]
     procedure CallCreateRestacking(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; CompressionType_P: Option "Item Category",Item,"Item Colour",SKU)
     var
         RestackingNotPossibleErr: Label 'In compression type %1 is no restacking possible.', Comment = '%1';
@@ -865,7 +860,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CollectRestackings(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; PerColour_P: Boolean)
     // var
     //     Item_LT: Record Item;
@@ -921,7 +915,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcTotalCalendarWeeks(Date_P: Date): Integer
     begin
         //Bestimmung der Anzahl KW für LUG-Berechnung
@@ -934,7 +927,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             exit(Date2DWY(CalcDate('<CY>', Date_P), 2));
     end;
 
-    [Scope('OnPrem')]
     procedure GetCommissionSign(ItemNo_P: Code[20]): Boolean
     // var
     //     ColoursAssigned_LT: Record "Colours Assigned";
@@ -949,7 +941,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchRefPrice(Item_PT: Record Item; ColourCode_P: Code[35]; var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"): Decimal
     var
         Item_LT: Record Item;
@@ -971,7 +962,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         exit(AverageCost_L);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCurrentSeason(): Code[10]
     var
         Season_LT: Record "BET FN Season";
@@ -1024,7 +1014,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfRedExist(var ControllingMatrix_PTT: Record "BET FN In Season Ctrlg Mtx" temporary; var DocNo_P: Code[20]; var LineNo_P: Integer; var ReductionGrossSalesPrice_P: Decimal): Boolean
     var
         GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
@@ -1042,7 +1031,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfRestackExist(ItemNo_P: Code[20]; ColourCode_P: Code[35]): Boolean
     begin
         //TODO
@@ -1055,7 +1043,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         // exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateGrSalesPriceRedLine(var ControllingMatrix_PTT: Record "BET FN In Season Ctrlg Mtx" temporary; var GrossSalesPriceRedLine_PT: Record "BET FN Price Mgt Line"; HideDialog_P: Boolean)
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -1100,7 +1087,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateGrSalesPriceReductions(var ControllingMatrix_PTT: Record "BET FN In Season Ctrlg Mtx" temporary)
     var
         TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
@@ -1139,7 +1125,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         if ControllingMatrix_PTT.Get(MatrixEntryNo_L) then;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfNewPriceIsZero(var ControllingMatrix_PTT: Record "BET FN In Season Ctrlg Mtx" temporary): Boolean
     var
         TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
@@ -1148,7 +1133,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         exit(not TempControllingMatrix_LTT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure CreateGrossSalesPriceReductions(var ControllingMatrix_PTT: Record "BET FN In Season Ctrlg Mtx" temporary; CompressionType_P: Option "Item Category",Item,"Item Colour",SKU; HideValidationDialog_P: Boolean)
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -1163,13 +1147,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         DialogMgt_LC.CloseDialog();
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(Set_P: Boolean)
     begin
         HideDialog_G := Set_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCurrInventory(ItemNo_P: Code[20]; Colour_P: Code[35]; LocationFilter_P: Text; CompanyFilter_P: Text): Decimal
     var
         InSeasonItemTracking_LT: Record "BET FN In Season Item Trkg";
@@ -1187,7 +1169,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         exit(InSeasonItemTracking_LT."Inventory Modification");
     end;
 
-    [Scope('OnPrem')]
     procedure CalcProfit(var GrossSalesProfit_P: Decimal; CurrentGrossSalesPr_P: Decimal; UnitCost_P: Decimal)
     begin
         //ACHTUNG: Statt CalcProfit direkt nur noch GetGrossSalesProfit aufrufen!
@@ -2049,7 +2030,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcExpShipment(var InSeasonControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; ExpReceiptDate_P: Date) ExpShip: Integer
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -2101,7 +2081,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         exit(PurchaseLine_LT."Outstanding Quantity" + AdviceLine_LT."Outstanding Quantity");
     end;
 
-    [Scope('OnPrem')]
     procedure CalcExpShipmentFollMonths(var InSeasonControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; ExpReceiptDate_P: Date) ExpShip: Integer
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -2177,7 +2156,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         exit(not PurchLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastOrderNo(ItemNo_P: Code[20]; Colour_P: Code[35]): Code[20]
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -2243,7 +2221,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastReceiptDate(ItemNo_P: Code[20]; ColourCode_P: Code[35]; LocationCode_P: Code[20]): Date
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
@@ -2258,7 +2235,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastReceiptQuantity(ItemNo_P: Code[20]; ColourCode_P: Code[35]; LocationCode_P: Code[20]): Integer
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
@@ -2273,7 +2249,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetAverageGrSalesPriceAllColours(ItemNo_P: Code[20]): Decimal
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -2309,7 +2284,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         exit(AverageGrSalesPrice_L / ColoursAssigned_LT.Count());
     end;
 
-    [Scope('OnPrem')]
     procedure GetGrossSalesProfit(var InSeasonControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx") GrossSalesProfit_R: Decimal
     begin
         if not (InSeasonControllingMatrix_PT."Source Type" in [Database::Item, Database::"BET FN Colours Assigned"]) then begin
@@ -2383,7 +2357,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateMeasureActive(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; ColourCode_P: Code[35])
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
@@ -2410,7 +2383,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             ControllingMatrix_PT."In Gross Sales Price Reduction" := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIsPriceLinePrice(Item_PT: Record Item; ColourCode_P: Code[35]; UnitPrice_P: Decimal): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -2428,7 +2400,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetSwimmingLocation(CalcWithSwimmingLoc_P: Boolean)
     begin
         CalcWithSwimmingLoc_G := CalcWithSwimmingLoc_P;
@@ -2509,7 +2480,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCumulRealizedCalculation(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"): Decimal
     var
         TempControllingMatrix2_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
@@ -2540,7 +2510,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         exit(0);
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalcNoOfBranches(Set_P: Boolean)
     begin
         CalcNoOfBranches_G := Set_P;
@@ -2557,7 +2526,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             exit(PriceManagementDate_LT."Reduction Date");
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalcMode(CalcMode_P: Option Tracking,View)
     begin
         CalcMode_G := CalcMode_P;
@@ -2640,7 +2608,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCurrentTotalSalesRate(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; LocationFilter_P: Text; ItemNo_P: Code[20]; ColourCode_P: Code[35]): Decimal
     var
         CumSales_L: Decimal;
@@ -2709,13 +2676,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
               InSeasonControllingMatrix_PT.FieldCaption("Season Filter"));
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalledFromPriceManagement(Value_P: Boolean)
     begin
         CalledFromPriceManagement_G := Value_P;
     end;
 
-    [Scope('OnPrem')]
     procedure FillInSeasonLocationContMatrix(var InSeasonLocContMatrix_PT: Record "BET FN In Season Loc Cont Mtx"; var InSeasonControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx")
     var
         Location_LT: Record Location;
@@ -2799,13 +2764,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         InSeasonLocContMatrix_PT.SetRange("Location Code");
     end;
 
-    [Scope('OnPrem')]
     procedure SetSalesRateToFilter(Set_P: Decimal)
     begin
         SalesRateTo_G := Set_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetFromDateByFirstMovement(ItemCat_P: Code[20]; ItemNo_P: Code[20]; Colour_P: Code[35]; CompanyFilter_P: Text; LocationFilter_P: Text): Date
     var
         InSeasonItemTracking_LT: Record "BET FN In Season Item Trkg";

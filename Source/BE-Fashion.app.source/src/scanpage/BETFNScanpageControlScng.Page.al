@@ -708,7 +708,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit((WhseShipHeader_PT."BET FN Quantity In Package" + AddQty_P) <= WhseShipHeader_PT."BET FN Total Quantity");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"): Boolean
     begin
         // Adressprüfung
@@ -860,7 +859,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         UpdateQuantities();
     end;
 
-    [Scope('OnPrem')]
     procedure GetCustomer()
     var
         CommentLine_LT: Record "Comment Line";
@@ -974,7 +972,6 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWhseShipment(): Boolean
     begin
         if WarehouseShipmentHeader_GT."No." = '' then begin
@@ -986,7 +983,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPackageType(): Boolean
     var
         ScanPackageTypeFirstTxt: Label 'At first scan package type or select package manually.';
@@ -998,7 +994,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPackage(): Boolean
     var
         PackageDoesNotExistTxt: Label 'Package does not exist %1', Comment = '%1';
@@ -1016,7 +1011,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWeight(Weight_P: Decimal): Boolean
     var
         WeightMustNotBeNegativeTxt: Label 'The weight must not be negative';
@@ -1033,7 +1027,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckStep(Step_P: Integer; Input_P: Text): Boolean
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -1084,7 +1077,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure EvaluateInput()
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -1254,7 +1246,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         ClearValues(5);                                                          // ungültiger Wert
     end;
 
-    [Scope('OnPrem')]
     procedure GetItem(ItemNo_P: Code[20]): Boolean
     var
         ItemNotFoundTxt: Label 'Item %1 not found', Comment = '%1';
@@ -1277,7 +1268,6 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetColour(Colour_P: Code[20]): Boolean
     var
         ColourNotFoundTxt: Label 'Colour %1 not found', Comment = '%1';
@@ -1290,7 +1280,6 @@ page 5407509 "BET FN Scanpage Control Scng"
             exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSize(Size_P: Code[20]): Boolean
     var
         SizeNotFoundTxt: Label 'Size %1 not found', Comment = '%1';
@@ -1303,7 +1292,6 @@ page 5407509 "BET FN Scanpage Control Scng"
             exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure PackageLookUp(OpenThisPackage_P: Code[20])
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1363,7 +1351,6 @@ page 5407509 "BET FN Scanpage Control Scng"
             ClearValues(1);
     end;
 
-    [Scope('OnPrem')]
     procedure OpenShipmentForPosting()
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
@@ -1374,7 +1361,6 @@ page 5407509 "BET FN Scanpage Control Scng"
             SetError(ScanWhseShipFirstTxt);
     end;
 
-    [Scope('OnPrem')]
     procedure OpenShipment()
     begin
         //BEDAV bf LT 03.03.16...
@@ -1386,7 +1372,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         //...BEDAV bf LT 03.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure DirectShipmentPosting()
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1433,7 +1418,6 @@ page 5407509 "BET FN Scanpage Control Scng"
             SetError(ScanWhseShipFirstTxt);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBeforePosting(ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1504,14 +1488,12 @@ page 5407509 "BET FN Scanpage Control Scng"
             exit(StrSubstNo(QtyEanTxt, QtyTotalPacked_G, QtyTotal_G));
     end;
 
-    [Scope('OnPrem')]
     procedure SetParameter(OpenShipment_P: Code[10]; OpenPackage_P: Code[20])
     begin
         OpenShipment_G := OpenShipment_P;
         OpenPackage_G := OpenPackage_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetFormTopMost(NewTopMost_P: Boolean): Boolean
     begin
         // bringt die Windows Form in den Modus "always on top" - kein modales Fenster

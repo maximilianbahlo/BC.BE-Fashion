@@ -585,7 +585,6 @@ report 5079375 "BET FN Physical Invt Diff Lt"
         Phys__InventoryCaption_Control1117300079Lbl: Label 'Phys. Inventory';
         PostingDate_G: Date;
 
-    [Scope('OnPrem')]
     procedure SetRec(var MBLZ_P: Record "Item Journal Line")
     begin
         MBLZ_GT := MBLZ_P;

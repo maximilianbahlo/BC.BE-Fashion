@@ -152,7 +152,6 @@ page 5079203 "BET FN Event Subscription Ovv"
     var
         StyleExpression_G: Text[30];
 
-    [Scope('OnPrem')]
     procedure SetStyleExpression(EventSubscriptionBuffer_PT: Record "BET FN Event Subscription Buf"): Text[30]
     var
         StyleExpression_L: Text[30];

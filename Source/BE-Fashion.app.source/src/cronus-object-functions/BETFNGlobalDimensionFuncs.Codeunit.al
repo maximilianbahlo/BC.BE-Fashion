@@ -13,7 +13,6 @@ codeunit 5079404 "BET FN Global Dimension Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLocationGlobalDimCode_FN(GlobalDimCodeNo_P: Integer; LocationCode_P: Code[20]; NewDimValue_P: Code[20])
     var
         Location_LT: Record Location;

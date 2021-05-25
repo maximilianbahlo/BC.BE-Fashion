@@ -82,7 +82,6 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
         ItemNo_G: Code[20];
         OrderNo_G: Code[20];
 
-    [Scope('OnPrem')]
     procedure SetColours(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
     begin
         Rec.Reset();
@@ -100,7 +99,6 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetColours(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
     begin
         ColourEntryBuffer_PT.Reset();
@@ -116,7 +114,6 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewColour()
     var
         Colour_L: Code[35];
@@ -135,13 +132,11 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetItem(ItemNo_P: Code[20])
     begin
         ItemNo_G := ItemNo_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetOrderNo(OrderNo_P: Code[20])
     begin
         OrderNo_G := OrderNo_P;

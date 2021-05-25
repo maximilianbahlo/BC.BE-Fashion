@@ -421,7 +421,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
             Error(YouCannotPurchaseResourcesErr);
     end;
 
-    [Scope('OnPrem')]
     procedure EditTextLines()
     var
         AdvancedTextMgtLine_LT: Record "BET FN Advanced Text Mgt Ln";
@@ -462,7 +461,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSource(SourceArray_P: array[4, 3] of Text; TableNo_P: Integer)
     var
         i: Integer;
@@ -499,7 +497,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         "Source Table" := TableNo_P;
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateTextCategoryCode(SourceTableNo_P: Integer; TextCategoryCode_P: Code[10]; SectionType_P: Integer)
     var
         AdvTextMgtTableCatAss_LT: Record "BET FN Adv Txt Mgt Tab Cat";

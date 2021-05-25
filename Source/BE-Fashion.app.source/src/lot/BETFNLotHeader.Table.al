@@ -275,7 +275,6 @@ table 5079211 "BET FN Lot Header"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure ClearNoField(var Rec_PT: Record "BET FN Lot Line")
     begin
         Rec_PT."Field 1" := '';
@@ -300,7 +299,6 @@ table 5079211 "BET FN Lot Header"
         Rec_PT."Field 20" := '';
     end;
 
-    [Scope('OnPrem')]
     procedure DescriptionCreate(LotHead_PT: Record "BET FN Lot Header") LotDescription: Text[200]
     var
         LotLine_LT: Record "BET FN Lot Line";
@@ -335,7 +333,6 @@ table 5079211 "BET FN Lot Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TestOfIncluding(LotHead_PT: Record "BET FN Lot Header"; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColCode_P: Code[10]) Found: Boolean
     var
         LotLine_LT: Record "BET FN Lot Line";
@@ -437,7 +434,6 @@ table 5079211 "BET FN Lot Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEANCard(LotHead_PT: Record "BET FN Lot Header")
     var
         Item_LT: Record Item;
@@ -495,7 +491,6 @@ table 5079211 "BET FN Lot Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ShortDescriptionCreate(ItemNo_P: Code[20]; LotCode_P: Code[10]) LotDescription: Text[200]
     var
         LotHeader_LT: Record "BET FN Lot Header";

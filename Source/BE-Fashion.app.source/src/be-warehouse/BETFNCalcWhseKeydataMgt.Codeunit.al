@@ -11,7 +11,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CalcValues(BinContent_PT: Record "Bin Content"; var NegativeWhseActLine_P: Decimal; var NegatveTransferiLine_P: Decimal; var PositiveWhseActLine_P: Decimal; var PositiveTransferiLine_P: Decimal; var PhysicalInventory_P: Decimal)
     begin
         // beterna KWE 25.07.2019
@@ -63,7 +62,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         // ...Fashion WHS
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPhysicalInventory(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; ShowOnlyLines_P: Boolean) PhysicalInventory_RP: Decimal
     var
         WarehouseEntry_LT: Record "Warehouse Entry";
@@ -105,7 +103,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         PhysicalInventory_RP := InventoryQty_L - NegativeWhseActLine_L - NegatveTransferiLine_L;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQtyWhseActivityLine(ActivityTypeFilter_P: Option " ","Put-away",Pick,Movement,"Invt. Put-away","Invt. Pick",,,,,,,,,,All; ActionType_P: Option " ",Take,Place,,,,,,,,,,,,,All; ProcessType_P: Option Storage,"Whse. Replenishment",,,,,,,,,,,,,,All; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
@@ -152,7 +149,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure "-GetPositiveWhseActLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     begin
         OutputQty_RP := CalcQtyWhseActivityLine(3,                     // - Movement
@@ -167,7 +163,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                                 ShowOnlyLines_P);
     end;
 
-    [Scope('OnPrem')]
     procedure "-GetNegativWhseActLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     begin
         OutputQty_RP := CalcQtyWhseActivityLine(3,                     // - Movement
@@ -182,7 +177,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                                 ShowOnlyLines_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQtyTransferline(ItemNo_P: Code[20]; VariantCode_P: Code[10]; FromLocationCode_P: Code[10]; FromZoneCode_P: Code[10]; FromBinCode_P: Code[20]; ToLocationCode_P: Code[10]; ToZoneCode_P: Code[10]; ToBinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     var
         TransferLine_LT: Record "Transfer Line";
@@ -222,7 +216,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure "-GetPositiveTransferLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     begin
         OutputQty_RP := CalcQtyTransferline(ItemNo_P,
@@ -237,7 +230,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                            ShowOnlyLines_P);
     end;
 
-    [Scope('OnPrem')]
     procedure "-GetNegativTransferLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     begin
         OutputQty_RP := CalcQtyTransferline(ItemNo_P,
@@ -252,7 +244,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                            ShowOnlyLines_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcFreeAvailQtyForItemVariant(ItemNo_P: Code[20]; ItemVariant_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]) QtyInZone_RP: Decimal
     var
         BinContent_LT: Record "Bin Content";
@@ -300,7 +291,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         QtyInZone_RP := PhysicalInventory_L - WhseQuantity_L;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcOutstQtyToPickForWhseShptL(WhseShipmentDocumentNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -315,7 +305,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         exit(WarehouseShipmentLine_LT."Qty. Outstanding");
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQtyPickedForWhseShptLine(WhseShipmentDocumentNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -338,7 +327,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         exit(WarehouseShipmentLine_LT."Qty. Outstanding" - PackageLine_LT.Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPickedQtyForWhseShptL(WhseShipmentDocumentNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -353,14 +341,12 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         exit(PackageLine_LT.Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPackageLineQty(var PackageLine_PT: Record "BET FN Package Line"): Decimal
     begin
         PackageLine_PT.CalcFields(Quantity);
         exit(PackageLine_PT.Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPackageLineItemFilterQty(var PackageHeaderNo_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_P: Code[10]): Decimal
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -375,7 +361,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         exit(PackageLine_LT.Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure NoOfWhsePickingNotStarted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -401,7 +386,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         DialogMgt_LC.CloseDialog();
     end;
 
-    [Scope('OnPrem')]
     procedure NoOfWhsePickingStarted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -427,7 +411,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         DialogMgt_LC.CloseDialog();
     end;
 
-    [Scope('OnPrem')]
     procedure NoOfWhseSetReadyNotReady(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -454,7 +437,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         DialogMgt_LC.CloseDialog();
     end;
 
-    [Scope('OnPrem')]
     procedure WhseDayStatistic(var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var PackageHeader_PT: Record "BET FN Package Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
         PackageHeader_LT: Record "BET FN Package Header";

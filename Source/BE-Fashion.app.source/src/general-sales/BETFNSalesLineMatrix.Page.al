@@ -1130,7 +1130,6 @@ page 5079331 "BET FN Sales Line Matrix"
         [InDataSet]
         FieldEditable40_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Sales Line Matrix")
     begin
         Clear(SizeCaption_G);
@@ -1179,7 +1178,6 @@ page 5079331 "BET FN Sales Line Matrix"
         // ...FN ROP 13.06.18
     end;
 
-    [Scope('OnPrem')]
     procedure CheckVariantExists(LotLine_PT: Record "BET FN Sales Line Matrix"; FieldNo_P: Integer) ItemVarFound: Boolean
     var
         ItemVar_LT: Record "Item Variant";
@@ -1211,7 +1209,6 @@ page 5079331 "BET FN Sales Line Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DefPrefacing(SalesLine_PT: Record "Sales Line"; Prefacing_P: Boolean)
     begin
         Rec.Prefacing := Prefacing_P;

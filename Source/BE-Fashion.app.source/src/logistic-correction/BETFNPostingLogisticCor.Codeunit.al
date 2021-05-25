@@ -11,7 +11,6 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure PostCorrectionDoc(var LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";

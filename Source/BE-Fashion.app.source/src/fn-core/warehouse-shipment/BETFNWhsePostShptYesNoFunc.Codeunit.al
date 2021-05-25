@@ -9,7 +9,6 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure WhsePostShipmentYesNo_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; var HideDialog_P: Boolean; var Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
@@ -52,7 +51,6 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
 
     end;
 
-    [Scope('OnPrem')]
     procedure IfCombineShipment_FN(WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"): Boolean
     var
         SalesHeader_LT: Record "Sales Header";
@@ -63,7 +61,6 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
         exit(SalesHeader_LT."Combine Shipments");
     end;
 
-    [Scope('OnPrem')]
     procedure IfTransferCustomer_FN(WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"): Boolean
     var
         SalesHeader_LT: Record "Sales Header";

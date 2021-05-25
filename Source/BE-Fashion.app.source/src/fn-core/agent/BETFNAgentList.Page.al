@@ -179,7 +179,6 @@ page 5079239 "BET FN Agent List"
         CurrPage.Editable(not CurrPage.LookupMode());
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter_FN(): Text
     var
         Agent: Record "BET FN Agent";

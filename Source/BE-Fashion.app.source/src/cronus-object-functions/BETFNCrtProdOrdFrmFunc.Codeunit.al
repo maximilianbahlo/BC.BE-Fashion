@@ -11,7 +11,6 @@ codeunit 5138714 "BET FN Crt Prod Ord Frm Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillTimeStampsOnProductionOrder(var ProductionOrder_PT: Record "Production Order")
     begin
         // beterna CLI 29.07.19 aus COD 99000792 Fkt. CreateProdOrder

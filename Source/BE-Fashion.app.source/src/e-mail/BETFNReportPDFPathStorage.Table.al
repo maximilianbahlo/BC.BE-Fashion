@@ -75,7 +75,6 @@ table 5079421 "BET FN Report PDF Path Storage"
         TestField("Report ID");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckStr(StrToCheck_P: Text[250])
     var
         InvalidCharactersErr: Label ' Do not use following characters: "äÄöÖüÜ".';

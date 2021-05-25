@@ -161,7 +161,6 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
         FinancialYear_G: Code[10];
         ReportCaption_G: Text;
 
-    [Scope('OnPrem')]
     procedure CalcAmounts()
     var
         PlanCube_LT: Record "BET FN Planning Value Cube";
@@ -191,7 +190,6 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetDocumentNo(DocNo_P: Code[20])
     var
         PlanDoc_LT: Record "BET FN Planning Document";

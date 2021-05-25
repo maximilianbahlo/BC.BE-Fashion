@@ -1053,7 +1053,6 @@ page 5232687 "BET FN Item View Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DrillDownMovement(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; FieldNo_P: Integer)
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -1120,7 +1119,6 @@ page 5232687 "BET FN Item View Matrix"
         Rec.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowWeekNosAndMonthCaption()
     var
         CurrentWeekLbl: Label 'CW';
@@ -1140,7 +1138,6 @@ page 5232687 "BET FN Item View Matrix"
         MonthCaption_G[4] := '11,' + '' + ',' + '3' + ',' + FollowingMonthsLbl;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCurrMonthCaption(Date_L: Date): Text
     var
         JanuaryLbl: Label 'January';
@@ -1184,7 +1181,6 @@ page 5232687 "BET FN Item View Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCurrRec()
     begin
         Rec.Reset();
@@ -1192,7 +1188,6 @@ page 5232687 "BET FN Item View Matrix"
         if Rec.Find() then;
     end;
 
-    [Scope('OnPrem')]
     procedure GOnAfterValidate(VarType_L: Option ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType,Location,,,,,,Company,StartDate,PriceGroup)
     var
         ConfirmBoolean_L: Boolean;
@@ -1227,7 +1222,6 @@ page 5232687 "BET FN Item View Matrix"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateReductionAmount()
     begin
         Clear(ReductionSum_G);
@@ -1236,7 +1230,6 @@ page 5232687 "BET FN Item View Matrix"
         ReductionSum_G := Rec."Total Reduction Amount";
     end;
 
-    [Scope('OnPrem')]
     procedure SaveRecords(): Boolean
     var
         InSeasonControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx";
@@ -1325,7 +1318,6 @@ page 5232687 "BET FN Item View Matrix"
         GrossSalesProfitCumulative_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure OpenInSeasonContLocationMatrix()
     var
         TempInSeasonLocContMatrix_LTT: Record "BET FN In Season Loc Cont Mtx" temporary;

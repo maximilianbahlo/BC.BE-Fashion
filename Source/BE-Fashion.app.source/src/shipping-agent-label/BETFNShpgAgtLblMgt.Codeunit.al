@@ -27,7 +27,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         RunMode_G: Integer;
         GlobalLineSpacer_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetMode_Ship(ZplPath_P: Text; ImageFileFormat_P: Text; NewFilePath_P: Text)
     begin
         RunMode_G := 10;
@@ -36,7 +35,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         NewFilePath_G := NewFilePath_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateShipment(var SalBufferHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalBufferLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     var
         ShipAgLabelDHLI_LC: Codeunit "BET FN Shpg Agt Lbl DHL Intshp";
@@ -159,7 +157,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateShipment_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
     var
         CreateReturnLabel_L: Boolean;
@@ -332,7 +329,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateShipment_PstWhseShipment(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
     var
         CreateReturnLabel_L: Boolean;
@@ -498,7 +494,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateShipment_Package(PackageHeader_PT: Record "BET FN Package Header"; PrintLabel_P: Boolean)
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -513,7 +508,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         CreateShipment_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.", PrintLabel_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateShipment_PackagePstShip(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; PrintLabel_P: Boolean)
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
@@ -528,7 +522,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         CreateShipment_PstWhseShipment(PostedWhseShipmentHeader_LT, PackageHeaderArchive_PT."No.", PrintLabel_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateShipment_SalesHeader(SalesHeader_PT: Record "Sales Header"; PrintLabel_P: Boolean)
     var
         CreateReturnLabel_L: Boolean;
@@ -660,7 +653,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetLabel(var SalBufferHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalBufferLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     var
         ShipAgLabelDHLI_LC: Codeunit "BET FN Shpg Agt Lbl DHL Intshp";
@@ -729,7 +721,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetLabel_Package(PackageHeader_PT: Record "BET FN Package Header"; PrintLabel_P: Boolean)
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -752,7 +743,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLabel_PackageArchive(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; PrintLabel_P: Boolean)
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
@@ -778,7 +768,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLabel_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
     var
         TempSalBufferHeader_LTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary;
@@ -852,7 +841,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetLabel_PstdWhseShipment(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
     var
         TempSalBufferHeader_LTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary;
@@ -928,13 +916,11 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetLabel_SalesHeader(SalesHeader_PT: Record "Sales Header"; PrintLabel_P: Boolean)
     begin
         Error('Funktion muss zunächst realisiert werden.');
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteShipment(var SalBufferHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalBufferLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     var
         ShipAgLabelDHLI_LC: Codeunit "BET FN Shpg Agt Lbl DHL Intshp";
@@ -1007,7 +993,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteShipment_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text)
     var
         TempSalBufferHeader_LTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary;
@@ -1081,7 +1066,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteShipment_Package(PackageHeader_PT: Record "BET FN Package Header")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -1104,13 +1088,11 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteShipment_SalesHeader(SalesHeader_PT: Record "Sales Header")
     begin
         Error('Funktion muss zunächst realisiert werden.');
     end;
 
-    [Scope('OnPrem')]
     procedure TrackParcel(var SalBufferHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalBufferLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary; var SalTracking_PTT: Record "BET FN Shipping Agt Trkg Buf" temporary)
     var
         ShipAgLabelDHLV_LC: Codeunit "BET FN Shpg Agt Lbl DHL Ship";
@@ -1184,7 +1166,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure TrackParcel_Package(PackageHeader_PT: Record "BET FN Package Header")
     var
         TempSalBufferHeader_LTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary;
@@ -1260,7 +1241,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure TrackParcel_PackageArchive(PackageHeaderArchive_PT: Record "BET FN Package Header Archive")
     var
         TempSalBufferHeader_LTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary;
@@ -1336,7 +1316,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure TrackParcel_TrackingNo(ShippingAgentTackingNo_PT: Record "BET FN Shipping Agent Trkg No")
     var
         TempSalBufferHeader_LTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary;
@@ -1409,7 +1388,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetLabelFromExternalDocuments_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text)
     var
         ShipAgLabelSetup_LT: Record "BET FN Shipping Agt Lbl Setup";
@@ -1452,7 +1430,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLabelFromExternalDocuments_Package(PackageHeader_PT: Record "BET FN Package Header")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -1464,7 +1441,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         GetLabelFromExternalDocuments_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure GetLabelFromExternalDocuments_SalesHeader(SalesHeader_PT: Record "Sales Header")
     begin
         Error('Funktion muss zunächst realisiert werden.');
@@ -1796,7 +1772,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             exit(CurrCode_P);
     end;
 
-    [Scope('OnPrem')]
     procedure InitSetup(var ShipAgLabelSetup_PT: Record "BET FN Shipping Agt Lbl Setup")
     var
         AttachmentType_LT: Record "BET FN Attachment Type";
@@ -1931,7 +1906,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         ShipAgLabelUrl_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure Base64ToFile(Base64Text_P: BigText; FilePath_P: Text; Rotate_P: Boolean): Boolean
     var
         FileMgt_LC: Codeunit "File Management";
@@ -1971,7 +1945,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure EventJnlStart(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup")
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -1984,7 +1957,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_PT, false);
     end;
 
-    [Scope('OnPrem')]
     procedure EventJnlFinish(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileName_P: Text[250])
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -2433,7 +2405,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             Error(EmailNotValidErr, CheckedMail_R);
     end;
 
-    [Scope('OnPrem')]
     procedure GetShippingAgentPackageType(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; var InterfaceType_P: Enum "BET FN Shipping Agent")
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
@@ -2457,7 +2428,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         InterfaceType_P := ShippingAgent_LT."BET FN Interface Type";
     end;
 
-    [Scope('OnPrem')]
     procedure PackageHeaderArchivePrintDefaultLabel(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; CheckPackageHeader_P: Boolean)
     var
         PackageArchiveLabel_LR: Report "BET FN FREE REPORT 1";
@@ -2845,7 +2815,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         exit(LastHttpStatus_G);
     end;
 
-    [Scope('OnPrem')]
     procedure SaveRequestToFile(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; var RequestText_P: BigText; FileExt_P: Text; InterfaceType_P: Enum "BET FN Shipping Agent") FileName_R: Text[250]
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -2923,7 +2892,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SaveRestRequestToFile(var Parameter_P: Text; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; FileExt_P: Text; InterfaceType_P: Enum "BET FN Shipping Agent") FileName_R: Text[250]
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -3094,7 +3062,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBufferHeader(var SalBufferHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; ShowError_P: Boolean): Boolean
     var
         ShippingAgent_LT: Record "Shipping Agent";
@@ -3428,7 +3395,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBufferLine(var SalBufferHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalBufferLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary; ShowError_P: Boolean): Boolean
     var
         SalSetup_LT: Record "BET FN Shipping Agt Lbl Setup";
@@ -3652,7 +3618,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure PrintFile(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FilePath_P: Text; Printer_P: Text; LabelFileType_P: Enum "BET FN Shipping Agent Label File Type"; InterfaceType_P: Enum "BET FN Shipping Agent"; Preview_P: Boolean)
     var
         DefaultPrinter_L: Text;
@@ -3681,7 +3646,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure RePrintLabel_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text; AskBeforePrint_P: Boolean; Preview_P: Boolean)
     var
         ShipAgLabelSetup_LT: Record "BET FN Shipping Agt Lbl Setup";
@@ -3855,7 +3819,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             Error(CouldNotFindLinkedShippingLabelErr, TableCaption_L, DocumentNo_L);
     end;
 
-    [Scope('OnPrem')]
     procedure RePrintLabel_PstWhseShipment(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; PackageNoFilter_P: Text; AskBeforePrint_P: Boolean; Preview_P: Boolean)
     var
         ShipAgLabelSetup_LT: Record "BET FN Shipping Agt Lbl Setup";
@@ -4030,7 +3993,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             Error(CouldNotFindLinkedShippingLabelErr, TableCaption_L, DocumentNo_L);
     end;
 
-    [Scope('OnPrem')]
     procedure RePrintLabel_Package(PackageHeader_PT: Record "BET FN Package Header"; AskBeforePrint_P: Boolean; Preview_P: Boolean)
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -4042,7 +4004,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         RePrintLabel_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.", AskBeforePrint_P, Preview_P);
     end;
 
-    [Scope('OnPrem')]
     procedure RePrintLabel_ArchPackage(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; AskBeforePrint_P: Boolean; Preview_P: Boolean)
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -4061,7 +4022,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             RePrintLabel_WhseShipment(WarehouseShipmentHeader_LT, PackageHeaderArchive_PT."No.", AskBeforePrint_P, Preview_P);
     end;
 
-    [Scope('OnPrem')]
     procedure RePrintLabel_SalesHeader(SalesHeader_PT: Record "Sales Header"; Preview_P: Boolean)
     // var
     //     TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
@@ -4701,7 +4661,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SaveZplToImage(ZplPath_P: Text; ImageFileFormat_P: Text; NewFilePath_P: Text): Boolean
     var
         ShipAgLabelSetup_LT: Record "BET FN Shipping Agt Lbl Setup";

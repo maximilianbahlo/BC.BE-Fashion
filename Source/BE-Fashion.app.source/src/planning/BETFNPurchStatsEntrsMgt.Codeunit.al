@@ -10,7 +10,6 @@ codeunit 5138640 "BET FN Purch Stats Entrs Mgt"
         RebuildWithSQL();
     end;
 
-    [Scope('OnPrem')]
     procedure RebuildWithSQL()
     var
     // ODBCConnection_L: Automation;

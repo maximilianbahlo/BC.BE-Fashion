@@ -269,7 +269,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         PDMSetup_GT: Record "BET FN PDM Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(): Boolean
     begin
         // beterna FD 21.06.17
@@ -279,7 +278,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TestNoSeries()
     begin
         // beterna FD 21.06.17
@@ -287,7 +285,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         PDMSetup_GT.TestField("Prod. Admeasurement Scale Nos.");
     end;
 
-    [Scope('OnPrem')]
     procedure GetNoSeriesCode(): Code[20]
     begin
         // beterna FD 21.06.17
@@ -295,7 +292,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         exit(PDMSetup_GT."Prod. Admeasurement Scale Nos.");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateAdmeasurement(Item_LP: Record Item)
     var
         AdmeasProdDev_LT: Record "BET FN Admeas Prod Dvlpmt";
@@ -343,7 +339,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             until SizeRunsAssi_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewAdmeasurement(ItemNo_P: Code[20]; SizeRun_P: Code[10]): Code[20]
     var
         AdmeasProdDev_LT: Record "BET FN Admeas Prod Dvlpmt";
@@ -363,7 +358,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         exit(AdmeasProdDev_LT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewRecording(AdmeasProdDev_PT: Record "BET FN Admeas Prod Dvlpmt"; Confirm_P: Boolean)
     var
         AdmeasProdRecordingHeader_LT: Record "BET FN Admeas Prod Rcdg Hdr";
@@ -377,7 +371,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TransferTemplate(var AdmeasProdDev_PT: Record "BET FN Admeas Prod Dvlpmt")
     var
         AdmeasProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
@@ -453,7 +446,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         // ...beterna FD 22.06.17
     end;
 
-    [Scope('OnPrem')]
     procedure SetTemplateColumn(var AdmeasProdDev_PT: Record "BET FN Admeas Prod Dvlpmt")
     var
         AdmeasProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
@@ -496,7 +488,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetStatus(var LP_AdmeasurementScale: Record "BET FN Admeas Prod Dvlpmt"; P_Status: Option Open,Released)
     var
         CannotBeReleasedErr: Label '%1 %2 cannot be released, because of existing open recordings.', Comment = '%1, %2';
@@ -511,7 +502,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         LP_AdmeasurementScale.Validate(Status, P_Status);
     end;
 
-    [Scope('OnPrem')]
     procedure CopyValuesOnSameRecord(AdmeasProdDevelop_LP: Record "BET FN Admeas Prod Dvlpmt")
     var
         AdmeasScaleProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
@@ -591,7 +581,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateOverwatch(var AdmeasProdDevelopment_PT: Record "BET FN Admeas Prod Dvlpmt")
     begin
         // beterna FD 22.06.17

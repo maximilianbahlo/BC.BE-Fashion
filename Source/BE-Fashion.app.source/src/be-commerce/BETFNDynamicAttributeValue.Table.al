@@ -131,7 +131,6 @@ table 5407549 "BET FN Dynamic Attribute Value"
         WebshopMgt_GC: Codeunit "BET FN WS Mgt";
         SkipConfirm_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetSkipConfirm(SkipConfirm_P: Boolean)
     begin
         SkipConfirm_G := SkipConfirm_P;

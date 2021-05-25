@@ -15,7 +15,6 @@ codeunit 5232576 "BET FN Sales Explode BOM Funcs"
     /// Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.
     /// </summary>
     /// <param name="SalesLine_PT"></param>
-    [Scope('OnPrem')]
     procedure CheckVariantCodeInSalesLine(SalesLine_PT: Record "Sales Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -32,7 +31,6 @@ codeunit 5232576 "BET FN Sales Explode BOM Funcs"
     /// </summary>
     /// <param name="BOMComponent_PT"></param>
     /// <param name="SalesLine_PT"></param>
-    [Scope('OnPrem')]
     procedure SetBOMFilters(var BOMComponent_PT: Record "BOM Component"; SalesLine_PT: Record "Sales Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -46,7 +44,6 @@ codeunit 5232576 "BET FN Sales Explode BOM Funcs"
     /// Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.
     /// </summary>
     /// <param name="BOMComponent_PT"></param>
-    [Scope('OnPrem')]
     procedure CheckVariantCodeInBOM(BOMComponent_PT: Record "BOM Component")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -63,7 +60,6 @@ codeunit 5232576 "BET FN Sales Explode BOM Funcs"
     /// </summary>
     /// <param name="ToSalesLine_PT"></param>
     /// <param name="SalesLine_PT"></param>
-    [Scope('OnPrem')]
     procedure SetSalesLineDiscount(var ToSalesLine_PT: Record "Sales Line"; SalesLine_PT: Record "Sales Line")
     begin
         if SalesLine_PT."Line Discount %" <> 0 then

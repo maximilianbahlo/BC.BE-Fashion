@@ -34,7 +34,6 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     // Start Avis erstellen
 
-    [Scope('OnPrem')]
     procedure CreateAdvDocFromPostedWhseRcpt(PostedWhseRcptNo_P: Code[20])
     var
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
@@ -260,7 +259,6 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWhseRequest(AdviceHeader_PT: Record "BET FN Advice Header"; Manuelle_P: Boolean)
     var
         WhseRequest_LT: Record "Warehouse Request";
@@ -298,7 +296,6 @@ codeunit 5079203 "BET FN Advice Mgt"
     // Ende Avis erstellen
     // Start Avis buchen (UA)
 
-    [Scope('OnPrem')]
     procedure PostReceiveTransfer(AdviceHeaderNo_P: Code[20])
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
@@ -486,7 +483,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         end; //BEDAV FD 21.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure CreateItemJnlLineTransfer(AdviceHeader_PT: Record "BET FN Advice Header"; AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; DocumentNo_P: Code[20])
     var
         Location_LT: Record Location;
@@ -536,7 +532,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         OnAfterCreateItemJnlLineTransfer(ItemJnlIne_PT, AdviceLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateItemJnlLineTransferQM(AdviceHeader_PT: Record "BET FN Advice Header"; AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; DocumentNo_P: Code[20])
     var
         Location_LT: Record Location;
@@ -599,7 +594,6 @@ codeunit 5079203 "BET FN Advice Mgt"
     // Ende Avis buchen (UA)
     // Start Avis buchen (Differenzen)
 
-    [Scope('OnPrem')]
     procedure PostNegAdj(AdviceHeader_PT: Record "BET FN Advice Header"; SkipCheckQtyToReceive_P: Boolean)
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -653,7 +647,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateItemJnlLinePosAdj(AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; UnitCostLCY_P: Decimal; Quantity_P: Decimal; GenBusPostingGroup_P: Code[20]; DocumentNo_P: Code[20])
     var
         GLSetup_LT: Record "General Ledger Setup";
@@ -724,7 +717,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         OnAfterCreateItemJnlLinePosAdj(ItemJnlIne_PT, AdviceLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateItemJnlLineNegAdj(AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; Quantity_P: Decimal; GenBusPostingGroup_P: Code[20]; DocumentNo_P: Code[20])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -800,7 +792,6 @@ codeunit 5079203 "BET FN Advice Mgt"
     // Ende Avis buchen (Differenzen)
     // Start Storno Lieferung
 
-    [Scope('OnPrem')]
     procedure UndoReceiptFromAdvice(AdviceHeader_PT: Record "BET FN Advice Header")
     var
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
@@ -876,7 +867,6 @@ codeunit 5079203 "BET FN Advice Mgt"
             Message(NothingToUndoMsg);
     end;
 
-    [Scope('OnPrem')]
     procedure CancelAdvice(AdviceNo_P: Code[20])
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
@@ -916,7 +906,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         OnAfterCancelAdvice(AdviceLine_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteWhseRequest(AdviceHeader_PT: Record "BET FN Advice Header")
     var
         WhseRequest_LT: Record "Warehouse Request";
@@ -933,7 +922,6 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     // Ende Storno Lieferung
 
-    [Scope('OnPrem')]
     procedure CreatePostedDocument(AdviceHeader_PT: Record "BET FN Advice Header"; Finish_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1006,7 +994,6 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FinishAdvice(var AdviceHeader_PT: Record "BET FN Advice Header"; SkipCheckQtyToReceive_P: Boolean)
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -1100,7 +1087,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetUnitCostLCY(Orderno_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -1147,7 +1133,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         exit(UnitCostLCY_L);
     end;
 
-    [Scope('OnPrem')]
     procedure FinishAdviceAfterPostingWhsReceipt(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1175,7 +1160,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         PostedAdvPerPostedWhsRecNo_LQ.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateOrderTypeAdvHeader(var AdvHeader_PT: Record "BET FN Advice Header")
     var
         AdvLine_LT: Record "BET FN Advice Line";
@@ -1210,7 +1194,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         AdvHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure Navigate(PostingDate_P: Date; DocumentNo_P: Code[20])
     var
         NavigateForm: Page Navigate;
@@ -1219,7 +1202,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         NavigateForm.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfDeleteOrderLine(PurchLine_PT: Record "Purchase Line")
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -1240,14 +1222,12 @@ codeunit 5079203 "BET FN Advice Mgt"
             Error(AdviceLineExistsErr, AdviceLine_LT."Document No.", AdviceLine_LT."Line No.");
     end;
 
-    [Scope('OnPrem')]
     procedure SetWhseReceiptHeader(WhseReceiptHeader_PT: Record "Warehouse Receipt Header")
     begin
         WhseReceiptHeader_GT := WhseReceiptHeader_PT;
         IsCalledFromWhseRcptPosting_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateStatisticTables(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
         ReceiptDifferences_LT: Record "BET FN Receipt Difference";
@@ -1271,7 +1251,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfUncanceledAdviceExists(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound_P: Boolean; DocLineNo_P: Integer)
     var
         ReceiptBelongsToAdviceErr: Label 'For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.', Comment = '%1';
@@ -1282,7 +1261,6 @@ codeunit 5079203 "BET FN Advice Mgt"
                 Error(ReceiptBelongsToAdviceErr, PurchRcptLine_PT."Document No.");
     end;
 
-    [Scope('OnPrem')]
     local procedure CheckUncanceledAdviceExists(PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"): Boolean
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -1299,7 +1277,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure RunAdviceLinesLookup(SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; SourceLineNo_P: Integer; SourceSubLineNo_P: Integer)
     var
         AdviceLine_LT: Record "BET FN Advice Line";

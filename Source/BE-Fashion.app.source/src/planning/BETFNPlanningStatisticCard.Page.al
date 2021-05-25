@@ -364,7 +364,6 @@ page 5138664 "BET FN Planning Statistic Card"
         SeasonFilter_G: Text;
         CountryFilter_G: Text;
 
-    [Scope('OnPrem')]
     procedure UpdateValues()
     begin
         TempPlanStat_GTT.Reset();

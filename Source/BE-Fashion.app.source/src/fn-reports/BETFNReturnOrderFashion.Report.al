@@ -1747,7 +1747,6 @@ report 5079321 "BET FN Return Order Fashion"
         AmountLbl: Label 'Amount';
         ReturnReasonLbl: Label 'Return Reason';
 
-    [Scope('OnPrem')]
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

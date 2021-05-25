@@ -12,7 +12,6 @@ codeunit 5138725 "BET FN Whse Activ Hdr Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLines_FN(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; FieldNo_P: Integer)
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";

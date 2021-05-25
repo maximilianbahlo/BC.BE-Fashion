@@ -192,7 +192,6 @@ table 5079374 "BET FN NOS Proposal Header"
         PrListLine_GT: Record "BET FN NOS Proposal Line";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldDoc_PT: Record "BET FN NOS Proposal Header"): Boolean
     begin
         NOSHeader_GT := Rec;

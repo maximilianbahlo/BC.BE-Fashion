@@ -92,7 +92,6 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FDimCodeCaption_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
     var
         Dim: Record "BET FN Fashion Dimensions";
@@ -102,7 +101,6 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit(DimFieldCaption);
     end;
 
-    [Scope('OnPrem')]
     procedure FDimDescription_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
     var
         Dim: Record "BET FN Fashion Dimensions";
@@ -112,7 +110,6 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit(DimFieldCaption);
     end;
 
-    [Scope('OnPrem')]
     procedure FDimFilterCaption_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
     var
         Dim: Record "BET FN Fashion Dimensions";
@@ -130,7 +127,6 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     local procedure GetSizeAndTranslate(CaptionExpr_P: Text[80]): Text[30]
     var
         Size_LT: Record "BET FN Sizes Assigned";
@@ -161,7 +157,6 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     local procedure SizeTranslate_FN(CaptionExpr_P: Text[80]): Text[30]
     var
         SizeRunType_L: Text[80];
@@ -184,7 +179,6 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     local procedure DimTranslate(CaptionExpr_P: Text[80]): Text[30]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -379,7 +373,6 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     local procedure GetPlanningIndexAndTran(CaptionExpr_P: Text[80]): Text[30]
     var
         PlanningDocumentLevel_LT: Record "BET FN Planning Document Level";
@@ -424,7 +417,6 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     local procedure DimCaptionClassTranslate(Language: Integer; CaptionExpr: Text): Text
     var
         GeneralLedgerSetup_LT: Record "General Ledger Setup";

@@ -527,7 +527,6 @@ report 5407805 "BET FN Transfer Receipt Barc"
         SalesPrice_CaptionLbl: Label 'Sales Price';
         TotalQty_CaptionLbl: Label 'Total Quantity';
 
-    [Scope('OnPrem')]
     procedure SetLayoutOfPrint(Layout_P: Option " ",Deckblatt,"Deckblatt+Detail")
     begin
         Layout_G := Layout_P;

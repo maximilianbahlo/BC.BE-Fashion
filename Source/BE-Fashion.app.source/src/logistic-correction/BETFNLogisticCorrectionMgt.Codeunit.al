@@ -9,7 +9,6 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure InsertEANFromBarcodeToLogisticCorrDocumentline(var Barcode_P: Code[20]; IsCancel_P: Boolean; LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
     var
         EAN_LT: Record "BET FN EAN";
@@ -77,7 +76,6 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         Barcode_P := '';
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastScanInformation(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[10]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         EAN_LT: Record "BET FN EAN";
@@ -104,7 +102,6 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         QtyTotalScanned_P := LogisticCorrectionLine_LT.Quantity;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCompletlyInventory(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; Confirm_P: Boolean)
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";

@@ -658,7 +658,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
         [InDataSet]
         Editable_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowSize(WarehouseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx")
     var
         FieldTab_L: Record "Field";
@@ -680,37 +679,31 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
             until FieldTab_L.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetShipZero()
     begin
         WhseReceiptLineMatrixMgmt_GC.SetShipToZero(Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure SetFirstComplete()
     begin
         WhseReceiptLineMatrixMgmt_GC.SetShipToFirstDate(Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure SetAllQuantities()
     begin
         WhseReceiptLineMatrixMgmt_GC.SetShipToAllQuantities(Rec, LocationFilter_G, DocumentNoFilter_G, DateFilter_G);
     end;
 
-    [Scope('OnPrem')]
     procedure SetOrderQuantities()
     begin
         WhseReceiptLineMatrixMgmt_GC.SetShipToOrderQuantities(Rec, LocationFilter_G, DocumentNoFilter_G, DateFilter_G);
     end;
 
-    [Scope('OnPrem')]
     procedure LineDisband(WHRL_R_L: Record "Warehouse Receipt Line")
     begin
         WhseReceiptLineMatrixMgmt_GC.DisbandReceiptLineMatrix(Rec, WHRL_R_L);
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilters(WHRL_LT: Record "Warehouse Receipt Line"; LocationFilter_L: Text[1024]; DocumentNoFilter_L: Text[1024]; DateFilter_L: Text[1024]): Boolean
     var
         WarehouseReceiptLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";

@@ -15,13 +15,11 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
         TotalBoxesTxt: Label 'Total No. of Boxes';
 
-    [Scope('OnPrem')]
     procedure OnInitPage()
     begin
         GetChartSetupForCurrentUser();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         NoOfPeriods_L: Integer;
@@ -38,7 +36,6 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         AdviceHeader_LT: Record "BET FN Advice Header";

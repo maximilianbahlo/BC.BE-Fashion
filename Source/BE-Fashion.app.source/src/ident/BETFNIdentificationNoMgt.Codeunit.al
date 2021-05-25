@@ -14,7 +14,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure InsertReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal)
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -662,7 +661,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservationEntry_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure ReduceReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card")
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -940,7 +938,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
         IdentCard_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateIdentCardFromResEntry(ReservationEntry_PT: Record "Reservation Entry")
     var
         IdentCard_LT: Record "BET FN Identification Card";
@@ -1103,7 +1100,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure AddFNFieldsResEntry(var ReservationEntry_PT: Record "Reservation Entry")
     var
         Item_LT: Record Item;
@@ -1122,7 +1118,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateIdentNoFromWHReceipt(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
@@ -1174,7 +1169,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
             until WarehouseReceiptLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateIdentNoFromPurchOrder(PurchaseHeader_PT: Record "Purchase Header")
     var
         Item_LT: Record Item;

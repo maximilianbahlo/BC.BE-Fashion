@@ -197,7 +197,6 @@ page 5079283 "BET FN ID No Reserv Entrs"
         TransLine_GT: Record "Transfer Line";
         ReservEngineMgt_GC: Codeunit "Reservation Engine Mgt.";
 
-    [Scope('OnPrem')]
     procedure LookupReservedFor()
     var
         ReservEntry_LT: Record "Reservation Entry";
@@ -206,7 +205,6 @@ page 5079283 "BET FN ID No Reserv Entrs"
         LookupReserved(ReservEntry_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure LookupReservedFrom()
     var
         ReservEntry_LT: Record "Reservation Entry";
@@ -215,7 +213,6 @@ page 5079283 "BET FN ID No Reserv Entrs"
         LookupReserved(ReservEntry_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure LookupReserved(ReservEntry_PT: Record "Reservation Entry")
     begin
         case ReservEntry_PT."Source Type" of

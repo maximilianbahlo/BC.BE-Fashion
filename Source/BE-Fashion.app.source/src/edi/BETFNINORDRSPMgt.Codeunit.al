@@ -22,7 +22,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         EDIPartner_GT: Record "BET FN EDI Partner";
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ImportFromFile(FileName_P: Text[250])
     var
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
@@ -223,7 +222,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         BatchProcessInORDRSP(TempINORDRSPHeaderTemp_LTT, true);
     end;
 
-    [Scope('OnPrem')]
     procedure BatchCheckINORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header")
     var
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
@@ -255,7 +253,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"): Boolean
     var
         INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
@@ -408,7 +405,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         exit(not INORDRSPHeader_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINORDRSPLine(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -574,7 +570,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         exit(not INORDRSPLine_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckFields(var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -629,7 +624,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure BatchProcessInORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; FileImport_P: Boolean): Boolean
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -662,7 +656,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartProcessInORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; FileImport_P: Boolean)
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -682,7 +675,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; FileImport_P: Boolean): Boolean
     var
         TempINORDRSPLine_LTT: Record "BET FN IN ORDRSP Line" temporary;
@@ -723,7 +715,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         exit(CreatePurchOrderFromINORDRSP(INORDRSPHeader_PT, TempINORDRSPLine_LTT));
     end;
 
-    [Scope('OnPrem')]
     procedure CompressInORDRSPLine(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line")
     var
         INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
@@ -765,7 +756,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             until INORDRSPLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchOrderFromINORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line"): Boolean
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -896,7 +886,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchOrder(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line"; var PurchaseHeader_PTT: Record "Purchase Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1052,7 +1041,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure FindPurchHeader(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line"): Boolean
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
@@ -1115,13 +1103,11 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetIgnoreLine(var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line"; SetIgnore_P: Boolean)
     var
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
@@ -1140,7 +1126,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateEAN(var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line")
     var
         EAN_LT: Record "BET FN EAN";

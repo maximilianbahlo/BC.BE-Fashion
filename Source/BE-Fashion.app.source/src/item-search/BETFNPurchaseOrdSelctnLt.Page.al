@@ -994,7 +994,6 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
         exit(CashFlowManagement.GetTaxAmountFromPurchaseOrder(Rec) <> 0);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter_FN(): Text
     var
         PurchaseHeader_LT: Record "Purchase Header";

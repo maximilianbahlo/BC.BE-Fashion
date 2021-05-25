@@ -21,7 +21,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         TempSalesHeader_GTT: Record "Sales Header" temporary;
         LastCorrectionEntryNo_G: Integer;
 
-    [Scope('OnPrem')]
     procedure ReleaseDocument(var OrderCorrectionHeader_PT: Record "BET FN Order Correction Header")
     var
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
@@ -47,7 +46,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ReopenDocument(var OrderCorrectionHeader_PT: Record "BET FN Order Correction Header")
     begin
         if OrderCorrectionHeader_PT.Status = OrderCorrectionHeader_PT.Status::Open then
@@ -58,7 +56,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetAllVariantsinCorrectionLine(var OrderCorrectionLine_PT: Record "BET FN Order Correction Line")
     var
         OrderCorrectionHeader_LT: Record "BET FN Order Correction Header";
@@ -116,7 +113,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateStatisticBuffer(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; CorrectionDocInfoBuffer_PT: Record "BET FN Order Correction Buffer"; CompressType_P: Option "Source No.","Source No - Item Variant"; ShowForm_P: Boolean)
     var
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
@@ -177,7 +173,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             Page.Run(Page::"BET FN Order Correction Buffer", CorrectionDocInfoBuffer_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure FillStatisticBuffer(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var CorrectionDocInfoBuffer_PT: Record "BET FN Order Correction Buffer"; CompressType_P: Option "Source No.","Source No - Item Variant"; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; SourceType_P: Integer; SourceNo_P: Code[20]; OutStandingQty_P: Decimal)
     var
         Customer_LT: Record Customer;
@@ -256,7 +251,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         CorrectionDocInfoBuffer_PT.Reset();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDocumentofStatisticBuffer(var OrderCorrectionBuffer_PT: Record "BET FN Order Correction Buffer")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -272,7 +266,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDocumentofCorrEntry(var PostOrderCorrectionEntry_LT: Record "BET FN Posting Order Cor Ent")
     var
         SalesLine_LT: Record "Sales Line";
@@ -289,7 +282,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure Decide2CorrectSourceLine(CorrectionType_P: Option Substitute,Cancel,"New Shipment Date"; SourceType_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; OutStandingQty_P: Decimal; OldShipmentDate_P: Date; NewShipmentDate_P: Date; var QtyToCorrect_P: Decimal) CorrectSourceLine_RP: Boolean
     var
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
@@ -328,7 +320,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAssocPurchOrder(SalesLine_PT: Record "Sales Line"; var QtytoCancel_P: Decimal)
     begin
         if (SalesLine_PT."Purch. Order Line No." <> 0) or
@@ -336,7 +327,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             QtytoCancel_P := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetNewLineNo(DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer): Integer
     var
         SalesLine_LT: Record "Sales Line";
@@ -373,7 +363,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FilterSalesLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine_PT: Record "Sales Line")
     begin
         SalesLine_PT.Reset();
@@ -402,7 +391,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             SalesLine_PT.SetRange("Document No.", OrderCorrectionHeader_PT."From Order No.", OrderCorrectionHeader_PT."To Order No.");
     end;
 
-    [Scope('OnPrem')]
     procedure PostDocument(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; AskQuestion_P: Boolean)
     var
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
@@ -511,7 +499,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CorrectSalesLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; ShowWindow_P: Boolean; var EntriesExisting_P: Boolean)
     var
         SalesHeader_LT: Record "Sales Header";
@@ -643,7 +630,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             Window_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCorrectionEntry(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; PostedDocumentNo_P: Code[20]; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; NewDocumentLineNo_P: Integer; SourceType_P: Option Customer,Locaton; SourceNo_P: Code[20]; Qty_P: Decimal; CanceldeQty_P: Decimal; OldShipmentDate_P: Date)
     var
         PostOrderCorrectionEntry_LT: Record "BET FN Posting Order Cor Ent";
@@ -705,7 +691,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         PostOrderCorrectionEntry_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateShipmentDateWhseShip(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer)
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -726,7 +711,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             until WarehouseShipmentLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header")
     var
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
@@ -756,7 +740,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             until OrderCorrectionLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDoubleLines(OrderCorrectionLine_PT: Record "BET FN Order Correction Line")
     var
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
@@ -771,7 +754,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             Error(LineExistingWithSameItemVariantErr, OrderCorrectionLine_PT."Item No.", OrderCorrectionLine_PT."Variant Code");
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseGlobalOpenDocuments()
     var
         SalesHeader_LT: Record "Sales Header";
@@ -785,7 +767,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             until TempSalesHeader_GTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure LocationAddr(var AddrArray: array[8] of Text[50]; var Location_PT: Record Location)
     var
         FormatAddress_LC: Codeunit "Format Address";
@@ -793,7 +774,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         FormatAddress_LC.FormatAddr(AddrArray, Location_PT.Name, Location_PT."Name 2", Location_PT.Contact, Location_PT.Address, Location_PT."Address 2", Location_PT.City, Location_PT."Post Code", Location_PT.County, Location_PT."Country/Region Code");
     end;
 
-    [Scope('OnPrem')]
     procedure CorrLineTextExistItem(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"): Boolean
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -804,7 +784,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         exit(not SalesCommentLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure CorrLineTextShowItem(OrderCorrectionLine_PT: Record "BET FN Order Correction Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -817,7 +796,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         Page.Run(Page::"Sales Comment Sheet", SalesCommentLine_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CorrLineTextExistSubst(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"): Boolean
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -828,7 +806,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         exit(not SalesCommentLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure CorrLineTextShowSubst(OrderCorrectionLine_PT: Record "BET FN Order Correction Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -841,7 +818,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         Page.Run(Page::"Sales Comment Sheet", SalesCommentLine_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CorrLineTextDelete(OrderCorrectionLine_PT: Record "BET FN Order Correction Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -853,7 +829,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             SalesCommentLine_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure PstCorrLineTextShowItem(PostOrderCorrectionLine_PT: Record "BET FN Posting Order Cor Ln")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -866,7 +841,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         Page.Run(0, SalesCommentLine_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure PstCorrLineTextShowSubs(PostOrderCorrectionLine_PT: Record "BET FN Posting Order Cor Ln")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -879,7 +853,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         Page.Run(0, SalesCommentLine_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure PstCorrLineTextDelete(PostOrderCorrectionLine_PT: Record "BET FN Posting Order Cor Ln")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -891,7 +864,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             SalesCommentLine_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure CorrTextCopyToPst(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; PostOrderCorrectionHeader_PT: Record "BET FN Posting Order Cor Hdr")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -921,7 +893,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             until SalesCommentLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CorrTextCopyToSalesItem(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; SalesLine_PT: Record "Sales Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -956,7 +927,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CorrTextCopyToSalesSubs(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; SalesLine_PT: Record "Sales Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -991,7 +961,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CorrTextSelect(var SalesCommentLine_PT: Record "Sales Comment Line")
     var
         StandardText_LT: Record "Standard Text";
@@ -1047,7 +1016,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLngCode(Input_P: Code[10]): Code[10]
     begin
         if Input_P <> '' then

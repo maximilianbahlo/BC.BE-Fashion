@@ -169,7 +169,6 @@ table 5079247 "BET FN Gratification Header"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldBonus_PT: Record "BET FN Gratification Header"): Boolean
     begin
         GratificationHeader_GT := Rec;

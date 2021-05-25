@@ -282,7 +282,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
         [InDataSet]
         ThisOrderSaleAttention_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure TransferLines(var NewLine_LT: Record "BET FN OTB Statistic Line")
     begin
         TempLine_GTT.DeleteAll();
@@ -294,13 +293,11 @@ page 5138635 "BET FN OTB Statistic Subpage"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateForm()
     begin
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilterText(FilterText_P: array[10] of Text[250])
     var
         i: Integer;
@@ -309,7 +306,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
             FilterText_G[i] := FilterText_P[i];
     end;
 
-    [Scope('OnPrem')]
     procedure SetLevelText(LevelCode_P: array[10] of Code[20])
     var
         i: Integer;
@@ -326,7 +322,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure OpenForm(TableNo_P: Integer; Code_P: Code[20])
     var
         Location_LT: Record Location;
@@ -383,7 +378,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
             ThisOrderSaleAttention_G := false;
     end;
 
-    [Scope('OnPrem')]
     procedure SetPurchaseHeader(PurchaseHeader_PT: Record "Purchase Header")
     begin
         PurchaseHeader_GT := PurchaseHeader_PT;

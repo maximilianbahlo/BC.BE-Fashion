@@ -11,7 +11,6 @@ codeunit 5232548 "BET FN Item Vendor Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemVendorToUpperCase(var ItemVendor_PT: Record "Item Vendor")
     begin
         // beterna KWE 09.08.2019

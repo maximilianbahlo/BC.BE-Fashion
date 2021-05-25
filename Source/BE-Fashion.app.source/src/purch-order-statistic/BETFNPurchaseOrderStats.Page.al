@@ -426,7 +426,6 @@ page 5232539 "BET FN Purchase Order Stats"
         AmountLCYReceived_G: Decimal;
         OriginalQuantity_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure CreateLines(var POStatTmp_PT: Record "BET FN Purchase Order Stats")
     var
         // PurchOrderStatisticBuffer_LT: Record "Purchase Order Statistic";
@@ -595,7 +594,6 @@ page 5232539 "BET FN Purchase Order Stats"
         // end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcValues()
     begin
         TempPurchOrderStatistic_GTT.CalcSums(Quantity, "Quantity Canceled", "Quantity Shipped", "Quantity Invoiced", "Quantity in Whs. Receipt",
@@ -623,7 +621,6 @@ page 5232539 "BET FN Purchase Order Stats"
         AmountLCYReceived_G := TempPurchOrderStatistic_GTT."Amount (LCY) received";
     end;
 
-    [Scope('OnPrem')]
     procedure CopyTempRec_FN(var PurchOrderStatistic_PT: Record "BET FN Purchase Order Stats")
     begin
         TempPurchOrderStatistic_GTT.Copy(PurchOrderStatistic_PT, true);

@@ -13,7 +13,6 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure TransferOrderPostPrint_FN(var TransHeader_PT: Record "Transfer Header"; var IsHandled_P: Boolean)
     var
         TransLine_LT: Record "Transfer Line";
@@ -124,7 +123,6 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckInventoryType_FN(var TransHeader_PT: Record "Transfer Header")
     var
         TransitLoca_LT: Record Location;

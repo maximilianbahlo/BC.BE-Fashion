@@ -220,7 +220,6 @@ page 5138728 "BET FN Collection Line Gr Subp"
         NosOfReleasedItems_G: Integer;
         Value_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure ShowDim()
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -320,7 +319,6 @@ page 5138728 "BET FN Collection Line Gr Subp"
             DimCaption[10] := '12,' + 'Dimension 10' + ',1';
     end;
 
-    [Scope('OnPrem')]
     procedure FormCreateItems()
     begin
         Rec.CreateItemDummies(Rec);

@@ -130,37 +130,31 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetFooterFromPurchHeader(ReportID_P: Integer; PurchaseHeader_PT: Record "Purchase Header"; var TextArray_P: array[4, 4] of Text[50])
     begin
         GetDocumentFooter(ReportID_P, PurchaseHeader_PT."Language Code", PurchaseHeader_PT."Buy-from Country/Region Code", TextArray_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFooterFromPurchCrMemo(ReportID_P: Integer; PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr."; var TextArray_P: array[4, 4] of Text[50])
     begin
         GetDocumentFooter(ReportID_P, PurchCrMemoHdr_PT."Language Code", PurchCrMemoHdr_PT."Pay-to Country/Region Code", TextArray_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFooterFromSalesHeader(ReportID_P: Integer; SalesHeader_PT: Record "Sales Header"; var TextArray_P: array[4, 4] of Text[50])
     begin
         GetDocumentFooter(ReportID_P, SalesHeader_PT."Language Code", SalesHeader_PT."Sell-to Country/Region Code", TextArray_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFooterFromSalesCrMemo(ReportID_P: Integer; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var TextArray_P: array[4, 4] of Text[50])
     begin
         GetDocumentFooter(ReportID_P, SalesCrMemoHeader_PT."Language Code", SalesCrMemoHeader_PT."Bill-to Country/Region Code", TextArray_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFooterFromSalesInvoice(ReportID_P: Integer; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var TextArray_P: array[4, 4] of Text[50])
     begin
         GetDocumentFooter(ReportID_P, SalesInvoiceHeader_PT."Language Code", SalesInvoiceHeader_PT."Bill-to Country/Region Code", TextArray_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFooterFromPostedWhseShipment(ReportID_P: Integer; PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var TextArray_P: array[4, 4] of Text[50])
     var
         Customer_LT: Record Customer;
@@ -185,7 +179,6 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
         GetDocumentFooter(ReportID_P, LanguageCode_L, PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code", TextArray_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFooterFromSalesShipment(ReportID_P: Integer; SalesShipmentHeader_PT: Record "Sales Shipment Header"; var TextArray_P: array[4, 4] of Text[50])
     begin
         GetDocumentFooter(ReportID_P, SalesShipmentHeader_PT."Language Code", SalesShipmentHeader_PT."Ship-to Country/Region Code", TextArray_P);

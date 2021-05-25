@@ -22,7 +22,6 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
         SendReportAsEmail: Boolean;
 
-    [Scope('OnPrem')]
     procedure "Code"(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean; var SendReportAsEmail_P: Boolean; var DefaultOption_P: Integer)
     var
         SalesSetup_LT: Record "Sales & Receivables Setup";

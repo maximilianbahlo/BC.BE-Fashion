@@ -9,7 +9,6 @@ codeunit 5079206 "BET FN Picture Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetColourPicture(var RecRef_PRR: RecordRef)
     var
         Colour_LT: Record "BET FN Colour";
@@ -43,7 +42,6 @@ codeunit 5079206 "BET FN Picture Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetWashingLabelPicture(var RecRef_PRR: RecordRef)
     var
         WashingLabels_LT: Record "BET FN Washing Labels";

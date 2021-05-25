@@ -181,7 +181,6 @@ page 5079305 "BET FN Product Planning"
         [InDataSet]
         "1. Delivery DateEditable": Boolean;
 
-    [Scope('OnPrem')]
     procedure SetPlanTypeEditable()
     begin
         case Rec."Plan Type" of
@@ -242,7 +241,6 @@ page 5079305 "BET FN Product Planning"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetDeliverytypeEditable()
     begin
         if Rec."Delivery Type" = Rec."Delivery Type"::Date then begin

@@ -285,7 +285,6 @@ report 5079335 "BET FN Create Consignment Inv"
         RetOrdLineNo_G: Integer;
         DialWindow_G: Dialog;
 
-    [Scope('OnPrem')]
     procedure CreateInvoiceHeader()
     begin
         InvHead_GT.SetRange("Document Type", InvHead_GT."Document Type"::Invoice);
@@ -308,7 +307,6 @@ report 5079335 "BET FN Create Consignment Inv"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyHandledItemTrkgToInvLine_G(ToPurchInvLine_GT_PT: Record "Purchase Line"; SalesEntryLine_PT: Record "Item Ledger Entry")
     var
         TrackingSpecification_LT: Record "Tracking Specification";
@@ -368,7 +366,6 @@ report 5079335 "BET FN Create Consignment Inv"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateReturnOrderHeader()
     begin
         if RetOrdHead_GT."No." = '' then begin
@@ -388,7 +385,6 @@ report 5079335 "BET FN Create Consignment Inv"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FindOpenEntries(OrdLine_GT_PT: Record "Purchase Line")
     var
         InventEntry_LT: Record "Item Ledger Entry";

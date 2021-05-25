@@ -35,7 +35,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SkipAskConfirm_G: Boolean;
         PercentValueToCreateWhseShipment_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure GetQuantityToAllocate(var SalesLine_PT: Record "Sales Line"): Decimal
     var
         ValueEntry_LT: Record "Value Entry";
@@ -130,7 +129,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetMaxQuantityToAllocate(Location_P: Code[10]; Item_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
         ValueEntry_LT: Record "Value Entry";
@@ -211,7 +209,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure AllocateSalesOrderLines(var SalesLine_PT: Record "Sales Line"; PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var NextLineNo_P: Integer; CustomerBlockReasonCode_P: Code[10])
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -320,7 +317,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             until SalesLine_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateAggregations(DocumentNo_P: Code[20]; ItemNo_P: Code[20]; LocationCode_P: Code[10])
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -441,7 +437,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWhseShipments(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; PickingProposalAggregation_PT: Record "BET FN Picking Proposal Agg"; FilteredByAggregation_P: Boolean; var CreatedWhseShpmtHeader_PT: Record "Warehouse Shipment Header"; var CheckedCustomer_PT: Record Customer; FilterAllocationDocNo_P: Boolean)
     var
         Location_LT: Record Location;
@@ -597,7 +592,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure MarkLinesForDeleteFromAggr(PickingProposalAggregation_PT: Record "BET FN Picking Proposal Agg")
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -622,7 +616,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalLine_LT.ModifyAll("To Delete", true);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateAndDeleteLines(DocumentNo_P: Code[20])
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -705,7 +698,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             until TempPickingProposalLine1_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ReopenPickingProposal(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; IsCalledFromDelete_P: Boolean)
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -744,7 +736,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalItemPresel_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure FinishAllocation(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -761,7 +752,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             ReopenPickingProposal(PickingProposalHeader_PT, true);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertWhseShpmtHeader(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; SalesLine_PT: Record "Sales Line"; AssignToUser_P: Code[20])
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
@@ -783,7 +773,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShpmtHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure FindWhseShpmtHeader(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; SalesLine_PT: Record "Sales Line"; AllocationDocumentNo_P: Code[20]; FilterAllocationDocNo_P: Boolean; CustomerBlockReasonCode_P: Code[10]): Boolean
     var
         SalesHeader_LT: Record "Sales Header";
@@ -853,7 +842,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         exit(WhseShpmtHeader_PT.FindFirst());
     end;
 
-    [Scope('OnPrem')]
     procedure FinishPickingProposal(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; AskConfirm_P: Boolean)
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -871,7 +859,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalLine_LT.ModifyAll(Finished, true);
     end;
 
-    [Scope('OnPrem')]
     procedure ExistShpmtLineForSalesline(WarehouseShipmentHeader_LPT: Record "Warehouse Shipment Header"; SalesLine_LPT: Record "Sales Line"; var WarehouseShipmentLine_RPT: Record "Warehouse Shipment Line"): Boolean
     begin
         WarehouseShipmentLine_RPT.SetRange("No.", WarehouseShipmentHeader_LPT."No.");
@@ -885,7 +872,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         exit(WarehouseShipmentLine_RPT.FindFirst());
     end;
 
-    [Scope('OnPrem')]
     procedure Preselection(var PickingProposalPresFilter_PT: Record "BET FN Picking Prpsl Pres Fltr"; var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; CalledFromSingleOrder_P: Boolean; OrdersWithItemNo_P: Code[200]; OrdersWithItemNo2_P: Code[200]; OrdersItemCat_P: Code[200])
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -1052,7 +1038,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePreselectionDetail(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var SalesLine_PT: Record "Sales Line"; NextLineNo_P: Integer; var PickingPropQtyBuffer_PTT: Record "BET FN Picking Prop Qty Buf")
     var
         PickingProposalPreselDet_LT: Record "BET FN Pickg Prpsl Presel Dtl";
@@ -1144,7 +1129,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselDet_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePreselectionCustOrder(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
     var
         PickingProposalPreselDet_LT: Record "BET FN Pickg Prpsl Presel Dtl";
@@ -1365,7 +1349,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             until TempPickingProposalPres_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePreselectionOrder(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
     var
         PickingProposalPreselDet_LT: Record "BET FN Pickg Prpsl Presel Dtl";
@@ -1454,7 +1437,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             until TempPickingProposalPres_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure StartAllocationWithPreselect(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     var
         PickingProposalPreselDet_LT: Record "BET FN Pickg Prpsl Presel Dtl";
@@ -1552,7 +1534,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Dialog_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteAllocationFromPreselect(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -1620,7 +1601,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Dialog_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure PreselectionSetAllocated(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
     var
         PickingProposalPresCust_LT: Record "BET FN Picking Proposal Presel";
@@ -1657,7 +1637,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             until PickingProposalPresCust_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure StartCreateWhsShpWithPresel(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -1741,7 +1720,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             FinishPickingProposal(PickingProposalHeader_PT, false);
     end;
 
-    [Scope('OnPrem')]
     procedure PreselectionSetWhsShipCreated(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
     var
         PickingProposalPresCust_LT: Record "BET FN Picking Proposal Presel";
@@ -1764,7 +1742,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             until PickingProposalPresCust_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfToFinishPickingProposal(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"): Boolean
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -1776,7 +1753,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         exit(PickingProposalPreselection_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSalesLineFromPresel(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     var
         SalesLine_LT: Record "Sales Line";
@@ -1799,7 +1775,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SalesLines_LF.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowPickPropLinesFromPresel(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel"; ViewOption_P: Option OnlyAllocated,OnlyNotAllocated,All)
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -1834,7 +1809,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalLines_LF.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowPickPropDetFromPresel(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     var
         PickingProposalPreselDet_LT: Record "BET FN Pickg Prpsl Presel Dtl";
@@ -1862,7 +1836,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselDet_LF.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure PickProposalFromSingleOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean)
     var
         PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
@@ -1951,7 +1924,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePrePaymentOrder(var TmpWarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -1982,7 +1954,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowNotAllocatedFromWhsShip(WhsShipHeader_PT: Record "Warehouse Shipment Header")
     var
         WhsShipLine_LT: Record "Warehouse Shipment Line";
@@ -2030,7 +2001,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Page.RunModal(Page::"Sales Orders", TempSalesLine_LTT)
     end;
 
-    [Scope('OnPrem')]
     procedure ToShipAmountInPercent(WhsShipHeader_PT: Record "Warehouse Shipment Header"; var AmountLCY_P: Decimal; var AmountAllocatedLCY_P: Decimal)
     var
         WhsShipLine_LT: Record "Warehouse Shipment Line";
@@ -2092,7 +2062,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         until TempSalesHeader_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure PickPropItemPresGetPostedWhsRec(var PickingProposalItemPresel_PT: Record "BET FN Pickg Prpsl Item Presel")
     var
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
@@ -2143,7 +2112,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InventoryQtyWhsEntry(ItemNo_P: Code[20]; Zone_P: Code[250]; Location_P: Code[10]; VariantCode_P: Code[10]): Decimal
     var
         WarehouseEntry_LT: Record "Warehouse Entry";
@@ -2160,7 +2128,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         // ...Fashion WHS
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePickingPropFromSalesOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; AskConfirm_P: Boolean)
     var
         CreatePickingListForSalesOrderQst: Label 'Would you like to create a picking list for sales order %1?', Comment = '%1';
@@ -2189,14 +2156,12 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetSkipAskConfirm(SkipAskConfirm_P: Boolean)
     begin
         //beterna MTH 26.09.18
         SkipAskConfirm_G := SkipAskConfirm_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetPercentValueToCreateWarehouseShipment(PercentValueToCreateWhseShipment_P: Decimal)
     begin
         // beterna MTH 26.09.18
@@ -2204,7 +2169,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PercentValueToCreateWhseShipment_G := PercentValueToCreateWhseShipment_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetPreselectionFilterFromTemplate(var PickingProposalPresFilter_PT: Record "BET FN Picking Prpsl Pres Fltr"; PickPropBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup")
     begin
         //beterna MTH 01.10.18

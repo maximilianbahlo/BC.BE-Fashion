@@ -136,7 +136,6 @@ page 5407521 "BET FN Item Search EAN FactBox"
         [InDataSet]
         Avail_CtrlVisible: Boolean;
 
-    [Scope('OnPrem')]
     procedure UpdateFilters(var SearchTable_PT: Record "BET FN Item Search")
     begin
         Rec.Reset();
@@ -153,7 +152,6 @@ page 5407521 "BET FN Item Search EAN FactBox"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalcInv(CalcInv_P: Boolean)
     begin
         CalcInventory_G := CalcInv_P;
@@ -161,7 +159,6 @@ page 5407521 "BET FN Item Search EAN FactBox"
         CentralWhseInv_CtrlVisible := CalcInv_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalcAvail(CalcAvail_P: Boolean)
     begin
         CalcAvailability_G := CalcAvail_P;

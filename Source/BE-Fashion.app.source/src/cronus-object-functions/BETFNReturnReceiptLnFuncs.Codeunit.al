@@ -12,7 +12,6 @@ codeunit 5232587 "BET FN Return Receipt Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFNFieldsOnInvLineFromRetRcptLine(var ReturnReceiptLine_PT: Record "Return Receipt Line"; var SalesLine_PT: Record "Sales Line")
     var
         SalesHeader_LT: Record "Sales Header";

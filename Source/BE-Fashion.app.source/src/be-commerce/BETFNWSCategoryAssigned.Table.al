@@ -234,7 +234,6 @@ table 5407547 "BET FN WS Category Assigned"
     var
         WebshopMgt_GC: Codeunit "BET FN WS Mgt";
 
-    [Scope('OnPrem')]
     procedure CreateDefaultStoreCategories(var WebshopCategoryAssigned_PT: Record "BET FN WS Category Assigned"; Mode_P: Option New,Move,Delete,Main)
     var
         WebshopCategoryAssigned_LT: Record "BET FN WS Category Assigned";
@@ -298,7 +297,6 @@ table 5407547 "BET FN WS Category Assigned"
             until WebshopCategoryAssigned_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyCategeorieToItems(var WebshopCategoryAssigned_PT: Record "BET FN WS Category Assigned")
     var
         Item_LT: Record Item;

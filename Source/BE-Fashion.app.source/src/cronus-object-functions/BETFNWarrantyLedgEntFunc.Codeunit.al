@@ -11,7 +11,6 @@ codeunit 5232559 "BET FN Warranty Ledg Ent Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetVendorItemNoToUppercase(var WarrantyLedgerEntry_PT: Record "Warranty Ledger Entry")
     begin
         // beterna CLI 16.08.19 aus TAB5908 "Warranty Ledger Entry" Fkt. "Vendor Item No. - OnValidate"

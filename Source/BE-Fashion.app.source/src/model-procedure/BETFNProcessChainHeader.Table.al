@@ -301,7 +301,6 @@ table 5138688 "BET FN Process Chain Header"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(): Boolean
     begin
         FashionSetup_GT.Get();
@@ -313,7 +312,6 @@ table 5138688 "BET FN Process Chain Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AssignPurchOrder(OrderNo_P: Code[20])
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -363,14 +361,12 @@ table 5138688 "BET FN Process Chain Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DetachPurchOrder()
     begin
         Validate("Assigned Order No.", '');
         Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckTaskToCancel(ModelProcLine_PT: Record "BET FN Model Procedure Line")
     var
         PurchHeader_LT: Record "Purchase Header";

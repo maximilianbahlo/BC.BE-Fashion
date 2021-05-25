@@ -110,7 +110,6 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
         [InDataSet]
         ColourAttention: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetWhseShipmentHeader(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
         WarehouseShipmentHeader_GT := WarehouseShipmentHeader_PT;

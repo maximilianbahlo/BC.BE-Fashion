@@ -58,7 +58,6 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         WindowUpdateRange_G: Integer;
         TempCounter_G: Integer;
 
-    [Scope('OnPrem')]
     procedure RebuildTable()
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -82,7 +81,6 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         //UpdateTableTemp();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateTableTemp()
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -164,7 +162,6 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         Window_G.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessNewEntryAdvancedTemp(ValueEntry_PT: Record "Value Entry"; var LastNo_R: Integer; var FSE_RTT: Record "BET FN Fashion Statistic Entry" temporary)
     var
         Item_LT: Record Item;
@@ -295,7 +292,6 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TransferTempTable(var FSE_PTT: Record "BET FN Fashion Statistic Entry" temporary)
     var
         FSE_LT: Record "BET FN Fashion Statistic Entry";
@@ -371,7 +367,6 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateRemainingTime()
     var
         EndingTime_L: Decimal;
@@ -407,7 +402,6 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
             Window_G.Update(16, Round(0, 0.1));
     end;
 
-    [Scope('OnPrem')]
     procedure TimeinInteger(Time_P: Time) Time_R: BigInteger
     var
         Hour_L: Decimal;
@@ -427,7 +421,6 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         exit(Time_R);
     end;
 
-    [Scope('OnPrem')]
     procedure IntegerTimeinText(Time_P: BigInteger) TimeText_R: Text[8]
     var
         Hour_L: Decimal;
@@ -456,7 +449,6 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         exit(TimeText_R);
     end;
 
-    [Scope('OnPrem')]
     procedure EnableConfirm(Confirm_P: Boolean)
     begin
         Confirm_G := Confirm_P;

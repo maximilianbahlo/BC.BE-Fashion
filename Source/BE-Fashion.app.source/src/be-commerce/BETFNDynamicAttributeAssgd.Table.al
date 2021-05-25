@@ -184,7 +184,6 @@ table 5407550 "BET FN Dynamic Attribute Assgd"
     var
         WebshopMgt_GC: Codeunit "BET FN WS Mgt";
 
-    [Scope('OnPrem')]
     procedure CopyDynamicAttributesToItems(var DynamicAttributeAssigned_PT: Record "BET FN Dynamic Attribute Assgd")
     var
         Item_LT: Record Item;
@@ -215,7 +214,6 @@ table 5407550 "BET FN Dynamic Attribute Assgd"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyDynamicAttributesToChannels(var DynamicAttributeAssigned_PT: Record "BET FN Dynamic Attribute Assgd")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";

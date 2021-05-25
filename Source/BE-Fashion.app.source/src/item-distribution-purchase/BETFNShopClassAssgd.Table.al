@@ -69,7 +69,6 @@ table 5079314 "BET FN Shop Class Assgd"
     {
     }
 
-    [Scope('OnPrem')]
     procedure CalcTurnoverDistribution(LocFilter_P: Text; CatFilter_P: Text)
     var
         ShopClass_LT: Record "BET FN Shop Classification";

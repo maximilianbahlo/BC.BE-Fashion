@@ -542,7 +542,6 @@ table 5079315 "BET FN Inventory Matrix"
     {
     }
 
-    [Scope('OnPrem')]
     procedure SetStyle(InventoryMatrix_PT: Record "BET FN Inventory Matrix"): Text
     begin
         // BEDAV LW 07.02.13

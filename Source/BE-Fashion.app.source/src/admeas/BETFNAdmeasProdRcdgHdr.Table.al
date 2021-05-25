@@ -139,7 +139,6 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
     end;
 
 
-    [Scope('OnPrem')]
     procedure CreateNewRecording(AdmeasProdDevelopment_PT: Record "BET FN Admeas Prod Dvlpmt"; var AdmeasProdRecordingHeader_PT: Record "BET FN Admeas Prod Rcdg Hdr"; Confirm_P: Boolean): Boolean
     var
         NextRecordingNo_L: Integer;
@@ -252,7 +251,6 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetStatus(var AdmeasProdRecordingHeader_PT: Record "BET FN Admeas Prod Rcdg Hdr"; Status_P: Option Open,Finished)
     begin
         AdmeasProdRecordingHeader_PT.Validate(Status, Status_P);

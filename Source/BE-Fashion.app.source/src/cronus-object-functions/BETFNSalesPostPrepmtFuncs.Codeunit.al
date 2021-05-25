@@ -12,7 +12,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInLineBuffer(var PrepmtInvLineBuf_PT: Record "Prepayment Inv. Line Buffer"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 16.05.19
@@ -23,7 +22,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
         SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
@@ -34,7 +32,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         Handled := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
         SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
@@ -45,7 +42,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         Handled := true;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInSalesInvLine(var SalesInvLine_PT: Record "Sales Invoice Line"; PrepmtInvLineBuffer_PT: Record "Prepayment Inv. Line Buffer")
     var
         SalesLine_LT: Record "Sales Line";
@@ -71,7 +67,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInSalesCrMemoLine(var SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; PrepmtInvLineBuffer_PT: Record "Prepayment Inv. Line Buffer")
     var
         SalesLine_LT: Record "Sales Line";

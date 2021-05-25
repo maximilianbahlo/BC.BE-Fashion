@@ -38,7 +38,6 @@ report 5079300 "BET FN Set Item Filter"
         CurrReport.Break();
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemFilters(var Item_PT: Record Item)
     begin
         Item_PT.CopyFilters(Item);

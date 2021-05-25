@@ -15,7 +15,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         ProcessExportSchedule(ExportSchedule_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessExportSchedule(var ExportSchedule_PT: Record "BET FN Export Schedule")
     begin
         ExportSchedule_PT.SetRange("Earliest Export Date", 0D, WorkDate());
@@ -102,7 +101,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcAndCreateSlsrptEntriesForExport(EDIExportHeader_PT: Record "BET FN EDI Export Header")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -296,7 +294,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcAndCreateInvrptEntriesForExport(EDIExportHeader_PT: Record "BET FN EDI Export Header")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -398,7 +395,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateExportHandlerEntry(var EDIExportHeader_PT: Record "BET FN EDI Export Header")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";

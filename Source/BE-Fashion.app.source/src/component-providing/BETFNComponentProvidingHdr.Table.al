@@ -147,7 +147,6 @@ table 5407832 "BET FN Component Providing Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(): Boolean
     var
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;

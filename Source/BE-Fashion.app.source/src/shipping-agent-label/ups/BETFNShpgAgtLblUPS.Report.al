@@ -40,7 +40,6 @@ report 5232728 "BET FN Shpg Agt Lbl UPS"
     {
     }
 
-    [Scope('OnPrem')]
     procedure SetLabelImage(ImagePath_P: Text)
     var
         ImageFile_L: File;

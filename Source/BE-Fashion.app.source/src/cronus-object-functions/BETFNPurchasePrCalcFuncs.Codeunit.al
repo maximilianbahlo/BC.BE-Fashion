@@ -14,7 +14,6 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     var
         PurchHeader_GT: Record "Purchase Header";
 
-    [Scope('OnPrem')]
     procedure SetPurchHeader_FN(PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 07.08.2019
@@ -22,7 +21,6 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         PurchHeader_GT := PurchHeader_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchPrice_FN(var PurchaseLine_PT: Record "Purchase Line"; VendorCode_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_PT: Record "Item Variant"; CurrencyCode_P: Code[10]; Date_P: Date; UOMCode_P: Code[10]; SeasonCode_P: Code[10])
     var
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
@@ -65,7 +63,6 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         PurchPriceCalcMgt_LC.FindPurchLinePrice(TempPurchaseHeader_LTT, PurchaseLine_PT, 0);
     end;
 
-    [Scope('OnPrem')]
     procedure GetAverageUnitCost_FN(ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; DateFilter_P: Text[50]): Decimal
     var
         Item_LT: Record Item;
@@ -88,7 +85,6 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         exit(AverageCostLCY_L);
     end;
 
-    [Scope('OnPrem')]
     procedure FindPurchPrice_FN(var ItemJournalLine: Record "Item Journal Line"; var TempPurchasePrice: Record "Purchase Price" temporary)
     var
         Vendor_LT: Record Vendor;

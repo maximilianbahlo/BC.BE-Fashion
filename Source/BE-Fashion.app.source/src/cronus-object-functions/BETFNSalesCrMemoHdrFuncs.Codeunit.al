@@ -11,7 +11,6 @@ codeunit 5079420 "BET FN Sales Cr Memo Hdr Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetPrintedOnSalesCrMemoHeader(var SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
     begin
         // beterna CLI 27.02.19

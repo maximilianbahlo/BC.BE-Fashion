@@ -184,7 +184,6 @@ page 5138656 "BET FN Scenario Dimension Line"
         [InDataSet]
         PercentageEditable: Boolean;
 
-    [Scope('OnPrem')]
     procedure CalcSumPercent()
     var
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
@@ -196,7 +195,6 @@ page 5138656 "BET FN Scenario Dimension Line"
         SumPercent_G := ScenarioDimLine_LT.Percentage;
     end;
 
-    [Scope('OnPrem')]
     procedure SetAllActive()
     var
         ScenarioDimensionLine_LT: Record "BET FN Scenario Dimension Line";
@@ -233,7 +231,6 @@ page 5138656 "BET FN Scenario Dimension Line"
         CalcSumPercent();
     end;
 
-    [Scope('OnPrem')]
     procedure SetMarkedActive()
     var
         ScenarioDimensionLine_LT: Record "BET FN Scenario Dimension Line";

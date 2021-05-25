@@ -21,7 +21,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CalcReferenceValueCube(var PlanDoc_RT: Record "BET FN Planning Document")
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -430,7 +429,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetPeriodWithValues(var Date_RT: Record Date; PlanDoc_PT: Record "BET FN Planning Document")
     var
         Date_LT: Record Date;
@@ -476,7 +474,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         //### ...BEDAV ASH 150917
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateRefViewData(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -508,7 +505,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
             until PlanView_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcRefViewData(PlanView_PT: Record "BET FN Planning View"; TotalSalesAmount_P: Decimal)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -675,7 +671,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanView2_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure GetRefPricesAndMargins(var PlanView_RT: Record "BET FN Planning View")
     begin
 
@@ -714,7 +709,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanView_RT."Plan Calc. Closing Inv. %" := PlanView_RT."Ref. Calc. Closing Inv. %";
     end;
 
-    [Scope('OnPrem')]
     procedure CalcOutstandingOrders(var RefCube_RT: Record "BET FN Reference Value Cube"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -799,7 +793,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         RefCube_RT."Purch. Order Outst. Amt." := PlanStat_LT."PSE Outst. Gross Sal. Amt.";
     end;
 
-    [Scope('OnPrem')]
     procedure GetStartInventory(var PlanDoc_RT: Record "BET FN Planning Document")
     var
         PlanCube_LT: Record "BET FN Planning Value Cube";
@@ -1087,7 +1080,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateTotalView(PlanDoc_PT: Record "BET FN Planning Document"; var PlanView_RTT: Record "BET FN Planning View" temporary; PlanView_PT: Record "BET FN Planning View"; IndexFilter1_P: Text; IndexFilter2_P: Text; IndexFilter3_P: Text; IndexFilter4_P: Text; IndexFilter5_P: Text; IndexFilter6_P: Text; DateFilter_P: Text; DateFilterActivated_P: Boolean)
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -1550,7 +1542,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcTotalRefSalesAmount(PlanView_PT: Record "BET FN Planning View"): Decimal
     var
         RefCube_LT: Record "BET FN Reference Value Cube";

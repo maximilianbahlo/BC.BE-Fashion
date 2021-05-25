@@ -17,13 +17,11 @@ codeunit 5079247 "BET FN Posting Gratification"
     var
         GratificationHeader_GT: Record "BET FN Gratification Header";
 
-    [Scope('OnPrem')]
     procedure "Code"()
     begin
         PostGratificationDocument(GratificationHeader_GT);
     end;
 
-    [Scope('OnPrem')]
     procedure PostGratificationDocument(var GratificationHeader_PT: Record "BET FN Gratification Header")
     var
         PostedGratificationHeader_LT: Record "BET FN Posted Grat Hdr";
@@ -71,7 +69,6 @@ codeunit 5079247 "BET FN Posting Gratification"
         DialogMgt_LC.CloseDialog();
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePostedDocument(var GratificationHeader_PT: Record "BET FN Gratification Header"; var PostedGratificationHeader_PT: Record "BET FN Posted Grat Hdr")
     var
         GratificationLine_LT: Record "BET FN Gratification Line";
@@ -98,7 +95,6 @@ codeunit 5079247 "BET FN Posting Gratification"
             until GratificationLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEntries(var PostedGratificationHeader_PT: Record "BET FN Posted Grat Hdr"; var GratificationDetailLines_PT: Record "BET FN Gratification Dtl Lns"; var NextEntryNo_P: Integer)
     var
         GratificationEntry_LT: Record "BET FN Gratification Entry";
@@ -114,7 +110,6 @@ codeunit 5079247 "BET FN Posting Gratification"
         GratificationEntry_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteGratificationDocument(GratificationHeader_PT: Record "BET FN Gratification Header")
     var
         GratificationHeader_LT: Record "BET FN Gratification Header";

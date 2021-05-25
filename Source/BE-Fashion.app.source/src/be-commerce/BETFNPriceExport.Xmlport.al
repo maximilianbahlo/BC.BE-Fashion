@@ -176,13 +176,11 @@ xmlport 5407547 "BET FN Price Export"
         WebshopChannel_G: Code[10];
         CallFromWebservice_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetWebshopChannel(WebshopChannel_P: Code[10])
     begin
         WebshopChannel_G := WebshopChannel_P;
     end;
 
-    [Scope('OnPrem')]
     procedure FormatAmount(Amount_P: Decimal; CurrencyCode_P: Code[10]): Text[30]
     var
         Currency_LT: Record Currency;
@@ -201,7 +199,6 @@ xmlport 5407547 "BET FN Price Export"
         exit(Format(Amount_P / Rounding_L, 0, '<Precision,0:0><Standard Format,1>'));
     end;
 
-    [Scope('OnPrem')]
     procedure GetXMLDate(Date_P: Date): Text[30]
     begin
         // XML-Datum ermitteln um leere Datumstags zu vermeiden
@@ -211,7 +208,6 @@ xmlport 5407547 "BET FN Price Export"
         exit('0001-01-01');
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalledFromWebservice(CallFromWebservice_P: Boolean)
     begin
         //BEDAV SF 27.04.15

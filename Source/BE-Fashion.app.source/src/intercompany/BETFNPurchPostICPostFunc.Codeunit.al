@@ -13,7 +13,6 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// </summary>
     /// <param name="PurchHeader"></param>
     /// <param name="ReturnShptHeader"></param>
-    [Scope('OnPrem')]
     procedure CreateICReturnShipmentForReturnOrder(var PurchHeader: Record "Purchase Header"; var ReturnShptHeader: Record "Return Shipment Header")
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -29,7 +28,6 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// <param name="PurchaseHeader_PT"></param>
     /// <param name="ModifyHeader_PT"></param>
     /// <param name="IsHandled_P">true</param>
-    [Scope('OnPrem')]
     procedure DeactivateSendICDocument(var PurchaseHeader_PT: Record "Purchase Header"; var ModifyHeader_PT: Boolean; var IsHandled_P: Boolean)
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
@@ -45,7 +43,6 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// </summary>
     /// <param name="PurchaseHeader_PT"></param>
     /// <param name="IsHandled_P">true</param>
-    [Scope('OnPrem')]
     procedure DeactivateUpdateHandledICInboxTransaction(var PurchaseHeader_PT: Record "Purchase Header"; var IsHandled_P: Boolean)
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
@@ -61,7 +58,6 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// </summary>
     /// <param name="PurchaseHeader_PT"></param>
     /// <param name="WarehouseReceiptHeader_PT">true</param>
-    [Scope('OnPrem')]
     procedure CheckICPartnerCode(var PurchaseHeader_PT: Record "Purchase Header"; WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     begin
         if (PurchaseHeader_PT."Buy-from IC Partner Code" <> '') and (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) then
@@ -75,7 +71,6 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// IC-Prüfungen vor Freigabe.
     /// </summary>
     /// <param name="PurchHeader_PT"></param>
-    [Scope('OnPrem')]
     procedure CheckICDocument(PurchHeader_PT: Record "Purchase Header")
     var
         PurchLine_LT: Record "Purchase Line";

@@ -126,7 +126,6 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
         if Rec."RGB Value" <> 0 then;
     end;
 
-    [Scope('OnPrem')]
     procedure SetBomNo(BomNo_P: Code[10])
     begin
         BomNo_G := BomNo_P;

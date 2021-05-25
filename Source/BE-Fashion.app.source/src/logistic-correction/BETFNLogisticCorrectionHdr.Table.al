@@ -258,7 +258,6 @@ table 5407653 "BET FN Logistic Correction Hdr"
         exit(FashionSetup_GT."Logistic Corr. Nos.");
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldLogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"): Boolean
     var
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
@@ -312,7 +311,6 @@ table 5407653 "BET FN Logistic Correction Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDocDim()
     var
         DimMgt_LC: Codeunit DimensionManagement;

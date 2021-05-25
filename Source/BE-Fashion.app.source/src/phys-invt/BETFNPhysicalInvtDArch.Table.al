@@ -290,7 +290,6 @@ table 5407532 "BET FN Physical Invt D Arch"
     {
     }
 
-    [Scope('OnPrem')]
     procedure FindFirstAllowedRec(Which: Text[1024]): Boolean
     var
         PhysInventoryDateArchive_LT: Record "BET FN Physical Invt D Arch";
@@ -319,7 +318,6 @@ table 5407532 "BET FN Physical Invt D Arch"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure FindNextAllowedRec(Steps: Integer): Integer
     var
         PhysInventoryDateArchive_LT: Record "BET FN Physical Invt D Arch";
@@ -344,7 +342,6 @@ table 5407532 "BET FN Physical Invt D Arch"
         exit(RealSteps);
     end;
 
-    [Scope('OnPrem')]
     procedure ErrorIfUserIsNotWhseEmployee()
     var
         WhseEmployee: Record "Warehouse Employee";

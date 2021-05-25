@@ -403,7 +403,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure SuccessorExists(ModProcTemplLine_PT: Record "BET FN Model Proc Tmplt Ln"): Boolean
     var
         ModProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";

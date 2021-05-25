@@ -16,7 +16,6 @@ codeunit 5138634 "BET FN Planning Doc Fltr Mgt"
         DateFilter_G: Text[1024];
         QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
 
-    [Scope('OnPrem')]
     procedure SetFilterValues(IndexFilterArray_P: array[10] of Text; DateFilterActivated_P: Boolean; DateFilter_P: Text[1024]; QuickAccess_P: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6)
     var
         i_L: Integer;
@@ -29,7 +28,6 @@ codeunit 5138634 "BET FN Planning Doc Fltr Mgt"
         QuickAccess_G := QuickAccess_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetFilterValues(var IndexFilterArray_R: array[10] of Text; var DateFilterActivated_R: Boolean; var DateFilter_R: Text[1024]; var QuickAccess_R: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6)
     var
         i_L: Integer;

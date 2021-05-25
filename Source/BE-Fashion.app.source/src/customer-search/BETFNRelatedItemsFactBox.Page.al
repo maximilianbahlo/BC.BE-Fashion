@@ -101,7 +101,6 @@ page 5407527 "BET FN Related Items FactBox"
         }
     }
 
-    [Scope('OnPrem')]
     procedure DeleteTempTable()
     begin
         Rec.Reset();
@@ -109,7 +108,6 @@ page 5407527 "BET FN Related Items FactBox"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CallTempTableCreation(var SearchTable_PT: Record "BET FN Customer Search")
     var
         BETFNCustomerSearchMgt: Codeunit "BET FN Customer Search Mgt.";

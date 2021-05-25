@@ -644,7 +644,6 @@ table 5138710 "BET FN Required Components"
         ProductGroup_G: Text[30];
         NurArtikelInFA_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure "BestandsübersichtFüllen"(var "LP_Bestandsübersicht": Record "BET FN Required Components" temporary)
     var
         LT_FashionSetup: Record "BET FN Fashion Setup";
@@ -1082,7 +1081,6 @@ table 5138710 "BET FN Required Components"
         Fenster.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure "WerteÜbergabe"(LP_Kreditor: Text[30]; LP_Artikelkategorie: Text[30]; LP_Produktgruppe: Text[30]; LP_NurArtikelInFA: Boolean)
     begin
         Kreditor_G := LP_Kreditor;

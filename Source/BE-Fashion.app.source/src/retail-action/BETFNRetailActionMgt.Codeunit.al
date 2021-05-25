@@ -11,7 +11,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure TestStatusOpen_RA(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         StatusNotOpenErr: Label 'Status must be Open.';
@@ -20,7 +19,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             Error(StatusNotOpenErr);
     end;
 
-    [Scope('OnPrem')]
     procedure TestStatusOpen_CA(var Campaign_PT: Record Campaign)
     var
         StatusNotOpenErr: Label 'Status must be Open.';
@@ -29,7 +27,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             Error(StatusNotOpenErr);
     end;
 
-    [Scope('OnPrem')]
     procedure SetFields(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         Item_LT: Record Item;
@@ -53,7 +50,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             RetailActionAssigned_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateOrderNo(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -75,7 +71,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePrices(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         Campaign_LT: Record Campaign;
@@ -102,7 +97,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetSalesPrice(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned"): Decimal
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -135,7 +129,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateProfit(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     begin
         if RetailActionAssigned_PT."Campaign Unit Price" = 0 then
@@ -155,7 +148,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetRoundedPrice(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         RoundedPriceHeader_LT: Record "BET FN Rounded Prices Header";
@@ -174,7 +166,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcExpectedReceiptDate(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         OrderProcLine_LT: Record "BET FN Model Procedure Line";
@@ -207,7 +198,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             RetailActionAssigned_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateReduction(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     begin
         if RetailActionAssigned_PT."Unit Price" <> 0 then
@@ -215,7 +205,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             (RetailActionAssigned_PT."Campaign Unit Price" / RetailActionAssigned_PT."Unit Price" - 1) * 100;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateUnitPrice(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -247,7 +236,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             (RetailActionAssigned_PT."Campaign Unit Price" / RetailActionAssigned_PT."Unit Price" - 1) * 100;
     end;
 
-    [Scope('OnPrem')]
     procedure TestItemInAnotherAction(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
@@ -264,7 +252,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetRetailActionFromPurchOrder(PurchOrderNo_P: Code[20]; var CampaignNo_P: Code[20]; var CampaignText_P: Text)
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -288,7 +275,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             GetRetailActionFromItem(Item_LT."No.", '', PurchHeader_LT."Expected Receipt Date", CampaignNo_P, CampaignText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetRetailActionFromPurchOrderLine(PurchOrderNo_P: Code[20]; ItemNo_P: Code[20]; Colour_P: Code[10]; var CampaignNo_P: Code[20]; var CampaignText_P: Text)
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -303,7 +289,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             GetRetailActionFromItem(Item_LT."No.", Colour_P, PurchHeader_LT."Expected Receipt Date", CampaignNo_P, CampaignText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetRetailActionFromItem(ItemNo_P: Code[20]; Colour_P: Code[10]; Date_P: Date; var CampaignNo_P: Code[20]; var CampaignText_P: Text): Boolean
     var
         TempCampaign_LTT: Record Campaign temporary;
@@ -352,7 +337,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
         exit(not TempCampaign_LTT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateRetailActionLinesFromCampaign(var Campaign_PT: Record Campaign; FieldCaption_P: Text[30])
     var
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
@@ -395,7 +379,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateCampaignLocSchedFromCampaign(var Campaign_PT: Record Campaign; FieldCaption_P: Text[30])
     var
         CampaignLocationSchedule_LT: Record "BET FN Campaign Location Sched";
@@ -423,7 +406,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetCampaignStatus(var Campaign_PT: Record Campaign; Status_P: Option Open,Release,Finished)
     var
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
@@ -485,7 +467,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
         CampLocationSchedule_LT.ModifyAll(Status, Campaign_PT."BET FN Status", true);
     end;
 
-    [Scope('OnPrem')]
     procedure AssignItemToCampaign(Campaign_PT: Record Campaign; ItemNo_P: Code[20])
     var
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
@@ -509,7 +490,6 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             Message(ItemAlreadyAssignedErr, Item_LT."No.", Campaign_PT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteRetailActionFromCampaign(var Campaign_PT: Record Campaign)
     var
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";

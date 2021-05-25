@@ -33,7 +33,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         // ... FN FL 18.04.16
     end;
 
-    [Scope('OnPrem')]
     procedure StartItemCorrection(ItemNoFilter_P: Text; AskQuestion_P: Boolean)
     var
         CorrectionEntryItem_LT: Record "BET FN Correction Entry Item";
@@ -89,7 +88,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         // ... FN FL 18.04.16
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEntryLine(var Item_PT: Record Item; FieldNo_P: Integer; OldValue_P: Code[50]; NewValue_P: Code[50])
     var
         CorrectionEntry_LT: Record "BET FN Correction Entry Item";
@@ -122,7 +120,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         Item_PT."BET FN To Correct" := true;
     end;
 
-    [Scope('OnPrem')]
     procedure StartCorrection(CorrectionEntry_PT: Record "BET FN Correction Entry Item"): Boolean
     var
         Item_LT: Record Item;
@@ -1009,7 +1006,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDefaultDimension(Item_PT: Record Item)
     // var
     //     FashionSetup_LT: Record "Fashion Setup";
@@ -1052,7 +1048,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         // end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForDescription(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.08.2019
@@ -1067,7 +1062,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                     CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForVendorItemNo(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.08.2019
@@ -1083,7 +1077,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                     CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForSeason(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.08.2019
@@ -1094,7 +1087,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN Season"), xItem_PT."BET FN Season", Item_PT."BET FN Season");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForBrand(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.08.2019
@@ -1109,14 +1101,12 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                     CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN Brand"), xItem_PT."BET FN Brand", Item_PT."BET FN Brand");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForDivision(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         if (Item_PT."BET FN Division" <> xItem_PT."BET FN Division") and (xItem_PT."BET FN Division" <> '') then
             CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN Division"), xItem_PT."BET FN Division", Item_PT."BET FN Division");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForMainWaregroup(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         if (Item_PT."BET FN Main Waregroup" <> xItem_PT."BET FN Main Waregroup") and (xItem_PT."BET FN Main Waregroup" <> '') then

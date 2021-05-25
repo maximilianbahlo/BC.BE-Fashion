@@ -52,7 +52,6 @@ page 5232576 "BET FN Model Picture"
     var
         TempBlob_GC: Codeunit "Temp Blob";
 
-    [Scope('OnPrem')]
     procedure SetItemFilter(ItemNo_P: Code[20])
     begin
         Rec.SetRange("No.", ItemNo_P);

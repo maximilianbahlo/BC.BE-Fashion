@@ -12,7 +12,6 @@ codeunit 5138705 "BET FN Calculate Prod Ord Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetFiltersOnProdBOMLine(var ProdBOMLine: Record "Production BOM Line"; ProdOrderLine: Record "Prod. Order Line")
     begin
         // beterna CLI 25.07.19 aus COD99000773 Fkt. TransferBOM
@@ -23,7 +22,6 @@ codeunit 5138705 "BET FN Calculate Prod Ord Func"
         ProdBOMLine.SetRange("BET FN Model Colour", ProdOrderLine."BET FN Colour");
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInProdOrderComp(var ProdOrderComp_PT: Record "Prod. Order Component"; ProdBOMLine_PT: Record "Production BOM Line")
     begin
         // beterna CLI 26.07.19 aus COD99000773 Fkt. TransferBOMProcessItem

@@ -650,7 +650,6 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                 Location.Get(LocationCode);
     end;
 
-    [Scope('OnPrem')]
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

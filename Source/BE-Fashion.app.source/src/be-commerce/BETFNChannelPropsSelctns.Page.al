@@ -73,13 +73,11 @@ page 5407599 "BET FN Channel Props Selctns"
         EnabledCountryPostGroup_G: Boolean;
         EnabledGenBusPostGroup_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetSelections(var Boolean_P: array[15] of Boolean)
     begin
         CopyArray(Boolean_P, Boolean_G, 1);
     end;
 
-    [Scope('OnPrem')]
     procedure SetProberties()
     begin
         EnabledLanguage_G := Enabled_G[1];
@@ -89,7 +87,6 @@ page 5407599 "BET FN Channel Props Selctns"
         EnabledGenBusPostGroup_G := Enabled_G[5];
     end;
 
-    [Scope('OnPrem')]
     procedure SetWebshopChannel(WebshopChannel_P: Code[20])
     begin
         SourceChannel_GT.Get(WebshopChannel_P);

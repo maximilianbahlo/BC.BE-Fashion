@@ -163,7 +163,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN Picking Type" := WhseShptHeader_PT."BET FN Picking Type"; //beterna SFI 09.04.20
     end;
 
-    [Scope('OnPrem')]
     procedure AfterPostWhseShipment_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";

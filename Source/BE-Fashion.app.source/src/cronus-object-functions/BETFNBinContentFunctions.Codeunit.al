@@ -20,7 +20,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ShowBinContentsForZone_FN(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10])
     var
         Zone_LT: Record Zone;
@@ -55,7 +54,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
         Clear(BinContentLookup);
     end;
 
-    [Scope('OnPrem')]
     procedure SetInventoryDataOnBinContent_FN(LocationCode_P: Code[10]; BinCode_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; InventoryDate_P: Date; InventoryTime_P: Time; InventoryUser_P: Text[30])
     var
         BinContent_LT: Record "Bin Content";
@@ -76,7 +74,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
             until BinContent_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetRegisteringDate(var BinContent_PT: Record "Bin Content"; RunTrigger_P: Boolean)
     begin
         // beterna KWE 26.08.2019
@@ -85,7 +82,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
             BinContent_PT."BET FN Registering Date" := WorkDate();
     end;
 
-    [Scope('OnPrem')]
     procedure ForbidRename(var BinContent_PT: Record "Bin Content")
     var
         RenameNotAllowedErr: Label 'Renaming is not allowed.';
@@ -95,7 +91,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure SetBinCodeFixed(var BinContent_PT: Record "Bin Content")
     var
         Zone_LT: Record Zone;
@@ -106,7 +101,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
             BinContent_PT.Fixed := Zone_LT."BET FN Fixed";
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeCheckManualChange_FN(CaptionField: Text[80]; var IsHandled: Boolean)
     begin
         // beterna KWE 26.08.2019
@@ -115,7 +109,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
         exit;   //--> Rename nicht erlaubt
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsOnBinContentFromItem(var BinContent_PT: Record "Bin Content"; Item_PT: Record Item)
     begin
         // beterna KWE 26.08.2019
@@ -125,7 +118,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
         BinContent_PT.Validate(BinContent_PT."BET FN Item Category Code", Item_PT."Item Category Code");
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateVariantCode(var BinContent_PT: Record "Bin Content"; var IsHandled_P: Boolean)
     begin
         // beterna KWE 26.08.2019

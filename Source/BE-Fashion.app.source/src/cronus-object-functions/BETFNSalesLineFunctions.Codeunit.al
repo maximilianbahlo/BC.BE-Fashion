@@ -30,7 +30,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure AssignHeaderValues_FN(var SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header")
     begin
         // beterna USC 01.02.2018
@@ -52,7 +51,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT."BET FN Due Date" := SalesHeader_PT."Due Date";  // beterna USC 28.11.17 #1049
     end;
 
-    [Scope('OnPrem')]
     procedure CalcSumQtiesCanceled_FN(SalesHeader_PT: Record "Sales Header"; var Quantity_P: Decimal; var Amount_P: Decimal)
     var
         SalesLine_LT: Record "Sales Line";
@@ -70,7 +68,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ExplodeLot_FN(var SalesLine_PT: Record "Sales Line")
     var
         LotHead_LT: Record "BET FN Lot Header";
@@ -125,7 +122,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure RemoveLotCode_FN(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
@@ -147,7 +143,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLotQuantity_FN(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
@@ -168,7 +163,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
@@ -195,7 +189,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
                 exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN_FN(var SalesLine_PT: Record "Sales Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -210,7 +203,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure QtyChangeCheckWhse_FN(OrigSalesLine_PT: Record "Sales Line"; SalesLine_PT: Record "Sales Line")
     var
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
@@ -276,7 +268,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         //         Error(QualityCouldNotBeReducedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure FindLastInvoicePrice_FN(var SalesLine_PT: Record "Sales Line"): Boolean
     var
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
@@ -321,7 +312,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CallGetSingleFashionAttributesForItemNo(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     begin
         // beterna SKe 18.09.2019
@@ -330,7 +320,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             GetSingleFashionAttributes_FN(SalesLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSingleFashionAttributes_FN(var SalesLine_PT: Record "Sales Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -366,7 +355,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetUnitCost_FN(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         KeyDataCalcMgt_LC: Codeunit "BET FN Key Data Calculate Mgt";
@@ -384,7 +372,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure MatrixOpenPrefacing_FN(SalesLine_PT: Record "Sales Line")
     var
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
@@ -401,7 +388,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         Clear(SalesLineMatrix_LP);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcUnitPriceOnChangedShipmentDate(var SalesLine_PT: Record "Sales Line"; var xSalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -416,7 +402,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
                 SalesLine_PT.UpdateUnitPrice(SalesLine_PT.FieldNo("Shipment Date"));
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAvailabilityInSalesOrderLine_FN(SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     var
         OrderType_LT: Record "BET FN Order Type";
@@ -467,7 +452,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             Error(AvailableQuantityErr, SalesLine_PT."No.", SalesLine_PT."Variant Code", AvailQty_L);
     end;
 
-    [Scope('OnPrem')]
     procedure ProvManualChange_FN(SalesLine_PT: Record "Sales Line"; NewCommis_P: Decimal) Changed_L: Boolean
     var
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -500,7 +484,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         until DocCommissionLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ChangeWhseShipmentDateOnSalesLines_FN(var SalesLine_PT: Record "Sales Line"; NewWhsShipmentDate_P: Date)
     begin
         // beterna KWE 06.08.2019
@@ -512,7 +495,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         until SalesLine_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ChangeReturnReason_FN(var SalesLine_PT: Record "Sales Line")
     var
         ReturnReason_LT: Record "Return Reason";
@@ -541,7 +523,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         until SalesLine_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetWeights_FN(var SalesLine_PT: Record "Sales Line"; Item_PT: Record Item)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -567,7 +548,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetModificationFieldsOnSalesLine_FN(var SalesLine_PT: Record "Sales Line")
     begin
         // beterna SKe 06.09.2019
@@ -578,7 +558,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcShipmentDate(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -593,7 +572,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPriceForLocationCode(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -604,7 +582,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             SalesLine_PT.Validate(SalesLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"));
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPriceForShipmentDate(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -615,7 +592,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             SalesLine_PT.Validate(SalesLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"));
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPriceForVariantCode(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -625,7 +601,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT.Validate(SalesLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"));
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPriceForItemNo(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -635,7 +610,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT.Validate(SalesLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"))
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDIMOfLocation(SalesLine_PT: Record "Sales Line")
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -649,7 +623,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ResetAmountLCY(var SalesLine_PT: Record "Sales Line")
     begin
         // beterna SKe 11.09.2019
@@ -658,7 +631,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             SalesLine_PT."BET FN Amount LCY" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcAmountLCY(var SalesLine_PT: Record "Sales Line")
     var
         Currency_LT: Record Currency;
@@ -688,7 +660,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdCanceledAmountLCY_FN(var SalesLine_PT: Record "Sales Line"): Decimal
     var
         Currency_LT: Record Currency;
@@ -727,7 +698,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCanceledAmountLCY_FN(SalesLineSave_PT: Record "Sales Line"): Decimal
     var
         Currency_LT: Record Currency;
@@ -759,7 +729,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcRealizedGrossSalesPrice_FN(var SalesLine_PT: Record "Sales Line")
     var
         Currency_LT: Record Currency;
@@ -815,7 +784,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetBlockOrderQuantity(var SalesLine_PT: Record "Sales Line")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -828,7 +796,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes_FN(var SalesLine_PT: Record "Sales Line"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -891,7 +858,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetEANCode(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
     begin
         // beterna SKe 17.09.2019
@@ -903,7 +869,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure InitOutstandingAmount_FN(var SalesLine_PT: Record "Sales Line"; Currency_PT: Record Currency)
     begin
         // beterna SKe 18.09.2019
@@ -919,7 +884,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
                 Currency_PT."Amount Rounding Precision"));
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFromItem_FN(var SalesLine_PT: Record "Sales Line"; Item_PT: Record Item)
     begin
         // beterna SKe 18.09.2019
@@ -944,7 +908,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CallSetIsInnerCompanyPosting(var SalesLine_PT: Record "Sales Line")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -957,7 +920,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetUnitPriceForReturnOrder(var SalesLine_PT: Record "Sales Line"; var IsHandled_P: Boolean)
     begin
         // beterna SKe 18.09.2019
@@ -969,7 +931,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetWholeDiscountOnSalesLine(var SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; var IsHandled_P: Boolean)
     begin
         // beterna SKe 19.09.2019
@@ -982,7 +943,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SkipUpdateDates(var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -996,7 +956,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSeasonInSalesLine(SalesLine_PT: Record "Sales Line"; ThrowError_P: Boolean): Boolean
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -1037,7 +996,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterCreateDimTableIDs_FN(var SalesLine: Record "Sales Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     begin
         // beterna KWE 24.01.2020

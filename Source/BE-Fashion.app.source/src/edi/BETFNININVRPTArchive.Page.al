@@ -544,7 +544,6 @@ page 5407780 "BET FN IN INVRPT Archive"
         }
     }
 
-    [Scope('OnPrem')]
     procedure Navigate()
     var
         NavigateForm: Page Navigate;

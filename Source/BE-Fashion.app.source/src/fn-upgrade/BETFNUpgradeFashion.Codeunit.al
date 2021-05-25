@@ -15,7 +15,6 @@ codeunit 5407699 "BET FN Upgrade Fashion"
 
     // beterna KWE 21.10.19 - Attribute does not work for extensions
     //[TableSyncSetup()]
-    [Scope('OnPrem')]
     procedure GetTableSyncSetup(var TableSynchSetup: Record "Table Synch. Setup")
     var
         DataUpgradeMgt: Codeunit "Data Upgrade Mgt.";

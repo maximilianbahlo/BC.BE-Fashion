@@ -16,7 +16,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FilenameMustNotBeEmptyErr: Label 'The filename must not be empty.';
         FileuploadFailedErr: Label 'Fileupload failed.';
 
-    [Scope('OnPrem')]
     procedure AppendFile(var ResponseText_P: Text; WorkingDirectory_P: Text; Filename_P: Text; Text_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpWebRequestMgt_LC: Codeunit "BET FN Ftp Web Request Mgt";
@@ -37,7 +36,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteFile(var ResponseText_P: Text; WorkingDirectory_P: Text; Filename_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpWebRequestMgt_LC: Codeunit "BET FN Ftp Web Request Mgt";
@@ -56,7 +54,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure DownloadFile(var ResponseText_P: Text; WorkingDirectory_P: Text; Filename_P: Text; DownloadDirectory_P: Text; Username_P: Text; Password_P: Text)
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -88,7 +85,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         DownloadFromStream(InStream_L, DialogTitle_L, ToFolder_L, ToFilter_L, ToFile_L);
     end;
 
-    [Scope('OnPrem')]
     procedure DownloadFileToStream(var ResponseText_P: Text; var OutStream_P: OutStream; Directory_P: Text; Filename_P: Text; Username_P: Text; Password_P: Text)
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -113,7 +109,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         CopyStream(OutStream_P, InStream_L);
     end;
 
-    [Scope('OnPrem')]
     procedure GetDateTimestamp(var ResponseText_P: Text; Directory_P: Text; Filename_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpWebRequestMgt_LC: Codeunit "BET FN Ftp Web Request Mgt";
@@ -132,7 +127,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFileSize(var ResponseText_P: Text; Directory_P: Text; Filename_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpWebRequestMgt_LC: Codeunit "BET FN Ftp Web Request Mgt";
@@ -151,7 +145,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure ListDirectory(var ResponseText_P: Text; WorkingDirectory_P: Text; Directory_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpWebRequestMgt_LC: Codeunit "BET FN Ftp Web Request Mgt";
@@ -167,7 +160,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure ListDirectoryDetails(var ResponseText_P: Text; WorkingDirectory_P: Text; Directory_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpWebRequestMgt_LC: Codeunit "BET FN Ftp Web Request Mgt";
@@ -183,7 +175,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure MakeDirectory(var ResponseText_P: Text; WorkingDirectory_P: Text; Directory_P: Text; Username_P: Text; Password_P: Text)
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -202,7 +193,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseStream(InStream_L);
     end;
 
-    [Scope('OnPrem')]
     procedure RemoveDirectory(var ResponseText_P: Text; WorkingDirectory_P: Text; Directory_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpWebRequestMgt_LC: Codeunit "BET FN Ftp Web Request Mgt";
@@ -218,7 +208,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure RenameFile(var ResponseText_P: Text; WorkingDirectory_P: Text; OldFilename_P: Text; NewFilename_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpWebRequestMgt_LC: Codeunit "BET FN Ftp Web Request Mgt";
@@ -240,7 +229,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure UploadFile(var ResponseText_P: Text; WorkingDirectory_P: Text; UploadDirectory_P: Text; UploadFile_P: Text; Username_P: Text; Password_P: Text)
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -266,7 +254,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure UploadFileDialog(var ResponseText_P: Text; WorkingDirectory_P: Text; UploadDirectory_P: Text; UploadFile_P: Text; Username_P: Text; Password_P: Text)
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -304,7 +291,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
             Error(FileuploadFailedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure UploadFileFromStream(var ResponseText_P: Text; InStream_P: InStream; Directory_P: Text; Filename_P: Text; Username_P: Text; Password_P: Text)
     var
         TempBlob_LC: Codeunit "Temp Blob";

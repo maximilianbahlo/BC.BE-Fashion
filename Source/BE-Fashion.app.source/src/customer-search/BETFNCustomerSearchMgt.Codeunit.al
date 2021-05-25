@@ -15,7 +15,6 @@ codeunit 5079233 "BET FN Customer Search Mgt."
         FilteringCustomersLbl: Label 'Filtering Customers';
         StepLbl: Label 'Step';
 
-    [Scope('OnPrem')]
     procedure SetSearchOptions(SearchOption_P: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen"; ParaTallSmall_P: Code[10]; MaxNoOfEntries_P: Integer)
     begin
         SearchOption_G := SearchOption_P;
@@ -23,7 +22,6 @@ codeunit 5079233 "BET FN Customer Search Mgt."
         MaxNoOfEntries_G := MaxNoOfEntries_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CustomerSearch(var SearchTable_PT: Record "BET FN Customer Search")
     var
         SearchTable_LT: Record "BET FN Customer Search";
@@ -134,7 +132,6 @@ codeunit 5079233 "BET FN Customer Search Mgt."
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCustItems(var SearchTable_PT: Record "BET FN Customer Search"; var RelatedItems_PT: Record "BET FN Related Items Buffer")
     var
         SalesLine_LT: Record "Sales Line";
@@ -182,7 +179,6 @@ codeunit 5079233 "BET FN Customer Search Mgt."
             until SalesInvLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCustOrders(var SearchTable_PT: Record "BET FN Customer Search"; var RelatedOrders_PT: Record "BET FN Related Sales Order Buf")
     var
         SalesLine_LT: Record "Sales Line";

@@ -311,7 +311,6 @@ table 5079231 "BET FN Job Queue Statistic"
     {
     }
 
-    [Scope('OnPrem')]
     procedure ShowJobQueueStatistic()
     var
         TempJobQueueStatistic_LTT: Record "BET FN Job Queue Statistic" temporary;
@@ -323,7 +322,6 @@ table 5079231 "BET FN Job Queue Statistic"
         JobQueueStatistic_LP.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure GetJobQueueStatistic(var JobQueueStatistic_PTT: Record "BET FN Job Queue Statistic" temporary; var JobQueueStatisticFieldNo_PTT: Record "BET FN Job Queue Stats Fld No" temporary)
     var
         Company_LT: Record Company;
@@ -339,7 +337,6 @@ table 5079231 "BET FN Job Queue Statistic"
             until Company_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure JobQueueStatSetFields(var JobQueueStatistic_PTT: Record "BET FN Job Queue Statistic" temporary; var JobQueueStatisticFieldNo_PTT: Record "BET FN Job Queue Stats Fld No" temporary)
     var
     // JobQueueEntry_LT: Record "Job Queue Entry";

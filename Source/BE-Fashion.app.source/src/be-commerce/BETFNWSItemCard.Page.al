@@ -1898,7 +1898,6 @@ page 5407558 "BET FN WS Item Card"
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
 
-    [Scope('OnPrem')]
     procedure EnablePlanningControls()
     var
         PlanningGetParam_LC: Codeunit "Planning-Get Parameters";
@@ -1942,14 +1941,12 @@ page 5407558 "BET FN WS Item Card"
         OverflowLevelEnable_G := OverflowLevelEnabled_L;
     end;
 
-    [Scope('OnPrem')]
     procedure EnableCostingControls()
     begin
         StandardCostEnable_G := Rec."Costing Method" = "Costing Method"::Standard;
         UnitCostEnable_G := Rec."Costing Method" <> "Costing Method"::Standard;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDim_FN()
     var
         FashionDefDim_LT: Record "BET FN Fashion Default Dim";
@@ -1970,7 +1967,6 @@ page 5407558 "BET FN WS Item Card"
         FDim10Editable_G := DimEdit_L[10];
     end;
 
-    [Scope('OnPrem')]
     procedure SetLanguageCode(FromLanguage_P: Option Language1,Language2)
     var
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
@@ -1997,13 +1993,11 @@ page 5407558 "BET FN WS Item Card"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateWebshopChannel1()
     begin
         SetLanguageCode(FromLanguage_G::Language1);
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateWebshopChannel2()
     begin
         SetLanguageCode(FromLanguage_G::Language2);

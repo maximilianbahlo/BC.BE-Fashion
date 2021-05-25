@@ -15,7 +15,6 @@ codeunit 5407528 "BET FN Delete Old Datas"
         ClearSessionEvents();
     end;
 
-    [Scope('OnPrem')]
     procedure ClearWebshopEventJournal()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -72,7 +71,6 @@ codeunit 5407528 "BET FN Delete Old Datas"
         WebshopChangeQueue_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure ClearPrintjobs()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -95,7 +93,6 @@ codeunit 5407528 "BET FN Delete Old Datas"
         // ...beterna THK 28.04.20
     end;
 
-    [Scope('OnPrem')]
     procedure ClearJobQuery()
     var
         JobQueueEntry_LT: Record "Job Queue Entry";
@@ -128,7 +125,6 @@ codeunit 5407528 "BET FN Delete Old Datas"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ClearPickingProposals()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -149,7 +145,6 @@ codeunit 5407528 "BET FN Delete Old Datas"
             PickingProposalHeader_LT.DeleteAll(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ClearSessionEvents()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

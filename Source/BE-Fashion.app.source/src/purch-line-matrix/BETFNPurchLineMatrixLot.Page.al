@@ -1554,7 +1554,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Description2StyleExpr_G: Boolean;
         DisbandMatrixFromActionMenue_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetupMatrixForm()
     begin
         Rec.FilterGroup(2);
@@ -1570,7 +1569,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         ItemLineDescriptionVisible_G := IsCompleteDocument_G; // BEDAV THK 22.01.16
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfLineTypeBold(MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Boolean
     var
         Emphasize_L: Boolean;
@@ -1634,7 +1632,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Rec.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetPurchaseLine(PurchaseLine_PT: Record "Purchase Line"; IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
     begin
         PurchaseLine_GT := PurchaseLine_PT;
@@ -1643,7 +1640,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         PurchaseHeader_GT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No."); // BEDAV THK 29.12.15
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateTotals(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; EntryNoSize_P: Integer)
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
@@ -1652,7 +1648,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure DisplaySizes()
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
@@ -1751,7 +1746,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field40Editable_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 40"));
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateTotalsField(FieldNo_P: Integer)
     var
         TempMatrixBufferTemp_LTT: Record "BET FN Matrix Buffer" temporary;
@@ -1773,14 +1767,12 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateFromLotQty(var MatrixBufferTemp_PT: Record "BET FN Matrix Buffer"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; xMatrixBuffer_PT: Record "BET FN Matrix Buffer"; EntryNoSize_P: Integer)
     begin
         MatrixMgt_GC.UpdateLineFromLot(MatrixBufferTemp_PT, MatrixBuffer_PT, xMatrixBuffer_PT, EntryNoSize_P, false);
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewLine(HowCreate_P: Integer)
     var
         HowCreate_L: Integer;
@@ -1821,7 +1813,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure FillForAllColourCode(Rec_PT: Record "BET FN Matrix Buffer")
     var
         Colours_LT: Record "BET FN Colour";
@@ -1849,7 +1840,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetColourDescription(var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -1858,7 +1848,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
             MatrixBuffer_PT.Validate("Description 2", ColoursAssigned_LT."Colour Description");
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemColours(var PurchLine_PT: Record "Purchase Line")
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -1902,7 +1891,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         CurrPage.ColourBuffer_Ctrl.Page.SetOrderNo(PurchLine_PT."Document No.");
     end;
 
-    [Scope('OnPrem')]
     procedure PurchLinesExist(): Boolean
     var
         PurchLine_LT: Record "Purchase Line";
@@ -1916,7 +1904,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         exit(not PurchLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         if SizeCaptions_G[FieldNo_P] = '' then

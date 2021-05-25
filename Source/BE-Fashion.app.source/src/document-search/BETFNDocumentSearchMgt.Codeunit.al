@@ -62,7 +62,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         StepLbl: Label 'Step';
         SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
 
-    [Scope('OnPrem')]
     procedure DocumentSearch(var DocumentSearch_PT: Record "BET FN Document Search"; SearchArea_P: Option Sales,Purchases)
     var
         DocumentSearch_LT: Record "BET FN Document Search";
@@ -88,19 +87,16 @@ codeunit 5407520 "BET FN Document Search Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetInclArchiv(InclArchiv_P: Boolean)
     begin
         InclArchiv_G := InclArchiv_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetOnlyWithInventory(SetOnlyWithInventory_P: Boolean)
     begin
         OnlyWithInventory_G := SetOnlyWithInventory_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSearchOptions(SearchOption_P: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen"; ParaTallSmall_P: Code[10]; MaxNoOfEntries_P: Integer)
     begin
         SearchOption_G := SearchOption_P;
@@ -1724,7 +1720,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         exit(Copy_L);
     end;
 
-    [Scope('OnPrem')]
     local procedure GetAssignedPurchDocuments(var PurchHeader_PT: Record "Purchase Header" temporary; LastEntry_P: Integer; var DocumentSearch_PT: Record "BET FN Document Search"; RootDocNo_P: Code[20]; Indentation_P: Integer)
     var
         TempWhseRcptHeader_LTT: Record "Warehouse Receipt Header" temporary;
@@ -2294,7 +2289,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     end;
 
-    [Scope('OnPrem')]
     local procedure GetAssignedSalesDocuments(var SalesHeader_PT: Record "Sales Header" temporary; LastEntry_P: Integer; var DocumentSearch_PT: Record "BET FN Document Search"; RootDocNo_P: Code[20]; Indentation_P: Integer)
     var
         TempWhseShptHeader_LTT: Record "Warehouse Shipment Header" temporary;
@@ -2975,7 +2969,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
             end;
     end;
 
-    [Scope('OnPrem')]
     local procedure GetPurchHeader(var DocumentSearch_PT: Record "BET FN Document Search"; var PurchHeaderTemp_PT: Record "Purchase Header" temporary; RootDocNo_P: Code[20]): Boolean
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -3132,7 +3125,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         exit(not PurchHeaderTemp_PT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     local procedure GetPurchHeaderArchive(var DocumentSearch_PT: Record "BET FN Document Search"; var PurchHeaderTemp_PT: Record "Purchase Header" temporary; RootDocNo_P: Code[20]): Boolean
     var
         PurchHeaderArchive_LT: Record "Purchase Header Archive";
@@ -3280,7 +3272,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         exit(not PurchHeaderTemp_PT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     local procedure GetSalesHeader(var DocumentSearch_PT: Record "BET FN Document Search"; var SalesHeaderTemp_PT: Record "Sales Header" temporary; RootDocNo_P: Code[20]): Boolean
     var
         SalesHeader_LT: Record "Sales Header";
@@ -3454,7 +3445,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         exit(not SalesHeaderTemp_PT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     local procedure GetSalesHeaderArchive(var DocumentSearch_PT: Record "BET FN Document Search"; var SalesHeaderTemp_PT: Record "Sales Header" temporary; RootDocNo_P: Code[20]): Boolean
     var
         SalesHeaderArchive_LT: Record "Sales Header Archive";
@@ -3691,7 +3681,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         DocumentSearch_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     local procedure InsertPurchHeader(var DocumentSearch_PT: Record "BET FN Document Search"; var PurchHeaderTemp_PT: Record "Purchase Header" temporary; RootDocNo_P: Code[20]; IsArchive_P: Boolean)
     var
         PurchaseOrderLbl: Label 'Purchase Order %1', Comment = '%1';
@@ -3717,7 +3706,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         DocumentSearch_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     local procedure InsertSalesHeader(var DocumentSearch_PT: Record "BET FN Document Search"; var SalesHeaderTemp_PT: Record "Sales Header" temporary; RootDocNo_P: Code[20]; IsArchive_P: Boolean)
     var
         OrderLbl: Label 'Sales Order %1', Comment = '%1';

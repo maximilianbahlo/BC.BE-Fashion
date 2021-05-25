@@ -11,7 +11,6 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSubstOrderFromReturnOrd(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; HideDialog_P: Boolean)
     var
         TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
@@ -75,7 +74,6 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesOrderHeader(SalesHeader_PT: Record "Sales Header"; var NewSalesHeader_PT: Record "Sales Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -109,7 +107,6 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         NewSalesHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesOrderLine(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; SourceSalesLine_PT: Record "Sales Line")
     var
         NextLineNo_L: Integer;
@@ -142,7 +139,6 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         SalesLine_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteLinksForOrderSalesLines(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
@@ -157,7 +153,6 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteLinksForReturnOrderSalesLines(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";

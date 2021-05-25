@@ -11,7 +11,6 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWhsReceiptFromPurchOrder(PurchaseHeader_PT: Record "Purchase Header"; AskConfirm_P: Boolean)
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -81,7 +80,6 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWhsReceiptFromAdviceOrder(AdviceHeader_PT: Record "BET FN Advice Header"; AskConfirm_P: Boolean)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
@@ -152,7 +150,6 @@ codeunit 5407684 "BET FN Fashion Purchase Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AddPurchLineToWhsReceipt(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         PurchaseLine_LT: Record "Purchase Line";

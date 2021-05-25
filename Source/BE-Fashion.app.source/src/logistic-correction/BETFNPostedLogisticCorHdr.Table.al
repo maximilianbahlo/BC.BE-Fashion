@@ -206,7 +206,6 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         "Posted by User" := UserId();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDimensions()
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -214,7 +213,6 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         DimMgt_LC.ShowDimensionSet("Dimension Set ID", StrSubstNo('%1 %2', TableCaption(), "No."));
     end;
 
-    [Scope('OnPrem')]
     procedure Navigate()
     var
         NavigateForm: Page Navigate;

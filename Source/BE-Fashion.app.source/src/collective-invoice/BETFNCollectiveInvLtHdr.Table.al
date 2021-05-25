@@ -167,7 +167,6 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesManagement_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldInvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"): Boolean
     var
         InvoiceListHeader_LT: Record "BET FN Collective Inv Lt Hdr";

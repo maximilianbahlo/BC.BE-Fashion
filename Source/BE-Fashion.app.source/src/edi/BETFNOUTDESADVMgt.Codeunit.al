@@ -28,7 +28,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         TempOUTDESADVHeader_GTT: Record "BET FN OUT DESADV Header" temporary;
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -172,7 +171,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AddDESADVToGlobalTempRec(OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header")
     var
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
@@ -191,7 +189,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         TempOUTDESADVHeader_GTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEdiInformationForPostWhseShip(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -296,7 +293,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         exit(not EDIExportHandler_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEdiInformationForSalesShipment(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesShipmentHeader_PT: Record "Sales Shipment Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -374,7 +370,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         exit(not EDIExportHandler_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEdiInformationForReturnShipment(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; ReturnShipmentHeader_PT: Record "Return Shipment Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -451,7 +446,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         exit(not EDIExportHandler_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDESADVFromPstdWhseShpmt(var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -570,7 +564,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDESADVFromSalesShipment(var SalesShipmentHeader_PT: Record "Sales Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
@@ -600,7 +593,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDESADVHeader(var OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; var SalesShipmentHeader_PT: Record "Sales Shipment Header"; SourceType_P: Integer; SourceNo_P: Code[20])
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -647,7 +639,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDESADVLineFromSShpmtLine(OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; NextLineNo_P: Integer; SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesShipmentHeader_PT: Record "Sales Shipment Header"; ShippingQty_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -724,7 +715,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateVERPAC(var OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; EDIPartner_PT: Record "BET FN EDI Partner")
     var
         VERPACLine_LT: Record "BET FN VERPAC Line";
@@ -807,7 +797,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         until PackageHeaderArchive_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDESADVFromReturnShipment(var ReturnShipmentHeader_PT: Record "Return Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         Vendor_LT: Record Vendor;
@@ -837,7 +826,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDESADVHeaderRetShpt(var OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; var ReturnShipmentHeader_PT: Record "Return Shipment Header"; SourceType_P: Integer; SourceNo_P: Code[20])
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -882,7 +870,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDESADVLineFromRetShptLine(OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; NextLineNo_P: Integer; ReturnShipmentLine_PT: Record "Return Shipment Line"; var ReturnShipmentHeader_PT: Record "Return Shipment Header"; ShippingQty_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -948,7 +935,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;

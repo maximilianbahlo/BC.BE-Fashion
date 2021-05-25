@@ -209,7 +209,6 @@ page 5232589 "BET FN Stock Value Entries"
         }
     }
 
-    [Scope('OnPrem')]
     procedure GetCaption(): Text[250]
     var
         ObjTransl_LT: Record "Object Translation";

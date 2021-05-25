@@ -610,7 +610,6 @@ report 5079316 "BET FN Print Invt Info Mtx"
         ItemNoCaptionLbl: Label 'Item No.';
         ColourCaptionLbl: Label 'Colour';
 
-    [Scope('OnPrem')]
     procedure TypeToShow(LineFilter_P: Code[250]; ColourFilterText_P: Text[30]; SizeRunFilterText_P: Text[30])
     begin
         LineFilter_G := LineFilter_P;
@@ -618,7 +617,6 @@ report 5079316 "BET FN Print Invt Info Mtx"
         SizeRunFilterText_G := SizeRunFilterText_P;
     end;
 
-    [Scope('OnPrem')]
     procedure FillInventoryMatrixTable(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
         TempInventoryMatrix_GT.Reset();

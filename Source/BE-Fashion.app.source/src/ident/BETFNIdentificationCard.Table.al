@@ -493,7 +493,6 @@ table 5079201 "BET FN Identification Card"
         RecRefToCheck_GTR: RecordRef;
         SetChangeCheckOff_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure FashionIdNoHasEntries() Empty: Boolean
     var
         ItemEntry_LT: Record "Item Ledger Entry";
@@ -562,7 +561,6 @@ table 5079201 "BET FN Identification Card"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateIdentCardPrices(PurchaseReceiptLine_PT: Record "Purch. Rcpt. Line"; PurchaseLine_PT: Record "Purchase Line")
     var
         ItemEntryRelation_LT: Record "Item Entry Relation";
@@ -606,7 +604,6 @@ table 5079201 "BET FN Identification Card"
             until ItemEntryRelation_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcInventoryPerLocation(IdentNo_P: Code[20]; Datefilter_P: Text[30]; var Location_P: array[20] of Code[10]; var InvQty_P: array[20] of Decimal)
     var
         IdentCard_LT: Record "BET FN Identification Card";
@@ -643,7 +640,6 @@ table 5079201 "BET FN Identification Card"
             until (Location_LT.Next() = 0) or (i_L = 20);
     end;
 
-    [Scope('OnPrem')]
     procedure GetInvoiceNo(IdentNo_P: Code[20]; var VendorInvoiceNo_P: Code[35]; var InvoiceDate_P: Date)
     var
         Identcard_LT: Record "BET FN Identification Card";
@@ -696,13 +692,11 @@ table 5079201 "BET FN Identification Card"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetChangeCheckOff(SetChangeCheckOff_P: Boolean)
     begin
         SetChangeCheckOff_G := SetChangeCheckOff_P;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowEntries(OnlyOpenEntries_P: Boolean)
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";

@@ -11,7 +11,6 @@ codeunit 5138698 "BET FN Phys Invt OrdReop Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePhysInventoryManagement(PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header")
     var
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";

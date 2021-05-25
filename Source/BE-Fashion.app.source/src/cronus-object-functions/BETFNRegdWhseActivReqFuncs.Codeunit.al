@@ -12,7 +12,6 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure InsertRegistWhseActivityRequest(var WhseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";

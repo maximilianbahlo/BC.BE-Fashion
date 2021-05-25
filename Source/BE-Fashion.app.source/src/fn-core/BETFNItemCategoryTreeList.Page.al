@@ -389,7 +389,6 @@ page 5079242 "BET FN Item Category Tree List"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetExtRecord(RecRelatedVariant: Variant)
     var
         DataTypeManagement: Codeunit "Data Type Management";

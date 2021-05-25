@@ -15,7 +15,6 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetAverageUnitCostReturnOrders(var SalesLine_PT: Record "Sales Line"; CalledByFieldNo_P: Integer; var UnitCost_P: Decimal): Boolean
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -68,7 +67,6 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetAverageUnitCostForItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CalledByFieldNo_P: Integer; var UnitCost_P: Decimal): Boolean
     var
         PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";

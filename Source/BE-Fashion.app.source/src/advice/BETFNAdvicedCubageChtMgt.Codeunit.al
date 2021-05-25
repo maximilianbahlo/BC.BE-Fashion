@@ -15,13 +15,11 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
         TotalCubageTxt: Label 'Total Cubage';
 
-    [Scope('OnPrem')]
     procedure OnInitPage()
     begin
         GetChartSetupForCurrentUser();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         NoOfPeriods_L: Integer;
@@ -38,7 +36,6 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         AdviceHeader_LT: Record "BET FN Advice Header";

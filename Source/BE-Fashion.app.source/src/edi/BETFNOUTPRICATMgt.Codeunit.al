@@ -25,7 +25,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         TempOUTPRICATHeaderTemp_GTT: Record "BET FN OUT PRICAT Header" temporary;
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -123,7 +122,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT PRICAT", FileCreated_L);
     end;
 
-    [Scope('OnPrem')]
     procedure AddPRICATToGlobalTempRec(OUTPRICATHeader_PT: Record "BET FN OUT PRICAT Header")
     var
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
@@ -138,7 +136,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         TempOUTPRICATHeaderTemp_GTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEDIInformationOnSalesQuoteOrOrder(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -181,7 +178,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         exit(not EDIExportHandler_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEDIInformationOnPstdWhseShipment(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -221,7 +217,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         exit(not EDIExportHandler_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEDIInformationOnSalesShipment(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesShipmentHeader_PT: Record "Sales Shipment Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -261,7 +256,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         exit(not EDIExportHandler_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEDIInformationOnSalesArchive(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeaderArchive_PT: Record "Sales Header Archive"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -524,7 +518,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePRICATFromSalesQuoteOrOrder(SalesHeader_PT: Record "Sales Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
@@ -547,7 +540,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePRICATFromArchSalesOrder(SalesHeaderArchive_PT: Record "Sales Header Archive"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         TempSalesLine_LTT: Record "Sales Line" temporary;
@@ -567,7 +559,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             until TempSalesLine_LTT.Next() = 0; // beterna BL 31.07.2018 statt: SalesLineArchive_LT
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePRICATFromPostedWhseShip(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         TempTempSalesLine_LTT: Record "Sales Line" temporary;
@@ -589,7 +580,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             until TempTempSalesLine_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePRICATFromSalesShipment(SalesShipmentHeader_PT: Record "Sales Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         TempTempSalesLine_LTT: Record "Sales Line" temporary;
@@ -827,13 +817,11 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCreateOUTPRICATOnOrderType(RecRef_P: RecordRef): Boolean
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";

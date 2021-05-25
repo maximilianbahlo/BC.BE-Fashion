@@ -778,7 +778,6 @@ table 5079331 "BET FN Sales Line Matrix"
         Prefacing_G: Boolean;
         CurrentColour_G: Code[35];
 
-    [Scope('OnPrem')]
     procedure AddColourLine(SizeLineNo_P: Integer; xLine_PT: Record "BET FN Sales Line Matrix")
     var
         MatrixLineSize_LT: Record "BET FN Sales Line Matrix";
@@ -820,7 +819,6 @@ table 5079331 "BET FN Sales Line Matrix"
         "Vendor Item No." := MatrixLineSize_LT."Vendor Item No.";
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLotQuantity(MatrixLine_PT: Record "BET FN Sales Line Matrix")
     var
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
@@ -842,7 +840,6 @@ table 5079331 "BET FN Sales Line Matrix"
             until MatrixLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure AddUp(MatrixLine_PT: Record "BET FN Sales Line Matrix")
     var
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
@@ -952,7 +949,6 @@ table 5079331 "BET FN Sales Line Matrix"
             until MatrixLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLines(SalesLine_PT: Record "Sales Line"; Prefacing_P: Boolean)
     var
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
@@ -1086,7 +1082,6 @@ table 5079331 "BET FN Sales Line Matrix"
             until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSizes(var MatrixLine_PT: Record "BET FN Sales Line Matrix"; SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned")
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -1111,7 +1106,6 @@ table 5079331 "BET FN Sales Line Matrix"
         MatrixLineRef_GTR.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateColourLinesFromLot(var SalesLine_PT: Record "Sales Line"; var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; LineNo_P: Integer)
     var
         LotLines_LT: Record "BET FN Lot Line";
@@ -1206,7 +1200,6 @@ table 5079331 "BET FN Sales Line Matrix"
             until LotLines_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateColourLines(var SalesLine_PT: Record "Sales Line"; var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; LineNo_P: Integer)
     var
         SalesLineColour_LT: Record "Sales Line";
@@ -1270,7 +1263,6 @@ table 5079331 "BET FN Sales Line Matrix"
             until ColoursAssigned_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure DisbandMatrixlineSale(MatrixLine_PT: Record "BET FN Sales Line Matrix")
     var
         MatrixLineSize_LT: Record "BET FN Sales Line Matrix";
@@ -1377,7 +1369,6 @@ table 5079331 "BET FN Sales Line Matrix"
         MatrixLine_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure FormatCell(MatrixLine_PT: Record "BET FN Sales Line Matrix"; FieldNo_P: Integer): Text[30]
     var
         MatrixLineRef_LTR: RecordRef;
@@ -1396,7 +1387,6 @@ table 5079331 "BET FN Sales Line Matrix"
                 exit(Format(Number_L));
     end;
 
-    [Scope('OnPrem')]
     procedure PickPrice(var MatrixLine_PT: Record "BET FN Sales Line Matrix"; SalesLine_PT: Record "Sales Line")
     var
         MatrixLineSize_LT: Record "BET FN Sales Line Matrix";
@@ -1511,7 +1501,6 @@ table 5079331 "BET FN Sales Line Matrix"
         MatrixLineRefVKPrice_LTR.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure PickQuantity(var MatrixLine_PT: Record "BET FN Sales Line Matrix"; SalesLine_PT: Record "Sales Line")
     var
         MatrixLineSize_LT: Record "BET FN Sales Line Matrix";
@@ -1578,7 +1567,6 @@ table 5079331 "BET FN Sales Line Matrix"
         MatrixLineRef_GTR.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure TestCell(MatrixLine_PT: Record "BET FN Sales Line Matrix"; FieldNo_P: Integer)
     var
         Variant_LT: Record "Item Variant";
@@ -1621,7 +1609,6 @@ table 5079331 "BET FN Sales Line Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure WriteSalesLine(MatrixLine_PT: Record "BET FN Sales Line Matrix"; SizeLine_PT: Record "BET FN Sales Line Matrix"; Quant_P: Decimal; Size_P: Code[10]; DirectCost_P: Decimal; VKPrice_P: Decimal)
     var
         SalesLine_LT: Record "Sales Line";
@@ -1693,7 +1680,6 @@ table 5079331 "BET FN Sales Line Matrix"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLotIncludesVariant(MatrixLine_PT: Record "BET FN Sales Line Matrix"; ToCheckSizeCode_P: Code[10]) CheckThisSize: Boolean
     var
         LotHead_LT: Record "BET FN Lot Header";

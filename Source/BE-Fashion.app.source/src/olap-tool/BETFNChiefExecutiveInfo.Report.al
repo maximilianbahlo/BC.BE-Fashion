@@ -1308,7 +1308,6 @@ report 5407616 "BET FN Chief Executive Info"
         ItemNo_G: Code[20];
         VendorNo_G: Code[10];
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

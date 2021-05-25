@@ -10,7 +10,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
     var
         OptionValueCaption_G: array[4] of Text;
 
-    [Scope('OnPrem')]
     procedure EditAdvancedText(RecRef_PRR: RecordRef; DocumentColumnsVisible_P: Boolean)
     var
         AdvancedTextMgt_LP: Page "BET FN Advanced Text Mgt";
@@ -21,7 +20,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         AdvancedTextMgt_LP.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure InsertAdvancedTexts(DstRecRef_PRR: RecordRef; Unconditionally_P: Boolean; FieldNo_P: Integer; DeleteManuallyTexts_P: Boolean)
     var
         SalesHeader_LT: Record "Sales Header";
@@ -116,7 +114,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
             AttachAdvancedText(SrcRecRef_LRR, DstRecRef_PRR, Date_L, LanguageCode_L, Unconditionally_P, DeleteManuallyTexts_P);
     end;
 
-    [Scope('OnPrem')]
     procedure AttachAdvancedText(SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; Date_P: Date; LanguageCode_P: Code[10]; Unconditionally_P: Boolean; DeleteManuallyTexts_P: Boolean)
     var
         SrcAdvancedTextMgtHeader_LT: Record "BET FN Advanced Text Mgt Hdr";
@@ -184,7 +181,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAdvancedTextExist(RecRef_PRR: RecordRef; AdvancedTextArray_P: array[4, 3] of Text): Boolean
     var
         AdvancedTextMgtHeader_LT: Record "BET FN Advanced Text Mgt Hdr";
@@ -218,7 +214,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         exit(not AdvancedTextMgtHeader_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure IsAdvancedTextInFilter(var AdvancedTextMgtHeader_PT: Record "BET FN Advanced Text Mgt Hdr"; SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; Array_P: array[4, 3] of Text; Date_P: Date; LanguageCode_P: Code[10]): Boolean
     var
         SalesLine_LT: Record "Sales Line";
@@ -312,7 +307,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         //...Quelltexte abfiltern
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteAdvancedText(RecRef_PRR: RecordRef; AdvancedTextArray_P: array[4, 3] of Text; DeleteMauallyTexts_P: Boolean; OriginallyTableNo_P: Integer)
     var
         AdvancedTextMgtHeader_LT: Record "BET FN Advanced Text Mgt Hdr";
@@ -351,7 +345,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
             AdvancedTextMgtHeader_LT.DeleteAll(true);
     end;
 
-    [Scope('OnPrem')]
     procedure FillAdvancedTextArray(RecRef_PRR: RecordRef; var AdvancedTextArray_P: array[4, 3] of Text; var OptionValueCaption_P: array[4] of Text)
     var
         ConfigValidateManagement_LC: Codeunit "Config. Validate Management";
@@ -386,7 +379,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateFailureMessage(AdvancedTextArray_P: array[4, 3] of Text) FailureMessage: Text
     var
         ForTxt: Label 'For';
@@ -429,13 +421,11 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         exit(FailureMessage);
     end;
 
-    [Scope('OnPrem')]
     procedure TraceRecordInsert(RecRef_PRR: RecordRef; Unconditionally_P: Boolean; FieldNo_P: Integer)
     begin
         InsertAdvancedTexts(RecRef_PRR, Unconditionally_P, FieldNo_P, true)
     end;
 
-    [Scope('OnPrem')]
     procedure TraceRecordChange(xRecRef_PRR: RecordRef; RecRef_PRR: RecordRef; FieldNo_P: Integer; Unconditionally_P: Boolean; OriginallyTableNo_P: Integer)
     var
         FieldRef: FieldRef;
@@ -452,7 +442,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TraceRecordDelete(RecRef_PRR: RecordRef)
     var
         AdvancedTextArray_L: array[4, 3] of Text;
@@ -461,7 +450,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         DeleteAdvancedText(RecRef_PRR, AdvancedTextArray_L, true, 0);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSelectedFields(TableNo_P: Integer; FieldNo_P: Integer)
     var
         AdvancedTextMgtTable_LT: Record "BET FN Advanced Text Mgt Tab";
@@ -527,7 +515,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TraceSalesLineOnInsert(SalesLine_PT: Record "Sales Line")
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
@@ -539,7 +526,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         FashionExtendedTextMgt_LC.TraceRecordInsert(RecRef_LRR, true, SalesLine_PT.FieldNo("No."));
     end;
 
-    [Scope('OnPrem')]
     procedure TraceSalesLineOnDelete(SalesLine_PT: Record "Sales Line")
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
@@ -551,7 +537,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         FashionExtendedTextMgt_LC.TraceRecordDelete(RecRef_LRR);
     end;
 
-    [Scope('OnPrem')]
     procedure TraceSalesLineValidates(SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line"; FieldNo_P: Integer)
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
@@ -575,7 +560,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TracePurchaseLineOnInsert(PurchaseLine_PT: Record "Purchase Line")
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
@@ -587,7 +571,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         FashionExtendedTextMgt_LC.TraceRecordInsert(RecRef_LRR, true, PurchaseLine_PT.FieldNo("No."));
     end;
 
-    [Scope('OnPrem')]
     procedure TracePurchaseLineOnDelete(PurchaseLine_PT: Record "Purchase Line")
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
@@ -599,7 +582,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         FashionExtendedTextMgt_LC.TraceRecordDelete(RecRef_LRR);
     end;
 
-    [Scope('OnPrem')]
     procedure TracePurchaseLineValidates(PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line"; FieldNo_P: Integer)
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";

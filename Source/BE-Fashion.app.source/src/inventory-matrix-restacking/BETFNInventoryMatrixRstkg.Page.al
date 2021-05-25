@@ -566,7 +566,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
         LinesExisting_G: Boolean;
         UpdateMatrix_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure UpdateLinesExisting()
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";

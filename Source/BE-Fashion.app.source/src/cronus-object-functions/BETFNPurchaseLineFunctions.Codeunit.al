@@ -19,7 +19,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure BeforeUpdateDirectUnitCost_FN(var PurchaseLine_PT: Record "Purchase Line")
     begin
         if not CheckItemExists_FN(PurchaseLine_PT) then begin // beterna CLI 06.08.2019
@@ -29,7 +28,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AfterUpdateDirectUnitCost_FN(var PurchLine_PT: Record "Purchase Line"; xPurchLine_PT: Record "Purchase Line"; CalledByFieldNo_P: Integer; CurrFieldNo_P: Integer)
     begin
         //beterna MTH 15.05.18 #1134
@@ -40,7 +38,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowUnpostedInvoiceLines(PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -55,7 +52,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         Page.RunModal(0, PurchRcptLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure InitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     var
         BrandsAssi_LT: Record "BET FN Brands Assigned";
@@ -101,7 +97,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckItemExists_FN(PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
         Item_LT: Record Item;
@@ -113,7 +108,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPriceForDirectUnitCost(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         // beterna SKe 16.01.2020
@@ -122,7 +116,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             CalcGrossSalesPrice_FN(PurchaseLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPrice_FN(var PurchaseLine_PT: Record "Purchase Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -137,7 +130,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                                                                                                                        PurchaseLine_PT."Expected Receipt Date"));
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateProfitForNo(var PurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna SKe 16.01.2020
@@ -146,7 +138,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             CalculateProfit_FN(PurchaseLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateProfit_FN(var PurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
@@ -157,7 +148,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT."BET FN Gross Sales Profit Pctg" := Round((PurchaseLine_PT."BET FN Gross Sales Price LCY" - PurchaseLine_PT."Unit Cost (LCY)") / PurchaseLine_PT."BET FN Gross Sales Price LCY" * 100, 0.1);
     end;
 
-    [Scope('OnPrem')]
     procedure VendorOversizeSurcharge_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
     var
         VendorOversize_LT: Record "BET FN Vendor Oversizes";
@@ -174,7 +164,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckChangeConsiInvLine_FN(PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
         ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
@@ -194,7 +183,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ExplodeLot_FN(var PurchLine_PT: Record "Purchase Line")
     var
         LotHead_LT: Record "BET FN Lot Header";
@@ -246,7 +234,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure RemoveLotCode_FN(var PurchLine_PT: Record "Purchase Line")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -270,7 +257,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             until PurchLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLotQuantity_FN(var PurchLine_PT: Record "Purchase Line")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -299,7 +285,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     end;
 
 
-    [Scope('OnPrem')]
     procedure DeleteReservEntryLine_FN(PurchLine_PT: Record "Purchase Line")
     var
         ReservLine_LT: Record "Reservation Entry";
@@ -322,7 +307,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             ReservLine_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckItemVariantExists_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
@@ -352,7 +336,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN_FN(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -366,7 +349,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetSingleFashionAttributes_FN(var PurchLine_PT: Record "Purchase Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -403,7 +385,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ColourMgmt_FN(var PurchLine_PT: Record "Purchase Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -518,7 +499,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure VendorColourMgmt_FN(var PurchLine_PT: Record "Purchase Line"; var CurrFieldNo_P: Integer)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -632,7 +612,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure MatrixOpenPrefacing_FN(PurchaseLine_PT: Record "Purchase Line")
     var
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
@@ -648,7 +627,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         Clear(PurchaseLineMatrix_LP);
     end;
 
-    [Scope('OnPrem')]
     procedure SetNOSInHeader_FN(PurchLine_PT: Record "Purchase Line")
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -676,7 +654,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetWeights_FN(var PurchaseLine_PT: Record "Purchase Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -697,7 +674,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetVendorColourFields_FN(var PurchaseLine_PT: Record "Purchase Line")
     var
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
@@ -722,7 +698,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -789,7 +764,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         GetWeights_FN(PurchaseLine_PT);    // beterna MTH 27.07.18 #1158
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLotCode(PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     begin
         // beterna SKe 01.10.2019
@@ -798,7 +772,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT.TestField(PurchaseLine_PT."BET FN Lot Code", '');
     end;
 
-    [Scope('OnPrem')]
     procedure ResetAmountLCY(PurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna SKe 01.10.2019
@@ -807,7 +780,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT."BET FN Amount LCY" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetQtyToOneForGLAccAndRessource(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     begin
         // beterna SKe 01.10.2019
@@ -819,7 +791,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT.Validate(PurchaseLine_PT.Quantity, 1);
     end;
 
-    [Scope('OnPrem')]
     procedure InitHeaderDefaults_FN(var PurchLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 16.01.2020
@@ -1037,7 +1008,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchaseLine_PT.Validate(Quantity, 1);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcAmountLCY(var PurchaseLine_PT: Record "Purchase Line")
     var
         Currency_LT: Record Currency;
@@ -1056,7 +1026,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariant_FN(var OrderLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
         Variant_LT: Record "Item Variant";
@@ -1104,7 +1073,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCanceledAmountLCY_FN(PurchaseLineSave_PT: Record "Purchase Line"): Decimal
     var
         Currency_LT: Record Currency;
@@ -1125,7 +1093,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             exit(0);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdCanceledAmountLCY_FN(var PurchaseLine_PT: Record "Purchase Line"): Decimal
     var
         Currency_LT: Record Currency;
@@ -1216,7 +1183,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQtyToOvership(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer)
     var
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
@@ -1236,7 +1202,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure SkipQtyVerification(NewRecRef: RecordRef; OldRecRef: RecordRef; FieldNumber: Integer; var IsHandled: Boolean)
     var
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";

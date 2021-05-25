@@ -72,7 +72,6 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         TestField("Index Code");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPercentage(UseRecWeight_P: Boolean)
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";

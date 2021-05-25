@@ -12,7 +12,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
@@ -38,7 +37,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                 exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetLocationsBinMandantory(): Code[100]
     var
         Location_LT: Record Location;
@@ -57,7 +55,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         exit(CodeBuffer_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateBinDescription(var Bin_PT: Record Bin)
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -112,7 +109,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         Bin_PT.Description := CopyStr(Bin_PT.Description, 1, StrLen(Bin_PT.Description) - 1);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBinCodeUnique(Bin_PT: Record Bin)
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -129,7 +125,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
             Error(BinAlreadyExistsErr, Bin_PT.Code);
     end;
 
-    [Scope('OnPrem')]
     procedure SetInventoryDataOnBin(LocationCode_P: Code[10]; BinCode_P: Code[20]; InventoryDate_P: Date; InventoryTime_P: Time; InventoryUser_P: Text[30])
     var
         Bin_LT: Record Bin;
@@ -143,7 +138,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         Bin_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure IsBinFromReserveZone(LocationCode_P: Code[10]; BinCode_P: Code[20]): Boolean
     var
         Bin_LT: Record Bin;
@@ -156,7 +150,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributesBinContent_FN(var BinContent_PT: Record "Bin Content"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -203,7 +196,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteTriggerBin(BinContent_PT: Record "Bin Content"; DontShowError_P: Boolean): Boolean
     var
         YouCannotDeleteContainsItemsErr: Label 'You cannot delete this %1, because the %1 contains items.', Comment = '%1';
@@ -230,7 +222,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ShowBinContentsForZone(LocationCode: Code[10]; ZoneCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10])
     var
         BinContent: Record "Bin Content";
@@ -246,7 +237,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         Clear(BinContentLookup);
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteBinContent(var BinContent_PT: Record "Bin Content"; OnlyActuallRec_P: Boolean)
     var
         BinContent_LT: Record "Bin Content";
@@ -285,7 +275,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetInventoryDataOnBinContent(LocationCode_P: Code[10]; BinCode_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; InventoryDate_P: Date; InventoryTime_P: Time; InventoryUser_P: Text[30])
     var
         BinContent_LT: Record "Bin Content";
@@ -304,7 +293,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
             until BinContent_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure LookUpItemNoWhseJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line")
     var
         BinContent_LT: Record "Bin Content";
@@ -323,7 +311,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure LookUpVariantCodeWhseJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line")
     var
         BinContent_LT: Record "Bin Content";
@@ -344,7 +331,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBinForWhseJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; ShowError_P: Boolean): Boolean
     var
         Location_LT: Record Location;
@@ -405,7 +391,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBinForItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; ShowError_P: Boolean): Boolean
     var
         Location_LT: Record Location;
@@ -463,7 +448,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TransferHeaderCheckLinesExist(TransferHeader_PT: Record "Transfer Header")
     var
         TransferLine_LT: Record "Transfer Line";
@@ -475,7 +459,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
             Error(LinesExistingErr);
     end;
 
-    [Scope('OnPrem')]
     procedure TransferHeaderFindZonesForHeader(var TransferHeader_PT: Record "Transfer Header")
     var
         TransferLine_LT: Record "Transfer Line";
@@ -495,14 +478,12 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TransferHeaderClearZonesForHeader(var TransferHeader_PT: Record "Transfer Header")
     begin
         TransferHeader_PT."BET FN Transfer From Zone Code" := '';
         TransferHeader_PT."BET FN Transfer To Zone Code" := '';
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilterOnWhseActivityLine(var WarehouseActivityLine_LT: Record "Warehouse Activity Line"; ActivityType_P: Option; DocumentNo_P: Code[20]; ActionType_P: Option; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; BinCode_P: Code[20])
     begin
         WarehouseActivityLine_LT.Reset();

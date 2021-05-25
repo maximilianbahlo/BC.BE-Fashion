@@ -201,7 +201,6 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
         SourceTableCaption_G: Text[250];
         Caption_G: array[4] of Text[250];
 
-    [Scope('OnPrem')]
     procedure ShowCaption()
     var
         i: Integer;
@@ -223,7 +222,6 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text[30]
     begin
         if Caption_G[FieldNo_P] = '' then

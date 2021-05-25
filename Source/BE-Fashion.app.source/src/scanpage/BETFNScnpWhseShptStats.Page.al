@@ -168,13 +168,11 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
         ActionEnabled_G: Boolean;
         WhsShipNo_G: Code[20];
 
-    [Scope('OnPrem')]
     procedure SetWhsShipNo(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
         WarehouseShipmentHeader_GT := WarehouseShipmentHeader_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateValues()
     begin
         LogisticMgt_GC.GetCustNoForWhsShip(WarehouseShipmentHeader_GT, CustNo_G, CustFromCompany_G);

@@ -18,7 +18,6 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         ArchiveDocument(FreightDocumentHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure RegisterYesNo(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; Print_P: Boolean)
     var
         FreightDocumentHeaderArchive_LT: Record "BET FN Freight Doc Hdr Arch";
@@ -133,7 +132,6 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         FreightDocumentHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure PrintDocument(var FreightDocumentHeaderArchive_PT: Record "BET FN Freight Doc Hdr Arch")
     var
         FreightDocumentList_LR: Report "BET FN Freight Document List";
@@ -147,7 +145,6 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         FreightDocumentList_LR.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure PostLogistikDocuments(FreightDocumentHeaderArchive_PT: Record "BET FN Freight Doc Hdr Arch"; Confirm_P: Boolean)
     var
         FreightDocumentLineArchive_LT: Record "BET FN Freight Doc Ln Arch";

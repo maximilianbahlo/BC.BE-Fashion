@@ -25,7 +25,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         ProcessingCancelledMsg: Label 'Processing was canceled.';
         NoVariantsFoundForItemErr: Label 'No Variants found to Item %1 Colour %2, Size Run %3, Size %4.', Comment = '%1 %2 %3 %4';
 
-    [Scope('OnPrem')]
     procedure GetSizesAndOrders(WhseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         WarehouseRequest_LT: Record "Warehouse Request";
@@ -223,7 +222,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateMatrixLine(var WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; WhseReceiptLine_PT: Record "Warehouse Receipt Line"; DocumentNo_L: Code[20]; LocationCode_L: Code[20]; TypeOfLine: Integer; LineDate_L: Date; var LineNo_L: Integer)
     begin
         LineNo_L := LineNo_L + 10000;
@@ -251,7 +249,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLineMatrix_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateSum(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"): Decimal
     var
         FieldTab_R_L: Record "Field";
@@ -283,7 +280,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         exit(Total_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateOutstanding(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; var CodeQty_L: Code[10]; FieldNo_L: Integer)
     var
         WhseReceiptLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
@@ -419,7 +415,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLineMatrix_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetShipToZero(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx")
     var
         WhseReceiptLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
@@ -483,7 +478,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLineMatrix2_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetShipToFirstDate(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx")
     var
         FieldTab_R_L: Record "Field";
@@ -592,7 +586,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
             until WhseReceiptLineMatrix_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetShipToAllQuantities(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; LocationFilter_P: Text[1024]; DocumentNoFilter_P: Text[1024]; DateFilter_P: Text[1024])
     var
         FieldTab_LT: Record "Field";
@@ -713,7 +706,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
             until WhseReceiptLineMatrix_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetShipToOrderQuantities(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; LocationFilter_P: Text[1024]; DocumentNoFilter_P: Text[1024]; DateFilter_P: Text[1024])
     var
         FieldTab_LT: Record "Field";
@@ -837,7 +829,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
             until WhseReceiptLineMatrix_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSurplus(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; FieldNo_LT: Integer; TempText_L: Text[30]): Boolean
     var
         WhseReceiptLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
@@ -875,7 +866,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         exit(QtyReceive_L > QtyOrder_L);
     end;
 
-    [Scope('OnPrem')]
     procedure DisbandReceiptLineMatrix(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; WhseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         WhseReceiptLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
@@ -1035,7 +1025,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLineMatrix_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateReceiptLine(WhseRecieptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; PurchaseLine_PT: Record "Purchase Line"; DecQty_L: Decimal; var LineNo_L: Integer; Surplus_L: Boolean)
     var
         WhseReceiptLine_LT: Record "Warehouse Receipt Line";
@@ -1105,7 +1094,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrderLine(var PurchaseHeader_PT: Record "Purchase Header"; WarehouseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; Size_P: Code[10]; DecQty_P: Decimal; var PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
         ItemVariant_LT: Record "Item Variant";

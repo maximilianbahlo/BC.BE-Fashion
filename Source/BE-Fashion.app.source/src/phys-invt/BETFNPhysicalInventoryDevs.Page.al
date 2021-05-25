@@ -468,7 +468,6 @@ page 5407534 "BET FN Physical Inventory Devs"
         ShowShipmentsEnabled_G: Boolean;
         RecalculatePhysInvtDevianceQst: Label 'Do you want recalculate the Phys. Inventory Deviance?';
 
-    [Scope('OnPrem')]
     procedure CallCalcFunctionFast()
     var
         CalcPhysInventoryDeviances_LC: Codeunit "BET FN Calc Phys Invt Devs";
@@ -499,7 +498,6 @@ page 5407534 "BET FN Physical Inventory Devs"
         CallCalcFunctionFast();
     end;
 
-    [Scope('OnPrem')]
     procedure SetSourceTypeAndDocFast(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr_PT: Record "Pstd. Phys. Invt. Order Hdr"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
     begin
         PhysInventoryOrderHeader_GT := PhysInventoryOrderHeader_PT;
@@ -519,7 +517,6 @@ page 5407534 "BET FN Physical Inventory Devs"
         CallCalcFunctionFast();
     end;
 
-    [Scope('OnPrem')]
     procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
     var
         RecRef_LRR: RecordRef;
@@ -531,7 +528,6 @@ page 5407534 "BET FN Physical Inventory Devs"
         RecRef_LRR.SetTable(TempTempPhysInventoryDeviance_GTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetShowDifference()
     begin
         if HasDifference_G then
@@ -542,7 +538,6 @@ page 5407534 "BET FN Physical Inventory Devs"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetSortOrder()
     begin
         case SortOrder_G of
@@ -554,7 +549,6 @@ page 5407534 "BET FN Physical Inventory Devs"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetDifferenceFilter()
     begin
         if LevelFilter_G <> LevelFilter_G::"0" then begin
@@ -572,7 +566,6 @@ page 5407534 "BET FN Physical Inventory Devs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowShipmentsEnabled(): Boolean
     begin
         exit((Rec.Level in [Rec.Level::Item, Rec.Level::"Item Colour", Rec.Level::"Item Variant"]) and

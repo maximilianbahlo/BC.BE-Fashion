@@ -384,14 +384,12 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         [InDataSet]
         MaxShipmentAmountLCYEmphasize: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetSelectedLines(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     begin
         Clear(PickingProposalPreselection_PT);
         CurrPage.SetSelectionFilter(PickingProposalPreselection_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallAllocationProposal()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -408,7 +406,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         PickingProposalMgt_LC.StartAllocationWithPreselect(PickingProposalHeader_LT, PickingProposalPreselection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallResetAllocationProposal()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -425,7 +422,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         PickingProposalMgt_LC.DeleteAllocationFromPreselect(PickingProposalHeader_LT, PickingProposalPreselection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallCreateWhseShipment()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -442,7 +438,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         PickingProposalMgt_LC.StartCreateWhsShpWithPresel(PickingProposalHeader_LT, PickingProposalPreselection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallSalesOrderLines()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -456,7 +451,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         PickingProposalMgt_LC.ShowSalesLineFromPresel(PickingProposalPreselection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallAllocableDetail()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";

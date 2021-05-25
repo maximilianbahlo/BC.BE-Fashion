@@ -8,7 +8,6 @@ codeunit 5138670 "BET FN User Setup Mgt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckUserLocationCentralWhseWholeSale_FN(UserCode_P: Code[50]; var UserLocation_P: Code[10]; var SalesUserRespCenter_P: Code[10]; var IsHandled_P: Boolean)
     var
         UserSetup_LT: Record "User Setup";

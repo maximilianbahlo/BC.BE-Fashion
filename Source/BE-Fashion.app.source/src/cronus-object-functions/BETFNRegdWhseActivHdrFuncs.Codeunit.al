@@ -11,7 +11,6 @@ codeunit 5079441 "BET FN Regd WhseActivHdr Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillRegisteredFields(var RegisteredWhseActivityHdr_PT: Record "Registered Whse. Activity Hdr.")
     begin
         RegisteredWhseActivityHdr_PT."BET FN Registering Time" := Time();

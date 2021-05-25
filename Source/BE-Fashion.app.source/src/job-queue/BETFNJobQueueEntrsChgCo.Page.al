@@ -327,13 +327,11 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
     var
         ThisCompany_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetCompany(ThisCompany_P: Text)
     begin
         ThisCompany_G := ThisCompany_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetRec(var JobQueueEntry_PT: Record "Job Queue Entry")
     begin
         Rec.DeleteAll();

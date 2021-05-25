@@ -395,7 +395,6 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
     {
     }
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldFreightDocumentHeaderArchive_PT: Record "BET FN Freight Doc Hdr Arch"): Boolean
     var
         FreightDocumentHeaderArchive_LT: Record "BET FN Freight Doc Hdr Arch";

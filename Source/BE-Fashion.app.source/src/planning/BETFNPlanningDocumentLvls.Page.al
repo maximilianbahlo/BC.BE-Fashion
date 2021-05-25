@@ -283,7 +283,6 @@ page 5138644 "BET FN Planning Document Lvls"
         WarningStyle_G: Text;
         WarningStyleDate_G: Text;
 
-    [Scope('OnPrem')]
     procedure CreateNewLine()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -297,7 +296,6 @@ page 5138644 "BET FN Planning Document Lvls"
         PlanDocMgmt_LC.CreateNewLevelLine(PlanDocLevel_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteLine()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -314,7 +312,6 @@ page 5138644 "BET FN Planning Document Lvls"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSourceRecords(PlanDocLevel_PT: Record "BET FN Planning Document Level"; EditYN_P: Boolean)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -334,7 +331,6 @@ page 5138644 "BET FN Planning Document Lvls"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure OpenLevelForm()
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -347,7 +343,6 @@ page 5138644 "BET FN Planning Document Lvls"
         Page.RunModal(Page::"BET FN Planning Type", LevelBuffer_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CopyLevelsFromPlanningDocument()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -359,7 +354,6 @@ page 5138644 "BET FN Planning Document Lvls"
             Error(ChangingLevelsNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcBufferElements()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -367,7 +361,6 @@ page 5138644 "BET FN Planning Document Lvls"
         PlanDocMgmt_LC.CountBufferPerLevel(PlanDoc_GT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure OpenPlanningView(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
         PlanView_LT: Record "BET FN Planning View";

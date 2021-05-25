@@ -438,7 +438,6 @@ page 5079307 "BET FN Whole Sale Availability"
         ItemNo2Filter: Code[100];
         ItemColour_G: Code[35];
 
-    [Scope('OnPrem')]
     procedure Calculate()
     begin
         if (ItemColour_G = '') or (ItemNoFilter = '') then
@@ -492,7 +491,6 @@ page 5079307 "BET FN Whole Sale Availability"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCompany()
     var
         Location_LT: Record Location;
@@ -501,7 +499,6 @@ page 5079307 "BET FN Whole Sale Availability"
         CompName_G := '';
     end;
 
-    [Scope('OnPrem')]
     procedure GetNextLocation(ForwardBack_P: Option Forward,Back)
     var
         Location_LT: Record Location;
@@ -524,7 +521,6 @@ page 5079307 "BET FN Whole Sale Availability"
         Calculate();
     end;
 
-    [Scope('OnPrem')]
     procedure GetAvailability()
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -556,7 +552,6 @@ page 5079307 "BET FN Whole Sale Availability"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSizeRun()
     var
         ItemVariant_LT: Record "Item Variant";
@@ -586,7 +581,6 @@ page 5079307 "BET FN Whole Sale Availability"
         CreateQtyLine(0, 0D, G_G, FromDate_G, ToDate_G, SizesTxt);  // Größen
     end;
 
-    [Scope('OnPrem')]
     procedure GetAvailabilityDate()
     var
         Planning_LT: Record "BET FN Product Planning";
@@ -610,7 +604,6 @@ page 5079307 "BET FN Whole Sale Availability"
             FullAvailFrom_G := 0D;
     end;
 
-    [Scope('OnPrem')]
     procedure FillDateBufferWithOrderDate()
     var
         PurchLine_LT: Record "Purchase Line";
@@ -701,7 +694,6 @@ page 5079307 "BET FN Whole Sale Availability"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateInventory()
     var
         ValueEntry_LT: Record "Value Entry";
@@ -955,7 +947,6 @@ page 5079307 "BET FN Whole Sale Availability"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQtyLine(TypeOfLine_P: Integer; LineDate_P: Date; Qty_P: array[40] of Code[10]; FromDate_P: Date; ToDate_P: Date; Descript_P: Text[50])
     begin
         QtyLine_GT.Init();
@@ -1060,7 +1051,6 @@ page 5079307 "BET FN Whole Sale Availability"
         QtyLine_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateAvailability()
     var
         AvailLine_LT: Record "BET FN Whole Sale Availability";
@@ -1149,7 +1139,6 @@ page 5079307 "BET FN Whole Sale Availability"
             until AvailLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteEmptyAvailLine()
     var
         AvailLine_LT: Record "BET FN Whole Sale Availability";
@@ -1168,7 +1157,6 @@ page 5079307 "BET FN Whole Sale Availability"
             until AvailLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure TheoreticalInventory()
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -1192,7 +1180,6 @@ page 5079307 "BET FN Whole Sale Availability"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillDateBufferWithWeeks()
     var
         WeekDate_L: Date;
@@ -1243,7 +1230,6 @@ page 5079307 "BET FN Whole Sale Availability"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateTheoreticalInventory()
     var
         ValueEntry_LT: Record "Value Entry";
@@ -1316,7 +1302,6 @@ page 5079307 "BET FN Whole Sale Availability"
             until TempAvailDateBuffer_GT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure Changes()
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -1340,7 +1325,6 @@ page 5079307 "BET FN Whole Sale Availability"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateChanges()
     var
         ValueEntry_LT: Record "Value Entry";
@@ -1480,7 +1464,6 @@ page 5079307 "BET FN Whole Sale Availability"
         CreateQtyLine(11, WorkDate(), FStr_G, 0D, 0D, AvailableTxt);      // Freier Bestand
     end;
 
-    [Scope('OnPrem')]
     procedure Orders()
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -1503,7 +1486,6 @@ page 5079307 "BET FN Whole Sale Availability"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetOrders()
     var
         SalesLine_LT: Record "Sales Line";
@@ -1562,7 +1544,6 @@ page 5079307 "BET FN Whole Sale Availability"
             until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrderLine(SalesLine_PT: Record "Sales Line")
     var
         Cust_LT: Record Customer;
@@ -1677,7 +1658,6 @@ page 5079307 "BET FN Whole Sale Availability"
         QtyLine_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure PurchOrders()
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -1700,7 +1680,6 @@ page 5079307 "BET FN Whole Sale Availability"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchOrders()
     var
         PurchLine_LT: Record "Purchase Line";
@@ -1763,7 +1742,6 @@ page 5079307 "BET FN Whole Sale Availability"
             until PurchLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchOrderLine(PurchLine_PT: Record "Purchase Line")
     var
         Vendor_LT: Record Vendor;

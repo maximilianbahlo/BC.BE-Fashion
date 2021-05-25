@@ -101,7 +101,6 @@ table 5079278 "BET FN Branch Ranking Lines"
     {
     }
 
-    [Scope('OnPrem')]
     procedure CalculatePercent()
     var
         BranchRankingLines_LT: Record "BET FN Branch Ranking Lines";

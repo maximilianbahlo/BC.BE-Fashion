@@ -202,14 +202,12 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
         Rec.FilterGroup(0);
     end;
 
-    [Scope('OnPrem')]
     procedure SetTempRecord(var OUTSLSRPTEntry_PT: Record "BET FN EDI Export Entry")
     begin
         Rec.Copy(OUTSLSRPTEntry_PT, true);
         if Rec.FindFirst() then;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcEdiExportSlsrptLines(var EDIExportHeader_PT: Record "BET FN EDI Export Header")
     var
         TempOUTSLSRPTEntry_LTT: Record "BET FN EDI Export Entry" temporary;
@@ -223,7 +221,6 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
         // !! OUTSLSRPTMgt_LC.CreateEdiExportSlsrptLine(EDIExportHeader_PT,TempOUTSLSRPTEntry_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetFocusTempRec(var OUTSLSRPTEntry_PT: Record "BET FN EDI Export Entry")
     begin
         OUTSLSRPTEntry_PT.Reset();

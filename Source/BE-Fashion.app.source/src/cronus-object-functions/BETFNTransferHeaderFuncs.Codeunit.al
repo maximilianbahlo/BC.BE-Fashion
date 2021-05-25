@@ -25,7 +25,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDirectTransferWithFN(TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -42,7 +41,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             Error(DirectTransferErr);
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsOnInitRecord(var TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -59,7 +57,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferHeader_PT."BET FN General Bus Post Gr" := FashionSetup_LT."Gen. Bus. Posting Group Tr."; // BEDAV CZ 22.04.15
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDirectTransfer(var TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -85,7 +82,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             TransferHeader_PT.Validate("Direct Transfer", true);
     end;
 
-    [Scope('OnPrem')]
     procedure DisableDirectTransfer(var TransferHeader_PT: Record "Transfer Header")
     begin
         // beterna SKe 25.07.2019
@@ -94,7 +90,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             TransferHeader_PT.Validate("Direct Transfer", false);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateGenBusPostingGroupInLines(var TransferLine_PT: Record "Transfer Line"; TransferHeader_PT: Record "Transfer Header"; FieldID_P: Integer)
     begin
         // beterna SKe 26.07.2019
@@ -106,7 +101,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFromTransHeaderToTransShipHeader(var TransferShipmentHeader_PT: Record "Transfer Shipment Header"; TransferHeader_PT: Record "Transfer Header")
     begin
         // beterna USC 01.02.2018
@@ -121,7 +115,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFromTransHeaderToTransRecHeader(var TransferReceiptHeader_PT: Record "Transfer Receipt Header"; TransferHeader_PT: Record "Transfer Header")
     begin
         // beterna USC 01.02.2018
@@ -135,7 +128,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastScannInformation_FN(TransferHeader_PT: Record "Transfer Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         EAN_LT: Record "BET FN EAN";
@@ -192,7 +184,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         QtyTotalScanned_P := TransferLine_LT.Quantity;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCompletlyInventory_FN(TransferHeader_PT: Record "Transfer Header"; Confirm_P: Boolean)
     var
         TransferLine_LT: Record "Transfer Line";
@@ -253,7 +244,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             Message(FinishedMsg);
     end;
 
-    [Scope('OnPrem')]
     procedure GetAvailableQuantityWithItemFilter_FN(TransferHeader_PT: Record "Transfer Header")
     var
         TransferLine_LT: Record "Transfer Line";
@@ -321,7 +311,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         Message(FinishedMsg);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertTransferLineFromItemNo2_FN(var ItemNo_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; OpenMatrix_P: Boolean)
     var
         TransferLine_LT: Record "Transfer Line";

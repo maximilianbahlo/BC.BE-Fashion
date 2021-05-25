@@ -14,7 +14,6 @@ codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FindFirstAllowedRec_FN(var PstdPhysInvtRecordHdr_PT: Record "Pstd. Phys. Invt. Record Hdr"; Which_P: Text[1024]): Boolean
     var
         PostedPhysInvtRecHeader_LT: Record "Pstd. Phys. Invt. Record Hdr";
@@ -44,7 +43,6 @@ codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure FindNextAllowedRec_FN(var PstdPhysInvtRecordHdr_PT: Record "Pstd. Phys. Invt. Record Hdr"; Steps_P: Integer): Integer
     var
         PostedPhysInvtRecHeader_LT: Record "Pstd. Phys. Invt. Record Hdr";
@@ -70,7 +68,6 @@ codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
         exit(RealSteps_L);
     end;
 
-    [Scope('OnPrem')]
     procedure ErrorIfUserIsNotWhseEmployee_FN()
     var
         WhseEmployee_LT: Record "Warehouse Employee";

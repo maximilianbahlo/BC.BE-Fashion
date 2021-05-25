@@ -1153,7 +1153,6 @@ table 5079200 "BET FN Fashion Setup"
         ValueEntry_GT: Record "Value Entry";
         XMustNotBeLikeYErr: Label '%1 must not be like %2.', Comment = '%1, %2';
 
-    [Scope('OnPrem')]
     procedure CheckEntries()
     var
         YouCannotChangeDimensionsErr: Label 'There are Postings. You can not change the dimensions.';
@@ -1163,7 +1162,6 @@ table 5079200 "BET FN Fashion Setup"
             Error(YouCannotChangeDimensionsErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfReservationIsDisabled(): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1172,7 +1170,6 @@ table 5079200 "BET FN Fashion Setup"
         exit(FashionSetup_LT."Disable Reservation");
     end;
 
-    [Scope('OnPrem')]
     procedure IsTestDatabase(ShowErrorIfDatabasIsNoTestDatabase_P: Boolean): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

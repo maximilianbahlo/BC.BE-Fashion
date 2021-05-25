@@ -468,7 +468,6 @@ page 5079412 "BET FN Sales Per Loc And Prd"
         Field12Visible_G: Boolean;
         SalesPerLocationAndPeriodLbl: Label 'Sales per Location an Period ML';
 
-    [Scope('OnPrem')]
     procedure SetColumns(SetWanted_P: Option Initial,Previous,Same,Next,PreviousSet,NextSet)
     var
         MatrixMgt_LC: Codeunit "Matrix Management";
@@ -478,7 +477,6 @@ page 5079412 "BET FN Sales Per Loc And Prd"
         SetMatrix();
     end;
 
-    [Scope('OnPrem')]
     procedure SetMatrix()
     var
         Index_L: Integer;
@@ -545,7 +543,6 @@ page 5079412 "BET FN Sales Per Loc And Prd"
             MATRIX_CellData_G[ColumnOrdinal_P] := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetVisible()
     begin
         Field1Visible_G := MatrixColumnCaptions_G[1] <> '';
@@ -583,7 +580,6 @@ page 5079412 "BET FN Sales Per Loc And Prd"
             ValueEntry_PT.SetRange("Posting Date", 0D, MatrixRecords_GT[ColumnID_P]."Period End");
     end;
 
-    [Scope('OnPrem')]
     procedure SetBranchFilter()
     begin
         Rec.SetFilter(Code, BranchFilter_G);

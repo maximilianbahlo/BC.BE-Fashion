@@ -677,55 +677,46 @@ page 5407525 "BET FN Document Search Fashion"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalledFromExternal()
     begin
         CalledFromExternal_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemFilter(ItemFilter_P: Text[1024])
     begin
         ItemFilter_G := ItemFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCustFilter(CustFilter_P: Text[1024])
     begin
         CustFilter_G := CustFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetVendFilter(VendFilter_P: Text[1024])
     begin
         VendFilter_G := VendFilter_P
     end;
 
-    [Scope('OnPrem')]
     procedure SetSeasonFilter(SeasonFilter_P: Text[1024])
     begin
         SeasonFilter_G := SeasonFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetLocationFilter(LocationFilter_P: Text[1024])
     begin
         LocationFilter_G := LocationFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetDocNoFilter(DocNoFilter_P: Text[1024])
     begin
         DocNoFilter_G := DocNoFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSearchArea(SearchArea_P: Option Sales,Purchases)
     begin
         SearchArea_G := SearchArea_P;
     end;
 
-    [Scope('OnPrem')]
     procedure FillTempTable()
     begin
         TempDocumentSearchBuffer_GTT.Reset();
@@ -763,7 +754,6 @@ page 5407525 "BET FN Document Search Fashion"
         //CurrPage."Destination Name".UPDATEFORECOLOR(GetForeColor());
     end;
 
-    [Scope('OnPrem')]
     procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
     var
         RecRef_LRR: RecordRef;

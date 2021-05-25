@@ -568,19 +568,16 @@ page 5232542 "BET FN Purchase Lines Selctn"
         [InDataSet]
         FilterAnzeigeEmphasize: Boolean;
 
-    [Scope('OnPrem')]
     procedure IsForeColourRed(Date_P: Date): Boolean
     begin
         exit(Date_P <= WorkDate());
     end;
 
-    [Scope('OnPrem')]
     procedure IsForeColourBlue(Date_P: Date): Boolean
     begin
         exit(Date_P <= WorkDate() + 10);
     end;
 
-    [Scope('OnPrem')]
     procedure SetRecFilters()
     begin
         Rec.Reset();
@@ -662,7 +659,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure ResetLines()
     begin
         FilterText_G := NoFilterActiveTxt;
@@ -704,7 +700,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure ClearFilters()
     begin
         DocumentNoFilter_G := '';
@@ -721,7 +716,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
         CurrencyFilter_G := '';
     end;
 
-    [Scope('OnPrem')]
     procedure ShowAdditionalValues()
     var
         Location_LT: Record Location;
@@ -732,7 +726,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
             LocationName_G := Location_LT.Name;
     end;
 
-    [Scope('OnPrem')]
     procedure SetValuesFromWhseReceipt(WhseReceiptHeader_PT: Record "Warehouse Receipt Header")
     begin
         ClearFilters();
@@ -751,7 +744,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
         ReceiptHd_GT.Get(WhseReceiptHeader_PT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure SetValuesFromWhseReceiptLine(WhseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         WhseReceiptHeader_LT: Record "Warehouse Receipt Header";
@@ -767,7 +759,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
             VendorItemNoFilter_G := WhseReceiptLine_PT."BET FN Vendor Item No" + '*';
     end;
 
-    [Scope('OnPrem')]
     procedure SetValuesFromPurchaseOrder(PurchaseHeader_PT: Record "Purchase Header")
     begin
         ClearFilters();
@@ -786,7 +777,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
         PurchaseHeader_GT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure SetValuesFromPurchaseOrderLine(PurchaseLine_PT: Record "Purchase Line")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -802,7 +792,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
             VendorItemNoFilter_G := PurchaseLine_PT."Vendor Item No.";
     end;
 
-    [Scope('OnPrem')]
     procedure IsBold(var PurchLine_PT: Record "Purchase Line"): Boolean
     var
         PurchLine_LT: Record "Purchase Line";
@@ -812,7 +801,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
           (PurchLine_PT."BET FN Lot Code" <> PurchLine_LT."BET FN Lot Code"));
     end;
 
-    [Scope('OnPrem')]
     procedure CreateReceiptLines(var PuchLines2_PT: Record "Purchase Line")
     var
         WhsReceiptLine_LT: Record "Warehouse Receipt Line";
@@ -983,7 +971,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchOrderLines(var PurchaseLine_PT: Record "Purchase Line")
     var
         Item_LT: Record Item;

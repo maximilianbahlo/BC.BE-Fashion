@@ -11,7 +11,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPostItemShipment(var TransferShipmentHeader_PT: Record "Transfer Shipment Header"; var IsHandled_P: Boolean)
     var
         TransferHeader_LT: Record "Transfer Header";
@@ -23,7 +22,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
                 IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPostItemReceipt(var TransferReceiptHeader_PT: Record "Transfer Receipt Header"; var IsHandled_P: Boolean)
     var
         TransferHeader_LT: Record "Transfer Header";
@@ -36,7 +34,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
     end;
 
 
-    [Scope('OnPrem')]
     procedure CheckAndPostAsSalesShipment(var TransferHeader_PT: Record "Transfer Header")
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
@@ -54,7 +51,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAndPostAsSalesReceipt(var TransferHeader_PT: Record "Transfer Header")
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
@@ -72,7 +68,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure IsSalesNeeded(TransferHeader_PT: Record "Transfer Header"; var Inbound_P: Boolean; Type_P: Option Shipment,Receipt,WithoutTransit): Boolean
     var
         SourceLocation_LT: Record Location;
@@ -103,7 +98,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckTransferAsSales(SourceLocation_PT: Record Location; TargetLocation_PT: Record Location): Boolean
     begin
         //Fashion BEDAV TJ 08.02.17
@@ -117,7 +111,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         exit(SourceLocation_PT."BET FN Trans With Inv Cr Memo" or TargetLocation_PT."BET FN Trans With Inv Cr Memo");
     end;
 
-    [Scope('OnPrem')]
     procedure PostTransferAsInvoiceFromTransferDocument(var TransferHeader_PT: Record "Transfer Header"; Inbound_P: Boolean; Type_P: Option Shipment,Receipt,WithoutTransit)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -332,7 +325,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure PostTransferAsInvoiceFromSalesDocument(SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line"; QtyToBeShipped: Decimal; QtyToBeShippedBase: Decimal; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal; var HeaderCreated_P: Boolean; var InvoiceLineNo_P: Integer; var PostAsInvoiceSalesHeader_PT: Record "Sales Header"; var PostAsInvoiceSalesLine_PT: Record "Sales Line"; var PostAsInvoicePurchHeader_PT: Record "Purchase Header"; var PostAsInvoicePurchLine_PT: Record "Purchase Line")
     var
         Location_LT: Record Location;
@@ -524,7 +516,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         PostAsInvoiceSalesLine_PT.TestField("VAT Calculation Type", PostAsInvoicePurchLine_PT."VAT Calculation Type");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCustomerAndVendor(var Location_PT: Record Location)
     var
         Customer_LT: Record Customer;
@@ -564,7 +555,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
                   Location_PT."BET FN Buying From Vendor No");
     end;
 
-    [Scope('OnPrem')]
     procedure SetIsInnerCompanyPostingOnTransferLine(var TransferLine_PT: Record "Transfer Line"; LocationCode_P: Code[10])
     var
         Location_LT: Record Location;
@@ -586,7 +576,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
             PurchaseLine_PT."BET FN Is Innercompany Posting" := Location_LT."BET FN Trans With Inv Cr Memo";
     end;
 
-    [Scope('OnPrem')]
     procedure SetIsInnerCompanyPostingOnSalesLine(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; WhichLine_P: Option All,One)
     var
         SalesLine_LT: Record "Sales Line";

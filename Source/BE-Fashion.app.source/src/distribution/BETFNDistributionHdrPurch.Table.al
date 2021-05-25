@@ -349,7 +349,6 @@ table 5079311 "BET FN Distribution Hdr Purch"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldDistributionHeader_PT: Record "BET FN Distribution Hdr Purch"): Boolean
     begin
         DistributionHeader_GT := Rec;

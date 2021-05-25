@@ -18,7 +18,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         TempOUTORDERSHeaderTemp_GTT: Record "BET FN OUT ORDERS Header" temporary;
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -128,7 +127,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDERS", FileCreated_L);
     end;
 
-    [Scope('OnPrem')]
     procedure AddORDERSToGlobalTempRec(OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header")
     var
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
@@ -147,14 +145,12 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         TempOUTORDERSHeaderTemp_GTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure ClearGlobalTempRec()
     begin
         TempOUTORDERSHeaderTemp_GTT.Reset();
         TempOUTORDERSHeaderTemp_GTT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateORDERSFromPurchaseOrder(var PurchaseHeader_PT: Record "Purchase Header"; EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -198,7 +194,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
             until PurchaseLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateORDERSHeader(var OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header"; var PurchaseHeader_PT: Record "Purchase Header"; var PurchaseLine_PT: Record "Purchase Line"; EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -293,7 +288,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OUTORDERSHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateORDERSLineFromPurchLine(OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header"; var NextLineNo_P: Integer; PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
     var
         OUTORDERSLine_LT: Record "BET FN OUT ORDERS Line";
@@ -329,7 +323,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OUTORDERSLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEDIInformation(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; PurchaseHeader_PT: Record "Purchase Header"): Boolean
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -425,7 +418,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         exit(not EDIExportHandler_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;

@@ -607,7 +607,6 @@ report 5407614 "BET FN Sales Analysis Item Pic"
         LastItemNo_G: Code[20];
         ShowPicture_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

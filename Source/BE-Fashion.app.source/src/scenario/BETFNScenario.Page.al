@@ -169,7 +169,6 @@ page 5138654 "BET FN Scenario"
         }
     }
 
-    [Scope('OnPrem')]
     procedure CreateStatisticEntries()
     var
         ScenarioMgmt_LC: Codeunit "BET FN Scenario Mgt";
@@ -177,7 +176,6 @@ page 5138654 "BET FN Scenario"
         ScenarioMgmt_LC.CreateFashionStatisticEntries(Rec.Code);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrderEntries()
     var
         ScenarioMgmt_LC: Codeunit "BET FN Scenario Mgt";
@@ -185,7 +183,6 @@ page 5138654 "BET FN Scenario"
         ScenarioMgmt_LC.CreatePurchaseStatisticEntries(Rec.Code);
     end;
 
-    [Scope('OnPrem')]
     procedure CopyScenario()
     var
         ScenarioMgmt_LC: Codeunit "BET FN Scenario Mgt";

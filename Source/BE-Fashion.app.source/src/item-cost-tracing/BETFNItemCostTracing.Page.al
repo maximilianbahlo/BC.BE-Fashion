@@ -282,7 +282,6 @@ page 5407749 "BET FN Item Cost Tracing"
         Item: Record Item;
         UnitCost: Decimal;
 
-    [Scope('OnPrem')]
     procedure CreateCostingTree(ItemLedgEntry: Record "Item Ledger Entry"; Level: Integer)
     var
         TempPrevItemLedgEntry: Record "Item Ledger Entry" temporary;
@@ -300,7 +299,6 @@ page 5407749 "BET FN Item Cost Tracing"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AddAvgCostCalcLine(ItemLedgEntry: Record "Item Ledger Entry"; NewLevel: Integer; var TempAvgCostCalcOverview: Record "Average Cost Calc. Overview" temporary)
     var
         TempAvgCostCalcOverview2: Record "Average Cost Calc. Overview" temporary;
@@ -374,7 +372,6 @@ page 5407749 "BET FN Item Cost Tracing"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CollectItemLedgEntryInChain(ItemLedgEntry: Record "Item Ledger Entry"; var PrevItemLedgEntry: Record "Item Ledger Entry"): Boolean
     var
         ItemLedgEntry2: Record "Item Ledger Entry";
@@ -481,7 +478,6 @@ page 5407749 "BET FN Item Cost Tracing"
         exit(ReturnValue);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCostAmount(ItemLedgEntry: Record "Item Ledger Entry"; var CostAmountActual: Decimal; var CostAmountExpected: Decimal; var IndirectCostAmountActual: Decimal; var IndirectCostAmountExpected: Decimal)
     var
         ValueEntry: Record "Value Entry";
@@ -510,7 +506,6 @@ page 5407749 "BET FN Item Cost Tracing"
             until ValueEntry.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure Initialize(ItemLedgEntry: Record "Item Ledger Entry")
     begin
         CreateCostingTree(ItemLedgEntry, 0);

@@ -11,7 +11,6 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure DisableCreateOutboxSalesInvTrans(var SalesInvHdr: Record "Sales Invoice Header"; var IsHandled: Boolean)
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
@@ -25,7 +24,6 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DisableCreateOutboxSalesCrMemoTrans(var SalesCrMemoHdr: Record "Sales Cr.Memo Header"; var IsHandled: Boolean)
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
@@ -39,7 +37,6 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInOutboxTransToInbox(ICOutboxTrans_PT: Record "IC Outbox Transaction"; var ICInboxTrans_PT: Record "IC Inbox Transaction")
     begin
         // beterna SKe 27.06.2019
@@ -51,7 +48,6 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         ICInboxTrans_PT."Document Type" := ICOutboxTrans_PT."Document Type";
     end;
 
-    [Scope('OnPrem')]
     procedure MoveItemChargeOutboxToInbox(ICOutboxTransaction_PT: Record "IC Outbox Transaction")
     var
         ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";

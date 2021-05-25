@@ -11,7 +11,6 @@ codeunit 5232546 "BET FN Shipment Method Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfDeleteIsAllowed(var ShipmentMethod_PT: Record "Shipment Method")
     var
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";

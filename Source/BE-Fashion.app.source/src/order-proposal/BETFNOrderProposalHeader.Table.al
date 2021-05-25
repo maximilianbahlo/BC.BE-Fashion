@@ -323,7 +323,6 @@ table 5232710 "BET FN Order Proposal Header"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldOrderProposalHeader_PT: Record "BET FN Order Proposal Header"): Boolean
     var
         OrderProposalHeader_LT: Record "BET FN Order Proposal Header";
@@ -341,7 +340,6 @@ table 5232710 "BET FN Order Proposal Header"
 
     end;
 
-    [Scope('OnPrem')]
     procedure NoLines(FiedlCaption_P: Text)
     var
         OrderProposalLine_LT: Record "BET FN Order Proposal Line";

@@ -11,7 +11,6 @@ codeunit 5138711 "BET FN Currency Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCurrency_FN(Currency_PT: Record Currency)
     var
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
@@ -27,7 +26,6 @@ codeunit 5138711 "BET FN Currency Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateISOCode_FN(var Currency_PT: Record Currency; CurrFieldNo: Integer)
     var
         Currency_LT: Record Currency;

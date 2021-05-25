@@ -22,7 +22,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
     var
         ImportingPlanningDataLbl: Label 'Importing planning data\@1@@@@@@@@@@@@@@@@@@';
 
-    [Scope('OnPrem')]
     procedure CreateControlDocumentManual(DocNo_P: Code[20])
     var
         ControlDoc_LT: Record "BET FN Planning Document";
@@ -73,7 +72,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateControlDocument(OldDocNo_P: Code[20]; NewDocNo_P: Code[20])
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -291,7 +289,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         Window_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure ImportFromPlanningEntries(PlanDoc_PT: Record "BET FN Planning Document"; FirstImport_P: Boolean)
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -734,7 +731,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetFilterNo(PlanLevel_PT: Record "BET FN Planning Level"): Integer
     begin
         //### Funktion gibt für eine Planungsebene (allgemein, nicht belegbezogen)
@@ -766,7 +762,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetDescriptionOTB(): Text
     var
         ControlDocumentLbl: Label 'Control Document';
@@ -775,7 +770,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         exit(ControlDocumentLbl);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateControlDocComplete(var PlanDoc_RT: Record "BET FN Planning Document")
     var
         PurchaseStatisticMgmt_LC: Codeunit "BET FN Purch Stats Entrs Mgt";
@@ -812,7 +806,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanDoc_RT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CalcActualValues(PlanDoc_PT: Record "BET FN Planning Document"; UpdateView_P: Boolean)
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -1200,7 +1193,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePlanningValueCubeComplete(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanCube_LT: Record "BET FN Planning Value Cube";
@@ -1338,7 +1330,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePlanningViewComplete(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -1481,7 +1472,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateStatisticLines(PurchHeader_PT: Record "Purchase Header"; Filtertext_P: array[10] of Text[250]; LevelCode_P: array[10] of Code[10]; var OTBStatLine_RTT: Record "BET FN OTB Statistic Line" temporary; UntilReceiptDate_P: Boolean)
     var
         Season_LT: Record "BET FN Season";
@@ -1702,7 +1692,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OpenSourceTableForm(TableNo_P: Integer; Code_P: Code[10])
     var
         Location_LT: Record Location;

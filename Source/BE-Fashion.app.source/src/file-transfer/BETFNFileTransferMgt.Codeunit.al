@@ -180,7 +180,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         FileTransferLine_PT."Max. No. of Filetransfers" := FileTransferHeader_LT."Max. No. of Filetransfers";
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateFileTransferLine(var FileTransferHeader_PT: Record "BET FN File Transfer Header"; FieldNo_P: Integer)
     var
         FileTransferLine_LT: Record "BET FN File Transfer Line";
@@ -236,7 +235,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
             exit(1);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowOrCreateJobQueueEntryFromFileTransferHeader(FileTransferHeader_PT: Record "BET FN File Transfer Header")
     var
         JobQueueEntry_LT: Record "Job Queue Entry";
@@ -279,7 +277,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
             exit(1);
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastEventNo(): Integer
     var
         FileTransferJournal_LT: Record "BET FN File Transfer Log Entry";
@@ -293,7 +290,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
             exit(1);
     end;
 
-    [Scope('OnPrem')]
     procedure InitFileTransferLogEntry(FileTransferDocNo_P: Code[20]; FileTransferLineNo_P: Integer; var FileTransferLogEntry_PT: Record "BET FN File Transfer Log Entry"; var EventEntryNo_P: Integer; FileName_P: Text[250])
     var
         FileTransferHeader_LT: Record "BET FN File Transfer Header";
@@ -326,7 +322,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         FileTransferLogEntry_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure GetRemoteServerDirectoryFilesList(var NameValueBuffer_PTT: Record "Name/Value Buffer" temporary; DirectoryPath_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpManagement_LC: Codeunit "BET FN Ftp Mgt";
@@ -351,7 +346,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLocalServerDirectoryFilesList(var NameValueBuffer_PTT: Record "Name/Value Buffer" temporary; DirectoryPath_P: Text)
     var
         FileManagement: Codeunit "File Management";
@@ -359,7 +353,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         FileManagement.GetServerDirectoryFilesList(NameValueBuffer_PTT, DirectoryPath_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetLocalServerFileProperties(FullFileName_P: Text; var ModifyDate_P: Date; var ModifyTime_P: Time; var Size_P: BigInteger)
     var
         FileManagement_LC: Codeunit "File Management";
@@ -367,7 +360,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         FileManagement_LC.GetServerFileProperties(FullFileName_P, ModifyDate_P, ModifyTime_P, Size_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetRemoteServerFileProperties(Directory_P: Text; Filename_P: Text; var ModifyDate_P: Date; var ModifyTime_P: Time; Username_P: Text; Password_P: Text)
     var
         FtpManagement_LC: Codeunit "BET FN Ftp Mgt";

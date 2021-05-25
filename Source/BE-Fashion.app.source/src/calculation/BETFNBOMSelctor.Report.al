@@ -131,13 +131,11 @@ report 5138643 "BET FN BOM Selctor"
         SizeFilterText_G: Text[30];
         ColourFilterText_G: Text[30];
 
-    [Scope('OnPrem')]
     procedure IfCanceled(var Canceled_P: Boolean)
     begin
         Canceled_P := Canceled_G;
     end;
 
-    [Scope('OnPrem')]
     procedure SetRecord(var ProductionBOMHeader_P: Record "Production BOM Header")
     begin
         // BEDAV USC 24.06.16...

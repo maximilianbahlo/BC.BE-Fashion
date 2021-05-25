@@ -38,7 +38,6 @@ table 5079213 "BET FN Size Run Group"
     var
         CalledBySizeRun_G: Code[10];
 
-    [Scope('OnPrem')]
     procedure CheckSizeRunGroup(SizeRunGroup_PT: Record "BET FN Size Run Group"; var SizesAssignedTemp_PT: Record "BET FN Sizes Assigned")
     var
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
@@ -74,7 +73,6 @@ table 5079213 "BET FN Size Run Group"
             until SizeRunsTotal_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSizesAssignedComp(var SizesAssignedTemp_PT: Record "BET FN Sizes Assigned"; SizeRunCode_P: Code[10])
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -89,7 +87,6 @@ table 5079213 "BET FN Size Run Group"
             until SizesAssigned_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure AlterSizesAssignedComp(var SizesAssignedTemp_PT: Record "BET FN Sizes Assigned"; CurrentSizesAssigned_PT: Record "BET FN Sizes Assigned"; AlterationType_P: Option insert,modify,delete)
     begin
         case AlterationType_P of
@@ -113,7 +110,6 @@ table 5079213 "BET FN Size Run Group"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalledBySizeRun(SizeRunCode_P: Code[10])
     begin
         CalledBySizeRun_G := SizeRunCode_P;

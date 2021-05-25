@@ -19,7 +19,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         SizeFilter_G: Text[1024];
         ItemNo2Filter_G: Text[1024];
 
-    [Scope('OnPrem')]
     procedure SetTextIndentation(Indentation_P: Integer): Text
     var
         Spaces_L: Text;
@@ -38,7 +37,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(Spaces_L);
     end;
 
-    [Scope('OnPrem')]
     procedure SetLocationFilter(var Location_R: Text)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -47,7 +45,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         Location_R := FashionSetup_LT."Central Warehouse Whole Sale";
     end;
 
-    [Scope('OnPrem')]
     procedure SetGlobalFilters(ItemNoFilter_P: Text[1024]; ColourFilter_P: Text[1024]; LocationFilter_P: Text[1024]; SizeFilter_P: Text[1024]; ItemNo2Filter_P: Text[1024])
     begin
         ItemNoFilter_G := ItemNoFilter_P;
@@ -57,7 +54,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         ItemNo2Filter_G := ItemNo2Filter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckGlobalFiltersEmpty(): Boolean
     begin
         if (ItemNoFilter_G = '') and
@@ -68,7 +64,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfVariantExist(ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]; var ItemVariant_RTT: Record "Item Variant" temporary): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -98,7 +93,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(not ItemVariant_RTT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfInventoryForLocationExist(LocationFilter_P: Text[100]; var ItemVariant_PTT: Record "Item Variant" temporary): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -130,7 +124,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfSalesQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationSO_LQ: Query "BET FN Advanced Invt Info SO";
@@ -146,7 +139,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationSO_LQ.Read());
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfPurchaseQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationPO_LQ: Query "BET FN Advanced Invt Info PO";
@@ -252,7 +244,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(QutstQtyFound_L or TransferQtyFound_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfAdviceQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationAD_LQ: Query "BET FN Advanced Invt Info AD";
@@ -270,7 +261,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationAD_LQ.Read());
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfProductionOutputQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationPRO_LQ: Query "BET FN Advanced Invt Info PRO";
@@ -288,7 +278,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationPRO_LQ.Read());
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfProductionConsumptionQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationPRL_LQ: Query "BET FN Advanced Invt Info PRL";
@@ -306,7 +295,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationPRL_LQ.Read());
     end;
 
-    [Scope('OnPrem')]
     procedure GetCustomerName(Customer_P: Code[20]): Text
     var
         Customer_LT: Record Customer;
@@ -315,7 +303,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             exit(Customer_LT.Name);
     end;
 
-    [Scope('OnPrem')]
     procedure GetVendorName(Vendor_P: Code[20]): Text
     var
         Vendor_LT: Record Vendor;
@@ -324,7 +311,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             exit(Vendor_LT.Name);
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemDescription(var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary): Text
     var
         Item_LT: Record Item;
@@ -333,7 +319,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             exit(Item_LT.Description);
     end;
 
-    [Scope('OnPrem')]
     procedure GetColourText(var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary): Text
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -342,13 +327,11 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             exit(ColoursAssigned_LT."Colour Description");
     end;
 
-    [Scope('OnPrem')]
     procedure CopyMainInventoryLineInformations(var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary)
     begin
         TempAdvancedInventoryInformation_GTT := AdvancedInventoryInformation_PTT;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateAdvancedInventoryMatrix(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; GroupLocations_P: Boolean)
     var
         Item_LT: Record Item;
@@ -477,7 +460,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         ResortTempTable(AdvancedInventoryInformation_RTT, GroupLocations_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateInventory(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Variant_P: Code[10]; var Quantity_R: Decimal)
     var
         Item_LT: Record Item;
@@ -521,7 +503,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         // end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateSalesQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
     var
         AdvancedInvInformationSO_LQ: Query "BET FN Advanced Invt Info SO";
@@ -556,7 +537,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         AdvancedInvInformationSO_LQ.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CalculatePurchaseQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
     var
         AdvancedInvInformationPO_LQ: Query "BET FN Advanced Invt Info PO";
@@ -590,7 +570,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         AdvancedInvInformationPO_LQ.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateAdviceQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
     var
         AdvancedInvInformationAD_LQ: Query "BET FN Advanced Invt Info AD";
@@ -624,7 +603,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         AdvancedInvInformationAD_LQ.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateProductionOutputQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
     var
         AdvancedInvInformationPRO_LQ: Query "BET FN Advanced Invt Info PRO";
@@ -658,7 +636,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         AdvancedInvInformationPRO_LQ.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateProductionConsumptionQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
     var
         AdvancedInvInformationPRL_LQ: Query "BET FN Advanced Invt Info PRL";
@@ -692,7 +669,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         AdvancedInvInformationPRL_LQ.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure InsertItemInventoryLine(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]; var NextEntryNo_P: Integer; var ItemVariant_PTT: Record "Item Variant"; Item_PT: Record Item)
     var
         InventoryForColourTxt: Label 'Inventory for colour %1 %2', Comment = '%1, %2';
@@ -724,7 +700,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         AdvancedInventoryInformation_RTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure InsertLocationInventoryLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; var ItemVariant_PTT: Record "Item Variant" temporary; Item_PT: Record Item): Boolean
     var
         Location_LT: Record Location;
@@ -762,7 +737,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(LineCreated_L);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertSalesOrderLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
     var
         Location_LT: Record Location;
@@ -838,7 +812,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertPurchaseOrderLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
     var
         Location_LT: Record Location;
@@ -915,7 +888,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertAdviceLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
     var
         Location_LT: Record Location;
@@ -990,7 +962,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertProductionOutput(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
     var
         Location_LT: Record Location;
@@ -1065,7 +1036,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertProductionConsumption(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
     var
         Location_LT: Record Location;
@@ -1211,7 +1181,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertAssemblyOutputLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
     var
         Location_LT: Record Location;
@@ -1436,7 +1405,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertEmptyLine(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Indented_P: Boolean)
     // var
     // Hyphen1Txt: Label '----------';
@@ -1512,7 +1480,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         // AdvancedInventoryInformation_RTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure InsertVariants(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var ItemVariant_PTT: Record "Item Variant")
     var
         RecordRef_LRR: RecordRef;
@@ -1543,7 +1510,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertDateInformation(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; Date_P: Date)
     var
         NewDate_L: Date;
@@ -1577,7 +1543,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertQuantityInformation(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary)
     var
         RecordRef_LRR: RecordRef;
@@ -2106,7 +2071,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         AdvancedInvInformationTR_LQ.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure OpenDocument(var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary)
     var
         AssemblyHeader_LT: Record "Assembly Header";
@@ -2193,7 +2157,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CallFromOrderProposalLine(OrderProposalLine_PT: Record "BET FN Order Proposal Line")
     var
         AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";

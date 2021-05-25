@@ -827,7 +827,6 @@ table 5138700 "BET FN Bundle Line"
         NewQty: Decimal;
         s: Decimal;
 
-    [Scope('OnPrem')]
     procedure CalculateSum(var "20LotZeile": Record "BET FN Bundle Line"): Decimal
     begin
         "20LotZeile"."Qty. per Lot Colour" := 0;
@@ -879,7 +878,6 @@ table 5138700 "BET FN Bundle Line"
           * "20LotZeile"."Packing Units";
     end;
 
-    [Scope('OnPrem')]
     procedure FillSizes(var BundleLine_PT: Record "BET FN Bundle Line")
     var
         SizesAssi_LT: Record "BET FN Sizes Assigned";
@@ -919,7 +917,6 @@ table 5138700 "BET FN Bundle Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateBOM(Bundle_PT: Record "BET FN Bundle Line")
     var
         SizeRuns_LT: Record "BET FN Size Runs Total";
@@ -997,7 +994,6 @@ table 5138700 "BET FN Bundle Line"
             until BundleColour_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteBOM(Bundle_PT: Record "BET FN Bundle Line")
     var
         BOM_LT: Record "BOM Component";

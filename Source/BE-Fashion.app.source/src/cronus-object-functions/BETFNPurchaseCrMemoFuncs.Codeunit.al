@@ -12,7 +12,6 @@ codeunit 5138689 "BET FN Purchase Cr Memo Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetReturnShipmentHeaders(PurchCrMemoHeader_PT: Record "Purchase Header")
     var
         GetPurchReturnShipments_LP: Page "BET FN Get Purchase Ret Shpts";
@@ -30,7 +29,6 @@ codeunit 5138689 "BET FN Purchase Cr Memo Funcs"
         GetPurchReturnShipments_LP.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure SetVendorItemNoToUppercase(var PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; var xPurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 16.08.2019

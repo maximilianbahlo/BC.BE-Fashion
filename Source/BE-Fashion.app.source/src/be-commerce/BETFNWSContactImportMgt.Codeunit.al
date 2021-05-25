@@ -16,7 +16,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         ImportContacts();   // für NAS
     end;
 
-    [Scope('OnPrem')]
     procedure ImportContacts()
     var
         WebshopContact_LT: Record "BET FN WS Contact";
@@ -42,7 +41,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             until WebshopContact_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ImportContact(var WebshopContact_PT: Record "BET FN WS Contact"): Code[20]
     begin
         // Funktion für die Verarbeitung eines Webshopkontakts --> Rückgabe: geänderte oder neu angelegte Kontaktnummer im Erfolgsfall
@@ -52,7 +50,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             exit(ImportWebshopContact(WebshopContact_PT));
     end;
 
-    [Scope('OnPrem')]
     procedure ImportWebshopContact(var WebshopContact_PT: Record "BET FN WS Contact"): Code[20]
     var
         Contact_LT: Record Contact;
@@ -119,7 +116,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateWebshopContact(var WebshopContact_PT: Record "BET FN WS Contact"): Code[20]
     var
         Contact_LT: Record Contact;
@@ -189,7 +185,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckContact(var WebshopContact_PT: Record "BET FN WS Contact"): Boolean
     var
         Language_LT: Record Language;
@@ -296,7 +291,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure WriteError(var WebshopContact_PT: Record "BET FN WS Contact"; ErrorText_P: Text[1024]; Warning_P: Boolean)
     begin
         // Fehler schreiben
@@ -313,7 +307,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         WebshopContact_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure FindContactNo(var WebshopContact_PT: Record "BET FN WS Contact"): Boolean
     var
         Contact_LT: Record Contact;
@@ -333,7 +326,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure EvaluateCountry(var Country_P: Code[10]; Text_P: Text[30]; CheckBlocked_P: Boolean): Boolean
     var
         CountryRegion_LT: Record "Country/Region";
@@ -358,7 +350,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure EvaluateCurrency(Currency_P: Text[30]; var CurrencyCode_P: Code[10]): Boolean
     var
         Currency_LT: Record Currency;
@@ -379,7 +370,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ArchiveWebshopContact(WebshopContact_PT: Record "BET FN WS Contact")
     var
         WebshopContactLine_LT: Record "BET FN WS Contact Line";
@@ -406,7 +396,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         WebshopContact_PT.Delete(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ManuallyArchiveWebshopDocument(WebshopContact_PT: Record "BET FN WS Contact")
     var
         ArchiveWebshopContactQst: Label 'Do you want to Archive this Webshop Contact without Process.\Continue?';
@@ -423,7 +412,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         Message(WebshopContactArchivedMsg);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckContactLines(var WebshopContact_PT: Record "BET FN WS Contact"): Boolean
     var
         WebshopContactLine_LT: Record "BET FN WS Contact Line";
@@ -494,7 +482,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure WriteErrorLine(var WebshopContact_PT: Record "BET FN WS Contact"; ErrorText_P: Text[1024]; var WebshopContactLine_PT: Record "BET FN WS Contact Line"; Warning_P: Boolean)
     begin
         // Fehler in Zeile und Header übernehmen
@@ -513,7 +500,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         WebshopContactLine_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckShippingAddress(var WebshopContactLine_PT: Record "BET FN WS Contact Line")
     var
         ShiptoAddress_LT: Record "Ship-to Address";
@@ -577,7 +563,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         WebshopContactLine_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateUpdateWebshopContactLines(WebshopContact_PT: Record "BET FN WS Contact")
     var
         WebshopContactLine_LT: Record "BET FN WS Contact Line";
@@ -594,7 +579,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             until WebshopContactLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetNewShipToAddressCode(CustomerNo_P: Code[20]) ReturnCode_R: Code[10]
     var
         ShiptoAddress_LT: Record "Ship-to Address";
@@ -613,7 +597,6 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             ReturnCode_R := ReturnCodeTxt;
     end;
 
-    [Scope('OnPrem')]
     procedure FindCustomerFromContact(Contact_PT: Record Contact; var Customer_PT: Record Customer): Boolean
     var
         ContactBusinessRelation_LT: Record "Contact Business Relation";

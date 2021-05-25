@@ -15,7 +15,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetSalesShpLineFilters_FN(var SalesShptLine_PT: Record "Sales Shipment Line")
     begin
         // beterna SKe 09.04.2019
@@ -24,7 +23,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         SalesShptLine_PT.SetCurrentKey("Bill-to Customer No.", "Sell-to Customer No.", "Document No.", "Line No.", "Qty. Shipped Not Invoiced", "Authorized for Credit Card");
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessOnBeforeTransferLineToSalesDoc(var SalesShipmentHeader_PT: Record "Sales Shipment Header"; var SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesHeader_PT: Record "Sales Header"; var TransferLine_P: Boolean)
     var
         TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
@@ -52,7 +50,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         exit(SalesLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure FillSalesHeaderInvFieldsFromSaleShpHeader_FN(var SalesHeader_PT: Record "Sales Header"; SalesShipmentHeader_PT: Record "Sales Shipment Header")
     begin
         // BEDAV SF 23.02.16 Funktion zum Erstellen Rechnungen bei Sammelrechnung u. Rechnung aus WA vereinheitlichen
@@ -127,7 +124,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         SalesHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSalesHeaderInFieldsWithSalesShpHeader_FN(TypeOfCheck_P: Option "Filter",Compare; SalesHeader_PT: Record "Sales Header"; SalesShipmentHeader_PT: Record "Sales Shipment Header"; var SalesHeader_PTT: Record "Sales Header" temporary): Boolean
     var
         TransferLine_L: Boolean;
@@ -232,7 +228,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         Error(TypeOfCheckNotImplementedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure GetShipmentsByHeaders_FN(SalesHeader_PT: Record "Sales Header")
     var
         SalesShipmentHeader_LT: Record "Sales Shipment Header";

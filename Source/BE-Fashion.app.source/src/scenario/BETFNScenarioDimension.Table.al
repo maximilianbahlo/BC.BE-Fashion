@@ -100,7 +100,6 @@ table 5138657 "BET FN Scenario Dimension"
         ScenarioDimLine_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDimensionLines(ScenarioDim_PT: Record "BET FN Scenario Dimension")
     var
         WGDim_LT: Record "BET FN Scenario Dimension";

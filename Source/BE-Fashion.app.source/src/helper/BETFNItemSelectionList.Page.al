@@ -2575,7 +2575,6 @@ page 5079302 "BET FN Item Selection List"
             until TempItemFilteredFromPickItem.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilterItemNo2_FN(): Text
     var
         Item_LT: Record Item;
@@ -2585,7 +2584,6 @@ page 5079302 "BET FN Item Selection List"
         exit(SelectionFilterManagement_LC.GetSelectionFilterForItemNo2_FN(Item_LT));
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilterVendorItemNo_FN(): Text
     var
         Item_LT: Record Item;

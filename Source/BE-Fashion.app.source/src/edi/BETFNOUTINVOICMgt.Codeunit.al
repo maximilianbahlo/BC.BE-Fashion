@@ -26,7 +26,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         TempOUTINVOICHeader_GTT: Record "BET FN OUT INVOIC Header" temporary;
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -144,7 +143,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVOIC", FileCreated_L);
     end;
 
-    [Scope('OnPrem')]
     procedure AddINVOICToGlobalTempRec(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header")
     var
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
@@ -163,7 +161,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         TempOUTINVOICHeader_GTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEDIInfoOnSlsInvoice(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -502,7 +499,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEDIInfoOnSlsCrMemo(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -840,7 +836,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOUTINVOICFromSlsInvoice(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header")
     var
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
@@ -1296,7 +1291,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOUTINVOICFromSlsCrMemo(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
     var
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
@@ -1743,7 +1737,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
@@ -1869,7 +1862,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateInvoiceDifference(var PurchaseHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 17.06.2019
@@ -1889,7 +1881,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     local procedure CalcInvoiceDifference_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";

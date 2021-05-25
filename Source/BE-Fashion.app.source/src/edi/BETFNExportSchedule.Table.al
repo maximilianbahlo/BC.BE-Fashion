@@ -111,7 +111,6 @@ table 5407708 "BET FN Export Schedule"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateNextExport(EDIExportSchedule_PT: Record "BET FN Export Schedule")
     var
         EDIExportSchedule_LT: Record "BET FN Export Schedule";

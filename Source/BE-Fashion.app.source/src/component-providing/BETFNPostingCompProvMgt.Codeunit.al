@@ -11,7 +11,6 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterPurchRcptLineInsert(PurchaseHeader_PT: Record "Purchase Header"; PurchRcpHdrNo_P: Code[20]; RetShptHdrNo_P: Code[20]; PurchInvHdrNo_P: Code[20]; PurchCrMemoHdrNo_P: Code[20])
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";

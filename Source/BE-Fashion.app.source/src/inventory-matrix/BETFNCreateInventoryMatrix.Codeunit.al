@@ -22,7 +22,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         ItemsWithInventoryOnly_G: Boolean;
         CurrSizeLineNo_G: Integer;
 
-    [Scope('OnPrem')]
     procedure StartCreateMatrix(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean; ShowWhsShipment_P: Boolean)
     var
         Item_LT: Record Item;
@@ -225,7 +224,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSizeLine(Item_PT: Record Item; SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer; var Sizes_P: array[40] of Code[10])
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -295,7 +293,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateInventoryLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Date; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10]; Company_P: Text[30]; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix")
     var
         Item_LT: Record Item;
@@ -434,7 +431,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         // ... BEDAV FN BSF 09.07.2015
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
         Location_LT: Record Location;
@@ -526,7 +522,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef_L.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchaseLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
         Location_LT: Record Location;
@@ -617,7 +612,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef_L.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesOrderLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
         Location_LT: Record Location;
@@ -716,7 +710,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef_L.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchaseOrderLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
         Location_LT: Record Location;
@@ -809,7 +802,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef_L.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWhsShipLine(ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
         Location_LT: Record Location;
@@ -899,7 +891,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef_L.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEmptyLine(ItemNo_P: Code[20]; SizeRun_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer)
     var
         EmptyLineTxt: Label '------------------------';
@@ -919,7 +910,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateKeepInStockQtyLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
         Location_LT: Record Location;
@@ -1014,7 +1004,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure WriteKeepInStockQty(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; SetConfirm_P: Boolean)
     var
         KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
@@ -1148,7 +1137,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSizes(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; SizeRun_P: Code[10]; var Sizes_P: array[40] of Code[10])
     var
         RecRef_L: RecordRef;
@@ -1180,7 +1168,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Get(LineNoBuffer_L);
     end;
 
-    [Scope('OnPrem')]
     procedure FieldKeepInStockQtyIsEditable(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; FieldNo_P: Integer): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -1221,7 +1208,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CopyKeepInStockQty(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var Item_PT: Record Item; IgnoreColours_P: Boolean; DeleteExistingQuantities_P: Boolean; LocationFilter_P: Code[50])
     var
         KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
@@ -1345,7 +1331,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Message(KeepInStockQuantitiesCopiedMsg, CountItemVariants_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateKeepInStockQtyFromCopy(SourceKeepInStockQty_PT: Record "BET FN Keep In Stock Qties"; NewItemVariant_PT: Record "Item Variant")
     var
         KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
@@ -1362,7 +1347,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         KeepInStockQty_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteKeepInStockQtyFromCopy(var Item_PT: Record Item; SourceItemNo_P: Code[20])
     var
         KeepInStockQuantities_LT: Record "BET FN Keep In Stock Qties";
@@ -1387,13 +1371,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemsWithInventoryOnly(ItemsWithInventoryOnly_P: Boolean)
     begin
         ItemsWithInventoryOnly_G := ItemsWithInventoryOnly_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]): Boolean
     var
         Location_LT: Record Location;
@@ -1454,7 +1436,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLocation(Loc_PT: Record Location) LocaActiv_R: Boolean
     var
         TransferRoute_LT: Record "Transfer Route";
@@ -1474,7 +1455,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateMatrixForStandardItem(var Item_PT: Record Item; var NextLineNo_P: Integer; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean)
     var
         Location_LT: Record Location;
@@ -1566,7 +1546,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfCompanyItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";

@@ -353,7 +353,6 @@ page 5079478 "BET FN IN ORDRSP"
         EDIPartner_GT: Record "BET FN EDI Partner";
         CreatePurchOrderEditable_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetEdiPartner()
     begin
         if EDIPartner_GT.Code <> Rec."EDI Partner Code" then

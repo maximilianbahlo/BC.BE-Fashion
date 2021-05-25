@@ -15,7 +15,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePostedWhseAdditionalCosts(WhseShipmentNo_P: Code[20]; PostedWhseShipmentNo_P: Code[20])
     var
         WhseAdditionalCosts_LT: Record "BET FN Warehouse Add Cst";
@@ -52,7 +51,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FreightCostsCalculation(SalesHeader_PT: Record "Sales Header"; var PostWhsShipHeader_PTT: Record "Posted Whse. Shipment Header" temporary)
     var
         PostedWhsShipHeader_LT: Record "Posted Whse. Shipment Header";
@@ -134,7 +132,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
             SetFreightCostErrorOnSalesHeader(SalesHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateInvQtyInPostedWhseAdditionalCosts(SalesInvoiceLine_PT: Record "Sales Invoice Line")
     var
         PostedWhseAdditionalCosts_LT: Record "BET FN Posted Whse Add Cst";
@@ -157,7 +154,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         PostedWhseAdditionalCosts_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateQtyInInvInPostedWhseAdditionalCostsDelete(SalesLine_PT: Record "Sales Line")
     var
         PostedWhseAdditionalCosts_LT: Record "BET FN Posted Whse Add Cst";
@@ -176,7 +172,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateQtyInInvInPostedWhseAdditionalCostsChange(SalesLine_PT: Record "Sales Line"; XRecSalesLine_PT: Record "Sales Line")
     var
         PostedWhseAdditionalCosts_LT: Record "BET FN Posted Whse Add Cst";
@@ -206,7 +201,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckFreightCostExists(Type_P: Integer; WhseDocument_P: Code[20]): Boolean
     var
         ShippingAgent_LT: Record "Shipping Agent";
@@ -379,7 +373,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateFreightFromWhseDocument(Type_P: Integer; WhseDocument_P: Code[20])
     begin
         //Aufruf C5763
@@ -721,7 +714,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure IsResourceFreight(Resource_P: Code[20]): Boolean
     var
         Resource_LT: Record Resource;
@@ -738,7 +730,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessFreightCosts(SalesHeader_PT: Record "Sales Header")
     var
         TempPostWhsShipHeader_LTT: Record "Posted Whse. Shipment Header" temporary;

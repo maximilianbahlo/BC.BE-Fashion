@@ -113,7 +113,6 @@ page 5138729 "BET FN Collection Ln Item Subp"
         [InDataSet]
         "No.Emphasize": Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowDim()
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -213,7 +212,6 @@ page 5138729 "BET FN Collection Ln Item Subp"
             DimCaption[10] := '12,' + 'Dimension 10' + ',1';
     end;
 
-    [Scope('OnPrem')]
     procedure ShowModelForm()
     var
         Item_LT: Record Item;

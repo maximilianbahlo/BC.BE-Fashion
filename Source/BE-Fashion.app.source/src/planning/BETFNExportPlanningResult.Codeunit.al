@@ -18,7 +18,6 @@ codeunit 5138638 "BET FN Export Planning Result"
         ExportingPlanningDataLbl: Label 'Exporting Planning data\@1@@@@@@@@@@@@@@@@@@';
         PlanningReceiptLevelNotFoundErr: Label 'Planning receipt level for cube entry %1 not found.', Comment = '%1';
 
-    [Scope('OnPrem')]
     procedure ExportDocument(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -103,7 +102,6 @@ codeunit 5138638 "BET FN Export Planning Result"
         Window_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilters(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; var RREntry_P: RecordRef)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -164,7 +162,6 @@ codeunit 5138638 "BET FN Export Planning Result"
         RREntry_P.SetView('WHERE(' + FilterText_L + ')');
     end;
 
-    [Scope('OnPrem')]
     procedure TransferIndexToEntry(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; var RREntry_P: RecordRef; EntryNo_P: Integer)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -213,7 +210,6 @@ codeunit 5138638 "BET FN Export Planning Result"
         FREntry_L.Value(EntryNo_P);
     end;
 
-    [Scope('OnPrem')]
     procedure TransferValuesToEntry(PlanCube_PT: Record "BET FN Planning Value Cube"; var RREntry_P: RecordRef; PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanSetup_LT: Record "BET FN Planning Setup";

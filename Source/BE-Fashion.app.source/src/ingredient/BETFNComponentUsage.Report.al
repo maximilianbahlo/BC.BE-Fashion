@@ -111,7 +111,6 @@ report 5138646 "BET FN Component Usage"
         Componentusage_for_CaptionLbl: Label 'Componentusage for:';
         Vendor_NameCaptionLbl: Label 'Vendor Name';
 
-    [Scope('OnPrem')]
     procedure GetUsage(ComponentnNo_P: Code[20])
     var
         ProdBOMHeader_LT: Record "Production BOM Header";

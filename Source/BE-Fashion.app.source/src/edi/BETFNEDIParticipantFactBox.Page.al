@@ -121,7 +121,6 @@ page 5407760 "BET FN EDI Participant FactBox"
         UnmappedBrands_G: Integer;
         UnmappedColours_G: Integer;
 
-    [Scope('OnPrem')]
     procedure CalcValues()
     var
         EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";

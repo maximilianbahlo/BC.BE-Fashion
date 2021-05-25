@@ -56,7 +56,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         LocationCode_G: Code[20];
         k_G: Integer;
 
-    [Scope('OnPrem')]
     procedure DeleteLines(Item_PT: Record Item)
     var
         InventoryMatrix_LT: Record "BET FN Inventory Matrix";
@@ -66,7 +65,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
             InventoryMatrix_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure GetSizes(SizeRun_P: Code[10])
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -88,7 +86,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
             k_G := 20;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQties(Item2_PT: Record Item; DateFilterString_P: Text[80])
     var
         i_L: Integer;
@@ -286,7 +283,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         CreateEmptyLine(SizeRunsAssi_GT."Size Run", ColoursAssi_GT."Colour Code", '');
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSizeLine(SizeRun_P: Code[10]; Colour_P: Code[35])
     begin
         // BEDAV USC 03.11.15 Colour_P Code10=>Code35
@@ -322,7 +318,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEmptyLine(SizeRun_P: Code[10]; Colour_P: Code[35]; TextString_P: Text[50])
     begin
         // BEDAV USC 03.11.15 Colour_P Code10=>Code35
@@ -340,7 +335,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchaseLine(SizeRun_P: Code[10]; Colour_P: Code[35]; Summary_P: Decimal)
     var
         ColoursAssi_LT: Record "BET FN Colours Assigned";
@@ -401,7 +395,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateInventoryLine(Sizerun_P: Code[10]; Colour_P: Code[35]; Summary_P: Decimal)
     var
         ColoursAssi_LT: Record "BET FN Colours Assigned";
@@ -463,7 +456,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesLine(SizeRun_P: Code[10]; Colour_P: Code[35]; Summary_P: Decimal)
     var
         ColoursAssi_LT: Record "BET FN Colours Assigned";
@@ -525,7 +517,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateAvailLine(SizeRun_P: Code[10]; Colour_P: Code[35]; Summary_P: Decimal)
     begin
         // BEDAV USC 03.11.15 Colour_P Code10=>Code35
@@ -583,7 +574,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDisposableLine(SizeRun_P: Code[10]; Colour_P: Code[35]; Summary_P: Decimal)
     var
         DisposableLbl: Label 'disposable';
@@ -643,7 +633,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrderLine(PurchLine_PT: Record "Purchase Line")
     var
         ColoursAssi_LT: Record "BET FN Colours Assigned";
@@ -706,7 +695,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesOrderLine(SalesLine_PT: Record "Sales Line"; SumLine_P: Boolean)
     var
         ColoursAssi_LT: Record "BET FN Colours Assigned";
@@ -780,7 +768,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure StartTempCreation(var Item_PT: Record Item; var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
         ColoursAssi_GT.SetRange("Item No.", Item_PT."No.");

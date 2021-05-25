@@ -108,7 +108,6 @@ table 5581079 "BET FN Item Restg First Rcpt D"
     {
     }
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes(CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -143,7 +142,6 @@ table 5581079 "BET FN Item Restg First Rcpt D"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateStatistic(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
         Location_LT: Record Location;

@@ -62,7 +62,6 @@ page 5079204 "BET FN Size List"
     {
     }
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text
     var
         SizesTotal_LT: Record "BET FN Sizes Total";
@@ -74,7 +73,6 @@ page 5079204 "BET FN Size List"
         // ..BEDAV USC 23.07.14
     end;
 
-    [Scope('OnPrem')]
     procedure SetSelection(var SizesTotal_PT: Record "BET FN Sizes Total")
     begin
         // BEDAV USC 23.07.14

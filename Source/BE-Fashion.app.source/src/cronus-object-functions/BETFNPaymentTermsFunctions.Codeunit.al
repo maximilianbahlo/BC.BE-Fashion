@@ -10,7 +10,6 @@ codeunit 5232543 "BET FN Payment Terms Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDelete(PaymentTerms_PT: Record "Payment Terms")
     var
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";

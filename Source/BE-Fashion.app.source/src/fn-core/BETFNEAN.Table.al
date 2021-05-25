@@ -550,7 +550,6 @@ table 5079220 "BET FN EAN"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemUnitOfMeasure()
     begin
         GetItem();
@@ -562,7 +561,6 @@ table 5079220 "BET FN EAN"
                 ItemUnitOfMeasure_GT.Get(Item_GT."No.", Item_GT."Base Unit of Measure");
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyItem(): Boolean
     var
         ItemIdent_LT: Record "BET FN EAN";
@@ -577,7 +575,6 @@ table 5079220 "BET FN EAN"
             exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldEAN_PT: Record "BET FN EAN"): Boolean
     begin
         EAN2_GT.Reset();
@@ -595,7 +592,6 @@ table 5079220 "BET FN EAN"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewEAN()
     var
         EANAlreadyExistsErr: Label 'EAN %1 already exists.', Comment = '%1';
@@ -607,7 +603,6 @@ table 5079220 "BET FN EAN"
             Error(EANAlreadyExistsErr, Code);
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN_FN(ItemNo_P: Code[20]; ItemVariantCode_P: Code[10]; var EAN_PT: Record "BET FN EAN"): Boolean
     begin
         // BEDAV SF 22.02.16

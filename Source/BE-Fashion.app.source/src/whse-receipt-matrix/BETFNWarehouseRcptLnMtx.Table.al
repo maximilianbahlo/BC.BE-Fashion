@@ -597,7 +597,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     var
         TempPurchaseHeaderBuffer_GTT: Record "Purchase Header" temporary;
 
-    [Scope('OnPrem')]
     procedure ProcessInput(var WarehouseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; var Code_P: Code[20]; FieldNo_P: Integer)
     var
         WhseReceiptLineMatrixMgmt_LC: Codeunit "BET FN Whse Rcpt Ln Mtx Mgt";
@@ -610,7 +609,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
             WhseReceiptLineMatrixMgmt_LC.CalculateOutstanding(WarehouseReceiptLineMatrix_PT, Code_P, FieldNo_P);
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseOpenedPurchDocs()
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -624,7 +622,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
             until TempPurchaseHeaderBuffer_GTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckInsertedLinesForDelete()
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -640,7 +637,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
             until TempPurchaseLineBuffer_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetStyle(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"): Text
     begin
         // BEDAV USC 13.02.13

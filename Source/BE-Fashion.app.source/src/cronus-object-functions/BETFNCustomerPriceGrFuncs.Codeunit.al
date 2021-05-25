@@ -11,7 +11,6 @@ codeunit 5232544 "BET FN Customer Price Gr Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfDeletionIsAllowed(var CustomerPriceGroup_PT: Record "Customer Price Group")
     var
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";

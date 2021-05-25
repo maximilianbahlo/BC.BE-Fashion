@@ -16,7 +16,6 @@ codeunit 5079435 "BET FN Item Jnl Chk Ln Funcs"
     /// Fashion Prüfungen ausführen.
     /// </summary>
     /// <param name="ItemJnlLine_PT"></param>
-    [Scope('OnPrem')]
     procedure CallFashionCheckMgt(var ItemJnlLine_PT: Record "Item Journal Line")
     begin
         if not ItemJnlLine_PT.EmptyLine() then
@@ -31,7 +30,6 @@ codeunit 5079435 "BET FN Item Jnl Chk Ln Funcs"
     /// <param name="ItemJnlLine"></param>
     /// <param name="CalledFromAdjustment"></param>
     /// <param name="IsHandled_P">true</param>
-    [Scope('OnPrem')]
     procedure CheckDimensions_FN(ItemJnlLine: Record "Item Journal Line"; CalledFromAdjustment: Boolean; var IsHandled_P: Boolean)
     var
         DimMgt: Codeunit DimensionManagement;

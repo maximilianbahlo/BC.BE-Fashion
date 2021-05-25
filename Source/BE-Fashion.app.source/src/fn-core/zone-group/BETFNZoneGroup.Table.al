@@ -43,7 +43,6 @@ table 5232654 "BET FN Zone Group"
     {
     }
 
-    [Scope('OnPrem')]
     procedure GetZoneFilter(ZoneGroupCode_P: Code[10]; CompanyName_P: Text[30]) ZoneFilter_P: Text[250]
     var
         ZoneAssigned_LT: Record "BET FN Zone Assigned";

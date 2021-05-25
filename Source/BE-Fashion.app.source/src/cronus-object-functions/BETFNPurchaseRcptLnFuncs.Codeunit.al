@@ -11,7 +11,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetVendorItemNoToUppercase(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var xPurchRcptLine_PT: Record "Purch. Rcpt. Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.09.2019
@@ -19,7 +18,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PurchRcptLine_PT."Vendor Item No." := UpperCase(PurchRcptLine_PT."Vendor Item No.");
     end;
 
-    [Scope('OnPrem')]
     procedure PostedWhseRcptShown_FN(PostedWhseRcptLine_PT: Record "Posted Whse. Receipt Line"; PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
         PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";

@@ -60,7 +60,6 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
         FromImport_G: Boolean;
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetSourceType(SourceType_P: Text[6]; FromImport_P: Boolean; HideDialog_P: Boolean)
     begin
         SourceType_G := SourceType_P;

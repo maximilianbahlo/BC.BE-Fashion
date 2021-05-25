@@ -280,7 +280,6 @@ table 5079420 "BET FN Posted Advice Line"
     {
     }
 
-    [Scope('OnPrem')]
     procedure ShowDimensions()
     var
         DimMgt_LC: Codeunit DimensionManagement;

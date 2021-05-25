@@ -172,14 +172,12 @@ page 5079304 "BET FN Sales Price List Export"
         ColourTextIsVisible_G: Boolean;
         EANIsVisible_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetTmpRec(var SalesPriceListeTMP_PT: Record "BET FN Sales Price List Export")
     begin
         SalesPriceListeTMP_PT.Reset();
         Rec.Copy(SalesPriceListeTMP_PT, true);
     end;
 
-    [Scope('OnPrem')]
     procedure SetColumns(Level_P: Option Artikel,Artikelfarbe,Artikelvariante)
     begin
         VariantIsVisible_G := true;

@@ -92,7 +92,6 @@ page 5407523 "BET FN Related Sales Orders"
         }
     }
 
-    [Scope('OnPrem')]
     procedure CallTempTableCreationFromItem(var SearchTable_PT: Record "BET FN Item Search")
     var
         BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
@@ -100,7 +99,6 @@ page 5407523 "BET FN Related Sales Orders"
         BETFNItemSearchMgt.GetOrders(SearchTable_PT, Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure CallOrderCard()
     var
         SalesHeader_LT: Record "Sales Header";

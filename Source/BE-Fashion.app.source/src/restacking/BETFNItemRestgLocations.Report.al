@@ -109,7 +109,6 @@ report 5581071 "BET FN Item Restg Locations"
         GetGiveAwayLocs_Lbl: Label 'Get Give Away Locations for Restacking:';
         GetReceivingLocs_Lbl: Label 'Get Receiving Locations for Restacking:';
 
-    [Scope('OnPrem')]
     procedure SetParameters(BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header"; IsCalculationForFromLocation_P: Boolean; IsCalculationForToLocation_P: Boolean)
     begin
         BETFNItemRestgHeader_GT.Get(BETFNItemRestgHeader_PT."No.");

@@ -220,7 +220,6 @@ table 5407546 "BET FN WS Category"
     var
         WebshopMgt_GC: Codeunit "BET FN WS Mgt";
 
-    [Scope('OnPrem')]
     procedure SetPathAndLevel(var WebshopCategory_PT: Record "BET FN WS Category")
     var
         WebshopCategory_LT: Record "BET FN WS Category";
@@ -273,7 +272,6 @@ table 5407546 "BET FN WS Category"
             WebshopCategory_PT."Show Code" := WebshopCategory_PT."Show Code" + WebshopCategory_PT.Code;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCategoryDescriptionPath(WebshopCategory_PT: Record "BET FN WS Category"): Text[1024]
     var
         TableTranslation_LT: Record "BET FN Table Translation";

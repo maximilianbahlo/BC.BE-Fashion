@@ -587,7 +587,6 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
     var
         GT_Item: Record Item;
 
-    [Scope('OnPrem')]
     procedure FormatField(FieldNo: Integer)
     var
         AdmProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
@@ -613,7 +612,6 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         Get("Document No.", "Line Type", "Line No.");  // beterna FD 21.06.17
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateDifference(var AdmeasureLine_P: Record "BET FN Admeas Prod Dvlpmt Ln"; CurrFieldNo_P: Integer; Value_P: Code[20])
     var
         RecRef_L: RecordRef;

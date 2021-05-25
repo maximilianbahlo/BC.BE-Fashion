@@ -118,14 +118,12 @@ page 5581078 "BET FN Item Restg Qty Stats"
         DocumentNo_G: Code[20];
         FromLocation_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetParameter(DocumentNo_P: Code[20]; FromLocation_P: Boolean)
     begin
         DocumentNo_G := DocumentNo_P;
         FromLocation_G := FromLocation_P;
     end;
 
-    [Scope('OnPrem')]
     procedure Calculate(DocumentNo_P: Code[20]; FromLocation_P: Boolean)
     var
         BETFNItemRestgInboundQty_LT: Record "BET FN Item Restg Inbound Qty";

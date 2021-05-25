@@ -285,7 +285,6 @@ table 5407554 "BET FN Cross Selling Item"
     var
         WebshopMgt_GC: Codeunit "BET FN WS Mgt";
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes(var CrossSellingItem_PT: Record "BET FN Cross Selling Item"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -374,7 +373,6 @@ table 5407554 "BET FN Cross Selling Item"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         ThereAreMultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
@@ -401,7 +399,6 @@ table 5407554 "BET FN Cross Selling Item"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyDynamicAttributesToItems(var CrossSellingItem_PT: Record "BET FN Cross Selling Item")
     var
         Item_LT: Record Item;
@@ -439,7 +436,6 @@ table 5407554 "BET FN Cross Selling Item"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyDynamicAttributesToChannel(var CrossSellingItem_PT: Record "BET FN Cross Selling Item")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";

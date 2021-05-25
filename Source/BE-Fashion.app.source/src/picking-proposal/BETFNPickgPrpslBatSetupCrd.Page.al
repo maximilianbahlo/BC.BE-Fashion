@@ -243,7 +243,6 @@ page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
         MonthlyEdit_G: Boolean;
         SpecialDayEdit_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetEdit(PickingProposalBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup"; FromOpen_P: Boolean)
     begin
         if not FromOpen_P then CurrPage.SaveRecord(); //sonst bei Öffnen wieder auf Initial

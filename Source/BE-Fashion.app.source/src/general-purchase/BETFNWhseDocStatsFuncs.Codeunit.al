@@ -11,7 +11,6 @@ codeunit 5138691 "BET FN Whse Doc Stats Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ShowStatistics(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
         WhseDocStatistics_LP: Page "BET FN Warehouse Doc Stats";

@@ -16,13 +16,11 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
         TotalSalesLCYTxt: Label 'Total Sales (LCY)';
 
-    [Scope('OnPrem')]
     procedure OnInitPage()
     begin
         GetChartSetupForCurrentUser();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         NoOfPeriods_L: Integer;
@@ -39,7 +37,6 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         Item_LT: Record Item;

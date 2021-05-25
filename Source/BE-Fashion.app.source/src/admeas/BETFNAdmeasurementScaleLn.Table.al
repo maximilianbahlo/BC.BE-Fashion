@@ -349,7 +349,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
     var
         GT_Item: Record Item;
 
-    [Scope('OnPrem')]
     procedure Formatieren(FieldNo: Integer)
     var
         _rec: Record "BET FN Admeasurement Scale Ln";
@@ -378,7 +377,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         Get("Document No.", "Line Type", "Line No.");  // beterna FD 21.06.17
     end;
 
-    [Scope('OnPrem')]
     procedure TrasferGradierValueLine(var LP_AdmeasureLine: Record "BET FN Admeasurement Scale Ln"; LP_CurrFieldNo: Integer; LP_Value: Code[20]; xValue_P: Code[20])
     var
         LT_AdmeasureHeader: Record "BET FN Admeasurement Scale";

@@ -16,7 +16,6 @@ codeunit 5138724 "BET FN Phys Invt Ord Hdr Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FindFirstAllowedRec_FN(var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; Which_P: Text[1024]): Boolean
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -46,7 +45,6 @@ codeunit 5138724 "BET FN Phys Invt Ord Hdr Func"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure FindNextAllowedRec_FN(var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; Steps_P: Integer): Integer
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -72,7 +70,6 @@ codeunit 5138724 "BET FN Phys Invt Ord Hdr Func"
         exit(RealSteps_L);
     end;
 
-    [Scope('OnPrem')]
     procedure ErrorIfUserIsNotWhseEmployee_FN()
     var
         WhseEmployee_LT: Record "Warehouse Employee";

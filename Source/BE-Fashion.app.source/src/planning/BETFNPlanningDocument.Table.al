@@ -1456,7 +1456,6 @@ table 5138642 "BET FN Planning Document"
         "Auto Filter On Level Changing" := PlanSetup_LT."Auto Filter On Level Changing";    //### autom. Filterung bei Ebenenwechsel
     end;
 
-    [Scope('OnPrem')]
     procedure CountDateRecords(StartDate_P: Date; EndDate_P: Date): Integer
     var
         Date_LT: Record Date;
@@ -1470,7 +1469,6 @@ table 5138642 "BET FN Planning Document"
             exit(Date_LT.Count());
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldDoc_PT: Record "BET FN Planning Document"): Boolean
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1497,7 +1495,6 @@ table 5138642 "BET FN Planning Document"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetIndexField(PlanDocNo_P: Code[20]; IndexCode_P: Code[20]): Integer
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -1521,7 +1518,6 @@ table 5138642 "BET FN Planning Document"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure QuantityAndSalesValueFixed(): Boolean
     begin
         exit((Margin = Margin::"Cost Value") and
@@ -1531,7 +1527,6 @@ table 5138642 "BET FN Planning Document"
             );
     end;
 
-    [Scope('OnPrem')]
     procedure QuantityAndSalesValueCostFixed(): Boolean
     begin
         exit((Margin = Margin::"Sales Value") and
@@ -1541,7 +1536,6 @@ table 5138642 "BET FN Planning Document"
             );
     end;
 
-    [Scope('OnPrem')]
     procedure QuantityAndMarginFixed(): Boolean
     begin
         exit(("Sales Value" = "Sales Value"::"Sales Price") and
@@ -1553,7 +1547,6 @@ table 5138642 "BET FN Planning Document"
             );
     end;
 
-    [Scope('OnPrem')]
     procedure PricesFixed(): Boolean
     begin
         exit(("Sales Value (Margin)" = "Sales Value (Margin)"::"Cost Value") and
@@ -1564,7 +1557,6 @@ table 5138642 "BET FN Planning Document"
             );
     end;
 
-    [Scope('OnPrem')]
     procedure ValuesFixed(): Boolean
     begin
         exit((Quantity = Quantity::Prices) and
@@ -1573,14 +1565,12 @@ table 5138642 "BET FN Planning Document"
             );
     end;
 
-    [Scope('OnPrem')]
     procedure SetChanged()
     begin
         "User ID" := UserId();
         "Last Alteration" := CurrentDateTime();
     end;
 
-    [Scope('OnPrem')]
     procedure CopyLayoutFromTemplate(var PlanDocLevel_RT: Record "BET FN Planning Document Level"; Layout_P: Code[20])
     var
         LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
@@ -1605,7 +1595,6 @@ table 5138642 "BET FN Planning Document"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckStartEndDate(StartDate_P: Date; EndDate_P: Date)
     var
         EndDateMustBeLaterThanStartDateErr: Label 'End Date must be later than Start Date.';

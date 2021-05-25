@@ -2696,7 +2696,6 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         CancelQtyTotalCaptionLbl: Label 'Total Cancel Quantity';
         CancelItemDescriptionCaptionLbl: Label 'Description';
 
-    [Scope('OnPrem')]
     procedure InitializeRequest(NoOfCopiesFrom: Integer; ShowInternalInfoFrom: Boolean; ArchiveDocumentFrom: Boolean; LogInteractionFrom: Boolean; PrintFrom: Boolean; DisplayAsmInfo: Boolean)
     begin
         NoOfCopies := NoOfCopiesFrom;
@@ -2736,7 +2735,6 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetUnitOfMeasureDescr(UOMCode: Code[10]): Text[10]
     var
         UnitOfMeasure: Record "Unit of Measure";
@@ -2746,7 +2744,6 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         exit(UnitOfMeasure.Description);
     end;
 
-    [Scope('OnPrem')]
     procedure BlanksForIndent(): Text[10]
     begin
         exit(PadStr('', 2, ' '));

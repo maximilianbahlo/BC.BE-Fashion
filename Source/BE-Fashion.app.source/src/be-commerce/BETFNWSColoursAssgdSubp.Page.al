@@ -121,7 +121,6 @@ page 5407575 "BET FN WS Colours Assgd Subp"
     var
         WebshopDescription_G: Text[50];
 
-    [Scope('OnPrem')]
     procedure GetDescription()
     var
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
@@ -130,7 +129,6 @@ page 5407575 "BET FN WS Colours Assgd Subp"
         WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(Database::"BET FN Colours Assigned", Rec."Item No.", Rec."Colour Code", '', '', Rec.FieldNo("Colour Description"));
     end;
 
-    [Scope('OnPrem')]
     procedure LookUpDescription()
     var
         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";

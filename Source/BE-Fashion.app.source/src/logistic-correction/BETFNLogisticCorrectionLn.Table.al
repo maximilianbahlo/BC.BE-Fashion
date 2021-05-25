@@ -525,7 +525,6 @@ table 5407654 "BET FN Logistic Correction Ln"
         DimMgt_LC.ValidateShortcutDimValues(FieldNumber, ShortcutDimCode, "Dimension Set ID");
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDimensions()
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -561,7 +560,6 @@ table 5407654 "BET FN Logistic Correction Ln"
         DimMgt_LC.UpdateGlobalDimFromDimSetID("Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCosts(var LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln")
     var
         ItemJnlLine: Record "Item Journal Line";

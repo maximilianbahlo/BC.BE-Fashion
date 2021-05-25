@@ -1226,7 +1226,6 @@ table 5138649 "BET FN Planning View"
     var
         CalcPlanValues_GC: Codeunit "BET FN Calculate Planning Vals";
 
-    [Scope('OnPrem')]
     procedure CalcInventoryFollowingMonths(PlanView_PT: Record "BET FN Planning View")
     var
         PlanView_LT: Record "BET FN Planning View";

@@ -106,7 +106,6 @@ table 5407676 "BET FN Multipicking Colour"
     var
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
 
-    [Scope('OnPrem')]
     procedure ValidateColour(Color_P: Integer)
     var
         OutStream_L: OutStream;

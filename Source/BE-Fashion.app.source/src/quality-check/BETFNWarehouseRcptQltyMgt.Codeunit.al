@@ -11,7 +11,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQualityCheckDocumentFromPostedWhseReceipt(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
@@ -34,7 +33,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         until PostedWhseReceiptLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQualityCheckDocumentFromPostedWhseReceiptLine(var PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     var
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
@@ -124,7 +122,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         PostedWhseReceiptLine_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateManuallyQualityCheckDocument(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
@@ -155,7 +152,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         Message(QualityCheckWasCreatedMsg);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCheckLines(var QualityCheckLine_PT: Record "BET FN Quality Check Line"; What_P: Option InsertCriteria,DeleteCriteria)
     var
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
@@ -207,7 +203,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseQualityCheckDocument(var QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
@@ -237,7 +232,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FinishQualityCheckDocument(var QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     begin
         if not QualityCheckHeader_PT.Finished then begin
@@ -251,7 +245,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ResetQualityCheckDocument(var QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
@@ -301,7 +294,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
             Error(OpenChecksErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CallCreateTransferOrderFromQC(QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var
         Location_LT: Record Location;

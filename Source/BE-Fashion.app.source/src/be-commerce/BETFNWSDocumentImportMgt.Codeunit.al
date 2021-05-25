@@ -46,7 +46,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
     var
         TextTxt: Label '%1 %2', Comment = '%1 %2';
 
-    [Scope('OnPrem')]
     procedure ImportWebshopDocuments()
     var
         WebshopDocumentHeader_LT: Record "BET FN WS Document Header";
@@ -70,7 +69,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         until WebshopDocumentHeader_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ImportWebshopDocument(WebshopDocumentHeader_PT: Record "BET FN WS Document Header")
     var
         WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
@@ -97,7 +95,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopChangeMgt_LC.CreateQueue_UpdateWebDocProcessed(WebshopDocumentHeader_PT, WebshopDocumentHeader_PT.webshopChannel);
     end;
 
-    [Scope('OnPrem')]
     procedure ImportWebshopOrder(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         SalesHeader_LT: Record "Sales Header";
@@ -156,7 +153,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ImportWebshopReturn(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         SalesHeader_LT: Record "Sales Header";
@@ -192,7 +188,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ImportWebshopReservation(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         TransferHeader_LT: Record "Transfer Header";
@@ -240,7 +235,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure BatchImportWebshopDocument(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; AskConfirm_P: Boolean)
     var
         NoFilterValuesErr: Label 'Please enter filter values.';
@@ -261,7 +255,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         until WebshopDocumentHeader_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckOrderTypes(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     begin
         // Prüfung der definierten Order Typen!
@@ -290,7 +283,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWebshopOrder(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -765,7 +757,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWebshopOrderLines(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -1211,7 +1202,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWebshopOrderLinesSmall(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -1332,7 +1322,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWebshopReturn(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         Customer_LT: Record Customer;
@@ -1425,7 +1414,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWebshopReturnLines(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -1599,7 +1587,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWebshopReservation(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -1785,7 +1772,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWebshopReservationLines(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -1930,7 +1916,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckOrderNo(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         SalesHeaderArchive_LT: Record "Sales Header Archive";
@@ -2022,7 +2007,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCustomer(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header")
     var
         Customer_LT: Record Customer;
@@ -2202,7 +2186,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         CheckShippingAddress(WebshopDocumentHeader_PT, Customer_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckShippingAddress(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; Customer_PT: Record Customer)
     var
         ShiptoAddress_LT: Record "Ship-to Address";
@@ -2338,7 +2321,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopDocumentHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckOnlyRessourcesAccounts(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -2352,7 +2334,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure ChangedFieldsOnCustomer(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; Customer_PT: Record Customer): Boolean
     var
         WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
@@ -2405,7 +2386,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBilltoCustomer(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -2587,7 +2567,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ChangedFieldsOnBilltoCustomer(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; Customer_PT: Record Customer): Boolean
     var
         WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
@@ -2634,7 +2613,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAvailability(var WebshopDocumentLine_PT: Record "BET FN WS Document Line"; WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; WebshopChannel_PT: Record "BET FN WS Channel"): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -2673,7 +2651,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrderHeader(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; var SalesHeader_PT: Record "Sales Header")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -2759,7 +2736,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             CreateSalesComment(SalesHeader_PT, WebshopDocumentHeader_PT.customerComment);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrderLines(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; SalesHeader_PT: Record "Sales Header")
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -2950,7 +2926,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         CreatePaymentCostSlsOrd(WebshopDocumentHeader_PT, SalesHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateReturnHeader(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; var SalesHeader_PT: Record "Sales Header")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -2991,7 +2966,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             CreateSalesComment(SalesHeader_PT, WebshopDocumentHeader_PT.customerComment);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateReturnLines(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; SalesHeader_PT: Record "Sales Header")
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -3065,7 +3039,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         until WebshopDocumentLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateChargeFreightCostSlsOrd(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; SalesOrderHeader_PT: Record "Sales Header")
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -3102,7 +3075,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSingleChargeFreight(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; SalesOrderHeader_PT: Record "Sales Header"; TotalFreightCost_P: Decimal; LineNo_P: Integer; Quantity_P: Decimal)
     var
         SalesLine_LT: Record "Sales Line";
@@ -3141,7 +3113,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         SalesLine_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePaymentCostSlsOrd(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; SalesOrderHeader_PT: Record "Sales Header")
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -3177,7 +3148,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSinglePaymentCost(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; SalesOrderHeader_PT: Record "Sales Header"; TotalPaymentCost_P: Decimal; LineNo_P: Integer; Quantity_P: Decimal)
     var
         SalesLine_LT: Record "Sales Line";
@@ -3207,7 +3177,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         SalesLine_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesComment(SalesHeader_PT: Record "Sales Header"; Comment_P: Text[80])
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -3234,7 +3203,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         SalesCommentLine_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrFindReservationTransferHeader(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; WebshopDocumentLine_PT: Record "BET FN WS Document Line"; var TransferHeader_PT: Record "Transfer Header")
     var
         Location_LT: Record Location;
@@ -3268,7 +3236,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateReservationTransferLines(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header")
     var
         WebshopDocumentLine_LT: Record "BET FN WS Document Line";
@@ -3339,7 +3306,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         until WebshopDocumentLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure WriteError(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; ErrorText_P: Text[1024]; Warning_P: Boolean)
     begin
         // Fehler in Header übernehmen
@@ -3359,7 +3325,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopDocumentHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure WriteErrorLine(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; ErrorText_P: Text[1024]; var WebshopDocumentLine_PT: Record "BET FN WS Document Line"; Warning_P: Boolean)
     begin
         // Fehler in Zeile und Header übernehmen
@@ -3381,7 +3346,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopDocumentLine_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure EvaluateValue(var Value_P: Decimal; Text_P: Text[30]; CurrencyCode_P: Code[10]): Boolean
     var
         IntegerValue_L: Integer;
@@ -3397,7 +3361,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure EvaluateDateTime(var Date_P: Date; var Time_P: Time; Text_P: Text[30]): Boolean
     var
         pos_L: Integer;
@@ -3437,7 +3400,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure EvaluateInteger(var Int_P: Integer; Text_P: Text[30]): Boolean
     begin
         // Behandlung von Integerfeldern (leer ist 0)
@@ -3452,7 +3414,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure EvaluateCurrency(Currency_P: Text[30]; var CurrencyCode_P: Code[10]): Boolean
     var
         Currency_LT: Record Currency;
@@ -3474,7 +3435,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure EvaluateCountry(var Country_P: Code[10]; Text_P: Text[30]; CheckBlocked_P: Boolean): Boolean
     var
         CountryRegion_LT: Record "Country/Region";
@@ -3498,7 +3458,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure FindCustomerFromContact(Contact_PT: Record Contact; var Customer_PT: Record Customer): Boolean
     var
         ContactBusinessRelation_LT: Record "Contact Business Relation";
@@ -3516,7 +3475,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure IsShippingAddressDiff(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     begin
         // Prüfen auf abweichende Lieferadresse (case-insensitive)
@@ -3537,7 +3495,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetNewShipToAddressCode(CustomerNo_P: Code[20]) ReturnCode_R: Code[10]
     var
         ShiptoAddress_LT: Record "Ship-to Address";
@@ -3556,7 +3513,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             ReturnCode_R := FormatTxt;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCurrencyPrecision(CurrencyCode_P: Code[10]) ReturnValue_R: Decimal
     var
         Currency_LT: Record Currency;
@@ -3571,7 +3527,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckTransactionId(PaymentMethodID_P: Code[10]; TransactionId_P: Text[30]): Boolean
     var
         PaymentMethod_LT: Record "Payment Method";
@@ -3596,7 +3551,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ArchiveWebshopDocument(WebshopDocumentHeader_PT: Record "BET FN WS Document Header")
     var
         WebshopDocumentLine_PT: Record "BET FN WS Document Line";
@@ -3623,7 +3577,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopDocumentHeader_PT.Delete(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetOpenReturnQty(CustomerNo_P: Code[20]; OrderNo_P: Code[20]; OrderLineNo_P: Integer; ItemNo_P: Code[20]; ItemVariant_P: Code[10]): Decimal
     var
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
@@ -3639,7 +3592,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(OpenReturnQty_L);
     end;
 
-    [Scope('OnPrem')]
     procedure FilterSalesInvoiceLine(CustomerNo_P: Code[20]; OrderNo_P: Code[20]; OrderLineNo_P: Integer; ItemNo_P: Code[20]; ItemVariant_P: Code[10]; var SalesInvoiceLine_PT: Record "Sales Invoice Line")
     begin
         SalesInvoiceLine_PT.Reset();
@@ -3657,7 +3609,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcOpenReturnQty(SalesInvoiceLine_PT: Record "Sales Invoice Line"): Decimal
     var
         SalesLine_LT: Record "Sales Line";
@@ -3689,7 +3640,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         exit(ShippedQtyNotReturned_L - SalesLine_LT."Outstanding Quantity");
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFromSalesInvLine(var SalesInvoiceLine_PT: Record "Sales Invoice Line"; SalesHeader_PT: Record "Sales Header")
     var
         CopyDocumentMgt_LC: Codeunit "Copy Document Mgt.";
@@ -3703,7 +3653,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
           SalesHeader_PT, SalesInvoiceLine_PT, LinesNotCopied_L, MissingExCostRevLink_L);
     end;
 
-    [Scope('OnPrem')]
     procedure ExtendedWebshopOrderCheck(SalesHeader_PT: Record "Sales Header")
     var
         WebshopSetup_LT: Record "BET FN WS Setup";
@@ -3764,7 +3713,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ManuallyArchiveWebshopDocument(WebshopDocumentHeader_LT: Record "BET FN WS Document Header")
     var
         ArchiveWebshopDocumentWithoutProcessQst: Label 'Do you want to Archive this Webshop Document without Process.\Continue?';
@@ -3782,7 +3730,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         Message(OrderWasArchivedMsg);
     end;
 
-    [Scope('OnPrem')]
     procedure UndoArchive(WebshopDocumentHeaderArch_PT: Record "BET FN WS Document Header Arch")
     var
         WebshopDocumentLineArch_LT: Record "BET FN WS Document Line Arch";
@@ -3821,7 +3768,6 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         Message(TransferOrderBackToSourceContainerMsg);
     end;
 
-    [Scope('OnPrem')]
     procedure ChangedFieldsOnShipTo(var WebshopDocumentHeader_PT: Record "BET FN WS Document Header"): Boolean
     var
         WebshopChannel_LT: Record "BET FN WS Channel";

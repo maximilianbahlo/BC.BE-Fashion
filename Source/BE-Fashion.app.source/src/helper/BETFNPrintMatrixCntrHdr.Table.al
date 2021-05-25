@@ -470,7 +470,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     {
     }
 
-    [Scope('OnPrem')]
     procedure InitiatePrintMatrixContainer(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; var PrintMatrixContainer_COPY_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; DocumentType_P: Integer; DocumentNo_P: Code[20])
     begin
         PrintMatrixContainer_PTT.Reset();
@@ -483,7 +482,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT."Document No." := DocumentNo_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetDocumentInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; CurrencyText_P: Text[10]; PaymentTermsCaption_P: Text[50]; PaymentTermsDescription_P: Text[50]; ShipmentMethodCaption_P: Text[50]; ShipmentMethodDescription_P: Text[50]; PageCaption_P: Text[20]; DocumentCaption_P: Text[50]; DocumentNoCaption_P: Text[50])
     begin
         PrintMatrixContainer_PTT.DocInfoCurrency := CurrencyText_P;
@@ -496,7 +494,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.DocInfoNo_Caption := DocumentNoCaption_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetBuyFromSellToAdr(var AdrArray_P: array[8] of Text; var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary)
     begin
         PrintMatrixContainer_PTT.BuyFromSellToAdr_1 := AdrArray_P[1];
@@ -509,7 +506,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.BuyFromSellToAdr_8 := AdrArray_P[8];
     end;
 
-    [Scope('OnPrem')]
     procedure SetPayToBillToAdr(var AdrArray_P: array[8] of Text; var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary)
     begin
         PrintMatrixContainer_PTT.PayToBillToAdr_1 := AdrArray_P[1];
@@ -522,7 +518,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.PayToBillToAdr_8 := AdrArray_P[8];
     end;
 
-    [Scope('OnPrem')]
     procedure SetShipToAdr(var AdrArray_P: array[8] of Text; var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary)
     begin
         PrintMatrixContainer_PTT.ShipToAdr_1 := AdrArray_P[1];
@@ -535,7 +530,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.ShipToAdr_8 := AdrArray_P[8];
     end;
 
-    [Scope('OnPrem')]
     procedure SetCompanyInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary)
     var
         CompanyInformation_LT: Record "Company Information";
@@ -582,7 +576,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.CompanyPicture := CompanyInformation_LT.Picture;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyPrintMatrixContainer(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; var PrintMatrixContainer_COPY_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary)
     begin
         PrintMatrixContainer_COPY_PTT.Reset();
@@ -591,7 +584,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_COPY_PTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure ClearPrintMatrixContainer(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; var PrintMatrixContainer_COPY_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary)
     begin
         PrintMatrixContainer_PTT.Reset();
@@ -610,14 +602,12 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure ClearCompanyPicture(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; var PrintMatrixContainer_COPY_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary)
     begin
         Clear(PrintMatrixContainer_PTT.CompanyPicture);
         Clear(PrintMatrixContainer_COPY_PTT.CompanyPicture);
     end;
 
-    [Scope('OnPrem')]
     procedure PageLoopPrintMatrixContainer(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; var PrintMatrixContainer_COPY_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary)
     begin
         PrintMatrixContainer_PTT.Reset();
@@ -630,7 +620,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure SetAdditionalPurchaseInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; PurchaseHeader_PT: Record "Purchase Header")
     var
         ShippingAgent_LT: Record "Shipping Agent";
@@ -651,7 +640,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.DocInfoShipAgentName := ShippingAgent_LT.Name;
     end;
 
-    [Scope('OnPrem')]
     procedure SetAdditionalPurchaseInvoiceInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; PurchInvHeader_PT: Record "Purch. Inv. Header")
     var
         VatNoTxt: Label 'VAT No.';
@@ -667,7 +655,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.DocInfoVAT := PurchInvHeader_PT."VAT Registration No.";
     end;
 
-    [Scope('OnPrem')]
     procedure SetAdditionalPurchaseCrMemoInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr.")
     var
         VATNoTxt: Label 'VAT No.';
@@ -683,7 +670,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.DocInfoVAT := PurchCrMemoHdr_PT."VAT Registration No.";
     end;
 
-    [Scope('OnPrem')]
     procedure SetAdditionalSalesInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; SalesHeader_PT: Record "Sales Header")
     var
         ShippingAgent_LT: Record "Shipping Agent";
@@ -722,7 +708,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetAdditionalSalesInvoiceInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; SalesInvoiceHeader_PT: Record "Sales Invoice Header")
     var
         ShippingAgent_LT: Record "Shipping Agent";
@@ -761,7 +746,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetAdditionalSalesCrMemoInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
     var
         Agent_LT: Record "BET FN Agent";
@@ -795,7 +779,6 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetAdditionalSalesShipmentInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; SalesShipmentHeader_PT: Record "Sales Shipment Header")
     var
         ShippingAgent_LT: Record "Shipping Agent";

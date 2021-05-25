@@ -74,7 +74,6 @@ codeunit 5407683 "BET FN Test Functions"
         // ...BEDAV FL 18.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure Post_Random_WithRequestPage(AskQuestion_P: Boolean)
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -143,7 +142,6 @@ codeunit 5407683 "BET FN Test Functions"
         Post_Random(ItemJournalLine_LT."Entry Type", Item_LT, Location_LT.Code, MaxNoOfItemVariants_LT.Number, MaxNoOfPostingEntriesPerItemVariant_LT.Number, MaxQtyPerPosting_LT.Number, true);
     end;
 
-    [Scope('OnPrem')]
     procedure Post_Random(EntryType_P: Enum "Item Ledger Entry Type"; var Item_PT: Record Item; LocationCode_P: Code[10]; MaxNoOfItemVariants_P: Integer; MaxNoOfPostsPerItemVariant_P: Integer; MaxInventorQuantityPerPosting_P: Integer; ShowDialog_P: Boolean)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -214,7 +212,6 @@ codeunit 5407683 "BET FN Test Functions"
             Message(ProcessFinishedMsg);
     end;
 
-    [Scope('OnPrem')]
     procedure PurchOrder_Random(Versuch_P: Text; NoOfDocuments_P: Integer; NoOfLines_P: Integer; MaxRandomQtyPerLine_P: Decimal; LocationCode_P: Code[10]; OrderTypeVariable_P: Code[10]; ItemNo_P: Code[20]; PostPurch_P: Boolean)
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -325,7 +322,6 @@ codeunit 5407683 "BET FN Test Functions"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure SalesOrder_Random(Versuch_P: Text; NoOfDocuments_P: Integer; NoOfLines_P: Integer; MaxRandomQtyPerLine_P: Decimal; CustomerNo_P: Code[20]; LocationCode_P: Code[10]; OrderTypeVariable_P: Code[10]; ItemNo_P: Code[20]; CreateWhseShpt_P: Boolean; PostSale_P: Boolean)
     var
         SalesHeader_LT: Record "Sales Header";
@@ -463,7 +459,6 @@ codeunit 5407683 "BET FN Test Functions"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure PostedSales_Random(ItemNo_P: Code[20])
     var
         ItemVariant_LT: Record "Item Variant";

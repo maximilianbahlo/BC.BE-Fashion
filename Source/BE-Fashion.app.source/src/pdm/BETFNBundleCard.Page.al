@@ -1593,7 +1593,6 @@ page 5079217 "BET FN Bundle Card"
         ExtendedPriceEnabled: Boolean;
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
-    [Scope('OnPrem')]
     procedure EnablePlanningControls()
     var
         PlanningGetParam_LC: Codeunit "Planning-Get Parameters";
@@ -1637,7 +1636,6 @@ page 5079217 "BET FN Bundle Card"
         OverflowLevelEnable_G := OverflowLevelEnabled_L;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDim()
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -1760,7 +1758,6 @@ page 5079217 "BET FN Bundle Card"
         // ...Dim Werte holen
     end;
 
-    [Scope('OnPrem')]
     procedure FashionFindPlan(ItemNo: Code[20]; ColourCodeText: Text[250]; VendorNo: Code[20]; ProdGroupCode: Code[10]; DivisCode: Code[10]; ItemCatCode: Code[10]; SaisCode: Code[10]) Found: Boolean
     var
         ItemTab: Record Item;
@@ -1874,7 +1871,6 @@ page 5079217 "BET FN Bundle Card"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetTextValues()
     var
         ItemCat_LT: Record "Item Category";
@@ -1884,7 +1880,6 @@ page 5079217 "BET FN Bundle Card"
             ItemCatDescription_G := ItemCat_LT.Description;
     end;
 
-    [Scope('OnPrem')]
     procedure BundleAssistEdit(): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

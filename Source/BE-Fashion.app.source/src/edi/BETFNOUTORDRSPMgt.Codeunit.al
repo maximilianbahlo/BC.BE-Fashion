@@ -25,7 +25,6 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         TempOUTORDRSPHeader_GTT: Record "BET FN OUT ORDRSP Header" temporary;
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
         TempGLN_LTT: Record "BET FN GLN" temporary;
@@ -122,7 +121,6 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDRSP", FileCreated_L);
     end;
 
-    [Scope('OnPrem')]
     procedure AddORDRSPToGlobalTempRec(OUTORDRSPHeader_PT: Record "BET FN OUT ORDRSP Header")
     var
         OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
@@ -141,7 +139,6 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         TempOUTORDRSPHeader_GTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEDIInfoInSalesOrder(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"): Boolean
     var
         SalesLine_LT: Record "Sales Line";
@@ -278,7 +275,6 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateORDRSPFromSalesOrder(var SalesHeader_PT: Record "Sales Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         SalesLine_LT: Record "Sales Line";
@@ -423,7 +419,6 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;

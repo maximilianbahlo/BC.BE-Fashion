@@ -113,7 +113,6 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         }
     }
 
-    [Scope('OnPrem')]
     procedure GetItem(var Item_PT: Record Item; ItemNo_P: Code[20])
     begin
         if ItemNo_P <> '' then

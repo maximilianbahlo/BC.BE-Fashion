@@ -148,7 +148,6 @@ table 5079215 "BET FN Colour"
     var
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
 
-    [Scope('OnPrem')]
     procedure ValidateColour(Color_P: Integer)
     var
         OutStream_L: OutStream;

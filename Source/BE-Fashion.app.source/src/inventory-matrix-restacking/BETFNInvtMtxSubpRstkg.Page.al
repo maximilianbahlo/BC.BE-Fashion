@@ -1452,7 +1452,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Cancel_G: Boolean;
         SplitReceive_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure CallInventoryMatrixCreation(var Item_PT: Record Item; CalcSales_P: Boolean; CalcPurch_P: Boolean)
     var
         InventoryMatrixFilter_LT: Record "BET FN Inventory Matrix";
@@ -1465,7 +1464,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         DisplaySizes();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSize(InvMatrix: Record "BET FN Inventory Matrix Rstkg")
     var
         i_L: Integer;
@@ -1526,7 +1524,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DisplaySizes()
     var
         IntegerBuffer_L: Integer;
@@ -1783,7 +1780,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         RestackWholeLine_G := false;
     end;
 
-    [Scope('OnPrem')]
     procedure Restacking(MatrixLine_PT: Record "BET FN Inventory Matrix Rstkg"; Variant_P: Code[10]; QuantityField_P: Code[10]; RestackTheLineReady: Boolean) ErrorText: Text[100]
     var
         InventoryRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
@@ -2014,7 +2010,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CancelRestacking(InvMatrixRestacking_PT: Record "BET FN Inventory Matrix Rstkg"; Variant_P: Code[10])
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
@@ -2034,7 +2029,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         InvRestackingLines_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure SetRestacking(RestackingType_P: Option; RestackingQuantity_P: Decimal)
     begin
         RestackingType_G := RestackingType_P;
@@ -2043,7 +2037,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetCollectDelivery()
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
@@ -2069,14 +2062,12 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetCancel()
     begin
         Cancel_G := not Cancel_G;
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetSplitReceive()
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
@@ -2100,13 +2091,11 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetRestackingType(): Integer
     begin
         exit(RestackingType_G);
     end;
 
-    [Scope('OnPrem')]
     procedure GetRestackingTextStyle(Variant_P: Code[10]): Text
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
@@ -2161,7 +2150,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateStatusText()
     var
         CollectLeviesTxt: Label 'Collect levies';
@@ -2198,7 +2186,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure LookupRestackingLines(Variant_P: Code[10])
     var
         InventoryRestacking_LT: Record "BET FN Inventory Rstkg Lns";
@@ -2329,7 +2316,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             until InvRestackingLines_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure RegRestacking(ItemNo_P: Code[20]; var RegistrationNo_P: Code[20]) Result: Boolean
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
@@ -2436,13 +2422,11 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     end;
 
-    [Scope('OnPrem')]
     procedure PrintRegInventoryMatrix(PrintAsMail: Boolean; RegistrationNo_P: Code[20])
     begin
         Rec.PrintRegInventoryMatrix(PrintAsMail, RegistrationNo_P, '');
     end;
 
-    [Scope('OnPrem')]
     procedure SetKeepInStockQuantities(ItemNo_P: Code[20]; ItemVariant_P: Code[10]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]; RedistributedQty_P: Decimal; RegistrationNo_P: Code[20])
     var
         KeepInStockQuantities_LT: Record "BET FN Keep In Stock Qties";

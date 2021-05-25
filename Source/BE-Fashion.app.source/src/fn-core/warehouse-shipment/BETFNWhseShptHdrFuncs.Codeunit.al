@@ -28,7 +28,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FindAndSetWhsShipFromCustLedgerEntry(var DtldCustLedgEntry_PT: Record "Detailed Cust. Ledg. Entry")
     var
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
@@ -37,7 +36,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         PrepaymentFNMgt_LC.FindAndSetWhsShipFromCustLedgerEntry(DtldCustLedgEntry_PT."Cust. Ledger Entry No.");  // Fashion BEDAV SF 16.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure FillWhseShpmtHeaderFields_FN(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; SalesLine_PT: Record "Sales Line")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -85,7 +83,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         // ...BEDAV FL 24.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure DeletePackages_FN(WhseShpmtHeader_PT: Record "Warehouse Shipment Header")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -98,7 +95,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
             PackageHeader_LT.DeleteAll(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDeliveryStatus_FN(WhseShipmentHeader_PT: Record "Warehouse Shipment Header"; var TotalOrderAmtLCY_P: Decimal; var TotalOrderAmtWorkdateLCY_P: Decimal; var OtherAllocatedAmtLCY_P: Decimal; var NotAllocOrdersDueLCY_P: Decimal) DeliveryStatus_R: Decimal
     var
         SalesLine_LT: Record "Sales Line";
@@ -155,7 +151,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
                 DeliveryStatus_R := 1;
     end;
 
-    [Scope('OnPrem')]
     procedure FillWhseShpmtHeaderFieldsTrans_FN(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; TransferLine_PT: Record "Transfer Line")
     var
         TransferHeader_LT: Record "Transfer Header";
@@ -186,7 +181,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WhseShpmtHeader_PT."BET FN Ship To Cntry Rgn Code" := TransferHeader_LT."Trsf.-to Country/Region Code";
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateWhsShptLines_FN(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; FieldNo_P: Integer)
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -207,7 +201,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         // ...Fashion WHs
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteWhseShipFreightCost_FN(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WhseShipFreightCost_LT: Record "BET FN Warehouse Add Cst";
@@ -222,7 +215,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetPickingZone_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         Zone_LT: Record Zone;
@@ -239,7 +231,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         // ...Fashion WHS 14.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeValidateShippingAgentServiceCode_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var xWarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; CurrFieldNo_P: Integer)
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -251,7 +242,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         // ... FASHION BEDAV FL 26.04.16
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInWhseShptHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseRequest: Record "Warehouse Request"; SalesLine: Record "Sales Line"; TransferLine: Record "Transfer Line")
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";

@@ -208,7 +208,6 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SendOrderPerMail(recPar: Record Location)
     // var
     //     MailCULoc: Codeunit Mail;

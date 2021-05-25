@@ -18,7 +18,6 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
     var
         IsEmptyBLOBText_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure EditBLOB(var BLOBTable_P: RecordRef; EditBLOBFieldNo_P: Integer; RunTrigger_P: Boolean; DontModify_P: Boolean; UseInternalEditor_P: Boolean; Caption_P: Text; ConfirmTypeConversion_P: Boolean): Boolean
     var
         TempBLOB_LC: Codeunit "Temp Blob";
@@ -58,7 +57,6 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure BLOBtoText(var BLOBText_P: BigText; BLOBTable_P: RecordRef; BLOBFieldNo_P: Integer; DontModify_P: Boolean)
     var
         TempBLOB_LC: Codeunit "Temp Blob";
@@ -81,14 +79,12 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure IsEmptyBLOBText(): Boolean
     begin
         // liefert zurück ob beim letzten Editiervorgang ein leerer Text erzeugt wurde
         exit(IsEmptyBLOBText_G);
     end;
 
-    [Scope('OnPrem')]
     procedure ReplaceNewLine(Text_P: Text[1024]): Text[1024]
     var
         BigText_L: BigText;
@@ -136,7 +132,6 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         exit(Text_P);
     end;
 
-    [Scope('OnPrem')]
     procedure ReplaceCharsInBigText(var BigText_P: BigText; CharsOld_P: Text[30]; CharsNew_P: Text[30])
     var
         OutBigText_L: BigText;
@@ -158,7 +153,6 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         BigText_P := OutBigText_L;
     end;
 
-    [Scope('OnPrem')]
     procedure ReplaceTextInBigText(var BigText_P: BigText; ReplaceFrom_P: Text[1024]; ReplaceTo_P: Text[1024])
     var
         OutText_L: BigText;
@@ -184,7 +178,6 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         until pos_L = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure TextToBlob(var RecordRef_PRR: RecordRef; BlobFieldNo_P: Integer; BigText_P: BigText; DontModify_P: Boolean; RunTrigger_P: Boolean)
     var
         FieldRefBlobField_LFR: FieldRef;
@@ -200,7 +193,6 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CompareBigText(Text_P: BigText; Text2_P: BigText): Boolean
     var
         Text_L: Text[1024];
@@ -222,7 +214,6 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure UppercaseBigText(var Text_P: BigText)
     var
         TempText_L: BigText;
@@ -242,7 +233,6 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         Text_P := TempText_L;
     end;
 
-    [Scope('OnPrem')]
     procedure FindLastOccurenceBigText(BigText_P: BigText; Text_P: Text) ReturnPos_R: Integer
     var
         pos_L: Integer;
@@ -268,7 +258,6 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         until pos_L = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowInternalEditor(Caption_P: Text; var TempBlob_PC: Codeunit "Temp Blob"): Boolean
     var
         BigtextDialog_LP: Page "BET FN BigText Dialog";

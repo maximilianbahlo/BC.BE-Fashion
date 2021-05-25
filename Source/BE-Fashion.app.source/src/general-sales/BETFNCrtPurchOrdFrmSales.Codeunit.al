@@ -13,7 +13,6 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
         InitProcessing(Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure InitProcessing(SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -69,7 +68,6 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure PurchHeaderExists(Item_PT: Record Item; var PurchHeader_PT: Record "Purchase Header"): Boolean
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -88,7 +86,6 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewPurchHeader(Item_PT: Record Item; var PurchHeader_PT: Record "Purchase Header"; SalesLine_PT: Record "Sales Line")
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -109,7 +106,6 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
         PurchHeader_PT := PurchHeader_LT;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewPurchLine(PurchHeader_PT: Record "Purchase Header"; var SalesLine_PT: Record "Sales Line")
     var
         PurchLine_LT: Record "Purchase Line";

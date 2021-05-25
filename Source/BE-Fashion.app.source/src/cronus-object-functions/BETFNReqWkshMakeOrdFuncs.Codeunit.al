@@ -11,7 +11,6 @@ codeunit 5138686 "BET FN Req Wksh Make Ord Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInitPurchOrderLine(var PurchOrderLine_PT: Record "Purchase Line"; RequisitionLine_PT: Record "Requisition Line")
     begin
         // beterna KWE 15.07.2019

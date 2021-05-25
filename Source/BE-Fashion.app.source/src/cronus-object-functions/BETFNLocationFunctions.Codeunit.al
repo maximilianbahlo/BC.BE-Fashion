@@ -13,7 +13,6 @@ codeunit 5138712 "BET FN Location Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateShortcutDimCode_FN(var Location_PT: Record Location; FieldNumber_P: Integer; var ShortcutDimCode_P: Code[20])
     var
         DimMgt_LC: Codeunit DimensionManagement;

@@ -29,7 +29,6 @@ codeunit 5079424 "BET FN Document Mailing Funcs"
         exit(ToAddress);
     end;
 
-    [Scope('OnPrem')]
     procedure SendAttachmentWithBodyWithExtendedText_FN(DocumentNo_P: Code[20]; SourceType: Integer; SourceSubtype: Integer; EmailDocType_P: Text[50]; SendTo_P: Text; SendToName_P: Text; ParmAttachmentFilePath: Text; var ExtendedTextLine_PT: Record "Extended Text Line")
     var
         TempEmailItem: Record "Email Item" temporary;

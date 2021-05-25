@@ -422,7 +422,6 @@ page 5079375 "BET FN NOS Proposal Subpage"
         [InDataSet]
         "Field 20Editable": Boolean;
 
-    [Scope('OnPrem')]
     procedure CheckVariantExists(LotLine_PT: Record "BET FN NOS Proposal Line"; FieldNo_P: Integer) ItemVarFound: Boolean
     var
         ItemVar_LT: Record "Item Variant";

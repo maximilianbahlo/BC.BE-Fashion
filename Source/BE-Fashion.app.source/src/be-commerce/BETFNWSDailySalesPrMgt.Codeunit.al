@@ -13,7 +13,6 @@ codeunit 5407548 "BET FN WS Daily Sales Pr Mgt"
         CalculateBatch();
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateBatch()
     var
         Item_LT: Record Item;
@@ -33,7 +32,6 @@ codeunit 5407548 "BET FN WS Daily Sales Pr Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateSingleItem(Item_PT: Record Item)
     var
         TempWebshopDailySalesPrice_LTT: Record "BET FN WS Daily Sales Price" temporary;
@@ -77,7 +75,6 @@ codeunit 5407548 "BET FN WS Daily Sales Pr Mgt"
             until TempWebshopChannel_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcItemVariantSelection(WebshopItemSelection_PT: Record "BET FN WS Item Selection"): Boolean
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";

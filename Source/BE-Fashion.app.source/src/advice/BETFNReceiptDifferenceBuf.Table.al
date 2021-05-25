@@ -254,7 +254,6 @@ table 5407691 "BET FN Receipt Difference Buf"
     var
         ShowFinished_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure FillTempTable(var RcptDiffBuffer_PT: Record "BET FN Receipt Difference Buf")
     var
         RcptDifferences_LT: Record "BET FN Receipt Difference";
@@ -489,13 +488,11 @@ table 5407691 "BET FN Receipt Difference Buf"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetShowFinished(Set_P: Boolean)
     begin
         ShowFinished_G := Set_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCreditMemoFromRcptDiff(var RcptDiffBuffer_PT: Record "BET FN Receipt Difference Buf")
     var
         Vendor_LT: Record Vendor;

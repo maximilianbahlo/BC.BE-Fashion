@@ -117,7 +117,6 @@ table 5079219 "BET FN Event Subscription Buf"
     {
     }
 
-    [Scope('OnPrem')]
     procedure Create(var EventSubscriptionBuffer_PTT: Record "BET FN Event Subscription Buf" temporary)
     var
         EventSubscription_LT: Record "Event Subscription";

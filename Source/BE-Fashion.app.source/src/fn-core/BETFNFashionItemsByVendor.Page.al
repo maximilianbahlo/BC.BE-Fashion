@@ -145,7 +145,6 @@ page 5079420 "BET FN Fashion Items By Vendor"
     var
         DimCaption_G: array[10] of Text[30];
 
-    [Scope('OnPrem')]
     procedure FashionShowDim()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

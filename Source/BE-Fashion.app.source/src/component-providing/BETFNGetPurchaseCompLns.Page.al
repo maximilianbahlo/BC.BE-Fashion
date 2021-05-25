@@ -253,7 +253,6 @@ page 5407832 "BET FN Get Purchase Comp Lns"
             DocumentNoHideValue_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure GetTemporayTable(var TEMPPurchaseCompLine_PTT: Record "BET FN Purchase Component Line" temporary)
     begin
 

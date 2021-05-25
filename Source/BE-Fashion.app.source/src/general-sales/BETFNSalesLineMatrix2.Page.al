@@ -1315,7 +1315,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         "DisbandMatrixFromActionMenü_G": Boolean;
         MaxSizes_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetupMatrixForm()
     begin
         Rec.FilterGroup(2);
@@ -1334,19 +1333,16 @@ page 5079313 "BET FN Sales Line Matrix 2"
         SubFormVisible := not IsWithoutAvailability();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfLineTypeEditable(MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Boolean
     begin
         exit(MatrixBuffer_PT."Line Type" = MatrixBuffer_PT."Line Type"::Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfLineTypeBold(MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Boolean
     begin
         exit(MatrixBuffer_PT."Line Type" in [MatrixBuffer_PT."Line Type"::Size, MatrixBuffer_PT."Line Type"::Total]);
     end;
 
-    [Scope('OnPrem')]
     procedure SetSalesLine(SalesLine_PT: Record "Sales Line"; IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean): Boolean
     begin
         SalesLine_GT := SalesLine_PT;
@@ -1355,7 +1351,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateTotals(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; EntryNoSize_P: Integer)
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
@@ -1368,7 +1363,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         // ..beterna DAN 05.05.17
     end;
 
-    [Scope('OnPrem')]
     procedure DisplaySizes()
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
@@ -1424,7 +1418,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         MaxSizes_G := IntegerBuffer_L; // beterna DAN 05.05.17 zur optimierten Verwendung an anderer Stelle
     end;
 
-    [Scope('OnPrem')]
     procedure CallDeleteQuantitiesForDate()
     var
         TempInteger_LTT: Record "Integer" temporary;
@@ -1438,7 +1431,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
             until TempInteger_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure IsWithoutAvailability(): Boolean
     var
         OrderType_LT: Record "BET FN Order Type";
@@ -1447,7 +1439,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
           OrderType_LT."Check Availability"));
     end;
 
-    [Scope('OnPrem')]
     procedure CallAvailabilityInfo(SizeCode_P: Code[10]; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var SalesLine_PT: Record "Sales Line"; CalledFromSalesLine_P: Boolean)
     var
         Item_LT: Record Item;
@@ -1481,7 +1472,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAvailability(FieldNo_P: Integer; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; SalesLine_PT: Record "Sales Line"; CalledFromSalesLine_P: Boolean; CurrentMatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
         TempAvailMatrixLineCheck_LTT: Record "BET FN Availability Matrix Ln" temporary;
@@ -1747,7 +1737,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         IsAvailCheck_G := false;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSizeFromFieldNo(FieldNo_P: Integer; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Code[10]
     var
         RecRef_LTR: RecordRef;
@@ -1761,7 +1750,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         exit(Format(FieldRef_LFR.Value()));
     end;
 
-    [Scope('OnPrem')]
     procedure ShowAvailability(var SalesLine_PT: Record "Sales Line"; MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Boolean
     var
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
@@ -1793,7 +1781,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         exit(AvailabilityEditing_LP.GetHasChanged());
     end;
 
-    [Scope('OnPrem')]
     procedure FormatDecValue(DecimalValue_P: Integer): Code[10]
     begin
         if DecimalValue_P = 0 then
@@ -1802,7 +1789,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
             exit(Format(DecimalValue_P))
     end;
 
-    [Scope('OnPrem')]
     procedure SetMatrixBuffer(var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     begin
         Rec.Copy(MatrixBuffer_PT, true);
@@ -1982,7 +1968,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
             exit(SizeCaptions_G[FieldNo_P]);
     end;
 
-    [Scope('OnPrem')]
     procedure AmountTotalOnFormat()
     begin
         AmountTotalEmphasize_G := CheckIfLineTypeBold(Rec);

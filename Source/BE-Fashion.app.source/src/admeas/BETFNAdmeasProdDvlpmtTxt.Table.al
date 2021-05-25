@@ -68,7 +68,6 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
     var
         Item_GT: Record Item;
 
-    [Scope('OnPrem')]
     procedure EditTextLines()
     var
         TempCommentLine_LTT: Record "Comment Line" temporary;

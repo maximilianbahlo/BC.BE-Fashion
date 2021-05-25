@@ -155,7 +155,6 @@ table 5407732 "BET FN Campaign Location Sched"
     var
         YouHaveEnteredMsg: Label 'You enter %1 .', Comment = '%1';
 
-    [Scope('OnPrem')]
     procedure TestStatusOpen()
     var
         StatusMustBeOpenErr: Label 'Status must be Open.';

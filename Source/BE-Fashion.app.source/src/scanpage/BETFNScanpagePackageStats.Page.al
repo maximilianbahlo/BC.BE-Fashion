@@ -150,13 +150,11 @@ page 5407514 "BET FN Scanpage Package Stats"
         [InDataSet]
         ActionEnabled_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetPackage(PackageNo_P: Code[20])
     begin
         PackageHeader_GT.Get(PackageNo_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateValues()
     begin
         PackageLine_GT.Reset();

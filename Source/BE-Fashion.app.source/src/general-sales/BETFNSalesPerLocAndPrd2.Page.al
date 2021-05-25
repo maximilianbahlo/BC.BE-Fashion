@@ -597,7 +597,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         Type_G: Option "0","1","2","3","4","5","6","7","8","9","10";
         StartCalculation_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure StartCalculation()
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -618,7 +617,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         if Rec.FindFirst() then;
     end;
 
-    [Scope('OnPrem')]
     procedure SetColumns(SetWanted_P: Option Initial,Previous,Same,Next,PreviousSet,NextSet)
     var
         MatrixMgt_LC: Codeunit "Matrix Management";
@@ -628,7 +626,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         SetMatrix();
     end;
 
-    [Scope('OnPrem')]
     procedure SetMatrix()
     var
         Index_L: Integer;
@@ -817,7 +814,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetVisible()
     begin
         Field1Visible_G := MatrixColumnCaptions_G[1] <> '';
@@ -861,7 +857,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
             ValueEntry_PT.SetRange("Posting Date", 0D, MatrixRecords_GT[ColumnID_P]."Period End");
     end;
 
-    [Scope('OnPrem')]
     procedure SetBranchFilter()
     begin
         Rec.SetFilter(Code, BranchFilter_G);

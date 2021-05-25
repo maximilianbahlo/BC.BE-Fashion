@@ -774,7 +774,6 @@ page 5079311 "BET FN Item Distribution Lines"
         [InDataSet]
         Field30Visible_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetColumnVisible(TypeOfDistribution_P: Option Proposal,"Packing Unit",Ranking,"Shop Class")
     begin
         case TypeOfDistribution_P of
@@ -817,7 +816,6 @@ page 5079311 "BET FN Item Distribution Lines"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Distribution Line Purch")
     begin
         Clear(SizeCaption_G);
@@ -927,13 +925,11 @@ page 5079311 "BET FN Item Distribution Lines"
             FieldEmphasize_G := false;
     end;
 
-    [Scope('OnPrem')]
     procedure FieldsOnAfterValidate()
     begin
         CurrPage.Update(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         if SizeCaption_G[FieldNo_P] = '' then
@@ -974,7 +970,6 @@ page 5079311 "BET FN Item Distribution Lines"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DisplaySizes()
     var
         IntegerBuffer_L: Integer;

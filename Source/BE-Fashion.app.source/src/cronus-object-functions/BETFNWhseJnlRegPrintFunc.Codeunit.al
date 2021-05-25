@@ -11,7 +11,6 @@ codeunit 5138692 "BET FN Whse Jnl Reg Print Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetCommit()
     begin
         // beterna KWE 22.07.2019

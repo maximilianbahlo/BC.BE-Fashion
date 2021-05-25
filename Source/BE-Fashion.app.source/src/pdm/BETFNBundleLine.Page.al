@@ -508,7 +508,6 @@ page 5079218 "BET FN Bundle Line"
         [InDataSet]
         "Field 10Editable": Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowSize(SizeRunLineLoc: Record "BET FN Bundle Line")
     begin
         Clear(SizeCaption);
@@ -534,7 +533,6 @@ page 5079218 "BET FN Bundle Line"
         SizeCaption[20] := '11,' + SizeRunLineLoc."Size Run" + ',' + '20' + ',' + SizeRunLineLoc."Field 20";
     end;
 
-    [Scope('OnPrem')]
     procedure CheckVariantExists(LotLineLoc: Record "BET FN Bundle Line"; FieldNoLoc: Integer) ItemVarFound: Boolean
     var
         ItemVar: Record "Item Variant";

@@ -96,7 +96,6 @@ table 5079265 "BET FN Opening Times"
     end;
 
 
-    [Scope('OnPrem')]
     procedure CalculateHours()
     begin
         Hours := 0;

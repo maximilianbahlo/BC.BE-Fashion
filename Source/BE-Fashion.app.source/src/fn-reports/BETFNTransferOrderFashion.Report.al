@@ -979,7 +979,6 @@ report 5079397 "BET FN Transfer Order Fashion"
         CommentLbl: Label 'Comment';
         TotalLbl: Label 'Total';
 
-    [Scope('OnPrem')]
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

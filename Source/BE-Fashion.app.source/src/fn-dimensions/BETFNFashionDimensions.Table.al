@@ -103,7 +103,6 @@ table 5079367 "BET FN Fashion Dimensions"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
 
-    [Scope('OnPrem')]
     procedure UpdateText(Code_P: Code[20]; AddText_P: Text[30]; var Text_P: Text[30])
     begin
         if Text_P = '' then begin
@@ -114,7 +113,6 @@ table 5079367 "BET FN Fashion Dimensions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetFashDimCaption(DimNo_P: Integer): Text
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

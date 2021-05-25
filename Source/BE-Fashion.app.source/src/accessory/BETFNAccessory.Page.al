@@ -85,7 +85,6 @@ page 5138719 "BET FN Accessory"
     {
     }
 
-    [Scope('OnPrem')]
     procedure PushFilter(var Accessoir_LT: Record "BET FN Accessory")
     begin
         Accessoir_LT.CopyFilters(Rec);

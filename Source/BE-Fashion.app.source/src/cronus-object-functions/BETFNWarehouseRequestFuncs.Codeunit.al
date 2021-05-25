@@ -11,7 +11,6 @@ codeunit 5079414 "BET FN Warehouse Request Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure InsertCurrencyCodeFromPurchHeader(var WhseRqst_PT: Record "Warehouse Request"; PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna CLI 25.02.19

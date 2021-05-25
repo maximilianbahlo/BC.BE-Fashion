@@ -11,7 +11,6 @@ codeunit 5138684 "BET FN Purch Get Ret Shpt Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetFNFilters(var ReturnShptLine_PT: Record "Return Shipment Line"; PurchaseHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 18.07.2019

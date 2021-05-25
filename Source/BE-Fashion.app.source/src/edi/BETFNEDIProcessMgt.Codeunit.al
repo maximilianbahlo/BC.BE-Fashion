@@ -234,7 +234,6 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessImportMessageType(MessageType_P: Text[6]; FieldNo_P: Integer)
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -266,7 +265,6 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetParameter(SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineEntryNo_P: Integer; FromImport_P: Boolean; HideDialog_P: Boolean)
     begin
         SourceType_G := SourceType_P;

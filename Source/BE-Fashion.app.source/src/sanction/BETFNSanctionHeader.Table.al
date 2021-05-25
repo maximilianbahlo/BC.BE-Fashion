@@ -217,7 +217,6 @@ table 5407665 "BET FN Sanction Header"
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
         SanctionMgt_GC: Codeunit "BET FN Sanction Mgt";
 
-    [Scope('OnPrem')]
     procedure AssistEdit(): Boolean
     begin
         FashionSetup_GT.Get();

@@ -678,7 +678,6 @@ page 5079439 "BET FN Employees To Do List"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetColumns(SetWanted_P: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn)
     var
         MatrixMgt_LC: Codeunit "Matrix Management";

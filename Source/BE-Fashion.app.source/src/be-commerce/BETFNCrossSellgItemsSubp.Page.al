@@ -181,7 +181,6 @@ page 5407571 "BET FN Cross Sellg Items Subp"
         SetEnableItemSize_G: Boolean;
         SetEnableItemVariant_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetEnableFields()
     begin
         case Rec.Type of

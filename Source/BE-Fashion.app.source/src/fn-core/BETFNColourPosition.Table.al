@@ -78,7 +78,6 @@ table 5138671 "BET FN Colour Position"
     var
         YouCanOnlyDeleteErr: Label 'You only can delete record and insert a new.';
 
-    [Scope('OnPrem')]
     procedure CopyPositionsFormItem(var ItemNo_P: Code[20])
     var
         Item_LT: Record Item;

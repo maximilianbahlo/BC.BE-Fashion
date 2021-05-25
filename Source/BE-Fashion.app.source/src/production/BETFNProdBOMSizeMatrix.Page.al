@@ -1368,7 +1368,6 @@ page 5079419 "BET FN Prod BOM Size Matrix"
         [InDataSet]
         Field40Editable_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetHeaderInfos(ProdBomNo_P: Code[20]; ModellNo_P: Code[20]; ModellColour_P: Code[35])
     begin
         // BEDAV USC 04.11.15 ModellColour_P Code10=>Code35
@@ -1436,7 +1435,6 @@ page 5079419 "BET FN Prod BOM Size Matrix"
         FieldsEmphasize_G := Rec."Line Type" = Rec."Line Type"::Size;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[40] of Code[30]; MatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf" temporary)
     var
         RecRef_L: RecordRef;

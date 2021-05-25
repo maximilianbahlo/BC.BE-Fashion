@@ -120,7 +120,6 @@ page 5407669 "BET FN Sanction Template Subp"
         [InDataSet]
         "Unit Price (LCY)HideValue": Boolean;
 
-    [Scope('OnPrem')]
     procedure UpdateIndentForForm(Direction_P: Option " ",Left,Right)
     begin
         Clear(SanctionMgt_GC);

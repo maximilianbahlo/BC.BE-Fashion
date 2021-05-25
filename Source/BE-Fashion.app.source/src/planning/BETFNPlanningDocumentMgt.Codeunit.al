@@ -23,7 +23,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateRefDateTab(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -72,7 +71,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateBuffer(PlanningDocumentNo_P: Code[20]; ShowDialog_P: Boolean)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -148,7 +146,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         Window_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure BufferElementIsValid(PlanDocLevel_PT: Record "BET FN Planning Document Level"; IndexCode_P: Code[20]): Boolean
     var
         PlanLevelCurrent_LT: Record "BET FN Planning Level";
@@ -233,7 +230,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure BufferIsValid(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; PlanView_PT: Record "BET FN Planning View"): Boolean
     var
         PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
@@ -342,7 +338,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure FoundRelatedUpperLevel(NewLevel_PT: Record "BET FN Planning Level"; ExistingLevel_PT: Record "BET FN Planning Level"; DocNo_P: Code[20]): Boolean
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -360,7 +355,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure LevelIsNotAllowed(NewLevel_PT: Record "BET FN Planning Level"; ExistingLevel_PT: Record "BET FN Planning Level"; DocNo_P: Code[20]): Boolean
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -382,7 +376,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewLevelLine(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -412,7 +405,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             Error(ChangingLevelsNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLevel(DateTime_P: DateTime; IndexCode_P: Code[10]; IndexTableNo_P: Integer; IndexDescription_P: Text[30]; DocNo_P: Code[20]; LevelVert_P: Integer)
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -513,7 +505,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocLevel_LT.UpdateNoOfRecords(PlanDocLevel_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteLevelLine(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -550,7 +541,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             Error(LevelChangeNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePlanningDocumentLevels(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -762,7 +752,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDoc_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteInvalidCombinations(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -891,7 +880,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         //### ...070814
     end;
 
-    [Scope('OnPrem')]
     procedure CountLinesPerLevel(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -921,7 +909,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CountBufferPerLevel(DocNo_P: Code[20])
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -941,7 +928,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertFirstView(PlanDocLevel_PT: Record "BET FN Planning Document Level"; DateVar_P: Date; firstmonth_P: Boolean; LastDatePlan_P: Date)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -979,7 +965,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertAdditionalView(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; LastDatePlan_P: Date)
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -1046,7 +1031,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertIntoPlanningValueCube(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; LastDatePlan_P: Date; var PlanCubeEntryNo_R: Integer)
     var
         PlanCube_LT: Record "BET FN Planning Value Cube";
@@ -1105,7 +1089,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertIntoReferenceValueCube(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; RowOther_P: Boolean; LastDateRef_P: Date; PlanCubeEntryNo_P: Integer)
     var
         RefCube_LT: Record "BET FN Reference Value Cube";
@@ -1163,7 +1146,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckViewDataValidity(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanCube_LT: Record "BET FN Planning Value Cube";
@@ -1302,7 +1284,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateViewData(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanView1_LT: Record "BET FN Planning View";
@@ -1473,7 +1454,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateViewDataControlDoc(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanView1_LT: Record "BET FN Planning View";
@@ -1696,7 +1676,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ExistUnsavedLines(DocNo_P: Code[20]): Boolean
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -1708,7 +1687,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         exit(not PlanView_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure ShowUnsavedLines(DocNo_P: Code[20])
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1776,7 +1754,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateAllOldLines(DocNo_P: Code[20])
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1800,7 +1777,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ViewIsPathEnd(PlanView_PT: Record "BET FN Planning View"): Boolean
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -1809,7 +1785,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         exit(PlanDocLevel_LT."Path End");
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDescriptions(DocNo_P: Code[20])
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -1894,7 +1869,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         //### ...BEDAV ASH 141104
     end;
 
-    [Scope('OnPrem')]
     procedure LevelsAreInHierarchy(CurrentLevel_PT: Record "BET FN Planning Document Level"; FoundLevel_PT: Record "BET FN Planning Document Level"): Boolean
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -1921,7 +1895,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ResetPlanningDocument(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -1972,7 +1945,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         Window_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CopyLevelsFromPlanningDocument(PlanDoc_PT: Record "BET FN Planning Document"; ShowConfirm_P: Boolean)
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -2062,7 +2034,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyPlanningDocument(PlanDocSrc_PT: Record "BET FN Planning Document"; UseConfirm_P: Boolean): Code[20]
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -2255,7 +2226,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         exit(PlanDocNoNew_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLevelExist(var PlanView_PT: Record "BET FN Planning View"; Direction_P: Integer): Boolean
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";

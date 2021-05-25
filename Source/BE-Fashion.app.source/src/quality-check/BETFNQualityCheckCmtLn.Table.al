@@ -66,7 +66,6 @@ table 5407598 "BET FN Quality Check Cmt Ln"
             "Item No." := QualityCheckHeader_LT."Item No.";
     end;
 
-    [Scope('OnPrem')]
     procedure SetUpNewLine()
     var
         SalesCommentLine: Record "Sales Comment Line";
@@ -78,7 +77,6 @@ table 5407598 "BET FN Quality Check Cmt Ln"
             Date := WorkDate();
     end;
 
-    [Scope('OnPrem')]
     procedure SalesCommentLineEditor(var QualityCheckCommentLine_PT: Record "BET FN Quality Check Cmt Ln")
     var
         TempCommentLine_LTT: Record "Comment Line" temporary;

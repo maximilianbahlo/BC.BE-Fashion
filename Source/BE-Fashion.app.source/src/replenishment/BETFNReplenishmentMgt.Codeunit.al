@@ -43,7 +43,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InitProcessing(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; AskConfirm_P: Boolean)
     var
         TempReplenishmentLineBuffer_LTT: Record "BET FN Replenishment Line" temporary;
@@ -237,7 +236,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcReplenishmentBuffer(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line"; var ColoursAssigned_PT: Record "BET FN Colours Assigned")
     var
         LocationGroup_LT: Record "BET FN Location Group";
@@ -344,7 +342,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateReplenishmentBufferLine(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; Qty_P: Decimal; ReplenishBy_P: Option " ",KeepInStockQty,Sales; var NextLineNo_P: Integer)
     var
         Location_LT: Record Location;
@@ -397,7 +394,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetInventoryQty(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text[30]): Decimal
     var
         ValueEntry_LT: Record "Value Entry";
@@ -412,7 +408,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         exit(ValueEntry_LT."Item Ledger Entry Quantity");
     end;
 
-    [Scope('OnPrem')]
     procedure GetQtyTransferOrder(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
         TransferLine_LT: Record "Transfer Line";
@@ -427,7 +422,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         exit(TransferLine_LT."Outstanding Quantity");
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchOrderQty(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
         PurchLine_LT: Record "Purchase Line";
@@ -447,7 +441,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         exit(PurchLine_LT."Outstanding Quantity");
     end;
 
-    [Scope('OnPrem')]
     procedure GetInvQtyReplenishmentLocation(var InvQtyReplacmentLocBuffer_PT: Record "BET FN NOS Sales Ent To Rplnsh"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; EntryNo_P: Integer): Decimal
     begin
         InvQtyReplacmentLocBuffer_PT.Reset();
@@ -468,7 +461,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         exit(InvQtyReplacmentLocBuffer_PT.Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure GetQtyInReplenishmentDocument(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]): Decimal
     var
         ReplenishmentLine_LT: Record "BET FN Replenishment Line";
@@ -486,7 +478,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         exit(ReplenishmentLine_LT.Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCorrectionFactor(ItemNo_P: Code[20]; Colour_P: Code[35]; Location_P: Code[10]): Decimal
     var
         NOSCorrectionFactor_LT: Record "BET FN NOS Correction Factor";
@@ -560,7 +551,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             exit(NOSCorrectionFactor_LT."Correction Factor");
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteNOSCorrectionFactors(var ItemCategory_PT: Record "Item Category")
     var
         NOSCorrectionFactor_LT: Record "BET FN NOS Correction Factor";
@@ -571,7 +561,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             NOSCorrectionFactor_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure GetQtyNotReplLastDoc(var ReplenishmentLine_PT: Record "BET FN Replenishment Line" temporary; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
         NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
@@ -593,7 +582,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDocuments(var ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; AskConfirm_P: Boolean)
     var
         ReplenishmentLine_LT: Record "BET FN Replenishment Line";
@@ -720,7 +708,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchHeader(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; ReplenishmentLine_PT: Record "BET FN Replenishment Line"; var PurchHeader_PT: Record "Purchase Header"; LocationIsDirectShipment_P: Boolean)
     var
         Item_LT: Record Item;
@@ -768,7 +755,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         PurchHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchLine(PurchHeader_PT: Record "Purchase Header"; ReplenishmentLine_PT: Record "BET FN Replenishment Line")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -806,7 +792,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         PurchLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateTransferHeader(ReplenishmentLine_PT: Record "BET FN Replenishment Line"; ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var TransferHeader_PT: Record "Transfer Header")
     begin
         TransferHeader_PT.Reset();
@@ -838,7 +823,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         TransferHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateTransferLine(TransferHeader_PT: Record "Transfer Header"; OrderProposalLine_PT: Record "BET FN Replenishment Line")
     var
         TransferLine_LT: Record "Transfer Line";
@@ -864,7 +848,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         TransferLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckStartEndDate(StartingDate_P: Date; EndingDate_P: Date)
     var
         EndingDateLessThanStartingDateErr: Label 'Ending Date is less than Starting Date.';
@@ -876,7 +859,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             Error(EndingDateLessThanStartingDateErr);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateColourAssignedFromItem(Item_PT: Record Item; FieldNo_P: Integer)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -903,7 +885,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertSalesQtyToReplenish(CallFromItemLedgerEntry_P: Boolean; ItemLedgerEntry_PT: Record "Item Ledger Entry"; ReplenishmentLine_PT: Record "BET FN Replenishment Line")
     var
         NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
@@ -963,7 +944,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         NOSSalesEntryToReplenish_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcReplenishmentStatistic(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var QtyToReplenish_P: Decimal; var QtyNotToReplenish_P: Decimal)
     var
         ReplenishmentLine_LT: Record "BET FN Replenishment Line";
@@ -975,7 +955,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         QtyToReplenish_P := ReplenishmentLine_LT.Quantity;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteReplenishmentLocations(var Location_PT: Record Location)
     var
         ReplenishmentLocations_LT: Record "BET FN Replenishment Locations";
@@ -986,7 +965,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ReplenishmentLocations_LT.DeleteAll(true);
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteNOSCorrectionFactors(var Location_PT: Record Location)
     var
         NOSCorrectionFactor_LT: Record "BET FN NOS Correction Factor";

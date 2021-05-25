@@ -460,7 +460,6 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
         SalesPerLocAndPeriodLbl: Label 'Sales per Location an Period ML';
         ValueType_G: Option Amount,Quantity,"Count Documents";
 
-    [Scope('OnPrem')]
     procedure SetColumns(SetWanted_P: Option Initial,Previous,Same,Next,PreviousSet,NextSet)
     var
         MatrixMgt_LC: Codeunit "Matrix Management";
@@ -470,7 +469,6 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
         SetMatrix();
     end;
 
-    [Scope('OnPrem')]
     procedure SetMatrix()
     var
         Index_L: Integer;
@@ -544,7 +542,6 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
                 end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetVisible()
     begin
         Field1Visible_G := MatrixColumnCaptions_G[1] <> '';

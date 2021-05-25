@@ -13,7 +13,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariant_FN(var ReqLine_PT: Record "Requisition Line")
     var
         Variant_LT: Record "Item Variant";
@@ -41,7 +40,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
                         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckChangeOK_FN(RequisitionLine_PT: Record "Requisition Line"; xRequisitionLine_PT: Record "Requisition Line")
     var
         AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
@@ -53,7 +51,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure GetEANValues_FN(EANNo_P: Code[20]; var ReqLine_PT: Record "Requisition Line")
     var
         EANCard_LT: Record "BET FN EAN";
@@ -74,7 +71,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetEANCode_FN(var RequisitionLine_PT: Record "Requisition Line")
     var
         EAN_LT: Record "BET FN EAN";
@@ -91,7 +87,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             RequisitionLine_PT."BET FN EAN Code" := EAN_LT.Code;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsOnRequLineFromItem(var RequisitionLine_PT: Record "Requisition Line"; Item_PT: Record Item)
     var
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
@@ -112,7 +107,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             RequisitionLine_PT.Validate("BET FN Colour", ColoursAssigned_LT."Colour Code");
     end;
 
-    [Scope('OnPrem')]
     procedure SetVendorItemNoToUppercase(var RequisitionLine_PT: Record "Requisition Line")
     begin
         // beterna KWE 08.08.2019
@@ -120,7 +114,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
         RequisitionLine_PT."Vendor Item No." := UpperCase(RequisitionLine_PT."Vendor Item No.");
     end;
 
-    [Scope('OnPrem')]
     procedure SetFNAttributesFromItemVariant(var RequisitionLine_PT: Record "Requisition Line"; var xRequisitionLine_PT: Record "Requisition Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";

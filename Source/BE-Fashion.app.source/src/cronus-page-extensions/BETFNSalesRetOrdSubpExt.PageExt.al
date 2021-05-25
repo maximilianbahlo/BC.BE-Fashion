@@ -181,14 +181,12 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     //         CurrPage.SaveRecord();
     // end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter_FN(var SalesLine_PT: Record "Sales Line")
     begin
         Clear(SalesLine_PT);
         CurrPage.SetSelectionFilter(SalesLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure FindLastRecord_FN()
     begin
         CurrPage.SaveRecord();

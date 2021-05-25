@@ -805,7 +805,6 @@ page 5407553 "BET FN Job Queue Statistic"
         exit(not TempJobQueueStatisticFieldNo_GTT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure SetRec(var JobQueueStatistic_PTT: Record "BET FN Job Queue Statistic" temporary; var JobQueueStatisticFieldNo_PTT: Record "BET FN Job Queue Stats Fld No" temporary)
     begin
         TempJobQueueStatisticFieldNo_GTT.DeleteAll();
@@ -826,7 +825,6 @@ page 5407553 "BET FN Job Queue Statistic"
         Initialised_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateRec()
     var
         JobQueueStatistic_LT: Record "BET FN Job Queue Statistic";

@@ -382,13 +382,11 @@ page 5407540 "BET FN Transfer Order Stats"
         QuantityReceived_G: Decimal;
         TempValue_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure CopyTempRec(var TransferOrderStatistic_PT: Record "BET FN Transfer Order Stats")
     begin
         TempTransferOrderStatistic_GTT.Copy(TransferOrderStatistic_PT, true);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcValues()
     begin
         TempTransferOrderStatistic_GTT.CalcSums(Quantity, "Outstanding Quantity", "Quantity Shipped", "Quantity Received");

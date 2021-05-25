@@ -332,7 +332,6 @@ page 5079289 "BET FN Retail Action List"
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         ExtendedPriceEnabled: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text
     var
         Campaign: Record Campaign;

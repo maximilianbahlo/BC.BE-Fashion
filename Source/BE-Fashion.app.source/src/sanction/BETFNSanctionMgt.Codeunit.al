@@ -9,7 +9,6 @@ codeunit 5407665 "BET FN Sanction Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetTemplate(SanctTemplNo_P: Code[20]; var SanctionHeader_PT: Record "BET FN Sanction Header")
     var
         SanctTemplLine_LT: Record "BET FN Sanction Template Line";
@@ -44,7 +43,6 @@ codeunit 5407665 "BET FN Sanction Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateIndentationOnTemplateLine(SanctionTemplateLine_PT: Record "BET FN Sanction Template Line"; Direction_P: Option " ",Left,Right)
     var
         SanctTemplateLine_LT: Record "BET FN Sanction Template Line";
@@ -65,7 +63,6 @@ codeunit 5407665 "BET FN Sanction Mgt"
         SanctTemplateLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSanctionFromReceiptBook(ReceiptBook_PT: Record "BET FN Receipt Book")
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -156,7 +153,6 @@ codeunit 5407665 "BET FN Sanction Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCreditMemo(SanctionHeader_PT: Record "BET FN Sanction Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -308,7 +304,6 @@ codeunit 5407665 "BET FN Sanction Mgt"
         exit(WorkDate());
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseSanction(var SanctionHeader_PT: Record "BET FN Sanction Header")
     begin
         if SanctionHeader_PT.Status = SanctionHeader_PT.Status::Open then
@@ -317,7 +312,6 @@ codeunit 5407665 "BET FN Sanction Mgt"
         SanctionHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CloseSanction(var SanctionHeader_PT: Record "BET FN Sanction Header")
     var
         CloseWithoutCreatingCreditMemoQst: Label 'Close sanction list without creating a credit memo?';
@@ -334,7 +328,6 @@ codeunit 5407665 "BET FN Sanction Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure ResetStatus(var SanctionHeader_PT: Record "BET FN Sanction Header")
     var
         CreditMemoAlreadyExistsErr: Label 'You cannot change the Status, because a Credit Memo already exists.';

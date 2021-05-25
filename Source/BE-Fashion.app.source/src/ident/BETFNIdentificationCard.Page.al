@@ -290,7 +290,6 @@ page 5079438 "BET FN Identification Card"
     var
         DimCaption_G: array[10] of Text[30];
 
-    [Scope('OnPrem')]
     procedure ShowDim()
     var
         FashionDefDim_LT: Record "BET FN Fashion Default Dim";

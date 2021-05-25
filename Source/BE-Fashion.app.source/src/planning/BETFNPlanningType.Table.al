@@ -184,7 +184,6 @@ table 5138648 "BET FN Planning Type"
         LevelAlreadyInUseErr: Label 'Ebene %1 wird bereits verwendet.', Comment = '%1';
         InsertLevelErr: Label 'Bitte Ebenen beginnend bei 1 angeben.  ';
 
-    [Scope('OnPrem')]
     procedure CheckLevel1()
     begin
         if (Level1 = Level2) or
@@ -195,7 +194,6 @@ table 5138648 "BET FN Planning Type"
             Error(LevelAlreadyInUseErr, Level1);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLevel2()
     begin
         if (Level2 = Level1) or
@@ -209,7 +207,6 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLevel3()
     begin
         if (Level3 = Level1) or
@@ -224,7 +221,6 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLevel4()
     begin
         if (Level4 = Level1) or
@@ -240,7 +236,6 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLevel5()
     begin
         if (Level5 = Level1) or
@@ -257,7 +252,6 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLevel6()
     begin
         if (Level6 = Level1) or
@@ -275,7 +269,6 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckStartingLevel()
     var
         LevelHasNotBeenDefinedErr: Label 'Level %1 has not been defined.', Comment = '%1';

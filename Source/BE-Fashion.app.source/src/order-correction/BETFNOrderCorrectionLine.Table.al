@@ -525,7 +525,6 @@ table 5079262 "BET FN Order Correction Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSingleFashionAttributes(var CorrectionDocumentLine_PT: Record "BET FN Order Correction Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -559,7 +558,6 @@ table 5079262 "BET FN Order Correction Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSubSingleFashionAttributes(var CorrectionDocumentLine_PT: Record "BET FN Order Correction Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";

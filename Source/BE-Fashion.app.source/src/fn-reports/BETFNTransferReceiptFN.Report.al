@@ -865,7 +865,6 @@ report 5079399 "BET FN Transfer Receipt FN"
         HdrDimCaptionLbl: Label 'Header Dimensions';
         LineDimCaptionLbl: Label 'Line Dimensions';
 
-    [Scope('OnPrem')]
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

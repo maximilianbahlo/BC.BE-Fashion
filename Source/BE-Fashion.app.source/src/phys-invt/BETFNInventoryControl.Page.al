@@ -117,7 +117,6 @@ page 5407533 "BET FN Inventory Control"
     var
         PhysInventoryManagement_GT: Record "BET FN Physical Inventory Mgt";
 
-    [Scope('OnPrem')]
     procedure SetHeaderValues(PhysInventoryManagement_PT: Record "BET FN Physical Inventory Mgt")
     begin
         PhysInventoryManagement_GT := PhysInventoryManagement_PT;

@@ -176,7 +176,6 @@ table 5138656 "BET FN Scenario"
             exit;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertDateLine()
     var
         ScenarioDimension_LT: Record "BET FN Scenario Dimension";
@@ -235,7 +234,6 @@ table 5138656 "BET FN Scenario"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcValues()
     begin
         if "Real. Sal. Am. per Year" <> 0 then

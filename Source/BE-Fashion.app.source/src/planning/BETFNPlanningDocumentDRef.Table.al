@@ -56,7 +56,6 @@ table 5138647 "BET FN Planning Document D Ref"
     {
     }
 
-    [Scope('OnPrem')]
     procedure CheckPercentage()
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";

@@ -90,7 +90,6 @@ table 5407667 "BET FN Sanction Template Hdr"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(): Boolean
     begin
         FashionSetup_GT.Get();

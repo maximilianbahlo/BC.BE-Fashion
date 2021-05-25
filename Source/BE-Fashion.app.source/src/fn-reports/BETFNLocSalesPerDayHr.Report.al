@@ -1930,7 +1930,6 @@ report 5079368 "BET FN Loc Sales Per Day Hr"
         EmptyStringCaption_Control297Lbl: Label '%';
         EmptyStringCaption_Control298Lbl: Label '%';
 
-    [Scope('OnPrem')]
     procedure CalcDayTotal()
     var
         i_L: Integer;

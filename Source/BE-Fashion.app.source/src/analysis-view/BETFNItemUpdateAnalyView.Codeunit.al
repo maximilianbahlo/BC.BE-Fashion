@@ -193,7 +193,6 @@ codeunit 5079250 "BET FN Item Update Analy View"
         StartTime_G := CurrentDateTime();
     end;
 
-    [Scope('OnPrem')]
     procedure Update(var NewAnalysisView_PT: Record "BET FN Fashion Analysis View"; Which_P: Option "Ledger Entries","Budget Entries",Both; ShowWindow_P: Boolean)
     begin
         MaxNumber_G := 2147483647;
@@ -201,7 +200,6 @@ codeunit 5079250 "BET FN Item Update Analy View"
         UpdateOne(NewAnalysisView_PT, Which_P, ShowWindow_P);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateAll(Which_P: Option "Ledger Entries","Budget Entries",Both; DirectlyFromPosting_P: Boolean)
     var
         AnalysisView2_LT: Record "BET FN Fashion Analysis View";

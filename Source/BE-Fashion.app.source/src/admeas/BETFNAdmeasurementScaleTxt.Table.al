@@ -69,7 +69,6 @@ table 5138691 "BET FN Admeasurement Scale Txt"
     var
         GT_Item: Record Item;
 
-    [Scope('OnPrem')]
     procedure EditTextLines()
     var
         TempCommentLine_LTT: Record "Comment Line" temporary;

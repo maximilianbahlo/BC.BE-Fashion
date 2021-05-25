@@ -19,7 +19,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     var
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ImportFromFile(FileName_P: Text[250])
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
@@ -266,7 +265,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         ProcessInPricat(INPRICATHeader_LT, true, true);
     end;
 
-    [Scope('OnPrem')]
     procedure BatchCheckInPricat(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header")
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
@@ -295,7 +293,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINPRICAT(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header"): Boolean
     var
         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
@@ -367,7 +364,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         exit(not INPRICATHeader_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINPRICATLine(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header"; var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Boolean
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -575,7 +571,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckFields(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Boolean
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -720,7 +715,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         exit(HasAtLeastOneError_L);
     end;
 
-    [Scope('OnPrem')]
     procedure GetVendorFromGlnVendor(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Text
     var
         GLN_LT: Record "BET FN GLN";
@@ -789,7 +783,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         exit(ErrorText_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateConversions(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Text[250]
     var
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
@@ -1035,7 +1028,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         exit(ErrorText_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossWeightInternal(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -1068,7 +1060,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEanItemVariantExists(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Boolean
     var
         Item_LT: Record Item;
@@ -1124,7 +1115,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessBatchInPricat(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header"; IgnoreErrorLines_P: Boolean; FileImport_P: Boolean)
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
@@ -1157,7 +1147,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInPricat(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header"; IgnoreErrorLines_P: Boolean; FileImport_P: Boolean)
     var
         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
@@ -1216,7 +1205,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             INPRICATHeader_PT.Delete(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInPricatLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ErrorText_P: Text; FileImport_P: Boolean): Boolean
     var
         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
@@ -1255,7 +1243,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessINPricatLineForItem(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
         Item_LT: Record Item;
@@ -1363,7 +1350,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillAssocTables(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; Item_PT: Record Item)
     var
         EAN_LT: Record "BET FN EAN";
@@ -1457,7 +1443,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         UpdatePriceTables(INPRICATLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateItemColourAssignedSeason(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1484,7 +1469,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePriceTables(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1604,7 +1588,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDirectUniCostForNewVariant(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; CurrencyCode_P: Code[10]; VendorNo_P: Code[10]; StartingDate_P: Date; PurchPrice_P: Decimal)
     var
         PurchasePrice_LT: Record "Purchase Price";
@@ -1630,7 +1613,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesPriceForNewVariant(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; CurrencyCode_P: Code[10]; SalesType_P: Enum "Sales Price Type"; SalesCode_P: Code[10]; StartingDate_P: Date; GrSalesPrice_P: Decimal; SuggestedRetailPrice_P: Decimal)
     var
         SalesPrice_LT: Record "Sales Price";
@@ -1662,7 +1644,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateItemInformation(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -1689,7 +1670,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ArchiveInPRICAT(INPRICATHeader_PT: Record "BET FN IN PRICAT Header")
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
@@ -1716,14 +1696,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         // BEDAV OL CZ 31.03.15
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetIgnoreLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; SetIgnore_P: Boolean)
     begin
         //beterna BL 10.05.2017
@@ -1735,7 +1713,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             until INPRICATLine_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateEAN(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
         EAN_LT: Record "BET FN EAN";

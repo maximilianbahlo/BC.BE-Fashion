@@ -467,7 +467,6 @@ table 5079332 "BET FN Freight Document Header"
         Error(Rename_Err);
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldFreightDocHeader_PT: Record "BET FN Freight Document Header"): Boolean
     var
         FreightDocumentHeader_LT: Record "BET FN Freight Document Header";
@@ -487,7 +486,6 @@ table 5079332 "BET FN Freight Document Header"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetCompanyInformationForSenderInformation(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header")
     var
         CompanyInformation_LT: Record "Company Information";

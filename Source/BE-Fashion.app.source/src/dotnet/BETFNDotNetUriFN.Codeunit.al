@@ -39,13 +39,11 @@ codeunit 5407574 "BET FN DotNet Uri FN"
         DotNet_Array.SetArray(DotNetUri.Segments());
     end;
 
-    [Scope('OnPrem')]
     procedure GetUri(var DotNetUri2: DotNet Uri)
     begin
         DotNetUri2 := DotNetUri;
     end;
 
-    [Scope('OnPrem')]
     procedure SetUri(DotNetUri2: DotNet Uri)
     begin
         DotNetUri := DotNetUri2;

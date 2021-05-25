@@ -310,7 +310,6 @@ page 5138687 "BET FN Model Procedure Card"
         Var4Editable: Boolean;
         NoValidSelectionErr: Label '%1 is not a valid selection.', Comment = ' %1';
 
-    [Scope('OnPrem')]
     procedure SwitchOnOff()
     begin
         case QtyType_G of

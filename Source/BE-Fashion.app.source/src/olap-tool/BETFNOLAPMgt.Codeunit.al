@@ -17,7 +17,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         DialogMgt_GC: Codeunit "BET FN Dialog Mgt";
         RecordInTableNotFoundErr: Label 'Record %1 in table %2 was not found', Comment = '%1 %2';
 
-    [Scope('OnPrem')]
     procedure CreateAnalysisMonthResultTable(var OLAPResultsAnalysisMonth_PT: Record "BET FN Results Brf Info By Mth"; OLAPParameterAnalysisMonth_PT: Record "BET FN Param Brf Info By Mth")
     var
         StartDateMonth_L: Date;
@@ -64,7 +63,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         OLAPResultsAnalysisMonth_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateConnectionString() ConnectionString_R: Text
     var
         OLAPSetup_LT: Record "BET FN OLAP Setup";
@@ -96,7 +94,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                          OLAPSetup_LT."OLEDB PW");
     end;
 
-    [Scope('OnPrem')]
     procedure GetDatabaseServerName() DatabaseServerName: Text[1024]
     var
         ActiveSession: Record "Active Session";
@@ -128,7 +125,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
             DatabaseServerName := DatabaseServer + '\' + DatabaseInstance;
     end;
 
-    [Scope('OnPrem')]
     procedure GetNextRecID() RecID_R: Integer
     var
         OLAPResultsAnalysisMonth_LT: Record "BET FN Results Brf Info By Mth";
@@ -307,7 +303,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartComparison(var BITestToolParameter_PT: Record "BET FN BI Test Tool Parameter"; var BITestToolResults_PT: Record "BET FN BI Test Tool Results")
     var
         BITestToolResults_LT: Record "BET FN BI Test Tool Results";
@@ -843,7 +838,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillTable5407646WithRandomValues(RequestID_P: Integer)
     var
         ResultsSalesOrderAnalysis_LT: Record "BET FN Rslts Sales Ord Analy ";
@@ -923,7 +917,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until Customer_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure FillTable5407648WithRandomValues(RequestID_P: Integer)
     var
         ResultsChiefExecutiveInfo_LT: Record "BET FN Rslts Chief Exectv Info";
@@ -1251,7 +1244,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until ItemCategory_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure FillTable5407657WithRandomValues(RequestID_P: Integer)
     var
         ResultsOrderAnalysis_LT: Record "BET FN Results Order Analysis";
@@ -1331,7 +1323,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until Vendor_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure FillTable5407659WithRandomValues(RequestID_P: Integer)
     var
         ResultsDailySalesComparison_LT: Record "BET FN Results Dly Sales Cmpsn";
@@ -1383,7 +1374,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until ResultsDailySalesComparison_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure FillTable5407661WithRandomValues(RequestID_P: Integer)
     var
         ResultsPriceLevelAnalysis_LT: Record "BET FN Results Pr Lvl Analy ";
@@ -1450,7 +1440,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until MainWaregroup_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure FillTable5407663WithRandomValues(RequestID_P: Integer)
     var
         ResultsNetSalesDaily_LT: Record "BET FN Results Net Sales Daily";

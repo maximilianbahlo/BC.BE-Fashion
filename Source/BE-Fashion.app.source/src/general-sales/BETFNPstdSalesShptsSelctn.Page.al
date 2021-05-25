@@ -441,7 +441,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
         IsOfficeAddin: Boolean;
 
     // Be-Fashion ..
-    [Scope('OnPrem')]
     procedure GetSelectedRecords_FN(var SalesShipmentHeader_PT: Record "Sales Shipment Header" temporary)
     begin
         // Fashion BEDAV SF 19.02.16

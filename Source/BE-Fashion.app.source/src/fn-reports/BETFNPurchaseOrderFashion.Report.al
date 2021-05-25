@@ -2385,7 +2385,6 @@ report 5079320 "BET FN Purchase Order Fashion"
         ColourLbl: Label 'Colour';
         ItemReferenceNoLbl: Label 'Item Reference No.';
 
-    [Scope('OnPrem')]
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewArchiveDocument: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;

@@ -100,7 +100,6 @@ page 5079282 "BET FN Main Waregroup"
             CurrPage.Editable(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text
     var
         MainWaregroup_LT: Record "BET FN Main Waregroup";
@@ -112,7 +111,6 @@ page 5079282 "BET FN Main Waregroup"
         // ..BEDAV USC 22.07.14
     end;
 
-    [Scope('OnPrem')]
     procedure SetSelection(var MainWaregroup_PT: Record "BET FN Main Waregroup")
     begin
         // BEDAV USC 22.07.14

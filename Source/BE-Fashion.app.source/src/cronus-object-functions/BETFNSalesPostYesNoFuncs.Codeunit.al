@@ -8,7 +8,6 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SalesPostYesNo_FN(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     var
     begin
@@ -26,7 +25,6 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CallSalesPostWithSupressedCommit(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean)
     var
         SalesSetup_LT: Record "Sales & Receivables Setup";

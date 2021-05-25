@@ -645,7 +645,6 @@ table 5079328 "BET FN Commission Calcu Ln"
     var
         NoUpdateSumLine_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetAgentCurrency(): Code[10]
     var
         CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
@@ -655,7 +654,6 @@ table 5079328 "BET FN Commission Calcu Ln"
         exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure TestCommissionHeader(DocumentNo_P: Code[20])
     var
         CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
@@ -722,7 +720,6 @@ table 5079328 "BET FN Commission Calcu Ln"
         SumComLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetNoUpdateSumLine(NoUpdateSumLine_P: Boolean)
     begin
         // beterna MTH 07.03.18

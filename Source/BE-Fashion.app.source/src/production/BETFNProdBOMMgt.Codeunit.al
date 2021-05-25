@@ -26,7 +26,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
     var
         NoSizeFoundToSizeRunErr: Label 'No size %1 found to size run %2.', Comment = '%1 %2';
 
-    [Scope('OnPrem')]
     procedure CreateMatrixSize(ProdBomNo_P: Code[20]; Item_PT: Record Item; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf")
     var
         ProdBOMMatrixBufferSize_LT: Record "BET FN Prod BOM Mtx Buf";
@@ -123,7 +122,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure MatrixSizeLookup(var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"): Code[10]
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -134,7 +132,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             exit(SizesAssigned_LT.Size);
     end;
 
-    [Scope('OnPrem')]
     procedure MatrixSizeInsertSize(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; SizeIngredient_P: Code[10]; FildNoSize_P: Integer; SizeIngredientOld_P: Code[10])
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -214,13 +211,11 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateMatrixColour()
     begin
         // erfolgt über Standard Matrixcolour da Anzahl Modellfarben nicht fest definiert ist (im Gegensatz max. 20 Größen je Größengang)
     end;
 
-    [Scope('OnPrem')]
     procedure MatrixColourInsertColour(var ProdBOMLine_PT: Record "Production BOM Line"; IngredientColour_P: Code[35]; ModelNo_P: Code[20]; ModelColour_P: Code[35]; IngredientColourOld_P: Code[35])
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -289,7 +284,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateMatrixConsumption(ProdBomNo_P: Code[20]; Item_PT: Record Item; Colour_P: Code[35]; var ProdBOMMatrix_PT: Record "BET FN Prod BOM Mtx Buf")
     var
         SizeRunsAss_LT: Record "BET FN Size Runs Assigned";
@@ -429,7 +423,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure MarixConsumptionInsertConsumpt(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer; Consumption_P: Text[30])
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -510,7 +503,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSizeLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; LineNo_P: Integer; var RecRefSizes_P: RecordRef)
     var
         SizesAss_LT: Record "BET FN Sizes Assigned";
@@ -554,7 +546,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         RecRefSizes_P := RecRef_L;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfFieldEditable(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer): Boolean
     var
         RecRef_L: RecordRef;
@@ -575,7 +566,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateProdBOMVariant(ProdBOMHeader_PT: Record "Production BOM Header")
     var
         ProdBOMLine_LT: Record "Production BOM Line";
@@ -678,7 +668,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfFieldConsumptEditable(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer): Boolean
     var
         ModelVariant_LT: Record "Item Variant";
@@ -725,7 +714,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure InitConsumptionFromBaseBOM(ProdBomNo_P: Code[20]; ModelNo_P: Code[20]; ModelColour_P: Code[35])
     var
         ModelVariant_LT: Record "Item Variant";
@@ -821,7 +809,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InitIngridSizeIfOnlyOneSize(ProdBomHeader_PT: Record "Production BOM Header")
     var
         ProdBOMLine_LT: Record "Production BOM Line";
@@ -906,7 +893,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             until ProdBOMLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyConsumptionToOtherColour(ProdBomNo_P: Code[20]; ModelNo_P: Code[20]; SourceModelColour_P: Code[35]; CopyAtAllColours_P: Boolean)
     var
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
@@ -1004,7 +990,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InitializeColour(ProductionHeader_PT: Record "Production BOM Header"; ProductionBOMLine_PT: Record "Production BOM Line")
     var
         ProductionBOMLine_LT: Record "Production BOM Line";

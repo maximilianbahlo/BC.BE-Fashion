@@ -587,7 +587,6 @@ report 5407609 "BET FN Brief Info By Mth"
         CompanyName_G: Text;
         ObjectID_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

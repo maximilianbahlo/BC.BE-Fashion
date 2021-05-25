@@ -709,7 +709,6 @@ table 5138666 "BET FN Calculation Header"
         PDM_Prod_Setup_GT: Record "BET FN PDM Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldCalcHeader: Record "BET FN Calculation Header"): Boolean
     var
         CalcHeader_LT: Record "BET FN Calculation Header";

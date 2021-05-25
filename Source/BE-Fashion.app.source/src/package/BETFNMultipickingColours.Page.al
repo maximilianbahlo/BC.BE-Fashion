@@ -82,7 +82,6 @@ page 5407731 "BET FN Multipicking Colours"
     {
     }
 
-    [Scope('OnPrem')]
     procedure SetSelection(var MultipickingColour_PT: Record "BET FN Multipicking Colour")
     begin
         CurrPage.SetSelectionFilter(MultipickingColour_PT);

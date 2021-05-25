@@ -106,7 +106,6 @@ page 5079215 "BET FN Colours"
         }
     }
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text
     var
         Colour_LT: Record "BET FN Colour";
@@ -118,7 +117,6 @@ page 5079215 "BET FN Colours"
         // ..BEDAV USC 23.07.14
     end;
 
-    [Scope('OnPrem')]
     procedure SetSelection(var Colour_PT: Record "BET FN Colour")
     begin
         // BEDAV USC 23.07.14

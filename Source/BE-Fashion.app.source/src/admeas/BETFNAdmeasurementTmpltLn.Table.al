@@ -318,7 +318,6 @@ table 5138698 "BET FN Admeasurement Tmplt Ln"
         "Gradin Reference Size" := AdmeasurementTemplateHeader_LT."Gradin Reference Size";
     end;
 
-    [Scope('OnPrem')]
     procedure FormatValue(FieldNo_P: Integer)
     var
         RecRef_LRR: RecordRef;

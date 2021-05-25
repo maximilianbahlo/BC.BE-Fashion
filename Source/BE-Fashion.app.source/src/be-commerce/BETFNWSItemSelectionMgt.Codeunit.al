@@ -12,7 +12,6 @@ codeunit 5407546 "BET FN WS Item Selection Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure StartCalculateWebshopItem(Item_PT: Record Item; AskConfirm_P: Boolean)
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -102,7 +101,6 @@ codeunit 5407546 "BET FN WS Item Selection Mgt"
         DialogMgt_LC.CloseDialog();
     end;
 
-    [Scope('OnPrem')]
     procedure FindOrInsertWebshopAssignedLine(WebshopChannel_P: Code[20]; SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[20]; SourceCode3_P: Code[20]; var SortingNo_P: Integer; WebshopItem_P: Boolean)
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";

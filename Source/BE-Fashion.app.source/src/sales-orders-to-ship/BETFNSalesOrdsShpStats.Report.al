@@ -192,7 +192,6 @@ report 5079412 "BET FN Sales Ords Shp Stats"
         Order_Amount_allocatedCaptionLbl: Label 'Order Amount allocated';
         TotalCaptionLbl: Label 'Total';
 
-    [Scope('OnPrem')]
     procedure GetLinesToPrint(var SOToShipStatTmp_PT: Record "BET FN Sales Ords Shp Stats")
     begin
         if SOToShipStatTmp_PT.Find('-') then
@@ -203,7 +202,6 @@ report 5079412 "BET FN Sales Ords Shp Stats"
             until SOToShipStatTmp_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SumLineAmount()
     var
         SalesLine_LT: Record "Sales Line";

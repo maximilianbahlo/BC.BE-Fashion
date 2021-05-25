@@ -12,7 +12,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GeneralFNChecks(SalesHeader_PT: Record "Sales Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -31,7 +30,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         // InventorySetup_LT.TestField("Location Mandatory",TRUE);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckExistsNotExplodeCombiItems_FN(var SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -54,7 +52,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
             until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPriceExists_FN(SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -88,7 +85,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateWhseShipment_FN(SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -117,7 +113,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetStatusOnSalesLinesOnRelease(SalesHeader_PT: Record "Sales Header"; var LinesWereModified_P: Boolean)
     var
         SalesLine_LT: Record "Sales Line";
@@ -132,7 +127,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         LinesWereModified_P := true;  // BEDAV DAN 18.10.16
     end;
 
-    [Scope('OnPrem')]
     procedure SetStatusOnSalesLinesOnReopen(SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -146,7 +140,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         SalesLine_LT.ModifyAll("BET FN Status", SalesHeader_PT.Status);
     end;
 
-    [Scope('OnPrem')]
     procedure SetICSourceCompanyInSalesDoc(var SalesHeader_PT: Record "Sales Header")
     var
         ICPartner_LT: Record "IC Partner";
@@ -162,7 +155,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfUnpostedPrepaymentExists(SalesHeader_PT: Record "Sales Header")
     var
         Location_LT: Record Location;

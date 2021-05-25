@@ -20,7 +20,6 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FindFirstAllowedRec_FN(var PhysInvtRecordHeader_PT: Record "Phys. Invt. Record Header"; Which_P: Text[1024]): Boolean
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
@@ -50,7 +49,6 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure FindNextAllowedRec_FN(var PhysInvtRecordHeader_PT: Record "Phys. Invt. Record Header"; Steps_P: Integer): Integer
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
@@ -76,7 +74,6 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
         exit(RealSteps_L);
     end;
 
-    [Scope('OnPrem')]
     procedure ErrorIfUserIsNotWhseEmployee_FN()
     var
         WhseEmployee_LT: Record "Warehouse Employee";
@@ -95,7 +92,6 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastScannInformation_FN(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         EAN_LT: Record "BET FN EAN";
@@ -153,7 +149,6 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
         QtyTotalScanned_P := PhysInvtRecordingLine_LT.Quantity;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsOnPhysInvtRecordHeader(var PhysInvtRecordHeader_PT: Record "Phys. Invt. Record Header")
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";

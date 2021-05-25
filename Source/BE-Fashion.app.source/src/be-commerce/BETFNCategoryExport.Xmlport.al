@@ -134,7 +134,6 @@ xmlport 5407544 "BET FN Category Export"
         WebshopMgt_GC: Codeunit "BET FN WS Mgt";
         WebshopChannel_G: Code[10];
 
-    [Scope('OnPrem')]
     procedure SetWebshopChannel(WebshopChannel_P: Code[10])
     begin
         WebshopChannel_G := WebshopChannel_P;

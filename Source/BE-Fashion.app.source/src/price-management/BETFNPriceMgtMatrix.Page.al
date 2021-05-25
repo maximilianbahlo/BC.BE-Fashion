@@ -811,7 +811,6 @@ page 5232625 "BET FN Price Mgt Matrix"
         Field39Edtiable: Boolean;
         Field40Edtiable: Boolean;
 
-    [Scope('OnPrem')]
     procedure CallCalcFunction(PriceMgtLine_PT: Record "BET FN Price Mgt Line")
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -831,7 +830,6 @@ page 5232625 "BET FN Price Mgt Matrix"
             Error(NoDetailLinesErr, PriceMgtLine_PT."Document No.", PriceMgtLine_PT."Line No.");
     end;
 
-    [Scope('OnPrem')]
     procedure ShowCaption()
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -873,7 +871,6 @@ page 5232625 "BET FN Price Mgt Matrix"
         ColourCaption_G := '11,' + '' + ',' + '1' + ',' + ColourTxt;
     end;
 
-    [Scope('OnPrem')]
     procedure SetEditable(Counter_P: Integer; SetEditable_P: Boolean)
     begin
         case Counter_P of
@@ -962,7 +959,6 @@ page 5232625 "BET FN Price Mgt Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetStyleExpr()
     begin
         case Rec."Source Subtype" of

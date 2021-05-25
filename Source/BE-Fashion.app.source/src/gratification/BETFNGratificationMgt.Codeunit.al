@@ -11,7 +11,6 @@ codeunit 5079246 "BET FN Gratification Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseGratificationDoc(var GratificationHeader_PT: Record "BET FN Gratification Header")
     var
         GratificationLine_LT: Record "BET FN Gratification Line";
@@ -55,7 +54,6 @@ codeunit 5079246 "BET FN Gratification Mgt"
         GratificationDetailLines_LT.ModifyAll(Status, GratificationDetailLines_LT.Status::Released);
     end;
 
-    [Scope('OnPrem')]
     procedure ReopenGratificationDoc(var GratificationHeader_PT: Record "BET FN Gratification Header")
     var
         GratificationLine_LT: Record "BET FN Gratification Line";
@@ -84,7 +82,6 @@ codeunit 5079246 "BET FN Gratification Mgt"
         GratificationDetailLines_LT.ModifyAll(Status, GratificationDetailLines_LT.Status::Open);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGratification(GratificationLine_PT: Record "BET FN Gratification Line")
     var
         GratificationHeader_LT: Record "BET FN Gratification Header";
@@ -138,7 +135,6 @@ codeunit 5079246 "BET FN Gratification Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure WriteGratificationInDetailLines(var GratificationDetailLines_PT: Record "BET FN Gratification Dtl Lns"; Gratification_P: Decimal)
     begin
         if GratificationDetailLines_PT.FindSet(true, false) then begin
@@ -150,7 +146,6 @@ codeunit 5079246 "BET FN Gratification Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetExpectedAndActualGratification(var GratificationLine_PT: Record "BET FN Gratification Line")
     var
         GratificationHeader_LT: Record "BET FN Gratification Header";

@@ -281,7 +281,6 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
         // JobQueueEntryCockpitMgt_GC: Codeunit "Job Queue Entry Cockpit Mgt.";
         GUIDFilter_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetGUIDFilter(GUIDFilter_P: Text)
     begin
         GUIDFilter_G := GUIDFilter_P;

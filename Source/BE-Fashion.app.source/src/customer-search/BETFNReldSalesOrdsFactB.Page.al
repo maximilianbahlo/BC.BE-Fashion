@@ -87,7 +87,6 @@ page 5407528 "BET FN Reld Sales Ords FactB"
         }
     }
 
-    [Scope('OnPrem')]
     procedure DeleteTempTable()
     begin
         Rec.Reset();
@@ -95,7 +94,6 @@ page 5407528 "BET FN Reld Sales Ords FactB"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CallTempTableCreationFromCust(var SearchTable_PT: Record "BET FN Customer Search")
     var
         BETFNCustomerSearchMgt: Codeunit "BET FN Customer Search Mgt.";
@@ -104,7 +102,6 @@ page 5407528 "BET FN Reld Sales Ords FactB"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CallTempTableCreationFromItem(var SearchTable_PT: Record "BET FN Item Search")
     var
         BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
@@ -113,7 +110,6 @@ page 5407528 "BET FN Reld Sales Ords FactB"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CallOrderPage()
     var
         SalesHeader_LT: Record "Sales Header";

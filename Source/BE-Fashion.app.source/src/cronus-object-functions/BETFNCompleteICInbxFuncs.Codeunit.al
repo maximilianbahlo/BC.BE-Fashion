@@ -11,7 +11,6 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessICInboxTransaction(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";

@@ -1350,7 +1350,6 @@ report 5079395 "BET FN NOS Order Matrix"
         Disc___CaptionLbl: Label 'Disc. %';
         Pos_Caption_Control438Lbl: Label 'Pos.';
 
-    [Scope('OnPrem')]
     procedure DefPurchHeader(PurchHeader_PT: Record "Purchase Header")
     begin
         PurchHeader_Gt := PurchHeader_PT;

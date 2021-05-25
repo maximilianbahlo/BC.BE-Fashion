@@ -125,7 +125,6 @@ table 5407690 "BET FN Receipt Difference"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCostAmountActual(): Decimal
     var
         ValueEntry_LT: Record "Value Entry";

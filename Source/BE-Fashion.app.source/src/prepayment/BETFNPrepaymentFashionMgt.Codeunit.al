@@ -11,7 +11,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPrepaymentNecessary(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         MyNotification_L: Notification;
@@ -26,7 +25,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateandPostPrepaymentsSO(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskQuestion_P: Boolean)
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -184,7 +182,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculatePostPrepaymentsCRMemo(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskQuestion_P: Boolean)
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -251,7 +248,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAllowDeleteWhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     begin
         if not WarehouseShipmentHeader_PT."BET FN Prepayment Necessary" then
@@ -265,7 +261,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CallCheckAllowDeleteWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         ExistingPrepaymentsErr: Label 'Whse. Shipment %1 cannot be deleted, because a prepayment invoice exists.', Comment = '%1';
@@ -274,7 +269,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             Error(ExistingPrepaymentsErr, WarehouseShipmentHeader_PT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure CallCheckAllowDeleteWhseShipmentForLine(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -285,7 +279,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             Error(ExistingPrepaymentsErr, WarehouseShipmentHeader_LT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSETAdvancePrepayments(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
         SalesHeader_LT: Record "Sales Header";
@@ -306,7 +299,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
@@ -321,7 +313,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FindAndSetWhsShipFromCustLedgerEntry(CustLedgerEntryNo_P: Integer)
     var
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
@@ -363,7 +354,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         WarehouseShipmentHeader_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure GetReport(var SalesHeader_PT: Record "Sales Header"; DocumentType_P: Option Invoice,"Credit Memo")
     var
         SalesInvHeader_LT: Record "Sales Invoice Header";

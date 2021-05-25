@@ -13,7 +13,6 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetupObjectNoList_FN(var TempAllObjWithCaption_PTT: Record AllObjWithCaption temporary)
     var
         DimensionManagement_LC: Codeunit DimensionManagement;
@@ -24,7 +23,6 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT, Database::"BET FN Brand");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDimValuePostingForTransferOrderPost_FN(TransferHeader_PT: Record "Transfer Header"; TransferLine_PT: Record "Transfer Line"; var IsHandled_P: Boolean)
     var
         DimMgt_LC: Codeunit DimensionManagement;

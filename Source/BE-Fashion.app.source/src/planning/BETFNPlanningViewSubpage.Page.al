@@ -277,7 +277,6 @@ page 5138659 "BET FN Planning View Subpage"
         QtyPurchVisible_G: Boolean;
         PercentageVisible_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetTempTable(var PlanView_PTT: Record "BET FN Planning View" temporary)
     begin
         Rec.Reset();
@@ -293,7 +292,6 @@ page 5138659 "BET FN Planning View Subpage"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetLayout(PlanDocLevel_PT: Record "BET FN Planning Document Level"; PlanDoc_PT: Record "BET FN Planning Document")
     begin
         //### Layout von Ebene oder von Beleg übernehmen:

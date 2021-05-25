@@ -26,7 +26,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure InitSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -36,7 +35,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
     end;
 
-    [Scope('OnPrem')]
     procedure SetModificationFieldsOnSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     begin
         // beterna USC 01.02.2018
@@ -47,7 +45,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateSalesLineByChangedFieldName_FN(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; ChangedFieldName_P: Text[100])
     begin
         // beterna USC 01.02.2018
@@ -83,7 +80,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateReduce_FN(var SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -124,7 +120,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetNoStyle_FN(SalesHeader_PT: Record "Sales Header"): Text
     begin
         // beterna KWE 26.07.2019
@@ -134,7 +129,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         exit('Standard');
     end;
 
-    [Scope('OnPrem')]
     procedure SetShipDateStyle_FN(SalesHeader_PT: Record "Sales Header"): Text
     begin
         // beterna KWE 26.07.2019
@@ -148,7 +142,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         exit('Standard');
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastScanInformation_FN(SalesHeader_PT: Record "Sales Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         EAN_LT: Record "BET FN EAN";
@@ -212,7 +205,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         QtyTotalScanned_P := SalesLine_LT.Quantity;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertSalesLineFromItemNo2_FN(var ItemNo2_P: Code[20]; SalesHeader_PT: Record "Sales Header"; OpenMatrix_P: Boolean; ItemNo_P: Code[20])
     var
         SalesLine_LT: Record "Sales Line";
@@ -265,7 +257,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure PostMarkedDocuments_FN(var SalesHeader_PT: Record "Sales Header"; Print_P: Boolean; AskConfirm_P: Boolean)
     var
         SalesPostPrint_LC: Codeunit "Sales-Post + Print";
@@ -305,7 +296,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         until SalesHeader_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure IsReorder_FN(SalesHeader_PT: Record "Sales Header"): Boolean
     var
         OrderType_LT: Record "BET FN Order Type";
@@ -325,7 +315,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN(SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -379,7 +368,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePmtDiscDate_FN(var SalesHeader_PT: Record "Sales Header")
     begin
         // beterna KWE 26.07.2019
@@ -391,7 +379,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
                 SalesHeader_PT."Pmt. Discount Date" := SalesHeader_PT."Due Date";
     end;
 
-    [Scope('OnPrem')]
     procedure ErrorIfSalesLinesExist_FN(SalesHeader_PT: Record "Sales Header"; ChangedFieldName_P: Text; CustomText_P: Text)
     var
         SalesLinesExistErr: Label 'You can not change field %1 on the sales header, because sales lines exists.', Comment = '%1';
@@ -405,7 +392,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
             Error(SalesLinesExistErr + CustomText_P, ChangedFieldName_P);
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidatePromisedDeliveryDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
@@ -414,7 +400,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.Validate(SalesHeader_PT."Shipment Date", SalesHeader_PT."Promised Delivery Date");
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateShiptoCountryRegionCodeOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     var
         SalesLine_LT: Record "Sales Line";
@@ -432,7 +417,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateValutaDays(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
@@ -442,7 +426,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateValutaDays2(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
@@ -451,7 +434,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateOrderDateOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
@@ -460,7 +442,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.UpdateSalesLines(SalesHeader_PT.FieldCaption(SalesHeader_PT."Order Date"), false);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateShipToCodeOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     var
         SalesLine_LT: Record "Sales Line";
@@ -479,7 +460,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDueDateOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
@@ -489,7 +469,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.UpdateSalesLines(SalesHeader_PT.FieldCaption(SalesHeader_PT."Due Date"), false);
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateShipmentDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
@@ -500,7 +479,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDueDate2_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         PaymentTerms_LT: Record "Payment Terms";
@@ -519,7 +497,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPmtDiscDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         PaymentTerms_LT: Record "Payment Terms";
@@ -540,7 +517,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDueDate_FN(var SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         DueDateCalcStartingDate_L: Date;
@@ -556,7 +532,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetDeletedManually(var SalesHeader_PT: Record "Sales Header")
     begin
         // beterna SKe 02.09.2019
@@ -565,7 +540,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT."BET FN Deleted Manually" := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetBlockOrderFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -573,7 +547,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.Validate(SalesHeader_PT."BET FN Block Order", Customer_PT."BET FN Block Order");
     end;
 
-    [Scope('OnPrem')]
     procedure SetShipToCountryRegionCodeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -583,7 +556,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetPriorityFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -591,7 +563,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT."BET FN Priority" := Customer_PT.Priority;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCustomerTypeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -599,7 +570,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT."BET FN Customer Type" := Customer_PT."BET FN Customer Type";
     end;
 
-    [Scope('OnPrem')]
     procedure SetBusinessTypeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -607,7 +577,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT."BET FN Business Type" := Customer_PT."BET FN Business Type";
     end;
 
-    [Scope('OnPrem')]
     procedure SetInvoiceSettingsFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -615,7 +584,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT."BET FN Invoice Copies" := Customer_PT."Invoice Copies";
     end;
 
-    [Scope('OnPrem')]
     procedure SetAgentNoFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -623,7 +591,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.Validate(SalesHeader_PT."BET FN Agent No", Customer_PT."BET FN Agent No");
     end;
 
-    [Scope('OnPrem')]
     procedure SetSupplierConditionFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -632,7 +599,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT.Validate(SalesHeader_PT."BET FN Supplier Condition", Customer_PT."BET FN Def Condition");
     end;
 
-    [Scope('OnPrem')]
     procedure SetDefShipToAddrFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -641,7 +607,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT.Validate(SalesHeader_PT."Ship-to Code", Customer_PT."BET FN Def Ship To Address");
     end;
 
-    [Scope('OnPrem')]
     procedure SetWhseShipSettingsFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -652,7 +617,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfShipToAddressesExist(Customer_PT: Record Customer)
     var
         ShiptoAddress_LT: Record "Ship-to Address";
@@ -670,7 +634,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ClearSupplierCondition(SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 03.09.2019
@@ -682,7 +645,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
                 SalesHeader_PT.Validate(SalesHeader_PT."BET FN Supplier Condition", '');
     end;
 
-    [Scope('OnPrem')]
     procedure SkipUpdateAmounts(SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled_P: Boolean)
     begin
         // beterna SKe 04.09.2019
@@ -692,7 +654,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
             IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SkipCheckCreditLimit(var SalesHeader_PT: Record "Sales Header"; var IsHandled_P: Boolean)
     begin
         // beterna SKe 05.09.2019
@@ -700,7 +661,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSeasonColour(Type_P: Option; OrderType_P: Code[10]): Boolean
     var
         OrderType_LT: Record "BET FN Order Type";

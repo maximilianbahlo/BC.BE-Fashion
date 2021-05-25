@@ -255,7 +255,6 @@ table 5079390 "BET FN Receipt Book"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldReceiptBook_PT: Record "BET FN Receipt Book"): Boolean
     begin
         ReceiptBook_GT := Rec;
@@ -273,7 +272,6 @@ table 5079390 "BET FN Receipt Book"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWhseReceipt(var ReceiptBook_PT: Record "BET FN Receipt Book")
     var
         PurchHeader_LT: Record "Purchase Header";

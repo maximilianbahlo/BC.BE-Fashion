@@ -11,7 +11,6 @@ codeunit 5138699 "BET FN Phys Invt Ord Post Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePhysInventoryManagement(PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; PstdPhysInvtOrderHdr_PT: Record "Pstd. Phys. Invt. Order Hdr")
     var
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";
@@ -31,7 +30,6 @@ codeunit 5138699 "BET FN Phys Invt Ord Post Func"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDifferenceValue(PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; PstdPhysInvtOrderHdr_PT: Record "Pstd. Phys. Invt. Order Hdr")
     var
         PstPhysInvOrderLine_LT: Record "Pstd. Phys. Invt. Order Line";
@@ -48,7 +46,6 @@ codeunit 5138699 "BET FN Phys Invt Ord Post Func"
         PstdPhysInvtOrderHdr_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsOnItemJnlPostLine(var ItemJournalLine: Record "Item Journal Line"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     begin
         // beterna SKe 29.01.2020

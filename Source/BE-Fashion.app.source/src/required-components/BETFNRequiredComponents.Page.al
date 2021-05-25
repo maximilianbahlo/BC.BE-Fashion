@@ -1135,12 +1135,10 @@ page 5079485 "BET FN Required Components"
         [InDataSet]
         "50Attention": Boolean;
 
-    [Scope('OnPrem')]
     procedure UpdateForm()
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure "ÜbergebeKopf"("ÜbergabeKopf": Record "BET FN Required Components")
     begin
         TempRequiredComponents.Reset();
@@ -1148,7 +1146,6 @@ page 5079485 "BET FN Required Components"
         Clear(TempRequiredComponents);
     end;
 
-    [Scope('OnPrem')]
     procedure "ÜbergebeZeile"("ÜbergabeOrderauskunftzeile": Record "BET FN Required Components")
     begin
         TempRequiredComponents.Init();
@@ -1156,7 +1153,6 @@ page 5079485 "BET FN Required Components"
         TempRequiredComponents.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure SetForeColor(L_FieldName: Text[80])
     var
         L_Wert: Integer;

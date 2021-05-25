@@ -1222,13 +1222,11 @@ report 5079231 "BET FN Sales Return Receipt FN"
         SizeLbl: Label 'Size';
         ColourLbl: Label 'Colour';
 
-    [Scope('OnPrem')]
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(20) <> '';
     end;
 
-    [Scope('OnPrem')]
     procedure GetReportNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

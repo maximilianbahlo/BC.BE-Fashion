@@ -98,7 +98,6 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
         CopyWithoutLocationFilterQst: Label 'Do you really want to copy without Location Filter?';
         CancelledByUserErr: Label 'Cancelled by user.';
 
-    [Scope('OnPrem')]
     procedure SetMatrix(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
         TempInventoryMatrixRec_GTT := InventoryMatrixRec_PT;

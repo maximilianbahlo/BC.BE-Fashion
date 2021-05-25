@@ -16,13 +16,11 @@ codeunit 5407562 "BET FN DotNet Graphics FN"
     var
         DotNetGraphics: DotNet Graphics;
 
-    [Scope('OnPrem')]
     procedure GetGraphics(var DotNetGraphics2: DotNet Graphics)
     begin
         DotNetGraphics2 := DotNetGraphics;
     end;
 
-    [Scope('OnPrem')]
     procedure SetGraphics(var DotNetGraphics2: DotNet Graphics)
     begin
         DotNetGraphics := DotNetGraphics2;

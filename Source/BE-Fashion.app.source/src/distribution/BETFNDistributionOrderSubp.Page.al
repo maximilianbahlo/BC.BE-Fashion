@@ -601,7 +601,6 @@ page 5079294 "BET FN Distribution Order Subp"
         [InDataSet]
         Field30Visible_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetFieldsEditable()
     var
         Editable_L: Boolean;
@@ -645,7 +644,6 @@ page 5079294 "BET FN Distribution Order Subp"
         // ..BEDAV DAN #790
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLot(LP_Anzeige: Boolean)
     begin
         LotVisible_G := LP_Anzeige;
@@ -663,7 +661,6 @@ page 5079294 "BET FN Distribution Order Subp"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         // BEDAV USC 11.02.13..
@@ -713,7 +710,6 @@ page 5079294 "BET FN Distribution Order Subp"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DisplaySizes()
     var
         IntegerBuffer_L: Integer;

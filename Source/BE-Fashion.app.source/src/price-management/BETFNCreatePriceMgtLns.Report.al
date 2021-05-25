@@ -148,27 +148,23 @@ report 5079251 "BET FN Create Price Mgt Lns"
         HideDialog_G: Boolean;
         CalledWithItemFilters_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure HideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetReductionLine(var GrossSalesPriceRedLine_PT: Record "BET FN Price Mgt Line")
     begin
         GrossSalesPriceRedLine_PT.Reset();
         GrossSalesPriceRedLine_PT := PriceManagementLine_GT;
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemFilters(var Item_PT: Record Item)
     begin
         CalledWithItemFilters_G := true;
         Item_GT.CopyFilters(Item_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetProposeReductionValue(ReductionValue_P: Decimal)
     begin
         ProposeReductionValue_G := ReductionValue_P;

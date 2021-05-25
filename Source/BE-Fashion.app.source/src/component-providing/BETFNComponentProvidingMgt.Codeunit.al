@@ -11,7 +11,6 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateComponentProvidingLinesFromPurchaseOrder(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr")
     var
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
@@ -126,7 +125,6 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         UpdateInventory(ComponentProvidingHeader_PT, false, false);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateInventory(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ShowDialog_P: Boolean; ConfirmIfCalcQuantity_P: Boolean)
     var
         ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
@@ -169,7 +167,6 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateInventoryForOneLine(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; var ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; CalcQuantity_P: Boolean)
     var
         Inventory_L: Decimal;
@@ -340,7 +337,6 @@ codeunit 5407731 "BET FN Component Providing Mgt"
             exit(0);
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchaseOrders(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -370,7 +366,6 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         Page.RunModal(0, PurchaseHeader_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallRegisterComponentProviding(var ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; AskConfirm_P: Boolean)
     var
         ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
@@ -401,7 +396,6 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         RegisterCompProvidingMgt_LC.Run(ComponentProvidingHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAvailableInventory(ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; ThrowError_P: Boolean): Boolean
     var
         Inventory_L: Decimal;

@@ -452,7 +452,6 @@ page 5079212 "BET FN Lot Line Subpage"
         [InDataSet]
         Field20Editable_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Lot Line")
     begin
         Clear(SizeCaption_G);
@@ -478,7 +477,6 @@ page 5079212 "BET FN Lot Line Subpage"
         SizeCaption_G[20] := SizeRunLine_PT."Field 20";
     end;
 
-    [Scope('OnPrem')]
     procedure CheckVariantExists(LotLine_PT: Record "BET FN Lot Line"; FieldNo_P: Integer) ItemVarFound: Boolean
     var
         ItemVar_LT: Record "Item Variant";
@@ -606,7 +604,6 @@ page 5079212 "BET FN Lot Line Subpage"
             Field20Editable_G := false;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text[30]
     begin
         if SizeCaption_G[FieldNo_P] = '' then
@@ -623,7 +620,6 @@ page 5079212 "BET FN Lot Line Subpage"
             FieldEmphasize_G := false;
     end;
 
-    [Scope('OnPrem')]
     procedure CallTempLotMatrix(LotHeader_PT: Record "BET FN Lot Header"; AllColours_P: Boolean)
     var
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";

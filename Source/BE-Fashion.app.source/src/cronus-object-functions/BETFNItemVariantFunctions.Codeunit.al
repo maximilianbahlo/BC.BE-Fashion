@@ -15,7 +15,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAttribChangeOK_FN(var ItemVariant_PT: Record "Item Variant") Empty: Boolean
     var
         ItemEntry_LT: Record "Item Ledger Entry";
@@ -79,7 +78,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
         exit(Empty);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAttributHasVariant_FN(var ItemVariant_PT: Record "Item Variant")
     var
         Item_LT: Record Item;
@@ -103,7 +101,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
               ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour", ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfDeletionIsAllowed(var ItemVariant_PT: Record "Item Variant")
     var
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
@@ -115,7 +112,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
         FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfProdBomLineExists_FN(var ItemVariant_PT: Record "Item Variant")
     var
         ProdBOMLine_LT: Record "Production BOM Line";
@@ -134,7 +130,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure RenameIsNotAllowed(var ItemVariant_PT: Record "Item Variant")
     var
         RenameNotAllowedErr: Label 'Rename is not allowed.';

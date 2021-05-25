@@ -107,13 +107,11 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
         PackageHeader_GT: Record "BET FN Package Header";
         TempPackageLine_GTT: Record "BET FN Package Line" temporary;
 
-    [Scope('OnPrem')]
     procedure SetPackageHeader(PackageHeader_PT: Record "BET FN Package Header")
     begin
         PackageHeader_GT := PackageHeader_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLines(PackageHeader_PT: Record "BET FN Package Header")
     var
         PackageLine_LT: Record "BET FN Package Line";

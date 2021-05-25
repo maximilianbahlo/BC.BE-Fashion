@@ -580,7 +580,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         [InDataSet]
         ShowVendorColours_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure CreateItem()
     var
         Item_LT: Record Item;
@@ -605,7 +604,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure MatrixOpenPrefacing()
     var
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
@@ -641,7 +639,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Clear(PurchaseLineMatrix_LP);
     end;
 
-    [Scope('OnPrem')]
     procedure MatrixOpenStockReceipt()
     var
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
@@ -666,7 +663,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Clear(PurchaseLineMatrix_LP);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowIDNREntries()
     var
         ReservationEntry_LT: Record "Reservation Entry";
@@ -692,7 +688,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Page.RunModal(Page::"BET FN ID No Reserv Entrs", ReservationEntry_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure DefNewVendorItem()
     var
         NewVendorItemQst: Label 'New Vendor Item with the same Vendor Item No.?';
@@ -716,7 +711,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Rec.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CallPurchaseLineMatrix(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
     var
         BETFNPurchLineMatrixLot: Page "BET FN Purch Line Matrix Lot";
@@ -727,7 +721,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         BETFNPurchLineMatrixLot.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure CancelSelectedLines(IsCancel_P: Boolean)
     var
         PurchLine_LT: Record "Purchase Line";
@@ -780,7 +773,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetVendorColourVisible(VendorNo_P: Code[20])
     var
         Vendor_LT: Record Vendor;
@@ -792,7 +784,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         CurrPage.Update();  //beterna DAN 15.11.17
     end;
 
-    [Scope('OnPrem')]
     procedure GetOrderLines_FN(PurchaseLine_PT: Record "Purchase Line")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";

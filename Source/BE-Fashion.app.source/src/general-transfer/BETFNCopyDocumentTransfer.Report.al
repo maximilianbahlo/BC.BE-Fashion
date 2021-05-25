@@ -118,7 +118,6 @@ report 5079234 "BET FN Copy Document Transfer"
         TransferFromName_G: Text[50];
         TransferToName_G: Text[50];
 
-    [Scope('OnPrem')]
     procedure SetTransferHeader(var NewTransferHeader_PT: Record "Transfer Header")
     begin
         NewTransferHeader_PT.TestField("No.");

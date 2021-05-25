@@ -75,7 +75,6 @@ table 5232608 "BET FN Control Line Co Setup"
     {
     }
 
-    [Scope('OnPrem')]
     procedure InitTable()
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";

@@ -523,7 +523,6 @@ report 5407619 "BET FN Price Level Analysis"
         MainWaregroupDescr_G: Text;
         EvaluationPeriodText_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

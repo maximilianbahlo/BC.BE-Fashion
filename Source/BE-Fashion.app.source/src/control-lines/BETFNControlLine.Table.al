@@ -1205,7 +1205,6 @@ table 5232609 "BET FN Control Line"
         InventoryPeriod_GT: Record "Inventory Period";
         RecordRef_GTR: RecordRef;
 
-    [Scope('OnPrem')]
     procedure CreateICControlLines(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
@@ -1250,7 +1249,6 @@ table 5232609 "BET FN Control Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateJobQueueControlLines(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
@@ -1299,7 +1297,6 @@ table 5232609 "BET FN Control Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEDIControlLines(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
@@ -1484,7 +1481,6 @@ table 5232609 "BET FN Control Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWWSControlLines(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
@@ -1528,7 +1524,6 @@ table 5232609 "BET FN Control Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateFICOControlLines(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
@@ -1594,7 +1589,6 @@ table 5232609 "BET FN Control Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcTransitLocationFilter() Return_RP: Text
     var
         Location_LT: Record Location;
@@ -1614,7 +1608,6 @@ table 5232609 "BET FN Control Line"
         exit(Return_RP);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateURL(ClientType_P: Option Current,Default,Windows,Web,SOAP,ODATA; Company_P: Text; ObjectType_P: Option "Table","Page","Report","Codeunit","Query","XMLport"; ObjectID_P: Integer; RecordID_P: Integer; var RecRef_PTR: RecordRef)
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
@@ -1878,7 +1871,6 @@ table 5232609 "BET FN Control Line"
         // ...BEDAV YB 22.02.2017
     end;
 
-    [Scope('OnPrem')]
     procedure RunURL(URL_P: Text)
     begin
         // BEDAV YB 22.02.2017 #874...

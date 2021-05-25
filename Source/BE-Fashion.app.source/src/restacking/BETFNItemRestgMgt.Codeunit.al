@@ -17,7 +17,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
             until ItemLedgerEntry_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateSalesMargin(var BETFNItemRestgFromLoc_PT: Record "BET FN Item Restg From Loc"; StartDate_P: Date; EndDate_P: Date; ShowMessage_P: Boolean)
     var
         ValueEntry_LT: Record "Value Entry";
@@ -64,7 +63,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
             Message(SalesMargin_Msg, BETFNItemRestgFromLoc_PT."Sales Margin last 30 Days", SalesValue_P, PurchValue_P, StartDate_P, EndDate_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateValuesFromLocation(var BETFNItemRestgFromLoc_PT: Record "BET FN Item Restg From Loc"; CalculationDate_P: Date)
     begin
         if BETFNItemRestgFromLoc_PT."Location Code" <> '' then begin
@@ -79,7 +77,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         CalculateSalesMargin(BETFNItemRestgFromLoc_PT, CalculationDate_P - 30, CalculationDate_P, false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSalesQuantityFromLocation(BETFNItemRestgFromLoc_PT: Record "BET FN Item Restg From Loc"; StartDate_P: Date; EndDate_P: Date) Return: Decimal
     var
         BETFNItemRestgKeyDataMgt_LC: Codeunit "BET FN Item Restg Key Data Mgt";
@@ -100,7 +97,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
             Return := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemColours(var BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header")
     var
         BETFNItemRestgItemColours_LR: Report "BET FN Item Restg Item Colours";
@@ -115,7 +111,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         BETFNItemRestgItemColours_LR.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure GetFromLocations(var BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header")
     var
         BETFNItemRestgLocations_LR: Report "BET FN Item Restg Locations";
@@ -130,7 +125,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         BETFNItemRestgLocations_LR.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure GetToLocations(var BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header")
     var
         BETFNItemRestgLocations_LR: Report "BET FN Item Restg Locations";
@@ -145,7 +139,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         BETFNItemRestgLocations_LR.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateColourFromLocation(var BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header")
     var
         BETFNItemRestgFromLoc_LT: Record "BET FN Item Restg From Loc";
@@ -292,7 +285,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateColourFromLocation(BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header"; var BETFNItemRestgOutboundQty_PT: Record "BET FN Item Restg Outbound Qty") Return: Boolean
     var
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
@@ -451,7 +443,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         BETFNItemRestgOutboundQty_PT."Sales Margin %" := BETFNItemRestgOutboundQty_PT."Sales Margin" * 100;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateColourToLocation(var BETFNItemRestgToLoc_PT: Record "BET FN Item Restg To Loc"; var BETFNItemRestgItemColour_PT: Record "BET FN Item Restg Item Colour"; InsertWhat_P: Option Colour,Location)
     var
         BETFNItemRestgHeader_LT: Record "BET FN Item Restg Header";
@@ -492,7 +483,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateAVQToLocation(BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header"; var BETFNItemRestgColourToLoc_PT: Record "BET FN Item Restg Colour ToLoc")
     var
         BETFNItemRestgKeyDataMgt_LC: Codeunit "BET FN Item Restg Key Data Mgt";
@@ -519,7 +509,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateToLocationAVQAndReceivingSequence(BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header"; ShowDialog_P: Boolean)
     var
         BETFNItemRestgColourToLoc_LT: Record "BET FN Item Restg Colour ToLoc";
@@ -563,7 +552,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure WriteColourToLocation(BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header"; BETFNItemRestgToLoc_PT: Record "BET FN Item Restg To Loc"; BETFNItemRestgItemColour_PT: Record "BET FN Item Restg Item Colour")
     var
         BETFNItemRestgColourToLoc_LT: Record "BET FN Item Restg Colour ToLoc";
@@ -678,7 +666,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         BETFNItemRestgColourToLoc_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure GetOutboundQty(BETFNItemRestgFromLoc_PT: Record "BET FN Item Restg From Loc"; BETFNItemRestgOutboundQty_PT: Record "BET FN Item Restg Outbound Qty") GiveAwayQty: Decimal
     begin
         BETFNItemRestgFromLoc_PT.TestField("Document No.");
@@ -696,7 +683,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetInboundQty(var BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header")
     var
         BETFNItemRestgOutboundQty_LT: Record "BET FN Item Restg Outbound Qty";
@@ -829,7 +815,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         BETFNItemRestgHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseForScanning(var BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header")
     var
         BETFNItemRestgScanRequest_LT: Record "BET FN Item Restg Scan Request";
@@ -928,7 +913,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         BETFNItemRestgHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure WriteEntry(var BETFNItemRestgQtyStat_PTT: Record "BET FN Item Restg Qty Stat" temporary; BETFNItemRestgInboundQty_PT: Record "BET FN Item Restg Inbound Qty"; FromLocation_P: Boolean)
     var
         BETFNItemRestgOutboundQty_LT: Record "BET FN Item Restg Outbound Qty";
@@ -1068,7 +1052,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
                     Code_L[1], Description_L[1], Location1_L, '', '', Inventory_L[1], RestackingQty_L, FromLocation_P, Direction_L[2]);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertEntry(var BETFNItemRestgQtyStat_PTT: Record "BET FN Item Restg Qty Stat" temporary; BETFNItemRestgInboundQty_PT: Record "BET FN Item Restg Inbound Qty"; Grouping_P: Integer; Code_P: Code[50]; Description_P: Text; Location1_P: Code[10]; Location2_P: Code[10]; Colour_P: Code[80]; Inventory_P: Decimal; RestackingQty_P: Decimal; FromLocation_P: Boolean; Direction_P: Option " ","Give Away",Receive)
     var
         LocationCount_L: Integer;
@@ -1103,7 +1086,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateToLocationCount(DocumentNo_P: Code[20]; FromLocationCode_P: Code[10]) Return: Integer
     var
         BETFNItemRestgToLocCount_LQ: Query "BET FN Item Restg To Loc Count";
@@ -1116,7 +1098,6 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         BETFNItemRestgToLocCount_LQ.Close();
     end;
 
-    // [Scope('OnPrem')]
     // procedure ResetStatus(var BETFNRestgHeader_PT: Record "BET FN Restg Header")
     // var
     //     BETFNRestgItemColour_LT: Record "BET FN Restg Item Colour";

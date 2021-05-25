@@ -70,19 +70,16 @@ codeunit 5407704 "BET FN EDI Import Message"
         SourceType_G: Text;
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetInEdiSourceType(SourceType_P: Text)
     begin
         SourceType_G := SourceType_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetFileName(FileName_P: Text)
     begin
         FileName_G := FileName_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;

@@ -2169,7 +2169,6 @@ page 5138671 "BET FN Model Card"
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
-    [Scope('OnPrem')]
     procedure EnablePlanningControls()
     var
         PlanningGetParam: Codeunit "Planning-Get Parameters";
@@ -2213,7 +2212,6 @@ page 5138671 "BET FN Model Card"
         OverflowLevelEnable := OverflowLevelEnabled;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDim()
     var
         FashionDefDim_LT: Record "BET FN Fashion Default Dim";
@@ -2234,7 +2232,6 @@ page 5138671 "BET FN Model Card"
         FDim10Editable := DimEdit_L[10];
     end;
 
-    [Scope('OnPrem')]
     procedure SetActionsVisible(Item_PT: Record Item)
     var
         ProcessChainHeader_LT: Record "BET FN Process Chain Header";

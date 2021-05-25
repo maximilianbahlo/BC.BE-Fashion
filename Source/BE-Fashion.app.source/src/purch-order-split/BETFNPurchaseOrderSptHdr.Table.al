@@ -260,7 +260,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesManagement_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldPurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr"): Boolean
     var
         PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
@@ -275,7 +274,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateShippingAgentServiceMethod(var PurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr")
     var
         ShippingAgentServices_LT: Record "Shipping Agent Services";
@@ -296,7 +294,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcLeadTime(FieldNo_P: Integer)
     begin
         case FieldNo_P of
@@ -316,7 +313,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePurchaseOrderSplitLines(PurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr"; FieldNo_P: Integer)
     var
         PurchaseOrderSplitLine_LT: Record "BET FN Purchase Order Split Ln";

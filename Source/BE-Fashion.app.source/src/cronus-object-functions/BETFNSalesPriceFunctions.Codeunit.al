@@ -11,7 +11,6 @@ codeunit 5232571 "BET FN Sales Price Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeValidateCurrencyCode_FN(var SalesPrice_PT: Record "Sales Price"; var xSalesPrice_PT: Record "Sales Price"; CurrFieldNo_P: Integer)
     var
         CustomerPriceGroup_LT: Record "Customer Price Group";
@@ -24,7 +23,6 @@ codeunit 5232571 "BET FN Sales Price Functions"
                 SalesPrice_PT.TestField(SalesPrice_PT."Currency Code", CustomerPriceGroup_LT."BET FN Currency Code");
     end;
 
-    [Scope('OnPrem')]
     procedure OnValidateSalesCodeOnAfterGetCustomerPriceGroup_FN(var SalesPrice_PT: Record "Sales Price"; CustomerPriceGroup_PT: Record "Customer Price Group")
     begin
         // beterna KWE 30.08.2019

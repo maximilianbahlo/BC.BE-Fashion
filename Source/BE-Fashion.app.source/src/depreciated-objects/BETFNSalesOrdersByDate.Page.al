@@ -114,7 +114,6 @@ page 5079319 "BET FN Sales Orders By Date"
         MATRIX_CurrSetLength: Integer;
         MATRIX_SetWanted: Option Initial,Previous,Same,Next;
 
-    [Scope('OnPrem')]
     procedure SetColumns(SetWanted: Option Initial,Previous,Same,Next)
     var
         MatrixMgt: Codeunit "Matrix Management";

@@ -481,7 +481,6 @@ table 5138678 "BET FN Model Procedure Line"
         CalledByRelease_G: Boolean;
         SkipConfirmation_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure FashionGetVariant(var ModProcLine_PT: Record "BET FN Model Procedure Line")
     var
         FashVariant_LT: Record "Item Variant";
@@ -505,7 +504,6 @@ table 5138678 "BET FN Model Procedure Line"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateVendorSampleOrder(var ModProcLine_PT: Record "BET FN Model Procedure Line"; QtyType_P: Option OneVariant,OneVariantPerColour,AllVariants; SourceDate_P: Date)
     var
         PurchSetup_LT: Record "Purchases & Payables Setup";
@@ -667,7 +665,6 @@ table 5138678 "BET FN Model Procedure Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CLearDates(var ModelProcLine_PT: Record "BET FN Model Procedure Line")
     var
         ModelProcLine_LT: Record "BET FN Model Procedure Line";
@@ -682,7 +679,6 @@ table 5138678 "BET FN Model Procedure Line"
         ModelProcLine_LT.ModifyAll("Manual Due Date", false);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDueDate(var ModelProcLine_PT: Record "BET FN Model Procedure Line"; Direction_P: Option Forward,Backward)
     var
         ModelProcLine_LT: Record "BET FN Model Procedure Line";
@@ -881,7 +877,6 @@ table 5138678 "BET FN Model Procedure Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SuccessorExists(ModProcLine_PT: Record "BET FN Model Procedure Line"): Boolean
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -892,7 +887,6 @@ table 5138678 "BET FN Model Procedure Line"
         exit(not ModProcLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure OpenDocument(ModProcLine_LT: Record "BET FN Model Procedure Line")
     var
         SalesHead_LT: Record "Sales Header";
@@ -925,7 +919,6 @@ table 5138678 "BET FN Model Procedure Line"
             end
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCustomerSampleOrder(var ModProcLine_PT: Record "BET FN Model Procedure Line"; QtyType_P: Option OneVariant,OneVariantPerColour,AllVariants; SourceDate_P: Date)
     var
         SalesSetup_LT: Record "Sales & Receivables Setup";
@@ -1086,7 +1079,6 @@ table 5138678 "BET FN Model Procedure Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetTemplate(ModProcTempl_PT: Record "BET FN Model Procedure Tmplt"; ItemNo_P: Code[20])
     var
         ModProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";
@@ -1124,7 +1116,6 @@ table 5138678 "BET FN Model Procedure Line"
             until ModProcTemplLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ReCalcProcessChainPlanned(var ModProcLine_PT: Record "BET FN Model Procedure Line"; FirstCall_P: Boolean)
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -1165,7 +1156,6 @@ table 5138678 "BET FN Model Procedure Line"
             until ModProcLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcProcessChainPlanned(var ModProcLine_PT: Record "BET FN Model Procedure Line"; FirstCall_P: Boolean)
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -1210,7 +1200,6 @@ table 5138678 "BET FN Model Procedure Line"
             until ModProcLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ReCalcProcessChainDue(var ModProcLine_PT: Record "BET FN Model Procedure Line")
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -1244,7 +1233,6 @@ table 5138678 "BET FN Model Procedure Line"
             until ModProcLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcProcessChainDue(var ModProcLine_PT: Record "BET FN Model Procedure Line"; FirstCall_P: Boolean)
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -1308,21 +1296,18 @@ table 5138678 "BET FN Model Procedure Line"
             until ModProcLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSkipStatusCheck()
     begin
         //ML FD 20.04.12
         SkipStatusCheck_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalledByRelease()
     begin
         //ML FD 20.04.12
         CalledByRelease_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckOrderStatus(ProcLine_PT: Record "BET FN Model Procedure Line")
     // var
     //     PurchHeader_LT: Record "Purchase Header";
@@ -1351,7 +1336,6 @@ table 5138678 "BET FN Model Procedure Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetOrderStatus(var ProcLine_PT: Record "BET FN Model Procedure Line")
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -1408,7 +1392,6 @@ table 5138678 "BET FN Model Procedure Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetOrderStatus_AssistEdit(var ProcLine_PT: Record "BET FN Model Procedure Line")
     // var
     //     ProcessChainHeader_LT: Record "Process Chain Header";
@@ -1424,7 +1407,6 @@ table 5138678 "BET FN Model Procedure Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePurchOrderDates(OrderNo_P: Code[20])
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -1556,7 +1538,6 @@ table 5138678 "BET FN Model Procedure Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateProcessChain(OrderNo_P: Code[20]; Date_P: Date)
     var
         // ProcLine_LT: Record "Model Procedure Line";
@@ -1648,7 +1629,6 @@ table 5138678 "BET FN Model Procedure Line"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateProcessChainByField(TableNo_P: Integer; FieldNo_P: Integer; OrderNo_P: Code[20]; Date_P: Date)
     var
         ProcLine_LT: Record "BET FN Model Procedure Line";
@@ -1706,7 +1686,6 @@ table 5138678 "BET FN Model Procedure Line"
         UpdatePurchOrderDates(OrderNo_P);
     end;
 
-    [Scope('OnPrem')]
     procedure SetSkipConfirmation(Set_P: Boolean)
     begin
         //ML FD 25.11.12

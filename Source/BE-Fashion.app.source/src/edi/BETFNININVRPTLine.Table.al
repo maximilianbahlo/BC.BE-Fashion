@@ -281,7 +281,6 @@ table 5079466 "BET FN IN INVRPT Line"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVRPT Line", "Document No.", "Line No.");
     end;
 
-    [Scope('OnPrem')]
     procedure GetCurrency(): Code[10]
     var
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";

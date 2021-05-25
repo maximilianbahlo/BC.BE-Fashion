@@ -130,7 +130,6 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldDoc_PT: Record "BET FN Stock Shlf Prot Hdr"): Boolean
     begin
         StocktakingAreaHeader_GT := Rec;

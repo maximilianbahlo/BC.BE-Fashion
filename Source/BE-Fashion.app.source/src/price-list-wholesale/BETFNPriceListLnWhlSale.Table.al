@@ -1015,7 +1015,6 @@ table 5079393 "BET FN Price List Ln Whl Sale"
         PurchPriceCalcMgt_GC: Codeunit "Purch. Price Calc. Mgt.";
         CurrencyDate_G: Date;
 
-    [Scope('OnPrem')]
     procedure GetAlternativeSalesPrice()
     begin
         SalesPrice_GT.Init();

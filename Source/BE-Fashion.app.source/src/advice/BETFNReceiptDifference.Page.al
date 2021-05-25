@@ -408,7 +408,6 @@ page 5407710 "BET FN Receipt Difference"
         InvoicedStyle_G: Text;
         InvoicedHide_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ControlOnFormat()
     begin
         FontBold_G := Rec.Indentation = 0;
@@ -420,7 +419,6 @@ page 5407710 "BET FN Receipt Difference"
         InvoicedHide_G := Rec."Item No." = '';
     end;
 
-    [Scope('OnPrem')]
     procedure CallTempTableCreation()
     begin
         Rec.SetShowFinished(ShowFinished_G);
@@ -430,7 +428,6 @@ page 5407710 "BET FN Receipt Difference"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
     var
         RecRef_LRR: RecordRef;

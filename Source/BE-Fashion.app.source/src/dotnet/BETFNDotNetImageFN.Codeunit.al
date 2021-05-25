@@ -24,13 +24,11 @@ codeunit 5407560 "BET FN DotNet Image FN"
         DotNet_ImageFormat.SetImageFormat(DotNetImage.RawFormat());
     end;
 
-    [Scope('OnPrem')]
     procedure GetImage(var DotNetImage2: DotNet Image)
     begin
         DotNetImage2 := DotNetImage;
     end;
 
-    [Scope('OnPrem')]
     procedure SetImage(DotNetImage2: DotNet Image)
     begin
         DotNetImage := DotNetImage2;
@@ -62,7 +60,6 @@ codeunit 5407560 "BET FN DotNet Image FN"
         Height := DotNetImage.Height();
     end;
 
-    [Scope('OnPrem')]
     procedure Dispose()
     begin
         DotNetImage.Dispose();

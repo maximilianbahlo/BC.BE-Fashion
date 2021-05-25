@@ -182,7 +182,6 @@ xmlport 5407557 "BET FN WS Contact Import"
         WebshopChannel_G: Code[10];
         LineNo_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetWebshopChannel(WebshopChannel_P: Code[10])
     begin
         WebshopChannel_G := WebshopChannel_P;

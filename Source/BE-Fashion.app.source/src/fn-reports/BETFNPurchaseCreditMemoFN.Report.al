@@ -1936,7 +1936,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     // Text002: Label 'Total %1 Incl. VAT';
     // Text007: Label 'Total %1 Excl. VAT';
 
-    [Scope('OnPrem')]
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(16) <> '';
@@ -1952,7 +1951,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         exit(PurchaseCreditMemoTxt);
     end;
 
-    [Scope('OnPrem')]
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;

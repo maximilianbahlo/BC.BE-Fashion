@@ -58,7 +58,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="DestinationField4_P">The Target table PK field 4.</param>
     /// <param name="DeleteSourceDocuments_P">Delete fashion documents of source table (cut and paste).</param>
     /// <param name="Overwrite_P">Overwrite record if target exists already.</param>
-    [Scope('OnPrem')]
     procedure CopyFashionDocuments(SourceTable_P: Integer; SourceField1_P: Text[30]; SourceField2_P: Text[35]; SourceField3_P: Text[30]; SourceField4_P: Text[30]; DestinationTable_P: Integer; DestinationField1_P: Text[30]; DestinationField2_P: Text[30]; DestinationField3_P: Text[30]; DestinationField4_P: Text[30]; DeleteSourceDocuments_P: Boolean; Overwrite_P: Boolean)
     var
         FashionDocument_LT: Record "BET FN Fashion Document";
@@ -221,7 +220,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// Call the fashion document page.
     /// </summary>
     /// <param name="RecRef_PRR">The RecRef of the record for which the fashion documents should be edited.</param>
-    [Scope('OnPrem')]
     procedure EditFashionDocuments(RecRef_PRR: RecordRef)
     var
         FashionDocuments_LP: Page "BET FN Fashion Documents";
@@ -274,7 +272,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="RecRef_PRR">The RecRef of the source table of the fashion document.</param>
     /// <param name="FashionDocumentsArray_P">This array that will be filled with name and caption.</param>
     /// <param name="OptionValueCaption_P">The caption of an option if fieldref is an option.</param>
-    [Scope('OnPrem')]
     procedure FillFashionDocumentsArray(RecRef_PRR: RecordRef; var FashionDocumentsArray_P: array[4, 3] of Text; var OptionValueCaption_P: array[4] of Text)
     var
         ConfigValidateManagement_LC: Codeunit "Config. Validate Management";

@@ -11,7 +11,6 @@ codeunit 5232558 "BET FN Ship To Address Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfDeletionIsAllowed(var ShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
     var
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
@@ -25,7 +24,6 @@ codeunit 5232558 "BET FN Ship To Address Funcs"
         // ...BEDAV SF 16.02.16
     end;
 
-    [Scope('OnPrem')]
     procedure ThrowErrorOnRename(var ShiptoAddress_PT: Record "Ship-to Address"; var xShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
     var
         RenameNotAllowedErr: Label 'Renaming is not allowed.';

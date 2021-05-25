@@ -11,7 +11,6 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure PostedWhseShpmtShown_FN(PostedWhseShpmtLine_PT: Record "Posted Whse. Shipment Line"; SalesLine_PT: Record "Sales Line"): Boolean
     var
         PostedWhseShpmtLine_LT: Record "Posted Whse. Shipment Line";
@@ -52,7 +51,6 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInSalesLineFromSalesShipmentLine(SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesLine_PT: Record "Sales Line"; SalesOrderLine_PT: Record "Sales Line")
     var
         SalesInvHeader: Record "Sales Header";
@@ -66,7 +64,6 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         SalesLine_PT."BET FN Status" := SalesInvHeader.Status;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertDescriptionLineWithShipmentNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
     var
         PostedWhseShpmtLine_LT: Record "Posted Whse. Shipment Line";
@@ -112,7 +109,6 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure InsertDescriptionLineWithExternalDocNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
     var
         SalesHeaderOrder_LT: Record "Sales Header";
@@ -139,7 +135,6 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         // ...BEDAV SF 20.04.15
     end;
 
-    [Scope('OnPrem')]
     procedure InsertDescriptionLineWithShipToAddr(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
     var
         SalesShpmtHeader_LT: Record "Sales Shipment Header";

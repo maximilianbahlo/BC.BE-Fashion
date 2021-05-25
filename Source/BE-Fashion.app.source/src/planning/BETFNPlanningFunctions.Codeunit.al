@@ -24,7 +24,6 @@ codeunit 5138647 "BET FN Planning Functions"
         FixationOnDateNotPossibleErr: Label 'Fixierung auf Datumsebene nicht möglich. ';
         FixatingLinesLbl: Label 'Fixiere Zeilen...';
 
-    [Scope('OnPrem')]
     procedure CountBufferRecords_obsolete(DocNo_P: Code[20])
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -84,7 +83,6 @@ codeunit 5138647 "BET FN Planning Functions"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetRelatedBufferLines(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; Active_P: Boolean)
     var
         PlanDocLevelCurrent_LT: Record "BET FN Planning Document Level";
@@ -171,7 +169,6 @@ codeunit 5138647 "BET FN Planning Functions"
         //### ...080821
     end;
 
-    [Scope('OnPrem')]
     procedure PlanView_CheckForUnsavedLines(PlanDoc_PT: Record "BET FN Planning Document"): Boolean
     var
         PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -186,7 +183,6 @@ codeunit 5138647 "BET FN Planning Functions"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure FillTablesWithPercentage(DocNo_P: Code[20])
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -239,7 +235,6 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InitPlanningStatistic()
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -250,7 +245,6 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcInvStockRotation(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -375,7 +369,6 @@ codeunit 5138647 "BET FN Planning Functions"
         //PlanView_RT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CalcInvStockRotationVJ(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -498,14 +491,12 @@ codeunit 5138647 "BET FN Planning Functions"
             PlanView_RT."Ref. Inv. Turnover" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetMaxNoOfLevels(): Integer
     begin
         //### 090528
         exit(6);
     end;
 
-    [Scope('OnPrem')]
     procedure InitDescriptionOptions(PlanDoc_PT: Record "BET FN Planning Document"; var DescrOptions_R: array[6] of Option "Code",Description,Both)
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -525,7 +516,6 @@ codeunit 5138647 "BET FN Planning Functions"
         //### ...BEDAV LINK 110923
     end;
 
-    [Scope('OnPrem')]
     procedure GetDescriptionArray(PlanView_PT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; var DescrArray_R: array[6] of Text[50]; DescrOptions_P: array[6] of Option "Code",Description,Both; var LineInformation_R: Text)
     var
         Separator_L: Text;
@@ -629,7 +619,6 @@ codeunit 5138647 "BET FN Planning Functions"
         //### ...BEDAV ASH 160122
     end;
 
-    [Scope('OnPrem')]
     procedure SetLinesFixed(PlanView_PT: Record "BET FN Planning View")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -723,7 +712,6 @@ codeunit 5138647 "BET FN Planning Functions"
         Window_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure SetFixedLinesOnUpperLevels(PlanView_PT: Record "BET FN Planning View")
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -768,7 +756,6 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckActualLine(PlanDoc_PT: Record "BET FN Planning Document"; Date_P: Date): Boolean
     begin
         //### Fkt. liefert für Kontrollbeleg für vergangene Monate true, sonst false
@@ -776,7 +763,6 @@ codeunit 5138647 "BET FN Planning Functions"
               (Date_P < CalcDate('<CM +1D>', WorkDate())));
     end;
 
-    [Scope('OnPrem')]
     procedure CreateStructureTemplate(var PlanDoc_RT: Record "BET FN Planning Document"; PlanType_P: Code[20]; ShowDialog_P: Boolean)
     var
         PlanType_LT: Record "BET FN Planning Type";
@@ -890,7 +876,6 @@ codeunit 5138647 "BET FN Planning Functions"
             Error(CouldNotCreateReceiptLevelErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLevelFromTemplate(DateTime_P: DateTime; IndexCode_P: Code[20]; IndexTableNo_P: Integer; IndexDescription_P: Text[100]; DocNo_P: Code[20]; LevelVert_P: Integer; UseDateLevel_P: Boolean)
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -969,7 +954,6 @@ codeunit 5138647 "BET FN Planning Functions"
         //### ...091208
     end;
 
-    [Scope('OnPrem')]
     procedure InitCaptionArrayRefValues(var CaptionArray_R: array[100] of Text[50]; PlanDoc_PT: Record "BET FN Planning Document")
     begin
         Clear(CaptionArray_R);
@@ -1078,7 +1062,6 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ChangeLevel(Direction_P: Integer; var CurrentView_PT: Record "BET FN Planning View"; var PlanView_RT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; var IndexFilter1_R: Text[1024]; var IndexFilter2_R: Text[1024]; var IndexFilter3_R: Text[1024]; var IndexFilter4_R: Text[1024]; var IndexFilter5_R: Text[1024]; var IndexFilter6_R: Text[1024]; var DateFilterActivated_R: Boolean; DateFilter_P: Text[1024]; var QuickAccess_R: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6): Boolean
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -1302,7 +1285,6 @@ codeunit 5138647 "BET FN Planning Functions"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDim(DocNo_P: Code[20]; Level_P: Integer; var IndexCaption_R: array[6] of Text[50])
     begin
         //### dynamische Captions der Indexspalten:
@@ -1314,7 +1296,6 @@ codeunit 5138647 "BET FN Planning Functions"
         IndexCaption_R[6] := '13,' + DocNo_P + ',' + Format(Level_P) + ',6';
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateFilterText(var FilterText_R: Text[1024]; IndexTextArray_P: array[10] of Text; IndexFilterArray_P: array[10] of Text; DateText_P: Text; DateFilter_P: Text; DateFilterActivated_P: Boolean)
     begin
         //### Anzeige der Filtereinstellungen
@@ -1337,7 +1318,6 @@ codeunit 5138647 "BET FN Planning Functions"
             FilterText_R := CopyStr(FilterText_R + ' ' + DateText_P + ': ' + DateFilter_P + ';', 1, 1024);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLevelText(var LevelText_R: Text; IndexTextArray_P: array[10] of Text; DateFilterActivated_P: Boolean; QuickAccess_P: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6; DateText_P: Text)
     var
         TotalLbl: Label 'Total';
@@ -1390,7 +1370,6 @@ codeunit 5138647 "BET FN Planning Functions"
         LevelText_R := DelChr(LevelText_R, '>', ';');
     end;
 
-    [Scope('OnPrem')]
     procedure SetCurrentFiltersToRec(var PlanView_RT: Record "BET FN Planning View"; IndexFilterArray_P: array[10] of Text; DateFilterActivated_P: Boolean; DateFilter_P: Text)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -1458,7 +1437,6 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanView_RT.FilterGroup(0);
     end;
 
-    [Scope('OnPrem')]
     procedure SetQuickAccessFilter(PlanView_PT: Record "BET FN Planning View"; QuickAccess_P: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6; Direction_P: Integer; var IndexFilterArray_R: array[10] of Text; var DateFilter_R: Text): Boolean
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -1666,7 +1644,6 @@ codeunit 5138647 "BET FN Planning Functions"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDateDescriptions(var Date_RTT: Record Date temporary; PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -1698,7 +1675,6 @@ codeunit 5138647 "BET FN Planning Functions"
             until PlanDocDateRef_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure DeletePlanningEntries(DocNo_P: Code[20])
     var
         PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";
@@ -1716,7 +1692,6 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateTempBufferSelection(var PlanView_PT: Record "BET FN Planning View"; var PlanBuffer_RTT: Record "BET FN Planning Doc Lvl Buf" temporary)
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -1770,7 +1745,6 @@ codeunit 5138647 "BET FN Planning Functions"
             until PlanView_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyPlanningValuesWithinDocument(DocNo_P: Code[20]; Level_P: Integer; SrcIndex_P: Code[20]; DestIndex_P: Code[20]; SrcView_PT: Record "BET FN Planning View")
     var
         SrcCube_LT: Record "BET FN Planning Value Cube";

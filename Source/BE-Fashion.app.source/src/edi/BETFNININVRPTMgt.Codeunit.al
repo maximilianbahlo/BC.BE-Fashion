@@ -21,7 +21,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ImportFromFile(FileName_P: Text[250])
     var
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
@@ -211,7 +210,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure BatchCheckInInvrpt(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header")
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -241,7 +239,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckININVRPT(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -583,7 +580,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(not ININVRPTLine_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckININVRPTGLN(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -714,7 +710,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(not ININVRPTHeader_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure GetEDIPartnerFromGLN(GLN_P: Text[13]; Parameter_P: Text[35]; var EDIPartner_P: Code[10]): Boolean
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
@@ -735,7 +730,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCustomerLocationFromGLN(GLN_P: Text[13]; var CustomerNo_P: Code[20]; var LocationCode_P: Code[10]; var EDIPartner_P: Code[10]; var ErrorText_P: Text): Boolean
     var
         Customer_LT: Record Customer;
@@ -771,7 +765,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckExistingPhysInventoryOrder(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; var ErrorText_P: Text[80]): Boolean
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -803,7 +796,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure BatchProcessInInvrpt(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; FileImport_P: Boolean)
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -827,7 +819,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartProcessInInvrpt(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; FileImport_P: Boolean)
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -845,7 +836,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInInvrpt(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; FileImport_P: Boolean): Boolean
     var
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
@@ -902,7 +892,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(true); //BEDAV BL 17.01.2017 (#815)
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessTransfer(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
     var
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
@@ -989,7 +978,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateItemJournalLine(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; LineNo_P: Integer; EntryType_P: Option Transfer,PositiveAdj,NegativeAdj; PostingDate_P: Date; Quantity_P: Decimal; LocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         ItemJournalLine_PT.Init();
@@ -1030,7 +1018,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ItemJournalLine_PT.Validate(Quantity, Quantity_P);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessTransitTransfer(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
     var
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
@@ -1090,7 +1077,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure PostTransitTransfer(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; TransferQty_P: Decimal; TransferFromLocation_P: Code[10]; TransferToLocation_P: Code[10])
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -1148,7 +1134,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInventoryWithdraw(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
     var
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
@@ -1247,7 +1232,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesOrderHeader(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; var SalesHeader_PT: Record "Sales Header"; ReturnToVendor_P: Boolean; CreateReturnOrder_P: Boolean)
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -1313,7 +1297,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         SalesHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesLine(var ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; SalesHeader_PT: Record "Sales Header"; Quantity_P: Decimal; var NextLineNo_P: Integer)
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -1358,7 +1341,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         SalesLine_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInventoryCorrection(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
     var
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
@@ -1477,7 +1459,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessReturnToVendor(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
     var
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
@@ -1527,7 +1508,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessPhysInventory(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
     var
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
@@ -1610,7 +1590,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePhysInventoryOrder(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header")
     var
         Item_LT: Record Item;
@@ -1656,7 +1635,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         CalcPhysInvtOrderLines.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePhysInventoryRecord(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header")
     begin
         PhysInvtRecordingHeader_PT.Init();
@@ -1672,7 +1650,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         PhysInvtRecordingHeader_PT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetPhysInventoryOrder(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"): Boolean
     var
         PhysInvtOrderReopen_LC: Codeunit "Phys. Invt. Order-Reopen";
@@ -1704,7 +1681,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
@@ -1727,7 +1703,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetIgnoreLine(var ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; SetIgnore_P: Boolean)
     var
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
@@ -1744,7 +1719,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateEAN(ININVRPTLine_PT: Record "BET FN IN INVRPT Line")
     var
         EAN_LT: Record "BET FN EAN";

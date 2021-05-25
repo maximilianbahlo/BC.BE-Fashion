@@ -166,14 +166,12 @@ page 5079448 "BET FN Calendar Subpage"
         [InDataSet]
         DescriptionAttention: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetCalendarCode(CalendarCode: Code[10])
     begin
         CurrCalendarCode := CalendarCode;
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateBaseCalendarChanges()
     begin
         BaseCalendarChange.Reset();
@@ -190,13 +188,11 @@ page 5079448 "BET FN Calendar Subpage"
         BaseCalendarChange.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure GetCurrentDate(): Date
     begin
         exit(Rec."Period Start");
     end;
 
-    [Scope('OnPrem')]
     procedure FashionSetCalendarCodeFilter(CalendarCode_P: Code[10]; CalendarPersonFilter_P: Text[250])
     begin
         CurrCalendarCode := CalendarCode_P;

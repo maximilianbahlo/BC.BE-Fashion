@@ -319,7 +319,6 @@ table 5079251 "BET FN Price Mgt Header"
 
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(PriceManagement_PT: Record "BET FN Price Mgt Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -336,7 +335,6 @@ table 5079251 "BET FN Price Mgt Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TestModStatus()
     var
         DocumentFinishedErr: Label 'This document is finished. Changes are not allowed.';

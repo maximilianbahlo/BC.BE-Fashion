@@ -608,7 +608,6 @@ report 5407615 "BET FN Sales Order Analysis"
         CustomerName_G: Text;
         ItemDescription_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

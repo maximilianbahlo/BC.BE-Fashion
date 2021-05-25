@@ -63,7 +63,6 @@ page 5407761 "BET FN EDI PRICAT FactBox"
         Season_G: Code[10];
         Brand_G: Code[10];
 
-    [Scope('OnPrem')]
     procedure ClearValue()
     begin
         Clear(Size_G);
@@ -73,7 +72,6 @@ page 5407761 "BET FN EDI PRICAT FactBox"
         Clear(Brand_G);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcValues()
     var
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";

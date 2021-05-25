@@ -448,7 +448,6 @@ page 5232557 "BET FN Advice"
         [InDataSet]
         CurrencyCodeEditable: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetFieldProperties()
     begin
         if not Rec."Automatically created" then begin
@@ -468,7 +467,6 @@ page 5232557 "BET FN Advice"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCommentExists(AdviceHeader_PT: Record "BET FN Advice Header"): Boolean
     var
         AdviceLine_LT: Record "BET FN Advice Line";

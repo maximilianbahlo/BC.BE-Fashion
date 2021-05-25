@@ -20,7 +20,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     var
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ImportFromFile(FileName_P: Text[250])
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
@@ -255,7 +254,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         BatchProcessInDESADV(TempINDESADVHeader_LTT, true);
     end;
 
-    [Scope('OnPrem')]
     procedure BatchCheckINDESADV(var INDESADVHeader_PT: Record "BET FN IN DESADV Header")
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
@@ -284,7 +282,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINDESADV(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"): Boolean
     var
         INDESADVLine_LT: Record "BET FN IN DESADV Line";
@@ -423,7 +420,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         exit(not INDESADVHeader_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINDESADVLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -519,7 +515,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         exit(not INDESADVLine_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckFields(var INDESADVLine_PT: Record "BET FN IN DESADV Line")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -572,7 +567,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure BatchProcessInDESADV(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; FileImport_P: Boolean): Boolean
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -606,7 +600,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartProcessInDESADV(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; FileImport_P: Boolean)
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -625,7 +618,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInDESADV(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; FileImport_P: Boolean): Boolean
     var
         TempINDESADVLine_LTT: Record "BET FN IN DESADV Line" temporary;
@@ -679,7 +671,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         //Error('ABBRUCH');
     end;
 
-    [Scope('OnPrem')]
     procedure CompressInDESADVLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PTT: Record "BET FN IN DESADV Line" temporary)
     var
         INDESADVLine_LT: Record "BET FN IN DESADV Line";
@@ -722,7 +713,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure StartManualProcessInDESADVforPurchaseOrder(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"): Boolean
     var
         TempINDESADVLine_LTT: Record "BET FN IN DESADV Line" temporary;
@@ -742,7 +732,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInDESADVforPurchaseOrder(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; FromProcessInDESADV_P: Boolean): Boolean
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -822,7 +811,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchaseLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; HasRemainingQty_P: Boolean): Boolean
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -917,7 +905,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         // exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInDESADVForPurchLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; var PurchaseHeader_PTT: Record "Purchase Header" temporary)
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -944,7 +931,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         CreatePurchLine(INDESADVHeader_PT, INDESADVLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure FindPurchHeader(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"): Boolean
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
@@ -1006,7 +992,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchHeader(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; var PurchaseHeader_PT: Record "Purchase Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1041,7 +1026,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT."Purchase Order No. (int.)" := PurchaseHeader_PT."No.";
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line")
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -1084,14 +1068,12 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT."Purchase Order Line No. (int.)" := PurchaseLine_LT."Line No.";
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInDESADVforWhseReceipt(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line")
     begin
         //Erstellung aller WE-Köpfe
         CreateWhseReceipts(INDESADVHeader_PT, INDESADVLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWhseReceipts(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line")
     var
         TempINDESADVLine_LTT: Record "BET FN IN DESADV Line" temporary;
@@ -1165,7 +1147,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWhseReceiptLines(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -1214,14 +1195,12 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         WarehouseReceiptLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure StartProcessManualPostWhseReceipts(var INDESADVHeader_PT: Record "BET FN IN DESADV Header")
     begin
         //Manuell die Wareneingänge aus IN DESADV buchen
         ProcessPostWhseReceipts(INDESADVHeader_PT, false);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessPostWhseReceipts(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; FromProcessInDESADV_P: Boolean)
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -1256,13 +1235,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetIgnoreLine(var INDESADVLine_PT: Record "BET FN IN DESADV Line"; SetIgnore_P: Boolean)
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
@@ -1281,7 +1258,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateEAN(var INDESADVLine_PT: Record "BET FN IN DESADV Line")
     var
         EAN_LT: Record "BET FN EAN";

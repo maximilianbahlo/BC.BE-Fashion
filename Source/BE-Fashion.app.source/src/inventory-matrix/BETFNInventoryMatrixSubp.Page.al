@@ -683,7 +683,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         [InDataSet]
         Field40Editable_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure CallInventoryMatrixCreation(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean; ShowWhsShipment_P: Boolean)
     var
         CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
@@ -693,7 +692,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
                                                    ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P); //BEDAV SF 22.02.16 ShowWhsShipment_P
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSize(InvMatrix: Record "BET FN Inventory Matrix")
     var
         RecRef_L: RecordRef;
@@ -708,7 +706,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
             SizeCaption_G[I_L] := '11,' + ConvertStr(InvMatrix."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(29 + I_L));
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteTmpLines()
     begin
         Rec.Reset();
@@ -718,7 +715,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetTmpRec(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
         InventoryMatrix_PT.DeleteAll();
@@ -732,13 +728,11 @@ page 5079315 "BET FN Inventory Matrix Subp"
         InventoryMatrix_PT.Reset();
     end;
 
-    [Scope('OnPrem')]
     procedure GetTmpRecSingle(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
         InventoryMatrix_PT := Rec;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfLineTypeEditable(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"): Boolean
     begin
         if InventoryMatrix_PT."Line Type" <> InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities" then
@@ -747,13 +741,11 @@ page 5079315 "BET FN Inventory Matrix Subp"
             exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemsWithInventoryOnly(ItemsWithInventoryOnly_P: Boolean)
     begin
         ItemsWithInventoryOnly_G := ItemsWithInventoryOnly_P;
     end;
 
-    [Scope('OnPrem')]
     procedure PrintInventoryMatrix()
     var
         PrintItemInfomatrix_LR: Report "BET FN Print Invt Info Mtx";
@@ -763,7 +755,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         PrintItemInfomatrix_LR.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure ColourForLineType(): Integer
     begin
         case Rec."Line Type" of
@@ -832,7 +823,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         // ...FN ROP 12.06.18
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDetails()
     var
         SalesLine_LT: Record "Sales Line";
@@ -906,7 +896,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         if SizeCaption_G[FieldNo_P] = '' then
@@ -915,7 +904,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
             exit(SizeCaption_G[FieldNo_P]);
     end;
 
-    [Scope('OnPrem')]
     procedure ActivateFirstLine()
     begin
         if Rec.FindFirst() then

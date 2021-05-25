@@ -669,43 +669,36 @@ page 5407520 "BET FN Item Search"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemFilter(ItemFilter_P: Text[1024])
     begin
         ItemSearch_GT."Item No. Filter" := ItemFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetColourFilter(ColourFilter_P: Text[1024])
     begin
         ItemSearch_GT."Colour Filter" := ColourFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCustFilter(CustFilter_P: Text[1024])
     begin
         ItemSearch_GT."Customer No. Filter" := CustFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetVendFilter(VendFilter_P: Text[1024])
     begin
         ItemSearch_GT."Vendor No. Filter" := VendFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetThemeFilter(ThemeFilter_P: Text[1024])
     begin
         ItemSearch_GT."Main Collection Filter" := ThemeFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetOnlyWithInventory(OnlyWithInventory_P: Boolean)
     begin
         OnlyWithInventory_G := OnlyWithInventory_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectedItemNo(): Code[20]
     begin
         exit(Rec."Item No.");

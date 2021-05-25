@@ -20,7 +20,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     var
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ImportFromFile(FileName_P: Text[250])
     var
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
@@ -400,7 +399,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         BatchProcessInINVOIC(TempININVOICHeaderTemp_LTT, true);
     end;
 
-    [Scope('OnPrem')]
     procedure AddInvDiscountToPurchInvCrM(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -456,7 +454,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PurchaseLine_LT.UpdateVATOnLines(0, PurchaseHeader_LT, PurchaseLine_LT, TempVATAmountLine_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateSumLineDiscount(var ININVOICLine_PT: Record "BET FN IN INVOIC Line"): Decimal
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -492,7 +489,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICLine_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateInInvoicAmount(var PurchaseHeader_PT: Record "Purchase Header"; var ININVOICHeader_PT: Record "BET FN IN INVOIC Header")
     begin
         // MR CZ 21.09.15
@@ -504,7 +500,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICHeader_PT."Amount Diff. % all Doc. (int.)" := Abs(ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)") / Abs(ININVOICHeader_PT."Amount all Doc. (int.)") * 100;
     end;
 
-    [Scope('OnPrem')]
     procedure BatchCheckININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header")
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -530,7 +525,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"): Boolean
     var
         Vendor_LT: Record Vendor;
@@ -856,7 +850,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         exit(not ININVOICHeader_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckFieldsHeader(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -900,7 +893,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         RecordRef_LTR.SetTable(ININVOICHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckININVOICLine(ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line"): Boolean
     var
         Vendor_LT: Record Vendor;
@@ -1147,7 +1139,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckFieldsLine(ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -1185,7 +1176,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         RecordRef_LTR.SetTable(ININVOICLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure FindPurchaseRcptLine(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line"; HasQtyRcdNotInvoiced_P: Boolean): Boolean
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -1252,7 +1242,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure FindPurchaseRetShptLine(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line"; HasQtyRcdNotInvoiced_P: Boolean): Boolean
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -1317,7 +1306,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure BatchProcessInINVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; FileImport_P: Boolean): Boolean
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -1348,7 +1336,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartProcessInINVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; FileImport_P: Boolean)
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -1367,7 +1354,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInINVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; FileImport_P: Boolean): Boolean
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -1428,7 +1414,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         StartAutoPosting(ININVOICHeader_PT, TempPurchaseHeader_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure CompressInINVOICLine(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line" temporary)
     var
         ININVOICLine_LT: Record "BET FN IN INVOIC Line";
@@ -1470,7 +1455,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchInvCrMFromININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line" temporary; var PurchaseHeader_PT: Record "Purchase Header"): Boolean
     begin
         // BEDAV OL CZ 16.01.15
@@ -1523,7 +1507,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchHeaderFromININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -1574,7 +1557,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchInvLinesFromININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line" temporary; var PurchaseHeader_PT: Record "Purchase Header")
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -1686,7 +1668,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICHeader_PT."Amount Diff. % all Doc. (int.)" := Abs(ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)") / Abs(ININVOICHeader_PT."Amount all Doc. (int.)") * 100;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchCrMemoLinesFromININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line" temporary; var PurchaseHeader_PT: Record "Purchase Header")
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -1800,7 +1781,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICHeader_PT."Amount Diff. % all Doc. (int.)" := Abs(ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)") / Abs(ININVOICHeader_PT."Amount all Doc. (int.)") * 100;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchLinesConsignmentFromININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line" temporary; var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -1910,7 +1890,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PurchaseHeader_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilterForPurchLine(var PurchaseHeader_PT: Record "Purchase Header"; var PurchaseLine_PT: Record "Purchase Line"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line"; var QtyBuffer_P: Decimal): Boolean
     var
         Item_LT: Record Item;
@@ -1991,7 +1970,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure ReleasePurchDocuments(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -2018,7 +1996,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AddHeaderChargesToPurchInvCrM(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var PurchaseHeader_PT: Record "Purchase Header")
     begin
         // BEDAV MR CZ 23.09.15 ...
@@ -2030,7 +2007,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         // ... BEDAV MR CZ 23.09.15
     end;
 
-    [Scope('OnPrem')]
     procedure StartAutoPosting(ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var PurchaseHeader_PT: Record "Purchase Header")
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -2060,13 +2036,11 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure OpenDocuments(ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; DocType_P: Enum "Purchase Document Type")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -2103,7 +2077,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PurchaseList_LP.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure SetIgnoreLine(var ININVOICLine_PT: Record "BET FN IN INVOIC Line"; SetIgnore_P: Boolean)
     var
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
@@ -2122,7 +2095,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateEAN(var ININVOICLine_PT: Record "BET FN IN INVOIC Line")
     var
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
@@ -2140,7 +2112,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateINVOICOnPurchHeaderDelete(PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -2170,7 +2141,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateININVOICEAmount_FN(Purchaseline_PT: Record "Purchase Line")
     var
         PurchaseHeader_LT: Record "Purchase Header";

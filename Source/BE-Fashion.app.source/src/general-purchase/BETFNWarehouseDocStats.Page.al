@@ -219,7 +219,6 @@ page 5232534 "BET FN Warehouse Doc Stats"
         [InDataSet]
         DelivStatus52Visible: Boolean;
 
-    [Scope('OnPrem')]
     procedure CalculateValues(DocumentNo_P: Code[20]; TableID_P: Integer; var Quantity_P: Decimal; var Amount_P: Decimal; var CurrencyCode_P: Code[10]; var AmountLCY_P: Decimal)
     var
         WhseShpmtLineTotal_LT: Record "Warehouse Shipment Line";
@@ -326,13 +325,11 @@ page 5232534 "BET FN Warehouse Doc Stats"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CallCalculateValues(DocumentNo_P: Code[20]; TableID_P: Integer)
     begin
         CalculateValues(DocumentNo_P, TableID_P, VarQuantity_G, VarAmount_G, VarCurrencyCode_G, VarAmountLCY_G);
     end;
 
-    [Scope('OnPrem')]
     procedure SetIsCalledFromPostedDoc(IsCalledFromPostedDoc_P: Boolean)
     begin
         IsCalledFromPostedDoc_G := IsCalledFromPostedDoc_P;

@@ -1191,7 +1191,6 @@ report 5079405 "BET FN Purchase Invoice FN"
         exit(PurchInvoiceTxt);
     end;
 
-    [Scope('OnPrem')]
     procedure InitializeRequest(NewNoOfCopies_P: Integer; NewShowInternalInfo_P: Boolean; NewLogInteraction_P: Boolean)
     begin
         NoOfCopies_G := NewNoOfCopies_P;
@@ -1199,7 +1198,6 @@ report 5079405 "BET FN Purchase Invoice FN"
         LogInteraction_G := NewLogInteraction_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

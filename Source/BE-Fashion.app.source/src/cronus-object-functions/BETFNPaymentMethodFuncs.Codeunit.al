@@ -10,7 +10,6 @@ codeunit 5232549 "BET FN Payment Method Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfDeletionIsAllowed(var PaymentMethod_PT: Record "Payment Method"; RunTrigger_P: Boolean)
     var
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";

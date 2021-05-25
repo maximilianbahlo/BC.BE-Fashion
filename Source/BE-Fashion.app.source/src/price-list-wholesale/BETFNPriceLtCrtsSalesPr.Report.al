@@ -114,7 +114,6 @@ report 5079392 "BET FN Price Lt Crts Sales Pr"
         PpDutyInclLbl: Label 'PPDutyIncl';
         PpDutyExclLbl: Label 'PPDutyExcl';
 
-    [Scope('OnPrem')]
     procedure CreateLines()
     begin
         // 0. Ladenverkaufspreis

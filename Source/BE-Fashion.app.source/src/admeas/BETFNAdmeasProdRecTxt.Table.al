@@ -43,7 +43,6 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
     {
     }
 
-    [Scope('OnPrem')]
     procedure EditTextLines()
     var
         TempCommentLine_LTT: Record "Comment Line" temporary;

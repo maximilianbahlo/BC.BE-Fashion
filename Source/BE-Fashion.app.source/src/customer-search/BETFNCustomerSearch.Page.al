@@ -482,7 +482,6 @@ page 5407526 "BET FN Customer Search"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectedCustomerNo(): Code[20]
     begin
         exit(Rec."Customer No.");

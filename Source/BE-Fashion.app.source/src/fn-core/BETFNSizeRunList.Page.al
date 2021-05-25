@@ -485,7 +485,6 @@ page 5079205 "BET FN Size Run List"
         i_G: Integer;
         Over20SizesVisible_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text
     var
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
@@ -497,7 +496,6 @@ page 5079205 "BET FN Size Run List"
         // ..BEDAV USC 23.07.14
     end;
 
-    [Scope('OnPrem')]
     procedure SetSelection(var SizeRunsTotal_PT: Record "BET FN Size Runs Total")
     begin
         // BEDAV USC 23.07.14

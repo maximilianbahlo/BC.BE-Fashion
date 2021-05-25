@@ -171,7 +171,6 @@ table 5407711 "BET FN EDI Export Header"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldEDIExportHeader_PT: Record "BET FN EDI Export Header"): Boolean
     var
         EDIExportHeader_LT: Record "BET FN EDI Export Header";

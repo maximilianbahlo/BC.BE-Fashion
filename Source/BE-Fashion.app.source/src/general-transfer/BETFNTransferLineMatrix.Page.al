@@ -1146,7 +1146,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         FieldVisible40_G: Boolean;
         "DisbandMatrixFromActionMenü_G": Boolean;
 
-    [Scope('OnPrem')]
     procedure SetupMatrixForm()
     begin
         Rec.FilterGroup(2);
@@ -1154,13 +1153,11 @@ page 5079368 "BET FN Transfer Line Matrix"
         Rec.FilterGroup(0);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfLineTypeEditable(MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Boolean
     begin
         exit(MatrixBuffer_PT."Line Type" = MatrixBuffer_PT."Line Type"::Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfLineTypeBold(MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Boolean
     begin
         exit(MatrixBuffer_PT."Line Type" in [MatrixBuffer_PT."Line Type"::Size, MatrixBuffer_PT."Line Type"::Total]);
@@ -1173,13 +1170,11 @@ page 5079368 "BET FN Transfer Line Matrix"
         TempMatrixBuffer_GTT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetTransferLine(TransferLine_PT: Record "Transfer Line")
     begin
         TransferLine_GT := TransferLine_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateTotals(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; EntryNoSize_P: Integer)
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
@@ -1188,7 +1183,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure DisplaySizes()
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";

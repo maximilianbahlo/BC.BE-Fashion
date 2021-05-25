@@ -265,7 +265,6 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
         [InDataSet]
         ExportToFileEditable: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetSalesHeader(SalesHeader_PT: Record "Sales Header")
     begin
         SalesHeader_GT.Get(SalesHeader_PT."Document Type", SalesHeader_PT."No.");
@@ -274,7 +273,6 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
         NoHeaderCreation_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetParameters(CreateOUPRICAT_P: Boolean; ExportToFile_P: Boolean)
     begin
         CreateOUTPRICAT_G := CreateOUPRICAT_P;

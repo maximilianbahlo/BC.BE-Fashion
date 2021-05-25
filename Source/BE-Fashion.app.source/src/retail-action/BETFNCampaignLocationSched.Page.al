@@ -155,7 +155,6 @@ page 5407859 "BET FN Campaign Location Sched"
         FilterOption_G: Option " ","Area",Region,"Distribution District";
         FilterString_G: Text[1000];
 
-    [Scope('OnPrem')]
     procedure SetCampaignNo(CampaignNo_P: Code[20])
     begin
         CampaignNo_G := CampaignNo_P

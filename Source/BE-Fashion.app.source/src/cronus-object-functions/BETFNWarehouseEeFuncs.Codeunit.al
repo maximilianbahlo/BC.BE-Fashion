@@ -11,7 +11,6 @@ codeunit 5138718 "BET FN Warehouse Ee Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWhseEmployee_FN(WarehouseEmployee_PT: Record "Warehouse Employee")
     var
         User_LT: Record User;

@@ -1029,7 +1029,6 @@ codeunit 5407858 "BET FN Barcode Mgt"
             Int_P[I_L] := -1;
     end;
 
-    [Scope('OnPrem')]
     procedure BinaryToInteger(Binary_P: Text): Integer
     var
         Length_L: Integer;

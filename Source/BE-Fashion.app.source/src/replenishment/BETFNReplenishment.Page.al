@@ -294,7 +294,6 @@ page 5079363 "BET FN Replenishment"
     var
         SetFieldsForOrderEditable_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetFieldsForOrderEditable()
     begin
         SetFieldsForOrderEditable_G := Rec."Type of Replenishment" = Rec."Type of Replenishment"::"Create Purchase Order";

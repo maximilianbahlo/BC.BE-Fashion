@@ -604,7 +604,6 @@ report 5407617 "BET FN Order Analysis"
         ItemCategoryCode_G: Code[10];
         Brand_G: Code[10];
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

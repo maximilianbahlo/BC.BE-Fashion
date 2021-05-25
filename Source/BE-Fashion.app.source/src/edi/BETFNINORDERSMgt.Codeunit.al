@@ -34,7 +34,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     var
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ImportFromFile(FileName_P: Text[250])
     var
         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
@@ -241,7 +240,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         BatchProcessInORDERS(TempINORDERSHeader_LTT, true); // BEDAV BL 07.04.2016
     end;
 
-    [Scope('OnPrem')]
     procedure BatchCheckINORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header")
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -272,7 +270,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -685,7 +682,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         exit(not HasAtLeastOneError_L);
     end;
 
-    [Scope('OnPrem')]
     procedure BatchProcessInORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; FileImport_P: Boolean): Boolean
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -718,7 +714,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartProcessInORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; FileImport_P: Boolean)
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -738,7 +733,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; FileImport_P: Boolean): Boolean
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -923,13 +917,11 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         SalesLine_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetIgnoreLine(var InOrdersLine_PT: Record "BET FN IN Orders Line"; SetIgnore_P: Boolean)
     begin
         //BEDAV BL 06.05.2016 (HB AxS 01.04.14)
@@ -941,7 +933,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             until InOrdersLine_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateEAN(InOrdersLine_PT: Record "BET FN IN Orders Line")
     var
         EAN_LT: Record "BET FN EAN";

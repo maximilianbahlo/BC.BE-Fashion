@@ -279,7 +279,6 @@ page 5232717 "BET FN Picking Proposal"
         [InDataSet]
         OrderVisible_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetupForm()
     begin
         StatusOpenEditable_G := Rec.Status = Rec.Status::Open;
@@ -290,7 +289,6 @@ page 5232717 "BET FN Picking Proposal"
             AllocationSequenceEditable_G := false;
     end;
 
-    [Scope('OnPrem')]
     procedure SetVisibleSubform()
     begin
         case Rec."Allocation sequence" of

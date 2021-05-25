@@ -103,7 +103,6 @@ table 5138658 "BET FN Scenario Dimension Line"
     {
     }
 
-    [Scope('OnPrem')]
     procedure CalcPercentage()
     var
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";

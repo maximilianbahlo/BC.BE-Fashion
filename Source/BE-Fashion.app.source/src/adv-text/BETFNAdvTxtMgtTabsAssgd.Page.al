@@ -197,7 +197,6 @@ page 5232642 "BET FN Adv Txt Mgt Tabs Assgd"
         Purchase_G: Boolean;
         Service_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ManageColumns()
     var
         AdvancedTextMgtTable_LT: Record "BET FN Advanced Text Mgt Tab";
@@ -210,7 +209,6 @@ page 5232642 "BET FN Adv Txt Mgt Tabs Assgd"
         Service_G := AdvancedTextMgtTable_LT.Service;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSourceTable(SourceTable_P: Integer)
     begin
         SourceTable_G := SourceTable_P;

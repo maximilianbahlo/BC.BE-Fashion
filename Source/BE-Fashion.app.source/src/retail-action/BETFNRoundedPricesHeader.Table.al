@@ -72,7 +72,6 @@ table 5079235 "BET FN Rounded Prices Header"
         Currency_GT: Record Currency;
         RoundedPricesLine_GT: Record "BET FN Rounded Prices Line";
 
-    [Scope('OnPrem')]
     procedure GetRoundedPrice(RPCode_P: Code[10]; CalcPrice_P: Decimal) RoundedPriceChosed: Decimal
     var
         RoundedPricesLine_LT: Record "BET FN Rounded Prices Line";

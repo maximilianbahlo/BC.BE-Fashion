@@ -250,7 +250,6 @@ report 5407507 "BET FN Package Label"
         Lieferung_an_CaptionLbl: Label 'Delivery adress:';
         Absender_CaptionLbl: Label 'Sender:';
 
-    [Scope('OnPrem')]
     procedure SetPackageCount(CountPackages_P: Boolean; CurrentPackageNo_P: Integer; PackageCount_P: Integer)
     begin
         CountPackages_G := CountPackages_P;

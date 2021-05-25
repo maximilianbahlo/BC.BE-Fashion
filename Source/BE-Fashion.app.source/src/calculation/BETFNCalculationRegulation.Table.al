@@ -201,7 +201,6 @@ table 5079391 "BET FN Calculation Regulation"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcStep1(var PriceListLine_PT: Record "BET FN Price List Ln Whl Sale")
     var
         ItemCat_LT: Record "Item Category";
@@ -441,7 +440,6 @@ table 5079391 "BET FN Calculation Regulation"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcStep2(var PriceListLine2_PT: Record "BET FN Price List Ln Whl Sale")
     var
         ItemCat_LT: Record "Item Category";
@@ -511,7 +509,6 @@ table 5079391 "BET FN Calculation Regulation"
                                                          / PriceListLine2_PT."DIS EU" * 100 - 100, 1);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcRetour(var CalcBackLine_PT: Record "BET FN Price List Ln Whl Sale")
     var
         CurrencyExchRate_LT: Record "Currency Exchange Rate";
@@ -578,7 +575,6 @@ table 5079391 "BET FN Calculation Regulation"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCostOfWork(ItemNo_P: Code[20]) MinutesToWork: Decimal
     var
         RoutingHead_LT: Record "Routing Header";
@@ -599,7 +595,6 @@ table 5079391 "BET FN Calculation Regulation"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCostOfMaterials(ItemNo_P: Code[20]) CostOfMatMW: Decimal
     // var
     //     ItemTab_LT: Record Item;

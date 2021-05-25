@@ -427,7 +427,6 @@ table 5407591 "BET FN Quality Check Line"
     {
     }
 
-    [Scope('OnPrem')]
     procedure CheckFinished(QualityCheckLine_PT: Record "BET FN Quality Check Line")
     var
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";

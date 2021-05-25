@@ -131,7 +131,6 @@ table 5407666 "BET FN Sanction Line"
             SanctionHeader_GT.Get("Document No.");
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateAmount()
     begin
         if Type <> Type::Task then
@@ -143,7 +142,6 @@ table 5407666 "BET FN Sanction Line"
             "Amount (LCY)" := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure TestStatusOpen()
     begin
         TestField("Document No.");

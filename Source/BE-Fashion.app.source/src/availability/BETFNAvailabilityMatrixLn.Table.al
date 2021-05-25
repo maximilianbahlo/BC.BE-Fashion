@@ -477,7 +477,6 @@ table 5079313 "BET FN Availability Matrix Ln"
     end;
 
 
-    [Scope('OnPrem')]
     procedure CalculateSum(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"): Decimal
     var
         DecimalBuffer_L: Decimal;

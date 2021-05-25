@@ -17,7 +17,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDistribHeaderFromPurchOrder(PurchHead_PT: Record "Purchase Header")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -95,7 +94,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             until PurchLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDistribHeaderFromPstdWhseReceipt(PstdWhseRcptHeader_PT: Record "Posted Whse. Receipt Header")
     var
         PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
@@ -160,7 +158,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             until PstdWhseRcptLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDistrLines(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         Item_LT: Record Item;
@@ -393,7 +390,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             until InventoryLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateQtyProposal(var DistributionLine_PT: Record "BET FN Distribution Line Purch")
     var
         QtyPurposeLine_LT: Record "BET FN Distribution Line Purch";
@@ -655,7 +651,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             until RestLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateRestLine(OldLine_PT: Record "BET FN Distribution Line Purch"; NewLine_PT: Record "BET FN Distribution Line Purch")
     var
         DistribHead_LT: Record "BET FN Distribution Hdr Purch";
@@ -732,7 +727,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DistributeQty(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         RestLine_LT: Record "BET FN Distribution Line Purch";
@@ -821,7 +815,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             until RestLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure AdjustOrderQuantity(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -977,7 +970,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         PurchaseHeader_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CalcBranchLineShopClass(var ShopClassPropLine_PT: Record "BET FN Distribution Line Purch"; FieldNo_P: Integer)
     var
         DistributionLinePurchase_LT: Record "BET FN Distribution Line Purch";
@@ -1007,7 +999,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         until DistributionLinePurchase_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyDistribution(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         DistributionHeaderEx_LT: Record "BET FN Distribution Hdr Purch";
@@ -1053,7 +1044,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             Error(UserAbortErr);
     end;
 
-    [Scope('OnPrem')]
     procedure SetDirectShipment(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         DistributionLine_LT: Record "BET FN Distribution Line Purch";
@@ -1070,7 +1060,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             DistributionLine_LT.ModifyAll("Direct Shipment", not DistributionLine_LT."Direct Shipment");
     end;
 
-    [Scope('OnPrem')]
     procedure ShowItemDistributionList(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
         DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
@@ -1511,7 +1500,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DistributeRest(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     begin
 
@@ -1642,7 +1630,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         CalculateRest(DistributionHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure DistributeLots(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         BranchLine_LT: Record "BET FN Distribution Line Purch";
@@ -1777,7 +1764,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         CalculateRest(DistributionHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateBranchLineLotQty(var BranchLine_PT: Record "BET FN Distribution Line Purch")
     var
         LotLine_LT: Record "BET FN Distribution Line Purch";
@@ -1826,7 +1812,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         BranchRecordRef_LRR.SetTable(BranchLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure StoreDistributionHeader(var DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     begin
         DistributionHeader_PT.TestField(Stored, false);
@@ -2303,7 +2288,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             until DistributionLinePurchaseSize_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDistributionEntry(DistributionLinePurchase_PT: Record "BET FN Distribution Line Purch"; DistributionHeaderPurchase_PT: Record "BET FN Distribution Hdr Purch"; QtyToDistribute_P: Code[10]; SizeToDistribute_P: Code[10]; var DistributionEntryNo_P: Integer)
     var
         DistributionEntry_LT: Record "BET FN Distribution Entry";
@@ -2438,7 +2422,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateICSalesOrder(var DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -2562,7 +2545,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     end;
 
 
-    [Scope('OnPrem')]
     procedure CheckOpenItemDistribution(PurchHeader_PT: Record "Purchase Header")
     var
         DistributionHeaderPurchase_LT: Record "BET FN Distribution Hdr Purch";

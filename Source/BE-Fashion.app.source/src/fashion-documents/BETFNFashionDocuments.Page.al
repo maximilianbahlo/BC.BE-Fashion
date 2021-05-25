@@ -366,7 +366,6 @@ page 5138707 "BET FN Fashion Documents"
         Rec.CalcFields("Attachment Type Description");
     end;
 
-    [Scope('OnPrem')]
     procedure ManageColumns(RecRef_PRR: RecordRef)
     var
         FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
@@ -380,7 +379,6 @@ page 5138707 "BET FN Fashion Documents"
         ShowOutputSequence_G := FashionDocumentSourceTables_LT."Show Output Sequence";
     end;
 
-    [Scope('OnPrem')]
     procedure EditFashionDocuments(RecRef_PRR: RecordRef)
     var
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
@@ -408,7 +406,6 @@ page 5138707 "BET FN Fashion Documents"
         SetVisibility();
     end;
 
-    [Scope('OnPrem')]
     procedure SetVisibility()
     var
         i: Integer;

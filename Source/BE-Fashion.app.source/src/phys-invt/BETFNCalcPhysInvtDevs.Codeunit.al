@@ -722,7 +722,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastPhysInventoryDate(var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; var StartingDate_P: Date; var EndingDate_P: Date)
     var
         PostPhysInvtOrderHeader_LT: Record "Pstd. Phys. Invt. Order Hdr";
@@ -755,7 +754,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcFromTempInventoryDeviancePageFast(var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; LocationFilter_P: Text; DateFilter_P: Text; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order"; StartingLevel_P: Integer; DocumentFilter_P: Text; var FilterTempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary)
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -802,7 +800,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         TempPhysInventoryDeviances_PTT.Reset();
     end;
 
-    [Scope('OnPrem')]
     procedure CalcAllPhysInventoryOrderDevianceFast(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; StartingLevel_P: Option " ",Division,"Main Waregroup","Item Category",Item,"Item Colour"; var EntryNo_P: Integer)
     var
         SavePhysInvDeviance_LT: Record "BET FN Temporary Phys Invt Dev";
@@ -946,7 +943,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         Dia_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CalcAllPostPhysInventoryOrderDevianceFast(PostPhysInvtOrderHeader_PT: Record "Pstd. Phys. Invt. Order Hdr"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; StartingLevel_P: Option " ",Division,"Main Waregroup","Item Category",Item,"Item Colour"; var EntryNo_P: Integer)
     var
         SavePhysInvDeviance_LT: Record "BET FN Temporary Phys Invt Dev";
@@ -1075,7 +1071,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         Dia_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLineFast(var PhysInvDevianceLoop_PQ: Query "BET FN Phys Invt Deviance Loop"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; var EntryNo_P: Integer; ApplyToEntryNo_P: Integer; StartingLevel_P: Option " ",Division,"Main Waregroup","Item Category",Item,"Item Colour")
     begin
         // Fast ?
@@ -1154,7 +1149,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         TempPhysInventoryDeviances_PTT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePostLineFast(var PhysInvDevianceLoop_PQ: Query "BET FN Phys Post Invt Dev Loop"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; var EntryNo_P: Integer; ApplyToEntryNo_P: Integer; StartingLevel_P: Option " ",Division,"Main Waregroup","Item Category",Item,"Item Colour")
     begin
         TempPhysInventoryDeviances_PTT.InitNextRecord(TempPhysInventoryDeviances_PTT, EntryNo_P, ApplyToEntryNo_P);
@@ -1235,7 +1229,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         TempPhysInventoryDeviances_PTT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDevianceFast(var PhysInvDevianceLoop_PQ: Query "BET FN Phys Invt Deviance Loop"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary)
     begin
         // Fast ?
@@ -1251,7 +1244,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         TempPhysInventoryDeviances_PTT."Has Difference" := TempPhysInventoryDeviances_PTT.Deviance <> 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDeviancePostFast(var PhysInvDevianceLoop_PQ: Query "BET FN Phys Post Invt Dev Loop"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary)
     var
         Difference_L: Decimal;
@@ -1275,7 +1267,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                                                            (TempPhysInventoryDeviances_PTT."Neg. Qty. (Base)" <> 0);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDevianceAmountsFast(var PhysInvDevianceLoop_PQ: Query "BET FN Phys Invt Deviance Loop"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary)
     var
         Quantity_L: Decimal;
@@ -1286,7 +1277,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         TempPhysInventoryDeviances_PTT."Purchase Amount" := Quantity_L * PhysInvDevianceLoop_PQ.UnitCost;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcDevianceAmountsPostFast(var PhysInvDevianceLoop_PQ: Query "BET FN Phys Post Invt Dev Loop"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary)
     var
         Quantity_L: Decimal;

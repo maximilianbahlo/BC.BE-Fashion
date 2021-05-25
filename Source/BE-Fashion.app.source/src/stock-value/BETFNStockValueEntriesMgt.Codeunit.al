@@ -26,7 +26,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         StockValueEntry_GT: Record "BET FN Stock Value Entry";
 
-    [Scope('OnPrem')]
     procedure InsertEntriesFromItemLedgerEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     begin
         // BEDAV FL 26.09.14...
@@ -38,7 +37,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         InsertGrossSalesValueEntry(ItemLedgerEntry_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure InitGrossSalesValueEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
         NextEntryNo_L: Integer;
@@ -75,7 +73,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         //...beterna MTH 15.02.17
     end;
 
-    [Scope('OnPrem')]
     procedure InsertGrossSalesValueEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
         ValuationPrice_L: Decimal;
@@ -317,7 +314,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertEntriesFromReduction(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PostingDate_P: Date; ValuationPrice_P: Decimal; DocumentNo_P: Code[20]; var NextEntryNo_P: Integer)
     begin
         // VK-Lagerwertposten aus Brutto-Preisabschrift
@@ -352,7 +348,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FindAppliedEntriesToAdjust(ItemLedgerEntry_PT: Record "Item Ledger Entry"; StockValue_P: Decimal; ReductionExp_P: Decimal)
     var
         ItemApplicationEntry_LT: Record "Item Application Entry";
@@ -421,7 +416,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertStockValueEntryForPriceMgtDetailLine(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PstdPriceManagement_PT: Record "BET FN Posted Price Mgt Header"; var NextStockValueEntryNo_P: Integer)
     var
         StockValueEntry_LT: Record "BET FN Stock Value Entry";

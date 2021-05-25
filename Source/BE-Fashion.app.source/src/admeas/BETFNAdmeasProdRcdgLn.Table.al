@@ -736,7 +736,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         PDMSetup_GT: Record "BET FN PDM Setup";
         PDMSetupRead_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure FormatField(FieldNo_P: Integer)
     var
         AdmProdDevRecLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
@@ -762,7 +761,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         Get("Admeas. Prod. Dev. Doc. No.", "Recording No.", "Line No.");
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateDifference(var AdmeasureLine_PT: Record "BET FN Admeas Prod Rcdg Ln"; CurrFieldNo_P: Integer; Value_P: Code[20])
     var
         RecRef_LRR: RecordRef;
@@ -783,7 +781,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         RecRef_LRR.SetTable(AdmeasureLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcStyleEmphasis(AdmeasProdRecordingLine_PT: Record "BET FN Admeas Prod Rcdg Ln"; xRefValue_P: Code[20]; RefValue_P: Code[20]; nRefValue_P: Code[20]; Diff_P: Code[20]; var Style_P: Text)
     var
         xRefValue_L: Decimal;

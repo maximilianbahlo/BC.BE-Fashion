@@ -945,7 +945,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         Prefacing_G: Boolean;
         CurrentColour_G: Code[35];
 
-    [Scope('OnPrem')]
     procedure UpdateLotQuantity(MatrixLine_PT: Record "BET FN Purchase Line Matrix")
     var
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
@@ -967,7 +966,6 @@ table 5079330 "BET FN Purchase Line Matrix"
             until MatrixLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure AddColourLine(SizeLineNo_P: Integer; xLine_PT: Record "BET FN Purchase Line Matrix")
     var
         MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
@@ -1012,7 +1010,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         "Lot Quantity" := 1;
     end;
 
-    [Scope('OnPrem')]
     procedure AddUp(MatrixLine_PT: Record "BET FN Purchase Line Matrix")
     var
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
@@ -1124,7 +1121,6 @@ table 5079330 "BET FN Purchase Line Matrix"
             until MatrixLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLines(PurchLine_PT: Record "Purchase Line"; Prefacing_P: Boolean)
     var
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
@@ -1311,7 +1307,6 @@ table 5079330 "BET FN Purchase Line Matrix"
             until PurchLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSizes(var MatrixLine_PT: Record "BET FN Purchase Line Matrix"; SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned")
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -1336,7 +1331,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         MatrixLineRef_GTR.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateColourLinesFromLot(var PurchLine_PT: Record "Purchase Line"; var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; LineNo_P: Integer)
     var
         LotLines_LT: Record "BET FN Lot Line";
@@ -1436,7 +1430,6 @@ table 5079330 "BET FN Purchase Line Matrix"
             until LotLines_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateColourLines(var PurchLine_PT: Record "Purchase Line"; var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; LineNo_P: Integer)
     var
         PurchLineColour_LT: Record "Purchase Line";
@@ -1555,7 +1548,6 @@ table 5079330 "BET FN Purchase Line Matrix"
             until ColoursAssigned_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure DisbandMatrixlineOrder(MatrixLine_PT: Record "BET FN Purchase Line Matrix")
     var
         MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
@@ -1674,7 +1666,6 @@ table 5079330 "BET FN Purchase Line Matrix"
             MatrixLine_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure FormatCell(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; FieldNo_P: Integer): Text[30]
     var
         MatrixLineRef_LTR: RecordRef;
@@ -1700,7 +1691,6 @@ table 5079330 "BET FN Purchase Line Matrix"
 
     end;
 
-    [Scope('OnPrem')]
     procedure PickPrice(var MatrixLine_PT: Record "BET FN Purchase Line Matrix"; PurchLine_PT: Record "Purchase Line")
     var
         MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
@@ -1862,7 +1852,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         MatrixLineRefLPrice_LTR.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure PickQuantity(var MatrixLine_PT: Record "BET FN Purchase Line Matrix"; PurchLine_PT: Record "Purchase Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1963,7 +1952,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         MatrixLineRef_GTR.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure TestCell(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; FieldNo_P: Integer)
     var
         MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
@@ -2016,7 +2004,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure WriteOrderline(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; SizeLine_PT: Record "BET FN Purchase Line Matrix"; Quant_P: Decimal; Size_P: Code[10]; DirectCost_P: Decimal; VKPrice_P: Decimal; LPrice_P: Decimal; DisbandAtCurrPos_P: Boolean)
     var
         PurchLine_LT: Record "Purchase Line";
@@ -2165,7 +2152,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLotIncludesVariant(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; ToCheckSizeCode_P: Code[10]) CheckThisSize: Boolean
     var
         LotHead_LT: Record "BET FN Lot Header";
@@ -2219,7 +2205,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure PriceToRightSide(var MatrixLine_LP: Record "BET FN Purchase Line Matrix"; FieldNr_P: Integer)
     var
         SizeMxLine_LT: Record "BET FN Purchase Line Matrix";
@@ -2265,7 +2250,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckItemVariant(var PurchLineMatrix_PT: Record "BET FN Purchase Line Matrix")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -2318,7 +2302,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         //.. BEDAV CLI 14.08.15
     end;
 
-    [Scope('OnPrem')]
     procedure SetVendorColours(UseVendorColours_P: Boolean)
     begin
         UseVendorColours_G := UseVendorColours_P;

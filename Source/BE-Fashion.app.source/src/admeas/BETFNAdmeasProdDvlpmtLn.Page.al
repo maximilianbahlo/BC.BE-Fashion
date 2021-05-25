@@ -264,7 +264,6 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
         DiffSize09Style_G: Text;
         DiffSize10Style_G: Text;
 
-    [Scope('OnPrem')]
     procedure ShowSize(SizeRunLineLoc: Record "BET FN Admeas Prod Dvlpmt Ln")
     var
         AdmeasProdRecordingHeader_LT: Record "BET FN Admeas Prod Rcdg Hdr";

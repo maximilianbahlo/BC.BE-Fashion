@@ -192,7 +192,6 @@ page 5232648 "BET FN Process Chain Subpage"
         StyleConfirmedDate_G: Text;
         ProcessChainLbl: Label 'Process Chain';
 
-    [Scope('OnPrem')]
     procedure SetStyleDueDate(): Text
     begin
         // Style von Fälligkeitsdatum
@@ -205,7 +204,6 @@ page 5232648 "BET FN Process Chain Subpage"
             exit('Standard');
     end;
 
-    [Scope('OnPrem')]
     procedure SetStyleStartDate(): Text
     begin
         // Style von Startdatum
@@ -225,7 +223,6 @@ page 5232648 "BET FN Process Chain Subpage"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetStyleActionDesc(): Text
     begin
         // Style Beschreibung
@@ -252,7 +249,6 @@ page 5232648 "BET FN Process Chain Subpage"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetStyleConfDate(): Text
     begin
         if (Rec."Start Date" < xRec."Due Date") then

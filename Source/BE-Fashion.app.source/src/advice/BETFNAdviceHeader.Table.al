@@ -419,7 +419,6 @@ table 5079418 "BET FN Advice Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldQualityControlHeader_PT: Record "BET FN Advice Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -435,7 +434,6 @@ table 5079418 "BET FN Advice Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfLinesExists()
     var
         AdviseLine_LT: Record "BET FN Advice Line";

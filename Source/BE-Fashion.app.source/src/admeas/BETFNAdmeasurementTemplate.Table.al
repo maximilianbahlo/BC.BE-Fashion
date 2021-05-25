@@ -93,7 +93,6 @@ table 5138697 "BET FN Admeasurement Template"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure ClearLines(LP_AdmeasurementTemplateHeader: Record "BET FN Admeasurement Template")
     var
         LT_AdmeasurementTemplateLine: Record "BET FN Admeasurement Tmplt Ln";

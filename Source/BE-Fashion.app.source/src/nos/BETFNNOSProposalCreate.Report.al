@@ -116,7 +116,6 @@ report 5079387 "BET FN NOS Proposal Create"
         Counter: Integer;
         DefaultQty: Decimal;
 
-    [Scope('OnPrem')]
     procedure CheckVariantExists(LotLineLoc: Record "BET FN NOS Proposal Line"; FieldNoLoc: Integer) ItemVarCode: Code[10]
     var
         ItemVar: Record "Item Variant";
@@ -151,7 +150,6 @@ report 5079387 "BET FN NOS Proposal Create"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLine(Loca_PT: Record Location; ItemVar_PT: Record "Item Variant"; NOSPropHead_PT: Record "BET FN NOS Proposal Header"; Qty_P: Decimal)
     var
         KeepInStock_LT: Record "BET FN Keep In Stock Qties";

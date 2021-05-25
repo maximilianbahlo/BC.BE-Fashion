@@ -1742,13 +1742,11 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         QuantityLbl: Label 'Quantity';
         AmountLbl: Label 'Amount';
 
-    [Scope('OnPrem')]
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(18) <> '';
     end;
 
-    [Scope('OnPrem')]
     procedure InitializeRequest(ShowInternalInfoFrom: Boolean; LogInteractionFrom: Boolean)
     begin
         InitLogInteraction();
@@ -1756,7 +1754,6 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         LogInteraction := LogInteractionFrom;
     end;
 
-    [Scope('OnPrem')]
     procedure GetReportNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

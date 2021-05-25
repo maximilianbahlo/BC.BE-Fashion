@@ -255,7 +255,6 @@ table 5138667 "BET FN Calculation Line"
     var
         CalcMgt_GC: Codeunit "BET FN Calculation Mgt";
 
-    [Scope('OnPrem')]
     procedure CheckFormula(Formula_P: Code[80])
     var
         i_L: Integer;

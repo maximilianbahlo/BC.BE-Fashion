@@ -9,7 +9,6 @@ codeunit 5079306 "BET FN Sales Price Export Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateSalesPrices(var Item_PT: Record Item; Level_P: Option Item,"Item Colour","Item Variant"; CustPriceGroup1_P: Code[10]; CustPriceGroup2_P: Code[10]; Date_P: Date; Currency1_P: Code[10]; Currency2_P: Code[10])
     var
         TempSalesPriceExp_LTT: Record "BET FN Sales Price List Export" temporary;
@@ -174,7 +173,6 @@ codeunit 5079306 "BET FN Sales Price Export Mgt"
         SalesPriceList_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN(ItemVariant_PT: Record "Item Variant"): Code[20]
     var
         EAN_LT: Record "BET FN EAN";

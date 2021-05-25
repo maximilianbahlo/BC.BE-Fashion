@@ -9,7 +9,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ImportFromFile(FileName_P: Text[250])
     var
         INREMADVHeader_LT: Record "BET FN IN REMADV Header";
@@ -179,7 +178,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
             until TempINREMADVHeader_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINREMADV(var INREMADVHeader_PT: Record "BET FN IN REMADV Header"): Boolean
     var
         EDIParticipant_LT: Record "BET FN Job Queue Entry Cockpit";
@@ -419,7 +417,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINREMADVLine(var INREMADVLine_PT: Record "BET FN IN REMADV Line"): Boolean
     begin
         INREMADVLine_PT."Has Error" := false;

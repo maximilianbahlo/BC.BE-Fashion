@@ -14,14 +14,12 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetIsHandled_FN(var IsHandled_P: Boolean)
     begin
         // beterna CLI 21.03.19
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWhseEmployee_FN(var IsHandled_P: Boolean): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -32,7 +30,6 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
             IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure LocationIsAllowed_FN(var LocationIsAllowed_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -43,7 +40,6 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
             LocationIsAllowed_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteWhseActivRequest_FN(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";
@@ -61,7 +57,6 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
         MDEMultiPickWhseMgt_LC.DeletePickingCarriage(WarehouseActivityHeader_PT); // beterna SFI 24.04.20
     end;
 
-    [Scope('OnPrem')]
     procedure FillCreatedFields(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     begin
         // beterna KWE 20.08.2019

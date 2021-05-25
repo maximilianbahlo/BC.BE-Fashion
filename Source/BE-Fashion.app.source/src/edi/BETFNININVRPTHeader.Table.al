@@ -493,7 +493,6 @@ table 5079465 "BET FN IN INVRPT Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure Navigate()
     var
         NavigateForm: Page Navigate;

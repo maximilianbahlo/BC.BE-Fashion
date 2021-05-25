@@ -854,7 +854,6 @@ page 5232545 "BET FN Item Availability Mtx"
         [InDataSet]
         FieldAttention40_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowSize(WholeSaleAvail_PT: Record "BET FN Whole Sale Availability")
     begin
         Clear(SizeCaption_G);
@@ -903,7 +902,6 @@ page 5232545 "BET FN Item Availability Mtx"
         // ...FN ROP 12.06.18
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteTempRecord()
     begin
         TempWholeSaleAvailability_GTT.Reset();
@@ -912,7 +910,6 @@ page 5232545 "BET FN Item Availability Mtx"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure IsRed(FieldValue_P: Code[10]): Boolean
     var
         DecimalBuffer_L: Decimal;
@@ -923,7 +920,6 @@ page 5232545 "BET FN Item Availability Mtx"
         exit(DecimalBuffer_L < 0);
     end;
 
-    [Scope('OnPrem')]
     procedure SetFormFilters()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -938,7 +934,6 @@ page 5232545 "BET FN Item Availability Mtx"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CallCalculation()
     var
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
@@ -947,7 +942,6 @@ page 5232545 "BET FN Item Availability Mtx"
         AvailabilityCalcMgt_LC.CreatePrecalculation(ShowAllColours_G, true, Rec, TempWholeSaleAvailability_GTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemNoFilter(ItemNo_P: Code[20])
     begin
         Rec.Reset();
@@ -956,7 +950,6 @@ page 5232545 "BET FN Item Availability Mtx"
         SetFilter_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetColourFilter(Colour_P: Code[35])
     begin
         //BEDAV FD 29.04.16 Colour_P Code10 -> Code35
@@ -964,14 +957,12 @@ page 5232545 "BET FN Item Availability Mtx"
         SetFilter_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetLocationFilter(Location_P: Code[10])
     begin
         LocationFilter_G := Location_P;
         SetFilter_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSizeRunFilter(SizeRun_P: Code[10])
     begin
         SizeRunFilter_G := SizeRun_P;

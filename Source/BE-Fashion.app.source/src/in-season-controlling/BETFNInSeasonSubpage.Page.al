@@ -153,7 +153,6 @@ page 5232688 "BET FN In Season Subpage"
     {
     }
 
-    [Scope('OnPrem')]
     procedure GetCurrRec(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx")
     begin
         Rec.Reset();

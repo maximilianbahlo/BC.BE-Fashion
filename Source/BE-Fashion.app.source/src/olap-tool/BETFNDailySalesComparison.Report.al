@@ -501,7 +501,6 @@ report 5407618 "BET FN Daily Sales Comparison"
         LocationName_G: Text;
         EvaluationPeriodText_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

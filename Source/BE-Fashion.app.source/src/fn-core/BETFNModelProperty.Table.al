@@ -246,7 +246,6 @@ table 5138680 "BET FN Model Property"
     end;
 
 
-    [Scope('OnPrem')]
     procedure GetTemplate(ModPropTempl_PT: Record "BET FN Property Template")
     var
         ModPropTemplLine_LT: Record "BET FN Property Template Line";
@@ -281,7 +280,6 @@ table 5138680 "BET FN Model Property"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertDescripLines(var ModelProp_PT: Record "BET FN Model Property"; xModelProp_PT: Record "BET FN Model Property")
     var
         ModelProp_LT: Record "BET FN Model Property";

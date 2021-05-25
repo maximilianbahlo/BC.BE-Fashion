@@ -120,7 +120,6 @@ table 5407544 "BET FN Table Translation"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure SetUpdate()
     var
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";

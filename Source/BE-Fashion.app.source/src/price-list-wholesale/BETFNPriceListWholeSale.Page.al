@@ -224,7 +224,6 @@ page 5079397 "BET FN Price List Whole Sale"
         [InDataSet]
         "Price List TypeEditable": Boolean;
 
-    [Scope('OnPrem')]
     procedure Renumbering(WithConfirm_P: Boolean)
     var
         RenumberPriceListQst: Label 'Renumber Price List?';

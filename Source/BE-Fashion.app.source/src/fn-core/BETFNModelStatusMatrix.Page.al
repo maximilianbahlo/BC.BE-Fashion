@@ -1127,20 +1127,17 @@ page 5138690 "BET FN Model Status Matrix"
         [InDataSet]
         Field32Visible: Boolean;
 
-    [Scope('OnPrem')]
     procedure DefModel(TemplateFilter_P: Code[50]; ModelFilter_P: Code[50])
     begin
         TemplateFilter_G := TemplateFilter_P;
         ModelFilter_G := ModelFilter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure DefCollection(Collection_P: Code[20])
     begin
         CollectionFilter_G := Collection_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetColumns(SetWanted_P: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn)
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
@@ -1168,7 +1165,6 @@ page 5138690 "BET FN Model Status Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetColumnCaption(ColumnID_P: Integer): Text[100]
     begin
         if MATRIX_ColumnCaption[ColumnID_P] = '' then
@@ -1203,7 +1199,6 @@ page 5138690 "BET FN Model Status Matrix"
         // SetVisible();  USC funktioniert nur bei Subform
     end;
 
-    [Scope('OnPrem')]
     procedure SetVisible()
     begin
         Field1Visible := MATRIX_CurrSetLength > 0;
@@ -1240,7 +1235,6 @@ page 5138690 "BET FN Model Status Matrix"
         Field32Visible := MATRIX_CurrSetLength > 31;
     end;
 
-    [Scope('OnPrem')]
     procedure MATRIX_OnLookUp(ColumnID_P: Integer)
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -1257,7 +1251,6 @@ page 5138690 "BET FN Model Status Matrix"
             ModProcLine_LF.GetRecord(ModProcLine_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CopyStatusColour(var ColumnID_P: Integer; Status_P: Option "Not used",Open,Finished,Delayed,Canceled)
     var
         StatusColours_LT: Record "BET FN Status Colours";

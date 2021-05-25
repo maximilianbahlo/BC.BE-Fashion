@@ -332,7 +332,6 @@ xmlport 5407560 "BET FN Export Sales Orders Tst"
         WebshopChannel_G: Code[10];
         NextCommentLineNo_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetWebshopChannel(WebshopChannel_P: Code[10])
     begin
         WebshopChannel_G := WebshopChannel_P;

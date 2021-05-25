@@ -16,7 +16,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     var
         SalesBonus_LT: Record "BET FN Sales Bonus";
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertCapValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJnlLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 30.04.2019
@@ -34,7 +33,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInApplyItemLedgEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; var OldItemLedgerEntry_PT: Record "Item Ledger Entry")
     begin
         // beterna SKe 02.05.2019
@@ -58,7 +56,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfNegativInventoryallowed(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -87,7 +84,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertPhysInventoryEntry(var PhysInvtLedgEntry_PT: Record "Phys. Inventory Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 03.05.2019
@@ -138,7 +134,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertApplEntry(var ItemApplnEntry_PT: Record "Item Application Entry"; ItemLedgEntry_PT: Record "Item Ledger Entry"; OldItemLedgEntry_PT: Record "Item Ledger Entry")
     begin
         // beterna SKe 03.05.2019
@@ -149,7 +144,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             ItemApplnEntry_PT."BET FN Fashion Old Entry No" := OldItemLedgEntry_PT."Entry No.";
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInitValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 03.05.2019
@@ -157,7 +151,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ValueEntry_PT."BET FN Contact No" := ValueEntry_PT."BET FN Contact No";  // beterna USC 10.11.17 #1012
     end;
 
-    [Scope('OnPrem')]
     procedure CheckItemTrackingInfo_FN(var ItemJnlLine_PT: Record "Item Journal Line"; var TrackingSpecification_PT: Record "Tracking Specification"; SNInfoRequired_P: Boolean; LotInfoRequired_P: Boolean)
     begin
         // beterna SKe 03.05.2019
@@ -208,7 +201,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line"; var ItemLedgerEntry_PT: Record "Item Ledger Entry")
     begin
         // beterna SKe 03.05.2019
@@ -399,7 +391,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcSalesAmountOfPurchase_FN(ItemJournalLine_PT: Record "Item Journal Line"; GrossAmount_P: Decimal) ExpSalesAmountNet: Decimal
     var
         Item_LT: Record Item;
@@ -415,7 +406,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertCorrValueEntry(var NewValueEntry_PT: Record "Value Entry"; OldValueEntry_PT: Record "Value Entry")
     var
         Sign_L: Integer;
@@ -453,7 +443,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// </summary>
     /// <param name="NewItemLedgEntry_PT"></param>
     /// <param name="ItemJournalLine_PT"></param>
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInitItemLedgEntry(var NewItemLedgEntry_PT: Record "Item Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer) then begin
@@ -541,7 +530,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// FN-Prüfungen vor Buchung einer Item Journal Line
     /// </summary>
     /// <param name="ItemJournalLine_PT"></param>
-    [Scope('OnPrem')]
     procedure CheckBeforePostItemJnlLine_FN(ItemJournalLine_PT: Record "Item Journal Line")
     begin
         CheckPostingNotAllowed(ItemJournalLine_PT."Location Code");
@@ -553,7 +541,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEDIExportEntriesFromItemLedgerEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; var ItemJournalLine_PT: Record "Item Journal Line")
     var
         OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
@@ -575,7 +562,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         //...beterna TSC 21.08.2017
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertTransferEntry(var NewItemLedgerEntry_PT: Record "Item Ledger Entry"; OldItemLedgerEntry_PT: Record "Item Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 03.05.2019
@@ -641,7 +627,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetCommit_FN()
     begin
         // beterna KWE 19.07.2019
@@ -651,7 +636,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         Commit(); //BEDAV TK 16.10.2016 Ticket 559
     end;
 
-    [Scope('OnPrem')]
     procedure CheckValueEntryWithoutCostAmount(ValueEntry_PT: Record "Value Entry")
     var
         Location_LT: Record Location;
@@ -710,7 +694,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     end;
 
 
-    [Scope('OnPrem')]
     procedure CheckPostingNotAllowed(LocationCode_P: Code[10])
     var
         Location_LT: Record Location;
@@ -724,7 +707,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         Location_LT.TestField("BET FN Posting Not Allowed", false);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCompanyLocation(Location_P: Code[10])
     var
         Location_LT: Record Location;

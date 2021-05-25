@@ -120,7 +120,6 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure RecordIntoPhysInvRecordingLine(PhysInvRecordingLine_PT: Record "Phys. Invt. Record Line"; Barcode_P: Code[18]; Multiplicator_P: Decimal): Boolean
     var
         PhysInvRecordingLine_LT: Record "Phys. Invt. Record Line";
@@ -208,7 +207,6 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure RecordIntoStocktShelfProtEntry(StocktShelfProtEntry_PT: Record "BET FN Stock Shlf Prot Ent"; Barcode_P: Code[18]; Multiplicator_P: Decimal): Boolean
     var
         StocktShelfProtEntry_LT: Record "BET FN Stock Shlf Prot Ent";
@@ -325,7 +323,6 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         Description_G := Description_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetReturnValues(var ItemNo_P: Code[20]; var ColourCode_P: Code[35]; var SizeRunCode_P: Code[10]; var SizeCode_P: Code[10]; var Description_P: Text[30])
     begin
         // BEDAV USC 03.11.15 ColourCode_P Code10=>Code35

@@ -12,7 +12,6 @@ codeunit 5079411 "BET FN Item Category Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteFashionDefaultDimFromItemCategory(var ItemCategory_PT: Record "Item Category")
     var
         FashionDefaultDimension_LT: Record "BET FN Fashion Default Dim";
@@ -24,7 +23,6 @@ codeunit 5079411 "BET FN Item Category Functions"
             FashionDefaultDimension_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure ForbidRename(var ItemCategory_PT: Record "Item Category"; var xItemCategory_PT: Record "Item Category")
     var
         RenameNotAllowedErr: Label 'Renaming is not allowed.';
@@ -34,7 +32,6 @@ codeunit 5079411 "BET FN Item Category Functions"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfDeletionIsAllowed(var ItemCategory_PT: Record "Item Category")
     var
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
@@ -47,7 +44,6 @@ codeunit 5079411 "BET FN Item Category Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteAssignedData(var ItemCategory_PT: Record "Item Category")
     var
         ItemCatSizeRun_LT: Record "BET FN Item Category Size Run";

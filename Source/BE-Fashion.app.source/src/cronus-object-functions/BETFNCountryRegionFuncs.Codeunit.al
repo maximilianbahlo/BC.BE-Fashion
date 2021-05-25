@@ -11,7 +11,6 @@ codeunit 5232545 "BET FN Country Region Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateISOCode_FN(var CountryRegion_PT: Record "Country/Region")
     var
         CountryRegion_LT: Record "Country/Region";
@@ -28,7 +27,6 @@ codeunit 5232545 "BET FN Country Region Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateReferenceSize_FN(var CountryRegion_PT: Record "Country/Region")
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";

@@ -540,7 +540,6 @@ table 5079407 "BET FN Advice Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes(var AdviceLine_PT: Record "BET FN Advice Line"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -583,7 +582,6 @@ table 5079407 "BET FN Advice Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
@@ -610,7 +608,6 @@ table 5079407 "BET FN Advice Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSingleFashionAttributes(var AdviceLine_PT: Record "BET FN Advice Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -644,7 +641,6 @@ table 5079407 "BET FN Advice Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckQuantites(AdviceLine_PT: Record "BET FN Advice Line")
     var
         CannotBeLargerThanErr: Label '%1 cannot be larger than %2.', Comment = '%1, %2';
@@ -654,7 +650,6 @@ table 5079407 "BET FN Advice Line"
                             AdviceLine_PT.FieldCaption("Qty. to Receive Total"));
     end;
 
-    [Scope('OnPrem')]
     procedure LookUpModelCard(AdviceLine_PT: Record "BET FN Advice Line")
     var
         Item_LT: Record Item;
@@ -667,7 +662,6 @@ table 5079407 "BET FN Advice Line"
         ModelCard_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -675,7 +669,6 @@ table 5079407 "BET FN Advice Line"
         DimMgt_LC.ValidateShortcutDimValues(FieldNumber, ShortcutDimCode, "Dimension Set ID");
     end;
 
-    [Scope('OnPrem')]
     procedure LookupShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -684,7 +677,6 @@ table 5079407 "BET FN Advice Line"
         ValidateShortcutDimCode(FieldNumber, ShortcutDimCode);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowShortcutDimCode(var ShortcutDimCode: array[8] of Code[20])
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -692,7 +684,6 @@ table 5079407 "BET FN Advice Line"
         DimMgt_LC.GetShortcutDimensions("Dimension Set ID", ShortcutDimCode);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDimensions()
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -710,7 +701,6 @@ table 5079407 "BET FN Advice Line"
         exit(Round(Qty * "Qty. per Unit of Measure", 0.00001));
     end;
 
-    [Scope('OnPrem')]
     procedure InitOutstandingQtys()
     begin
         Validate("Outstanding Quantity", Quantity - "Quantity Received Total");

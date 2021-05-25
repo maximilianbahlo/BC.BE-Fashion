@@ -1273,7 +1273,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
         [InDataSet]
         CompressSizes_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure InitializeRequest(NewNoOfCopies: Decimal; NewShowInternalInfo: Boolean; NewShowCorrectionLines: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
@@ -1282,7 +1281,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
         LogInteraction := NewLogInteraction;
     end;
 
-    [Scope('OnPrem')]
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

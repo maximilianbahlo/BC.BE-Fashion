@@ -10,7 +10,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetOrderLines_FN(WhseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
@@ -23,7 +22,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         PurchLinSel_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure LookUpPurchOrder_FN(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var PurchOrder_P: Code[20])
     var
         WarehouseRequest_LT: Record "Warehouse Request";
@@ -47,7 +45,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
             PurchOrder_P := WarehouseRequest_LT."Source No.";
     end;
 
-    [Scope('OnPrem')]
     procedure ValidatePurchOrderNo(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var WarehouseRequest_PT: Record "Warehouse Request"; var PurchOrder_P: Code[20])
     begin
         // beterna KWE 25.07.2019
@@ -70,7 +67,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSourceDocument_FN(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var PurchOrder_P: Code[20])
     var
         WarehouseRequest_LT: Record "Warehouse Request";
@@ -117,7 +113,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
             Message(NoLinesFoundMsg, PurchOrder_P);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowAvailability_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         Matrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
@@ -139,7 +134,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         Matrix_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure CallEnterMatrix_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     begin
         // beterna KWE 25.07.2019
@@ -153,7 +147,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         ShowAvailability_FN(WarehouseReceiptLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetOrderLinesFromReceiptLine_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
@@ -166,7 +159,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         PurchLinSel_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure CallEnterNewSize_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         WhsRecInsNotOrderedPos_LR: Report "BET FN Whse Rcpt Not Ordrd Pos";

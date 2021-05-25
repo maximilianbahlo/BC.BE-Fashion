@@ -11,7 +11,6 @@ codeunit 5232557 "BET FN Item Ledger Entry Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfItemVariantHasInventory(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; IsHandled_P: Boolean)
     var
         Item_LT: Record Item;

@@ -969,7 +969,6 @@ table 5079375 "BET FN NOS Proposal Line"
         NewQty_G: Integer;
         LineNo_G: Integer;
 
-    [Scope('OnPrem')]
     procedure FillSizes()
     begin
         SizesAssi_GT.SetCurrentKey("Size Run", Sequence, Size);
@@ -1026,7 +1025,6 @@ table 5079375 "BET FN NOS Proposal Line"
         // ...beterna CLI 19.05.20
     end;
 
-    [Scope('OnPrem')]
     procedure GetLotLine(Type_P: Code[10]; SizeRun_P: Code[10]; Colour_P: Code[35]; LotNo_P: Code[10])
     begin
         // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
@@ -1212,7 +1210,6 @@ table 5079375 "BET FN NOS Proposal Line"
         // ...beterna CLI 19.05.20
     end;
 
-    [Scope('OnPrem')]
     procedure GetLot(Type_P: Code[10]; SizeRun_P: Code[10]; Colour_P: Code[35]; LotNo_P: Code[10])
     begin
         // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
@@ -1471,7 +1468,6 @@ table 5079375 "BET FN NOS Proposal Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSize(SizeRun_P: Code[10]; Colour_P: Code[35])
     begin
         // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
@@ -1526,7 +1522,6 @@ table 5079375 "BET FN NOS Proposal Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertSizeLine(LineNo_P: Integer)
     var
         LineNo1_L: Integer;
@@ -1543,7 +1538,6 @@ table 5079375 "BET FN NOS Proposal Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateSum(var LotLine_PT: Record "BET FN NOS Proposal Line")
     var
         S_L: Decimal;

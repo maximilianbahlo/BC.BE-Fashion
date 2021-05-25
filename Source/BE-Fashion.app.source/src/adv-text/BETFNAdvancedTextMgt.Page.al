@@ -305,7 +305,6 @@ page 5232638 "BET FN Advanced Text Mgt"
         // exit(UntitledLbl);
     end;
 
-    [Scope('OnPrem')]
     procedure EditFashionExtendedText(RecRef_PRR: RecordRef)
     var
         AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
@@ -337,7 +336,6 @@ page 5232638 "BET FN Advanced Text Mgt"
         SetVisibility();
     end;
 
-    [Scope('OnPrem')]
     procedure SetVisibility()
     var
         i: Integer;
@@ -356,13 +354,11 @@ page 5232638 "BET FN Advanced Text Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetParameters(DocumentColumnsVisible_P: Boolean)
     begin
         DocumentColumnsVisible_G := DocumentColumnsVisible_P;
     end;
 
-    [Scope('OnPrem')]
     procedure ManageColumns(RecRef_PRR: RecordRef)
     var
         AdvancedTextMgtTable_LT: Record "BET FN Advanced Text Mgt Tab";

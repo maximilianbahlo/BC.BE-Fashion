@@ -1173,7 +1173,6 @@ page 5079318 "BET FN Bundle List"
     end;
 
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter(): Code[80]
     var
         Item: Record Item;
@@ -1220,13 +1219,11 @@ page 5079318 "BET FN Bundle List"
         exit(SelectionFilter);
     end;
 
-    [Scope('OnPrem')]
     procedure SetSelection(var Item: Record Item)
     begin
         CurrPage.SetSelectionFilter(Item);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDim_FN()
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -1325,7 +1322,6 @@ page 5079318 "BET FN Bundle List"
             DimCaption_G[10] := '12,' + 'Dimension 10' + ',1';
     end;
 
-    [Scope('OnPrem')]
     procedure FashionGetSelectionFilter(var Item_PT: Record Item)
     begin
         CurrPage.SetSelectionFilter(Item_PT);

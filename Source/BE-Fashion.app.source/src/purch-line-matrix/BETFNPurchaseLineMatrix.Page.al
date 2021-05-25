@@ -1199,7 +1199,6 @@ page 5079330 "BET FN Purchase Line Matrix"
         [InDataSet]
         FieldEditable40_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Purchase Line Matrix")
     begin
         Clear(SizeCaption_G);
@@ -1248,14 +1247,12 @@ page 5079330 "BET FN Purchase Line Matrix"
         // ...FN ROP 11.06.18
     end;
 
-    [Scope('OnPrem')]
     procedure DefPrefacing(OrderLine_PT: Record "Purchase Line"; Prefacing_P: Boolean)
     begin
         Prefacing_G := Prefacing_P;
         OrderLine_GT := OrderLine_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckVariantExists(LotLine_PT: Record "BET FN Purchase Line Matrix"; FieldNo_P: Integer): Boolean
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -1296,7 +1293,6 @@ page 5079330 "BET FN Purchase Line Matrix"
                 exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLineFilters()
     begin
         case true of
@@ -1782,7 +1778,6 @@ page 5079330 "BET FN Purchase Line Matrix"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure FieldsFormat()
     begin
         if Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::Total] then
@@ -1791,7 +1786,6 @@ page 5079330 "BET FN Purchase Line Matrix"
             FieldsEmphasize := false;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         if SizeCaption_G[FieldNo_P] = '' then

@@ -226,7 +226,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         CheckLine(Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes(var PickingProposalItemPresel_PT: Record "BET FN Pickg Prpsl Item Presel"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -273,7 +272,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         ThereAreMultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
@@ -299,7 +297,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
                 exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSingleFashionAttributes(var PickingProposalItemPresel_PT: Record "BET FN Pickg Prpsl Item Presel")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -333,7 +330,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLine(PickingProposalItemPresel_PT: Record "BET FN Pickg Prpsl Item Presel")
     var
         PickingProposalItemPresel_LT: Record "BET FN Pickg Prpsl Item Presel";

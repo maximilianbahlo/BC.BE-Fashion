@@ -443,7 +443,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             until InvtCommentLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideValidationDialog(NewHideValidationDialog_P: Boolean)
     begin
         HideValidationDialog_G := NewHideValidationDialog_P;
@@ -512,7 +511,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             exit(ItemJnlLine_GT."Item Shpt. Entry No.");
     end;
 
-    [Scope('OnPrem')]
     procedure TransferTracking(var FromTransLine_PT: Record "Transfer Line"; var ToTransLine_PT: Record "Transfer Line"; TransferQty_P: Decimal)
     var
         DummySpecification_LT: Record "Tracking Specification";

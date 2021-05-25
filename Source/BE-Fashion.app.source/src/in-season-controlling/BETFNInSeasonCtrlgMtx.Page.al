@@ -1061,7 +1061,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         CalcWithSwimmingLoc_G: Boolean;
         ExternalCall_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure CallMatrixCreation()
     begin
         // beterna FD 04.09.18...
@@ -1187,7 +1186,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DrillDownMovement(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; FieldNo_P: Integer)
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -1254,7 +1252,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         Rec.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetCurrRec()
     begin
         Rec.Reset();
@@ -1262,7 +1259,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         if Rec.Find() then;
     end;
 
-    [Scope('OnPrem')]
     procedure GOnAfterValidate(VarType_L: Option ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType,,,,,Location,,Company,StartDate,PriceGroup)
     var
         ConfirmBoolean_L: Boolean;
@@ -1282,7 +1278,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 CallMatrixCreation();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateReductionAmount()
     begin
         if not Rec.IsEmpty() then
@@ -1290,7 +1285,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         ReductionSum_G := Rec."Total Reduction Amount";
     end;
 
-    [Scope('OnPrem')]
     procedure SaveRecords(): Boolean
     var
         InSeasonControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx";
@@ -1380,7 +1374,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         EntriesModified_G := false;
     end;
 
-    [Scope('OnPrem')]
     procedure SetFiltersFromExternal(var InSeasonControllingMatrixFilter_PT: Record "BET FN In Season Ctrlg Mtx")
     begin
         // beterna FD 04.09.18
@@ -1388,7 +1381,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         InSeasonControllingMatrix_GT := InSeasonControllingMatrixFilter_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure OpenInSeasonContLocationMatrix()
     var
         TempInSeasonLocContMatrix_LTT: Record "BET FN In Season Loc Cont Mtx" temporary;

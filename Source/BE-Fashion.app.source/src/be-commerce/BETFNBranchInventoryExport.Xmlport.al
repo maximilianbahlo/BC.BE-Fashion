@@ -165,13 +165,11 @@ xmlport 5407554 "BET FN Branch Inventory Export"
         TimeStamp_G: DateTime;
         LocationFilter_G: Text[250];
 
-    [Scope('OnPrem')]
     procedure SetWebshopChannel(WebshopChannel_P: Code[10])
     begin
         WebshopChannel_G := WebshopChannel_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetInventory(var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; LocationCode_P: Code[10]; var Avilability_P: Decimal; var TimeStamp_P: DateTime): Decimal
     var
         ItemVariant_LT: Record "Item Variant";
@@ -181,7 +179,6 @@ xmlport 5407554 "BET FN Branch Inventory Export"
         WebshopMgt_LC.GetWebshopBranchAvailabilityByItemVariant(ItemVariant_LT, LocationGroup_GT.Code, LocationCode_P, WebshopChannel_G, AvailabilityFromContainer_G, Avilability_P, TimeStamp_P);
     end;
 
-    [Scope('OnPrem')]
     procedure SetAvailabilityFromContainer(AvailabilityFromContainer_P: Boolean)
     begin
         AvailabilityFromContainer_G := AvailabilityFromContainer_P;

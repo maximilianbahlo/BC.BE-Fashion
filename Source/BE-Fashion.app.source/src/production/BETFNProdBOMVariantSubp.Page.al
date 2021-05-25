@@ -283,7 +283,6 @@ page 5079429 "BET FN Prod BOM Variant Subp"
         [InDataSet]
         Emphasize_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowComment()
     var
         ProdOrderCompComment_LT: Record "Production BOM Comment Line";
@@ -295,7 +294,6 @@ page 5079429 "BET FN Prod BOM Variant Subp"
         Page.Run(Page::"Prod. Order BOM Cmt. Sheet", ProdOrderCompComment_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowWhereUsed()
     var
         Item_LT: Record Item;
@@ -321,7 +319,6 @@ page 5079429 "BET FN Prod BOM Variant Subp"
         Clear(ProdBOMWhereUsed_LP);
     end;
 
-    [Scope('OnPrem')]
     procedure WithOutBasePositions(WithOut_P: Boolean)
     begin
         if WithOut_P then
@@ -330,7 +327,6 @@ page 5079429 "BET FN Prod BOM Variant Subp"
             Rec.SetRange("BET FN Base BOM");
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateSubPage()
     begin
         CurrPage.Update(false);

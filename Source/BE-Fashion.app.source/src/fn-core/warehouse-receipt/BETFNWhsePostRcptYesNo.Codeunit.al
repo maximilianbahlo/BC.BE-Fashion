@@ -68,7 +68,6 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetIsAutomaticPosting_FN(IsAutomaticPosting_P: Boolean)
     begin
         // [intercompany]

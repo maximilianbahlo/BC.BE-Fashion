@@ -446,7 +446,6 @@ page 5138650 "BET FN Planning View Filters"
         IF6Visible_G: Boolean;
         QuickAccessArray_G: array[8] of Boolean;
 
-    [Scope('OnPrem')]
     procedure GetIndex()
     var
         QuickAccessLbl: Label 'Quick access ';
@@ -514,7 +513,6 @@ page 5138650 "BET FN Planning View Filters"
         QA6Enable_G := PlanDocLevel_GT."Index Code 6" <> '';
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilters()
     begin
         PlanDocFilterMgmt_GC.SetFilterValues(IndexFilterArray_G,
@@ -634,7 +632,6 @@ page 5138650 "BET FN Planning View Filters"
         DateQuickAccessOnAfterValidate();
     end;
 
-    [Scope('OnPrem')]
     procedure SetQuickAccess(QAOption_P: Integer)
     begin
         Clear(QuickAccessArray_G);
@@ -663,7 +660,6 @@ page 5138650 "BET FN Planning View Filters"
         SetFilters();
     end;
 
-    [Scope('OnPrem')]
     procedure ResetFilters()
     begin
         Clear(QuickAccessArray_G);

@@ -11,7 +11,6 @@ codeunit 5138682 "BET FN Undo Ret Rcpt Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInPostItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; ReturnReceiptLine_PT: Record "Return Receipt Line")
     begin
         // beterna SKe 15.07.2019

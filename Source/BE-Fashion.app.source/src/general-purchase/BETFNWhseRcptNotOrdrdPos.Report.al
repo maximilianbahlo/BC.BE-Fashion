@@ -176,7 +176,6 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
         GrossSalesPrice_G: Decimal;
         Vendor_G: Code[20];
 
-    [Scope('OnPrem')]
     procedure GetWhsReceiptLine(WhsRecLine_PT: Record "Warehouse Receipt Line")
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -194,7 +193,6 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
         Vendor_G := PurchHeader_LT."Buy-from Vendor No.";
     end;
 
-    [Scope('OnPrem')]
     procedure InsertNewOrderLine()
     var
         PurchHeader_LT: Record "Purchase Header";

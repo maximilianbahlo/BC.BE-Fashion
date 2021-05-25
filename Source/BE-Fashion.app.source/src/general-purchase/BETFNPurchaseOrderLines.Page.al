@@ -197,7 +197,6 @@ page 5232582 "BET FN Purchase Order Lines"
         [InDataSet]
         ShowAsBold_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetDocNo(DocType_P: Integer; DocNo_P: Code[20])
     begin
         DocType_G := DocType_P;

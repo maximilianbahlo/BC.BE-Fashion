@@ -604,7 +604,6 @@ page 5232691 "BET FN Advanced Inventory Info"
         LocGroupFilter_G: Code[10];
         ItemNo2Filter_G: Text[1024];
 
-    [Scope('OnPrem')]
     procedure CallCreation()
     begin
         Clear(AdvancedInvInformationMgt_GC);
@@ -618,7 +617,6 @@ page 5232691 "BET FN Advanced Inventory Info"
         CurrDateTime_G := CurrentDateTime();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowSize()
     begin
         Clear(SizeCaption_G);
@@ -668,7 +666,6 @@ page 5232691 "BET FN Advanced Inventory Info"
         // ...FN ROP 13.06.18
     end;
 
-    [Scope('OnPrem')]
     procedure GetSizeCaption(ItemNo_P: Code[20]; VariantCode_P: Code[10]): Code[10]
     var
         ItemVariant_LT: Record "Item Variant";
@@ -689,7 +686,6 @@ page 5232691 "BET FN Advanced Inventory Info"
         //### ...BEDAV SCH ASH 150930
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text[30]
     begin
         if SizeCaption_G[FieldNo_P] <> '' then
@@ -698,7 +694,6 @@ page 5232691 "BET FN Advanced Inventory Info"
             exit(' ');
     end;
 
-    [Scope('OnPrem')]
     procedure SetStyle()
     begin
         Style_G := 'Standard';
@@ -772,13 +767,11 @@ page 5232691 "BET FN Advanced Inventory Info"
         //### ...BEDAV SCH ASH 151124
     end;
 
-    [Scope('OnPrem')]
     procedure SetHide()
     begin
         HideValue_G := not (Rec."Line Type" in [Rec."Line Type"::Inventory]);
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemFilter(FilterValue_P: Code[20])
     begin
         //SCH AxS 04.11.15
@@ -786,7 +779,6 @@ page 5232691 "BET FN Advanced Inventory Info"
         FilterSet_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetLocationFIlter(FilterValue_P: Code[10])
     begin
         //SCH AxS 04.11.15
@@ -794,7 +786,6 @@ page 5232691 "BET FN Advanced Inventory Info"
         FilterSet_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure SetColourFilter(FilterValue_P: Code[10])
     begin
         //SCH AxS 04.11.15

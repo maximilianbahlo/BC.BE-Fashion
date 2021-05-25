@@ -91,13 +91,11 @@ page 5407579 "BET FN WS Properties Selctns"
         EnabledShortDescription_G: Boolean;
         EnabledLongDescription_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetSelections(var Boolean_P: array[15] of Boolean)
     begin
         CopyArray(Boolean_P, Boolean_G, 1);
     end;
 
-    [Scope('OnPrem')]
     procedure SetProberties()
     begin
         EnabledWebshopCategory_G := Enabled_G[1];
@@ -109,13 +107,11 @@ page 5407579 "BET FN WS Properties Selctns"
         EnabledLongDescription_G := Enabled_G[7];
     end;
 
-    [Scope('OnPrem')]
     procedure SetItem(ItemNo_P: Code[20])
     begin
         SourceItem_G.Get(ItemNo_P);
     end;
 
-    [Scope('OnPrem')]
     procedure SetAllProperties()
     begin
         Enabled_G[1] := false; //geht bei Webshop Category nicht!

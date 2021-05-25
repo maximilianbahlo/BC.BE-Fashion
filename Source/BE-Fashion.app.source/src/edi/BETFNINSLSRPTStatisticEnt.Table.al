@@ -243,7 +243,6 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
     {
     }
 
-    [Scope('OnPrem')]
     procedure GetSLSRPTQty(var ReplenishmentLine_PTT: Record "BET FN Replenishment Line" temporary; LastInventoryReportDate_P: Date): Decimal
     var
         INSLSRPTStatisticEntry_LT: Record "BET FN IN SLSRPT Statistic Ent";

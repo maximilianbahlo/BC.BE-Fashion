@@ -9,7 +9,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCreditLimit_FN(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         Cust_LT: Record Customer;
@@ -94,7 +93,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIsBlocked(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         MyNotification_L: Notification;
@@ -109,7 +107,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SendEdiOUTDocuments_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -127,7 +124,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
                                                     2);
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsOnRelease(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -144,7 +140,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         until WarehouseShipmentLine_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsOnReopen(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -167,7 +162,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         WarehouseShipmentHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfPackagesExists_FN(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -180,7 +174,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
             Error(PackageExistsErr);
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseWhsShipmInBatch_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean)
     var
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
@@ -206,7 +199,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         DialogMgt_LC.CloseDialog();
     end;
 
-    [Scope('OnPrem')]
     procedure ReopenWhsShipmInBatch_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean)
     var
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";

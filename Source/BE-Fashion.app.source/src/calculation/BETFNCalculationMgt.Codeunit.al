@@ -20,7 +20,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         NoLinesForCalculationTemplateFoundErr: Label 'No lines found for calculation template %1.', Comment = '%1';
         TargetValueInFollowingRowsNotReceivedErr: Label 'Target value in following rows not received:';
 
-    [Scope('OnPrem')]
     procedure CalculateTemplImpToCalculation(var CalcHead_PT: Record "BET FN Calculation Header"; CalcTempl_PT: Record "BET FN Calculation Tmplt Hdr")
     var
         CalcLine_LT: Record "BET FN Calculation Line";
@@ -91,7 +90,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalcHead_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure ActualizeTemplateAtItem(var CalcHeader_PT: Record "BET FN Calculation Header")
     var
         CalcTempl_LT: Record "BET FN Calculation Tmplt Hdr";
@@ -176,7 +174,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateTopDown(CalcHeader_PT: Record "BET FN Calculation Header")
     var
         CalcLine_LT: Record "BET FN Calculation Line";
@@ -376,7 +373,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         exit(Result);
     end;
 
-    [Scope('OnPrem')]
     procedure ResetAmounts(var CalculationLine_PT: Record "BET FN Calculation Line")
     var
         CalcLine_LT: Record "BET FN Calculation Line";
@@ -398,7 +394,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         if CalculationLine_PT.Get(CalculationLine_PT."No.", CalculationLine_PT."Line No.") then;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCalculationInBatch(ItemNo: Code[20]; CalcTemplHeader: Code[20]; SeasonNewCalc: Code[10]; CopyCalcBOM: Boolean; SeasonFromCalcBOM: Code[10])
     var
         CalcTemplateHeader_LT: Record "BET FN Calculation Tmplt Hdr";
@@ -442,7 +437,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TransferMatCostToLine(CalculationHeader_PT: Record "BET FN Calculation Header")
     var
         TempPurchPrice_LT: Record "Purchase Price" temporary;
@@ -567,7 +561,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TargetComment(CalcHeader: Record "BET FN Calculation Header")
     var
         CalcLine_LT: Record "BET FN Calculation Line";
@@ -593,7 +586,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillCalculationBOMFromBOM(CalculationHeader_PT: Record "BET FN Calculation Header")
     var
         CalculationBOM_LT: Record "BET FN Calcu BOM";
@@ -681,7 +673,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         Window_L.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure SetUncalculated(var CalculationLine_PT: Record "BET FN Calculation Line"; Value_P: Boolean)
     var
         CalcLine_LT: Record "BET FN Calculation Line";
@@ -696,7 +687,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalcLine_LT.ModifyAll(CalcLine_LT.Uncalculated, Value_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesPrice(CalculationHeader_PT: Record "BET FN Calculation Header"; AskConfirm_P: Boolean)
     var
         Item_LT: Record Item;

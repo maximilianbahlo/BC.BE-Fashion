@@ -10,7 +10,6 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
     end;
 
     //  MDM module does not exist for Be-Fashion 15.00
-    [Scope('OnPrem')]
     procedure CalculateCockpitList(var JobQueueEntryCockpit_PT: Record "BET FN Job Queue Entry Cockpit"; GUIDFilter_P: Text)
     var
     // JobQueueEntry_LT: Record "Job Queue Entry";
@@ -70,7 +69,6 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
         JobQueueEntryCockpit_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure StartSetStatus(var JobQueueEntryCockpit_PT: Record "BET FN Job Queue Entry Cockpit"; var JobQueueEntryCockpitFilter_PT: Record "BET FN Job Queue Entry Cockpit"; NewStatus: Option Ready,"In Process",Error,"On Hold",Finished; GUIDFilter_P: Text)
     var
         JobQueueEntryCockpitMgt_LC: Codeunit "BET FN Job Queue Ent Ckpt Mgt";
@@ -86,7 +84,6 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
         JobQueueEntryCockpit_PT.CopyFilters(JobQueueEntryCockpitFilter_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetStatus(var JobQueueEntryCockpit_PT: Record "BET FN Job Queue Entry Cockpit"; NewStatus: Option Ready,"In Process",Error,"On Hold",Finished)
     var
         JobQueueEntry_LT: Record "Job Queue Entry";
@@ -129,7 +126,6 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
     end;
 
     //  MDM module does not exist for Be-Fashion 15.00
-    [Scope('OnPrem')]
     procedure CheckIfRelationExist(TableID_P: Integer; ToCompanyName_P: Text): Boolean
     var
     // MasterDataRelationHead_LT: Record "Master Data Relation Head";

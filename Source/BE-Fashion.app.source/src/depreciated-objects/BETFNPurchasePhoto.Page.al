@@ -118,7 +118,6 @@ page 5079337 "BET FN Purchase Photo"
         ProgressVar_G: Integer;
         WaitingLbl: Label 'Waiting:';
 
-    [Scope('OnPrem')]
     procedure ParamTransfer(ItemNo_P: Code[20]; VendorItemNo_P: Code[30]; OrderNo_P: Code[20])
     begin
         ItemNo_G := ItemNo_P;
@@ -142,7 +141,6 @@ page 5079337 "BET FN Purchase Photo"
              Format(Sec_L, 2, '<Integer,2><Filler Character,0>'));
     end;
 
-    [Scope('OnPrem')]
     procedure SetCounter()
     var
         FileTab_LT: Record File;

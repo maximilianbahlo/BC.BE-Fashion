@@ -1284,7 +1284,6 @@ page 5407557 "BET FN WS Items"
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text
     var
         Item: Record Item;
@@ -1294,7 +1293,6 @@ page 5407557 "BET FN WS Items"
         exit(SelectionFilterManagement.GetSelectionFilterForItem(Item));
     end;
 
-    [Scope('OnPrem')]
     procedure SetSelection(var Item: Record Item)
     begin
         CurrPage.SetSelectionFilter(Item);

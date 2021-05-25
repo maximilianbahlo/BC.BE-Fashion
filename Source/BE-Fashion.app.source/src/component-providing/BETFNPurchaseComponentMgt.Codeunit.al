@@ -12,7 +12,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOrUpdateProductionCompLine(var PurchaseLine_PT: Record "Purchase Line"; var xPurchaseLine_PT: Record "Purchase Line"; RunTrigger_P: Boolean)
     var
         Item_LT: Record Item;
@@ -136,7 +135,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         until ProductionBOMLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteProductionCompLine(var PurchaseLine_PT: Record "Purchase Line"; CheckProviding_P: Boolean; RunTrigger_P: Boolean)
     var
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
@@ -159,7 +157,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             PurchaseComponentLine_LT.DeleteAll(RunTrigger_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CopyComponentLine(PurchaseComponentLine_PT: Record "BET FN Purchase Component Line"; AskConfirm_P: Boolean)
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -208,7 +205,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         until PurchaseLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetComponentProvidings(PurchaseHeader_PT: Record "Purchase Header")
     var
         ComponentProvidingHeader_LT: Record "BET FN Component Providing Hdr";
@@ -238,7 +234,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         Page.RunModal(0, ComponentProvidingHeader_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetPurchPrice(var PurchOrderComponent_PT: Record "BET FN Purchase Component Line"): Decimal
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -276,7 +271,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UnitCostDeployBom(var PurchOrderComponent_PT: Record "BET FN Purchase Component Line") UnitCostLCY_R: Decimal
     var
         Item_LT: Record Item;
@@ -413,7 +407,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
                VersionMgt_LC.GetBOMUnitOfMeasure(Item_PT."Production BOM No.", VersionCodePerLevel_P)));
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePurchHeaderComponentCost(PurchaseHeader_PT: Record "Purchase Header"; CalledFromRelease_P: Boolean)
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -438,7 +431,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             until PurchaseLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePurchLineComponentCost(var PurchaseLine_PT: Record "Purchase Line")
     var
         PurchOrderComponent_LT: Record "BET FN Purchase Component Line";

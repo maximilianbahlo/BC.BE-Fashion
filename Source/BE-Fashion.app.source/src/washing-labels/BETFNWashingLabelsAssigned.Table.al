@@ -98,7 +98,6 @@ table 5138714 "BET FN Washing Labels Assigned"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure GetPicture()
     var
         WashingLabels_LT: Record "BET FN Washing Labels";

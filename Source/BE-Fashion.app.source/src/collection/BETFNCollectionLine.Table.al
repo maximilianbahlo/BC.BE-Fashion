@@ -556,7 +556,6 @@ table 5138709 "BET FN Collection Line"
     var
         NotFoundErr: Label '%1 %2 not found', Comment = '%1 %2';
 
-    [Scope('OnPrem')]
     procedure CreateItemDummies(CollLine_PT: Record "BET FN Collection Line")
     var
         CollHead_LT: Record "BET FN Collection Header";
@@ -649,7 +648,6 @@ table 5138709 "BET FN Collection Line"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCreatedItems(CollLine_PT: Record "BET FN Collection Line"; var NosCreated_P: Integer; var NosReleased_P: Integer)
     var
         Item_LT: Record Item;

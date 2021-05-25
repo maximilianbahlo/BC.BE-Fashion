@@ -144,7 +144,6 @@ table 5232651 "BET FN BE Warehouse Cue"
     {
     }
 
-    // [Scope('OnPrem')]
     // procedure SetRespCenterFilter()
     // var
     //     UserSetupMgt: Codeunit "User Setup Management";

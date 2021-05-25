@@ -13,7 +13,6 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure TransferOrderPostYesNo_FN(var TransHeader_PT: Record "Transfer Header"; var IsHandled_P: Boolean)
     var
         TransLine_LT: Record "Transfer Line";
@@ -84,7 +83,6 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckInventoryType_FN(var TransHeader_PT: Record "Transfer Header")
     var
         TransitLoca_LT: Record Location;

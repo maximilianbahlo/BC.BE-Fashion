@@ -451,7 +451,6 @@ report 5138632 "BET FN Planning Document Cmpsn"
         Limit_Purch__PlanCaptionLbl: Label 'Limit Purch. Plan';
         Lkmit_Purch__Diff___CaptionLbl: Label 'Lkmit Purch. Diff. %';
 
-    [Scope('OnPrem')]
     procedure CheckLevelParity(PlanDocNo1_P: Code[20]; PlanDocNo2_P: Code[20]): Code[20]
     var
         PlanDoc1_LT: Record "BET FN Planning Document";

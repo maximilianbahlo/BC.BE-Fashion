@@ -117,7 +117,6 @@ page 5232543 "BET FN Purchase Lines Stats"
         ReceivedNotInvoicedAmountLCY_G: Decimal;
         OvershippedAmountLCY_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure CalculateTotals(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
         Window_L: Dialog;

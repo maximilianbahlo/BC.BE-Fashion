@@ -286,7 +286,6 @@ page 5138634 "BET FN OTB Statistic"
         FiltertextArray_G: array[10] of Text[250];
         UntilReceiptDate_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure UpdateStatisticLines()
     begin
         CreateStatisticLines(Rec);
@@ -297,7 +296,6 @@ page 5138634 "BET FN OTB Statistic"
             until TempOTBStatLine_GTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateStatisticLines(PurchHeader_PT: Record "Purchase Header")
     var
         Season_LT: Record "BET FN Season";
@@ -510,19 +508,16 @@ page 5138634 "BET FN OTB Statistic"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateSubform()
     begin
         CurrPage.SubPage.Page.UpdateForm();
     end;
 
-    [Scope('OnPrem')]
     procedure SetSubFormLevels()
     begin
         CurrPage.SubPage.Page.SetLevelText(LevelCodeArray_G);
     end;
 
-    [Scope('OnPrem')]
     procedure RunLevelForm(var LevelCode_VP: Code[20])
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -533,7 +528,6 @@ page 5138634 "BET FN OTB Statistic"
             LevelCode_VP := PlanLevel_LT."Index Code";
     end;
 
-    [Scope('OnPrem')]
     procedure OpenLevelForm(LevelCode_P: Code[20]; var FilterText_VP: Text[30])
     var
         Division_LT: Record "BET FN Division";

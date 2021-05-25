@@ -107,7 +107,6 @@ table 5232612 "BET FN Notification Use Setup"
     {
     }
 
-    [Scope('OnPrem')]
     procedure SEND(RecRef_P: RecordRef)
     var
         NotificationTemplateHeader_LT: Record "BET FN Notification Tmplt Hdr";

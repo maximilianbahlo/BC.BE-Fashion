@@ -13,7 +13,6 @@ codeunit 5407549 "BET FN WS Availability Mgt"
         CalcWebshopAvailability(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcWebshopAvailability(CalcFromNAS_P: Boolean)
     var
         Item_LT: Record Item;
@@ -41,7 +40,6 @@ codeunit 5407549 "BET FN WS Availability Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcSingleWebshopItemAvailability(Item_PT: Record Item; CalcSingleItem_P: Boolean; CalcFromNAS_P: Boolean; VariantCode_P: Code[10])
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -78,7 +76,6 @@ codeunit 5407549 "BET FN WS Availability Mgt"
             until WebshopChannel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPerWebshopChannel(WebshopChannelCode_P: Code[20]; LocationGroupCode_P: Code[10]; Item_PT: Record Item; VariantCode_P: Code[10]; var WebshopAvailability_PTT: Record "BET FN WS Availability" temporary; CalcFromNAS_P: Boolean)
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
@@ -195,7 +192,6 @@ codeunit 5407549 "BET FN WS Availability Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure IsLoctionWebshopChannelRelevant(Location_P: Code[10]; WebshopChannel_P: Code[20]): Boolean
     var
         Location_LT: Record Location;
@@ -234,7 +230,6 @@ codeunit 5407549 "BET FN WS Availability Mgt"
         exit(IsRelevant_L);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateWebshopAvailability(SalesLine_PT: Record "Sales Line")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";

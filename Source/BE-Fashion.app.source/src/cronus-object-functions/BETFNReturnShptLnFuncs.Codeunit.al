@@ -12,7 +12,6 @@ codeunit 5232588 "BET FN Return Shpt Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetVendorItemNoToUppercase(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var xReturnShipmentLine_PT: Record "Return Shipment Line"; CurrFieldNo_P: Integer)
     begin
         // beterna 02.09.2019
@@ -20,7 +19,6 @@ codeunit 5232588 "BET FN Return Shpt Ln Funcs"
         ReturnShipmentLine_PT."Vendor Item No." := UpperCase(ReturnShipmentLine_PT."Vendor Item No.");
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsFromReturnShipmentLine(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line")
     var
         PurchaseHeader_LT: Record "Purchase Header";

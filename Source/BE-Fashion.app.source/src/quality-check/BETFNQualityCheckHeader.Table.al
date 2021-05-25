@@ -505,7 +505,6 @@ table 5407590 "BET FN Quality Check Header"
         QualityCheckSetup_GT: Record "BET FN Quality Check Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(): Boolean
     begin
         QualityCheckSetup_GT.Get();
@@ -516,7 +515,6 @@ table 5407590 "BET FN Quality Check Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure Finish(var QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var
         WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
@@ -541,7 +539,6 @@ table 5407590 "BET FN Quality Check Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure Navigate()
     var
         NavigateForm: Page Navigate;

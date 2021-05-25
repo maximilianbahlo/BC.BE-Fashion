@@ -23,7 +23,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariant_FN(var PhysInvOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -50,7 +49,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                     end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckChangeOK_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"; var xPhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
@@ -61,7 +59,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure GetEANValues_FN(EAN_P: Code[20]; var PhysInvOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         EAN_LT: Record "BET FN EAN";
@@ -84,7 +81,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCostAmount_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
         // beterna CLI 01.08.19 aus TAB5876 Phys. Invt. Order Line
@@ -95,7 +91,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                              (PhysInvtOrderLine_PT."Unit Cost" * PhysInvtOrderLine_PT."Neg. Qty. (Base)");
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -110,7 +105,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         // ...BEDAV SF 22.02.16
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateItemNo(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         Item_LT: Record Item;
@@ -148,7 +142,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateVariantCode(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -168,7 +161,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateLocationCode(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -182,28 +174,24 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         PhysInvtOrderLine_PT.CreateDim(Database::Location, PhysInvtOrderLine_PT."Location Code"); // beterna KWE 06.09.2019
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateUnitCost(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" UnitCost - OnValidate
         CalcCostAmount_FN(PhysInvtOrderLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidatePosQtyBase(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
         // beterna CLI 21.08.19 aus TAB5876 "Phys Invt.Order Line" Pos. Qty. (Base) - OnValidate
         OnAfterValidateUnitCost(PhysInvtOrderLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateNegQtyBase_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
         // beterna CLI 21.08.19 aus TAB5876 "Phys Invt.Order Line" Neg. Qty. (Base) - OnValidate
         OnAfterValidateUnitCost(PhysInvtOrderLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterCreateDimTableIDs(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"; CurrentFieldID_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
     begin
         // beterna KWE 05.09.2019

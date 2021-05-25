@@ -469,7 +469,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         DeletePackageQst: Label 'Do you want to delete the package %1?', Comment = '%1';
         FieldNotEnteredTxt: Label 'Field %1 in %2 %3 is not entered.', Comment = '%1 %2 %3';
 
-    [Scope('OnPrem')]
     procedure SetError(ErrorMsg_P: Text)
     begin
         ErrorMsg_G := ErrorMsg_P;
@@ -522,7 +521,6 @@ page 5407510 "BET FN Scanpage Return Scng"
             PackageHeader_GT.CalcFields(Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCustomer()
     var
         LogisticMgt_LC: Codeunit "BET FN General Scan Mgt";
@@ -536,7 +534,6 @@ page 5407510 "BET FN Scanpage Return Scng"
             Clear(Customer_GT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetItem(ItemNo_P: Code[20]): Boolean
     var
         ItemNotFoundTxt: Label 'Item %1 not found', Comment = '%1';
@@ -560,7 +557,6 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetColour(Colour_P: Code[20]): Boolean
     var
         ColourNotFoundTxt: Label 'Colour %1 not found', Comment = '%1';
@@ -573,7 +569,6 @@ page 5407510 "BET FN Scanpage Return Scng"
             exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSize(Size_P: Code[20]): Boolean
     var
         SizeNotFoundTxt: Label 'Size %1 not found', Comment = '%1';
@@ -663,7 +658,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         exit((WhseShipHeader_PT."BET FN Quantity In Package" - CancelQty_P) >= 0);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"): Boolean
     begin
         // Adressprüfung
@@ -692,7 +686,6 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWhseShipment(): Boolean
     begin
         if WarehouseShipmentHeader_GT."No." = '' then begin
@@ -704,7 +697,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPackage(): Boolean
     var
         PackageDoesNotExistTxt: Label 'Package does not exist %1', Comment = '%1';
@@ -722,7 +714,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWeight(Weight_P: Decimal): Boolean
     var
         WeightMustNotBeNegativeTxt: Label 'The weight must not be negative';
@@ -794,7 +785,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         exit(QtyPackage_L >= 0);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckStep(Step_P: Integer; Input_P: Text): Boolean
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -846,7 +836,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ReducePackage()
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -863,7 +852,6 @@ page 5407510 "BET FN Scanpage Return Scng"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure DeletePackage()
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -887,7 +875,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         ClearValues(1);
     end;
 
-    [Scope('OnPrem')]
     procedure EvaluateInput()
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -1061,7 +1048,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         ClearValues(5);                                                        // ungültiger Wert
     end;
 
-    [Scope('OnPrem')]
     procedure PackageLookUp(OpenThisPackage_P: Code[20])
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1124,7 +1110,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         ClearValues(2);
     end;
 
-    [Scope('OnPrem')]
     procedure OpenShipmentForPosting()
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
@@ -1135,7 +1120,6 @@ page 5407510 "BET FN Scanpage Return Scng"
             SetError(ScanFirstWhseShipmOrPackHeaderErr);
     end;
 
-    [Scope('OnPrem')]
     procedure DirectShipmentPosting()
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1182,7 +1166,6 @@ page 5407510 "BET FN Scanpage Return Scng"
             SetError(ScanFirstWhseShipmOrPackHeaderErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBeforePosting(ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1252,7 +1235,6 @@ page 5407510 "BET FN Scanpage Return Scng"
             exit(StrSubstNo(QtyEANTxt, QtyTotalPacked_G, QtyTotal_G));
     end;
 
-    [Scope('OnPrem')]
     procedure SetParameter(OpenShipment_P: Code[20]; OpenPackage_P: Code[20])
     begin
         OpenShipment_G := OpenShipment_P;

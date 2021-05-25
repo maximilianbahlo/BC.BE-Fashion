@@ -66,7 +66,6 @@ table 5079312 "BET FN Shop Classification"
     {
     }
 
-    [Scope('OnPrem')]
     procedure TestShare()
     var
         ShopClass_LT: Record "BET FN Shop Classification";

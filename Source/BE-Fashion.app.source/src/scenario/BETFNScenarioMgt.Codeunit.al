@@ -29,7 +29,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         NextDays_G: Integer;
         CurrentMonth_G: Date;
 
-    [Scope('OnPrem')]
     procedure CreateFashionStatisticEntries(Scenario_P: Code[20])
     var
         Scenario_LT: Record "BET FN Scenario";
@@ -176,7 +175,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         Message('Zeit in ms: ' + Format(Time2_L - Time1_L));
     end;
 
-    [Scope('OnPrem')]
     procedure CreateFSELines(var LfdNo_R: Integer; var FSE_RT: Record "BET FN Fashion Statistic Entry"; Scenario_P: Code[20]; Dimension_P: Code[20]; var Fluctuation_P: Decimal)
     var
         Scenario_LT: Record "BET FN Scenario";
@@ -333,7 +331,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateFSEInventoryLines(var LfdNo_R: Integer; var FSE_RT: Record "BET FN Fashion Statistic Entry"; Scenario_P: Code[20]; Dimension_P: Code[20]; var Fluctuation_P: Decimal)
     var
         Scenario_LT: Record "BET FN Scenario";
@@ -411,7 +408,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchaseStatisticEntries(Scenario_P: Code[20])
     var
         Scenario_LT: Record "BET FN Scenario";
@@ -512,7 +508,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         Message('Zeit in ms: ' + Format(Time2_L - Time1_L));
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePSELines(var LfdNo_R: Integer; var PSE_RT: Record "BET FN Purchase Statistic Ent"; Scenario_P: Code[20]; Dimension_P: Code[20]; var Fluctuation_P: Decimal; OutstAmNet_P: Decimal; MonthCount_P: Integer)
     var
         Scenario_LT: Record "BET FN Scenario";
@@ -607,7 +602,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CopyScenario(Scenario_P: Code[20])
     var
         Scenario_LT: Record "BET FN Scenario";
@@ -673,7 +667,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
             until ScenarioDimLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetRandomFluctuation(Scenario_PT: Record "BET FN Scenario"): Decimal
     var
         RandomNo_L: Integer;
@@ -699,7 +692,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         exit(1 + (NewFluctuation_L / 100));
     end;
 
-    [Scope('OnPrem')]
     procedure SetFashStatEntryDimension(ScenarioDimension_PT: Record "BET FN Scenario Dimension"; var FSE_RT: Record "BET FN Fashion Statistic Entry"; DimLineCode_P: Code[20])
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -781,7 +773,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetPSEDimension(ScenarioDimension_PT: Record "BET FN Scenario Dimension"; var PSE_RT: Record "BET FN Purchase Statistic Ent"; DimLineCode_P: Code[20])
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -831,7 +822,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetAvgPrice(ItemCatCode_P: Code[10]; MainWGCode_P: Code[10]; DivisionCode_P: Code[10]; Scenario_P: Code[20]): Decimal
     var
         ScenarioDimension_LT: Record "BET FN Scenario Dimension";
@@ -899,7 +889,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         exit(RandomNo_L);
     end;
 
-    [Scope('OnPrem')]
     procedure InitPercentPerMonthFSE(MonthNo_P: Integer): Decimal
     begin
         //### 090624_2
@@ -931,7 +920,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InitPercentPerMonthPSE()
     begin
         //### Aufteilung der Einkaufswerte auf zurückliegende/akt./kommende Monate in Prozent:
@@ -950,7 +938,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         MonthPercentArray_G[12] := 1;  //### akt. Monat + 7 Monate
     end;
 
-    [Scope('OnPrem')]
     procedure CheckActiveDimLineZeroPercent(Scenario_P: Code[20]): Code[20]
     var
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
@@ -968,7 +955,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
             exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure SetScenarioActive(Scenario_P: Code[20])
     var
         Scenario_LT: Record "BET FN Scenario";

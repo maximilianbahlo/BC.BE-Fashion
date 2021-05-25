@@ -11,7 +11,6 @@ codeunit 5079419 "BET FN Format Address Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure WhsShipmentAddr_FN(var AddrArray_P: array[8] of Text[50]; WhsShipHeader_PT: Record "Warehouse Shipment Header"; var CustAddrArray_P: array[8] of Text[50])
     var
         WhsShipLine_LT: Record "Warehouse Shipment Line";
@@ -49,7 +48,6 @@ codeunit 5079419 "BET FN Format Address Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure PackageShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header")
     var
         FormatAddress_LC: Codeunit "Format Address";
@@ -68,7 +66,6 @@ codeunit 5079419 "BET FN Format Address Funcs"
               PackageHeaderArchive_PT."Ship-to City", PackageHeaderArchive_PT."Ship-to Post Code", PackageHeaderArchive_PT."Ship-to County", PackageHeaderArchive_PT."Ship-to Country/Region Code");
     end;
 
-    [Scope('OnPrem')]
     procedure PostedWhseShipmentAddr_FN(var AddrArray: array[8] of Text[50]; var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")
     var
         FormatAddress_LC: Codeunit "Format Address";
@@ -78,7 +75,6 @@ codeunit 5079419 "BET FN Format Address Funcs"
               PostedWhseShipmentHeader_PT."BET FN Ship To City", PostedWhseShipmentHeader_PT."BET FN Ship To Posting Code", PostedWhseShipmentHeader_PT."BET FN Ship To County", PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code");
     end;
 
-    [Scope('OnPrem')]
     procedure Location_FN(var AddrArray: array[8] of Text[50]; var Location: Record Location)
     var
         FormatAddress_LC: Codeunit "Format Address";

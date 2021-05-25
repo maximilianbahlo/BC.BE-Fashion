@@ -12,7 +12,6 @@ codeunit 5079421 "BET FN Release Purch Doc Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetStatusOnPurchLinesOnReopen_FN(PurchHeader_PT: Record "Purchase Header")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -26,7 +25,6 @@ codeunit 5079421 "BET FN Release Purch Doc Funcs"
         PurchLine_LT.ModifyAll("BET FN Status", PurchHeader_PT.Status);
     end;
 
-    [Scope('OnPrem')]
     procedure SetStatusOnPurchLinesOnRelease_FN(PurchHeader_PT: Record "Purchase Header"; var LinesWereModified_P: Boolean)
     var
         PurchLine_LT: Record "Purchase Line";

@@ -461,7 +461,6 @@ table 5079415 "BET FN Package Header"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldPackageHeader_PT: Record "BET FN Package Header"): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -481,7 +480,6 @@ table 5079415 "BET FN Package Header"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteEmptyPackage(PackageHeader_PT: Record "BET FN Package Header"; AskConfirm_P: Boolean)
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -500,7 +498,6 @@ table 5079415 "BET FN Package Header"
         PackageHeader_PT.Delete(true);
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteManualPackage(PackageHeader_PT: Record "BET FN Package Header"; AskConfirm_P: Boolean)
     var
         DeletePackageQst: Label 'Would you like to delete the package?';
@@ -513,7 +510,6 @@ table 5079415 "BET FN Package Header"
         PackageHeader_PT.Delete(true);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateGeneralValues(var PackageHeader_PT: Record "BET FN Package Header"; FieldNo_P: Integer; ResetValues_P: Boolean)
     var
         ChangesForSelectionQst: Label 'Changes for selection?';
@@ -546,7 +542,6 @@ table 5079415 "BET FN Package Header"
 
     end;
 
-    [Scope('OnPrem')]
     procedure PrintPackageContentList(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageHeader_PT: Record "BET FN Package Header"; CheckCustomerToPrintPackageList_P: Boolean)
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -573,7 +568,6 @@ table 5079415 "BET FN Package Header"
         // ...Fashion FL 29.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure PrintDefaultLabel(PackageHeader_PT: Record "BET FN Package Header"; CheckPackageHeader_P: Boolean)
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -597,7 +591,6 @@ table 5079415 "BET FN Package Header"
         // ...Fashion FL 29.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure PrintShippingAgentLabel(PackageHeader_PT: Record "BET FN Package Header"; CheckPackageHeader_P: Boolean)
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -630,7 +623,6 @@ table 5079415 "BET FN Package Header"
         // ...Fashion FL 29.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure PackageWeightCheck(PackageHeader_PT: Record "BET FN Package Header")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -655,7 +647,6 @@ table 5079415 "BET FN Package Header"
         // ...Fashion FL 29.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure GetCalculatedWeight(PackageHeader_PT: Record "BET FN Package Header"): Decimal
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -688,7 +679,6 @@ table 5079415 "BET FN Package Header"
         // ...Fashion FL 29.03.16
     end;
 
-    [Scope('OnPrem')]
     procedure CalcWeightDifference(CalcWeight_P: Decimal; PackageWeight_P: Decimal): Decimal
     var
         WeightDifference_L: Decimal;
@@ -701,7 +691,6 @@ table 5079415 "BET FN Package Header"
         exit(WeightDifference_L);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; FieldNo_P: Integer)
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -726,7 +715,6 @@ table 5079415 "BET FN Package Header"
             until PackageHeader_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetShippingAgentPackageType(PackageHeader_PT: Record "BET FN Package Header"; var InterfaceType_P: Enum "BET FN Shipping Agent")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";

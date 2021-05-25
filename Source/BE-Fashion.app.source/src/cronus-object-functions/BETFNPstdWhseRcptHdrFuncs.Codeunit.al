@@ -12,7 +12,6 @@ codeunit 5232572 "BET FN Pstd WhseRcpt Hdr Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure TestPostedWhseReceiptNos(WarehouseSetup_PT: Record "Warehouse Setup"; IsHandled_P: Boolean)
     begin
         // beterna KWE 27.08.2019

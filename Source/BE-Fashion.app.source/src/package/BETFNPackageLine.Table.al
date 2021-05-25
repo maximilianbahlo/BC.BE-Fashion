@@ -195,7 +195,6 @@ table 5079416 "BET FN Package Line"
         "Create at Time" := Time();
     end;
 
-    [Scope('OnPrem')]
     procedure PackageLinesExistingForWhseDoc(WhseShipmentDocumentNo_P: Code[20]): Boolean
     var
         PackageLine_LT: Record "BET FN Package Line";

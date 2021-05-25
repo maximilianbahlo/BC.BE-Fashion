@@ -53,7 +53,6 @@ codeunit 5079200 "BET FN Fashion Initialize"
         NosPropTxt: Label 'NOSPROP';
         PriceReduPlusTxt: Label 'PriceRedu+';
 
-    [Scope('OnPrem')]
     procedure CreateItemTracking()
     var
         ItemTrackingCode_LT: Record "Item Tracking Code";
@@ -104,7 +103,6 @@ codeunit 5079200 "BET FN Fashion Initialize"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNoSeries()
     var
         NoSeries_LT: Record "No. Series";

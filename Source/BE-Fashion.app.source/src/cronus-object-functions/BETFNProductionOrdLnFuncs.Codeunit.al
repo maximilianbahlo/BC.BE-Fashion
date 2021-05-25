@@ -16,7 +16,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariant_FN(var ProdLine_PT: Record "Prod. Order Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -44,7 +43,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
                         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckChangeOK_FN(var ProdLine_PT: Record "Prod. Order Line"; xProdLine_PT: Record "Prod. Order Line")
     var
         AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
@@ -56,7 +54,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure GetEANValues_FN(EANNoCode_P: Code[20]; var ProdLine_PT: Record "Prod. Order Line")
     var
         EAN_LT: Record "BET FN EAN";
@@ -78,7 +75,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateQuantity_FN(var ProdOrderLine_PT: Record "Prod. Order Line"; var xProdOrderLine_PT: Record "Prod. Order Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 16.08.2019
@@ -86,7 +82,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Quantity To Produce", ProdOrderLine_PT.Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure SetFNItemVariantAttributes(var ProdOrderLine_PT: Record "Prod. Order Line"; var xProdOrderLine_PT: Record "Prod. Order Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -100,7 +95,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterCopyFromItem_FN(var ProdOrderLine_PT: Record "Prod. Order Line"; var Item_PT: Record Item; var xProdOrderLine_PT: Record "Prod. Order Line")
     var
         SizeRunAssi_LT: Record "BET FN Size Runs Assigned";

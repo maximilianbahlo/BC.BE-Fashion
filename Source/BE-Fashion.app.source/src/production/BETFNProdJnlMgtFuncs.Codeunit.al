@@ -11,7 +11,6 @@ codeunit 5138685 "BET FN Prod Jnl Mgt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertConsumptionJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; ProdOrderComp_PT: Record "Prod. Order Component"; ProdOrderLine_PT: Record "Prod. Order Line"; Level_P: Integer)
     begin
         // beterna KWE 15.07.2019

@@ -295,7 +295,6 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
     {
     }
 
-    [Scope('OnPrem')]
     procedure InitNextRecord(var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; var EntryNo_P: Integer; ApplyToEntryNo_P: Integer)
     var
         Indentation_L: Integer;
@@ -309,7 +308,6 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         TempPhysInventoryDeviances_PTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure GetIndentation(var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; ApplyToEntryNo_P: Integer): Integer
     begin
         if TempPhysInventoryDeviances_PTT.Get(ApplyToEntryNo_P) then

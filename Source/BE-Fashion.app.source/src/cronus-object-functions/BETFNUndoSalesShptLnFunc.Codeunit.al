@@ -12,14 +12,12 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CancelGLAndResourceLines(var SalesShipmentLine_PT: Record "Sales Shipment Line"; var IsHandled_P: Boolean)
     begin
         // beterna SKe 16.04.2019
         // Stornofunktion von Resourcen- und Sachkontozeilen in der VK-Lieferung. Funktionalität in Fashion bisher nicht funktionsfähig
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateShippedNotInvoicedOnSalesShptHeader(var SalesShptLine_PT: Record "Sales Shipment Line")
     var
         TempSalesShptHeaderBuffer_LTT: Record "Sales Shipment Header" temporary;
@@ -31,7 +29,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
         ModifySalesShpmtHeaders_FN(TempSalesShptHeaderBuffer_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCanceledSalesShipHeaders(var SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesShptHeaderBuffer_PTT: Record "Sales Shipment Header" temporary)
     var
         SalesShipmentLine_LT: Record "Sales Shipment Line";
@@ -74,7 +71,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
             until SalesShptHeader_PTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSalesShptLine_FN(var SalesShipmentLine_PT: Record "Sales Shipment Line")
     begin
         // beterna SKe 16.04.2019
@@ -82,7 +78,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
         SalesShipmentLine_PT.TestField("BET FN Quantity In Invoice", 0);
     end;
 
-    [Scope('OnPrem')]
     procedure FillFashionFieldsOnItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; SalesShipmentHeader_PT: Record "Sales Shipment Header"; SalesShipmentLine_PT: Record "Sales Shipment Line")
     var
         Item_LT: Record Item;
@@ -121,7 +116,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillFashionFieldsOnNewSalesShptLine(var NewSalesShipmentLine_PT: Record "Sales Shipment Line"; OldSalesShipmentLine_PT: Record "Sales Shipment Line")
     begin
         // beterna SKe 16.04.2019

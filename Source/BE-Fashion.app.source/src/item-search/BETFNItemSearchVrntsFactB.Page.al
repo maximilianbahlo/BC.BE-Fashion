@@ -153,7 +153,6 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         AvailCtrlVisible_G: Boolean;
         ExprEmphasize_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure UpdateFilters(var SearchTable_PT: Record "BET FN Item Search")
     var
         SeasonColour_LT: Record "BET FN Season Colour";
@@ -193,21 +192,18 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalcInventory(SetCalc_P: Boolean)
     begin
         InventoryVisible_G := SetCalc_P;
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalcAvail(CalcAvail_P: Boolean)
     begin
         CalcAvailability_G := CalcAvail_P;
         AvailCtrlVisible_G := CalcAvail_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPrice(var ItemVariant_PT: Record "Item Variant")
     var
         TempSalesLine_LTT: Record "Sales Line" temporary;
@@ -250,7 +246,6 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetCurrIndentation(CurrIndentation: Boolean)
     begin
         TempItemVariant_GTT.Reset();

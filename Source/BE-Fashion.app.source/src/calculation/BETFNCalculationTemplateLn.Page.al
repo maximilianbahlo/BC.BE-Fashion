@@ -270,7 +270,6 @@ page 5138677 "BET FN Calculation Template Ln"
         [InDataSet]
         "Amount / %Emphasize": Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowCaption(CalcTemplateLine: Record "BET FN Calculation Template Ln")
     var
         CalcTemplateHeader_LT: Record "BET FN Calculation Tmplt Hdr";

@@ -16,7 +16,6 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariant_FN(var ProdLine_PT: Record "Prod. Order Component")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -43,7 +42,6 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
                     end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetEANValues_FN(EANNo_P: Code[20]; var ProdLine_PT: Record "Prod. Order Component")
     var
         EAN_LT: Record "BET FN EAN";
@@ -64,7 +62,6 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItem_FN(var Item_PT: Record Item; ProdOrderComponent_PT: Record "Prod. Order Component")
     begin
         // beterna CLI 02.08.19 aus TAB5704 Prod. Order Component

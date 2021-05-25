@@ -181,7 +181,6 @@ report 5079391 "BET FN Price List Creation"
         SizeCode_G: array[20] of Code[10];
         i_G: Integer;
 
-    [Scope('OnPrem')]
     procedure DefListe(PriceList_PT: Record "BET FN Price List Whole Sale")
     begin
         PrListHeader_GT := PriceList_PT;

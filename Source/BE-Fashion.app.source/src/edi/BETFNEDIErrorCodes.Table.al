@@ -62,7 +62,6 @@ table 5407703 "BET FN EDI Error Codes"
         Error('Verboten.');
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEdiErrorCodes()
     var
         EDIErrorCodes_LT: Record "BET FN EDI Error Codes";
@@ -245,7 +244,6 @@ table 5407703 "BET FN EDI Error Codes"
         EDIErrorCodesSetup_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateErrorCode(ErrorCode_P: Code[10]; MessageType_P: Integer; Description_P: Text)
     var
         EDIErrorCodes_LT: Record "BET FN EDI Error Codes";

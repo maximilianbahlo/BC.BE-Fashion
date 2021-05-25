@@ -194,7 +194,6 @@ table 5581073 "BET FN Item Restg To Loc"
         BETFNItemRestgMgt_LC.UpdateColourToLocation(BETFNItemRestgToLoc_LT, BETFNItemRestgItemColour_LT, 1);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckMinimumMaximumToReceive()
     var
         Quantity_Err: Label '%1 must be greater than %2.', Comment = '%1 = "Maximum Quantity To Receive", %2 = "Minimum Quantity To Receive"';

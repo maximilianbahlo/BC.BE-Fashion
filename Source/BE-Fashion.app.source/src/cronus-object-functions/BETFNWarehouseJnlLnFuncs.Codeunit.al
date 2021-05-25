@@ -19,7 +19,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure InsertFashionAttributes_FN(var WhseJnlLine_PT: Record "Warehouse Journal Line"; WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var
         Item_LT: Record Item;
@@ -37,7 +36,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertFNFieldsFromItemJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; ItemJnlLine_PT: Record "Item Journal Line")
     begin
         // beterna CLI 20.03.19
@@ -53,7 +51,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeWhseJnlRegisterLine_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var
         Item_LT: Record Item;
@@ -71,7 +68,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -116,7 +112,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
@@ -145,7 +140,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeValidateWhseDocumentType_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var xWarehouseJournalLine_PT: Record "Warehouse Journal Line"; CurrFieldNo_P: Integer)
     var
         Location_LT: Record Location;

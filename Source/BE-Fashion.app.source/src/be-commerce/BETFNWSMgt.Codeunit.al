@@ -21,7 +21,6 @@ codeunit 5407541 "BET FN WS Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetDefaulltWebshopChannel(): Code[20]
     var
         WebshopSetup_LC: Record "BET FN WS Setup";
@@ -30,7 +29,6 @@ codeunit 5407541 "BET FN WS Mgt"
             exit(WebshopSetup_LC."Default Webshop Channel");
     end;
 
-    [Scope('OnPrem')]
     procedure CallUpdateItemFromItem(NewItem_PT: Record Item; OldItem_PT: Record Item; WebshopChannel_P: Code[20])
     begin
         if not NewItem_PT."BET FN WS Item" then
@@ -49,7 +47,6 @@ codeunit 5407541 "BET FN WS Mgt"
             SetUpdateItem(NewItem_PT."No.", WebshopChannel_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CallUpdateItemFromColour(NewColoursAssigned_PT: Record "BET FN Colours Assigned"; OldColoursAssigned_PT: Record "BET FN Colours Assigned"; WebshopChannel_P: Code[20])
     begin
         // Ergänzung der Felder, bei denen der UpdateItem Request ausgelöst werden soll
@@ -69,7 +66,6 @@ codeunit 5407541 "BET FN WS Mgt"
         CallUpdateItemFromVariant(Rec, xRec, '');
     end;
 
-    [Scope('OnPrem')]
     procedure CallUpdateItemFromVariant(NewItemVariant_PT: Record "Item Variant"; OldItemVariant_PT: Record "Item Variant"; WebshopChannel_P: Code[20])
     begin
         // Ergänzung der Felder, bei denen der UpdateItem Request ausgelöst werden soll
@@ -79,7 +75,6 @@ codeunit 5407541 "BET FN WS Mgt"
             SetUpdateItem(NewItemVariant_PT."Item No.", WebshopChannel_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CallUpdateLocationFromLocation(NewLocation_PT: Record Location; OldLocation_PT: Record Location; WebshopChannel_P: Code[20])
     begin
         // xRec = Rec, wenn modify(true) aus code und nicht aus page ausgeführt wird
@@ -107,7 +102,6 @@ codeunit 5407541 "BET FN WS Mgt"
             SetUpdateLocation(NewLocation_PT.Code, WebshopChannel_P);
     end;
 
-    [Scope('OnPrem')]
     procedure CallUpdateItemFromFashionDocument(NewFashionDocument_PT: Record "BET FN Fashion Document"; OldFashionDocument_PT: Record "BET FN Fashion Document"; WebshopChannel_P: Code[20])
     var
         Item_LT: Record Item;
@@ -160,7 +154,6 @@ codeunit 5407541 "BET FN WS Mgt"
             SetUpdateContact(Contact, WebshopChannel_P)
     end;
 
-    [Scope('OnPrem')]
     procedure SetUpdateItem(ItemNo_P: Code[20]; WebshopChannel_P: Code[20])
     var
         Item_LT: Record Item;
@@ -329,7 +322,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetUpdatePrice(ItemNo_P: Code[20]; WebshopChannel_P: Code[20])
     var
         Item_LT: Record Item;
@@ -367,7 +359,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until WebshopChannel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetUpdateWebshopCategory(WebshopChannelCode_P: Code[10]; WebshopCategoryCode_P: Code[20])
     var
         WebshopCategory_LT: Record "BET FN WS Category";
@@ -382,7 +373,6 @@ codeunit 5407541 "BET FN WS Mgt"
         WebshopChangeMgt_LC.CreateQueue_UpdateWebshopCategory(WebshopCategory_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetUpdateDynamicAttribute(DynamicAttributeCode_P: Code[10])
     var
         DynamicAttribute_LT: Record "BET FN Dynamic Attribute";
@@ -403,7 +393,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until WebshopChannel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetUpdateFreeTextAttribute(FreeTextAttributeCode_P: Code[20])
     var
         FreeTextAttribute_LT: Record "BET FN Free Text Attribute";
@@ -424,7 +413,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until WebshopChannel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetUpdateLocation(LocationCode_P: Code[10]; WebshopChannel_P: Code[20])
     var
         Location_LT: Record Location;
@@ -493,7 +481,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until WebshopChannel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetWebshopAvailabilityByItemVariant(ItemVariant_PT: Record "Item Variant"; LocationFilter_P: Text[1024]; WebshopChannel_P: Code[20]; AvailabilityFromContainer_P: Boolean): Decimal
     var
         WebshopSetup_LT: Record "BET FN WS Setup";
@@ -545,7 +532,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetWebshopAvailabilityByItemVariantContainer(WebshopChannel_P: Code[20]; ItemVariant_PT: Record "Item Variant"): Decimal
     // var
     //     WebshopAvailability_LT: Record "Webshop Availability";
@@ -561,7 +547,6 @@ codeunit 5407541 "BET FN WS Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetWebshopBranchAvailabilityByItemVariant(ItemVariant_PT: Record "Item Variant"; LocationGroupCode_P: Code[10]; LocationCode_P: Code[10]; WebshopChannel_P: Code[20]; AvailabilityFromContainer_P: Boolean; var Availability_P: Decimal; var TimeStamp_P: DateTime)
     var
         WebshopAvailability_LT: Record "BET FN WS Availability";
@@ -582,7 +567,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateItemFieldsOnWebshopAssigned(Item_PT: Record Item; ChangedFieldName_P: Text[100])
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
@@ -610,7 +594,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetUpdateStockFromDocument(WebshopAvailability_PT: Record "BET FN WS Availability")
     var
         Item_LT: Record Item;
@@ -640,7 +623,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLocationFilterByWebshopChannel(WebshopChannel_P: Code[20]; InclMainWarehouse_P: Boolean; InclBranch_P: Boolean): Text[1024]
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -677,7 +659,6 @@ codeunit 5407541 "BET FN WS Mgt"
         exit(LocationFilter_L);
     end;
 
-    [Scope('OnPrem')]
     procedure StartCopyFromItem(Item_PT: Record Item)
     var
         WebshopPropertiesSelections_LP: Page "BET FN WS Properties Selctns";
@@ -695,7 +676,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyPropertiesToItems(SourceItem_PT: Record Item; CopyProperties_P: array[15] of Boolean)
     var
         Item_LT: Record Item;
@@ -783,7 +763,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyWebshopCategoriesAssignedToItems(var DestinationFilterItem_PT: Record Item; var FilterWebshopCategoryAssigned_PT: Record "BET FN WS Category Assigned")
     var
         WebshopCategoryAssigned_LT: Record "BET FN WS Category Assigned";
@@ -806,7 +785,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until DestinationFilterItem_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFreeTextAttributeAssignedToItems(var DestinationFilterItem_PT: Record Item; var FilterFreeTextAttributeAssigned_PT: Record "BET FN Free Text Attr Assgd")
     var
         FreeTextAttributeAssigned_LT: Record "BET FN Free Text Attr Assgd";
@@ -842,7 +820,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until DestinationFilterItem_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyDynamicAttributeAssignedToItems(var DestinationFilterItem_PT: Record Item; var FilterDynamicAttributeAssigned_PT: Record "BET FN Dynamic Attribute Assgd")
     var
         DynamicAttributeAssigned_LT: Record "BET FN Dynamic Attribute Assgd";
@@ -871,7 +848,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until DestinationFilterItem_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyCrossSellingItemToItems(var DestinationFilterItem_PT: Record Item; var FilterCrossSellingItem_PT: Record "BET FN Cross Selling Item")
     var
         CrossSellingItem_LT: Record "BET FN Cross Selling Item";
@@ -911,7 +887,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until DestinationFilterItem_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyMetaTitleToItems(var DestinationFilterItem_PT: Record Item; var FilterTableTranslation_PT: Record "BET FN Table Translation")
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -944,7 +919,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until DestinationFilterItem_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyShortDescriptionToItems(var DestinationFilterItem_PT: Record Item; var FilterTableTranslation_PT: Record "BET FN Table Translation")
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -978,7 +952,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until DestinationFilterItem_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyLongDescriptionToItems(var DestinationFilterItem_PT: Record Item; var FilterTableTranslation_PT: Record "BET FN Table Translation")
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -1012,7 +985,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until DestinationFilterItem_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetEnabledProperties(SourceItem_PT: Record Item; var EnabledProperties_P: array[15] of Boolean)
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -1079,7 +1051,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ShowDocuments(WebshopDocumentHeaderArch_PT: Record "BET FN WS Document Header Arch")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -1119,7 +1090,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyWebshopCategorieToNewWebshopChannel(var WebshopCategory_PT: Record "BET FN WS Category")
     var
         WebshopCategory_LT: Record "BET FN WS Category";
@@ -1173,7 +1143,6 @@ codeunit 5407541 "BET FN WS Mgt"
         //...BEDAV SF 27.04.15
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFreeTextAttributeAssignedToChannel(var WebshopChannel_PT: Record "BET FN WS Channel"; var FilterFreeTextAttributeAssigned_PT: Record "BET FN Free Text Attr Assgd")
     var
         FreeTextAttributeAssigned_LT: Record "BET FN Free Text Attr Assgd";
@@ -1208,7 +1177,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until WebshopChannel_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyDynamicAttributeAssignedToChannel(var WebshopChannel_PT: Record "BET FN WS Channel"; var FilterDynamicAttributeAssigned_PT: Record "BET FN Dynamic Attribute Assgd")
     var
         DynamicAttributeAssigned_LT: Record "BET FN Dynamic Attribute Assgd";
@@ -1237,7 +1205,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until WebshopChannel_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyCrossSellingItemToChannel(var WebshopChannel_PT: Record "BET FN WS Channel"; var FilterCrossSellingItem_PT: Record "BET FN Cross Selling Item")
     var
         CrossSellingItem_LT: Record "BET FN Cross Selling Item";
@@ -1277,7 +1244,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until WebshopChannel_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure StartCopyFromChannel(WebshopChannel_PT: Record "BET FN WS Channel")
     var
         ToWebshopChannel_LT: Record "BET FN WS Channel";
@@ -1368,7 +1334,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyPropertiesFromChannelToChannel(var FromWebshopPropertiesAssigned_PT: Record "BET FN WS Properties Assigned"; SourceCode1_P: Code[20]; SourceCode2_P: Code[20]; SourceCode3_P: Code[20])
     var
         ToWebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
@@ -1394,7 +1359,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until FromWebshopPropertiesAssigned_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetEnabledChannelProperties(WebshopChannel_PT: Record "BET FN WS Channel"; var EnabledProperties_P: array[15] of Boolean)
     var
         WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
@@ -1445,7 +1409,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateItemEventJournalEntry(var ItemEventJournal_PT: Record "BET FN Item Event Journal"; ItemNo_P: Code[20]; SourceType_P: Integer; SourceCode_P: Code[10]; ErrorText_P: Text[100]; ErrorSourceType_P: Integer; WebshopChannelCode_P: Code[20]; LanguageCode_P: Code[10])
     var
         Item_LT: Record Item;
@@ -1470,7 +1433,6 @@ codeunit 5407541 "BET FN WS Mgt"
         ItemEventJournal_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWebshopEventJournalEntry(var WebshopEventJournal_PT: Record "BET FN WS Event Journal"; Import_P: Boolean; SourceType_P: Integer; SourceNo_P: Integer; WebshopChannel_P: Code[20])
     begin
         WebshopEventJournal_PT.Init();
@@ -1493,7 +1455,6 @@ codeunit 5407541 "BET FN WS Mgt"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure FinishWebshopEventJournalEntry(var WebshopEventJournal_PT: Record "BET FN WS Event Journal"; Error_P: Boolean; ErrorText_P: Text[50])
     begin
         WebshopEventJournal_PT."Has Error" := Error_P;
@@ -1502,7 +1463,6 @@ codeunit 5407541 "BET FN WS Mgt"
         WebshopEventJournal_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalSalesHeaderCancel(SalesLine_PT: Record "Sales Line")
     var
         WebshopOrderHistoryHeader_LT: Record "BET FN WS Order History Header";
@@ -1528,7 +1488,6 @@ codeunit 5407541 "BET FN WS Mgt"
         InsertHistoricalSalesLineCancel(WebshopOrderHistoryHeader_LT, SalesLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalSalesLineCancel(WebshopOrderHistoryHeader_PT: Record "BET FN WS Order History Header"; SalesLine_PT: Record "Sales Line")
     var
         WebshopOrderHistoryLine_LT: Record "BET FN WS Order History Line";
@@ -1576,7 +1535,6 @@ codeunit 5407541 "BET FN WS Mgt"
         WebshopOrderHistoryLine_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalWhseShipmentHeader(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")
     var
         WebshopOrderHistoryHeader_LT: Record "BET FN WS Order History Header";
@@ -1670,7 +1628,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalWhseShipmentLine(WebshopOrderHistoryHeader_PT: Record "BET FN WS Order History Header"; PackageHeader_PT: Record "BET FN Package Header"; SalesOrderNo_P: Code[20])
     var
         WebshopOrderHistoryLine_LT: Record "BET FN WS Order History Line";
@@ -1783,7 +1740,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalSalesInvoiceHeader(SalesInvoiceHeader_PT: Record "Sales Invoice Header")
     var
         WebshopOrderHistoryHeader_LT: Record "BET FN WS Order History Header";
@@ -1844,7 +1800,6 @@ codeunit 5407541 "BET FN WS Mgt"
             until TempSalesHeader_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalSalesInvoiceLine(WebshopOrderHistoryHeader_PT: Record "BET FN WS Order History Header"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesOrderNo_P: Code[20])
     var
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
@@ -1905,7 +1860,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalReturnReceiptHeader(ReturnReceiptHeader_PT: Record "Return Receipt Header")
     var
         WebshopOrderHistoryHeader_LT: Record "BET FN WS Order History Header";
@@ -1963,7 +1917,6 @@ codeunit 5407541 "BET FN WS Mgt"
             until TempSalesHeader_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalReturnReceiptLine(WebshopOrderHistoryHeader_PT: Record "BET FN WS Order History Header"; ReturnReceiptHeader_PT: Record "Return Receipt Header"; SalesOrderNo_P: Code[20])
     var
         ReturnReceiptLine_LT: Record "Return Receipt Line";
@@ -2023,7 +1976,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalCreditMemoHeader(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
     var
         WebshopOrderHistoryHeader_LT: Record "BET FN WS Order History Header";
@@ -2082,7 +2034,6 @@ codeunit 5407541 "BET FN WS Mgt"
             until TempSalesHeader_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHistoricalCreditMemoLine(WebshopOrderHistoryHeader_PT: Record "BET FN WS Order History Header"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; SalesOrderNo_P: Code[20])
     var
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
@@ -2145,7 +2096,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAllowedInsertHistoricalData(SalesHeader_PT: Record "Sales Header"): Boolean
     var
         WebshopSetup_LT: Record "BET FN WS Setup";
@@ -2169,7 +2119,6 @@ codeunit 5407541 "BET FN WS Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CopyShortDescriptionToChannel(var DestinationWebshopChannel_PT: Record "BET FN WS Channel"; var CopyTableTranslation_PT: Record "BET FN Table Translation")
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -2204,7 +2153,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until CopyTableTranslation_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyLongDescriptionToChannel(var DestinationWebshopChannel_PT: Record "BET FN WS Channel"; var CopyTableTranslation_PT: Record "BET FN Table Translation")
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -2239,7 +2187,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until CopyTableTranslation_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyMetaTitleToChannel(var DestinationWebshopChannel_PT: Record "BET FN WS Channel"; var CopyTableTranslation_PT: Record "BET FN Table Translation")
     var
         TableTranslation_LT: Record "BET FN Table Translation";
@@ -2272,7 +2219,6 @@ codeunit 5407541 "BET FN WS Mgt"
         until CopyTableTranslation_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyWebshopPropertiesFromBatchItemsToChannel(var Item_PT: Record Item)
     var
         SourceWebshopChannel_LT: Record "BET FN WS Channel";
@@ -2334,7 +2280,6 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CopyItemBatchPropertiesToChannel(SourceItem_PT: Record Item; SourceWebshopChannel_PT: Record "BET FN WS Channel"; var DestinationWebshopChannel_PT: Record "BET FN WS Channel"; CopyProperties_P: array[15] of Boolean)
     var
         DynamicAttributeAssigned_LT: Record "BET FN Dynamic Attribute Assgd";
@@ -2469,7 +2414,6 @@ codeunit 5407541 "BET FN WS Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure SetErrorCheckedOnWebshopJournal(var WebshopEventJournal_PT: Record "BET FN WS Event Journal"; AskConfirm_P: Boolean)
     var
         SetRecordsAsCheckedQst: Label 'Do you want to Set the Records as Checked?\Continue?';
@@ -2484,7 +2428,6 @@ codeunit 5407541 "BET FN WS Mgt"
             WebshopEventJournal_PT.ModifyAll("Error Checked", true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNotificationPerChannel(var WebshopChannel_PT: Record "BET FN WS Channel"; AskConfirm_P: Boolean)
     var
         NotificationUseSetup_LT: Record "BET FN Notification Use Setup";

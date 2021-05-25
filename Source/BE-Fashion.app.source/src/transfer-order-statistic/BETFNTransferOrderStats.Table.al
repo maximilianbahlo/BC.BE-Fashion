@@ -343,7 +343,6 @@ table 5407540 "BET FN Transfer Order Stats"
     {
     }
 
-    [Scope('OnPrem')]
     procedure OpenFilterPageAsRunModal(TranferFromCodeAsFilter_P: Code[20]; TranferToCodeAsFilter_P: Code[20])
     var
         TransferOrderStatistic_LT: Record "BET FN Transfer Order Stats";
@@ -365,7 +364,6 @@ table 5407540 "BET FN Transfer Order Stats"
         TranferOrderStatisticFil_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure OpenTransferOrderStatistic(DocumentNoFilter_P: Text; TransferfromCodeFilter_P: Text; TransfertoCodeFilter_P: Text; OrderSeasonFilter_P: Text; StatusFilter_P: Text; ShipmentDateFilter_P: Text; ReceiptDateFilter_P: Text; ItemNoFilter_P: Text; ItemNo2Filter_P: Text; ColourFilter_P: Text; SizeRunFilter_P: Text)
     var
         TransferOrderStatistic_LT: Record "BET FN Transfer Order Stats";
@@ -395,7 +393,6 @@ table 5407540 "BET FN Transfer Order Stats"
         TransferOrderStatistic_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLinesWithQuery(var TransferOrderStatisticFilter_PT: Record "BET FN Transfer Order Stats"; var TransferOrderStatisticTemp_PT: Record "BET FN Transfer Order Stats")
     var
         PurchaseOrderStatistic_LT: Record "BET FN Purchase Order Stats";
@@ -479,7 +476,6 @@ table 5407540 "BET FN Transfer Order Stats"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetFlowFiltersOnTempRec(var TransferOrderStatistic_PT: Record "BET FN Transfer Order Stats"; FilterFieldOption_P: Option "Document No. Filter","Transfer-from Code Filter","Transfer-to Code Filter","Shipment Date Filter","Receipt Date Filter","Order Season Filter","Status Filter","Item No. Filter","Size Run Filter","Colour Filter","Item No. 2 Filter"; FilterFieldValue_P: Text)
     begin
         case FilterFieldOption_P of
@@ -510,7 +506,6 @@ table 5407540 "BET FN Transfer Order Stats"
         Message(GetFilters());
     end;
 
-    [Scope('OnPrem')]
     procedure OpenReleatedTransferDocument(var TransferOrderStatistic_PT: Record "BET FN Transfer Order Stats")
     var
         TransferHeader_LT: Record "Transfer Header";
@@ -520,7 +515,6 @@ table 5407540 "BET FN Transfer Order Stats"
         Page.RunModal(Page::"Transfer Order", TransferHeader_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure OpenReleatedTransferLines(var TransferOrderStatistic_PT: Record "BET FN Transfer Order Stats")
     var
         TransferLine_LT: Record "Transfer Line";

@@ -11,7 +11,6 @@ codeunit 5138706 "BET FN Purchase Cmt Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ShowPurchComment_FN(DocType_P: Integer; No_P: Code[20]; LineNo_P: Integer)
     var
         PurchCommentLine_LT: Record "Purch. Comment Line";

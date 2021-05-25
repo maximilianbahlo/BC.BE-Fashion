@@ -12,7 +12,6 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
         ProcessPickingProposalBatch();
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessPickingProposalBatch()
     var
         PickPropBatchSetup_LT: Record "BET FN Picking Prpsl Bat Setup";
@@ -30,7 +29,6 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
             until PickPropBatchSetup_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure FinishPickPropHeadersWithBatchSetupCode(SetupCode_PT: Code[10])
     var
         PickPropHeader_LT: Record "BET FN Picking Proposal Header";
@@ -50,7 +48,6 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
             until PickPropHeader_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateProcessPickingProposal(PickPropBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup"; FromNAS_P: Boolean)
     var
         PickPropHeader_LT: Record "BET FN Picking Proposal Header";

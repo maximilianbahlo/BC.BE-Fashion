@@ -73,7 +73,6 @@ page 5407606 "BET FN WS Document Hdr FactB"
         VoucherTotal_G: Decimal;
         WebshopArchive_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetDocHeader(WebshopDocumentHeaderNo_P: Code[20])
     var
         WebshopDocumentHeader_LT: Record "BET FN WS Document Header";

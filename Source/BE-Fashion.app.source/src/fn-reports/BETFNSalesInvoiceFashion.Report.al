@@ -2728,13 +2728,11 @@ report 5079401 "BET FN Sales Invoice Fashion"
         OPPDisc4_G: Decimal;
         OPPDisc5_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(4) <> '';
     end;
 
-    [Scope('OnPrem')]
     procedure FindPostedShipmentDate(): Date
     var
         SalesShipmentHeader: Record "Sales Shipment Header";
@@ -2778,7 +2776,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
             exit("Sales Invoice Header"."Posting Date");
     end;
 
-    [Scope('OnPrem')]
     procedure GenerateBufferFromValueEntry(SalesInvoiceLine2: Record "Sales Invoice Line")
     var
         ValueEntry: Record "Value Entry";
@@ -2809,7 +2806,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
             until (ValueEntry.Next() = 0) or (TotalQuantity = 0);
     end;
 
-    [Scope('OnPrem')]
     procedure GenerateBufferFromShipment(SalesInvoiceLine: Record "Sales Invoice Line")
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
@@ -2871,7 +2867,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CorrectShipment(var SalesShipmentLine: Record "Sales Shipment Line")
     var
         SalesInvoiceLine: Record "Sales Invoice Line";
@@ -2885,7 +2880,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
             until SalesInvoiceLine.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure AddBufferEntry(SalesInvoiceLine: Record "Sales Invoice Line"; QtyOnShipment: Decimal; PostingDate: Date)
     begin
         TempSalesShipmentBuffer.SetRange("Document No.", SalesInvoiceLine."Document No.");
@@ -2916,7 +2910,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         exit(SalesInvoiceLbl);
     end;
 
-    [Scope('OnPrem')]
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; DisplayAsmInfo: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
@@ -2953,7 +2946,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         //...beterna LS 18.06.2018
     end;
 
-    [Scope('OnPrem')]
     procedure CollectAsmInformation(SalesInvoiceLine_PT: Record "Sales Invoice Line")
     var
         ValueEntry: Record "Value Entry";
@@ -2993,7 +2985,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         until ValueEntry.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure TreatAsmLineBuffer(PostedAsmLine: Record "Posted Assembly Line")
     begin
         Clear(TempPostedAsmLine);
@@ -3012,7 +3003,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetUOMText(UOMCode: Code[10]): Text[10]
     var
         UnitOfMeasure: Record "Unit of Measure";
@@ -3022,7 +3012,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         exit(UnitOfMeasure.Description);
     end;
 
-    [Scope('OnPrem')]
     procedure BlanksForIndent(): Text[10]
     begin
         exit(PadStr('', 2, ' '));

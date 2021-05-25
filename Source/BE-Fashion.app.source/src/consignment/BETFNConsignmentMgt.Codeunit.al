@@ -40,7 +40,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ChangePostingGroupsForItemConsignment(var Item_PT: Record Item; CheckExistingEntries_P: Boolean)
     var
         ItemCategory_LT: Record "Item Category";
@@ -95,7 +94,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
             CheckEntriesForItemExists(Item_PT, true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEntriesForItemExists(var Item_PT: Record Item; ShowError_P: Boolean): Boolean
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -214,7 +212,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         // hier ggf. abweichende Fkt. um den Retail Consignement Type und Buchungsgruppen zu füllen. Aktuell könnten diese nur für Artikelvariante / Lagerort geholt werden, wobei dies nach akt. Einschätzung die maximalen Ausprägungen wären
     end;
 
-    [Scope('OnPrem')]
     procedure SetConsignmentValuesOnPurchLine(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
@@ -243,7 +240,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetConsignmentValuesOnSalesLine(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
@@ -272,7 +268,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetConsignmentValuesOnItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
@@ -298,7 +293,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetConsignmentValuesOnTransferLine(var TransferLine_PT: Record "Transfer Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
@@ -327,7 +321,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetConsignmentValuesOnPhyInventoryOrderLine(var PhysInventoryOrderLine_PT: Record "Phys. Invt. Order Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
@@ -358,7 +351,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetConsignmentValuesOnPhyInventoryRecordingOrderLine(var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
@@ -384,7 +376,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckProcessPOSReturnSale(VendorNo_P: Code[20]; ThrowError_P: Boolean): Integer
     var
         Vendor_LT: Record Vendor;
@@ -412,7 +403,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         exit(Vendor_LT."BET FN Procs POS Ret Sale Per");
     end;
 
-    [Scope('OnPrem')]
     procedure ResetConsignmentInvoice_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
@@ -443,7 +433,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ResetConsigInvLine_FN(PurchaseLine_PT: Record "Purchase Line")
     var
         ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
@@ -473,7 +462,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
             until ConsiInvEntries_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckVendorConsignmentVendor(VendorNo_P: Code[20]; ThrowError_P: Boolean): Boolean
     var
         Vendor_LT: Record Vendor;
@@ -505,7 +493,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPropertiesOutSlsrptEntry(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
     begin
         // Berechnet div. Eigenschaften für OUT SLSRPT Entry
@@ -518,7 +505,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         SetCreatePurchDiffOrder(EDIExportEntry_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetExpDirectUnitCostFormula(VendorNo_P: Code[20]; VatBusPostingGrPrice_P: Code[10]; VatProdPostingGr_P: Code[10]; RealGrSalesPrice_P: Decimal; var ExpDirectUnitCost_P: Decimal)
     var
         Vendor_LT: Record Vendor;
@@ -537,7 +523,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCreatePurchDiffOrder(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
     begin
         // Kundenreklamation für Depotware
@@ -553,7 +538,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
             EDIExportEntry_PT."Create Purch. Diff. Order" := false;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateCostAmountExpected(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
     begin
         // Berechnet den erw. Einstandsbetrag
@@ -561,7 +545,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         EDIExportEntry_PT."Cost Amount (Expected)" := Round(EDIExportEntry_PT.Quantity * EDIExportEntry_PT."Exp. Direct Unit Cost");
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateCostAmountActual(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
     begin
         // Berechnet den tats. Einstandsbetrag
@@ -570,7 +553,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         EDIExportEntry_PT."Real. Direct Unit Cost" := Round(EDIExportEntry_PT."Cost Amount (Actual)" / EDIExportEntry_PT.Quantity);
     end;
 
-    [Scope('OnPrem')]
     procedure UpateItemsAssignedConsignment(Vendor_PT: Record Vendor; AksQuestion_P: Boolean)
     var
         Item_LT: Record Item;
@@ -599,7 +581,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         until Item_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPurchLineConsignementDiffPostingGroups(var PurchaseHeader_PT: Record "Purchase Header"; ShowError_P: Boolean): Boolean
     var
         RetailConignPurchlineCheck_LQ: Query "BET FN Rtl Consgt Purch Ln Chk";
@@ -626,7 +607,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPurchInvoiceCrMemoConsignmentLines(PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -662,7 +642,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
             Error(ConsignmentWithoutRelationToPostedDocumentErr, PurchaseLine_LT."Line No.", PurchaseLine_LT."Vendor Item No.", PurchaseLine_LT."BET FN Colour", PurchaseLine_LT."BET FN Size");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckValueEntryConsignmentIsAllowed(ValueEntry: Record "Value Entry")
     var
         PostingNotAllowedErr: Label 'Posting with Type %1 for Item %2 with Consignment Type %3 is not allowed.', Comment = '%1 %2 %3';
@@ -717,7 +696,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartCalcSlsrptEntries(var PurchaseHeader_PT: Record "Purchase Header")
     var
         TempEDIExportEntry_LTT: Record "BET FN EDI Export Entry" temporary;
@@ -737,7 +715,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcSlsrptEntries(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -787,7 +764,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckOutSlsrptPurchLineExists(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"): Boolean
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -802,7 +778,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         exit(PurchaseLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure StartCallFromPurchDocuments(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
@@ -819,7 +794,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         StartCreatePurchInvFromOutSlsrptEntry(TempPurchaseHeader_LTT, EDIExportEntry_PT, ShowRequest_P, CreateRcptReturnShptLines_P);
     end;
 
-    [Scope('OnPrem')]
     procedure StartCreatePurchInvFromOutSlsrptEntry(var PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -898,7 +872,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CompressOutSlsrptEntries(var PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; var EDIExportEntry2_PT: Record "BET FN EDI Export Entry")
     var
         TempEDIExportEntry_LTT: Record "BET FN EDI Export Entry" temporary;
@@ -929,7 +902,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -1021,7 +993,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchInvLine(PurchaseHeader_PT: Record "Purchase Header"; var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; Quantity_P: Decimal; DirectUnitCost_P: Decimal; var LineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; InsertFromRcptLine_P: Boolean; InsertGLAccount_P: Boolean)
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -1082,7 +1053,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var ReturnShipmentLine_PT: Record "Return Shipment Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         ReturnShipmentLine_LT: Record "Return Shipment Line";
@@ -1159,7 +1129,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchCrMemoLine(PurchaseHeader_PT: Record "Purchase Header"; var ReturnShipmentLine_PT: Record "Return Shipment Line"; Quantity_P: Decimal; DirectUnitCost_P: Decimal; var LineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; InsertFromRcptLine_P: Boolean; InsertGLAccount_P: Boolean)
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -1204,7 +1173,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateAndPostShipReceivePurchHeader(var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; EntryNoFilter_P: Text; VendorNoFilter_P: Text; LocationCodeFilter_P: Text; PostingDateFilter_P: Text)
     var
         Vendor_LT: Record Vendor;
@@ -1256,7 +1224,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PostPurchHeader(TempPurchOrdHeader_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchHeader(var PurchaseHeader_PT: Record "Purchase Header"; VendorNo_P: Code[20]; LocationCode_P: Code[10]; PostingDate_P: Date; DocumentType_P: Enum "Purchase Document Type"; SourceType_P: Integer; SourceNo_P: Code[20]; SourceSubType_P: Integer; Brand_P: Code[10])
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -1301,7 +1268,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePurchLine(var PurchaseHeader_PT: Record "Purchase Header"; var NextLineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ReturnReasonCode_P: Code[10])
     var
         Vendor_LT: Record Vendor;
@@ -1405,7 +1371,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure PostPurchHeader(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -1439,7 +1404,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetProcessedOnEDIExportEntry(PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";

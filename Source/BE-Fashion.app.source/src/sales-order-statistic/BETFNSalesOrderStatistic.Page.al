@@ -445,7 +445,6 @@ page 5232541 "BET FN Sales Order Statistic"
         AmountLCYInWhsShipm_G: Decimal;
         AmountLCYOutstOrder_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure CreateLines(var SOStatTmp_PT: Record "BET FN Sales Order Statistic")
     var
     // SalesLine_LT: Record "Sales Line";
@@ -610,7 +609,6 @@ page 5232541 "BET FN Sales Order Statistic"
         // TempSOStat_GTT.Reset();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLinesFromPrecalculation(var SOStatTmp_PT: Record "BET FN Sales Order Statistic")
     var
     // SalesOrderStatistic_LT: Record "Sales Order Statistic";
@@ -691,7 +689,6 @@ page 5232541 "BET FN Sales Order Statistic"
         //         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcValues()
     begin
         TempSOStat_GTT.CalcSums(Quantity, "Quantity Canceled", "Quantity Shipped", "Quantity Invoiced", "Quantity in Whs. Shipment",
@@ -712,7 +709,6 @@ page 5232541 "BET FN Sales Order Statistic"
         AmountLCYOutstOrder_G := TempSOStat_GTT."Amount (LCY) Outst. Order";
     end;
 
-    [Scope('OnPrem')]
     procedure CopyTempRec(var SalesOrderStatistic_PT: Record "BET FN Sales Order Statistic")
     begin
         TempSOStat_GTT.Copy(SalesOrderStatistic_PT, true);

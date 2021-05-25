@@ -11,7 +11,6 @@ codeunit 5138694 "BET FN General Jnl Bat Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetCommit_FN()
     begin
         // beterna KWE 19.07.2019

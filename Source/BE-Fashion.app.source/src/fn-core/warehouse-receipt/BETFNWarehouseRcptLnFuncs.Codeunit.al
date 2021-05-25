@@ -23,7 +23,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInSalesLine2ReceiptLine(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. SalesLine2ReceiptLine
@@ -33,7 +32,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         WhseReceiptLine_PT."BET FN Retail Consignment Type" := SalesLine_PT."BET FN Retail Consignment Type";  // BEDAV CZ 12.02.16
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInPurchLine2Receipt(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. SalesLine2ReceiptLine
@@ -46,14 +44,12 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInPurchLine2ReceiptLine(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. PurchLine2ReceiptLine
         FillWhseRcptLineFields_FN(WarehouseReceiptLine_PT, PurchaseLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInTransLine2Receipt(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; TransLine_PT: Record "Transfer Line")
     begin
         // beterna CLI 25.07.19 aus COD5750 Fkt. TransLine2ReceiptLine
@@ -63,7 +59,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         WhseReceiptLine_PT."BET FN Retail Consignment Type" := TransLine_PT."BET FN Retail Consignment Type";    // BEDAV CZ 12.02.16
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeValidateVariantCode_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -87,7 +82,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeValidateItemNo_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
     var
         Item_LT: Record Item;
@@ -117,7 +111,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforeValidateQtytoReceive_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
@@ -170,7 +163,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateQtytoReceive_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 27.08.2019
@@ -190,7 +182,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         exit(Round(Qty_P * WarehouseReceiptLine_LT."Qty. per Unit of Measure", UOMMgt_LC.QtyRndPrecision()));
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariant_FN(var WhsReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         Variant_LT: Record "Item Variant";
@@ -217,7 +208,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ChangeOutstandQty_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -275,7 +265,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillWhseRcptLineFields_FN(var WhseRcptLine_PT: Record "Warehouse Receipt Line"; PurchLine_PT: Record "Purchase Line")
     var
         SizesAss_LT: Record "BET FN Sizes Assigned";
@@ -316,7 +305,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         // ...BEDAV LT 11.08.15
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateAmount_FN(var WhsRecLine_PT: Record "Warehouse Receipt Line")
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -366,7 +354,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetSingleFashionAttributes_FN(var WhsRecLine_PT: Record "Warehouse Receipt Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -394,7 +381,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckQuantities_FN(WhseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         CannotBeLargerThanErr: Label '%1 cannot be larger than %2.', Comment = '%1 %2';

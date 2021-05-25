@@ -11,7 +11,6 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure PostNegAdjustments(var QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
@@ -85,7 +84,6 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
         ItemJnlLine_PT.TestField("Location Code");
     end;
 
-    [Scope('OnPrem')]
     procedure PostTransferOrder(TransferHeader_PT: Record "Transfer Header")
     var
         TransferOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";

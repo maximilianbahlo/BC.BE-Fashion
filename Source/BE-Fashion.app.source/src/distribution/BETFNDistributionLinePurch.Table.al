@@ -1078,7 +1078,6 @@ table 5079310 "BET FN Distribution Line Purch"
         exit(not QtyPurposeLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure FormatValue(var Value_P: Code[30]; IsQuantity_P: Boolean)
     var
         DecimalBuffer_L: Decimal;

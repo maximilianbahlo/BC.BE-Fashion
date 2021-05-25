@@ -372,7 +372,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
         TestField(Status, Status::open);
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(CommisionHeader_PT: Record "BET FN Commission Calcu Hdr"): Boolean
     var
         CommissionSetup_LT: Record "BET FN Commission Setup";

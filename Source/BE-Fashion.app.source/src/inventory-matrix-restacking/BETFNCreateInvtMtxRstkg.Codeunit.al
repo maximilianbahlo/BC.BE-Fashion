@@ -15,7 +15,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetDefaultFilterOnMatrix(var Item_PT: Record Item; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; CalcSales_P: Boolean; CalcPurch_P: Boolean)
     begin
         //Setzt Filter auf eine Inventory Matrix Line
@@ -34,7 +33,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         InventoryMatrix_PT.SetFilter("Company Filter", CompanyName());
     end;
 
-    [Scope('OnPrem')]
     procedure StartTempCreation(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrixRestacking_PT: Record "BET FN Inventory Matrix Rstkg") NoOfSizes: Integer
     var
         TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
@@ -144,7 +142,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateRestackingLine(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var InventoryMatrixRestacking_PT: Record "BET FN Inventory Matrix Rstkg")
     var
         MatrixFilter_LRR: RecordRef;
@@ -242,7 +239,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         InventoryMatrixRestacking_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEmptyLine(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrixRestacking_PT: Record "BET FN Inventory Matrix Rstkg")
     begin
         InventoryMatrixRestacking_PT.Init();
@@ -293,7 +289,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         Matrix_LRR.SetTable(InventoryMatrix_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckForTransactions(var Item_PT: Record Item): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -308,7 +303,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         exit(not ItemLedgerEntry_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariantCode(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]): Code[10]
     var
         ItemVariant_LT: Record "Item Variant";
@@ -324,7 +318,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
             exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure ItemColumnHasValues(var InventoryMatrix_RP: Record "BET FN Inventory Matrix"; ColumNo_LP: Integer): Boolean
     var
         InventoryMatrix_LT: Record "BET FN Inventory Matrix";

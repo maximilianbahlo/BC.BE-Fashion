@@ -816,7 +816,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         ProductionSubVisibile_G: Boolean;
         ShowAllColours_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetQuoteLines_FN(PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";

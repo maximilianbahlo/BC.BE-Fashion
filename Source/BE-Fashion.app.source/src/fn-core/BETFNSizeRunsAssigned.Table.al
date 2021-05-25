@@ -110,7 +110,6 @@ table 5079206 "BET FN Size Runs Assigned"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateSizeRun(var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; OnlyLookup_P: Boolean)
     var
         Item_LT: Record Item;

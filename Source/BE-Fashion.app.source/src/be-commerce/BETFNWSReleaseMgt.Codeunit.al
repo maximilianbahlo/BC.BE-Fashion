@@ -20,7 +20,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
         ItemLongDescriptionLbl: Label 'Item Long Description';
         ItemShortDescriptionLbl: Label 'Item Short Description';
 
-    [Scope('OnPrem')]
     procedure CheckRelease()
     var
         Item_LT: Record Item;
@@ -39,7 +38,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSingleItem(Item_PT: Record Item; ShowDialog: Boolean)
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
@@ -79,7 +77,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
             Message(ReleaseProcessedMsg);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckItemPerWebshopChannel(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; SingleCall_P: Boolean)
     var
         WebshopItemSelectionVariant_LT: Record "BET FN WS Item Selection";
@@ -230,7 +227,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
         WebshopItemSelectionItem_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBrand(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         Item_LT: Record Item;
@@ -266,7 +262,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSeason(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         Item_LT: Record Item;
@@ -302,7 +297,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDescription(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         Item_LT: Record Item;
@@ -338,7 +332,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAssignedWebshopCategory(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         Item_LT: Record Item;
@@ -379,7 +372,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckMetaTitel(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         Item_LT: Record Item;
@@ -429,7 +421,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
             until WebshopPropertiesAssigned_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckShortDescription(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         Item_LT: Record Item;
@@ -480,7 +471,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
             until WebshopPropertiesAssigned_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLongDescription(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         Item_LT: Record Item;
@@ -530,7 +520,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
             until WebshopPropertiesAssigned_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSalesPrices(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         ItemEventJournal_LT: Record "BET FN Item Event Journal";
@@ -600,7 +589,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
             until WebshopPropertiesAssigned_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPicture(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         Item_LT: Record Item;
@@ -682,7 +670,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWebshopColourDescription(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         Item_LT: Record Item;
@@ -768,7 +755,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ResetLineStatus(var ItemEventJournal_PT: Record "BET FN Item Event Journal")
     var
         ItemEventJournal_LT: Record "BET FN Item Event Journal";
@@ -782,7 +768,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetLineStatusToChecked(var ItemEventJournal_PT: Record "BET FN Item Event Journal")
     var
         ItemEventJournal_LT: Record "BET FN Item Event Journal";
@@ -795,7 +780,6 @@ codeunit 5407545 "BET FN WS Release Mgt"
             until ItemEventJournal_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCheckedToOldJournalEntries(WebshopItemSelection_PT: Record "BET FN WS Item Selection")
     var
         ItemEventJournal_LT: Record "BET FN Item Event Journal";

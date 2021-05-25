@@ -9,7 +9,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateTempPlanningEntryTable(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary; FilterArray_P: array[100] of Text; HideEmptyLines_P: Boolean; CreateByQuery_P: Boolean)
     var
         TempPlanEntryInfo_LTT: Record "BET FN Planning Ent Info Temp" temporary;
@@ -105,7 +104,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         //### ...BEDAV OL ASH 151221
     end;
 
-    [Scope('OnPrem')]
     procedure FillDetailTableByQuery(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary; var TempValueTable_RTT: Record "BET FN Planning Ent Info Temp" temporary; FilterArray_P: array[100] of Text; var LineNo_R: Integer; HideEmptyLines_P: Boolean)
     var
         Location_LT: Record Location;
@@ -184,7 +182,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillDetailTableCustomized(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary; var TempValueTable_RTT: Record "BET FN Planning Ent Info Temp" temporary; FilterArray_P: array[100] of Text; var LineNo_R: Integer; HideEmptyLines_P: Boolean)
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -297,7 +294,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
             until PlanEntryInfoTemp_RTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLevelCode(PlanEntry_PT: Record "BET FN Planning Entry (DWH)"; LevelCode_P: Code[20]; var Description_R: Text): Code[20]
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -339,7 +335,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
             exit('');
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDescription(var PlanningEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary): Text
     var
         IndentationSpace_L: Text;
@@ -372,7 +367,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InvertTempTable(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary)
     var
         TempLine_LTT: Record "BET FN Planning Ent Info Temp" temporary;
@@ -409,7 +403,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         //### ...BEDAV OL ASH 151222
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAddTotalLinesRecursive(PlanEntryInfoTemp_PTT: Record "BET FN Planning Ent Info Temp" temporary; var TotalLines_RTT: Record "BET FN Planning Ent Info Temp" temporary; var TempValueTable_PTT: Record "BET FN Planning Ent Info Temp" temporary; var LineNo_R: Integer)
     begin
         //### Abbruchbedingung: oberste Ebene erreicht
@@ -474,7 +467,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetIndentation(var PlanEntryInfoTemp_PTT: Record "BET FN Planning Ent Info Temp" temporary): Integer
     var
         Indentation_L: Integer;
@@ -498,7 +490,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         exit(Indentation_L);
     end;
 
-    [Scope('OnPrem')]
     procedure MergeTempTables(var TargetTable_RTT: Record "BET FN Planning Ent Info Temp" temporary; var BaseTable_PTT: Record "BET FN Planning Ent Info Temp" temporary; var TotalsTable_PTT: Record "BET FN Planning Ent Info Temp" temporary)
     begin
         //### Zieltabelle aus beiden Quelltabellen befüllen:

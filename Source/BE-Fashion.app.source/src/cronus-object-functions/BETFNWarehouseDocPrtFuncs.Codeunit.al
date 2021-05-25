@@ -11,7 +11,6 @@ codeunit 5079450 "BET FN Warehouse Doc Prt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure PrintRcptHeader_FN(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var IsHandled_P: Boolean)
     begin
         // beterna CLI 10.05.19
@@ -20,7 +19,6 @@ codeunit 5079450 "BET FN Warehouse Doc Prt Funcs"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure PrintPostedRcptHeader_FN(var PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; var IsHandled_P: Boolean)
     begin
         // beterna CLI 10.05.19
@@ -29,7 +27,6 @@ codeunit 5079450 "BET FN Warehouse Doc Prt Funcs"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure PrintPostedShptHeader_FN(var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var IsHandled_P: Boolean)
     begin
         // beterna CLI 10.05.19

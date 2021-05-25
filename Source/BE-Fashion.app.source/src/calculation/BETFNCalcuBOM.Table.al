@@ -311,7 +311,6 @@ table 5138670 "BET FN Calcu BOM"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateAmount(CalculationBOM: Record "BET FN Calcu BOM")
     var
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
@@ -377,7 +376,6 @@ table 5138670 "BET FN Calcu BOM"
         Rec.Get("No.", "Line No.");
     end;
 
-    [Scope('OnPrem')]
     procedure WriteAmountToCalcLine()
     var
         CalculationHeader_LT: Record "BET FN Calculation Header";

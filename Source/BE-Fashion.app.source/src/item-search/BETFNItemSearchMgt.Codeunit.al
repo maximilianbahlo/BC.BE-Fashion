@@ -25,7 +25,6 @@ codeunit 5079232 "BET FN Item Search Mgt."
         FilteringItemsLbl: Label 'Filtering Items';
         GettingItemsLbl: Label 'Getting Items';
 
-    [Scope('OnPrem')]
     procedure GetCustomers(var SearchTable_PT: Record "BET FN Item Search"; var RelatedCustomers_PT: Record "BET FN Related Customers Buf")
     var
         SalesLine_LT: Record "Sales Line";
@@ -94,7 +93,6 @@ codeunit 5079232 "BET FN Item Search Mgt."
             until SalesInvLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetOrders(var SearchTable_PT: Record "BET FN Item Search"; var RelatedOrders_PT: Record "BET FN Related Sales Order Buf")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -152,7 +150,6 @@ codeunit 5079232 "BET FN Item Search Mgt."
             until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ItemSearch(var SearchTable_PT: Record "BET FN Item Search")
     var
         SearchTable_LT: Record "BET FN Item Search";
@@ -171,13 +168,11 @@ codeunit 5079232 "BET FN Item Search Mgt."
         PreSearchItems(SearchTable_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetOnlyWithInventory(SetOnlyWithInventory_P: Boolean)
     begin
         OnlyWithInventory_G := SetOnlyWithInventory_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSearchOptions(SearchOption_P: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen"; ParaTallSmall_P: Code[10]; MaxNoOfEntries_P: Integer)
     begin
         SearchOption_G := SearchOption_P;

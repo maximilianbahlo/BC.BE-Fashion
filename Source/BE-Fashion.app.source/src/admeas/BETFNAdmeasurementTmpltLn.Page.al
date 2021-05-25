@@ -230,7 +230,6 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
         [InDataSet]
         "Gradin Size 7Editable": Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowCaption(LP_AdmeasurementTemplateLine: Record "BET FN Admeasurement Tmplt Ln")
     var
         AdmeasurementTemplateLineSize_LT: Record "BET FN Admeasurement Tmplt Ln";
@@ -261,7 +260,6 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
         // ...beterna FD 26.06.17
     end;
 
-    [Scope('OnPrem')]
     procedure FieldEditable(LP_AdmeasurementTemplateLine: Record "BET FN Admeasurement Tmplt Ln"; L_CurrFieldNo: Integer): Boolean
     var
         LT_SizesAssigned: Record "BET FN Sizes Assigned";

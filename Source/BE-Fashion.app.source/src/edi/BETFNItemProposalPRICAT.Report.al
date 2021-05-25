@@ -123,13 +123,11 @@ report 5079468 "BET FN Item Proposal PRICAT"
         Actual_G: Integer;
         NextLinoNo_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetOfferForItemProposalPRICAT(SalesHeader_PT: Record "Sales Header")
     begin
         SalesHeader_GT := SalesHeader_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesLine(ItemVariant_PT: Record "Item Variant")
     begin
         SalesLine_GT.Init();

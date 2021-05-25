@@ -214,7 +214,6 @@ table 5079350 "BET FN Stocktaking Depr"
         StocktakingItemCategory_GT: Record "BET FN Stock Depr Item Cat";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldStockTaking_PT: Record "BET FN Stocktaking Depr"): Boolean
     begin
         StocktakingAmortise_GT := Rec;
@@ -232,7 +231,6 @@ table 5079350 "BET FN Stocktaking Depr"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CloseDoc(var StockDepr_PT: Record "BET FN Stocktaking Depr")
     var
         StatusNotCalculatedErr: Label 'To close document, status have to be "Calculated".';

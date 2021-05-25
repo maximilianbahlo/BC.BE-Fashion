@@ -339,7 +339,6 @@ table 5079423 "BET FN Package Header Archive"
         PackageLineArchive_LT.DeleteAll(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ArchivePackage(PackageHeader_PT: Record "BET FN Package Header")
     var
         PackageLine_LT: Record "BET FN Package Line";

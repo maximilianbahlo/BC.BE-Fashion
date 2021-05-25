@@ -290,7 +290,6 @@ page 5232564 "BET FN Get Purchase Receipts"
         [InDataSet]
         "Due DateAttention": Boolean;
 
-    [Scope('OnPrem')]
     procedure FillTempRecord(PurchInvHeader_PT: Record "Purchase Header")
     var
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
@@ -328,7 +327,6 @@ page 5232564 "BET FN Get Purchase Receipts"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateInvLines()
     var
         PurchRcptLines_LT: Record "Purch. Rcpt. Line";
@@ -391,7 +389,6 @@ page 5232564 "BET FN Get Purchase Receipts"
         TempPurchRcptHeader_GTT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure ModifyTempRecord()
     begin
         TempPurchRcptHeader_GTT := Rec;

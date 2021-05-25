@@ -188,7 +188,6 @@ table 5079392 "BET FN Price List Whole Sale"
         SalesPrice_GT: Record "Sales Price";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldPriceList_PT: Record "BET FN Price List Whole Sale"): Boolean
     begin
         PrListHeader_GT := Rec;

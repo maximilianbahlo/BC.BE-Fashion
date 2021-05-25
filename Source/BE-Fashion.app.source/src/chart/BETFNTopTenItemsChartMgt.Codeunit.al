@@ -16,7 +16,6 @@ codeunit 5407511 "BET FN Top Ten Items Chart Mgt"
         SalesLCYYCaptionTxt: Label 'Sales (LCY)';
         AllOtherItemsTxt: Label 'All Other Customers';
 
-    [Scope('OnPrem')]
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         ColumnIndex_L: Integer;
@@ -34,7 +33,6 @@ codeunit 5407511 "BET FN Top Ten Items Chart Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         ItemDescription_L: Variant;

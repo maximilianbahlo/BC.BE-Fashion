@@ -344,7 +344,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         //...beterna MTH 15.11.17
     end;
 
-    [Scope('OnPrem')]
     procedure ChangeCommission()
     var
         SalesLine_LT: Record "Sales Line";
@@ -375,7 +374,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         //...BEDAV SF 04.05.15
     end;
 
-    [Scope('OnPrem')]
     procedure ChangeWhseShipmentDate()
     var
         SalesHeader_LT: Record "Sales Header";
@@ -418,7 +416,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         exit;
     end;
 
-    [Scope('OnPrem')]
     procedure MatrixOpenPrefacing()
     var
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
@@ -440,7 +437,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         Clear(SalesLineMatrix_LP);
     end;
 
-    [Scope('OnPrem')]
     procedure MatrixOpenStockReceipt()
     var
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
@@ -461,7 +457,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         Clear(SalesLineMatrix_LP);
     end;
 
-    [Scope('OnPrem')]
     procedure CancelSelectedLines(IsCancel_P: Boolean)
     var
         SalesLine_LT: Record "Sales Line";
@@ -513,7 +508,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CallSalesLineMatrix(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
     var
         SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
@@ -522,7 +516,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         SlsLineMatrix_LP.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure CallDistribShipDate()
     var
         SalesLine_LT: Record "Sales Line";
@@ -549,7 +542,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         DistribShipDate_LF.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure GetNewLineNo(SalesLine_PT: Record "Sales Line"): Integer
     var
         SalesLine_LT: Record "Sales Line";

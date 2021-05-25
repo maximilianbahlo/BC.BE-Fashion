@@ -2121,13 +2121,11 @@ report 5079403 "BET FN Sales Credit Memo FN"
         PricesInclVatLbl: Label 'Prices Including VAT';
         PriceLbl: Label 'Price';
 
-    [Scope('OnPrem')]
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(6) <> '';
     end;
 
-    [Scope('OnPrem')]
     procedure FindPostedShipmentDate(): Date
     var
         ReturnReceiptHeader: Record "Return Receipt Header";
@@ -2170,7 +2168,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
             exit("Sales Cr.Memo Header"."Posting Date");
     end;
 
-    [Scope('OnPrem')]
     procedure GenerateBufferFromValueEntry(SalesCrMemoLine2: Record "Sales Cr.Memo Line")
     var
         ValueEntry: Record "Value Entry";
@@ -2201,7 +2198,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
             until (ValueEntry.Next() = 0) or (TotalQuantity = 0);
     end;
 
-    [Scope('OnPrem')]
     procedure GenerateBufferFromShipment(SalesCrMemoLine: Record "Sales Cr.Memo Line")
     var
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
@@ -2261,7 +2257,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
             until (ReturnReceiptLine.Next() = 0) or (TotalQuantity = 0);
     end;
 
-    [Scope('OnPrem')]
     procedure CorrectShipment(var ReturnReceiptLine: Record "Return Receipt Line")
     var
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
@@ -2275,7 +2270,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
             until SalesCrMemoLine.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure AddBufferEntry(SalesCrMemoLine: Record "Sales Cr.Memo Line"; QtyOnShipment: Decimal; PostingDate: Date)
     begin
         TempSalesShipmentBuffer.SetRange("Document No.", SalesCrMemoLine."Document No.");
@@ -2345,7 +2339,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
 
     end;
 
-    [Scope('OnPrem')]
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
@@ -2399,7 +2392,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
         // ... FN TB 01.07.14
     end;
 
-    [Scope('OnPrem')]
     procedure FindPostedShipmentDateForMatrixLine(var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"): Date
     var
         ReturnReceiptHeader: Record "Return Receipt Header";

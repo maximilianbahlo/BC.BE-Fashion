@@ -830,7 +830,6 @@ table 5079292 "BET FN Distribution Line Sale"
         LineNo_G: Integer;
         NotEnoughInventoryErr: Label 'Not enough inventory.';
 
-    [Scope('OnPrem')]
     procedure CalculateBranchLineLotQty(BranchLine_PT: Record "BET FN Distribution Line Sale"; ToChange_P: Boolean)
     var
         LotLine_LT: Record "BET FN Distribution Line Sale";
@@ -1059,7 +1058,6 @@ table 5079292 "BET FN Distribution Line Sale"
         NewDistribLine_GT := BranchLine_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure "CalculateDistribLine%"(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         InventoryLine_LT: Record "BET FN Distribution Line Sale";
@@ -1269,7 +1267,6 @@ table 5079292 "BET FN Distribution Line Sale"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateLotQty(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         InventoryLine_LT: Record "BET FN Distribution Line Sale";
@@ -1619,7 +1616,6 @@ table 5079292 "BET FN Distribution Line Sale"
             until InventoryLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateQtyProposal(DistributionLine_PT: Record "BET FN Distribution Line Sale")
     var
         QtyPurposeLine_LT: Record "BET FN Distribution Line Sale";
@@ -1865,7 +1861,6 @@ table 5079292 "BET FN Distribution Line Sale"
         CalculateRestLine(xLine_LT, DistributionLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateRankingPercent(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         DistribLine1_LT: Record "BET FN Distribution Line Sale";
@@ -1911,7 +1906,6 @@ table 5079292 "BET FN Distribution Line Sale"
         RankingSummary_L := 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateRest(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
@@ -2361,7 +2355,6 @@ table 5079292 "BET FN Distribution Line Sale"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateRestLine(OldLine_PT: Record "BET FN Distribution Line Sale"; NewLine_PT: Record "BET FN Distribution Line Sale")
     var
         RestLine_LT: Record "BET FN Distribution Line Sale";
@@ -2712,7 +2705,6 @@ table 5079292 "BET FN Distribution Line Sale"
         RestLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckQtyProposal(DistributionLine_PT: Record "BET FN Distribution Line Sale"): Boolean
     var
         QtyPurposeLine_LT: Record "BET FN Distribution Line Sale";
@@ -2726,7 +2718,6 @@ table 5079292 "BET FN Distribution Line Sale"
         exit(not QtyPurposeLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure CreateInventoryLine(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
@@ -3119,7 +3110,6 @@ table 5079292 "BET FN Distribution Line Sale"
         CalculateRest(DistributionHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure Distribute1LotByRanking(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
@@ -3159,7 +3149,6 @@ table 5079292 "BET FN Distribution Line Sale"
         CalculateRest(DistributionHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure Distribute1PieceByRanking(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         RestLine_LT: Record "BET FN Distribution Line Sale";
@@ -3370,7 +3359,6 @@ table 5079292 "BET FN Distribution Line Sale"
         end
     end;
 
-    [Scope('OnPrem')]
     procedure DistributeLots(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
@@ -3413,7 +3401,6 @@ table 5079292 "BET FN Distribution Line Sale"
         CalculateRest(DistributionHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure DistributeQty(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         RestLine_LT: Record "BET FN Distribution Line Sale";
@@ -3690,7 +3677,6 @@ table 5079292 "BET FN Distribution Line Sale"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcRestQty(ChangedFieldNo_P: Integer; Value_P: Code[10])
     var
         DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
@@ -3798,7 +3784,6 @@ table 5079292 "BET FN Distribution Line Sale"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ControlDistribQty(FieldNo_P: Integer; Value_P: Decimal)
     var
         DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
@@ -3837,7 +3822,6 @@ table 5079292 "BET FN Distribution Line Sale"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure LotsDistribution(DistributionLine_PT: Record "BET FN Distribution Line Sale")
     var
         DistribLine_LT: Record "BET FN Distribution Line Sale";
@@ -3962,7 +3946,6 @@ table 5079292 "BET FN Distribution Line Sale"
         DistributionLine_PT.Get(DistributionLine_PT."Distribution No.", DistributionLine_PT."Line No.");
     end;
 
-    [Scope('OnPrem')]
     procedure FormatValue(var Value_P: Code[30]; IsQuantity_P: Boolean)
     var
         DecimalBuffer_L: Decimal;

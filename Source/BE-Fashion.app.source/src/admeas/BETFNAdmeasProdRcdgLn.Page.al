@@ -653,7 +653,6 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
             exit(SizeCaption_G[FieldNo_P]);
     end;
 
-    [Scope('OnPrem')]
     procedure SetShowReferences(Set_P: Boolean)
     begin
         ShowRefTxt := Set_P;

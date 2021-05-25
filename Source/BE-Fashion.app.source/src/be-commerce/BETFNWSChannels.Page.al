@@ -317,7 +317,6 @@ page 5407559 "BET FN WS Channels"
         }
     }
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text
     var
         Item: Record Item;
@@ -327,7 +326,6 @@ page 5407559 "BET FN WS Channels"
         exit(SelectionFilterManagement.GetSelectionFilterForItem(Item));
     end;
 
-    [Scope('OnPrem')]
     procedure SetSelection(var WebshopChannel_PT: Record "BET FN WS Channel")
     begin
         CurrPage.SetSelectionFilter(WebshopChannel_PT);

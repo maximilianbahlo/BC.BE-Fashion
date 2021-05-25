@@ -56,7 +56,6 @@ table 5079408 "BET FN Location Group"
         LocationAssigned_LT.DeleteAll(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetLocationFilter(LocationGroupCode_P: Code[10]; CompanyName_P: Text) LocationFilter_P: Text
     var
         LocationAssigned_LT: Record "BET FN Location Assigned";

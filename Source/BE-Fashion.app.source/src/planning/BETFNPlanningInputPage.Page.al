@@ -42,13 +42,11 @@ page 5138661 "BET FN Planning Input Page"
         InputText_G: Text;
         Description_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetPageDescription(Description_P: Text)
     begin
         Description_G := Description_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetInputText(): Text
     begin
         exit(InputText_G);

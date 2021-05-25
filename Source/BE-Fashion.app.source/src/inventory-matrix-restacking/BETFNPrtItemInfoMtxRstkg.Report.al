@@ -181,7 +181,6 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
         ContinueLbl: Label 'Fortsetzung...';
         Text003Lbl: Label 'Umschichtung Absortierliste';
 
-    [Scope('OnPrem')]
     procedure SendAsMail(FormLocation: Code[20]; ToLocation: Code[20])
     // var
     //     FashionSetup_LT: Record "Fashion Setup";
@@ -224,7 +223,6 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetPDF(IsPDF_P: Boolean; FromLocation_P: Code[20])
     begin
         SendAsMail_G := IsPDF_P;

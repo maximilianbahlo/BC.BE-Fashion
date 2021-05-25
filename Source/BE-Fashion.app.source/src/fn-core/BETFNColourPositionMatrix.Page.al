@@ -380,7 +380,6 @@ page 5138680 "BET FN Colour Position Matrix"
         [InDataSet]
         Emphasize10_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetMaterial(PosCode_P: Code[10]; OldColour_P: Text[35]) ColourText_L: Text[30]
     var
         ColourPos_LT: Record "BET FN Colour Position";
@@ -409,7 +408,6 @@ page 5138680 "BET FN Colour Position Matrix"
             ColourText_L := OldColour_P;
     end;
 
-    [Scope('OnPrem')]
     procedure FarbpositionLookup(SourcRec_PT: Record "BET FN Colour Position Matrix"; FeldNr: Integer; LP_Lookup: Boolean)
     var
         ColourPos_LT: Record "BET FN Colour Position";

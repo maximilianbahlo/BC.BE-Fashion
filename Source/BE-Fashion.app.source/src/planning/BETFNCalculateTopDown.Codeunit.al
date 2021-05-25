@@ -40,7 +40,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         NoOfLines_G: Integer;
         BaseValue_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure CalcTopDown(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -141,7 +140,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### ...BEDAV ASH 160108
     end;
 
-    [Scope('OnPrem')]
     procedure BreakTopDown(PlanView_PT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; datetime_P: DateTime; UseDateLevel_P: Boolean)
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -295,7 +293,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         RR_G.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CalcTotalsPreviousYear(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDoc_PT: Record "BET FN Planning Document"; PlanView_PT: Record "BET FN Planning View"; var Sum_Array_R: array[30] of Decimal)
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -388,7 +385,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         Sum_Array_R[13] := FR_G.Value();
     end;
 
-    [Scope('OnPrem')]
     procedure DistributePreviousYear(var PlanCube_RT: Record "BET FN Planning Value Cube"; var RefCube_RT: Record "BET FN Reference Value Cube"; PlanView_PT: Record "BET FN Planning View"; Sum_Array_P: array[30] of Decimal; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer)
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -907,7 +903,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcTotalsPlan(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDoc_PT: Record "BET FN Planning Document"; PlanView_PT: Record "BET FN Planning View"; var Sum_Array_R: array[30] of Decimal)
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -1015,7 +1010,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### ...BEDAV ASH 130123
     end;
 
-    [Scope('OnPrem')]
     procedure CalcTotalsPlanFixed(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDoc_PT: Record "BET FN Planning Document"; PlanView_PT: Record "BET FN Planning View"; var SumArray_R: array[30] of Decimal)
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -1127,7 +1121,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### ...BEDAV ASH 130123
     end;
 
-    [Scope('OnPrem')]
     procedure CalcTotalsDeltaAndDistr(SumArray_P: array[30] of Decimal; SumArrayFixed_P: array[30] of Decimal; var SumArrayDelta_R: array[30] of Decimal; var SumArrayDistr_R: array[30] of Decimal; PlanView_PT: Record "BET FN Planning View")
     var
         i_L: Integer;
@@ -1225,7 +1218,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
             Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Purch. Limit 5"));
     end;
 
-    [Scope('OnPrem')]
     procedure DistributePlan(var PlanCube_RT: Record "BET FN Planning Value Cube"; PlanView_PT: Record "BET FN Planning View"; Sum_Array_P: array[30] of Decimal; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1496,7 +1488,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanCube_RT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure DistributePlanFixed(var PlanCube_RT: Record "BET FN Planning Value Cube"; PlanView_PT: Record "BET FN Planning View"; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer; SumArrayDelta_P: array[30] of Decimal; SumArrayDistr_P: array[30] of Decimal)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1706,7 +1697,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### ...BEDAV LINK 120502_2
     end;
 
-    [Scope('OnPrem')]
     procedure CalcInitialTopDown(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanView_LT: Record "BET FN Planning View";

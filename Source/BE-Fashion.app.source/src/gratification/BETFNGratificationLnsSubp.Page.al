@@ -144,7 +144,6 @@ page 5079248 "BET FN Gratification Lns Subp"
         }
     }
 
-    [Scope('OnPrem')]
     procedure RecalcGratification(var GratificationLine_PT: Record "BET FN Gratification Line")
     var
         GratificationDetailLines_LT: Record "BET FN Gratification Dtl Lns";

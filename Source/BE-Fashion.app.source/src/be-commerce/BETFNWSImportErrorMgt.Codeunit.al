@@ -14,7 +14,6 @@ codeunit 5407550 "BET FN WS Import Error Mgt"
         SendErrorMessage();
     end;
 
-    [Scope('OnPrem')]
     procedure SendErrorMessage()
     var
         NotificationTemplateHeader_LT: Record "BET FN Notification Tmplt Hdr";

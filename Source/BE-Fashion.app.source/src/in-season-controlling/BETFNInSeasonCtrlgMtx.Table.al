@@ -873,7 +873,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         InSeasonControllingMgt_GC: Codeunit "BET FN In Season Ctrlg Mgt";
         SkipGetLastOrderNo_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SkipGetLastOrderNo(Set_P: Boolean)
     begin
         SkipGetLastOrderNo_G := Set_P;

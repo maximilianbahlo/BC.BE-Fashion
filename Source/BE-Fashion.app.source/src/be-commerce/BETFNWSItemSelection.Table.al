@@ -255,7 +255,6 @@ table 5407555 "BET FN WS Item Selection"
     {
     }
 
-    [Scope('OnPrem')]
     procedure UpdateItemSelectionLines(WebshopItemSelection_PT: Record "BET FN WS Item Selection"; ChangedFieldName_P: Text[100])
     var
         WebshopSetup_LT: Record "BET FN WS Setup";

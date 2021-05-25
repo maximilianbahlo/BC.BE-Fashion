@@ -255,7 +255,6 @@ page 5138692 "BET FN Admeasurement Scale Ln"
     var
         SizeCaption: array[30] of Text;
 
-    [Scope('OnPrem')]
     procedure ShowSize(SizeRunLineLoc: Record "BET FN Admeasurement Scale Ln")
     begin
         Clear(SizeCaption);
@@ -281,7 +280,6 @@ page 5138692 "BET FN Admeasurement Scale Ln"
         SizeCaption[20] := SizeRunLineLoc."20";
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         // BEDAV USC 13.02.13..

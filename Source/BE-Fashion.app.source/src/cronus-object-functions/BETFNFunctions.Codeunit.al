@@ -16,7 +16,6 @@ codeunit 5079431 "BET FN Functions"
     var
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
 
-    [Scope('OnPrem')]
     procedure CallPurchPostWithSupressedCommit(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchPost_LC: Codeunit "Purch.-Post";
@@ -27,7 +26,6 @@ codeunit 5079431 "BET FN Functions"
         PurchPost_LC.Run(PurchaseHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure ConfirmPostICPurchase(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 15.03.19

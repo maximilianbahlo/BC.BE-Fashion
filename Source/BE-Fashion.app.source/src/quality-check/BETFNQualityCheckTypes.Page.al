@@ -70,7 +70,6 @@ page 5232674 "BET FN Quality Check Types"
         }
     }
 
-    [Scope('OnPrem')]
     procedure CallEvaluationCriteria()
     var
         QualityCheckTypeCriteria_LT: Record "BET FN Quality Check Type Crit";

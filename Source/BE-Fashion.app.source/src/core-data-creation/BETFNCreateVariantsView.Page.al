@@ -513,7 +513,6 @@ page 5079369 "BET FN Create Variants View"
         FieldEditable39_G: Boolean;
         FieldEditable40_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ShowSize()
     begin
         Clear(SizeCaption_G);
@@ -562,7 +561,6 @@ page 5079369 "BET FN Create Variants View"
         // ...FN ROP 11.06.18
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfVariantExists(ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -577,7 +575,6 @@ page 5079369 "BET FN Create Variants View"
         exit(not ItemVariant_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure CreateTable()
     var
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
@@ -642,7 +639,6 @@ page 5079369 "BET FN Create Variants View"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteTable()
     begin
         Rec.Reset();
@@ -650,7 +646,6 @@ page 5079369 "BET FN Create Variants View"
         Rec.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateItemVariants()
     var
         CreateVariants_LT: Record "BET FN Create Variants";
@@ -715,7 +710,6 @@ page 5079369 "BET FN Create Variants View"
         Message(VariantsCreatedDeletedMsg, CreatedVariants_L, DeletedVariants_L);
     end;
 
-    [Scope('OnPrem')]
     procedure SetSelectionsAsCurrentColour()
     var
         CreateVariants_LT: Record "BET FN Create Variants";
@@ -745,13 +739,11 @@ page 5079369 "BET FN Create Variants View"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DefItem(ItemNo_P: Code[20])
     begin
         ItemNo_G := ItemNo_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text[30]
     begin
         if SizeCaption_G[FieldNo_P] = '' then
@@ -760,7 +752,6 @@ page 5079369 "BET FN Create Variants View"
             exit(SizeCaption_G[FieldNo_P]);
     end;
 
-    [Scope('OnPrem')]
     procedure SetFieldsVisible()
     var
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";

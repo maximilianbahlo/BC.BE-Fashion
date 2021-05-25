@@ -17,14 +17,12 @@ codeunit 5079416 "BET FN User Mgt Functions"
         HasGotSalesUserSetup_G: Boolean;
         SalesUserRespCenter_G: Code[10];
 
-    [Scope('OnPrem')]
     procedure GetSalesFilter_FN(): Code[10]
     begin
         // beterna CLI 26.02.19
         exit(GetSalesFilter2_FN(UserId()));
     end;
 
-    [Scope('OnPrem')]
     procedure GetSalesFilter2_FN(UserCode_P: Code[50]): Code[10]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

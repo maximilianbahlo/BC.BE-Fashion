@@ -18,7 +18,6 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
     /// </summary>
     /// <param name="WhseReceiptHeader">target</param>
     /// <param name="AdviceLine">source</param>
-    [Scope('OnPrem')]
     procedure AdviceLine2ReceiptLine_FN(WhseReceiptHeader: Record "Warehouse Receipt Header"; AdviceLine: Record "BET FN Advice Line")
     var
         WhseReceiptLine: Record "Warehouse Receipt Line";
@@ -79,7 +78,6 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
     /// </summary>
     /// <param name="AdviceLine">source advice line</param>
     /// <returns>true if warehouse receipt line can be created</returns>
-    [Scope('OnPrem')]
     procedure CheckIfAdviceLine2RecptLine_FN(AdviceLine: Record "BET FN Advice Line"): Boolean
     begin
         AdviceLine.CalcFields("Whse. Outstanding Qty. (Base)");
@@ -93,7 +91,6 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
     /// </summary>
     /// <param name="WhseReceiptHeader_PT">the header that will be checked.</param>
     /// <returns>true if lines are existing</returns>
-    [Scope('OnPrem')]
     procedure CheckIfWhseRcptLinesExist(WhseReceiptHeader_PT: Record "Warehouse Receipt Header"): Boolean
     var
         WhseReceiptLine_LT: Record "Warehouse Receipt Line";

@@ -37,7 +37,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillGenBusPostGroupOnTransLine(var TransferLine_PT: Record "Transfer Line"; TransferHeader_PT: Record "Transfer Header")
     begin
         // beterna KWE 22.08.2019
@@ -197,7 +196,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFromTransLineToTransShipLine(var TransferShipmentLine_PT: Record "Transfer Shipment Line"; TransferLine_PT: Record "Transfer Line")
     begin
         // beterna USC 01.02.2018 aus T5745 ausgelagert
@@ -228,7 +226,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         TransferShipmentLine_PT."BET FN Retail Consignment Type" := TransferLine_PT."BET FN Retail Consignment Type";   // BEDAV CZ 12.02.16
     end;
 
-    [Scope('OnPrem')]
     procedure CopyFromTransLineToTransReceiptLine(var TransferReceiptLine_PT: Record "Transfer Receipt Line"; TransferLine_PT: Record "Transfer Line")
     begin
         // beterna USC 01.02.2018 aus T5745 ausgelagert
@@ -265,7 +262,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         TransferReceiptLine_PT."BET FN Retail Consignment Type" := TransferLine_PT."BET FN Retail Consignment Type";  // BEDAV CZ 12.02.16
     end;
 
-    [Scope('OnPrem')]
     procedure GetVariant_FN(var TransferLine_PT: Record "Transfer Line")
     var
         Variant_LT: Record "Item Variant";
@@ -303,7 +299,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         // GetEAN_FN(Rec); //BEDAV CLI 01.04.16
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN_FN(var TransferLine_PT: Record "Transfer Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -318,7 +313,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetSingleFashionAttributes_FN(var TransferLine_PT: Record "Transfer Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -346,7 +340,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ReservationIsDisabled_FN(): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -355,7 +348,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         exit(FashionSetup_LT.CheckIfReservationIsDisabled());
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewDim_FN(var TransferLine_PT: Record "Transfer Line"; TransHeader_PT: Record "Transfer Header"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20])
     var
         SourceCodeSetup: Record "Source Code Setup";
@@ -380,7 +372,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
             TransferLine_PT."BET FN New Shortcut Dim 1 Code", TransferLine_PT."BET FN New Shortcut Dim 2 Code", TransHeader_PT."Dimension Set ID", Database::Item);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateTransitDim_FN(var TransferLine_PT: Record "Transfer Line"; TransHeader_PT: Record "Transfer Header"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20])
     var
         SourceCodeSetup: Record "Source Code Setup";
@@ -405,7 +396,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
             TransferLine_PT."BET FN Transit Shc Dim 1 Code", TransferLine_PT."BET FN Transit Shc Dim 2 Code", TransHeader_PT."Dimension Set ID", Database::Item);
     end;
 
-    [Scope('OnPrem')]
     procedure ShowNewDimensions_FN(var TransferLine_PT: Record "Transfer Line"; xTransferLine_PT: Record "Transfer Line")
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -417,7 +407,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         DimMgt_LC.UpdateGlobalDimFromDimSetID(TransferLine_PT."BET FN New Dim Set ID", TransferLine_PT."BET FN New Shortcut Dim 1 Code", TransferLine_PT."BET FN New Shortcut Dim 2 Code");
     end;
 
-    [Scope('OnPrem')]
     procedure ShowTransitDimensions_FN(var TransferLine_PT: Record "Transfer Line"; xTransferLine_PT: Record "Transfer Line")
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -429,7 +418,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         DimMgt_LC.UpdateGlobalDimFromDimSetID(TransferLine_PT."BET FN Transit Dim Set ID", TransferLine_PT."BET FN Transit Shc Dim 1 Code", TransferLine_PT."BET FN Transit Shc Dim 2 Code");
     end;
 
-    [Scope('OnPrem')]
     procedure CalcGrossSalesPrices_FN(var TransferLine_PT: Record "Transfer Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -442,7 +430,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ShowReclasDimensions_FN(var TransferLine_PT: Record "Transfer Line")
     var
         DimMgt_LC: Codeunit DimensionManagement;

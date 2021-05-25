@@ -64,7 +64,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         exit(EMailDocumentEntry_LT."Entry No.");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateAndSendEMailDocumentEntryFromDocument(SourceType_P: Integer; SourceSubType_P: Integer; SourceNo_P: Code[20])
     var
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
@@ -136,7 +135,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure ResetEMailDocumentEntryBatch(var EMailDocumentEntry_PT: Record "BET FN Email Document Entry"; AskConfirm_P: Boolean)
     var
         FilterMustBeSetErr: Label 'Filter muss mit gegeben werden.';
@@ -185,7 +183,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         until EMailDocumentEntry_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure SendEMailDocumentEntryBatch(var EMailDocumentEntry_PT: Record "BET FN Email Document Entry"; AskConfirm_P: Boolean)
     var
         WrongFunctionCallErr: Label 'Funktion wurde falsch aufgerufen.';
@@ -586,7 +583,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         end
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilterExtendedTextLines(var ExtendedTextLine_PT: Record "Extended Text Line"; ExtTextNo_P: Code[20]; LanguageCode_P: Code[20])
     begin
         ExtendedTextLine_PT.Reset();
@@ -598,7 +594,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLanguageForTextCodes(Language_P: Code[10]): Code[10]
     begin
         if Language_P = '' then
@@ -623,7 +618,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         Rec.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckToPrintDocument(CustomerNo_P: Code[20]; Type_P: Option Invoice,"Cr.Memo"): Boolean
     var
         TypeofSendDocument_LT: Record "BET FN Type Of Send Document";
@@ -658,7 +652,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDocumentInPackage(CustomerNo_P: Code[20]; Type_P: Option Invoice,"Cr.Memo"): Boolean
     var
         TypeofSendDocument_LT: Record "BET FN Type Of Send Document";
@@ -693,7 +686,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDocumentWithEDI(CustomerNo_P: Code[20]; Type_P: Option Invoice,"Cr.Memo"): Boolean
     var
         TypeofSendDocument_LT: Record "BET FN Type Of Send Document";

@@ -25,7 +25,6 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
     var
         TempOUTRECADVHeader_GTT: Record "BET FN OUT RECADV Header" temporary;
 
-    [Scope('OnPrem')]
     procedure CreateRECADVFromWhseReceipt(var PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; var OUTRECADVHeader_PT: Record "BET FN OUT RECADV Header")
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -61,7 +60,6 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateRECADVHeader(var OUTRECADVHeader_PT: Record "BET FN OUT RECADV Header"; Description_P: Text[250]; IDReceiver_P: Text[35]; IDSender_P: Text[35]; SourceType_P: Integer; SourceNo_P: Code[20])
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -99,7 +97,6 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         OUTRECADVHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateRECADVLine(OUTRECADVHeader_PT: Record "BET FN OUT RECADV Header"; NextLineNo_P: Integer; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     var
         OUTRECADVLine_LT: Record "BET FN OUT RECADV Line";
@@ -164,7 +161,6 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         OUTRECADVLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure ExportGlobalTempRecToFile()
     // var
     //     EDISetup_LT: Record "EDI Setup";
@@ -319,7 +315,6 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure AddRECADVToGlobalTempRec(OUTRECADVHeader_PT: Record "BET FN OUT RECADV Header")
     var
         OUTRECADVHeader_LT: Record "BET FN OUT RECADV Header";
@@ -334,7 +329,6 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         TempOUTRECADVHeader_GTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure GetHeaderValues(var OUTRECADVHeader_PT: Record "BET FN OUT RECADV Header"; SourceNo_P: Code[20])
     // var
     //     PurchRcptHeader_LT: Record "Purch. Rcpt. Header";

@@ -153,7 +153,6 @@ table 5138708 "BET FN Collection Header"
         PDMSetup_GT: Record "BET FN PDM Setup";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldColl_PT: Record "BET FN Collection Header"): Boolean
     begin
         Collection_GT := Rec;
@@ -171,7 +170,6 @@ table 5138708 "BET FN Collection Header"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateItem(var Item_LP: Record Item)
     var
         CollectionLine_LT: Record "BET FN Collection Line";

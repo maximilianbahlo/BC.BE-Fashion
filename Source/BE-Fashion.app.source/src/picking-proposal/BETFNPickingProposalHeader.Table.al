@@ -343,7 +343,6 @@ table 5232714 "BET FN Picking Proposal Header"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldPickingProposalHeader_PT: Record "BET FN Picking Proposal Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

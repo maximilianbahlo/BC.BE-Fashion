@@ -330,7 +330,6 @@ report 5079376 "BET FN Physical Invt Lt FN"
         TotalCaption_Control1117300026Lbl: Label 'Total';
         PostingDate_G: Date;
 
-    [Scope('OnPrem')]
     procedure SetRec(var MBLZ_PT: Record "Item Journal Line")
     begin
         MBLZ_GT.SetRange("Journal Template Name", MBLZ_PT."Journal Template Name");

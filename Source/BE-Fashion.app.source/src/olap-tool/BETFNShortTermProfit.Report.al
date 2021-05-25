@@ -559,7 +559,6 @@ report 5407613 "BET FN Short Term Profit"
         ObjectID_G: Text;
         TurnoverPercentage_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

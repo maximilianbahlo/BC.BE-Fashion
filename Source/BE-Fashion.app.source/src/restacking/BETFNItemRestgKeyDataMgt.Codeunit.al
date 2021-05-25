@@ -10,7 +10,6 @@ codeunit 5581071 "BET FN Item Restg Key Data Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetSourceTypeAsText(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"): Text[1024]
     var
         PurchOrder_Txt: Label 'Purchase Order';
@@ -26,7 +25,6 @@ codeunit 5581071 "BET FN Item Restg Key Data Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemLedgerQty(Company_P: Text[30]; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Colour_P: Code[35]; SizeRun_P: Code[10]; Size_P: Code[10]; EntryType_P: Option " ",Sale; StartDate_P: Date; EndDate_P: Date): Decimal
     var
         ValueEntry_LT: Record "Value Entry";
@@ -63,7 +61,6 @@ codeunit 5581071 "BET FN Item Restg Key Data Mgt"
         exit(ValueEntry_LT."Item Ledger Entry Quantity");
     end;
 
-    [Scope('OnPrem')]
     procedure CalcAVQ(CompanyName_P: Text[30]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; ColourCode_P: Code[35]; SizeRun_P: Code[10]; Size_P: Code[10]; LocationCode_P: Text[1024]; StartDate_P: Date; EndDate_P: Date): Decimal
     var
         Inventory_L: Decimal;

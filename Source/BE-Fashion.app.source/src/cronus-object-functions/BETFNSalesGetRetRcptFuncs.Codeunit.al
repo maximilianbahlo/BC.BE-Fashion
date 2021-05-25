@@ -11,7 +11,6 @@ codeunit 5138675 "BET FN Sales Get RetRcpt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetFNFilters(var ReturnReceiptLine_PT: Record "Return Receipt Line"; SalesHeader_PT: Record "Sales Header")
     begin
         // beterna SKe 18.07.2019

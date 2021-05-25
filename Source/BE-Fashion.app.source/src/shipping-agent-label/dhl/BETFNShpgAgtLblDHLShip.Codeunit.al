@@ -33,35 +33,30 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
         TempSalTracking_GTT: Record "BET FN Shipping Agt Trkg Buf" temporary;
         RunMode_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetMode_CreateShipmentOrder(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 10;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_GetLabel(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 20;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_DeleteShipmentOrder(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 30;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_GetExportDoc(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 40;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_Sendungsverfolgung(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 50;
@@ -1105,7 +1100,6 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
             until SalLine_PTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetResponseLabelBuffer(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         SalHeader_PTT.Reset();
@@ -1130,7 +1124,6 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
             until TempSalLine_GTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetResponseTrackingBuffer(var SalTracking_PTT: Record "BET FN Shipping Agt Trkg Buf" temporary)
     begin
         SalTracking_PTT.Reset();

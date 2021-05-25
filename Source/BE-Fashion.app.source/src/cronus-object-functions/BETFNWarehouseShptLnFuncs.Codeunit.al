@@ -18,7 +18,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsFromSalesLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. CreateShptLineFromSalesLine
@@ -28,7 +27,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsFromSalesLine2(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -41,7 +39,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInPurchLine2ShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; PurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. FromPurchLine2ShptLine
@@ -51,7 +48,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInTransLine2ShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; TransLine_PT: Record "Transfer Line")
     begin
         // beterna CLI 25.07.19 aus COD5750 Fkt. FromTransLine2ShptLine
@@ -61,7 +57,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckQtyPerUnitOfMeasure(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 26.08.2019
@@ -70,7 +65,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         WarehouseShipmentLine_PT.TestField(WarehouseShipmentLine_PT."Qty. per Unit of Measure", 1);
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNAttributesOnWhseShipLine(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -86,7 +80,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillWhseShpmtLineFields_FN(var WhseShpmtLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -159,7 +152,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         // ...BEDAV TK 02.09.2015
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateAmountsToShip_FN(var WhsShipLine_PT: Record "Warehouse Shipment Line")
     var
         SalesLine_LT: Record "Sales Line";
@@ -192,7 +184,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
                                                           * WhsShipLine_PT."Qty. to Ship");
     end;
 
-    [Scope('OnPrem')]
     procedure DeletePackageLines_FN(WhsShipLine_PT: Record "Warehouse Shipment Line")
     var
         PackageLine_LT: Record "BET FN Package Line";

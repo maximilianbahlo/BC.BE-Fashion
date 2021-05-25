@@ -83,7 +83,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InitFileImportFromBrowser(var EDIFileBrowser_PT: Record "BET FN EDI File Browser")
     var
         EventJournalEntry_LT: Record "BET FN EDI Event Journal";
@@ -148,7 +147,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetFileInformations(FileName_P: Text[250]; var EDIFileBrowser_PT: Record "BET FN EDI File Browser")
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -328,7 +326,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure FinishEventJournalEntry(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; FileName_P: Text[250]; Error_P: Boolean; ErrorText_P: Text; DocumentType_P: Integer)
     begin
         // BEDAV USC 03.07.15 aus Huber
@@ -546,7 +543,6 @@ codeunit 5079459 "BET FN EDI Mgt"
           StrLen(Format(InternalWeight_P * Multiplicator_L, 0, 1)) - (DecLength_L - 3)) + Filler_L);
     end;
 
-    [Scope('OnPrem')]
     procedure MoveEDIRecordToArchive(RecRefToMove_PTR: RecordRef)
     var
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
@@ -884,7 +880,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertOutCharacters(var Line_P: Text[1024])
     begin
         Line_P := ConvertStr(Line_P, 'Ä', '');
@@ -896,7 +891,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         Line_P := ConvertStr(Line_P, 'ß', '');
     end;
 
-    [Scope('OnPrem')]
     procedure RollbackImport(TableNo_P: Integer; EventNo_P: Code[20])
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
@@ -1035,7 +1029,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemReferenceNo(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UnitOfMeasureCode_P: Code[10]; CustomerNo_P: Code[20]): Code[50]
     var
         ItemReference_LT: Record "Item Reference";
@@ -1055,7 +1048,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetGLN(ParticipantType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text): Text[13]
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
@@ -1105,7 +1097,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetInternalParticipantNo(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text[80]): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
@@ -1152,7 +1143,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetInternalParticipantNo2(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text[80]): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
@@ -1197,7 +1187,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSenderFromEdiPartnerCode(EdiPartnerCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text) GLN_RP: Code[13]
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -1226,7 +1215,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(GLN_RP);
     end;
 
-    [Scope('OnPrem')]
     procedure GetReceiverFromEdiPartnerCode(EdiPartnerCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text) GLN_RP: Code[13]
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -1255,7 +1243,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(GLN_RP);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckProcess(var ErrorText_P: Text; TableID_P: Integer): Boolean
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -1334,7 +1321,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ClearAssignedErrorCodes(SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     var
         EDIErrorCodesAssigned_LT: Record "BET FN EDI Error Codes Assgd";
@@ -1348,7 +1334,6 @@ codeunit 5079459 "BET FN EDI Mgt"
             EDIErrorCodesAssigned_LT.DeleteAll(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateAssignedErrorCode(SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer; ErrorCode_P: Code[10]; ErrorText_P: Text; FieldCaption_P: Text)
     var
         EDIErrorCodesAssigned_LT: Record "BET FN EDI Error Codes Assgd";
@@ -1383,7 +1368,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIErrorCodesAssigned_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateInboundConversions(VendorNo_P: Code[20]; EDIPartnerCode_P: Code[10])
     var
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
@@ -1424,7 +1408,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FindPurchaseOrderByQuery(var PurchaseOrderNo_P: Code[20]; var PurchaseOrderLineNo_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[35]; VendorOrderNo_P: Code[35]; VendorNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; HasRemainingQuantity_P: Boolean; OrderDateFilter_P: Text) PurchaseLineFound_RP: Boolean
     var
         PurchaseOrderSearch_LQ: Query "BET FN Purchase Order Search";
@@ -1472,7 +1455,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(PurchaseLineFound_RP);
     end;
 
-    [Scope('OnPrem')]
     procedure FindPurchaseRcptByQuery(var PurchaseRcptNo_P: Code[20]; var PurchaseRcptLineNo_P: Integer; DocumentNo_P: Text; VendorShipmentNo_P: Text; VendorNo_P: Text; PayToVendorNo_P: Text; ItemNo_P: Text; VariantCode_P: Text; LocationCode_P: Text; HasQuantity_P: Boolean; HasQuantityRcdNotInvoiced_P: Boolean; CurrencyCode_P: Code[10]) PurchaseRcptLineFound_RP: Boolean
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -1531,7 +1513,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(PurchaseRcptLineFound_RP);
     end;
 
-    [Scope('OnPrem')]
     procedure FindPurchaseRetShptByQuery(var PurchaseRcptNo_P: Code[20]; var PurchaseRcptLineNo_P: Integer; DocumentNo_P: Text; VendorShipmentNo_P: Text; VendorNo_P: Text; PayToVendorNo_P: Text; ItemNo_P: Text; VariantCode_P: Text; LocationCode_P: Text; HasQuantity_P: Boolean; HasQuantityRcdNotInvoiced_P: Boolean; CurrencyCode_P: Code[10]) PurchaseRetShptLineFound_RP: Boolean
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -1590,7 +1571,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(PurchaseRetShptLineFound_RP);
     end;
 
-    [Scope('OnPrem')]
     procedure StartEdiProcessMgt(SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineEntryNo_P: Integer; FromImport_P: Boolean; HideDialog_P: Boolean): Boolean
     var
         EDIProcessMgt_LC: Codeunit "BET FN EDI Process Mgt";
@@ -1609,7 +1589,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure StartEdiBatchProcessMgt(SourceType_P: Text[6]; FromImport_P: Boolean; HideDialog_P: Boolean): Boolean
     var
         EDIProcessBatchMgt_LC: Codeunit "BET FN EDI Process Batch Mgt";
@@ -1628,7 +1607,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure MoveEDIRecordManualToArchive(RecRefToMove_PTR: RecordRef)
     var
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
@@ -1857,7 +1835,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ArchiveFile(var FileName_P: Text)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -1888,7 +1865,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         Rename(FileName_P, ArchiveFileName_L);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCurrencyFactor(EdiPartnerCode_P: Code[10]; CurrencyCode_P: Code[10]; Date_P: Date) CurrencyFactor_RP: Decimal
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -1912,7 +1888,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(CurrencyFactor_RP);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcCurrencyFactorPrice(EdiPartnerCode_P: Code[10]; CurrencyCode_P: Code[10]; Date_P: Date; CurrencyFactor_P: Decimal; DirectUnitCost_P: Decimal) DirectUnitCost_RP: Decimal
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -1936,7 +1911,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(DirectUnitCost_RP);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckVendorBlockedChecked(VendorNo_P: Code[20]; var ErrorText_P: Text): Boolean
     var
         Vendor_LT: Record Vendor;
@@ -1958,7 +1932,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertEDIWeight(EDIWeightString_P: Text): Text
     begin
         // konvertiert eine Gewichtsstring in einen Dezimal-Text-Variable
@@ -1977,7 +1950,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckFields(var RecRef_PTR: RecordRef; FieldNo_P: Integer; FieldNoHasError_P: Integer; SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer; ErrorCode_P: Code[10]; ErrorText_P: Text; FieldCaption_P: Text)
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -2009,7 +1981,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ConvertInternalBoolean(InternalBoolean_P: Boolean): Text[1]
     begin
         //BEDAV BL 11.02.2016
@@ -2019,7 +1990,6 @@ codeunit 5079459 "BET FN EDI Mgt"
             exit('N');
     end;
 
-    [Scope('OnPrem')]
     procedure StartImportEdiFiles(FilterText_P: Text)
     var
         TempEDIFileBrowser_LTT: Record "BET FN EDI File Browser" temporary;
@@ -2039,7 +2009,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIMgt_LC.InitFileImportFromBrowser(TempEDIFileBrowser_LTT);
     end;
 
-    [Scope('OnPrem')]
     procedure ImportSingleEDIFile(MessageType_P: Text; FileName_P: Text)
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -2072,7 +2041,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetEdiMessageType(MessageType_P: Text): Integer
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -2100,19 +2068,16 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSkipError(SetSkipError_P: Boolean)
     begin
         SkipError_G := SetSkipError_P;
     end;
 
-    [Scope('OnPrem')]
     procedure RemoveBOM(var Line_P: Text)
     var
         CharBuffer_L: Char;
@@ -2128,7 +2093,6 @@ codeunit 5079459 "BET FN EDI Mgt"
             Line_P := CopyStr(Line_P, 2);
     end;
 
-    [Scope('OnPrem')]
     procedure AddBOM(var Line_P: Text)
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -2148,13 +2112,11 @@ codeunit 5079459 "BET FN EDI Mgt"
         Line_P := Format(CharBuffer_L) + Line_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSkipGetStamp(NewSkipGetStamp_P: Boolean)
     begin
         SkipGetStamp_G := NewSkipGetStamp_P; // ... BEDAV BSF 31.03.16 ...
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLine(var RecRef_PTR: RecordRef; var Line_P: Text; StartFieldNo_P: Integer; EndFieldNo_P: Integer; ConstSeparator_P: Code[10]; AddBOM_P: Boolean; ConvertCharacters_P: Boolean): Boolean
     var
         FieldRef_LFR: FieldRef;
@@ -2184,7 +2146,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCreateFile(var FileName_P: Text; var TempFileName_P: Text; MessageName_P: Code[6]; IDReceiver_P: Code[20]; DocumentNo_P: Code[20]; EdiDocumentType_P: Integer; var File_P: File; var FileCreated_P: Boolean; var FileDate_P: Date; var FileTime_P: Time; var EDIEventJournal_PT: Record "BET FN EDI Event Journal"): Boolean
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -2225,7 +2186,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CopyTempFile2File(var File_P: File; FileName_P: Text; TempFileName_P: Text; var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; EdiDocumentType_P: Integer; FileCreated_P: Boolean)
     var
         FileManagement_LC: Codeunit "File Management";
@@ -2243,7 +2203,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastFieldNo(Variant_PV: Variant): Integer
     var
         Field_LT: Record "Field";
@@ -2259,7 +2218,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(Field_LT."No.")
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSummarizedExportPerReceiverID(TableID_P: Integer): Boolean
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -2268,7 +2226,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(EDISetup_LT."Summarize OUT Documents");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCustomerForOrderImport(Customer_PT: Record Customer; IsBilltoCustomer_P: Boolean; SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";

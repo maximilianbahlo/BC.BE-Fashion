@@ -11,7 +11,6 @@ codeunit 5407539 "BET FN Import Export Itf Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetPathFromInterfaceCode(Code_P: Code[10]): Text
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

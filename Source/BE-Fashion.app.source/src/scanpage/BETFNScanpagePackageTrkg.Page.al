@@ -134,7 +134,6 @@ page 5407517 "BET FN Scanpage Package Trkg"
         CustNo_G: Code[20];
         CustFromCompany_G: Text[30];
 
-    [Scope('OnPrem')]
     procedure ValidateInput()
     var
         TestPackageHeader_LT: Record "BET FN Package Header";
@@ -181,7 +180,6 @@ page 5407517 "BET FN Scanpage Package Trkg"
         Input_G := '';
     end;
 
-    [Scope('OnPrem')]
     procedure ValidatePackageNo()
     var
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
@@ -201,7 +199,6 @@ page 5407517 "BET FN Scanpage Package Trkg"
             Message(PackageNotFoundMsg, Input_G);
     end;
 
-    [Scope('OnPrem')]
     procedure SetPackageNo(PackageNo_P: Code[20])
     begin
         Input_G := PackageNo_P;

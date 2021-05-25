@@ -11,7 +11,6 @@ codeunit 5079422 "BET FN Sales Invoice Hdr Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SetPrintedOnSalesInvoiceHeader(var SalesInvoiceHeader_PT: Record "Sales Invoice Header")
     begin
         // Fashion BEDAV SF 29.03.16

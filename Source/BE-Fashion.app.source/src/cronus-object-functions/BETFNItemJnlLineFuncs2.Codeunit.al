@@ -12,7 +12,6 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure OnItemJnlLineBeforeItemNetChange_FN(var ItemJnlLine_PT: Record "Item Journal Line"; var IsHandled_P: Boolean)
     var
         ItemJnlBatch_LT: Record "Item Journal Batch";
@@ -22,7 +21,6 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
             IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAvailabilityAfterItemNetChange(var ItemJnlLine_PT: Record "Item Journal Line"; var ItemNetChange_P: Decimal; var IsHandled_P: Boolean)
     var
         SalesLine_LT: Record "Sales Line";
@@ -59,7 +57,6 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         CheckSalesLineAvailability_FN(SalesLine_LT, SalesLine_LT, true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSalesLineAvailability_FN(SalesLine_PT: Record "Sales Line"; OldSalesLine_PT: Record "Sales Line"; SetSalesHeader_P: Boolean)
     var
         SalesHeader_LT: Record "Sales Header";
@@ -130,7 +127,6 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OnBeforePostItemJournalLine_FN(var ItemJnlLine_PT: Record "Item Journal Line"; TransferLine_PT: Record "Transfer Line")
     var
         Item_LT: Record Item;
@@ -158,7 +154,6 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJnlLine_PT."BET FN Retail Consignment Type" := TransferLine_PT."BET FN Retail Consignment Type";  // BEDAV CZ 12.02.16
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine_PT: Record "Item Journal Line"; TransferLine_PT: Record "Transfer Line"; TransferShipmentLine_PT: Record "Transfer Shipment Line")
     begin
         // beterna CLI 28.06.19
@@ -171,7 +166,6 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine_PT."BET FN New Valuation Price" := ItemJournalLine_PT."BET FN New Gross Sales Pr LCY";
     end;
 
-    [Scope('OnPrem')]
     procedure InsertFashionFieldsForTransferRcpt_FN(var ItemJnlLine_PT: Record "Item Journal Line"; TransferLine_PT: Record "Transfer Line"; TransferReceiptLine_PT: Record "Transfer Receipt Line")
     var
         Item_LT: Record Item;

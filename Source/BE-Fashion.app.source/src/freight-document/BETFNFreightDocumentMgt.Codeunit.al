@@ -6,7 +6,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 {
     // //TODO auf geb. Belegen eventuell Schlüssel anlegen?
 
-    [Scope('OnPrem')]
     procedure GetSourceDocuments(FreightDocumentHeader_PT: Record "BET FN Freight Document Header")
     var
         FreightDocumentLine_LT: Record "BET FN Freight Document Line";
@@ -338,7 +337,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
             Error(DocumentNotAddedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure ReleaseDocument(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; Confirm_P: Boolean)
     var
         ReleaseDocumentQst: Label 'Do you want to release the Documentt %1?\Continue?', Comment = '%1';
@@ -367,7 +365,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         FreightDocumentHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure UnReleaseDocument(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; Confirm_P: Boolean)
     var
         UnreleaseDocumentQst: Label 'Do you want to unrelease the Document %1?\Continue?', Comment = '%1';
@@ -387,7 +384,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         FreightDocumentHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure InsertFreightDocumentLineFromScanfield(FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; Barcode_P: Code[20]; Cancel_P: Boolean)
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -484,7 +480,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         exit(not FreightDocumentLineArchive_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure ExistsFreightDocumentLines(FreightDocumentHeader_PT: Record "BET FN Freight Document Header"): Boolean
     var
         FreightDocumentLine_LT: Record "BET FN Freight Document Line";
@@ -494,7 +489,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         exit(not FreightDocumentLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure OpenSourceDocument(FreightDocumentLine_PT: Record "BET FN Freight Document Line")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -537,7 +531,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OpenLogisticDocument(FreightDocumentLine_PT: Record "BET FN Freight Document Line")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -580,7 +573,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OpenSourceDocumentArchive(FreightDocumentLineArchive_PT: Record "BET FN Freight Doc Ln Arch")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -629,7 +621,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OpenLogisticDocumentArchive(FreightDocumentLineArchive_PT: Record "BET FN Freight Doc Ln Arch")
     var
         PackageHeader_LT: Record "BET FN Package Header";

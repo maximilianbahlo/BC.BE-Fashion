@@ -1318,7 +1318,6 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
     }
 
 
-    [Scope('OnPrem')]
     procedure PrintInventoryMatrix(PrintAsMail: Boolean)
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
@@ -1404,7 +1403,6 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
 
     end;
 
-    [Scope('OnPrem')]
     procedure PrintRegInventoryMatrix(PrintAsMail: Boolean; RegistrationNo_P: Code[20]; GroupNo_P: Code[10])
     var
         RegRestackingLine_LT: Record "BET FN Regd Invt Rstkg Lns";

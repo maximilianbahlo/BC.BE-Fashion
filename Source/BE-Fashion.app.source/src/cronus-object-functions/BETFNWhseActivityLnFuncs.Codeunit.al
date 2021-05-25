@@ -28,7 +28,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInWhseActivLine(WhseActivLine_PT: Record "Warehouse Activity Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     begin
         // beterna CLI 24.02.19
@@ -45,7 +44,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         // ...beterna MTH 31.05.18
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInTempActivityLine(var TempWarehouseActivityLine_PT: Record "Warehouse Activity Line" temporary)
     var
         Zone_LT: Record Zone;
@@ -73,7 +71,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         TempWarehouseActivityLine_PT."BET FN Create From User" := UserId();
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -130,7 +127,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         // ...Fashion WHS
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
@@ -160,7 +156,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         // ...Fashion WHS
     end;
 
-    [Scope('OnPrem')]
     procedure GetSingleFashionAttributes_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -197,7 +192,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         // ...Fashion WHS
     end;
 
-    [Scope('OnPrem')]
     procedure LookUpModelCard_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var
         Item_LT: Record Item;
@@ -213,7 +207,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         // ...Fashion WHS
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN_FN(var EAN_PT: Record "BET FN EAN"; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Boolean
     begin
         // beterna CLI 01.08.19 aus TAB 5767 Warehouse Activity Line
@@ -222,7 +215,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         // ...Fashion WHS
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributesOnBeforeInsert(var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
@@ -233,7 +225,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FieldNo("Variant Code"));  // beterna THK 11.05.20
     end;
 
-    [Scope('OnPrem')]
     procedure SetProcessType(var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
@@ -245,7 +236,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
             WarehouseActivityLine_PT."BET FN Process Type" := WarehouseActivityHeader_LT."BET FN Process Type";
     end;
 
-    [Scope('OnPrem')]
     procedure OnValidateItemNoOnAfterValidateUoMCode_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var Item_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 27.08.2019
@@ -258,7 +248,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FillZoneCode(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var Bin_PT: Record Bin)
     begin
         // beterna KWE 27.08.2019
@@ -268,7 +257,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WarehouseActivityLine_PT."Zone Code" := Bin_PT."Zone Code";
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributesOnAfterGetItemVariant(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var ItemVariant_PT: Record "Item Variant"; var IsHandled_P: Boolean)
     begin
         // beterna KWE 27.08.2019

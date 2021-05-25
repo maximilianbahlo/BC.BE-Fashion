@@ -665,14 +665,12 @@ table 5407562 "BET FN WS Document Header Arch"
         "Archived from" := UserId();
     end;
 
-    [Scope('OnPrem')]
     procedure SetChecked(var WebshopDocumentHeaderArch_PT: Record "BET FN WS Document Header Arch")
     begin
         WebshopDocumentHeaderArch_PT.Checked := true;
         WebshopDocumentHeaderArch_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure SetCheckedSelection(var WebshopDocumentHeaderArch_PT: Record "BET FN WS Document Header Arch")
     begin
         if WebshopDocumentHeaderArch_PT.FindSet(true, false) then

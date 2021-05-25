@@ -54,7 +54,6 @@ codeunit 5407597 "BET FN Ftp Web Request Helper"
     end;
 
     [TryFunction]
-    [Scope('OnPrem')]
     procedure GetFtpWebRequestText(var FtpWebRequest: DotNet FtpWebRequest; var RequestText: Text)
     var
         TempBlob: Codeunit "Temp Blob";
@@ -71,7 +70,6 @@ codeunit 5407597 "BET FN Ftp Web Request Helper"
     end;
 
     [TryFunction]
-    [Scope('OnPrem')]
     procedure GetFtpWebResponse(var FtpWebRequest: DotNet FtpWebRequest; var FtpWebResponse: DotNet FtpWebResponse; var ResponseInStream: InStream; var FtpStatusCode: DotNet FtpStatusCode; var ResponseHeaders: DotNet NameValueCollection; ProgressDialogEnabled: Boolean)
     var
         ProcessingWindow: Dialog;
@@ -90,7 +88,6 @@ codeunit 5407597 "BET FN Ftp Web Request Helper"
     end;
 
     [TryFunction]
-    [Scope('OnPrem')]
     procedure GetFtpWebResponseText(var FtpWebRequest: DotNet FtpWebRequest; var ResponseText: Text)
     var
         TempBlob: Codeunit "Temp Blob";
@@ -119,7 +116,6 @@ codeunit 5407597 "BET FN Ftp Web Request Helper"
         FtpWebResponse.Dispose(); // cleanup of IDisposable
     end;
 
-    [Scope('OnPrem')]
     procedure GetHostNameFromUrl(Url: Text): Text
     var
         Uri2: Codeunit Uri;

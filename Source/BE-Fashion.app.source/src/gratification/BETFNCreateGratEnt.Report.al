@@ -103,13 +103,11 @@ report 5079246 "BET FN Create Grat Ent"
         TempGratificationLine_GTT: Record "BET FN Gratification Line" temporary;
         DialogMgt_GC: Codeunit "BET FN Dialog Mgt";
 
-    [Scope('OnPrem')]
     procedure SetGratificationHeader(GratificationHeader_PT: Record "BET FN Gratification Header")
     begin
         GratificationHeader_GT := GratificationHeader_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateGratDetailLine(ValueEntry_PT: Record "Value Entry")
     var
         GratificationDetailLines_LT: Record "BET FN Gratification Dtl Lns";
@@ -145,7 +143,6 @@ report 5079246 "BET FN Create Grat Ent"
         CreateGratLine();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateGratLine()
     var
         GratificationLine_LT: Record "BET FN Gratification Line";

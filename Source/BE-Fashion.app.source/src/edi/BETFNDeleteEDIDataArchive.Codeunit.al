@@ -24,7 +24,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         //... beterna BL 16.03.2017
     end;
 
-    [Scope('OnPrem')]
     procedure EDIErrorCodesArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -63,7 +62,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure INPRICATArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -101,7 +99,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure INORDRSPArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -140,7 +137,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure INDESADVArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -179,7 +175,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure INREMADVArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -218,7 +213,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure INSLSRPTArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -257,7 +251,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure ININVOICEArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -296,7 +289,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure ININVRPTArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -335,7 +327,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure INORDERSArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";

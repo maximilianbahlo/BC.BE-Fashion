@@ -414,14 +414,12 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         [InDataSet]
         MaxShipmentAmountLCYVisible: Boolean;
 
-    [Scope('OnPrem')]
     procedure GetSelectedLines(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     begin
         Clear(PickingProposalPreselection_PT);
         CurrPage.SetSelectionFilter(PickingProposalPreselection_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetupForm()
     var
         PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
@@ -440,7 +438,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CallAllocationProposal()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -457,7 +454,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         PickingProposalMgt_LC.StartAllocationWithPreselect(PickingProposalHeader_LT, PickingProposalPreselection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallResetAllocationProposal()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -474,7 +470,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         PickingProposalMgt_LC.DeleteAllocationFromPreselect(PickingProposalHeader_LT, PickingProposalPreselection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallCreateWhseShipment()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -491,7 +486,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         PickingProposalMgt_LC.StartCreateWhsShpWithPresel(PickingProposalHeader_LT, PickingProposalPreselection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallSalesOrderLines()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -505,7 +499,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         PickingProposalMgt_LC.ShowSalesLineFromPresel(PickingProposalPreselection_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CallAllocableDetail()
     var
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";

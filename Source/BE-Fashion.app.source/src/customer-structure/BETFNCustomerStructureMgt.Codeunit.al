@@ -32,7 +32,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
     // Customer Functions
 
-    [Scope('OnPrem')]
     procedure TraverseCustomers(var CustStructBuffer_PTT: Record "BET FN Customer Structure Buf" temporary)
     var
         Customer_LT: Record Customer;
@@ -85,7 +84,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         if CustStructBuffer_PTT.FindFirst() then;
     end;
 
-    [Scope('OnPrem')]
     procedure ApplyFiltersOnCustomer(var Customer_PT: Record Customer)
     begin
         //filtert Customer_PT mit den globalen Filtern ab.
@@ -133,7 +131,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ApplyActivityFilterOnCustomer(var Customer_PT: Record Customer)
     begin
         // filtert Customer_PT mit Aktivitätsfilter ab.
@@ -150,7 +147,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetFilters(CustNoFilter_P: Text[100]; CustNameFilter_P: Text[250]; CustSearchNameFilter_P: Text[100]; CustEDIPartnerCodeFilter_P: Text[100]; ShowCompleteStructure_P: Boolean; ShowShipToAdresses_P: Boolean; DivisionNoFilter_P: Text[100]; BranchNoFilter_P: Text[100]; PostCodeFilter_P: Text[100]; CountryRegionCodeFilter_P: Text[100]; InactiveFilter_P: Option All,Active,Inactive; ShowCase0InSingleLine_P: Boolean; SearchOption_P: Option "Teil des Feldinhaltes suchen","Nur ganzes Feld suchen","Am Beginn des Feldes"; ParaTallSmall_P: Code[10]; CityFilter_P: Text[100]; CompanyFilter_PT: Record Company)
     begin
         CustNoFilter_G := CustNoFilter_P;
@@ -173,7 +169,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         CompanyFilter_GT := CompanyFilter_PT;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCustomerStructureSorting(var Customer_PT: Record Customer)
     begin
         case true of
@@ -202,7 +197,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetOrganizationUnits(CustomerNo_P: Code[20]; var Customer_PT: Record Customer)
     begin
         Customer_PT.Reset();
@@ -212,7 +206,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         Customer_PT.SetRange("BET FN Head Establishment No", CustomerNo_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCustomers(CustomerNo_P: Code[20]; var Customer_PT: Record Customer)
     begin
         Customer_PT.Reset();
@@ -221,13 +214,11 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         Customer_PT.SetRange("BET FN Organization Unit No", CustomerNo_P);
     end;
 
-    [Scope('OnPrem')]
     procedure GetInsertCounter(): Integer
     begin
         exit(InsertCounter_G);
     end;
 
-    [Scope('OnPrem')]
     procedure IsOrganizationUnitInFilter(Customer_PT: Record Customer): Boolean
     var
         Customer_LT: Record Customer;
@@ -254,7 +245,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOneHeadEstablishmentStructure(var CustStructBuffer_PTT: Record "BET FN Customer Structure Buf" temporary; Customer_PT: Record Customer; var EntryNo_P: Integer)
     var
         Customer2_LT: Record Customer;
@@ -305,7 +295,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertBufferLine(var CustStructBuffer_PTT: Record "BET FN Customer Structure Buf" temporary; var EntryNo_P: Integer; Indent_P: Integer; LineType_P: Option; Customer_PT: Record Customer)
     begin
         //traegt Customer Zeile in CustStructBuffer ein.
@@ -358,7 +347,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         EntryNo_P := EntryNo_P + 1;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertShipToAdressBufferLines(var CustStructBuffer_PTT: Record "BET FN Customer Structure Buf" temporary; var EntryNo_P: Integer; Indent_P: Integer; CustomerNo_P: Code[20])
     var
         ShipToAddress_LT: Record "Ship-to Address";
@@ -411,7 +399,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertNewCustomer(SourceCustomer_PT: Record Customer; LineType_P: Option "Head Establishment","Organization Unit",Customer,"Ship-to Address")
     var
         Customer_LT: Record Customer;
@@ -476,7 +463,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         Page.Run(Page::"Customer Card", Customer_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertNewShipToAddress(var ShiptoAddress_PT: Record "Ship-to Address")
     var
         ShipToAddress_LT: Record "Ship-to Address";
@@ -494,7 +480,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
     // DC Functions
 
-    [Scope('OnPrem')]
     procedure SetDCAddress(Customer_PT: Record Customer)
     var
         ShipToAddress_LT: Record "Ship-to Address";
@@ -571,7 +556,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDCAddress(ShipToAddress_PT: Record "Ship-to Address")
     var
         ShipToAddressUpdate_LT: Record "Ship-to Address";
@@ -590,7 +574,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDCAdressData(SourceShipToAddress_PT: Record "Ship-to Address"; var DestinationShipToAddress_PT: Record "Ship-to Address")
     begin
         DestinationShipToAddress_PT.Name := SourceShipToAddress_PT.Name;
@@ -624,7 +607,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         DestinationShipToAddress_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDCAdressInStructure(Customer_PT: Record Customer)
     var
         ShipToAddress_LT: Record "Ship-to Address";
@@ -657,7 +639,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteDCAddress(ShipToAddress_PT: Record "Ship-to Address")
     var
         ShipToAddress_LT: Record "Ship-to Address";
@@ -673,7 +654,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
             ShipToAddress_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure AddressExist(Customer_PT: Record Customer; ShipToAddress_PT: Record "Ship-to Address"): Boolean
     var
         ShipToAddress_LT: Record "Ship-to Address";
@@ -696,7 +676,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
     // Order Functions
 
-    [Scope('OnPrem')]
     procedure CreateSalesOrderFromCustomerStructur(var CustomerStructureBuffer_PTT: Record "BET FN Customer Structure Buf" temporary; AskConfirm_P: Boolean)
     var
         SalesHeader_LT: Record "Sales Header";

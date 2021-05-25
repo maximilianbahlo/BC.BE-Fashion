@@ -128,13 +128,11 @@ report 5581070 "BET FN Item Restg Item Colours"
         ItemFilter_G: Code[20];
         ColourFilter_G: Code[10];
 
-    [Scope('OnPrem')]
     procedure SetRestackingHeader(BETFNItemRestgHeader_PT: Record "BET FN Item Restg Header")
     begin
         BETFNItemRestgHeader_GT.Get(BETFNItemRestgHeader_PT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemColourFilter(ItemNo_P: Code[20]; Colour_P: Code[10])
     begin
         ItemFilter_G := ItemNo_P;

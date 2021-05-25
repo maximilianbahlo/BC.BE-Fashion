@@ -12,7 +12,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure SalesHeaderCheckBinMandantoryLocation(SalesHeader_PT: Record "Sales Header")
     var
     // SalesLine_LT: Record "Sales Line";
@@ -92,7 +91,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         // end;
     end;
 
-    [Scope('OnPrem')]
     procedure PurchaseHeaderCheckBinMandantoryLocation(PurchHeader_PT: Record "Purchase Header")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -168,7 +166,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TransOrdPostShptPreparePosting(var TransferHeader_PT: Record "Transfer Header")
     var
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
@@ -202,7 +199,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure TransOrdPostRcptPreparePosting(var TransferHeader_PT: Record "Transfer Header")
     var
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
@@ -236,7 +232,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure TransOrderPostWithoutTransPreparePosting(var TransferHeader_PT: Record "Transfer Header")
     var
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
@@ -272,7 +267,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure AdvicePostingPreparePosting(var AdviceHeader_PT: Record "BET FN Advice Header")
     var
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
@@ -306,7 +300,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure WhseTemplateSelectionFromBatch(var ItemJnlBatch: Record "Warehouse Journal Batch")
     var
         ItemJnlLine: Record "Warehouse Journal Line";
@@ -330,7 +323,6 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         Page.Run(ItemJnlTemplate."Page ID", ItemJnlLine);
     end;
 
-    [Scope('OnPrem')]
     procedure FillInvJournalLineFromAdjBins(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         WarehouseEntry_LT: Record "Warehouse Entry";

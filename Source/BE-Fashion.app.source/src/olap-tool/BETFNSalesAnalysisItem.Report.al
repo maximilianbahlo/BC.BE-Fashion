@@ -577,7 +577,6 @@ report 5407610 "BET FN Sales Analysis Item"
         SortKey_G: Option "Item No.",Description,"Sales Quantity","Sales Value","Inventory Quantity","Inventory Value","Sales Quote",Margin,"Inventory Turnover";
         ObjectID_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

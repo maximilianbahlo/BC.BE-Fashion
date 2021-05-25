@@ -562,7 +562,6 @@ table 5079306 "BET FN Whole Sale Availability"
     end;
 
 
-    [Scope('OnPrem')]
     procedure CalculateSummary(var Matrix_PT: Record "BET FN Whole Sale Availability"): Decimal
     var
         Summary_L: Decimal;

@@ -670,7 +670,6 @@ report 5407621 "BET FN Net Sales Daily Analy "
         NoOfLines_G: Integer;
         InventoryDateText_G: Text;
 
-    [Scope('OnPrem')]
     procedure SetListID(ListID_P: Integer)
     begin
         ListID_G := ListID_P;

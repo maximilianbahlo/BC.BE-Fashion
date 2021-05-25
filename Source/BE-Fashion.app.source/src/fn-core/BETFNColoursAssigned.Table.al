@@ -414,7 +414,6 @@ table 5079216 "BET FN Colours Assigned"
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
         RecRefToCheck_GTR: RecordRef;
 
-    [Scope('OnPrem')]
     procedure ValidateColour(Color_P: Integer)
     var
         OutStream_L: OutStream;

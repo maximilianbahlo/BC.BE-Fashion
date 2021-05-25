@@ -554,7 +554,6 @@ page 5079314 "BET FN Availability Info"
         FieldVisible39_G: Boolean;
         FieldVisible40_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure CreateAvailabilityInfo(SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; SizeCode_P: Code[10]; CalledFromExtern_P: Boolean; IsEditable_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -738,7 +737,6 @@ page 5079314 "BET FN Availability Info"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ClearAvailabilityInfo()
     begin
         TempAvailabilityMatrixLine_GTT.Reset();
@@ -750,7 +748,6 @@ page 5079314 "BET FN Availability Info"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[40] of Code[30]; AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln")
     var
         RecRef_L: RecordRef;
@@ -762,7 +759,6 @@ page 5079314 "BET FN Availability Info"
             SizeCaptions_P[I_L] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(199 + I_L));
     end;
 
-    [Scope('OnPrem')]
     procedure SetCWText()
     var
         CWTxt: Label 'CW %1', Comment = '%1';
@@ -773,7 +769,6 @@ page 5079314 "BET FN Availability Info"
             CWText_G := StrSubstNo(CWTxt, Date2DWY(Rec.Date, 2));
     end;
 
-    [Scope('OnPrem')]
     procedure GetGlobalRecords(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailMatrixLineShow_PT: Record "BET FN Availability Matrix Ln")
     begin
         AvailabilityMatrixLine_PT.Reset();
@@ -801,7 +796,6 @@ page 5079314 "BET FN Availability Info"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DisplaySizes()
     var
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
@@ -871,7 +865,6 @@ page 5079314 "BET FN Availability Info"
         // ...FN ROP 12.06.18
     end;
 
-    [Scope('OnPrem')]
     procedure CreateAdditionalDateLines(var AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln")
     var
         Item_LT: Record Item;
@@ -978,7 +971,6 @@ page 5079314 "BET FN Availability Info"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSpacer(var AvailMatrixLineWrite_PT: Record "BET FN Availability Matrix Ln"; AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var NextLineNo_P: Integer)
     begin
         AvailMatrixLineWrite_PT.Init();

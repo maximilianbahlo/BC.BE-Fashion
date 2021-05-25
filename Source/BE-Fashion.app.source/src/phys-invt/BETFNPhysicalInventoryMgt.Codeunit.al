@@ -22,7 +22,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         ErrorInLinesErr: Label 'Error in lines.';
         FileHasAlreadyBeenImportedErr: Label 'The file has already been imported. (Phys. Invt. document no. : %1, Phys. Invt. Recording no.: %2).', Comment = '%1 %2';
 
-    [Scope('OnPrem')]
     procedure CreateJournalLine(var PhysInventoryMgtLine_PT: Record "BET FN Physical Inventory Mgt"; CreateSinglePhysInventory_P: Boolean)
     // var
     //     PhysInventoryMgtLine_LT: Record "Phys. Inventory Management";
@@ -202,7 +201,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePhysInvTransit(var PhysInventoryMgtLine_PT: Record "BET FN Physical Inventory Mgt")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -235,7 +233,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure TestPhysInventoryCreated(var PhysInventoryMgtLine_PT: Record "BET FN Physical Inventory Mgt"; var JnlBatchName_P: Code[10]; var PostingDate_P: Text[30]): Boolean
     var
         ItemJnlLine_LT: Record "Item Journal Line";
@@ -272,7 +269,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ArchivePhysInventoryDate(var PhysInventoryMgt_PT: Record "BET FN Physical Inventory Mgt")
     var
         PhysInventoryDateArchive_LT: Record "BET FN Physical Invt D Arch";
@@ -292,7 +288,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryMgt_PT.Delete(true);
     end;
 
-    [Scope('OnPrem')]
     procedure PostItemJnlByBatch(var PhysInventoryMgt_PT: Record "BET FN Physical Inventory Mgt"; PostAll_P: Boolean)
     var
         PhysInventoryMgt_LT: Record "BET FN Physical Inventory Mgt";
@@ -332,7 +327,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             Message(NothingToPostErr);
     end;
 
-    [Scope('OnPrem')]
     procedure PostItemJnl(var PhysInventoryMgt_PT: Record "BET FN Physical Inventory Mgt")
     var
         ItemJnlLine_LT: Record "Item Journal Line";
@@ -365,7 +359,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDocumentNo(var PhysInventoryMgt_PT: Record "BET FN Physical Inventory Mgt"; Transit_P: Boolean)
     var
         ItemJnlLine_LT: Record "Item Journal Line";
@@ -385,7 +378,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryMgt_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateTransitQuantities(PhysInventoryMgt_PT: Record "BET FN Physical Inventory Mgt")
     // var
     //     FashionSetup_LT: Record "Fashion Setup";
@@ -461,7 +453,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateSelectionLocQuantities(PhysInventoryMgt_PT: Record "BET FN Physical Inventory Mgt")
     var
         ItemJnlLine_LT: Record "Item Journal Line";
@@ -480,7 +471,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             until ItemJnlLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPhysInventoryRate(var PhysInvMgt_PT: Record "BET FN Physical Inventory Mgt")
     // var
     //     PhysInventoryMgt_LT: Record "Phys. Inventory Management";
@@ -684,13 +674,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalledByScheduler()
     begin
         CalledByScheduler_G := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePhysInventoryOrderFromInvMgtBatch()
     var
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";
@@ -726,7 +714,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePhysInventoryOrderFromInvMgt(PhysInventoryManagement_PT: Record "BET FN Physical Inventory Mgt")
     var
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";
@@ -791,7 +778,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryManagement_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfInventoryOrderExist(PhysInventoryManagement_PT: Record "BET FN Physical Inventory Mgt"): Boolean
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -802,7 +788,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         exit(not PhysInventoryOrderHeader_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure DeletePhysInvtOrderByInvtMgt(PhysInventoryManagement_PT: Record "BET FN Physical Inventory Mgt")
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -840,7 +825,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DeletePhysInvtMgtByInvtOrder(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header")
     var
         ItemJournalBatch_LT: Record "Item Journal Batch";
@@ -857,7 +841,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure OpenPhysInvtOrder(PhysInventoryManagement_PT: Record "BET FN Physical Inventory Mgt")
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -877,7 +860,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcInventoryDeviances(PhysInventoryManagement_PT: Record "BET FN Physical Inventory Mgt")
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -900,7 +882,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         TempPhysInventoryDeviances_LP.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateManualNewPhysInvRecording(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"): Integer
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
@@ -915,7 +896,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         exit(PhysInvtRecordingHeader_LT."Recording No.");
     end;
 
-    [Scope('OnPrem')]
     procedure StartImportFile(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header")
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
@@ -924,7 +904,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         ImportPhysInventoryFile('', false, false, true, true, PhysInventoryOrderHeader_PT, PhysInvtRecordingHeader_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure ImportPhysInventoryFile(FileName_P: Text; EraseFileAfterProcessing_P: Boolean; WithoutGUI_P: Boolean; ThrowError_P: Boolean; CreateNewRecording_P: Boolean; var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header")
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -934,7 +913,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         ReadPhysInventoryFile(FileName_P, CreateNewRecording_P, PhysInvtOrderHeader_PT, PhysInvtRecordingHeader_PT, TempBlob_LC);
     end;
 
-    [Scope('OnPrem')]
     procedure ReadPhysInventoryFile(FileName_P: Text; CreateNewRecording_P: Boolean; PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; TempBlob_PC: Codeunit "Temp Blob")
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
@@ -1025,7 +1003,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         CheckInventoryRecordingHeader(PhysInvtRecordingHeader_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewPhysInvRecording(FileName_P: Text; PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; Date_P: Date; ShelfBinCode_P: Code[10]; LocationCode_P: Code[10])
     begin
         //BEDAV OL CZ 05.08.14
@@ -1043,7 +1020,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInvtRecordingHeader_PT.Modify(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewPhysInvRecordLineEAN(EAN_P: Code[20]; QtyCount_P: Code[10]; ShelfBinCode_P: Code[10]; LocationCode_P: Code[10]; RespEmployee_P: Code[20]; PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var NextLineNo_P: Integer)
     var
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
@@ -1066,7 +1042,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInvtRecordingLine_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastPhysInvtRecordLineNo(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"): Integer
     var
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
@@ -1080,7 +1055,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         exit(10000);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfAlreadyImported(FileName_P: Text): Boolean
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
@@ -1102,7 +1076,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckInventoryRecordingHeader(var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"): Boolean
     var
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
@@ -1143,7 +1116,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         exit(PhysInvtRecordingHeader_PT."BET FN Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckInventoryRecordingLine(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"): Boolean
     var
         Location_LT: Record Location;
@@ -1192,14 +1164,12 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure AddErrorText(CurrentErrorText_P: Text[250]; TextToAdd_P: Text[250]) NewErrorText_R: Text[250]
     begin
         NewErrorText_R := CopyStr(CurrentErrorText_P + ',' + TextToAdd_P, 1, MaxStrLen(NewErrorText_R));
         exit(NewErrorText_R)
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePhysInvRecFromReceipt(ReceiptNo_P: Code[20]; PhysInvOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvRecHeader_PT: Record "Phys. Invt. Record Header"; LocationCode_P: Code[10])
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -1275,7 +1245,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             Dialog.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePhysInvRecLineFromRcptLine(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var LineNo_P: Integer)
     var
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
@@ -1304,13 +1273,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(NewHideDialog_P: Boolean)
     begin
         HideDialog_G := NewHideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPhysInvOrderByQuery(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var Item_PT: Record Item)
     var
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
@@ -1380,7 +1347,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateNewPhysInvtOrderLine(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInventoryItemLocation_PQ: Query "BET FN Phys Invt Item Location"; var NextLineNo_P: Integer)
     var
         PhysInvtOrderLine_LT: Record "Phys. Invt. Order Line";

@@ -199,7 +199,6 @@ table 5138641 "BET FN Planning Level"
         IndexAlreadyInUseErr: Label 'Index allready in use.';
         IndexTableNotFoundErr: Label 'Index table not found.';
 
-    [Scope('OnPrem')]
     procedure CheckUsed(PlanLevel_P: Record "BET FN Planning Level"): Boolean
     // var
     //     PlanDocLevel_LT: Record "Planning Document Level";

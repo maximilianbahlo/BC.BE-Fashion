@@ -13,7 +13,6 @@ codeunit 5138710 "BET FN BOM Component Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes_FN(var BOMComponent_PT: Record "BOM Component"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -107,7 +106,6 @@ codeunit 5138710 "BET FN BOM Component Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %56 %7 %8';
@@ -137,7 +135,6 @@ codeunit 5138710 "BET FN BOM Component Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetBOMComponent_FN(var BOMComponent_PT: Record "BOM Component"; Item_PT: Record Item)
     begin
         // beterna KWE 08.08.2019

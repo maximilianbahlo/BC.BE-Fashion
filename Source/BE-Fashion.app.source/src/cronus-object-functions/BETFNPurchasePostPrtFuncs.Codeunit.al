@@ -13,7 +13,6 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure PurchPostPrint_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 13.05.19
@@ -39,7 +38,6 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
     procedure CallPurchPostWithSupressedCommit_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean)
     var
         PurchSetup_LT: Record "Purchases & Payables Setup";
@@ -57,7 +55,6 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
             PurchasePostFunctions_LC.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetReport_FN(var PurchaseHeader_PT: Record "Purchase Header"; var IsHandled_P: Boolean)
     begin
         // beterna CLI 13.05.19

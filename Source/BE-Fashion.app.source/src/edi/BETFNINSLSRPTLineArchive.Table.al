@@ -366,7 +366,6 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
     var
         INSLSRPTHeader_GT: Record "BET FN IN SLSRPT Header";
 
-    [Scope('OnPrem')]
     procedure GetCurrencyCode(): Code[10]
     begin
         if "Document No." = INSLSRPTHeader_GT."No." then

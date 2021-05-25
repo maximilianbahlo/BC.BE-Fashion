@@ -233,7 +233,6 @@ report 5079377 "BET FN Phys Invt Loc Item Cat"
         difference_Purchase_ValueCaption_Control1117300025Lbl: Label '- difference Purchase Value';
         Total_SumCaptionLbl: Label 'Total Sum';
 
-    [Scope('OnPrem')]
     procedure SetRec(var MBLZ_PT: Record "Item Journal Line")
     begin
         MBLZ_GT := MBLZ_PT;

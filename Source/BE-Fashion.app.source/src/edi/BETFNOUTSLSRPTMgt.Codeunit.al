@@ -18,7 +18,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         TempOUTSLSRPTHeader_GTT: Record "BET FN OUT SLSRPT Header" temporary;
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -129,7 +128,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", FileCreated_L);
     end;
 
-    [Scope('OnPrem')]
     procedure AddSLSRPTToGlobalTempRec(OUTSLSRPTHeader_PT: Record "BET FN OUT SLSRPT Header")
     var
         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
@@ -148,7 +146,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         TempOUTSLSRPTHeader_GTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure InitializeOutSlsrptEntry(VendorNoFilter_P: Text)
     var
         Vendor_LT: Record Vendor;
@@ -186,7 +183,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOutSlsrptEntryFromItemLedgerEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; var ItemJournalLine_PT: Record "Item Journal Line")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -252,7 +248,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfOutSlsrptEntryShouldBeCreateFromItemLedgerEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; ItemNo_P: Code[20]; LocationCode_P: Code[10]): Boolean
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -300,7 +295,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         exit(EDIPartner_LT."Create OUT SLSRPT");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOutSlsrptEntryFromValueEntry(ValueEntry_PT: Record "Value Entry")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -367,7 +361,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfOutSlsrptEntryShouldBeCreate(var ValueEntry_PT: Record "Value Entry"; ItemNo_P: Code[20]; LocationCode_P: Code[10]): Boolean
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -413,7 +406,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         exit(EDIPartner_LT."Create OUT SLSRPT");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSLSRPTFromEDISlsrptExport(var EDIExportHeader_PT: Record "BET FN EDI Export Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIExportLine_LT: Record "BET FN EDI Export Line";
@@ -437,7 +429,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateOutSlsrptHeader(var OUTSLSRPTHeader_PT: Record "BET FN OUT SLSRPT Header"; var EDIExportHeader_PT: Record "BET FN EDI Export Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -512,7 +503,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         OUTSLSRPTHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSLSRPTLineFromEdiSlsrptExportLine(var OUTSLSRPTHeader_PT: Record "BET FN OUT SLSRPT Header"; EDIExportLine_PT: Record "BET FN EDI Export Line"; var NextLineNo_P: Integer; var NextPosNo_P: Integer; var EDIExportHeader_PT: Record "BET FN EDI Export Header")
     var
         OUTSLSRPTLine_LT: Record "BET FN OUT SLSRPT Line";
@@ -560,7 +550,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         OUTSLSRPTLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEDIInformation(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; EDIExportHeader_PT: Record "BET FN EDI Export Header"): Boolean
     var
         EDIExportLine_LT: Record "BET FN EDI Export Line";
@@ -670,7 +659,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;

@@ -262,7 +262,6 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
         [InDataSet]
         DueDateAttention_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure FillTempRecord(PurchaseCrMemoHeader_PT: Record "Purchase Header")
     var
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
@@ -297,7 +296,6 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreateInvLines()
     var
         ReturnShipmentLine_LT: Record "Return Shipment Line";

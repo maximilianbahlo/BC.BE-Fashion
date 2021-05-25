@@ -25,7 +25,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         LastUpdate_G: DateTime;
         Donut_G: Option "-","\","|","/";
 
-    [Scope('OnPrem')]
     procedure OpenDialog(Count_P: Integer; Text_P: Text[100])
     begin
         Count_G := Count_P;
@@ -39,7 +38,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         Window_G.Open(Text_P + ' ' + '@1@@@@@@@@@@@@@@@@@@@@');
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDialog(Period_P: Integer)
     begin
         if not GuiAllowed() or (Count_G = 0) then
@@ -56,7 +54,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDialogToIndexValue(NewIndexValue_P: Integer)
     begin
         //ML AxS 19.11.12
@@ -67,7 +64,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         Window_G.Update(1, Round(Index_G / Count_G * 10000, 1));
     end;
 
-    [Scope('OnPrem')]
     procedure CloseDialog()
     begin
         if not GuiAllowed() or ((Count_G = 0) and not MultiLineDialog_G) then //BEDAV AxS 07.11.11 MultiLineDialog_G
@@ -76,7 +72,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         Window_G.Close();
     end;
 
-    [Scope('OnPrem')]
     procedure OpenDialogMultiLine(NoOfLines_P: Integer; TextArray_P: array[5] of Text[100]; CaptionText_P: Text[100])
     var
         DialogText_L: Text[1024];
@@ -118,7 +113,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDialogMultiLine(NoOfLine_P: Integer; Period_P: Integer)
     begin
         //BEDAV AxS 07.11.11
@@ -136,7 +130,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCountArray(NoOfLines_P: Integer; CountArray_P: array[5] of Integer)
     var
         Index_L: Integer;
@@ -154,7 +147,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateCountArray(NoOfLine_P: Integer; Count_P: Integer; UpdateDialog_P: Boolean)
     begin
         //BEDAV AxS 07.11.11
@@ -171,7 +163,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
             Window_G.Update(NoOfLine_P, 0);
     end;
 
-    [Scope('OnPrem')]
     procedure OpenQueryDialog(Text_P: Text[100])
     begin
         //BEDAV SF 22.04.15
@@ -185,7 +176,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         Clear(Donut_G);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateQueryDialog(Period_P: Integer; UpdateText_P: Text)
     begin
         //BEDAV SF 22.04.15
@@ -202,7 +192,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         LastUpdate_G := CurrentDateTime();
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateQueryDialogAsDonut(PeriodInMilliSeconds_P: Integer)
     begin
         //BEDAV SF 22.04.15
@@ -225,7 +214,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         LastUpdate_G := CurrentDateTime();
     end;
 
-    [Scope('OnPrem')]
     procedure CloseQueryDialog()
     begin
         CloseDialog();

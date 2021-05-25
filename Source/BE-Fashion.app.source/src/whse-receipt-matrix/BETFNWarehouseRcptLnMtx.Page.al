@@ -288,7 +288,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         LocationFilter_G: Code[10];
         DateFilter_G: Text[30];
 
-    [Scope('OnPrem')]
     procedure SetRecord(DocNo_L: Code[20]; LineNo_L: Integer)
     begin
         Rec.FilterGroup(2);
@@ -299,7 +298,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         WRH_R_G.Get(DocNo_L);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateFilters()
     begin
         CurrPage.SubForm.Page.SetFilters(Rec,

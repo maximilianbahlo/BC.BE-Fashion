@@ -11,7 +11,6 @@ codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure DeletePstdDocCommissionLines_FN(SalesInvoiceLine_PT: Record "Sales Invoice Line")
     var
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
@@ -26,7 +25,6 @@ codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
             PostedDocCommissionLine_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure FillShipmentNo(SalesInvoiceLine_PT: Record "Sales Invoice Line"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna KWE 05.08.2019

@@ -550,7 +550,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         //     Error(AlreadySetUpErr, Format(xRec."Phys. Inventory Type"), "Journal Batch Name", xRec."Location Code", xRec."Phys. Inventory Date");
     end;
 
-    [Scope('OnPrem')]
     procedure FindFirstAllowedRec(Which: Text[1024]): Boolean
     var
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";
@@ -579,7 +578,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure FindNextAllowedRec(Steps: Integer): Integer
     var
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";
@@ -604,7 +602,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         exit(RealSteps);
     end;
 
-    [Scope('OnPrem')]
     procedure ErrorIfUserIsNotWhseEmployee()
     var
         WhseEmployee: Record "Warehouse Employee";

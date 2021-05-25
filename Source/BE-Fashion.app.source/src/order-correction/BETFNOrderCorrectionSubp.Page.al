@@ -215,7 +215,6 @@ page 5079262 "BET FN Order Correction Subp"
         [InDataSet]
         SubstFieldsVISIBLE_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetFieldsEditable()
     var
         Item_LT: Record Item;
@@ -224,7 +223,6 @@ page 5079262 "BET FN Order Correction Subp"
         SubsEDITABLE_G := Item_LT.Get(Rec."Substitute Item No.");
     end;
 
-    [Scope('OnPrem')]
     procedure EnableFields(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header")
     begin
         NewShipmentDateVISIBLE_G := false;

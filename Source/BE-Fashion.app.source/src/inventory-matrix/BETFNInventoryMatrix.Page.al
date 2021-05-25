@@ -787,7 +787,6 @@ page 5079316 "BET FN Inventory Matrix"
         DateFilterWhsShipment_G: Text[30];
         Barcode_G: Code[20];
 
-    [Scope('OnPrem')]
     procedure StartCalcualtion()
     begin
         CurrPage.SaveRecord();
@@ -796,7 +795,6 @@ page 5079316 "BET FN Inventory Matrix"
                                                           ShowPurchaseOrder_G, ShowKeepInStockQty_G, ShowWhsShipment_G); //BEDAV SF 22.02.16 ShowWhsShipment_G
     end;
 
-    [Scope('OnPrem')]
     procedure SetItemNoFilter(ItemNo_P: Code[20])
     begin
         if ItemNo_P <> '' then begin
@@ -805,7 +803,6 @@ page 5079316 "BET FN Inventory Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetColourFilter(Colour_P: Code[35])
     begin
         // BEDAV USC 04.11.15 Colour_P Code10=>Code35
@@ -815,7 +812,6 @@ page 5079316 "BET FN Inventory Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetLocationFilter(Location_P: Code[10])
     begin
         if Location_P <> '' then begin
@@ -824,7 +820,6 @@ page 5079316 "BET FN Inventory Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSizeRunFilter(SizeRun_P: Code[10])
     begin
         if SizeRun_P <> '' then begin
@@ -833,13 +828,11 @@ page 5079316 "BET FN Inventory Matrix"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSkipSales(SkipSales_P: Boolean)
     begin
         SkipSales_G := SkipSales_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSkipPurchases(SkipPurchases_P: Boolean)
     begin
         SkipPurchases_G := SkipPurchases_P;
@@ -957,7 +950,6 @@ page 5079316 "BET FN Inventory Matrix"
         Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
     end;
 
-    [Scope('OnPrem')]
     procedure SetOnlyItemWithInv(ItemWithInventory_P: Boolean)
     begin
         ItemsWithInventoryOnly_G := ItemWithInventory_P;

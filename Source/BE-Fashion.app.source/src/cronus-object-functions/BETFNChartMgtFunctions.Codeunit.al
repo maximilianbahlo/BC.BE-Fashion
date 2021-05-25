@@ -19,7 +19,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure ChartDescription_FN(ChartDefinition_PT: Record "Chart Definition"; var ChartDescription_P: Text; var IsHandled_P: Boolean)
     var
         TopFiveItemsChartDescriptionTxt: Label 'This Pie chart shows the five items with the highest total sales value.';
@@ -58,7 +57,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DataPointClicked_FN(var BusinessChartBuffer_PT: Record "Business Chart Buffer"; var ChartDefinition_PT: Record "Chart Definition"; var IsHandled_P: Boolean)
     var
         TopFiveItemsChartMgt_LC: Codeunit "BET FN Top Five Items Cht Mgt";
@@ -97,7 +95,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure PopulateChartDefinitionTable_FN()
     var
         TopFiveItemsChartNameTxt: Label 'Top Five Items by Sales Value';
@@ -115,7 +112,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         InsertChartDefinition_FN(Codeunit::"BET FN Adviced Cubage Cht Mgt", CubageByTransportMethodNameTxt);
     end;
 
-    [Scope('OnPrem')]
     procedure SetPeriodLength_FN(ChartDefinition_PT: Record "Chart Definition"; PeriodLength_P: Option; var IsHandled_P: Boolean)
     var
         UserChartPeriodSetup_LT: Record "BET FN User Chart Period Setup";
@@ -140,7 +136,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateChart_FN(var ChartDefinition_PT: Record "Chart Definition"; var BusinessChartBuffer_PT: Record "Business Chart Buffer"; Period_P: Option; var IsHandled_P: Boolean)
     var
         UserChartPeriodSetup_LT: Record "BET FN User Chart Period Setup";
@@ -188,7 +183,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateNextPrevious_FN(var ChartDefinition_PT: Record "Chart Definition"; var UpdateNextPrevious_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 20.05.19
@@ -203,7 +197,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateStatusText_FN(var ChartDefinition_PT: Record "Chart Definition"; var BusinessChartBuffer_PT: Record "Business Chart Buffer"; var StatusText_P: Text; var IsHandled_P: Boolean)
     var
         MediumStatusTxt: Label '%1 | View by %2', Comment = '%1 Account Schedule Chart Setup Name, %2 Period Length, %3 Current time';

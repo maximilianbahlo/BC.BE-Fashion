@@ -309,7 +309,6 @@ report 5079360 "BET FN Outstanding Orders"
         ExpectRecDate_Lbl: Label 'Exp. Rec. Date';
         ShipDate_Lbl: Label 'Ship. Date';
 
-    [Scope('OnPrem')]
     procedure IsDetail(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     begin
         TempDetailBuffer_GTT.SetRange("Order Date", PurchaseLine_PT."Order Date");
@@ -329,7 +328,6 @@ report 5079360 "BET FN Outstanding Orders"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQuantity(var PurchaseLine_PT: Record "Purchase Line")
     var
         PurchaseLine2_LT: Record "Purchase Line";

@@ -11,7 +11,6 @@ codeunit 5232553 "BET FN Job Queue Entry Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertLogEntry(var JobQueueLogEntry_PT: Record "Job Queue Log Entry"; var JobQueueEntry_PT: Record "Job Queue Entry")
     begin
         // beterna KWE 15.08.2019

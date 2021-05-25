@@ -18,7 +18,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         ShippingUnit_G: Code[20];
         WarehouseActivityNo_G: Code[20];
 
-    [Scope('OnPrem')]
     procedure CreatePackageHeader(WhsShipHeader_PT: Record "Warehouse Shipment Header"; PackageNo_P: Code[20]): Code[20]
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -44,7 +43,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         exit(PackageHeader_LT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure FillAddionalFieldsPackageHeader(var PackageHeader_PT: Record "BET FN Package Header"; WhsShipmentNo_P: Code[20])
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -67,7 +65,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageHeader_PT."Manual Package" := IsManualPackage_G;
     end;
 
-    [Scope('OnPrem')]
     procedure ScannEANToPackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
     var
         EAN_LT: Record "BET FN EAN";
@@ -136,7 +133,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ScannEANRetourePackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
     var
         EAN_LT: Record "BET FN EAN";
@@ -207,7 +203,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePackageLine(PackageHeader_PT: Record "BET FN Package Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; EAN_PT: Record "BET FN EAN"; Quantity_P: Decimal)
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -247,7 +242,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure GetCustNoForWhsShip(WhsShipHeader_PT: Record "Warehouse Shipment Header"; var CustNo_P: Code[20]; var InCompany_P: Text[30])
     var
         SalesHeader_LT: Record "Sales Header";
@@ -269,7 +263,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure ReleasePackage(var PackageHeader_PT: Record "BET FN Package Header")
     var
         WhsShipHead_LT: Record "Warehouse Shipment Header";
@@ -290,7 +283,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         until PackageLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure ArchivePackage(PackageHeader_PT: Record "BET FN Package Header")
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -323,7 +315,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageHeader_PT.Delete(true);
     end;
 
-    [Scope('OnPrem')]
     procedure PropposalQtyManualPackage(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean)
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -349,7 +340,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckQtyManualPackage(WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         MaxQuantityAllowedIsErr: Label 'Max. quantity allowed is %1.', Comment = '%1';
@@ -359,7 +349,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
             Error(MaxQuantityAllowedIsErr, WarehouseShipmentLine_PT."Qty. Outstanding" - WarehouseShipmentLine_PT."BET FN Quantity In Package");
     end;
 
-    [Scope('OnPrem')]
     procedure CreateManualPackage(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean; PrintPackageLabel_P: Boolean)
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -402,7 +391,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         Message(PackageCreatedMsg, PackageHeader_LT."No.");
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePackageTypeOnPackage(var PackageHeader_PT: Record "BET FN Package Header")
     var
         ShippingUnit_LT: Record "BET FN Shipping Unit";
@@ -422,7 +410,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageHeader_PT.PrintDefaultLabel(PackageHeader_PT, false)
     end;
 
-    [Scope('OnPrem')]
     procedure SetShippingUnit(ShippingUnit_P: Code[20])
     begin
         ShippingUnit_G := ShippingUnit_P;

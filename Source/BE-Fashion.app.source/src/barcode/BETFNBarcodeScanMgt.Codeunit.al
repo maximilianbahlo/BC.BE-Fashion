@@ -22,7 +22,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     var
         OpenMatrix_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure InsertEANFromBarcodeToSalesLine(var Barcode_P: Code[20]; SalesHeader_PT: Record "Sales Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     var
         SalesLine_LT: Record "Sales Line";
@@ -148,7 +147,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Barcode_P := '';
     end;
 
-    [Scope('OnPrem')]
     procedure InsertSalesLineFromScanfield(var Barcode_P: Code[20]; SalesHeader_PT: Record "Sales Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     begin
         if Barcode_P = '' then
@@ -159,7 +157,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         InsertEANFromBarcodeToSalesLine(Barcode_P, SalesHeader_PT, IsCancel_P, ReturnReason_P);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertEANFromBarcodeToTransLine(var Barcode_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; IsCancel_P: Boolean)
     var
         TransferLine_LT: Record "Transfer Line";
@@ -248,7 +245,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Barcode_P := '';
     end;
 
-    [Scope('OnPrem')]
     procedure InsertTransLineFromScanfield(var Barcode_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; IsCancel_P: Boolean)
     begin
         // beterna DAN 27.09.17..
@@ -261,7 +257,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         InsertEANFromBarcodeToTransLine(Barcode_P, TransferHeader_PT, IsCancel_P);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertEANFromBarcodeToPurch(var Barcode_P: Code[20]; PurchHeader_PT: Record "Purchase Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -373,7 +368,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Barcode_P := '';
     end;
 
-    [Scope('OnPrem')]
     procedure InsertPurchLineFromScanfield(var Barcode_P: Code[20]; PurchHeader_PT: Record "Purchase Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     begin
         // beterna DAN 29.09.17 Beschränkung auf Belege aufgehoben..
@@ -388,7 +382,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         InsertEANFromBarcodeToPurch(Barcode_P, PurchHeader_PT, IsCancel_P, ReturnReason_P);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertPriceMgtDetailLineFromScanfield(var PriceManagement_PT: Record "BET FN Price Mgt Header"; var Barcode_P: Code[30])
     var
         EAN_LT: Record "BET FN EAN";
@@ -461,7 +454,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Barcode_P := '';
     end;
 
-    [Scope('OnPrem')]
     procedure InsertEANFromBarcodeToItemJournalLine(var Barcode_P: Code[20]; IsCancel_P: Boolean; LocationCode_P: Code[10]; PostingDate_P: Date; DocumentNo_P: Code[20]; EntryType_P: Integer; ItemJournalLine_PT: Record "Item Journal Line")
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -564,13 +556,11 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Barcode_P := '';
     end;
 
-    [Scope('OnPrem')]
     procedure SetOpenMatrix(OpenMatrix_P: Boolean)
     begin
         OpenMatrix_G := OpenMatrix_P;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertEANFromBarcodeToINVRecording(var Barcode_P: Code[20]; PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10]; Factor_P: Integer)
     var
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
@@ -662,7 +652,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Barcode_P := '';
     end;
 
-    [Scope('OnPrem')]
     procedure GenerateEANBarcodeFromString(var TempBlob_PC: Codeunit "Temp Blob"; Barcode_P: Code[20]; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
     var
         BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
@@ -673,7 +662,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         end
     end;
 
-    [Scope('OnPrem')]
     procedure GenerateDocumentBarcodeFromString(var TempBlob_PC: Codeunit "Temp Blob"; Barcode_P: Code[20]; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
     var
         BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
@@ -684,7 +672,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure Generate128BarcodeFromStringToTempBlob(var TempBlob_PC: Codeunit "Temp Blob"; BarCodeString_P: Text; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
     var
         BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
@@ -694,7 +681,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBarcode(Barcode_P: Code[20]; var ItemNo_P: Code[20]; var VariantCode_P: Code[10]): Integer
     var
         EAN_LT: Record "BET FN EAN";
@@ -721,7 +707,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         exit(0);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateBarcode_128b(SourceText_P: Text[30]) Barcode_R: Text[30]
     var
         i_L: Integer;
@@ -767,7 +752,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         exit(Barcode_R);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateBarcode2_128b(SourceText_P: Text[30]) Barcode_R: Text[30]
     var
         barcodevorb_L: Text[30];

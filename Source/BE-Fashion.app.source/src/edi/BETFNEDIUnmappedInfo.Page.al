@@ -103,7 +103,6 @@ page 5407763 "BET FN EDI Unmapped Info"
         UnmappedMaterials_G: Integer;
         UnmappedForms_G: Integer;
 
-    [Scope('OnPrem')]
     procedure CalcValues()
     var
         EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";

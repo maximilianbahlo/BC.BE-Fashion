@@ -37,49 +37,42 @@ codeunit 5232722 "BET FN Shpg Agt Lbl DHL Exps"
         TempSalTracking_GTT: Record "BET FN Shipping Agt Trkg Buf" temporary;
         RunMode_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetMode_ShipmentRequest(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 10;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_RateRequest(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 20;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_ShipmentDeleteRequest(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 30;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_updateShipment(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 40;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_TrackingRequest(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 50;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_DocumentRetrieve(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 60;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_requestPickup(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 70;

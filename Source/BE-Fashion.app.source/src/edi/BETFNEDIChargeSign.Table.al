@@ -44,7 +44,6 @@ table 5407725 "BET FN EDI Charge Sign"
         }
     }
 
-    [Scope('OnPrem')]
     procedure GetEDIChargeSign(ChargeSignCode_P: Code[10]): Text[3]
     var
         EDIChargeSign_LT: Record "BET FN EDI Charge Sign";

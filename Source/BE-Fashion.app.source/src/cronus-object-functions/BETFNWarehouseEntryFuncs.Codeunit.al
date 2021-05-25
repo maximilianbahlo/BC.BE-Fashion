@@ -13,7 +13,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsOnWhseEntry(var WarehouseEntry_PT: Record "Warehouse Entry"; WarehouseJournalLine_PT: Record "Warehouse Journal Line")
     begin
         // beterna CLI 07.05.19
@@ -43,7 +42,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CloseEntry(var WhseEntry_PT: Record "Warehouse Entry")
     var
         WhseEntry1_LT: Record "Warehouse Entry";
@@ -104,7 +102,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         // ...Fashion WHS
     end;
 
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertToBinContent(var BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
     var
         Item_LT: Record Item;
@@ -129,7 +126,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
             BinContent.Fixed := false;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateBinIsEmpty(WhseEntry_PT: Record "Warehouse Entry"; var Bin_PT: Record Bin; var IsHandled_P: Boolean)
     var
         WhseEntry2_LT: Record "Warehouse Entry";

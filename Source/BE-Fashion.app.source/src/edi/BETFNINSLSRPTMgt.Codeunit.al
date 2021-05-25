@@ -25,7 +25,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         HideDialog_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure ImportFromFile(FileName_P: Text[250])
     var
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
@@ -200,7 +199,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         Commit();
     end;
 
-    [Scope('OnPrem')]
     procedure BatchCheckINSLSRPT(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header")
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -230,7 +228,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINSLSRPT(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -303,7 +300,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         exit(not INSLSPRTHeader_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINSLSRPTHeader(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -424,7 +420,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         exit(not INSLSPRTHeader_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINSLSRPTLine(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -551,7 +546,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         exit(not INSLSRPTLine_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckINSLSRPTGLN(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -579,7 +573,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         exit(not INSLSRPTLine_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CheckInternalCustomerCodes(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -779,7 +772,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetINSLSRPTCalculation(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; EDIPartner_PT: Record "BET FN EDI Partner"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -820,7 +812,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         exit(not INSLSRPTLine_PT."Has Error");
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateUnitPrice(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; Customer_PT: Record Customer): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -914,7 +905,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure BatchProcessInSLSRPT(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; FileImport_P: Boolean): Boolean
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -938,7 +928,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StartProcessInSLSRPT(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; FileImport_P: Boolean)
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -958,7 +947,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessInSLSRPT(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; FileImport_P: Boolean): Boolean
     var
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
@@ -1015,7 +1003,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessSLSRPTwithSalesOrder(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; Invoice_P: Boolean)
     var
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
@@ -1160,7 +1147,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure FindSalesHeader(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; Invoice_P: Boolean; var SalesHeaderCreated_LTT: Record "Sales Header" temporary; var SalesHeader_PT: Record "Sales Header"): Boolean
     begin
         SalesHeaderCreated_LTT.Reset();
@@ -1182,7 +1168,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesOrderHeader(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; Invoice_P: Boolean; var SalesHeaderCreated_LTT: Record "Sales Header" temporary; var SalesHeader_PT: Record "Sales Header")
     var
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
@@ -1262,7 +1247,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         SalesHeaderCreated_LTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesInvoiceHeader(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; SalesInvoiceBuffer_PT: Record "Sales Header" temporary; var SalesHeader_PT: Record "Sales Header")
     var
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
@@ -1314,7 +1298,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         SalesHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateSalesLine(var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; SalesHeader_PT: Record "Sales Header"; var NextLineNo_P: Integer)
     var
         SalesLine_LT: Record "Sales Line";
@@ -1378,7 +1361,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure ProcessSLSRPTwithItemJournal(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header")
     var
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
@@ -1413,7 +1395,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateItemJournalLine(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var ItemJournalLine_PT: Record "Item Journal Line")
     var
         Customer_LT: Record Customer;
@@ -1449,7 +1430,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         ItemJournalLine_PT.Validate("Unit Amount", INSLSRPTLine_PT."Unit Price");
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateSalesInvoiceBuffer(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var SalesInvoiceBuffer_PTT: Record "Sales Header" temporary)
     begin
         SalesInvoiceBuffer_PTT.Reset();
@@ -1500,7 +1480,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FillStatisticEntry(var INSLSRPTStatisticEntry_PT: Record "BET FN IN SLSRPT Statistic Ent"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var NextEntryNo_P: Integer)
     var
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
@@ -1577,7 +1556,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTStatisticEntry_PT."Bill-to Customer No." := INSLSRPTLine_PT."Bill-to Customer No.";
     end;
 
-    [Scope('OnPrem')]
     procedure InsertStatisticEntry(var INSLSRPTStatisticEntry_PT: Record "BET FN IN SLSRPT Statistic Ent")
     var
         INSLSRPTStatisticEntry_LT: Record "BET FN IN SLSRPT Statistic Ent";
@@ -1593,7 +1571,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTStatisticEntry_PT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; UpdateSalesReport_P: Boolean)
     var
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
@@ -1629,13 +1606,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetIgnoreLine(var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; SetIgnore_P: Boolean)
     var
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
@@ -1651,7 +1626,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             until INSLSRPTLine_PT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateEAN(var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line")
     var
         EAN_LT: Record "BET FN EAN";
@@ -1669,7 +1643,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetNoUnitPrice(var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; SetNoUnitPrice_P: Boolean)
     var
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";

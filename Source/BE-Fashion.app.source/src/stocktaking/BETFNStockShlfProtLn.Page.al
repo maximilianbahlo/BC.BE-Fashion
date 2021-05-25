@@ -49,12 +49,10 @@ page 5079286 "BET FN Stock Shlf Prot Ln"
     {
     }
 
-    [Scope('OnPrem')]
     procedure AreaPrint()
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure AreaListPrint()
     begin
     end;

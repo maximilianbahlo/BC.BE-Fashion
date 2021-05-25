@@ -307,7 +307,6 @@ table 5079410 "BET FN Purchase Order Stats"
     {
     }
 
-    [Scope('OnPrem')]
     procedure OpenFilterPageAsRunModal(VendorNoAsFilter_P: Code[20])
     var
         PurchaseOrderStatistic_LT: Record "BET FN Purchase Order Stats";
@@ -328,7 +327,6 @@ table 5079410 "BET FN Purchase Order Stats"
         PurchaseOrderStatisticFilt_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure OpenPurchOrderStatistik(DocumentNoFilter_P: Text; BuyfromVendorNoFilter_P: Text; TargetBuyfromVendorNoFilter_P: Text; LocationCodeFilter_P: Text; OrderTypeFilter_P: Text; StatusFilter_P: Text; OrderSeasonFilter_P: Text; ExpWhsReceiptDateFilter_P: Text; ItemNoFilter_P: Text; ItemNo2Filter_P: Text; BrandFilter_P: Text; ColourFilter_P: Text; SizeRunFilter_P: Text)
     var
         PurchaseOrderStatistic_LT: Record "BET FN Purchase Order Stats";
@@ -359,7 +357,6 @@ table 5079410 "BET FN Purchase Order Stats"
         PurchaseOrderStatistic_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure CreateLinesWithQuery(var PurchaseOrderStatisticFilter_PT: Record "BET FN Purchase Order Stats"; var PurchaseOrderStatisticTemp_PT: Record "BET FN Purchase Order Stats")
     var
         PurchaseOrderStatistic_LQ: Query "BET FN Purchase Order Stats";
@@ -465,7 +462,6 @@ table 5079410 "BET FN Purchase Order Stats"
         PurchaseOrderStatisticTemp_PT.SetCurrentKey("Expected Receipt Date", "Buy-from Vendor No.", "No. 2");
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQtyInWhseReceipt(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";

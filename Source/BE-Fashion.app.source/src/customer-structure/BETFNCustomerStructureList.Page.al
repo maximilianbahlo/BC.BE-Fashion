@@ -614,7 +614,6 @@ page 5407529 "BET FN Customer Structure List"
         CityFilter_G: Text[100];
         InsertCounter_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetStyleExpression(CustStructBuffer_PT: Record "BET FN Customer Structure Buf"): Text[30]
     var
         StyleExpression_L: Text[30];
@@ -636,7 +635,6 @@ page 5407529 "BET FN Customer Structure List"
         exit(StyleExpression_L);
     end;
 
-    [Scope('OnPrem')]
     procedure SetParaTallSmall()
     begin
         if RespectTallSmall_G then
@@ -645,7 +643,6 @@ page 5407529 "BET FN Customer Structure List"
             ParaTallSmall_G := '@';
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateDCAdressInStructure(Customer_PT: Record Customer)
     var
         ShipToAddress_LT: Record "Ship-to Address";

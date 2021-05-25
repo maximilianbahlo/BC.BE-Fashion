@@ -133,13 +133,11 @@ xmlport 5407543 "BET FN Inventory Export"
         AvailabilityFromContainer_G: Boolean;
         CallFromWebservice_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetWebshopChannel(WebshopChannel_P: Code[10])
     begin
         WebshopChannel_G := WebshopChannel_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetInventory(var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"): Decimal
     var
         ItemVariant_LT: Record "Item Variant";
@@ -163,13 +161,11 @@ xmlport 5407543 "BET FN Inventory Export"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetAvailabilityFromContainer(AvailabilityFromContainer_P: Boolean)
     begin
         AvailabilityFromContainer_G := AvailabilityFromContainer_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetCalledFromWebservice(CallFromWebservice_P: Boolean)
     begin
         //BEDAV SF 27.04.15

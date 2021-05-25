@@ -17,7 +17,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest_PT">source warehouse request</param>
     /// <param name="WarehouseShipmentHeader_PT">target warehouse shipment header</param>
-    [Scope('OnPrem')]
     procedure FillFNFieldsFromWhseRequest(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
         if (WarehouseShipmentHeader_PT."No." <> '') and (WarehouseRequest_PT."Destination No." <> '') then begin
@@ -32,7 +31,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest_PT">source warehouse request</param>
     /// <param name="WarehouseShipmentHeader_PT">target warehouse shipment header that will be sorted</param>
-    [Scope('OnPrem')]
     procedure SortWhseDoc(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; WarehouseRequest: Record "Warehouse Request")
     begin
         case WarehouseRequest.Type of
@@ -48,7 +46,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest_PT">source</param>
     /// <param name="WarehouseReceiptHeader_PT">target</param>
-    [Scope('OnPrem')]
     procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     begin
         if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader_PT) then
@@ -65,7 +62,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest_PT">source</param>
     /// <param name="WarehouseReceiptHeader_PT">target</param>
-    [Scope('OnPrem')]
     procedure FillFNFieldsForTransferLineOnRcptHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     begin
         if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader_PT) then
@@ -82,7 +78,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest_PT">source</param>
     /// <param name="WarehouseReceiptHeader_PT">target</param>
-    [Scope('OnPrem')]
     procedure FillFNFieldsForSalesLineOnRcptHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     begin
         if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader_PT) then
@@ -99,7 +94,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WhseReceiptHeader_PT"></param>
     /// <returns></returns>
-    [Scope('OnPrem')]
     procedure CheckIfWhseRcptLinesExist_FN(WhseReceiptHeader_PT: Record "Warehouse Receipt Header"): Boolean
     var
         WhseReceiptLine_LT: Record "Warehouse Receipt Line";
@@ -114,7 +108,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest_PT"></param>
     /// <param name="WarehouseReceiptHeader_PT"></param>
-    [Scope('OnPrem')]
     local procedure AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -137,7 +130,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest_PT">source</param>
     /// <param name="WarehouseReceiptHeader_PT">target</param>
-    [Scope('OnPrem')]
     procedure AddWhsReceiptHeaderFieldsFromAdviceHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
@@ -172,7 +164,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest_PT">source</param>
     /// <param name="WarehouseReceiptHeader_PT">target</param>
-    [Scope('OnPrem')]
     local procedure AddWhsReceiptHeaderFieldsFromSalesHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -190,7 +181,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseRequest_PT">source</param>
     /// <param name="WarehouseReceiptHeader_PT">target</param>
-    [Scope('OnPrem')]
     local procedure AddWhsReceiptHeaderFieldsFromTransferHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
         TransferHeader_LT: Record "Transfer Header";

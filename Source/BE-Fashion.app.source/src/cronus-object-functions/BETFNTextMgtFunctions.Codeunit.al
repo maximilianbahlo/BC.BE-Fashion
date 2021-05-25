@@ -11,7 +11,6 @@ codeunit 5079428 "BET FN Text Mgt Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CreateDateFilter_FN(var DateFilterText_P: Text[250])
     var
         Item_LT: Record Item;

@@ -68,13 +68,11 @@ page 5138704 "BET FN Copy Values"
         ToColumn: Code[20];
         TemplateColumnHeader_G: Code[20];
 
-    [Scope('OnPrem')]
     procedure TransferTemplateColumnHeader(TemplateColumnHeader_P: Code[20])
     begin
         TemplateColumnHeader_G := TemplateColumnHeader_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetTemplateColumnLines(var FromColumn_P: Code[20]; var ToColumn_P: Code[20])
     begin
         FromColumn_P := FromColumn;

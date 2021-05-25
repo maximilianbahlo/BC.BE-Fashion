@@ -1705,13 +1705,11 @@ report 5079402 "BET FN Sales Shipment Fashion"
         ItemReferenceNoLbl: Label 'Item Reference No.';
         TotalQuantityLbl: Label 'Total Quantity';
 
-    [Scope('OnPrem')]
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractTmplCode(5) <> '';
     end;
 
-    [Scope('OnPrem')]
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; NewShowCorrectionLines: Boolean; NewShowLotSN: Boolean; DisplayAsmInfo: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
@@ -1744,7 +1742,6 @@ report 5079402 "BET FN Sales Shipment Fashion"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetUnitOfMeasureDescr(UOMCode: Code[10]): Text[10]
     var
         UnitOfMeasure: Record "Unit of Measure";
@@ -1754,7 +1751,6 @@ report 5079402 "BET FN Sales Shipment Fashion"
         exit(UnitOfMeasure.Description);
     end;
 
-    [Scope('OnPrem')]
     procedure BlanksForIndent(): Text[10]
     begin
         exit(PadStr('', 2, ' '));

@@ -325,7 +325,6 @@ table 5232650 "BET FN BE Warehouse Setup"
     {
     }
 
-    [Scope('OnPrem')]
     procedure FieldLengthBinLevel(BEWarehouseSetup_PT: Record "BET FN BE Warehouse Setup")
     var
         Bin_LT: Record Bin;

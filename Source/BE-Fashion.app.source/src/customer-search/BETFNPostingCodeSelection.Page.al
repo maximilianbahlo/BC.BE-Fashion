@@ -62,7 +62,6 @@ page 5079301 "BET FN Posting Code Selection"
     {
     }
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilterPostCode_FN(): Text
     var
         PostCode_LT: Record "Post Code";
@@ -73,7 +72,6 @@ page 5079301 "BET FN Posting Code Selection"
         exit(SelectionFilterManagement_LC.GetSelectionFilterForPostCode_FN(PostCode_LT));
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilterCity_FN(): Text
     var
         PostCode_LT: Record "Post Code";

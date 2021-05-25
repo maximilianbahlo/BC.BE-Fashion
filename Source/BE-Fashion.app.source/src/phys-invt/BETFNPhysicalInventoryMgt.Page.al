@@ -479,7 +479,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
         QtyExpected_G: Decimal;
         Difference_G: Decimal;
 
-    [Scope('OnPrem')]
     procedure UpdateRecFilters()
     begin
         if DateFilter_G <> '' then
@@ -503,7 +502,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetRecFilters()
     begin
         if Rec.GetFilters() <> '' then begin
@@ -512,7 +510,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQtyRecorded(var QtyRecorded_P: Decimal; DocNo_P: Code[20]; IsPosted_P: Boolean)
     var
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
@@ -533,7 +530,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalcQtyExpected(var QtyExpected_P: Decimal; DocNo_P: Code[20]; IsPosted_P: Boolean)
     var
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";

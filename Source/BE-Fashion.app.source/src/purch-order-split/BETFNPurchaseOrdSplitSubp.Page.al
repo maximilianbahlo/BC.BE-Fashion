@@ -844,7 +844,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
         Editable39_G: Boolean;
         Editable40_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure PostValue(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]; NewValue_P: Decimal)
     var
         NegativeValuesNotAllowedErr: Label 'Negative values are not allowed.';
@@ -862,7 +861,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetCaptionClassValue(ItemNo_P: Code[20]; VariantCode_P: Code[10]): Text[50]
     var
         ItemVariant_LT: Record "Item Variant";
@@ -873,13 +871,11 @@ page 5407537 "BET FN Purchase Ord Split Subp"
         exit(' ');
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideValue()
     begin
         HideValue_G := Rec."Line Type" in [Rec."Line Type"::"Possible Quantity for Split Order", Rec."Line Type"::"Outst. Quantity in Source Purchase Order", Rec."Line Type"::Separator]
     end;
 
-    [Scope('OnPrem')]
     procedure SetEditable()
     begin
         Editable1_G := (Rec."Line Type" in [Rec."Line Type"::"Quantity for Split Order", Rec."Line Type"::"Outst. Quantity in Source Purchase Order"]) and
@@ -1084,7 +1080,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
 
     end;
 
-    [Scope('OnPrem')]
     procedure SetGeneralStyle()
     begin
         GeneralStyle_G := 'Standard';
@@ -1093,7 +1088,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
             GeneralStyle_G := 'Strong';
     end;
 
-    [Scope('OnPrem')]
     procedure SetSizeStyle()
     begin
         Style1_G := 'Standard';
@@ -1181,7 +1175,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CalculateTotalSplitQuantity(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"): Decimal
     var
         PurchaseOrderSplitEntry_LT: Record "BET FN Purchase Order Spt Ent";

@@ -962,7 +962,6 @@ table 5138643 "BET FN Planning Document Level"
         CheckPathEnd(Rec);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckPathEnd(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -976,7 +975,6 @@ table 5138643 "BET FN Planning Document Level"
             PlanDocLevel_RT."Path End" := false;
     end;
 
-    [Scope('OnPrem')]
     procedure SetLevelLayoutToGlobal(DocNo_P: Code[20])
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -993,7 +991,6 @@ table 5138643 "BET FN Planning Document Level"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateNoOfRecords(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";

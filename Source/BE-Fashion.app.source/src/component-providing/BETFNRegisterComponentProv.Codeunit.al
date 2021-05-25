@@ -84,7 +84,6 @@ codeunit 5407732 "BET FN Register Component Prov"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetTransferHeader(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; var TransferHeader_PT: Record "Transfer Header"; var NextLineNo_P: Integer): Boolean
     var
         TransferLine_LT: Record "Transfer Line";
@@ -109,7 +108,6 @@ codeunit 5407732 "BET FN Register Component Prov"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertTransferHeader(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; var TransferHeader_PT: Record "Transfer Header")
     begin
         TransferHeader_PT.Init();
@@ -123,7 +121,6 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure InsertTransferLine(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; TransferHeader_PT: Record "Transfer Header"; var NextLineNo_P: Integer)
     var
         TransferLine_LT: Record "Transfer Line";
@@ -184,7 +181,6 @@ codeunit 5407732 "BET FN Register Component Prov"
             Error(QuantityToProvideTooLargeErr, ComponentProvidingLine_PT."Item No. 2", ComponentProvidingLine_PT.Colour, ComponentProvidingLine_PT.Size);
     end;
 
-    [Scope('OnPrem')]
     procedure UndoRegistration(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; AskConfirm_P: Boolean)
     var
         TransferHeader_LT: Record "Transfer Header";

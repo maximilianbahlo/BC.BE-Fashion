@@ -28,21 +28,18 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
         TempSalLine_GTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
         RunMode_G: Integer;
 
-    [Scope('OnPrem')]
     procedure SetMode_CreateShipmentDD(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 10;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_GetLabelDD(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 20;
         CopyLabelBufferToGlobal(SalHeader_PTT, SalLine_PTT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetMode_DeleteShipmentDD(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         RunMode_G := 30;
@@ -700,7 +697,6 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
             until SalLine_PTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetResponseLabelBuffer(var SalHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; var SalLine_PTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary)
     begin
         SalHeader_PTT.Reset();

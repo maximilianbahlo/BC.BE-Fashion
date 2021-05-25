@@ -812,7 +812,6 @@ report 5079414 "BET FN Package Content List"
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
 
-    [Scope('OnPrem')]
     procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[20])
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -841,7 +840,6 @@ report 5079414 "BET FN Package Content List"
             until PackageLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure GetReportNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

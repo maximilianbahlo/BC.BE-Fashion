@@ -14,7 +14,6 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfChangeOfVendorTypeIsAllowed(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
     var
         AgenciesAssigned_LT: Record "BET FN Agencies Assigned";
@@ -49,7 +48,6 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetFactoryCertified(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
     var
         FactoriesAssigned_LT: Record "BET FN Factories Assigned";
@@ -74,7 +72,6 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateBuyFromVendor(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
         //Aufruf über CU 5407811 T_38_PurchHeader_EH
@@ -94,7 +91,6 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetAgencyFieldsFromVendor(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         Vendor_LT: Record Vendor;
@@ -136,7 +132,6 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
         end;                                                           //beterna DAN 16.10.17 Ende IF
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateAgencyCity(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PostCode_LT: Record "Post Code";
@@ -148,7 +143,6 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
         PostCode_LT.ValidateCity(Rec."BET FN Agency City", Rec."BET FN Agency Posting Code", Rec."BET FN Agency County", Rec."BET FN Agency Country Rgn Code", (CurrFieldNo <> 0) and GuiAllowed());
     end;
 
-    [Scope('OnPrem')]
     procedure OnAfterValidateAgencyPostCode(Rec: Record "Purchase Header"; xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PostCode_LT: Record "Post Code";
@@ -160,7 +154,6 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
         PostCode_LT.ValidatePostCode(Rec."BET FN Agency City", Rec."BET FN Agency Posting Code", Rec."BET FN Agency County", Rec."BET FN Agency Country Rgn Code", (CurrFieldNo <> 0) and GuiAllowed());
     end;
 
-    [Scope('OnPrem')]
     procedure GetFactoryFieldsFromVendor(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         Vendor_LT: Record Vendor;

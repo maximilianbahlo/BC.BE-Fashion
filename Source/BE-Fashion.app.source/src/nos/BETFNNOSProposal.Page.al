@@ -133,7 +133,6 @@ page 5079374 "BET FN NOS Proposal"
         PriceLine_GT: Record "BET FN NOS Proposal Line";
         Cnt_G: Integer;
 
-    [Scope('OnPrem')]
     procedure Numbering(WithConfirm_P: Boolean)
     var
         RenumberPriceListQst: Label 'Renumber the price list?';

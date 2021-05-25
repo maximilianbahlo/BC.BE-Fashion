@@ -65,7 +65,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
     end;
 
-    [Scope('OnPrem')]
     procedure PostOnlyInternalWarehouse_FN(ItemJnlLine_PT: Record "Item Journal Line"; WhseDocumentType_P: Option Shipment,Receipt)
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -202,7 +201,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CreateWarehouseLine_FN(ItemLedgEntryNo_P: Integer; ItemJnlLine_PT: Record "Item Journal Line")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";

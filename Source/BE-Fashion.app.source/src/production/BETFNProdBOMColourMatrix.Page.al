@@ -460,7 +460,6 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
         MATRIX_CellEditable11: Boolean;
         MATRIX_CellEditable12: Boolean;
 
-    [Scope('OnPrem')]
     procedure SetProdBom(var ProdHeader_PT: Record "Production BOM Header")
     begin
         ProdBomHeader_GT := ProdHeader_PT;
@@ -615,7 +614,6 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
         CurrPage.Update(false);
     end;
 
-    [Scope('OnPrem')]
     procedure MATRIX_SetCell(var i_P: Integer; ColourCode_P: Code[35]; ColourText_P: Text)
     begin
         // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35

@@ -291,7 +291,6 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
         ItemFilter_G: Code[10];
         ColourFilter_G: Code[35];
 
-    [Scope('OnPrem')]
     procedure CreateLines(var SOToShipStat_PT: Record "BET FN Sales Ords Shp Stats")
     var
         SalesLine_LT: Record "Sales Line";
@@ -367,7 +366,6 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
             until SalesLine_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CallFromItemStatistic(ItemFilter_P: Code[10]; ColourFilter_P: Code[35])
     begin
         CallFromItemStatitsic_G := true;

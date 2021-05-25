@@ -520,7 +520,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         Item.Get("Item No.");
     end;
 
-    [Scope('OnPrem')]
     procedure GetBin(LocationCode: Code[10]; BinCode: Code[20]): Boolean
     begin
         if (Bin."Location Code" <> LocationCode) or
@@ -574,7 +573,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
                   FieldCaption("Bin Code"));
     end;
 
-    [Scope('OnPrem')]
     procedure VerifyFashionAttributes_FN(var WarehouseActivityRequest_PT: Record "BET FN Warehouse Activity Rqst"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -625,7 +623,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
@@ -650,7 +647,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
                 exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure GetSingleFashionAttributes_FN(var WarehouseActivityRequest_PT: Record "BET FN Warehouse Activity Rqst")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -685,7 +681,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
 
     end;
 
-    [Scope('OnPrem')]
     procedure LookUpModelCard_FN(var WarehouseActivityRequest_PT: Record "BET FN Warehouse Activity Rqst")
     var
         Item_LT: Record Item;
@@ -698,13 +693,11 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         ModelCard_LP.RunModal();
     end;
 
-    [Scope('OnPrem')]
     procedure GetEAN_FN(var EAN_PT: Record "BET FN EAN"; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Boolean
     begin
         exit(EAN_PT.GetEAN_FN(ItemNo_P, VariantCode_P, EAN_PT));
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateWhseActivityRequestLine(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; FieldNo_P: Integer)
     var
         WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";
@@ -731,7 +724,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
             until WarehouseActivityRequest_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CancelQuantities(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; ItemNo_P: Code[20]; ItemVariant_P: Code[10]; FromZone_P: Code[10]; ToBin_P: Code[20]; AskQuestion_P: Boolean)
     var
         WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";

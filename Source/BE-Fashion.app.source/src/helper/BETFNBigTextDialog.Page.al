@@ -41,13 +41,11 @@ page 5232592 "BET FN BigText Dialog"
     var
         BigTextField_G: BigText;
 
-    [Scope('OnPrem')]
     procedure GetBigText(var BigText_P: BigText)
     begin
         BigText_P := BigTextField_G;
     end;
 
-    [Scope('OnPrem')]
     procedure GetBigTextLines(var CommentLine_PTT: Record "Comment Line" temporary)
     var
         BigText_L: BigText;
@@ -101,13 +99,11 @@ page 5232592 "BET FN BigText Dialog"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure AddBigText(BigText_P: BigText)
     begin
         BigTextField_G.AddText(BigText_P);
     end;
 
-    [Scope('OnPrem')]
     procedure AddBigTextLines(var CommentLine_PTT: Record "Comment Line" temporary)
     var
         CR_L: Char;

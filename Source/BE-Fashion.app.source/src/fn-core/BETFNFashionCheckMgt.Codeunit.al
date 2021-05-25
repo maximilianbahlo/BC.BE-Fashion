@@ -197,7 +197,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         ItemTrackCode_GT: Record "Item Tracking Code";
         FashSetup_GT: Record "BET FN Fashion Setup";
 
-    [Scope('OnPrem')]
     procedure CheckDelete(RecRefToDelete_PTR: RecordRef)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -362,7 +361,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure FindItemVariant(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -394,7 +392,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not ItemVariant_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure FindEAN(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -412,7 +409,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not EAN_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure FindLot(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
@@ -492,7 +488,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not ItemReference_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure FindItemOversize(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -523,7 +518,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not ItemOversize_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure FindItemSubstitution(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -551,7 +545,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FindDependenciesPerName(FieldRefToFindWith_P: FieldRef)
     var
         TempObject_LT: Record "Object" temporary;
@@ -583,7 +576,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FindTransactions(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LotCode_P: Code[10]; SerialNo_P: Code[20]; LotNo_P: Code[20]; EANCode_P: Code[20]; var TableCaption_P: Text[250]): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -740,7 +732,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckModify(RecRefToModify_PTR: RecordRef)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -790,7 +781,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEANCode(EANCode_P: Code[20]; ThrowError_P: Boolean): Boolean
     var
         EANMustBeThirteenDigitsErr: Label 'The EAN must be 13-digit.';
@@ -814,7 +804,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure TestItemVariantDelete(ItemVariant_PT: Record "Item Variant"): Boolean
     var
         RecRefToDelete_LTR: RecordRef;
@@ -847,7 +836,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure FindItem(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         Item_LT: Record Item;
@@ -890,7 +878,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not Item_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure FindMainWaregroup(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         MainWaregroup_LT: Record "BET FN Main Waregroup";
@@ -906,7 +893,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not MainWaregroup_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure FindItemCategory(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ItemCategory_LT: Record "Item Category";
@@ -927,7 +913,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not ItemCategory_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure FindBrandsAssigned(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         BrandsAssigned_LT: Record "BET FN Brands Assigned";
@@ -944,7 +929,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not BrandsAssigned_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCompanyLocation(ItemJournalLine_PT: Record "Item Journal Line")
     var
         Location_LT: Record Location;

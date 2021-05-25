@@ -179,7 +179,6 @@ table 5079342 "BET FN Fashion Analysis View"
         DimensionInUseErr: Label 'The dimension %1 is used in the analysis view %2 %3.', Comment = '%1, %2, %3';
         UpdateHasBeenInterruptedErr: Label 'The update has been interrupted in response to the warning.';
 
-    [Scope('OnPrem')]
     procedure AnalysisViewReset()
     var
         AnalysisViewEntry_LT: Record "BET FN Fashion Analy View Ent";
@@ -190,7 +189,6 @@ table 5079342 "BET FN Fashion Analysis View"
         "Last Date Updated" := 0D;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDimensionsAreRetained(ObjectType_P: Integer; ObjectID_P: Integer)
     begin
         Reset();
@@ -217,7 +215,6 @@ table 5079342 "BET FN Fashion Analysis View"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertAnalysisViewEntry()
     begin
         if not NewAnalysisViewEntry_GT.Insert() then begin
@@ -227,7 +224,6 @@ table 5079342 "BET FN Fashion Analysis View"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ModifyDim(DimFieldName_P: Text[100]; DimValue_P: Code[20]; xDimValue_P: Code[20])
     begin
         if ("Last Entry No." <> 0) and (DimValue_P <> xDimValue_P) then begin
@@ -276,7 +272,6 @@ table 5079342 "BET FN Fashion Analysis View"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateLastEntryNo()
     var
         GLEntry_LT: Record "G/L Entry";
@@ -292,7 +287,6 @@ table 5079342 "BET FN Fashion Analysis View"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateDelete(FieldName_P: Text[100])
     var
         Question_L: Text[250];
@@ -306,7 +300,6 @@ table 5079342 "BET FN Fashion Analysis View"
             Error(UpdateHasBeenInterruptedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateModify(FieldName_P: Text[100])
     var
         Question_L: Text[250];

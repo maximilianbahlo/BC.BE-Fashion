@@ -226,14 +226,12 @@ page 5581075 "BET FN Item Restg OutbndQtySub"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure SetOnlyRelevant()
     begin
         ShowOnlyRelevantLines_G := true;
         FilterLines();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowAllLines()
     begin
         ShowOnlyRelevantLines_G := false;

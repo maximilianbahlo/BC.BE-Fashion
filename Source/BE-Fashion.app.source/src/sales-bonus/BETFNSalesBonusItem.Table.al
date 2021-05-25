@@ -181,7 +181,6 @@ table 5079348 "BET FN Sales Bonus Item"
         Error(RenameNotAllowedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure FashionGetVariant(var SalesBonusItem_PT: Record "BET FN Sales Bonus Item")
     var
         ItemVariant_LT: Record "Item Variant";

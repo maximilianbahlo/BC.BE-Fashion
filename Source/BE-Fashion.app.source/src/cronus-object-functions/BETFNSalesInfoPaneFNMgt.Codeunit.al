@@ -11,7 +11,6 @@ codeunit 5232562 "BET FN Sales Info Pane FN Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure GetItem(var SalesLine_PT: Record "Sales Line"; var Item_PT: Record Item): Boolean
     begin
         // beterna KWE 22.07.2019
@@ -26,7 +25,6 @@ codeunit 5232562 "BET FN Sales Info Pane FN Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure LookupItem_FN(var SalesLine: Record "Sales Line"; Item: Record Item; var IsHandled: Boolean)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";

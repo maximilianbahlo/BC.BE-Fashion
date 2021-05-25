@@ -265,7 +265,6 @@ page 5079253 "BET FN Price Mgt Subpage"
         CurrPage.Update();
     end;
 
-    [Scope('OnPrem')]
     procedure CallReductionLineLocations()
     var
         PriceMgtLocation_LT: Record "BET FN Price Mgt Location";
@@ -278,7 +277,6 @@ page 5079253 "BET FN Price Mgt Subpage"
         Page.RunModal(Page::"BET FN Price Mgt Locs", PriceMgtLocation_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure MeldeZeile(var Zeile_P: Record "BET FN Price Mgt Line")
     begin
         Zeile_P := Rec;
