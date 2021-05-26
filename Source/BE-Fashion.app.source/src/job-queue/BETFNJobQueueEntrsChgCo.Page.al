@@ -292,7 +292,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Error Notification"; Rec."Error Notification")
+                field("Error Notification"; Rec."BET FN Error Notification")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Error Notification Code.';
@@ -300,7 +300,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Success Notification"; Rec."Success Notification")
+                field("Success Notification"; Rec."BET FN Success Notification")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Success Notification Code.';
@@ -308,7 +308,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
-                field("Next Start Calculation"; Rec."Next Start Calculation")
+                field("Next Start Calculation"; Rec."BET FN Next Start Calculation")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the date formula that defines the start of the next calculation.';

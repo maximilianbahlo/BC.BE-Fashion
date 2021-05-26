@@ -38,7 +38,7 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
             Caption = 'Hide Fashion Documents';
         }
         #endregion [fashion-documents]
-        field(5079206; "Whse. Pos. & Neg. Adj. allowed"; Boolean)
+        field(5079206; "BET FN Whse Pos Neg Adj all"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Pos. & Neg. Adj. allowed';

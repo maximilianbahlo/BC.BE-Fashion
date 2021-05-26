@@ -505,7 +505,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         NextText1_L := FourPlaceHolderTextLbl;
         FillNextTextArray1_L[1] := WarehouseActivityLine_PTT."Bin Code";
         FillNextTextArray1_L[2] := WarehouseActivityLine_PTT."BET FN EAN Code";
-        FillNextTextArray1_L[3] := WarehouseActivityLine_PTT."Picking Container No.";
+        FillNextTextArray1_L[3] := WarehouseActivityLine_PTT."BET FN Picking Container No";
         FillNextTextArray1_L[4] := Format(WarehouseActivityLine_PTT."Qty. Outstanding") + 'x';
         FillNextTextArray1_L[5] := '';
 
@@ -525,7 +525,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             MDEProcess_PTT.Type::"One Item Picking":
                 begin
                     NextText1_L := FourPlaceHolderTextLbl;
-                    FillNextTextArray1_L[1] := WarehouseActivityLine_PTT."Picking Container No.";
+                    FillNextTextArray1_L[1] := WarehouseActivityLine_PTT."BET FN Picking Container No";
                     FillNextTextArray1_L[2] := WarehouseActivityLine_PTT."Bin Code";
                     FillNextTextArray1_L[3] := WarehouseActivityLine_PTT."BET FN EAN Code";
                     FillNextTextArray1_L[4] := Format(WarehouseActivityLine_PTT."Qty. Outstanding") + 'x';
@@ -559,15 +559,15 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
         if MDEProcess_PTT.Type in [MDEProcess_PTT.Type::"Multi Picking"] then begin
             MDEProcess_PTT."Next Source Document Line No." := WarehouseActivityLine_PTT."Line No.";
-            MDEProcess_PTT."Curr. Package to Pick in" := WarehouseActivityLine_PTT."Picking Container No."; //wird Paket erstellt, um später umpacken im Versand zu vereinfachen
+            MDEProcess_PTT."Curr. Package to Pick in" := WarehouseActivityLine_PTT."BET FN Picking Container No"; //wird Paket erstellt, um später umpacken im Versand zu vereinfachen
             MDEProcess_PTT."Whse. Shipment No." := WarehouseActivityLine_PTT."Whse. Document No."; //für Multi wichtig
-            MDEProcess_PTT."Next Container No. For Pick" := WarehouseActivityLine_PTT."Picking Container No.";
+            MDEProcess_PTT."Next Container No. For Pick" := WarehouseActivityLine_PTT."BET FN Picking Container No";
             GetContainerPicture(MDEProcess_PTT);
         end;
 
         if MDEProcess_PTT.Type in [MDEProcess_PTT.Type::"One Item Picking"] then begin
-            MDEProcess_PTT."Curr. Package to Pick in" := WarehouseActivityLine_PTT."Picking Container No."; //wird Paket erstellt, um später umpacken im Versand zu vereinfachen
-            MDEProcess_PTT."Next Container No. For Pick" := WarehouseActivityLine_PTT."Picking Container No.";
+            MDEProcess_PTT."Curr. Package to Pick in" := WarehouseActivityLine_PTT."BET FN Picking Container No"; //wird Paket erstellt, um später umpacken im Versand zu vereinfachen
+            MDEProcess_PTT."Next Container No. For Pick" := WarehouseActivityLine_PTT."BET FN Picking Container No";
             GetContainerPicture(MDEProcess_PTT);
         end;
     end;

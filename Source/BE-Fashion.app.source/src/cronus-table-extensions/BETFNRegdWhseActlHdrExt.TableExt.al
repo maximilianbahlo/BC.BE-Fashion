@@ -122,25 +122,25 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             OptionCaption = ' ,Receipt,Shipment,Internal Put-away,Internal Pick,Production,Movement Worksheet,,Assembly';
             OptionMembers = " ",Receipt,Shipment,"Internal Put-away","Internal Pick",Production,"Movement Worksheet",,Assembly;
         }
-        field(5407532; "Whse. Document No."; Code[20])
+        field(5407532; "BET FN Whse Document No"; Code[20])
         {
             Caption = 'Whse. Document No.';
             DataClassification = CustomerContent;
             Editable = false;
-            TableRelation = IF ("BET FN Whse Document Type" = CONST(Receipt)) "Posted Whse. Receipt Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            TableRelation = IF ("BET FN Whse Document Type" = CONST(Receipt)) "Posted Whse. Receipt Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
-            IF ("BET FN Whse Document Type" = CONST(Shipment)) "Warehouse Shipment Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            IF ("BET FN Whse Document Type" = CONST(Shipment)) "Warehouse Shipment Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
-            IF ("BET FN Whse Document Type" = CONST("Internal Put-away")) "Whse. Internal Put-away Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            IF ("BET FN Whse Document Type" = CONST("Internal Put-away")) "Whse. Internal Put-away Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
-            IF ("BET FN Whse Document Type" = CONST("Internal Pick")) "Whse. Internal Pick Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            IF ("BET FN Whse Document Type" = CONST("Internal Pick")) "Whse. Internal Pick Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
-            IF ("BET FN Whse Document Type" = CONST(Production)) "Production Order"."No." WHERE("No." = FIELD("Whse. Document No."))
+            IF ("BET FN Whse Document Type" = CONST(Production)) "Production Order"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
             IF ("BET FN Whse Document Type" = CONST(Assembly)) "Assembly Header"."No." WHERE("Document Type" = CONST(Order),
-                                                                                                           "No." = FIELD("Whse. Document No."));
+                                                                                                           "No." = FIELD("BET FN Whse Document No"));
         }
-        field(5407533; "Picking Carriage No."; Code[10])
+        field(5407533; "BET FN Picking Carriage No"; Code[10])
         {
             Caption = 'Picking Carriage No.';
             DataClassification = CustomerContent;

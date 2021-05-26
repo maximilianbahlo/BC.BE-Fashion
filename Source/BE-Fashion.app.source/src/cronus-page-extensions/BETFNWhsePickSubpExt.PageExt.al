@@ -34,7 +34,7 @@ pageextension 5079254 "BET FN Whse Pick Subp Ext" extends "Whse. Pick Subform"
                 ToolTip = 'Specifies the Picking Carriage No.';
                 ApplicationArea = All;
             }
-            field("BET FN Picking Container No."; Rec."Picking Container No.")
+            field("BET FN Picking Container No."; Rec."BET FN Picking Container No")
             {
                 Editable = false;
                 ToolTip = 'Specifies the Picking Container No.';

@@ -46,7 +46,7 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
                 ApplicationArea = All;
                 Tooltip = 'Specifies if starting an Item Correction is allowed.';
             }
-            field("BET FN Whse. Pos. & Neg. Adj. allowed"; Rec."Whse. Pos. & Neg. Adj. allowed")
+            field("BET FN Whse. Pos. & Neg. Adj. allowed"; Rec."BET FN Whse Pos Neg Adj all")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if warehouse posting and negative adjustjments are allowed.';

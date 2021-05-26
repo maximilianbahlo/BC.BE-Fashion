@@ -104,10 +104,10 @@ codeunit 5407528 "BET FN Delete Old Datas"
     begin
         Clear(EmptyDateFormula_L);
         JobQueueEntry_LT.Reset();
-        JobQueueEntry_LT.SetFilter("Delete Date Formular Job Q. L.", '<>%1', EmptyDateFormula_L);
+        JobQueueEntry_LT.SetFilter("BET FN Del Date Form Job Q L", '<>%1', EmptyDateFormula_L);
         if JobQueueEntry_LT.FindSet(false, false) then begin
             repeat
-                DeleteDate_L := CalcDate(JobQueueEntry_LT."Delete Date Formular Job Q. L.", Today());
+                DeleteDate_L := CalcDate(JobQueueEntry_LT."BET FN Del Date Form Job Q L", Today());
 
                 ZeroDateTime_L := CreateDateTime(0D, 0T);
                 DeleteDateTime_L := CreateDateTime(DeleteDate_L, 0T);

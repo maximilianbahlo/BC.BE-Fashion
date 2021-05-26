@@ -8,13 +8,13 @@ pageextension 5079248 "BET FN Job Queue Log Entrs Ext" extends "Job Queue Log En
     {
         addafter("Job Queue Category Code")
         {
-            field("BET FN Error Notification sent"; Rec."Error Notification sent")
+            field("BET FN Error Notification sent"; Rec."BET FN Error Notification sent")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the Error Notification was sent.';
                 Editable = false;
             }
-            field("BET FN Success Notification sent"; Rec."Success Notification sent")
+            field("BET FN Success Notification sent"; Rec."BET FN Succ Notification sent")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the Success Notification was sent.';

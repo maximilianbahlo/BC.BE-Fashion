@@ -16,8 +16,8 @@ codeunit 5232553 "BET FN Job Queue Entry Funcs"
         // beterna KWE 15.08.2019
         // Übernommen aus TAB472 InsertLogEntry().
         // beterna USC 10.11.17 #1025...
-        JobQueueLogEntry_PT."Success Notification" := JobQueueEntry_PT."Success Notification";
-        JobQueueLogEntry_PT."Error Notification" := JobQueueEntry_PT."Error Notification";
+        JobQueueLogEntry_PT."BET FN Success Notification" := JobQueueEntry_PT."BET FN Success Notification";
+        JobQueueLogEntry_PT."BET FN Error Notification" := JobQueueEntry_PT."BET FN Error Notification";
     end;
 }
 

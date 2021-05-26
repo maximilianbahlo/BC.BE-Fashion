@@ -277,7 +277,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
         //3. wurden allen Zeilen ein Container zugewiesen?
         WarehouseActivityLine_LT.SetRange("BET FN Picking Carriage No");
-        WarehouseActivityLine_LT.SetRange("Picking Container No.", '');
+        WarehouseActivityLine_LT.SetRange("BET FN Picking Container No", '');
         if WarehouseActivityLine_LT.IsEmpty() then
             exit(true);
 
@@ -294,7 +294,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
         //über alle Zeilen gehen und prüfen, wer welche Container Zuordnung bekommen hat
         WarehouseActivityLine_LT.SetRange("BET FN Picking Carriage No");
-        WarehouseActivityLine_LT.SetRange("Picking Container No.");
+        WarehouseActivityLine_LT.SetRange("BET FN Picking Container No");
 
         WarehouseActivityHeader_PT."BET FN Picking Carriage No" := PickingCarriageHeader_PT."No.";
         WarehouseActivityHeader_PT.Modify();
@@ -332,25 +332,25 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 UpdateWarehouseActivityLine_LT.SetRange("No.", WarehouseActivityLine_LT."No.");
                 UpdateWarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type");
                 UpdateWarehouseActivityLine_LT.SetRange("Whse. Document No.", WarehouseActivityLine_LT."Whse. Document No.");
-                UpdateWarehouseActivityLine_LT.SetFilter("Picking Container No.", '<>%1', '');
+                UpdateWarehouseActivityLine_LT.SetFilter("BET FN Picking Container No", '<>%1', '');
                 //wenn bereits ein Container zugewiesen wurde
                 if UpdateWarehouseActivityLine_LT.FindFirst() then begin
                     //sollte hier eigentlich nie rein kommen!
                     UpdateWarehouseActivityLine_LT.TestField("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
 
                     //prüfung ob einem WA ausversehen schon mehrere Container zugewiesen wurde, sollte aber nicht sein!
-                    UpdateWarehouseActivityLine_LT.SetFilter("Picking Container No.", '<>%1|<>%2', UpdateWarehouseActivityLine_LT."Picking Container No.", '');
+                    UpdateWarehouseActivityLine_LT.SetFilter("BET FN Picking Container No", '<>%1|<>%2', UpdateWarehouseActivityLine_LT."BET FN Picking Container No", '');
                     if not UpdateWarehouseActivityLine_LT.IsEmpty() then
-                        Error(MultipleContAssignedErr, UpdateWarehouseActivityLine_LT.FieldCaption("Picking Container No."));
+                        Error(MultipleContAssignedErr, UpdateWarehouseActivityLine_LT.FieldCaption("BET FN Picking Container No"));
 
                     //update auf leere Zeilen
-                    CurrContainerNo_L := UpdateWarehouseActivityLine_LT."Picking Container No.";
+                    CurrContainerNo_L := UpdateWarehouseActivityLine_LT."BET FN Picking Container No";
                     IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT, CurrContainerNo_L);//harter Fehler, sollte nicht sein!
 
-                    UpdateWarehouseActivityLine_LT.SetRange("Picking Container No.", '');
+                    UpdateWarehouseActivityLine_LT.SetRange("BET FN Picking Container No", '');
                     if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, TempPickingCarriageHeader_LTT) then begin
                         UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
-                        UpdateWarehouseActivityLine_LT.ModifyAll("Picking Container No.", CurrContainerNo_L);
+                        UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Container No", CurrContainerNo_L);
                         //Paket erstellen
                         FindOrCreatePackageForContainer(PackageHeader_LT, TempWarehouseShipmentHeader_LTT."No.", WarehouseActivityHeader_PT."No.", PickingCarriageHeader_PT."No.", CurrContainerNo_L);
                     end else
@@ -364,17 +364,17 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                     repeat
                         CurrContainerNo_L := PickingCarriageLine_LT.Barcode;
                         IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT, CurrContainerNo_L);//harter Fehler, sollte nicht sein!
-                        UpdateWarehouseActivityLine_LT.SetRange("Picking Container No.", '');
+                        UpdateWarehouseActivityLine_LT.SetRange("BET FN Picking Container No", '');
                         if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, TempPickingCarriageHeader_LTT) then begin
                             UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
-                            UpdateWarehouseActivityLine_LT.ModifyAll("Picking Container No.", CurrContainerNo_L);
+                            UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Container No", CurrContainerNo_L);
                             FindFreeContainer_L := true;
                             //Paket erstellen
                             FindOrCreatePackageForContainer(PackageHeader_LT, TempWarehouseShipmentHeader_LTT."No.", WarehouseActivityHeader_PT."No.", PickingCarriageHeader_PT."No.", CurrContainerNo_L);
                         end;
                     until (PickingCarriageLine_LT.Next() = 0) or FindFreeContainer_L;
                     if not FindFreeContainer_L then
-                        Error(FreeContNotFoundErr, WarehouseActivityLine_LT.FieldCaption("Picking Container No."));
+                        Error(FreeContNotFoundErr, WarehouseActivityLine_LT.FieldCaption("BET FN Picking Container No"));
                 end;
             end;
         until WarehouseActivityLine_LT.Next() = 0;
@@ -407,9 +407,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityLine_LT.SetFilter("No.", '<>%1', WarehouseActivityHeader_PT."No.");
-        WarehouseActivityLine_LT.SetRange("Picking Container No.", CurrContainerNo_P);
+        WarehouseActivityLine_LT.SetRange("BET FN Picking Container No", CurrContainerNo_P);
         if not WarehouseActivityLine_LT.IsEmpty() then begin
-            Error(StrSubstNo(PickContAlreadyUsedErr, WarehouseActivityLine_LT.FieldCaption("Picking Container No."), CurrContainerNo_P));
+            Error(StrSubstNo(PickContAlreadyUsedErr, WarehouseActivityLine_LT.FieldCaption("BET FN Picking Container No"), CurrContainerNo_P));
             exit(true);
         end;
 

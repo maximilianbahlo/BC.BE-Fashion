@@ -15,21 +15,21 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
 
     fields
     {
-        field(5079300; "Error Notification"; Code[10])
+        field(5079300; "BET FN Error Notification"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Error Notification';
             Description = 'FN NOT';
             TableRelation = "BET FN Notification Use Setup".Code WHERE("Type of Use" = CONST("Job Queue"));
         }
-        field(5079301; "Success Notification"; Code[10])
+        field(5079301; "BET FN Success Notification"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Success Notification';
             Description = 'FN NOT';
             TableRelation = "BET FN Notification Use Setup".Code WHERE("Type of Use" = CONST("Job Queue"));
         }
-        field(5079302; "Next Start Calculation"; DateFormula)
+        field(5079302; "BET FN Next Start Calculation"; DateFormula)
         {
             DataClassification = CustomerContent;
             Caption = 'Next Start Calculation';
@@ -40,7 +40,7 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
                 EmptyDF_L: DateFormula;
             begin
                 // Fashion NOT...
-                if "Next Start Calculation" <> EmptyDF_L then begin
+                if "BET FN Next Start Calculation" <> EmptyDF_L then begin
                     "Run on Mondays" := false;
                     "Run on Tuesdays" := false;
                     "Run on Wednesdays" := false;
@@ -54,7 +54,7 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
                 // ...Fashion NOT
             end;
         }
-        field(5079303; "No. of Seconds between Runs"; Integer)
+        field(5079303; "BET FN No of Sec betw Runs"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'No. of Seconds between Runs';
@@ -62,13 +62,13 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
 
             trigger OnValidate()
             begin
-                if "No. of Seconds between Runs" <> 0 then
+                if "BET FN No of Sec betw Runs" <> 0 then
                     TestField("No. of Minutes between Runs", 0);
 
                 SetRecurringField_BETFN();
             end;
         }
-        field(5079304; "Delete Date Formular Job Q. L."; DateFormula)
+        field(5079304; "BET FN Del Date Form Job Q L"; DateFormula)
         {
             DataClassification = CustomerContent;
             Caption = 'Delete Date Formular Job Queue Log Entry';

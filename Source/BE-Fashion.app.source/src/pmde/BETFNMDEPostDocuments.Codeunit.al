@@ -510,7 +510,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             // Prüfung OB KLT zur aktuelle Warehouse Activity Line gehört
             if not MDEMulitPickWhseMgt_LC.FindCurrentActivityLine(MDEProcess_PT, CurrentWarehouseActivityLine_LT) then
                 Error(SystemErr);
-            if CurrentWarehouseActivityLine_LT."Picking Container No." <> PickingCarriageLine_LT.Barcode then
+            if CurrentWarehouseActivityLine_LT."BET FN Picking Container No" <> PickingCarriageLine_LT.Barcode then
                 Error(WrongContErr);
 
             MDEProcess_PT."Container No." := PickingCarriageLine_LT.Barcode;

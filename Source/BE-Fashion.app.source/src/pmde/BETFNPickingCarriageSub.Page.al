@@ -83,7 +83,7 @@ page 5407700 "BET FN Picking Carriage Sub"
                     PromotedCategory = Process;
                     RunObject = Page "Warehouse Activity Lines";
                     RunPageLink = "BET FN Picking Carriage No" = FIELD("Document No."),
-                                  "Picking Container No." = FIELD(Barcode);
+                                  "BET FN Picking Container No" = FIELD(Barcode);
                     ToolTip = 'View the related picks.';
                 }
             }
