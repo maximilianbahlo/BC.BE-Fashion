@@ -105,7 +105,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                         Clear(Barcode_G);
                         Cancel_G := false;
                         CurrPage.Update(false);
-                        CurrPage.TransferLines.Page.FindLastRecord_FN();
+                        CurrPage.TransferLines.Page.BETFNFindLastRecord();
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)

@@ -133,7 +133,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                         Cancel_G := false;
 
                         CurrPage.Update(false);
-                        CurrPage.SalesLines.Page.FindLastRecord_FN();
+                        CurrPage.SalesLines.Page.BETFNFindLastRecord();
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)

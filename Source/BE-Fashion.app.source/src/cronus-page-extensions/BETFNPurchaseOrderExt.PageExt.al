@@ -581,7 +581,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 begin
-                    GetQuoteLines_FN(Rec);
+                    BETFNGetQuoteLines(Rec);
                 end;
             }
         }
@@ -658,7 +658,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                     trigger OnAction()
                     begin
-                        CurrPage.PurchLines.Page.CancelSelectedLines(true);
+                        CurrPage.PurchLines.Page.BETFNCancelSelectedLines(true);
                         CurrPage.Update(false);
                     end;
                 }
@@ -671,7 +671,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                     trigger OnAction()
                     begin
-                        CurrPage.PurchLines.Page.CancelSelectedLines(false);
+                        CurrPage.PurchLines.Page.BETFNCancelSelectedLines(false);
                         CurrPage.Update(false);
                     end;
                 }
@@ -789,7 +789,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.PurchLines.Page.SetVendorColourVisible(Rec."Buy-from Vendor No.");  // BEDAV USC 05.11.15
+        CurrPage.PurchLines.Page.BETFNSetVendorColourVisible(Rec."Buy-from Vendor No.");  // BEDAV USC 05.11.15
     end;
 
     trigger OnOpenPage()
@@ -811,7 +811,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         ProductionSubVisibile_G: Boolean;
         ShowAllColours_G: Boolean;
 
-    procedure GetQuoteLines_FN(PurchaseHeader_PT: Record "Purchase Header")
+    procedure BETFNGetQuoteLines(PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
     begin

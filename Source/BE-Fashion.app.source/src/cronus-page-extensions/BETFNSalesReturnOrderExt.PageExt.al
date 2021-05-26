@@ -95,7 +95,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         Cancel_G := false;
 
                         CurrPage.Update(false);
-                        CurrPage.SalesLines.Page.FindLastRecord_FN();
+                        CurrPage.SalesLines.Page.BETFNFindLastRecord();
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)

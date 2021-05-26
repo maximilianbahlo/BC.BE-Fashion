@@ -98,7 +98,7 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
 
                 trigger OnAction()
                 begin
-                    ShowIDNREntries();
+                    BETFNShowIDNREntries();
                 end;
             }
             action("BET FN DocCommissionLines")
@@ -117,7 +117,7 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
         }
     }
 
-    procedure ShowIDNREntries()
+    procedure BETFNShowIDNREntries()
     var
         RE_LT: Record "Reservation Entry";
     begin

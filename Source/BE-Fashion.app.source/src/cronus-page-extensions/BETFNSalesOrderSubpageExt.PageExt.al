@@ -222,7 +222,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                 trigger OnAction()
                 begin
-                    CallDistribShipDate();
+                    BETFNCallDistribShipDate();
                 end;
             }
             action("BET FN Matrix In")
@@ -235,7 +235,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                 trigger OnAction()
                 begin
-                    CallSalesLineMatrix(false, true);
+                    BETFNCallSalesLineMatrix(false, true);
                 end;
             }
             action("BET FN Matrix Delivery")
@@ -248,7 +248,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                 trigger OnAction()
                 begin
-                    MatrixOpenStockReceipt();
+                    BETFNMatrixOpenStockReceipt();
                 end;
             }
             action("BET FN Activate Cancel")
@@ -260,7 +260,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                 trigger OnAction()
                 begin
-                    CancelSelectedLines(true);
+                    BETFNCancelSelectedLines(true);
                 end;
             }
             action("BET FN Deactivate Cancel")
@@ -272,7 +272,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                 trigger OnAction()
                 begin
-                    CancelSelectedLines(false);
+                    BETFNCancelSelectedLines(false);
                 end;
             }
             action("BET FN Change Commission %")
@@ -284,7 +284,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                 trigger OnAction()
                 begin
-                    ChangeCommission(); //BEDAV SF 04.05.15...
+                    BETFNChangeCommission(); //BEDAV SF 04.05.15...
                 end;
             }
             action("BET FN Change Warehouse Shipment Dates")
@@ -296,7 +296,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                 trigger OnAction()
                 begin
-                    ChangeWhseShipmentDate(); //BEDAV SF 04.05.15
+                    BETFNChangeWhseShipmentDate(); //BEDAV SF 04.05.15
                 end;
             }
         }
@@ -344,7 +344,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         //...beterna MTH 15.11.17
     end;
 
-    procedure ChangeCommission()
+    procedure BETFNChangeCommission()
     var
         SalesLine_LT: Record "Sales Line";
         CommissionValue_L: Decimal;
@@ -374,7 +374,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         //...BEDAV SF 04.05.15
     end;
 
-    procedure ChangeWhseShipmentDate()
+    procedure BETFNChangeWhseShipmentDate()
     var
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
@@ -416,7 +416,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         exit;
     end;
 
-    procedure MatrixOpenPrefacing()
+    procedure BETFNMatrixOpenPrefacing()
     var
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
         SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
@@ -437,7 +437,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         Clear(SalesLineMatrix_LP);
     end;
 
-    procedure MatrixOpenStockReceipt()
+    procedure BETFNMatrixOpenStockReceipt()
     var
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
         SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
@@ -457,7 +457,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         Clear(SalesLineMatrix_LP);
     end;
 
-    procedure CancelSelectedLines(IsCancel_P: Boolean)
+    procedure BETFNCancelSelectedLines(IsCancel_P: Boolean)
     var
         SalesLine_LT: Record "Sales Line";
         SalesLine2_LT: Record "Sales Line";
@@ -508,7 +508,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         end;
     end;
 
-    procedure CallSalesLineMatrix(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
+    procedure BETFNCallSalesLineMatrix(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
     var
         SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
     begin
@@ -516,7 +516,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         SlsLineMatrix_LP.Run();
     end;
 
-    procedure CallDistribShipDate()
+    procedure BETFNCallDistribShipDate()
     var
         SalesLine_LT: Record "Sales Line";
         DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
@@ -542,7 +542,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         DistribShipDate_LF.Run();
     end;
 
-    procedure GetNewLineNo(SalesLine_PT: Record "Sales Line"): Integer
+    procedure BETFNGetNewLineNo(SalesLine_PT: Record "Sales Line"): Integer
     var
         SalesLine_LT: Record "Sales Line";
     begin

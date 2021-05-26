@@ -16,7 +16,7 @@ pageextension 5407695 "BET FN Countries Regions Ext" extends "Countries/Regions"
         }
     }
 
-    procedure GetSelectionFilter_FN(): Text
+    procedure BETFNGetSelectionFilter(): Text
     var
         CountryRegion_LT: Record "Country/Region";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";

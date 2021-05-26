@@ -1091,7 +1091,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         GetSalesHeader(SalesHeader_GT, Currency_GT);
     end;
 
-    procedure GetSalesHeader_BETFN(var OutSalesHeader: Record "Sales Header"; var OutCurrency: Record Currency)
+    procedure BETFNGetSalesHeader(var OutSalesHeader: Record "Sales Header"; var OutCurrency: Record Currency)
     begin
         // beterna SKe 04.02.2020
         TestField("Document No.");

@@ -28,7 +28,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
                 Item_LT: Record "Item";
             begin
                 if ("No." <> '') then begin
-                    GetItem(Item_LT, "No.");
+                    BETFNGetItem(Item_LT, "No.");
                     TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
                 end;
             end;
@@ -113,7 +113,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         }
     }
 
-    procedure GetItem(var Item_PT: Record Item; ItemNo_P: Code[20])
+    procedure BETFNGetItem(var Item_PT: Record Item; ItemNo_P: Code[20])
     begin
         if ItemNo_P <> '' then
             Item_PT.Get(ItemNo_P);

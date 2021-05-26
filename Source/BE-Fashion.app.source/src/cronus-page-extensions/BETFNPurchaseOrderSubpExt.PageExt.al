@@ -382,7 +382,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    CallPurchaseLineMatrix(false, true);
+                    BETFNCallPurchaseLineMatrix(false, true);
                 end;
             }
         }
@@ -415,7 +415,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    ShowIDNREntries();
+                    BETFNShowIDNREntries();
                 end;
             }
             action("BET FN New Vendor Item With Old Vendor Item No")
@@ -427,7 +427,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    DefNewVendorItem();
+                    BETFNDefNewVendorItem();
                 end;
             }
             action("BET FN Component Lines")
@@ -456,7 +456,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    GetOrderLines_FN(Rec);
+                    BETFNGetOrderLines(Rec);
                 end;
             }
         }
@@ -510,7 +510,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 PromotedIsBig = true;
                 trigger OnAction()
                 begin
-                    CreateItem();
+                    BETFNCreateItem();
                 end;
             }
             action("BET FN Matrix Prefacing")
@@ -526,7 +526,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    MatrixOpenPrefacing();
+                    BETFNMatrixOpenPrefacing();
                 end;
             }
             action("BET FN Stock Receipt Matrix")
@@ -542,7 +542,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    MatrixOpenStockReceipt();
+                    BETFNMatrixOpenStockReceipt();
                 end;
             }
             action("BET FN Activate Cancel")
@@ -556,7 +556,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    CancelSelectedLines(true);
+                    BETFNCancelSelectedLines(true);
                 end;
             }
             action("BET FN Deactivate Cancel")
@@ -570,7 +570,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    CancelSelectedLines(false);
+                    BETFNCancelSelectedLines(false);
                 end;
             }
         }
@@ -580,7 +580,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         [InDataSet]
         ShowVendorColours_G: Boolean;
 
-    procedure CreateItem()
+    procedure BETFNCreateItem()
     var
         Item_LT: Record Item;
         CreateItemProc_LC: Codeunit "BET FN Create Items From Order";
@@ -604,7 +604,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
-    procedure MatrixOpenPrefacing()
+    procedure BETFNMatrixOpenPrefacing()
     var
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
         Item_LT: Record Item;
@@ -616,7 +616,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         MatrixLine_LT.SetVendorColours(Vendor_LT."BET FN Use Vendor Colours");
         // ..BEDAV USC 16.10.15
 
-        CreateItem();
+        BETFNCreateItem();
 
         Rec.TestField(Type, Rec.Type::Item);
         Rec.TestField("No.");
@@ -639,14 +639,14 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Clear(PurchaseLineMatrix_LP);
     end;
 
-    procedure MatrixOpenStockReceipt()
+    procedure BETFNMatrixOpenStockReceipt()
     var
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
         PurchaseLineMatrix_LP: Page "BET FN Purchase Line Matrix";
     begin
         Rec.TestField(Type, Rec.Type::Item);
 
-        CreateItem();
+        BETFNCreateItem();
 
         Rec.TestField("No.");
         MatrixLine_LT.CreateLines(Rec, false);
@@ -663,7 +663,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Clear(PurchaseLineMatrix_LP);
     end;
 
-    procedure ShowIDNREntries()
+    procedure BETFNShowIDNREntries()
     var
         ReservationEntry_LT: Record "Reservation Entry";
     begin
@@ -688,7 +688,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Page.RunModal(Page::"BET FN ID No Reserv Entrs", ReservationEntry_LT);
     end;
 
-    procedure DefNewVendorItem()
+    procedure BETFNDefNewVendorItem()
     var
         NewVendorItemQst: Label 'New Vendor Item with the same Vendor Item No.?';
     begin
@@ -711,17 +711,17 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Rec.Modify();
     end;
 
-    procedure CallPurchaseLineMatrix(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
+    procedure BETFNCallPurchaseLineMatrix(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
     var
         BETFNPurchLineMatrixLot: Page "BET FN Purch Line Matrix Lot";
     begin
-        CreateItem();
+        BETFNCreateItem();
 
         BETFNPurchLineMatrixLot.SetPurchaseLine(Rec, IsCompleteDocument_P, ShowAllColours_P);
         BETFNPurchLineMatrixLot.RunModal();
     end;
 
-    procedure CancelSelectedLines(IsCancel_P: Boolean)
+    procedure BETFNCancelSelectedLines(IsCancel_P: Boolean)
     var
         PurchLine_LT: Record "Purchase Line";
         PurchHeader_LT: Record "Purchase Header";
@@ -773,7 +773,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
-    procedure SetVendorColourVisible(VendorNo_P: Code[20])
+    procedure BETFNSetVendorColourVisible(VendorNo_P: Code[20])
     var
         Vendor_LT: Record Vendor;
     begin
@@ -784,7 +784,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         CurrPage.Update();  //beterna DAN 15.11.17
     end;
 
-    procedure GetOrderLines_FN(PurchaseLine_PT: Record "Purchase Line")
+    procedure BETFNGetOrderLines(PurchaseLine_PT: Record "Purchase Line")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
     begin

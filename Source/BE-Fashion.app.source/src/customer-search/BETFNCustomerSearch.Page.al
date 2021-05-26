@@ -107,7 +107,7 @@ page 5407526 "BET FN Customer Search"
                     begin
                         CountriesRegions_LP.LookupMode(true);
                         if CountriesRegions_LP.RunModal() = Action::LookupOK then begin
-                            Text := CountriesRegions_LP.GetSelectionFilter_FN();
+                            Text := CountriesRegions_LP.BETFNGetSelectionFilter();
                             exit(true);
                         end;
                     end;

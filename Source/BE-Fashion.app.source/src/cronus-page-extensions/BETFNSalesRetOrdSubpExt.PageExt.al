@@ -122,7 +122,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                     SubstituteOrderMgt_LC: Codeunit "BET FN Substitute Order Mgt";
                 begin
                     SalesLine_LT.Reset();
-                    GetSelectionFilter_FN(SalesLine_LT);
+                    BETFNGetSelectionFilter(SalesLine_LT);
                     SalesHeader_LT.Get(Rec."Document Type", Rec."Document No.");
                     Clear(SubstituteOrderMgt_LC);
                     SubstituteOrderMgt_LC.CreateSubstOrderFromReturnOrd(SalesHeader_LT, SalesLine_LT, false);
@@ -181,13 +181,13 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     //         CurrPage.SaveRecord();
     // end;
 
-    procedure GetSelectionFilter_FN(var SalesLine_PT: Record "Sales Line")
+    procedure BETFNGetSelectionFilter(var SalesLine_PT: Record "Sales Line")
     begin
         Clear(SalesLine_PT);
         CurrPage.SetSelectionFilter(SalesLine_PT);
     end;
 
-    procedure FindLastRecord_FN()
+    procedure BETFNFindLastRecord()
     begin
         CurrPage.SaveRecord();
         if Rec.FindLast() then;

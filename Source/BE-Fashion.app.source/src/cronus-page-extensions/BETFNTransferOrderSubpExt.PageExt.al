@@ -159,7 +159,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
         }
     }
 
-    procedure FindLastRecord_FN()
+    procedure BETFNFindLastRecord()
     begin
         CurrPage.SaveRecord();
         if Rec.FindLast() then;
