@@ -8,7 +8,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
     {
         addafter(Code)
         {
-            field(Description; Rec."BET FN Description")
+            field("BET FN Description"; Rec."BET FN Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Description.';
@@ -17,24 +17,24 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
         addlast(General)
         {
-            field("Attached to Company"; Rec."BET FN Attached To Company")
+            field("BET FN Attached To Company"; Rec."BET FN Attached To Company")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Company where the location is attached to.';
             }
-            field("No Check Unit Cost necessary"; Rec."BET FN No Check Unit Cost Nec")
+            field("BET FN No Check Unit Cost Nec"; Rec."BET FN No Check Unit Cost Nec")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if a check of the Unit Cost is not necessary, e.g. if you want to post a positive adjustment without unit costs.';
                 Style = Strong;
                 StyleExpr = TRUE;
             }
-            field("Loc.Group Filter UnitCost Calc"; Rec."BET FN Loc Gr Fltr Ut Cst Calc")
+            field("BET FN Loc Gr Fltr Ut Cst Calc"; Rec."BET FN Loc Gr Fltr Ut Cst Calc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies "Loc.Group Filter Unit Cost Calculate".';
             }
-            field("Posting not allowed"; Rec."BET FN Posting Not Allowed")
+            field("BET FN Posting Not Allowed"; Rec."BET FN Posting Not Allowed")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if Posting is not allowed.';
@@ -45,7 +45,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
         addafter(City)
         {
-            field(County; Rec.County)
+            field("BET FN County"; Rec.County)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the County.';
@@ -55,12 +55,12 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
         addafter("Country/Region Code")
         {
-            field("Area"; Rec."BET FN Area")
+            field("BET FN Area"; Rec."BET FN Area")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Area.';
             }
-            field("Area Name"; Rec."BET FN Area Name")
+            field("BET FN Area Name"; Rec."BET FN Area Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Area Name.';
@@ -69,12 +69,12 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
         addfirst(Warehouse)
         {
-            field("Shipping Agent Code"; Rec."BET FN Shipping Agent Code")
+            field("BET FN Shipping Agent Code"; Rec."BET FN Shipping Agent Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Agent Code.';
             }
-            field("Shipping Agent Service Code"; Rec."BET FN Shipping Agt Serv Code")
+            field("BET FN Shipping Agt Serv Code"; Rec."BET FN Shipping Agt Serv Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Agent Service Code.';
@@ -83,236 +83,236 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
         addafter("Bin Policies")
         {
-            group(Fashion)
+            group("BET FN BeFashion")
             {
                 Caption = 'Fashion';
-                field(Type; Rec."BET FN Type")
+                field("BET FN Type"; Rec."BET FN Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type.';
                 }
-                field(Sequence; Rec."BET FN Sequence")
+                field("BET FN Sequence"; Rec."BET FN Sequence")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
                 }
-                field(Active; Rec."BET FN Active")
+                field("BET FN Active"; Rec."BET FN Active")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the location is active.';
                     Importance = Promoted;
                 }
-                field("Main Warehouse"; Rec."BET FN Main Warehouse")
+                field("BET FN Main Warehouse"; Rec."BET FN Main Warehouse")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Location is a Main Warehouse.';
                     Importance = Promoted;
                 }
-                field(Shop; Rec."BET FN Shop")
+                field("BET FN Shop"; Rec."BET FN Shop")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Location is a Shop.';
                     Importance = Promoted;
                 }
-                field("Direct Shipment"; Rec."BET FN Direct Shipment")
+                field("BET FN Direct Shipment"; Rec."BET FN Direct Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Direct Shipment is used.';
                 }
-                field("Location Price Group"; Rec."BET FN Location Price Group")
+                field("BET FN Location Price Group"; Rec."BET FN Location Price Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Price Group.';
                 }
-                field("Deliver with In-Transit"; Rec."BET FN Deliver With IN Transt")
+                field("BET FN Deliver With IN Transt"; Rec."BET FN Deliver With IN Transt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if "Deliver with In-Transit" is used.';
                 }
-                field("Replenishment from Location"; Rec."BET FN Replenishment From Loc")
+                field("BET FN Replenishment From Loc"; Rec."BET FN Replenishment From Loc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code where this location is replenished from.';
                 }
-                field("Sequence for distribution"; Rec."BET FN Sequence For Distrn")
+                field("BET FN Sequence For Distrn"; Rec."BET FN Sequence For Distrn")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence for distribution.';
                 }
-                field("Ranking Base"; Rec."BET FN Ranking Base")
+                field("BET FN Ranking Base"; Rec."BET FN Ranking Base")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ranking Base.';
                 }
-                field(Ranking; Rec."BET FN Ranking")
+                field("BET FN Ranking"; Rec."BET FN Ranking")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ranking.';
                 }
-                field("Check Printjob Exists Whs.Rec."; Rec."BET FN Chk PJ Exist Whse Rcpt")
+                field("BET FN Chk PJ Exist Whse Rcpt"; Rec."BET FN Chk PJ Exist Whse Rcpt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies wether the existance of a printjob is checked if a warehouse receipt ist posted.';
                 }
-                field("Check Printjob Exists Whs.Shp."; Rec."BET FN Chk PJ Exist Whse Shpt")
+                field("BET FN Chk PJ Exist Whse Shpt"; Rec."BET FN Chk PJ Exist Whse Shpt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies wether the existance of a printjob is checked if a warehouse shipment ist posted.';
                 }
-                field("Advice Default Target Location"; Rec."BET FN Advice Def Target Loc")
+                field("BET FN Advice Def Target Loc"; Rec."BET FN Advice Def Target Loc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Target Location for advices.';
                 }
-                field("Advice Location"; Rec."BET FN Advice Location")
+                field("BET FN Advice Location"; Rec."BET FN Advice Location")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Advice Location.';
                     Editable = false;
                 }
-                field("Advice Location QM"; Rec."BET FN Advice Location QM")
+                field("BET FN Advice Location QM"; Rec."BET FN Advice Location QM")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Advice Location for Quality Management".';
                 }
-                field("Global Dimension 1 Code"; Rec."BET FN Global Dim 1 Code")
+                field("BET FN Global Dim 1 Code"; Rec."BET FN Global Dim 1 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Global Dimension 1 Code.';
                 }
-                field("Global Dimension 2 Code"; Rec."BET FN Global Dim 2 Code")
+                field("BET FN Global Dim 2 Code"; Rec."BET FN Global Dim 2 Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Global Dimension 2 Code.';
                 }
-                field("Allow Sales Inv. with ItemShip"; Rec."BET FN Allow SalesInv ItemShpt")
+                field("BET FN Allow SalesInv ItemShpt"; Rec."BET FN Allow SalesInv ItemShpt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Sales Invoices with Item Shipping are allowed.';
                 }
-                field("Allow Sales CrM. with ItemShip"; Rec."BET FN Allow SalesCrM ItemShpt")
+                field("BET FN Allow SalesCrM ItemShpt"; Rec."BET FN Allow SalesCrM ItemShpt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Sales Credit Memos with Item Shipping are allowed';
                 }
-                field("Allow Purch Inv. with ItemShip"; Rec."BET FN Allow PurchInv ItemShpt")
+                field("BET FN Allow PurchInv ItemShpt"; Rec."BET FN Allow PurchInv ItemShpt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Purchase Invoices with Item Shipping are allowed';
                 }
-                field("Allow Purch CrM. with ItemShip"; Rec."BET FN Allow PurchCrM ItemShpt")
+                field("BET FN Allow PurchCrM ItemShpt"; Rec."BET FN Allow PurchCrM ItemShpt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Purchase Credit Memos with Item Shipping are allowed';
                 }
             }
 
-            group(EDI)
+            group("BET FN EDI")
             {
                 Caption = 'EDI';
-                field("No. of GLN"; Rec."BET FN No Of GLN")
+                field("BET FN No Of GLN"; Rec."BET FN No Of GLN")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Number of attached GLN.';
                 }
             }
 
-            group("BE.Logistik")
+            group("BET FN BE.Logistik")
             {
                 Caption = 'BE.Logistik';
-                field("Purchase Return Bin Code"; Rec."BET FN Purchase Ret Bin Code")
+                field("BET FN Purchase Ret Bin Code"; Rec."BET FN Purchase Ret Bin Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Purchase Return Bin Code".';
                 }
-                field("Sales Return Bin Code"; Rec."BET FN Sales Return Bin Code")
+                field("BET FN Sales Return Bin Code"; Rec."BET FN Sales Return Bin Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Sales Return Bin Code".';
                 }
-                field("Avail. Loc. Group Purchase"; Rec."BET FN Available Loc Gr Purch")
+                field("BET FN Available Loc Gr Purch"; Rec."BET FN Available Loc Gr Purch")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
                 }
-                field("Avail. Loc. Group Sales"; Rec."BET FN Available Loc Gr Sales")
+                field("BET FN Available Loc Gr Sales"; Rec."BET FN Available Loc Gr Sales")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
                 }
-                field("Avail. Loc. Group Inventory"; Rec."BET FN Available Loc Gr Invt")
+                field("BET FN Available Loc Gr Invt"; Rec."BET FN Available Loc Gr Invt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
                 }
-                field("Avail. Loc. Group Sales Order"; Rec."BET FN Avail Loc Gr Sales Ord")
+                field("BET FN Avail Loc Gr Sales Ord"; Rec."BET FN Avail Loc Gr Sales Ord")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
                 }
-                field("Avail. Inventory Zone Group"; Rec."BET FN Available Invt Zn Gr")
+                field("BET FN Available Invt Zn Gr"; Rec."BET FN Available Invt Zn Gr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
                 }
-                field("Avail. Loc. Group Ass. Model"; Rec."BET FN Available Loc Gr Mdl")
+                field("BET FN Available Loc Gr Mdl"; Rec."BET FN Available Loc Gr Mdl")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
                 }
-                field("Avail. Loc. Group Ass. Ingred."; Rec."BET FN Avail Loc Gr Ingred")
+                field("BET FN Avail Loc Gr Ingred"; Rec."BET FN Avail Loc Gr Ingred")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
                 }
-                field("Avail. Loc. Group Prod.Model"; Rec."BET FN Avail Loc Gr Prod Model")
+                field("BET FN Avail Loc Gr Prod Model"; Rec."BET FN Avail Loc Gr Prod Model")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
                 }
-                field("Avail. Loc. Group Prod.Ingred."; Rec."BET FN Avail LocGr Prod Ingred")
+                field("BET FN Avail LocGr Prod Ingred"; Rec."BET FN Avail LocGr Prod Ingred")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
                 }
-                field("Allocation Zone Group"; Rec."BET FN Allocation Zone Group")
+                field("BET FN Allocation Zone Group"; Rec."BET FN Allocation Zone Group")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Allocation Zone Group.';
                 }
-                group("2 Step Picking")
+                group("BET FN 2 Step Picking")
                 {
                     Caption = '2 Step Picking';
-                    field("2 Step Multip. allowed"; Rec."BET FN 2MP Allowed")
+                    field("BET FN 2MP Allowed"; Rec."BET FN 2MP Allowed")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if 2-Step-Multipicking is allowed.';
                     }
-                    field("2 St. Multip. S. O. max. Lines"; Rec."BET FN 2MP Sales Ord Max Lns")
+                    field("BET FN 2MP Sales Ord Max Lns"; Rec."BET FN 2MP Sales Ord Max Lns")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the maximum number of sales order lines.';
                         Editable = Rec."BET FN 2MP Allowed";
                     }
-                    field("2 St. Multip. S. O. max. Qty"; Rec."BET FN 2MP Sales Ord Max Qty")
+                    field("BET FN 2MP Sales Ord Max Qty"; Rec."BET FN 2MP Sales Ord Max Qty")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the maximum quantity in a sales order.';
                         Editable = Rec."BET FN 2MP Allowed";
                     }
-                    field("2 St. Multip. S. O. max. SKU Q"; Rec."BET FN 2MP Sales Ord Max SKU")
+                    field("BET FN 2MP Sales Ord Max SKU"; Rec."BET FN 2MP Sales Ord Max SKU")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the maximum number of SKUs in a sales order.';
                         Editable = Rec."BET FN 2MP Allowed";
                     }
-                    field("2 St. Multip. max. No. of S. O"; Rec."BET FN 2MP Max No Of Sales Ord")
+                    field("BET FN 2MP Max No Of Sales Ord"; Rec."BET FN 2MP Max No Of Sales Ord")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the maximum number of sales orders.';
                         Editable = Rec."BET FN 2MP Allowed";
                     }
-                    field("2 St. Multip. Pick from Zone"; Rec."BET FN 2MP Pick From Zone")
+                    field("BET FN 2MP Pick From Zone"; Rec."BET FN 2MP Pick From Zone")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies zone code where the items are picked from.';
@@ -320,20 +320,20 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 }
             }
 
-            group(Innercompany)
+            group("BET FN Innercompany")
             {
                 Caption = 'Innercompany';
-                field("Transfer with Invoice/Cr. Memo"; Rec."BET FN Trans With Inv Cr Memo")
+                field("BET FN Trans With Inv Cr Memo"; Rec."BET FN Trans With Inv Cr Memo")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if innercompany transfers are realized via invoices and credit memos instead of transfer orders.';
                 }
-                field("Buy-from Vendor No."; Rec."BET FN Buying From Vendor No")
+                field("BET FN Buying From Vendor No"; Rec."BET FN Buying From Vendor No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Buy-from Vendor No.';
                 }
-                field("Sell-to Customer No."; Rec."BET FN Sell To Customer No")
+                field("BET FN Sell To Customer No"; Rec."BET FN Sell To Customer No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';

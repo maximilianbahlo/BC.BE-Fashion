@@ -9,31 +9,31 @@ pageextension 5079253 "BET FN Warehouse Pick Ext" extends "Warehouse Pick"
         #region [pmde]
         addafter(General)
         {
-            group(BEFashion)
+            group("BET FN BEFashion")
             {
                 Caption = 'BE-Fashion';
-                field("Picking Type"; Rec."BET FN Picking Type")
+                field("BET FN Picking Type"; Rec."BET FN Picking Type")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Picking Type.';
                     ApplicationArea = All;
                 }
-                field("Whse. Document Type"; Rec."BET FN Whse Document Type")
+                field("BET FN Whse Document Type"; Rec."BET FN Whse Document Type")
                 {
                     ToolTip = 'Specifies the Warehouse Document Type.';
                     ApplicationArea = All;
                 }
-                field("Whse. Document No."; Rec."BET FN Whse Document No")
+                field("BET FN Whse Document No"; Rec."BET FN Whse Document No")
                 {
                     ToolTip = 'Specifies the Warehouse Document No.';
                     ApplicationArea = All;
                 }
-                field("Shipment Date"; Rec."Shipment Date")
+                field("BET FN Shipment Date"; Rec."Shipment Date")
                 {
                     ToolTip = 'Specifies the Shipment Date.';
                     ApplicationArea = All;
                 }
-                field("Picking Carriage No."; Rec."BET FN Picking Carriage No")
+                field("BET FN Picking Carriage No"; Rec."BET FN Picking Carriage No")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Picking Carriage No.';

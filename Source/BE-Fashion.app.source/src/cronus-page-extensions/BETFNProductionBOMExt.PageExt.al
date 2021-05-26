@@ -8,12 +8,12 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
     {
         addafter("No.")
         {
-            field("Model No."; Rec."BET FN Model No")
+            field("BET FN Model No"; Rec."BET FN Model No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Model No.';
             }
-            field("Model No. 2"; Rec."BET FN Model No 2")
+            field("BET FN Model No 2"; Rec."BET FN Model No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Model No. 2.';
@@ -22,12 +22,12 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
 
         addafter("Unit of Measure Code")
         {
-            field("Vendor No."; Rec."BET FN Vendor No")
+            field("BET FN Vendor No"; Rec."BET FN Vendor No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor No.';
             }
-            field(Season; Rec."BET FN Season")
+            field("BET FN Season"; Rec."BET FN Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Season.';
@@ -36,18 +36,18 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
 
         addfirst(factboxes)
         {
-            part(Control5079205; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("BET FN Model No");
             }
-            part(Control5079206; "BET FN Model Assgd Colrs FactB")
+            part("BET FN Model Assgd Colrs FactB"; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("BET FN Model No");
                 Visible = true;
             }
-            part(Control5079207; "BET FN Model Variants FactB")
+            part("BET FN Model Variants FactB"; "BET FN Model Variants FactB")
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("BET FN Model No");

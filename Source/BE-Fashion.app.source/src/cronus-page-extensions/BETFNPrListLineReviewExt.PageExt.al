@@ -4,22 +4,22 @@ pageextension 5079260 "BET FN Pr List Line Review Ext" extends "Price List Line 
     {
         addafter("Variant Code")
         {
-            field("Colour Code"; Rec."BET FN Colour Code")
+            field("BET FN Colour Code"; Rec."BET FN Colour Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Code.';
             }
-            field("Colour Desription"; Rec."BET FN Colour Description")
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
@@ -38,7 +38,7 @@ pageextension 5079260 "BET FN Pr List Line Review Ext" extends "Price List Line 
 
         addafter("Unit Price")
         {
-            field("Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
+            field("BET FN Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Suggested Retail Price.';
@@ -47,7 +47,7 @@ pageextension 5079260 "BET FN Pr List Line Review Ext" extends "Price List Line 
         // BET FN Sales Price list - ggf entfernen
         // addlast("Control1")
         // {
-        //     field("Price List Code"; Rec."BET FN Price List Code")
+        //     field("BET FN Price List Code"; Rec."BET FN Price List Code")
         //     {
         //         ApplicationArea = All;
         //         Tooltip = 'Specifies the Price List Code.';

@@ -8,7 +8,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
     {
         addafter("Item No.")
         {
-            field("Item No. 2"; Rec."BET FN Item No 2")
+            field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
@@ -18,28 +18,28 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
 
         addafter(Description)
         {
-            field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
+            field("BET FN Identification Nos Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ident Numbers Type.';
                 Visible = false;
             }
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; Rec."BET FN EAN Code")
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -68,13 +68,13 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
 
         addafter("Receipt Date")
         {
-            field("New Gross Sales Price (LCY)"; Rec."BET FN New Gross Sales Pr LCY")
+            field("BET FN New Gross Sales Pr LCY"; Rec."BET FN New Gross Sales Pr LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the New Gross Sales Price (LCY).';
                 Editable = false;
             }
-            field("Tran. Gross Sales Price (LCY)"; Rec."BET FN Transit Gs Sales Pr LCY")
+            field("BET FN Transit Gs Sales Pr LCY"; Rec."BET FN Transit Gs Sales Pr LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transfer Gross Sales Price (LCY).';
@@ -84,7 +84,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
 
         addafter("Shortcut Dimension 2 Code")
         {
-            field("Is Innercompany Posting"; Rec."BET FN Is Innercompany Posting")
+            field("BET FN Is Innercompany Posting"; Rec."BET FN Is Innercompany Posting")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the transfer order will be posted using the "innercompany"-process.';

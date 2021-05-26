@@ -8,7 +8,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
     {
         addafter("No.")
         {
-            field("Location Code"; Rec."Location Code")
+            field("BET FN Location Code"; Rec."Location Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Location Code.';
@@ -23,50 +23,50 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
 
         addafter("Sorting Method")
         {
-            field("Process Type"; Rec."BET FN Process Type")
+            field("BET FN Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Process Type.';
                 Editable = false;
             }
-            field("Whse. Replenishment No."; Rec."BET FN Warehouse Rplnsht No")
+            field("BET FN Warehouse Rplnsht No"; Rec."BET FN Warehouse Rplnsht No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whse. Replenishment No.';
                 Editable = false;
             }
-            field("Transport Medium"; Rec."BET FN Transport Medium")
+            field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium.';
             }
-            field("Transport Medium Description"; Rec."BET FN Transport Medium Desc")
+            field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium Description.';
             }
-            field("Whse. Status"; Rec."BET FN Warehouse Status")
+            field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whse. Status.';
             }
-            group(User)
+            group("BET FN User")
             {
                 Caption = 'User';
             }
-            field("Created Date"; Rec."BET FN Created Date")
+            field("BET FN Created Date"; Rec."BET FN Created Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creation date.';
                 Importance = Additional;
             }
-            field("Created Time"; Rec."BET FN Created Time")
+            field("BET FN Created Time"; Rec."BET FN Created Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Creation Time.';
                 Importance = Additional;
             }
-            field("Created by user"; Rec."BET FN Created By User")
+            field("BET FN Created By User"; Rec."BET FN Created By User")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creating user.';

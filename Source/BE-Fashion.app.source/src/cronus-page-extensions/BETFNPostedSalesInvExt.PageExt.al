@@ -13,7 +13,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter(Closed)
         {
-            field(NoCommission; Rec."BET FN No Commission")
+            field("BET FN No Commission"; Rec."BET FN No Commission")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the document has no commission.';
@@ -23,7 +23,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -32,7 +32,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -41,7 +41,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -53,7 +53,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
     {
         addfirst(processing)
         {
-            group(EDI)
+            group("BET FN EDI2")
             {
                 Caption = 'EDI';
                 action("BET FN Create OUT INVOIC")
@@ -103,7 +103,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter(CreateCreditMemo)
         {
-            action("BET FN No Commission")
+            action("BET FN No Commission2")
             {
                 ApplicationArea = All;
                 Caption = 'No Commission';
@@ -192,7 +192,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter(Correct)
         {
-            group(Action5079204)
+            group("BET FN EDI")
             {
                 Caption = 'EDI';
                 action("BET FN OUT INVOIC")

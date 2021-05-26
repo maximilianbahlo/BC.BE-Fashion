@@ -8,12 +8,12 @@ pageextension 5407816 "BET FN Posted Sales Invs Ext" extends "Posted Sales Invoi
     {
         addafter("Payment Discount %")
         {
-            field("Payment Method Code"; Rec."Payment Method Code")
+            field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Code.';
             }
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -22,7 +22,7 @@ pageextension 5407816 "BET FN Posted Sales Invs Ext" extends "Posted Sales Invoi
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -31,7 +31,7 @@ pageextension 5407816 "BET FN Posted Sales Invs Ext" extends "Posted Sales Invoi
 
         addafter("Shipment Date")
         {
-            field("Prices Including VAT"; Rec."Prices Including VAT")
+            field("BET FN Prices Including VAT"; Rec."Prices Including VAT")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the prices include VAT.';

@@ -8,126 +8,126 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
     {
         addlast(content)
         {
-            group(General_FN)
+            group("BET FN BeFashion")
             {
                 Caption = 'BE-Fashion General';
-                field("Def. Label Type"; Rec."BET FN Def Label Type")
+                field("BET FN Def Label Type"; Rec."BET FN Def Label Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Label Type.';
                 }
-                field("Purchaser Code"; Rec."BET FN Purchaser Code")
+                field("BET FN Purchaser Code"; Rec."BET FN Purchaser Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchaser Code.';
                 }
-                field(Division; Rec."BET FN Division")
+                field("BET FN Division"; Rec."BET FN Division")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
                 }
-                field("Main Waregroup"; Rec."BET FN Main Waregroup")
+                field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
                 }
-                field("Manage Colours"; Rec."BET FN Manage Colours")
+                field("BET FN Manage Colours"; Rec."BET FN Manage Colours")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the colours are managed.';
                 }
-                field("Manage Dimensions"; Rec."BET FN Manage Dims")
+                field("BET FN Manage Dims"; Rec."BET FN Manage Dims")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the dimensions are managed.';
                 }
-                field(Ingredient; Rec."BET FN Ingredient")
+                field("BET FN Ingredient"; Rec."BET FN Ingredient")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the items are ingredients.';
                 }
-                field("Base Unit of Measure"; Rec."BET FN Base Unit Of Measure")
+                field("BET FN Base Unit Of Measure"; Rec."BET FN Base Unit Of Measure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Base Unit of Measure.';
                 }
-                field("Quantity per Unit Of Measure"; Rec."BET FN Quantity Per Ut Of Meas")
+                field("BET FN Quantity Per Ut Of Meas"; Rec."BET FN Quantity Per Ut Of Meas")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quantity per Unit Of Measure.';
                 }
-                field("Def. Calculation %"; Rec."BET FN Def Calculation Pctg")
+                field("BET FN Def Calculation Pctg"; Rec."BET FN Def Calculation Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Calculation %.';
                 }
-                field("Def. Ident No. Type"; Rec."BET FN Def Ident No Type")
+                field("BET FN Def Ident No Type"; Rec."BET FN Def Ident No Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Ident No. Type.';
                 }
-                field("Def. Size Run"; Rec."BET FN Def Size Run")
+                field("BET FN Def Size Run"; Rec."BET FN Def Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Size Run.';
                 }
-                field("Def. Colour"; Rec."BET FN Def Colour")
+                field("BET FN Def Colour"; Rec."BET FN Def Colour")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Colour.';
                 }
-                field("Def. No. Series"; Rec."BET FN Def No Series")
+                field("BET FN Def No Series"; Rec."BET FN Def No Series")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default number series.';
                 }
-                field("Price Class Code"; Rec."BET FN Price Class Code")
+                field("BET FN Price Class Code"; Rec."BET FN Price Class Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Class Code.';
                 }
-                field("Rounded Prices Code"; Rec."BET FN Rounded Prices Code")
+                field("BET FN Rounded Prices Code"; Rec."BET FN Rounded Prices Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Rounded Prices Code.';
                 }
             }
-            group(Invoicing)
+            group("BET FN Invoicing")
             {
                 Caption = 'Invoicing';
-                field("Def. Gen. Prod. Posting Group"; Rec."BET FN Def Gen Prod Post Gr")
+                field("BET FN Def Gen Prod Post Gr"; Rec."BET FN Def Gen Prod Post Gr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Gen. Product Posting Group.';
                     Importance = Promoted;
                 }
-                field("Def. VAT Prod. Posting Group"; Rec."BET FN Def VAT Prod Post Gr")
+                field("BET FN Def VAT Prod Post Gr"; Rec."BET FN Def VAT Prod Post Gr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default VAT Product Posting Group.';
                     Importance = Promoted;
                 }
-                field("Def. Inventory Posting Group"; Rec."BET FN Def Inventory Post Gr")
+                field("BET FN Def Inventory Post Gr"; Rec."BET FN Def Inventory Post Gr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Inventory Posting Group.';
                     Importance = Promoted;
                 }
-                field("Def. VAT Bus. PostingGr.(Pr.)"; Rec."BET FN Def VAT Bus Post Gr Pr")
+                field("BET FN Def VAT Bus Post Gr Pr"; Rec."BET FN Def VAT Bus Post Gr Pr")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default VAT Business Posting Group (Price).';
                     Importance = Promoted;
                 }
-                group(Consignment)
+                group("BET FN Consignment")
                 {
-                    Caption = 'Konsignation';
-                    field("Retail Con. Def. Gen. P. P. G"; Rec."BET FN Rtl Con Def Gen Prod PG")
+                    Caption = 'Consignment';
+                    field("BET FN Rtl Con Def Gen Prod PG"; Rec."BET FN Rtl Con Def Gen Prod PG")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the default General Product Posting Group for Retail Consignment.';
                     }
-                    field("Retail Con. Def. Inv. Post. G."; Rec."BET FN Rtl Con Def Inv Prod PG")
+                    field("BET FN Rtl Con Def Inv Prod PG"; Rec."BET FN Rtl Con Def Inv Prod PG")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the default Inventory Posting Group for Retail Consignment.';
@@ -135,14 +135,14 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                 }
             }
         }
-        moveafter(Invoicing; Attributes)
+        moveafter("BET FN Invoicing"; Attributes)
     }
 
     actions
     {
         addlast(processing)
         {
-            group("Item &Category")
+            group("BET FN Item &Category")
             {
                 Caption = 'Item &Category';
                 action("BET FN &Dimensions")
@@ -188,10 +188,7 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                     PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Vendor";
                 }
-                separator(Action1117300020)
-                {
-                }
-                group(NOS)
+                group("BET FN NOS")
                 {
                     Caption = 'NOS';
                     Image = View;

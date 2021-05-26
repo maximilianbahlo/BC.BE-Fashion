@@ -8,27 +8,27 @@ pageextension 5407725 "BET FN Phys InvtRecod Subp Ext" extends "Phys. Invt. Reco
     {
         addafter("Variant Code")
         {
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
+            field("BET FN Identification Nos Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ident Numbers Type.';
             }
-            field("EAN-Code"; Rec."BET FN EAN Code")
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -37,7 +37,7 @@ pageextension 5407725 "BET FN Phys InvtRecod Subp Ext" extends "Phys. Invt. Reco
 
         addafter("Bin Code")
         {
-            field("Shelf No."; Rec."Shelf No.")
+            field("BET FN Shelf No."; Rec."Shelf No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shelf No.';
@@ -46,49 +46,49 @@ pageextension 5407725 "BET FN Phys InvtRecod Subp Ext" extends "Phys. Invt. Reco
 
         addafter("Person Recorded")
         {
-            field("Has Error"; Rec."BET FN Has Error")
+            field("BET FN Has Error"; Rec."BET FN Has Error")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the line has an error.';
                 Editable = false;
             }
-            field("Error Text"; Rec."BET FN Error Text")
+            field("BET FN Error Text"; Rec."BET FN Error Text")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Error Text.';
                 Editable = false;
             }
-            field("Loc. Code (Phys. Invt. File)"; Rec."BET FN Loc Code Phys Invt File")
+            field("BET FN Loc Code Phys Invt File"; Rec."BET FN Loc Code Phys Invt File")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Location Code.';
                 Editable = Rec."BET FN Has Error";
             }
-            field("Quantity (Phys. Invt. File)"; Rec."BET FN Quantity Phys Invt File")
+            field("BET FN Quantity Phys Invt File"; Rec."BET FN Quantity Phys Invt File")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Quantity.';
                 Editable = Rec."BET FN Has Error";
             }
-            field("EAN-Code (Phys. Invt. File)"; Rec."BET FN EAN Code Phys Invt File")
+            field("BET FN EAN Code Phys Invt File"; Rec."BET FN EAN Code Phys Invt File")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code).';
                 Editable = Rec."BET FN Has Error";
             }
-            field("Orig. Data (Phys. Invt. File)"; Rec."BET FN Orig Data PhysInvt File")
+            field("BET FN Orig Data PhysInvt File"; Rec."BET FN Orig Data PhysInvt File")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Origin Data.';
                 Editable = Rec."BET FN Has Error";
             }
-            field("User Recorded"; Rec."BET FN User Recorded")
+            field("BET FN User Recorded"; Rec."BET FN User Recorded")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the User.';
                 Editable = Rec."BET FN Has Error";
             }
-            field("Recording Fingerprint"; Rec."BET FN Recording Fingerprint")
+            field("BET FN Recording Fingerprint"; Rec."BET FN Recording Fingerprint")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Recording Fingerprint.';

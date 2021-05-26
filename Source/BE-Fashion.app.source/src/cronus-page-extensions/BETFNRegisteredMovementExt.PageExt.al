@@ -8,33 +8,33 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
     {
         addafter("No. Printed")
         {
-            field("Transport Medium"; Rec."BET FN Transport Medium")
+            field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium.';
                 Editable = false;
             }
-            field("Transport Medium Description"; Rec."BET FN Transport Medium Desc")
+            field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium Description.';
             }
-            field("Whse. Status"; Rec."BET FN Warehouse Status")
+            field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whse. Status.';
                 Editable = false;
             }
-            group(User)
+            group("BET FN User")
             {
                 Caption = 'User';
-                field("Registering by User"; Rec."BET FN Registering By User")
+                field("BET FN Registering By User"; Rec."BET FN Registering By User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the user that has registered the document.';
                     Editable = false;
                 }
-                field("Registering Time"; Rec."BET FN Registering Time")
+                field("BET FN Registering Time"; Rec."BET FN Registering Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Registering Time.';
@@ -44,28 +44,16 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
             }
         }
 
-        moveafter("Registering by User"; "Registering Date")
+        moveafter("BET FN Registering By User"; "Registering Date")
 
         addafter(General)
         {
-            group("Whse. Replenishment")
+            group("BET FN Whse. Replenishment")
             {
                 Caption = 'Whse. Replenishment';
                 Editable = false;
                 Visible = ShowWhseMovRequests_G;
-                field("Whse. Replenishment from Zone"; Rec."BET FN Whse Rplnsht Frm Zn")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the "Whse. Replenishment from Zone".';
-                    Editable = false;
-                }
-            }
-            group(Control5079207)
-            {
-                Caption = 'Whse. Replenishment';
-                Editable = false;
-                Visible = ShowWhseMovRequests_G;
-                field("Whse. Replenishment from Zone2"; Rec."BET FN Whse Rplnsht Frm Zn")
+                field("BET FN Whse Rplnsht Frm Zn"; Rec."BET FN Whse Rplnsht Frm Zn")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Whse. Replenishment from Zone".';
@@ -73,7 +61,7 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
                     Editable = false;
                 }
             }
-            part(Control5079211; "BET FN Regd WhseMvmt Rqst Pick")
+            part("BET FN Regd WhseMvmt Rqst Pick"; "BET FN Regd WhseMvmt Rqst Pick")
             {
                 ApplicationArea = All;
                 SubPageLink = "Activity Type" = FIELD(Type),

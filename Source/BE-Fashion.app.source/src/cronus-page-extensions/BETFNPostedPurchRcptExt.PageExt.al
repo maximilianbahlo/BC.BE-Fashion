@@ -8,12 +8,12 @@ pageextension 5407746 "BET FN Posted Purch Rcpt Ext" extends "Posted Purchase Re
     {
         addlast(Invoicing)
         {
-            field("Amount (LCY)"; Rec."BET FN Amount LCY")
+            field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount (LCY).';
             }
-            field(Amount; Rec."BET FN Amount")
+            field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount.';
@@ -22,7 +22,7 @@ pageextension 5407746 "BET FN Posted Purch Rcpt Ext" extends "Posted Purchase Re
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';

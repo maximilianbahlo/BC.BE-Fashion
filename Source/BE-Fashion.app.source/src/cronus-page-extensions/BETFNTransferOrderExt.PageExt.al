@@ -8,7 +8,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     {
         addafter("In-Transit Code")
         {
-            field("Return Reason Code"; Rec."BET FN Return Reason Code")
+            field("BET FN Return Reason Code"; Rec."BET FN Return Reason Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Return Reason Code.';
@@ -17,22 +17,22 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
 
         addafter(Status)
         {
-            field("Source Type"; Rec."BET FN Source Type")
+            field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Type.';
                 Editable = false;
             }
-            field("Source No."; Rec."BET FN Source No")
+            field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source No.';
                 Editable = false;
             }
-            group("Fast Entry")
+            group("BET FN Fast Entry")
             {
                 Caption = 'Fast Entry';
-                field(FastEntry; ItemNo2_G)
+                field("BET FN FastEntry"; ItemNo2_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
@@ -67,10 +67,10 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
 
         addafter("Foreign Trade")
         {
-            group(Item)
+            group("BET FN Item")
             {
                 Caption = 'Item';
-                field(ScanField; Barcode_G)
+                field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Scanfield.';
@@ -108,52 +108,52 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                         CurrPage.TransferLines.Page.FindLastRecord_FN();
                     end;
                 }
-                field(Cancel_G; Cancel_G)
+                field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the scanned item will be cancelled.';
                     Caption = 'Cancel';
                 }
-                group(Information)
+                group("BET FN Information")
                 {
                     Caption = 'Information';
                     Editable = false;
-                    field(LastScanItemNo_G; LastScanItemNo_G)
+                    field("BET FN LastScanItemNo"; LastScanItemNo_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
-                    field(LastScanItemDescription_G; LastScanItemDescription_G)
+                    field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the item description of the scanned item.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
-                    field("LastScanColour_G + '  ' + LastScanColourText_G"; LastScanColour_G + '  ' + LastScanColourText_G)
+                    field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the colour of the scanned item.';
                         Caption = 'Colour';
                         Editable = false;
                     }
-                    field(LastScanSize_G; LastScanSize_G)
+                    field("BET FN LastScanSize"; LastScanSize_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the size of the scanned item.';
                         Caption = 'Size';
                         Editable = false;
                     }
-                    field(LastEAN_G; LastEAN_G)
+                    field("BET FN LastEAN"; LastEAN_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the EAN of the scanned item.';
                         Caption = 'Barcode';
                         Editable = false;
                     }
-                    field(QtyScannedLastSKU_G; QtyScannedLastSKU_G)
+                    field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of the scanned item.';
@@ -162,7 +162,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                     }
-                    field(QtyTotalScanned_G; QtyTotalScanned_G)
+                    field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the total scanned quantity.';
@@ -177,13 +177,13 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
 
         addfirst(factboxes)
         {
-            part(Control5079217; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 Provider = TransferLines;
                 SubPageLink = "No." = FIELD("Item No.");
             }
-            part(Control5079218; "Item Replenishment FactBox")
+            part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = TransferLines;

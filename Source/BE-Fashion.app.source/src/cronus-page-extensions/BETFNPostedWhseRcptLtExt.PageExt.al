@@ -8,7 +8,7 @@ pageextension 5407825 "BET FN Posted Whse Rcpt Lt Ext" extends "Posted Whse. Rec
     {
         addafter("Location Code")
         {
-            field(Canceled; Rec."BET FN Canceled")
+            field("BET FN Canceled"; Rec."BET FN Canceled")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the record is canceled.';
@@ -17,120 +17,120 @@ pageextension 5407825 "BET FN Posted Whse Rcpt Lt Ext" extends "Posted Whse. Rec
 
         addlast(Control1)
         {
-            field("Destination Type"; Rec."BET FN Destination Type")
+            field("BET FN Destination Type"; Rec."BET FN Destination Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination Type.';
             }
-            field("Destination No."; Rec."BET FN Destination No")
+            field("BET FN Destination No"; Rec."BET FN Destination No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination No.';
             }
-            field("Destination Name"; Rec."BET FN Destination Name")
+            field("BET FN Destination Name"; Rec."BET FN Destination Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination Name.';
             }
-            field("Vendor Shipment No."; Rec."Vendor Shipment No.")
+            field("BET FN Vendor Shipment No."; Rec."Vendor Shipment No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Shipment No.';
             }
-            field("Vendor Invoice No."; Rec."BET FN Vendor Invoice No")
+            field("BET FN Vendor Invoice No"; Rec."BET FN Vendor Invoice No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Invoice No.';
             }
-            field("Currency Code"; Rec."BET FN Currency Code")
+            field("BET FN Currency Code"; Rec."BET FN Currency Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Currency Code.';
             }
-            field("Total Quantity"; Rec."BET FN Total Quantity")
+            field("BET FN Total Quantity"; Rec."BET FN Total Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Total Quantity.';
                 DecimalPlaces = 0 : 2;
             }
-            field("Total Amount"; Rec."BET FN Total Amount")
+            field("BET FN Total Amount"; Rec."BET FN Total Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Total Amount.';
                 BlankZero = true;
             }
-            field("Total Amount (LCY)"; Rec."BET FN Total Amount LCY")
+            field("BET FN Total Amount LCY"; Rec."BET FN Total Amount LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Total Amount (LCY).';
                 BlankZero = true;
             }
-            field("Transport Method"; Rec."BET FN Transport Method")
+            field("BET FN Transport Method"; Rec."BET FN Transport Method")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Method.';
             }
-            field("Transport Reference"; Rec."BET FN Transport Reference")
+            field("BET FN Transport Reference"; Rec."BET FN Transport Reference")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Reference.';
             }
-            field("Est. Time of Departure ETD"; Rec."BET FN Estimated Time Of Dep")
+            field("BET FN Estimated Time Of Dep"; Rec."BET FN Estimated Time Of Dep")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Est. Time of Departure ETD".';
             }
-            field("Port of Departure"; Rec."BET FN Port Of Departure")
+            field("BET FN Port Of Departure"; Rec."BET FN Port Of Departure")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Port of Departure.';
             }
-            field("Port of Arrival"; Rec."BET FN Port Of Arrival")
+            field("BET FN Port Of Arrival"; Rec."BET FN Port Of Arrival")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Port of Arrival.';
             }
-            field("Estimated Time of Arrival ETA"; Rec."BET FN Estimated Time Of Arriv")
+            field("BET FN Estimated Time Of Arriv"; Rec."BET FN Estimated Time Of Arriv")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Estimated Time of Arrival ETA".';
             }
-            field("Bill of Lading No."; Rec."BET FN Bill Of Freight No")
+            field("BET FN Bill Of Freight No"; Rec."BET FN Bill Of Freight No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bill of Lading No.';
             }
-            field("Container Type"; Rec."BET FN Container Type")
+            field("BET FN Container Type"; Rec."BET FN Container Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Container Type.';
             }
-            field("Container No."; Rec."BET FN Container No")
+            field("BET FN Container No"; Rec."BET FN Container No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Container No.';
             }
-            field("Customs Registration No."; Rec."BET FN Customers Regn No")
+            field("BET FN Customers Regn No"; Rec."BET FN Customers Regn No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customs Registration No.';
             }
-            field("No. of Boxes"; Rec."BET FN No Of Boxes")
+            field("BET FN No Of Boxes"; Rec."BET FN No Of Boxes")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the number of Boxes.';
             }
-            field("Type of shipment"; Rec."BET FN Type Of Shipment")
+            field("BET FN Type Of Shipment"; Rec."BET FN Type Of Shipment")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Type of shipment.';
             }
-            field("Unit Volume"; Rec."BET FN Unit Volume")
+            field("BET FN Unit Volume"; Rec."BET FN Unit Volume")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Unit Volume.';
             }
-            field(Weight; Rec."BET FN Weight")
+            field("BET FN Weight"; Rec."BET FN Weight")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Weight.';
@@ -147,11 +147,11 @@ pageextension 5407825 "BET FN Posted Whse Rcpt Lt Ext" extends "Posted Whse. Rec
 
         addlast("&Receipt")
         {
-            action("Qualitätskontrollen")
+            action("BET FN Quality Checks")
             {
                 ApplicationArea = All;
-                Caption = 'Qualitätskontrollen';
-                Tooltip = 'Qualitätskontrollen';
+                Caption = 'Quality Checks';
+                Tooltip = 'Quality Checks';
                 Image = Documents;
                 RunObject = Page "BET FN Quality Checksum";
                 RunPageLink = "Posted Whse. Receipt No." = FIELD("No.");

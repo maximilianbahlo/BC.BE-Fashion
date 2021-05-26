@@ -8,7 +8,7 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
     {
         addafter("No.")
         {
-            field("No. 2"; Rec."BET FN No 2")
+            field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
@@ -17,32 +17,32 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
 
         addafter("Variant Code")
         {
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; Rec."BET FN Colour Description")
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
+            field("BET FN Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Statistic Colour Code.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; Rec."BET FN EAN Code")
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -51,12 +51,12 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
 
         addafter("Unit Cost (LCY)")
         {
-            field("Component Price (LCY)"; Rec."BET FN Component Price LCY")
+            field("BET FN Component Price LCY"; Rec."BET FN Component Price LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Component Price (LCY).';
             }
-            field("Overhead Rate"; Rec."Overhead Rate")
+            field("BET FN Overhead Rate"; Rec."Overhead Rate")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Overhead Rate.';

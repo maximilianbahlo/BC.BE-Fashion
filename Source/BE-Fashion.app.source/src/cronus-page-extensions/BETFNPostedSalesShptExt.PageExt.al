@@ -8,7 +8,7 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
     {
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -17,12 +17,12 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
 
         addlast(Billing)
         {
-            field("Amount (LCY)"; Rec."BET FN Amount LCY")
+            field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount (LCY).';
             }
-            field(Amount; Rec."BET FN Amount")
+            field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount.';
@@ -34,7 +34,7 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
     {
         addlast(navigation)
         {
-            group(EDI)
+            group("BET FN EDI")
             {
                 Caption = 'EDI';
                 action("BET FN OUT DESADV")
@@ -55,7 +55,7 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
 
         addafter("F&unctions")
         {
-            group(Action5079201)
+            group("BET FN EDI2")
             {
                 Caption = 'EDI';
                 action("BET FN Create OUT DESADV")

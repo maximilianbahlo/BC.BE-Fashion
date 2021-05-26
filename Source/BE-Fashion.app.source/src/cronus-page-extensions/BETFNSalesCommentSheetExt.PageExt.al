@@ -8,39 +8,39 @@ pageextension 5407893 "BET FN Sales Comment Sheet Ext" extends "Sales Comment Sh
     {
         addafter(Comment)
         {
-            field("Source Document Type"; Rec."BET FN Source Document Type")
+            field("BET FN Source Document Type"; Rec."BET FN Source Document Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Document Type.';
                 Visible = ControlVisible_G;
             }
-            field("Source No."; Rec."BET FN Source No")
+            field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source No.';
                 Visible = ControlVisible_G;
             }
-            field("Order Confirmation"; Rec."BET FN Order Confirmation")
+            field("BET FN Order Confirmation"; Rec."BET FN Order Confirmation")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for an Order Confirmation.';
             }
-            field("Picking Document"; Rec."BET FN Picking Document")
+            field("BET FN Picking Document"; Rec."BET FN Picking Document")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for a Picking Document.';
             }
-            field("Delivery Note"; Rec."BET FN Delivery Note")
+            field("BET FN Delivery Note"; Rec."BET FN Delivery Note")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for a Delivery Note.';
             }
-            field(Invoice; Rec."BET FN Invoice")
+            field("BET FN Invoice"; Rec."BET FN Invoice")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for a Invoice.';
             }
-            field("Credit Memo"; Rec."BET FN Credit Memo")
+            field("BET FN Credit Memo"; Rec."BET FN Credit Memo")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the comment is for a Credit Memo.';

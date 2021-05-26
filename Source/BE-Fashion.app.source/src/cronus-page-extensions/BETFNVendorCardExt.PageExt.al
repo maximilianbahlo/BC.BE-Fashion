@@ -8,12 +8,12 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
     {
         addafter(Control16)
         {
-            field("Def. Condition"; Rec."BET FN Def Condition")
+            field("BET FN Def Condition"; Rec."BET FN Def Condition")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the default Condition.';
             }
-            field("Sanction Template No."; Rec."BET FN Sanction Template No")
+            field("BET FN Sanction Template No"; Rec."BET FN Sanction Template No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Sanction Template No.';
@@ -22,85 +22,85 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
 
         addafter("Address & Contact")
         {
-            group(Fashion)
+            group("BET FN Fashion")
             {
                 Caption = 'Fashion';
-                field("Vendor Type"; Rec."BET FN Vendor Type")
+                field("BET FN Vendor Type"; Rec."BET FN Vendor Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Type.';
                     Importance = Promoted;
                 }
-                field("No. of Agencies Assigned"; Rec."BET FN No Of Agencies Assigned")
+                field("BET FN No Of Agencies Assigned"; Rec."BET FN No Of Agencies Assigned")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Agencies Assigned.';
                 }
-                field("No. of Factories Assigned"; Rec."BET FN No Of Factories Assgd")
+                field("BET FN No Of Factories Assgd"; Rec."BET FN No Of Factories Assgd")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Factories Assigned.';
                 }
-                field("Supplier of Goods"; Rec."BET FN Supplier Of Goods")
+                field("BET FN Supplier Of Goods"; Rec."BET FN Supplier Of Goods")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Supplier of Goods.';
                 }
-                field("Factory Certified"; Rec."BET FN Factory Certified")
+                field("BET FN Factory Certified"; Rec."BET FN Factory Certified")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the factory is certified.';
                 }
-                field("Certification No."; Rec."BET FN Certification No")
+                field("BET FN Certification No"; Rec."BET FN Certification No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Certification No.';
                 }
-                field("Use Vendor Colours"; Rec."BET FN Use Vendor Colours")
+                field("BET FN Use Vendor Colours"; Rec."BET FN Use Vendor Colours")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Vendor Colours are used.';
                 }
-                field("Unified Vendor Colour List"; Rec."BET FN Unified Vend Colour Lt")
+                field("BET FN Unified Vend Colour Lt"; Rec."BET FN Unified Vend Colour Lt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a unified vendor colour list is used.';
                 }
-                field("Purchase only allowed Variants"; Rec."BET FN Purch Only Allowd Vrnts")
+                field("BET FN Purch Only Allowd Vrnts"; Rec."BET FN Purch Only Allowd Vrnts")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if only allowed item variants can be purchased.';
                 }
-                field("Prod. Component Location Code"; Rec."BET FN Prodctn Comp Loc Code")
+                field("BET FN Prodctn Comp Loc Code"; Rec."BET FN Prodctn Comp Loc Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Product Component Location Code.';
                 }
             }
-            group(EDI)
+            group("BET FN EDI")
             {
                 Caption = 'EDI';
-                field("Retail Consigment Type"; Rec."BET FN Retail Consignment Type")
+                field("BET FN Retail Consignment Type"; Rec."BET FN Retail Consignment Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Retail Consigment Type.';
                 }
-                field("Retail Consigment Net Margin"; Rec."BET FN Retail Consgt Net Marg")
+                field("BET FN Retail Consgt Net Marg"; Rec."BET FN Retail Consgt Net Marg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Retail Consigment Net Margin.';
                 }
-                field("Process POS Return Sale per"; Rec."BET FN Procs POS Ret Sale Per")
+                field("BET FN Procs POS Ret Sale Per"; Rec."BET FN Procs POS Ret Sale Per")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the processing type of returned sales at the POS.';
                 }
-                field("EDI Partner Code"; Rec."BET FN EDI Partner Code")
+                field("BET FN EDI Partner Code"; Rec."BET FN EDI Partner Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the EDI Partner Code.';
                 }
-                field("No. of Vendor GLN"; Rec."BET FN No Of Vendor GLN")
+                field("BET FN No Of Vendor GLN"; Rec."BET FN No Of Vendor GLN")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Vendor GLN.';
@@ -110,7 +110,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -119,7 +119,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -128,7 +128,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -137,12 +137,12 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
 
         addafter("Delivery Reminder Terms")
         {
-            field("Shipping Agent Code"; Rec."Shipping Agent Code")
+            field("BET FN Shipping Agent Code"; Rec."Shipping Agent Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Agent Code.';
             }
-            field("Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
+            field("BET FN Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Agent Name.';
@@ -211,7 +211,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
 
         addafter(Documents)
         {
-            group("<Action1117300019>")
+            group("BET FN Information")
             {
                 Caption = 'Information';
                 action("BET FN Pu&rchase Order Statistic")
@@ -251,7 +251,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
 
         addafter("Item &Tracking Entries")
         {
-            group("Posted Documents")
+            group("BET FN Posted Documents")
             {
                 Caption = 'Posted Documents';
                 Image = PostedOrder;
@@ -295,9 +295,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
                     RunPageView = SORTING("Buy-from Vendor No.");
                 }
-            }
-            separator(Action5079338)
-            {
             }
             action("BET FN Purchase Order Archive")
             {

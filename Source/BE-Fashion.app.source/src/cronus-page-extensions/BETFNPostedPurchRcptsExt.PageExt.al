@@ -8,52 +8,52 @@ pageextension 5407747 "BET FN Posted Purch Rcpts Ext" extends "Posted Purchase R
     {
         addafter("Shipment Method Code")
         {
-            field("Payment Terms Code"; Rec."Payment Terms Code")
+            field("BET FN Payment Terms Code"; Rec."Payment Terms Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Code.';
             }
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
             }
-            field("Payment Method Code"; Rec."Payment Method Code")
+            field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Code.';
             }
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
             }
-            field("Payment Discount %"; Rec."Payment Discount %")
+            field("BET FN Payment Discount"; Rec."Payment Discount %")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Discount %.';
             }
-            field("Received Not Invoiced"; Rec."BET FN Received Not Invoiced")
+            field("BET FN Received Not Invoiced"; Rec."BET FN Received Not Invoiced")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the line is received but not invoiced.';
             }
-            field("Currency Code"; Rec."Currency Code")
+            field("BET FN Currency Code"; Rec."Currency Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Currency Code.';
             }
-            field("Currency Factor"; Rec."Currency Factor")
+            field("BET FN Currency Factor"; Rec."Currency Factor")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Currency Factor.';
             }
-            field("Amount (LCY)"; Rec."BET FN Amount LCY")
+            field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount (LCY).';
             }
-            field(Amount; Rec."BET FN Amount")
+            field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount.';

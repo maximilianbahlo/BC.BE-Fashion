@@ -19,7 +19,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("No.")
         {
-            field("Order Type (variable)"; Rec."BET FN Order Type Variable")
+            field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Type (variable).';
@@ -52,7 +52,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Sell-to Customer Name")
         {
-            field("Sell-to Customer Name 2"; Rec."Sell-to Customer Name 2")
+            field("BET FN Sell-to Customer Name 2"; Rec."Sell-to Customer Name 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Sell-to Customer Name 2.';
@@ -67,22 +67,22 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Document Date")
         {
-            field(Priority; Rec."BET FN Priority")
+            field("BET FN Priority"; Rec."BET FN Priority")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Priority.';
             }
-            field("Order Season"; Rec."BET FN Order Season")
+            field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
             }
-            field("Block Order"; Rec."BET FN Block Order")
+            field("BET FN Block Order"; Rec."BET FN Block Order")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the sales order is a Block Order.';
             }
-            field("Per Order one Whs.Shipment"; Rec."BET FN Per Order One Whse Shpt")
+            field("BET FN Per Order One Whse Shpt"; Rec."BET FN Per Order One Whse Shpt")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies that a warehouse shipment contains only lines from a single sales order and not from multiple sales orders.';
@@ -96,7 +96,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -105,7 +105,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -114,10 +114,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Work Description")
         {
-            group("Fast Entry")
+            group("BET FN Fast Entry")
             {
                 Caption = 'Fast Entry';
-                field(FastEntry; ItemNo2_G)
+                field("BET FN FastEntry"; ItemNo2_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
@@ -141,7 +141,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addlast("Invoice Details")
         {
-            field("Customer Price Group"; Rec."Customer Price Group")
+            field("BET FN Customer Price Group"; Rec."Customer Price Group")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customer Price Group.';
@@ -150,7 +150,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -159,7 +159,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addfirst(Control82)
         {
-            field("Bill-to Customer No."; Rec."Bill-to Customer No.")
+            field("BET FN Bill-to Customer No."; Rec."Bill-to Customer No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bill-to Customer No.';
@@ -174,7 +174,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter("Bill-to Name")
         {
-            field("Bill-to Name 2"; Rec."Bill-to Name 2")
+            field("BET FN Bill-to Name 2"; Rec."Bill-to Name 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bill-to Name 2.';
@@ -189,20 +189,20 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addlast("Shipping and Billing")
         {
-            field("Collective Delivery"; Rec."BET FN Collective Delivery")
+            field("BET FN Collective Delivery"; Rec."BET FN Collective Delivery")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if Collective Delivery is used.';
             }
-            group(Transfer)
+            group("BET FN Transfer")
             {
                 Caption = 'Transfer';
-                field("Transfer Customer"; Rec."BET FN Transfer Customer")
+                field("BET FN Transfer Customer"; Rec."BET FN Transfer Customer")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the customer is a transfer customer.';
                 }
-                field("Transfer Cust. Location Code"; Rec."BET FN Transfer Cust Loc Code")
+                field("BET FN Transfer Cust Loc Code"; Rec."BET FN Transfer Cust Loc Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code of the Transfer Customer.';
@@ -221,96 +221,96 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addlast(content)
         {
-            group("Miscal.")
+            group("BET FN Miscal.")
             {
                 Caption = 'Miscal.';
-                field("Customer Type"; Rec."BET FN Customer Type")
+                field("BET FN Customer Type"; Rec."BET FN Customer Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Type.';
                 }
-                field("Business Type"; Rec."BET FN Business Type")
+                field("BET FN Business Type"; Rec."BET FN Business Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Business Type.';
                 }
-                field("Agent No."; Rec."BET FN Agent No")
+                field("BET FN Agent No"; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Agent No.';
                 }
-                field("Option Order"; Rec."BET FN Option Order")
+                field("BET FN Option Order"; Rec."BET FN Option Order")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the document is an Option Order.';
                 }
-                field("Option Order End Date"; Rec."BET FN Option Order End Date")
+                field("BET FN Option Order End Date"; Rec."BET FN Option Order End Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the ending date of the Option Order.';
                 }
-                field("Only One Shipment allowed"; Rec."BET FN Only One Shpt Allowd")
+                field("BET FN Only One Shpt Allowd"; Rec."BET FN Only One Shpt Allowd")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if only a single sales shipment is allowed for this sales order.';
                 }
-                field("Customer Block Reason Code"; Rec."BET FN Customer Block Rsn Code")
+                field("BET FN Customer Block Rsn Code"; Rec."BET FN Customer Block Rsn Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Block Reason Code.';
                     Editable = false;
                     Importance = Additional;
                 }
-                field("Customer Block Reason Descript"; Rec."BET FN Customer Block Rsn Desc")
+                field("BET FN Customer Block Rsn Desc"; Rec."BET FN Customer Block Rsn Desc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customer Block Reason Description.';
                 }
-                field("Supplier Condition"; Rec."BET FN Supplier Condition")
+                field("BET FN Supplier Condition"; Rec."BET FN Supplier Condition")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Supplier Condition.';
                 }
-                field("Discount Type"; Rec."BET FN Discount Type")
+                field("BET FN Discount Type"; Rec."BET FN Discount Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Discount Type.';
                 }
-                field("1. Discount %"; Rec."BET FN Discount 1 Pctg")
+                field("BET FN Discount 1 Pctg"; Rec."BET FN Discount 1 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 1. Discount %.';
                 }
-                field("2. Discount %"; Rec."BET FN Discount 2 Pctg")
+                field("BET FN Discount 2 Pctg"; Rec."BET FN Discount 2 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 2. Discount %.';
                 }
-                field("3. Discount %"; Rec."BET FN Discount 3 Pctg")
+                field("BET FN Discount 3 Pctg"; Rec."BET FN Discount 3 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 3. Discount %.';
                 }
-                field("4. Discount %"; Rec."BET FN Discount 4 Pctg")
+                field("BET FN Discount 4 Pctg"; Rec."BET FN Discount 4 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 4. Discount %.';
                 }
-                field("5. Discount %"; Rec."BET FN Discount 5 Pctg")
+                field("BET FN Discount 5 Pctg"; Rec."BET FN Discount 5 Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 5. Discount %.';
                 }
-                field("Whole Discount %"; Rec."BET FN Whole Discount Pctg")
+                field("BET FN Whole Discount Pctg"; Rec."BET FN Whole Discount Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Whole Discount %.';
                 }
             }
-            group("Item Scan")
+            group("BET FN Item Scan")
             {
                 Caption = 'Item Scan';
-                field(OpenMatrix_G; OpenMatrix_G)
+                field("BET FN OpenMatrix"; OpenMatrix_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the matrix will be opened.';
@@ -322,7 +322,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                             Cancel_G := false;
                     end;
                 }
-                field(ScannFieldFocusHandler; Barcode_G)
+                field("BET FN ScannFieldFocusHandler"; Barcode_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Scannfeld.';
@@ -358,52 +358,52 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         CurrPage.Update(false);
                     end;
                 }
-                field(Cancel_G; Cancel_G)
+                field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the scanned item will be cancelled.';
                     Caption = 'Cancel';
                 }
-                group(Information)
+                group("BET FN Information")
                 {
                     Caption = 'Information';
                     Editable = false;
-                    field(LastScanItemNo_G; LastScanItemNo_G)
+                    field("BET FN LastScanItemNo"; LastScanItemNo_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
-                    field(LastScanItemDescription_G; LastScanItemDescription_G)
+                    field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the item description of the scanned item.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
-                    field("LastScanColour_G + '  ' + LastScanColourText_G"; LastScanColour_G + '  ' + LastScanColourText_G)
+                    field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the colour of the scanned item.';
                         Caption = 'Colour';
                         Editable = false;
                     }
-                    field(LastScanSize_G; LastScanSize_G)
+                    field("BET FN LastScanSize"; LastScanSize_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the size of the scanned item.';
                         Caption = 'Size';
                         Editable = false;
                     }
-                    field(LastEAN_G; LastEAN_G)
+                    field("BET FNLastEAN"; LastEAN_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the EAN of the scanned item.';
                         Caption = 'Barcode';
                         Editable = false;
                     }
-                    field(QtyScannedLastSKU_G; QtyScannedLastSKU_G)
+                    field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of the scanned item.';
@@ -412,7 +412,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                     }
-                    field(QtyTotalScanned_G; QtyTotalScanned_G)
+                    field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the total scanned quantity.';
@@ -434,7 +434,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             //     SubPageLink = "Item Filter" = FIELD("No."),
             //                   "Colour Filter" = FIELD(Colour);
             // }
-            part(ItemPicturePart; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 Provider = SalesLines;
@@ -518,7 +518,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addafter(History)
         {
-            group(Distribution)
+            group("BET FN Distribution")
             {
                 Caption = 'Distribution';
                 action("BET FN Distribution For This Order")
@@ -592,7 +592,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     RunPageMode = View;
                 }
             }
-            group(EDI)
+            group("BET FN EDI2")
             {
                 Caption = 'EDI';
                 action("BET FN OUT ORDRSP")
@@ -710,7 +710,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     // ... Fashion BEDAV YB 29.11.2016
                 end;
             }
-            group("Put Quantity")
+            group("BET FN Put Quantity")
             {
                 Caption = 'Put Quantity';
                 Image = AutofillQtyToHandle;
@@ -884,7 +884,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addlast("&Order Confirmation")
         {
-            group(Action1119402072)
+            group("BET FN EDI")
             {
                 Caption = 'EDI';
                 action("BET FN Create OUT ORDRSP")
@@ -908,7 +908,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addlast("F&unctions")
         {
-            group(Print)
+            group("BET FN Print")
             {
                 Caption = 'Print';
                 action("BET FN Create Shipping Label")

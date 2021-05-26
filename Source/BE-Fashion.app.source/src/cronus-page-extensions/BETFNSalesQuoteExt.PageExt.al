@@ -8,7 +8,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
     {
         addafter("No.")
         {
-            field("Order Type (variable)"; Rec."BET FN Order Type Variable")
+            field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Type (variable).';
@@ -30,7 +30,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter("No. of Archived Versions")
         {
-            field("Order Season"; Rec."BET FN Order Season")
+            field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
@@ -39,10 +39,10 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter("Work Description")
         {
-            group("Fast Entry")
+            group("BET FN Fast Entry")
             {
                 Caption = 'Fast Entry';
-                field(FastEntry; ItemNo2_G)
+                field("BET FN FastEntry"; ItemNo2_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
@@ -67,7 +67,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -76,7 +76,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter("Tax Area Code")
         {
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -85,7 +85,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter(Control49)
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -94,10 +94,10 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter("Foreign Trade")
         {
-            group(Control5079212)
+            group("BET FN EDI")
             {
                 Caption = 'EDI';
-                field("PRICAT Catalog"; Rec."BET FN PRICAT Catalog")
+                field("BET FN PRICAT Catalog"; Rec."BET FN PRICAT Catalog")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if this sales quote is used as an PRICAT Catalog.';
@@ -107,7 +107,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addfirst(factboxes)
         {
-            part(Control5079320; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 Provider = SalesLines;
@@ -120,7 +120,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
     {
         addafter(Action59)
         {
-            group(EDI)
+            group("BET FN EDI2")
             {
                 Caption = 'EDI';
                 action("BET FN OUT PRICAT")
@@ -142,7 +142,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
         addafter("F&unctions")
         {
-            group(Action5079305)
+            group("BET FN PRICAT")
             {
                 Caption = 'EDI';
                 action("BET FN Create PRICAT Catalog")

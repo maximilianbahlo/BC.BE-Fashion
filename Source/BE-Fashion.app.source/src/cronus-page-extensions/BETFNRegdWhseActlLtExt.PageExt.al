@@ -8,35 +8,35 @@ pageextension 5407888 "BET FN Regd Whse Actl Lt Ext" extends "Registered Whse. A
     {
         addafter("No. Series")
         {
-            field("Process Type"; Rec."BET FN Process Type")
+            field("BET FN Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Process Type.';
             }
-            field("Registering Date"; Rec."Registering Date")
+            field("BET FN Registering Date"; Rec."Registering Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Registering Date.';
                 Visible = false;
             }
-            field("Registering Time"; Rec."BET FN Registering Time")
+            field("BET FN Registering Time"; Rec."BET FN Registering Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Registering Time.';
                 Visible = false;
             }
-            field("Registering by User"; Rec."BET FN Registering By User")
+            field("BET FN Registering By User"; Rec."BET FN Registering By User")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the user that has registered the document.';
                 Visible = false;
             }
-            field("Transport Medium"; Rec."BET FN Transport Medium")
+            field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium.';
             }
-            field("Transport Medium Description"; Rec."BET FN Transport Medium Desc")
+            field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium Description.';

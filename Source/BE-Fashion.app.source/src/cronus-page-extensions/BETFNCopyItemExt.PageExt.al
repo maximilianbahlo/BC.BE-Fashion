@@ -24,7 +24,7 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
 
         addafter(ItemVariants)
         {
-            field("Copy selected variants"; Rec."BET FN Copy Selected Variants")
+            field("BET FN Copy Selected Variants"; Rec."BET FN Copy Selected Variants")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the selected variants will be copied.';
@@ -37,7 +37,7 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
                     end;
                 end;
             }
-            field("Copy only colours"; Rec."BET FN Copy Only Colours")
+            field("BET FN Copy Only Colours"; Rec."BET FN Copy Only Colours")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if only colours will be copied.';
@@ -53,7 +53,7 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
         }
         addlast(General)
         {
-            field("Copy fashion docs"; Rec."BET FN Copy Fashion Documents")
+            field("BET FN Copy Fashion Documents"; Rec."BET FN Copy Fashion Documents")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the fashion documents will be copied.';
@@ -61,7 +61,7 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
         }
         addafter(Extended)
         {
-            part(CopyItemSubform; "BET FN Copy Item Subpage Ext")
+            part("BET FN CopyItemSubform"; "BET FN Copy Item Subpage Ext")
             {
                 ApplicationArea = All;
                 Editable = false;
@@ -75,6 +75,6 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
 
     trigger OnClosePage()
     begin
-        Rec."BET FN Selected Variants Fltr" := CurrPage.CopyItemSubform.Page.GetSelectionFilter();
+        Rec."BET FN Selected Variants Fltr" := CurrPage."BET FN CopyItemSubform".Page.GetSelectionFilter();
     end;
 }

@@ -8,13 +8,13 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
     {
         addafter("Source No.")
         {
-            field("Order No."; Rec."BET FN Order No")
+            field("BET FN Order No"; Rec."BET FN Order No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order No.';
                 Editable = false;
             }
-            field("Order Line No."; Rec."BET FN Order Line No")
+            field("BET FN Order Line No"; Rec."BET FN Order Line No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Line No.';
@@ -24,12 +24,12 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter("Item No.")
         {
-            field("Item No. 2"; Rec."BET FN Item No 2")
+            field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
             }
-            field("Vendor Item No."; Rec."BET FN Vendor Item No")
+            field("BET FN Vendor Item No"; Rec."BET FN Vendor Item No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Item No.';
@@ -38,17 +38,17 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter("Variant Code")
         {
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
@@ -57,17 +57,17 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter(Description)
         {
-            field("Vendor Colour Code"; Rec."BET FN Vendor Colour Code")
+            field("BET FN Vendor Colour Code"; Rec."BET FN Vendor Colour Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Code.';
             }
-            field("Vendor Colour Description"; Rec."BET FN Vendor Colour Desc")
+            field("BET FN Vendor Colour Desc"; Rec."BET FN Vendor Colour Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Description.';
             }
-            field("EAN-Code"; Rec."BET FN EAN Code")
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -76,7 +76,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter("Qty. to Receive")
         {
-            field("Change Outstanding Qty"; Rec."BET FN Change Outstanding Qty")
+            field("BET FN Change Outstanding Qty"; Rec."BET FN Change Outstanding Qty")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if outstanding quantity should be changed.';
@@ -85,7 +85,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 
         addafter("Qty. per Unit of Measure")
         {
-            field("Qty. to Receive Part QM"; Rec."BET FN Quantity To Rc Part QM")
+            field("BET FN Quantity To Rc Part QM"; Rec."BET FN Quantity To Rc Part QM")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Qty. to Receive Part QM".';
@@ -98,7 +98,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
     {
         addfirst(processing)
         {
-            group(Functions)
+            group("BET FN Functions")
             {
                 Caption = 'Functions';
                 Image = "Action";

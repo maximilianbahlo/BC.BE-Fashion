@@ -8,7 +8,7 @@ pageextension 5407826 "BET FN Pstd Whse Rcpt Subp Ext" extends "Posted Whse. Rec
     {
         addafter("Item No.")
         {
-            field("Item No. 2"; Rec."BET FN Item No 2")
+            field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
@@ -17,42 +17,42 @@ pageextension 5407826 "BET FN Pstd Whse Rcpt Subp Ext" extends "Posted Whse. Rec
 
         addafter("Variant Code")
         {
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
                 Editable = false;
             }
-            field("Colour Description"; Rec."BET FN Colour Description")
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
                 Editable = false;
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
                 Editable = false;
             }
-            field("Serial No."; Rec."Serial No.")
+            field("BET FN Serial No."; Rec."Serial No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Serial No.';
                 Caption = 'Serial No.';
             }
-            field("Lot No."; Rec."Lot No.")
+            field("BET FN Lot No."; Rec."Lot No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot No.';
                 Caption = 'Lot No.';
             }
-            field("EAN-Code"; Rec."BET FN EAN Code")
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -72,32 +72,32 @@ pageextension 5407826 "BET FN Pstd Whse Rcpt Subp Ext" extends "Posted Whse. Rec
 
         addlast(Control1)
         {
-            field("Direct Unit Cost"; Rec."BET FN Direct Unit Cost")
+            field("BET FN Direct Unit Cost"; Rec."BET FN Direct Unit Cost")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Direct Unit Cost.';
             }
-            field("Line Discount %"; Rec."BET FN Line Discount Pctg")
+            field("BET FN Line Discount Pctg"; Rec."BET FN Line Discount Pctg")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Line Discount %.';
             }
-            field(Amount; Rec."BET FN Amount")
+            field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount.';
             }
-            field("Amount (LCY)"; Rec."BET FN Amount LCY")
+            field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount (LCY).';
             }
-            field("Qty. to Receive Part QM"; Rec."BET FN Quantity To Rc Part QM")
+            field("BET FN Quantity To Rc Part QM"; Rec."BET FN Quantity To Rc Part QM")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Qty. to Receive Part QM".';
             }
-            field("Qty. to Received Part QM"; Rec."BET FN Quantity To Rcd Part QM")
+            field("BET FN Quantity To Rcd Part QM"; Rec."BET FN Quantity To Rcd Part QM")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Qty. to Received Part QM".';

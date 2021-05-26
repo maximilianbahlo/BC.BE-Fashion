@@ -8,7 +8,7 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
     {
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -17,7 +17,7 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
 
         addafter("Shipping Agent Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -26,12 +26,12 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
 
         addafter("Shipping Agent Service Code")
         {
-            field("Payment Method Code"; Rec."Payment Method Code")
+            field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Code.';
             }
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -40,12 +40,12 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
 
         addafter("Job Queue Status")
         {
-            field("Prices Including VAT"; Rec."Prices Including VAT")
+            field("BET FN Prices Including VAT"; Rec."Prices Including VAT")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the prices include VAT.';
             }
-            field("Order Quantity"; Rec."BET FN Order Quantity")
+            field("BET FN Order Quantity"; Rec."BET FN Order Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Quantity.';
@@ -59,18 +59,18 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
 
         addafter(Amount)
         {
-            field("Amount Including VAT"; Rec."Amount Including VAT")
+            field("BET FN Amount Including VAT"; Rec."Amount Including VAT")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount Including VAT.';
                 BlankZero = true;
             }
-            field("Outstanding Order Quantity"; Rec."BET FN Outstanding Order Qty")
+            field("BET FN Outstanding Order Qty"; Rec."BET FN Outstanding Order Qty")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Outstanding Order Quantity.';
             }
-            field("Net Outstanding Order Amount"; Rec."BET FN Net Outstanding Ord Amt")
+            field("BET FN Net Outstanding Ord Amt"; Rec."BET FN Net Outstanding Ord Amt")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Net Outstanding Order Amount.';

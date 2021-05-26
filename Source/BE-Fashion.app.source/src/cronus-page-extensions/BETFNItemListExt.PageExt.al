@@ -9,7 +9,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
     {
         addafter("No.")
         {
-            field("No. 2"; Rec."No. 2")
+            field("BET FN No. 2"; Rec."No. 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
@@ -18,7 +18,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
         addafter("Vendor No.")
         {
-            field("Vendor Name"; Rec."BET FN Vendor Name")
+            field("BET FN Vendor Name"; Rec."BET FN Vendor Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Name.';
@@ -27,32 +27,32 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
         addafter("Item Category Code")
         {
-            field("Item Category Description"; Rec."BET FN Item Category Desc")
+            field("BET FN Item Category Desc"; Rec."BET FN Item Category Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item Category Description.';
             }
-            field("Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
+            field("BET FN Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Country/Region of Origin Code.';
             }
-            field("Country/Region Purchased Code"; Rec."Country/Region Purchased Code")
+            field("BET FN Country/Region Purchased Code"; Rec."Country/Region Purchased Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Country/Region Purchased Code.';
             }
-            field("Gross Weight"; Rec."Gross Weight")
+            field("BET FN Gross Weight"; Rec."Gross Weight")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Gross Weight.';
             }
-            field("Net Weight"; Rec."Net Weight")
+            field("BET FN Net Weight"; Rec."Net Weight")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Net Weight.';
             }
-            field("No Check Unit Cost necessary"; Rec."BET FN No Check Unit Cost Nec")
+            field("BET FN No Check Unit Cost Nec"; Rec."BET FN No Check Unit Cost Nec")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if a check of the Unit Cost is not necessary.';
@@ -61,57 +61,57 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
         addlast(Control1)
         {
-            field("Description 2"; Rec."Description 2")
+            field("BET FN Description 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Description 2.';
             }
-            field("Model Status"; Rec."BET FN Model Status")
+            field("BET FN Model Status"; Rec."BET FN Model Status")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Model Status.';
             }
-            field(Division; Rec."BET FN Division")
+            field("BET FN Division"; Rec."BET FN Division")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Division.';
             }
-            field("Division Description"; Rec."BET FN Division Description")
+            field("BET FN Division Description"; Rec."BET FN Division Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Division Description.';
             }
-            field("Main Waregroup"; Rec."BET FN Main Waregroup")
+            field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Main Waregroup.';
             }
-            field("Main Waregroup Description"; Rec."BET FN Main Waregroup Desc")
+            field("BET FN Main Waregroup Desc"; Rec."BET FN Main Waregroup Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Main Waregroup Description.';
             }
-            field(Brand; Rec."BET FN Brand")
+            field("BET FN Brand"; Rec."BET FN Brand")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Brand.';
             }
-            field("Brand Description"; Rec."BET FN Brand Description")
+            field("BET FN Brand Description"; Rec."BET FN Brand Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Brand Description.';
             }
-            field(Collection; Rec."BET FN Collection")
+            field("BET FN Collection"; Rec."BET FN Collection")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Collection.';
             }
-            field("Collection Description"; Rec."BET FN Collection Description")
+            field("BET FN Collection Description"; Rec."BET FN Collection Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Collection Description.';
             }
-            field(Season; Rec."BET FN Season")
+            field("BET FN Season"; Rec."BET FN Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Season.';
@@ -120,7 +120,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
         addfirst(factboxes)
         {
-            part(Control5079261; "BET FN Fashion Item Dtl Part")
+            part("BET FN Fashion Item Dtl Part"; "BET FN Fashion Item Dtl Part")
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No."),
@@ -134,7 +134,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                               "Lot No. Filter" = FIELD("Lot No. Filter"),
                               "Serial No. Filter" = FIELD("Serial No. Filter");
             }
-            part(Control5079206; "BET FN Model Assgd Colrs FactB")
+            part("BET FN Model Assgd Colrs FactB"; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("No.");
@@ -270,7 +270,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
         addfirst(Availability)
         {
-            group(Action5079301)
+            group("BET FN Inventory")
             {
                 Caption = 'Inventory';
                 Image = Inventory;
@@ -312,8 +312,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 }
             }
         }
-
-        movefirst(Action5079301; "Items b&y Location")
 
         addlast("&Item Availability by")
         {

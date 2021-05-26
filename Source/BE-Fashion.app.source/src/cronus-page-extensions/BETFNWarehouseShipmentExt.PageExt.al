@@ -8,12 +8,12 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
     {
         addafter(Status)
         {
-            field("Destination No."; Rec."BET FN Destination No")
+            field("BET FN Destination No"; Rec."BET FN Destination No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination No.';
             }
-            field("Customer Name"; Rec."BET FN Customer Name")
+            field("BET FN Customer Name"; Rec."BET FN Customer Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customer Name.';
@@ -22,26 +22,26 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
         addafter("Sorting Method")
         {
-            field("Per Order one Whs.Shipment"; Rec."BET FN Per Order One Whse Shpt")
+            field("BET FN Per Order One Whse Shpt"; Rec."BET FN Per Order One Whse Shpt")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies that a warehouse shipment contains only lines from a single sales order and not from multiple sales orders.';
                 Editable = false;
             }
-            field("Charge forward"; Rec."BET FN Charge Forward")
+            field("BET FN Charge Forward"; Rec."BET FN Charge Forward")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the Charge is forwarded.';
                 Editable = false;
             }
-            field("Customer Block Reason Code"; Rec."BET FN Customer Block Rsn Code")
+            field("BET FN Customer Block Rsn Code"; Rec."BET FN Customer Block Rsn Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customer Block Reason Code.';
                 Editable = false;
                 Importance = Additional;
             }
-            field("Customer Block Reason Descript"; Rec."BET FN Customer Block Rsn Desc")
+            field("BET FN Customer Block Rsn Desc"; Rec."BET FN Customer Block Rsn Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customer Block Reason Description.';
@@ -50,58 +50,58 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
         addafter(WhseShptLines)
         {
-            group(Shipmentaddress)
+            group("BET FN Shipment Address")
             {
-                Caption = 'Shipmentaddress';
-                field("Ship-to Name"; Rec."BET FN Ship To Name")
+                Caption = 'Shipment Address';
+                field("BET FN Ship To Name"; Rec."BET FN Ship To Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Name.';
                     Editable = false;
                 }
-                field("Ship-to Name 2"; Rec."BET FN Ship To Name 2")
+                field("BET FN Ship To Name 2"; Rec."BET FN Ship To Name 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Name 2.';
                     Editable = false;
                 }
-                field("Ship-to Address"; Rec."BET FN Ship To Address")
+                field("BET FN Ship To Address"; Rec."BET FN Ship To Address")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Address.';
                     Editable = false;
                 }
-                field("Ship-to Address 2"; Rec."BET FN Ship To Address 2")
+                field("BET FN Ship To Address 2"; Rec."BET FN Ship To Address 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Address 2.';
                     Editable = false;
                 }
-                field("Ship-to Contact"; Rec."BET FN Ship To Contact")
+                field("BET FN Ship To Contact"; Rec."BET FN Ship To Contact")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Contact.';
                     Editable = false;
                 }
-                field("Ship-to Post Code"; Rec."BET FN Ship To Posting Code")
+                field("BET FN Ship To Posting Code"; Rec."BET FN Ship To Posting Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Post Code.';
                     Editable = false;
                 }
-                field("Ship-to City"; Rec."BET FN Ship To City")
+                field("BET FN Ship To City"; Rec."BET FN Ship To City")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to City.';
                     Editable = false;
                 }
-                field("Ship-to County"; Rec."BET FN Ship To County")
+                field("BET FN Ship To County"; Rec."BET FN Ship To County")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to County.';
                     Editable = false;
                 }
-                field("Ship-to Country/Region Code"; Rec."BET FN Ship To Cntry Rgn Code")
+                field("BET FN Ship To Cntry Rgn Code"; Rec."BET FN Ship To Cntry Rgn Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship-to Country/Region Code.';
@@ -112,7 +112,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
         addfirst(Shipping)
         {
-            field("Ship. Consolidation No."; Rec."BET FN Shipment Consoldt No")
+            field("BET FN Shipment Consoldt No"; Rec."BET FN Shipment Consoldt No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Consolidation No.';
@@ -127,53 +127,53 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
         addafter("Shipment Method Code")
         {
-            field("Payment Terms Code"; Rec."BET FN Payment Terms Code")
+            field("BET FN Payment Terms Code"; Rec."BET FN Payment Terms Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Code.';
             }
-            field("Payment Method Code"; Rec."BET FN Payment Method Code")
+            field("BET FN Payment Method Code"; Rec."BET FN Payment Method Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Code.';
             }
-            field("Currency Code"; Rec."BET FN Currency Code")
+            field("BET FN Currency Code"; Rec."BET FN Currency Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Currency Code.';
                 Editable = false;
             }
-            field("Collective Delivery"; Rec."BET FN Collective Delivery")
+            field("BET FN Collective Delivery"; Rec."BET FN Collective Delivery")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if Collective Delivery is used.';
                 Editable = false;
             }
-            group("1 Step Multipicking")
+            group("BET FN 1 Step Multipicking")
             {
                 Caption = '1 Step Multipicking';
-                field("1 Step Multip. Doc. No."; Rec."BET FN 1MP Document No")
+                field("BET FN 1MP Document No"; Rec."BET FN 1MP Document No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "1 Step Multip. Doc. No.".';
                 }
             }
-            group("2 Step Multipicking")
+            group("BET FN 2 Step Multipicking")
             {
                 Caption = '2 Step Multipicking';
-                field("2 Step Multip. Whse. Act. Doc."; Rec."BET FN 2MP Whse Activ Doc")
+                field("BET FN 2MP Whse Activ Doc"; Rec."BET FN 2MP Whse Activ Doc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "2 Step Multip. Whse. Act. Doc.".';
                     Editable = false;
                 }
-                field("2 Step Multip. P. W. Act. Doc."; Rec."BET FN 2MP Pstd Whse Activ Doc")
+                field("BET FN 2MP Pstd Whse Activ Doc"; Rec."BET FN 2MP Pstd Whse Activ Doc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "2 Step Multip. P. W. Act. Doc.".';
                     Editable = false;
                 }
-                field("2 Step Multip. Pick From Bin"; Rec."BET FN 2MP Pick From Bin")
+                field("BET FN 2MP Pick From Bin"; Rec."BET FN 2MP Pick From Bin")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "2 Step Multip. Pick From Bin".';
@@ -184,133 +184,133 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
         addafter(Shipping)
         {
-            group(Prepayment)
+            group("BET FN Prepayment")
             {
                 Caption = 'Prepayment';
-                field("Prepayment Necessary"; Rec."BET FN Prepayment Necessary")
+                field("BET FN Prepayment Necessary"; Rec."BET FN Prepayment Necessary")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a prepayment is necessary.';
                     Editable = false;
                 }
-                field("Prepayment Invoice Posted"; Rec."BET FN Prepayment Invoice Pstd")
+                field("BET FN Prepayment Invoice Pstd"; Rec."BET FN Prepayment Invoice Pstd")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the prepayment invoice was posted.';
                     Editable = false;
                 }
-                field("Prepayment Invoice No."; Rec."BET FN Prepayment Invoice No")
+                field("BET FN Prepayment Invoice No"; Rec."BET FN Prepayment Invoice No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepayment Invoice No.';
                 }
-                field("Prepayment Cr. Memo Posted"; Rec."BET FN Prepayment Cr Memo Pstd")
+                field("BET FN Prepayment Cr Memo Pstd"; Rec."BET FN Prepayment Cr Memo Pstd")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the the prepayment Credit Memo was posted.';
                     Editable = false;
                 }
-                field("Prepayment Cr. Memo No."; Rec."BET FN Prepayment Cr Memo No")
+                field("BET FN Prepayment Cr Memo No"; Rec."BET FN Prepayment Cr Memo No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Prepayment Cr. Memo No.';
                 }
-                field("Advance Prepayments"; Rec."BET FN Advance Prepayments")
+                field("BET FN Advance Prepayments"; Rec."BET FN Advance Prepayments")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies whether the prepayment has been made.';
                 }
-                field("Advance Prepayments from"; Rec."BET FN Advance Prepayments Frm")
+                field("BET FN Advance Prepayments Frm"; Rec."BET FN Advance Prepayments Frm")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies who made the prepayment.';
                     Editable = false;
                 }
-                field("Advance Prepayments at"; Rec."BET FN Advance Prepayments At")
+                field("BET FN Advance Prepayments At"; Rec."BET FN Advance Prepayments At")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies when the prepayment has been made.';
                     Editable = false;
                 }
             }
-            group(Information)
+            group("BET FN Information")
             {
                 Caption = 'Information';
-                field("Total Quantity"; Rec."BET FN Total Quantity")
+                field("BET FN Total Quantity"; Rec."BET FN Total Quantity")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Quantity.';
                 }
-                field("Total Qty. To Ship"; Rec."BET FN Total Quantity To Ship")
+                field("BET FN Total Quantity To Ship"; Rec."BET FN Total Quantity To Ship")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the total quantity that will be shipped.';
                 }
-                field("Total Qty. Shipped"; Rec."BET FN Total Quantity Shipped")
+                field("BET FN Total Quantity Shipped"; Rec."BET FN Total Quantity Shipped")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the total quantity that is shipped.';
                 }
-                field("Pickinglist Printed"; Rec."BET FN Picking List Printed")
+                field("BET FN Picking List Printed"; Rec."BET FN Picking List Printed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Pickinglist was printed.';
                     Editable = false;
                 }
-                field("First Printdate Pickinglist"; Rec."BET FN First Print D Pickg Lt")
+                field("BET FN First Print D Pickg Lt"; Rec."BET FN First Print D Pickg Lt")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the first printing date of the Pickinglist.';
                     Editable = false;
                 }
-                field("No. Printed"; Rec."BET FN No Printed")
+                field("BET FN No Printed"; Rec."BET FN No Printed")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of prints.';
                     Editable = false;
                 }
             }
-            group("Credit Limit")
+            group("BET FN Credit Limit")
             {
                 Caption = 'Credit Limit';
-                field("Credit Limit Exceeding %"; Rec."BET FN Credit Limit Excdg Pctg")
+                field("BET FN Credit Limit Excdg Pctg"; Rec."BET FN Credit Limit Excdg Pctg")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Credit Limit Exceeding %.';
                 }
-                field("Due Balance"; Rec."BET FN Due Balance")
+                field("BET FN Due Balance"; Rec."BET FN Due Balance")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies "Due Balance".';
                 }
-                field(Blocked; Rec."BET FN Blocked")
+                field("BET FN Blocked"; Rec."BET FN Blocked")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the warehouse shipment is blocked.';
                 }
             }
             #region [pmde]
-            group(MDE)
+            group("BET FN MDE")
             {
                 Caption = 'MDE';
-                field("Picking Type"; Rec."BET FN Picking Type")
+                field("BET FN Picking Type"; Rec."BET FN Picking Type")
                 {
                     ToolTip = 'Specifies the Picking Type.';
                     ApplicationArea = All;
                 }
-                field("Shipping No. Series"; Rec."Shipping No. Series")
+                field("BET FN Shipping No. Series"; Rec."Shipping No. Series")
                 {
                     Importance = Additional;
                     ToolTip = 'Specifies the Shipping No. Series.';
                     ApplicationArea = All;
                 }
-                field("Shipping No."; Rec."Shipping No.")
+                field("BET FN Shipping No."; Rec."Shipping No.")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Shipping No.';
                     ApplicationArea = All;
                 }
-                field("Zone for Picking"; Rec."BET FN Zone For Picking")
+                field("BET FN Zone For Picking"; Rec."BET FN Zone For Picking")
                 {
                     ToolTip = 'Specifies the Zone for Picking.';
                     ApplicationArea = All;
@@ -321,14 +321,14 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
         addfirst(factboxes)
         {
-            part(Control5079227; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 Provider = WhseShptLines;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
-            part(Control5079228; "Item Replenishment FactBox")
+            part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = WhseShptLines;
@@ -403,7 +403,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
         addafter("&Shipment")
         {
-            group(Customer)
+            group("BET FN Customer")
             {
                 Caption = 'Customer';
                 action("BET FN Comment")

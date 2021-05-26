@@ -8,7 +8,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
     {
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -17,10 +17,10 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
 
         addafter(Application)
         {
-            group(Item)
+            group("BET FN Item")
             {
                 Caption = 'Item';
-                field(ScanField; Barcode_G)
+                field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Scanfield.';
@@ -41,7 +41,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                         CurrPage.Update(false);
                     end;
                 }
-                field(Cancel_G; Cancel_G)
+                field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the scanned item will be cancelled.';
@@ -52,13 +52,13 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
 
         addfirst(factboxes)
         {
-            part(Control5079200; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");
             }
-            part(Control5079205; "Item Replenishment FactBox")
+            part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = PurchLines;

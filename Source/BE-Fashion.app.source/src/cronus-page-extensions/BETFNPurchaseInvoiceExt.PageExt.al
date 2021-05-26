@@ -8,19 +8,19 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
     {
         addafter("Responsibility Center")
         {
-            field("Freight Charge"; Rec."BET FN Freight Charge")
+            field("BET FN Freight Charge"; Rec."BET FN Freight Charge")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Freight Charge.';
                 Style = Strong;
                 StyleExpr = TRUE;
             }
-            field("Freight Charge Code"; Rec."BET FN Freight Charge Code")
+            field("BET FN Freight Charge Code"; Rec."BET FN Freight Charge Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Freight Charge Code.';
             }
-            field("Check Total (Document)"; Rec."BET FN Check Total Document")
+            field("BET FN Check Total Document"; Rec."BET FN Check Total Document")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the total amount of the invoice including VAT.';
@@ -28,7 +28,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 Style = Strong;
                 StyleExpr = TRUE;
             }
-            field("Invoice Amount Difference"; Rec."BET FN Invoice Amount Diff")
+            field("BET FN Invoice Amount Diff"; Rec."BET FN Invoice Amount Diff")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the difference of the invoice amount.';
@@ -38,19 +38,19 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
 
         addafter("Job Queue Status")
         {
-            field("Released User"; Rec."BET FN Released User")
+            field("BET FN Released User"; Rec."BET FN Released User")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the user that has released the document.';
                 Editable = false;
             }
-            field("Released Date"; Rec."BET FN Released Date")
+            field("BET FN Released Date"; Rec."BET FN Released Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Release Date.';
                 Editable = false;
             }
-            field("Released Time"; Rec."BET FN Released Time")
+            field("BET FN Released Time"; Rec."BET FN Released Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Release Time.';
@@ -60,17 +60,17 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
             }
-            field("Valuta Days"; Rec."BET FN Value Date Days")
+            field("BET FN Value Date Days"; Rec."BET FN Value Date Days")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Valuta Days.';
             }
-            field("Valuta Date"; Rec."BET FN Value Date Date")
+            field("BET FN Value Date Date"; Rec."BET FN Value Date Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Valuta Date.';
@@ -79,7 +79,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -88,7 +88,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -97,7 +97,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
 
         addfirst(Control88)
         {
-            field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
+            field("BET FN Pay-to Vendor No."; Rec."Pay-to Vendor No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Pay-to Vendor No.';
@@ -112,19 +112,19 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
 
         addafter(ApprovalFactBox)
         {
-            part(Control5079202; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");
             }
-            part(Control1903326807; "Item Replenishment FactBox")
+            part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");
             }
-            part(Control1906354007; "Approval FactBox")
+            part("BET FN Approval FactBox"; "Approval FactBox")
             {
                 ApplicationArea = All;
                 SubPageLink = "Table ID" = CONST(38),
@@ -171,9 +171,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                     PurchaseComponentMgt_LC.UpdatePurchHeaderComponentCost(Rec, false);
                     // ...beterna MTH 25.07.18
                 end;
-            }
-            separator(Action133)
-            {
             }
             action("BET FN Get St&d. Vendor Purchase Codes")
             {

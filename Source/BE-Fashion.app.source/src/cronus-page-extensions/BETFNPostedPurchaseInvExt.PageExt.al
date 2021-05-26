@@ -8,7 +8,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
     {
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -17,7 +17,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
 
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -26,7 +26,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -38,7 +38,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
     {
         addlast("&Invoice")
         {
-            separator(Action5079200)
+            separator("BET FN Action5079200")
             {
             }
             action("BET FN &Consignment Invoice Entries")

@@ -13,12 +13,12 @@ pageextension 5407901 "BET FN Sales List Ext" extends "Sales List"
 
         addafter("No.")
         {
-            field("Block Order"; Rec."BET FN Block Order")
+            field("BET FN Block Order"; Rec."BET FN Block Order")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the sales order is a Block Order.';
             }
-            field("Attached to Block Order No."; Rec."BET FN Attached To Blk Ord No")
+            field("BET FN Attached To Blk Ord No"; Rec."BET FN Attached To Blk Ord No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Doument No. of the Block Order where this Sales Order is attached to.';
@@ -27,17 +27,17 @@ pageextension 5407901 "BET FN Sales List Ext" extends "Sales List"
 
         addafter("Sell-to Customer Name")
         {
-            field("Order Season"; Rec."BET FN Order Season")
+            field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
             }
-            field("Order Type (variable)"; Rec."BET FN Order Type Variable")
+            field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Type (variable).';
             }
-            field("Shipment Date"; Rec."Shipment Date")
+            field("BET FN Shipment Date"; Rec."Shipment Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Date.';
@@ -47,13 +47,13 @@ pageextension 5407901 "BET FN Sales List Ext" extends "Sales List"
 
         addafter(Status)
         {
-            field("Outstanding Order Quantity"; Rec."BET FN Outstanding Order Qty")
+            field("BET FN Outstanding Order Qty"; Rec."BET FN Outstanding Order Qty")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Outstanding Order Quantity.';
                 DecimalPlaces = 0 : 2;
             }
-            field("Net Outstanding Order Amount"; Rec."BET FN Net Outstanding Ord Amt")
+            field("BET FN Net Outstanding Ord Amt"; Rec."BET FN Net Outstanding Ord Amt")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Net Outstanding Order Amount.';

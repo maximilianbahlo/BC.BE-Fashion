@@ -8,7 +8,7 @@ pageextension 5407873 "BET FN Purchase Invoices Ext" extends "Purchase Invoices"
     {
         addafter("Vendor Authorization No.")
         {
-            field("Vendor Shipment No."; Rec."Vendor Shipment No.")
+            field("BET FN Vendor Shipment No."; Rec."Vendor Shipment No.")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Shipment No.';

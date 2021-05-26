@@ -8,32 +8,32 @@ pageextension 5407690 "BET FN Bins Ext" extends Bins
     {
         addbefore("Bin Type Code")
         {
-            field("Bin Level 1"; Rec."BET FN Bin Level 1")
+            field("BET FN Bin Level 1"; Rec."BET FN Bin Level 1")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bin Level 1.';
             }
-            field("Bin Level 2"; Rec."BET FN Bin Level 2")
+            field("BET FN Bin Level 2"; Rec."BET FN Bin Level 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bin Level 2.';
             }
-            field("Bin Level 3"; Rec."BET FN Bin Level 3")
+            field("BET FN Bin Level 3"; Rec."BET FN Bin Level 3")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bin Level 3.';
             }
-            field("Bin Level 4"; Rec."BET FN Bin Level 4")
+            field("BET FN Bin Level 4"; Rec."BET FN Bin Level 4")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bin Level 4.';
             }
-            field("Bin Level 5"; Rec."BET FN Bin Level 5")
+            field("BET FN Bin Level 5"; Rec."BET FN Bin Level 5")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bin Level 5.';
             }
-            field("Bin Level 6"; Rec."BET FN Bin Level 6")
+            field("BET FN Bin Level 6"; Rec."BET FN Bin Level 6")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bin Level 6.';
@@ -41,22 +41,22 @@ pageextension 5407690 "BET FN Bins Ext" extends Bins
         }
         addlast(Control1)
         {
-            field("Last Phys. Inv. Date"; Rec."BET FN Last Physical Invt Date")
+            field("BET FN Last Physical Invt Date"; Rec."BET FN Last Physical Invt Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Date of the Last Physical Inventory.';
             }
-            field("Last Phys. Inv. User"; Rec."BET FN Last Physical Invt User")
+            field("BET FN Last Physical Invt User"; Rec."BET FN Last Physical Invt User")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the User of the Last Physical Inventory.';
             }
-            field("Last Phys. Inv. Time"; Rec."BET FN Last Physical Invt Time")
+            field("BET FN Last Physical Invt Time"; Rec."BET FN Last Physical Invt Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Time of the Last Physical Inventory.';
             }
-            field("No. of Bin Contents"; Rec."BET FN No Of Bin Contents")
+            field("BET FN No Of Bin Contents"; Rec."BET FN No Of Bin Contents")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the number of Bin Contents.';

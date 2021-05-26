@@ -8,7 +8,7 @@ pageextension 5407745 "BET FN Pstd PurchRcpt Subp Ext" extends "Posted Purchase 
     {
         addafter("No.")
         {
-            field("No. 2"; Rec."BET FN No 2")
+            field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
@@ -18,22 +18,22 @@ pageextension 5407745 "BET FN Pstd PurchRcpt Subp Ext" extends "Posted Purchase 
 
         addafter("Return Reason Code")
         {
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; Rec."BET FN Colour Description")
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
@@ -42,12 +42,12 @@ pageextension 5407745 "BET FN Pstd PurchRcpt Subp Ext" extends "Posted Purchase 
 
         addafter(Correction)
         {
-            field("Amount (LCY)"; Rec."BET FN Amount LCY")
+            field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount (LCY).';
             }
-            field(Amount; Rec."BET FN Amount")
+            field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount.';

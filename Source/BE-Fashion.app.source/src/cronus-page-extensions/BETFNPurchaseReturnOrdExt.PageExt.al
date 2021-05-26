@@ -8,10 +8,10 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
     {
         addafter("Foreign Trade")
         {
-            group(Item)
+            group("BET FN Item")
             {
                 Caption = 'Item';
-                field(ScanField; Barcode_G)
+                field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Scanfield.';
@@ -31,13 +31,13 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                         CurrPage.Update(false);
                     end;
                 }
-                field(Cancel_G; Cancel_G)
+                field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item will be cancelled.';
                     Caption = 'Cancel';
                 }
-                field(ReturnReason_G; ReturnReason_G)
+                field("BET FN Return Reason"; ReturnReason_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Return Reason.';
@@ -67,7 +67,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                         end;
                     end;
                 }
-                field(ReturnReasonText_G; ReturnReasonText_G)
+                field("BET FN ReturnReasonText"; ReturnReasonText_G)
                 {
                     ApplicationArea = All;
                     Caption = 'Return Reason Description';
@@ -78,7 +78,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         }
         addfirst(factboxes)
         {
-            part(Control5079207; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 Provider = PurchLines;

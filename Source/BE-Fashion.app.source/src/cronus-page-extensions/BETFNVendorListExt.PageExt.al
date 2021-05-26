@@ -13,7 +13,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
 
         addafter(Name)
         {
-            field("Vendor Type"; Rec."BET FN Vendor Type")
+            field("BET FN Vendor Type"; Rec."BET FN Vendor Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Type.';
@@ -22,7 +22,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
 
         addafter("Post Code")
         {
-            field(City; Rec.City)
+            field("BET FN City"; Rec.City)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the City.';
@@ -31,7 +31,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
 
         addafter("Payment Terms Code")
         {
-            field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
+            field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
@@ -40,12 +40,12 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
 
         addafter("Fin. Charge Terms Code")
         {
-            field("Payment Method Code"; Rec."Payment Method Code")
+            field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Code.';
             }
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -54,7 +54,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
 
         addafter("Shipment Method Code")
         {
-            field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
+            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
@@ -63,12 +63,12 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
 
         addafter("Base Calendar Code")
         {
-            field("Shipping Agent Code"; Rec."Shipping Agent Code")
+            field("BET FN Shipping Agent Code"; Rec."Shipping Agent Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Agent Code.';
             }
-            field("Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
+            field("BET FN Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Agent Name.';
@@ -154,7 +154,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
 
         addfirst(processing)
         {
-            group("<Action1117300019>")
+            group("BET FN Information")
             {
                 Caption = 'Information';
                 action("BET FN Pu&rchase Order Statistic")

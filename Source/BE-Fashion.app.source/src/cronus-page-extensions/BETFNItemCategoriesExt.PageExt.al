@@ -8,27 +8,27 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
     {
         addlast(Control1)
         {
-            field("Main Waregroup"; Rec."BET FN Main Waregroup")
+            field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Main Waregroup.';
             }
-            field(Division; Rec."BET FN Division")
+            field("BET FN Division"; Rec."BET FN Division")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Division.';
             }
-            field("Def. VAT Bus. PostingGr.(Pr.)"; Rec."BET FN Def VAT Bus Post Gr Pr")
+            field("BET FN Def VAT Bus Post Gr Pr"; Rec."BET FN Def VAT Bus Post Gr Pr")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the default VAT Business Posting Group (Price).';
             }
-            field("Retail Con. Def. Gen. P. P. G"; Rec."BET FN Rtl Con Def Gen Prod PG")
+            field("BET FN Rtl Con Def Gen Prod PG"; Rec."BET FN Rtl Con Def Gen Prod PG")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the default General Product Posting Group for Retail Consignment.';
             }
-            field("Retail Con. Def. Inv. Post. G."; Rec."BET FN Rtl Con Def Inv Prod PG")
+            field("BET FN Rtl Con Def Inv Prod PG"; Rec."BET FN Rtl Con Def Inv Prod PG")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the default Inventory Posting Group for Retail Consignment.';
@@ -40,7 +40,7 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
     {
         addlast(creation)
         {
-            group("Item &Category")
+            group("BET FN Item &Category")
             {
                 Caption = 'Item &Category';
                 action("BET FN &Hierarchy")
@@ -107,7 +107,7 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                     RunPageLink = "Item Category Code" = FIELD(Code);
                     RunPageView = SORTING("Item Category Code", "Vendor No.");
                 }
-                group(NOS)
+                group("BET FN NOS")
                 {
                     Caption = 'NOS';
                     Image = View;

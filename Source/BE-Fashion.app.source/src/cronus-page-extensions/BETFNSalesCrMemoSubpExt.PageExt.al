@@ -8,27 +8,27 @@ pageextension 5407896 "BET FN Sales Cr Memo Subp Ext" extends "Sales Cr. Memo Su
     {
         addafter("Variant Code")
         {
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; Rec."BET FN Colour Description")
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; Rec."BET FN EAN Code")
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -37,7 +37,7 @@ pageextension 5407896 "BET FN Sales Cr Memo Subp Ext" extends "Sales Cr. Memo Su
 
         addafter("Return Reason Code")
         {
-            field("Return Reason Description"; Rec."BET FN Return Reason Desc")
+            field("BET FN Return Reason Desc"; Rec."BET FN Return Reason Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Return Reason Description.';

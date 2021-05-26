@@ -8,7 +8,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
     {
         addafter("Payment Method Code")
         {
-            field("Payment Method Description"; Rec."BET FN Payment Method Desc")
+            field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Method Description.';
@@ -20,7 +20,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
     {
         addfirst(processing)
         {
-            group(EDI)
+            group("BET FN EDI2")
             {
                 Caption = 'EDI';
                 action("BET FN Create OUT INVOIC")
@@ -55,7 +55,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                                   "Source No." = FIELD("No.");
                 }
             }
-            group(Action507904)
+            group("BET FN EDI")
             {
                 Caption = 'EDI';
                 action("BET FN OUT INVOIC")

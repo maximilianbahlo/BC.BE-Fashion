@@ -13,17 +13,17 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
 
         addafter("Bin Code")
         {
-            field("Destination Type"; Rec."BET FN Destination Type")
+            field("BET FN Destination Type"; Rec."BET FN Destination Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination Type.';
             }
-            field("Destination No."; Rec."BET FN Destination No")
+            field("BET FN Destination No"; Rec."BET FN Destination No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination No.';
             }
-            field("Destination Name"; Rec."BET FN Destination Name")
+            field("BET FN Destination Name"; Rec."BET FN Destination Name")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Destination Name.';
@@ -32,19 +32,19 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
 
         addafter("Document Status")
         {
-            field("Advice Created"; Rec."BET FN Advice Created")
+            field("BET FN Advice Created"; Rec."BET FN Advice Created")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the advice doument is created.';
                 Editable = false;
             }
-            field("Advice Created Date"; Rec."BET FN Advice Created Date")
+            field("BET FN Advice Created Date"; Rec."BET FN Advice Created Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creation date of the advice document.';
                 Editable = false;
             }
-            field("Advice No."; Rec."BET FN Advice No")
+            field("BET FN Advice No"; Rec."BET FN Advice No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Advice No.';
@@ -54,91 +54,91 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
 
         addafter(PostedWhseRcptLines)
         {
-            group("Advice Information")
+            group("BET FN Advice Information")
             {
                 Caption = 'Advice Information';
                 Editable = false;
-                field("Transport Method"; Rec."BET FN Transport Method")
+                field("BET FN Transport Method"; Rec."BET FN Transport Method")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transport Method.';
                     Importance = Promoted;
                 }
-                field("Transport Method Desc."; Rec."BET FN Transport Method Desc")
+                field("BET FN Transport Method Desc"; Rec."BET FN Transport Method Desc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description of the Transport Method.';
                 }
-                field("Transport Reference"; Rec."BET FN Transport Reference")
+                field("BET FN Transport Reference"; Rec."BET FN Transport Reference")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transport Reference.';
                     Importance = Promoted;
                 }
-                field("Est. Time of Departure ETD"; Rec."BET FN Estimated Time Of Dep")
+                field("BET FN Estimated Time Of Dep"; Rec."BET FN Estimated Time Of Dep")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Est. Time of Departure ETD".';
                 }
-                field("Port of Departure"; Rec."BET FN Port Of Departure")
+                field("BET FN Port Of Departure"; Rec."BET FN Port Of Departure")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Port of Departure.';
                 }
-                field("Estimated Time of Arrival ETA"; Rec."BET FN Estimated Time Of Arriv")
+                field("BET FN Estimated Time Of Arriv"; Rec."BET FN Estimated Time Of Arriv")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Estimated Time of Arrival ETA".';
                 }
-                field("Expected Receipt Date"; Rec."BET FN Expected Receipt Date")
+                field("BET FN Expected Receipt Date"; Rec."BET FN Expected Receipt Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Receipt Date.';
                 }
-                field("Port of Arrival"; Rec."BET FN Port Of Arrival")
+                field("BET FN Port Of Arrival"; Rec."BET FN Port Of Arrival")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Port of Arrival.';
                 }
-                field("Bill of Lading No."; Rec."BET FN Bill Of Freight No")
+                field("BET FN Bill Of Freight No"; Rec."BET FN Bill Of Freight No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Bill of Lading No.';
                     Importance = Promoted;
                 }
-                field("Container Type"; Rec."BET FN Container Type")
+                field("BET FN Container Type"; Rec."BET FN Container Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Container Type.';
                     Importance = Promoted;
                 }
-                field("Container No."; Rec."BET FN Container No")
+                field("BET FN Container No"; Rec."BET FN Container No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Container No.';
                     Importance = Promoted;
                 }
-                field("No. of Boxes"; Rec."BET FN No Of Boxes")
+                field("BET FN No Of Boxes"; Rec."BET FN No Of Boxes")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Boxes.';
                 }
-                field("Type of shipment"; Rec."BET FN Type Of Shipment")
+                field("BET FN Type Of Shipment"; Rec."BET FN Type Of Shipment")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Type of shipment.';
                 }
-                field("Unit Volume"; Rec."BET FN Unit Volume")
+                field("BET FN Unit Volume"; Rec."BET FN Unit Volume")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Unit Volume.';
                 }
-                field(Weight; Rec."BET FN Weight")
+                field("BET FN Weight"; Rec."BET FN Weight")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weight.';
                 }
-                field("Customs Registration No."; Rec."BET FN Customers Regn No")
+                field("BET FN Customers Regn No"; Rec."BET FN Customers Regn No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Customs Registration No.';
@@ -148,14 +148,14 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
 
         addfirst(factboxes)
         {
-            part(Control5079207; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 Provider = PostedWhseRcptLines;
                 SubPageLink = "No." = FIELD("No.");
                 Visible = true;
             }
-            part(Control5079209; "Item Replenishment FactBox")
+            part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = PostedWhseRcptLines;
@@ -195,11 +195,11 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
 
         addafter("Registered Put-away Lines")
         {
-            action("Qualitätskontrollen")
+            action("BET FN Quality Checks")
             {
                 ApplicationArea = All;
-                Caption = 'Qualitätskontrollen';
-                Tooltip = 'Qualitätskontrollen';
+                Caption = 'Quality Checks';
+                Tooltip = 'Quality Checks';
                 Image = Documents;
                 RunObject = Page "BET FN Quality Checksum";
                 RunPageLink = "Posted Whse. Receipt No." = FIELD("No.");
@@ -208,7 +208,7 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
 
         addafter("&Receipt")
         {
-            group("&Distribute")
+            group("BET FN &Distribute")
             {
                 Caption = '&Distribute';
                 action("BET FN &Distribute By Branch")

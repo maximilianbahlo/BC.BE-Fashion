@@ -8,7 +8,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     {
         addafter("Variant Code")
         {
-            field("EAN-Code"; Rec."BET FN EAN Code")
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -44,40 +44,40 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
 
         addafter(Description)
         {
-            field("Lot Code"; Rec."BET FN Lot Code")
+            field("BET FN Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Code.';
                 Visible = false;
             }
-            field("Lot Quantity"; Rec."BET FN Lot Quantity")
+            field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity.';
                 Visible = false;
             }
-            field("Lot Quantity (Base)"; Rec."BET FN Lot Quantity Base")
+            field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity (Base).';
                 Visible = false;
             }
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; Rec."BET FN Colour Description")
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
@@ -86,7 +86,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
 
         addafter("Return Reason Code")
         {
-            field("Return Reason Description"; Rec."BET FN Return Reason Desc")
+            field("BET FN Return Reason Desc"; Rec."BET FN Return Reason Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Return Reason Description.';
@@ -95,7 +95,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
 
         addafter(Quantity)
         {
-            field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
+            field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Gross Sales Price (LCY).';

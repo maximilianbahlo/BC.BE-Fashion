@@ -8,7 +8,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
     {
         addafter("Item No.")
         {
-            field("Item No. 2"; Rec."BET FN Item No 2")
+            field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
@@ -18,36 +18,36 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
 
         addafter(Description)
         {
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
                 Editable = false;
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
                 Editable = false;
             }
-            field("Size Sequence"; Rec."BET FN Size Sequence")
+            field("BET FN Size Sequence"; Rec."BET FN Size Sequence")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Sequence.';
                 Visible = false;
             }
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
                 Editable = false;
             }
-            field("Colour Description"; Rec."BET FN Colour Description")
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("EAN-Code"; Rec."BET FN EAN Code")
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -58,7 +58,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
 
         addafter("Bin Code")
         {
-            field("Zone for Picking"; Rec."BET FN Zone For Picking")
+            field("BET FN Zone For Picking"; Rec."BET FN Zone For Picking")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Zone for Picking.';
@@ -69,7 +69,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
 
         addafter("Shelf No.")
         {
-            field("Sales Order Outst. Qty."; Rec."BET FN Sales Order Outstd Qty")
+            field("BET FN Sales Order Outstd Qty"; Rec."BET FN Sales Order Outstd Qty")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the outstanding quantity of the sales order.';
@@ -79,86 +79,86 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
 
         addafter("Qty. Picked (Base)")
         {
-            field("Quantity for manual Package"; Rec."BET FN Quantity For Manual Pkg")
+            field("BET FN Quantity For Manual Pkg"; Rec."BET FN Quantity For Manual Pkg")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the quantity for a manually created package.';
                 Style = Strong;
                 StyleExpr = TRUE;
             }
-            field("Quantity in Package"; Rec."BET FN Quantity In Package")
+            field("BET FN Quantity In Package"; Rec."BET FN Quantity In Package")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the quantity that is already in a package.';
                 BlankZero = true;
                 DecimalPlaces = 0 : 2;
             }
-            field("Unit Price"; Rec."BET FN Unit Price")
+            field("BET FN Unit Price"; Rec."BET FN Unit Price")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Unit Price.';
             }
-            field("Line Discount %"; Rec."BET FN Line Discount Pctg")
+            field("BET FN Line Discount Pctg"; Rec."BET FN Line Discount Pctg")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Line Discount %.';
             }
-            field("Inv. Discount Amount"; Rec."BET FN Invoice Discount Amount")
+            field("BET FN Invoice Discount Amount"; Rec."BET FN Invoice Discount Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Inv. Discount Amount.';
             }
-            field(Amount; Rec."BET FN Amount")
+            field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount.';
             }
-            field("Amount (LCY)"; Rec."BET FN Amount LCY")
+            field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount (LCY).';
             }
-            field("Amount Qty. to Ship"; Rec."BET FN Amount Quantity To Ship")
+            field("BET FN Amount Quantity To Ship"; Rec."BET FN Amount Quantity To Ship")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount of the quantity that will be shipped.';
             }
-            field("Amount (LCY) Qty. to Ship"; Rec."BET FN Amount LCY Qty To Shp")
+            field("BET FN Amount LCY Qty To Shp"; Rec."BET FN Amount LCY Qty To Shp")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Amount (LCY) of the quantity that will be shipped.';
             }
-            field("Line Discount Amount"; Rec."BET FN Line Discount Amount")
+            field("BET FN Line Discount Amount"; Rec."BET FN Line Discount Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Line Discount Amount.';
             }
-            field("Line Amount"; Rec."BET FN Line Amount")
+            field("BET FN Line Amount"; Rec."BET FN Line Amount")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Line Amount.';
             }
-            field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
+            field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Gross Sales Price (LCY).';
             }
-            field("VAT Clause Code"; Rec."BET FN VAT Clause Code")
+            field("BET FN VAT Clause Code"; Rec."BET FN VAT Clause Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the VAT Clause Code.';
             }
-            field("Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
+            field("BET FN Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Suggested Retail Price.';
             }
-            field("Currency Code Sug. Ret. Price"; Rec."BET FN Curr Code Sugd Ret Pr")
+            field("BET FN Curr Code Sugd Ret Pr"; Rec."BET FN Curr Code Sugd Ret Pr")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Currency Code of the Suggested Retail Price.';
             }
-            field("Customer Price Group"; Rec."BET FN Customer Price Group")
+            field("BET FN Customer Price Group"; Rec."BET FN Customer Price Group")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customer Price Group.';

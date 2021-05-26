@@ -9,7 +9,7 @@ pageextension 5079263 "BET FN Language List" extends Languages
         addafter("Windows Language Name")
         {
             #region [be-commerce]
-            field("BET FN WS Description Language"; rec."BET FN WS Description Language")
+            field("BET FN WS Description Language"; Rec."BET FN WS Description Language")
             {
                 ToolTip = 'Specifies the Webshop Description Language.';
                 ApplicationArea = All;

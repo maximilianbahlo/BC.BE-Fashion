@@ -34,7 +34,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter("No.")
         {
-            field("No. 2"; Rec."BET FN No 2")
+            field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the No. 2.';
@@ -54,27 +54,27 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter("Variant Code")
         {
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; Rec."BET FN Colour Description")
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("EAN-Code"; Rec."BET FN EAN Code")
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN-Code.';
@@ -83,7 +83,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter(Description)
         {
-            field("Lot Code"; Rec."BET FN Lot Code")
+            field("BET FN Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Code.';
@@ -94,7 +94,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     CurrPage.Update(true);
                 end;
             }
-            field("Lot Quantity"; Rec."BET FN Lot Quantity")
+            field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity.';
@@ -108,7 +108,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     CurrPage.Update(true);
                 end;
             }
-            field("Lot Quantity (Base)"; Rec."BET FN Lot Quantity Base")
+            field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Lot Quantity (Base).';
@@ -118,7 +118,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter("Unit Price")
         {
-            field("Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
+            field("BET FN Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Suggested Retail Price.';
@@ -132,17 +132,17 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addafter("Qty. Assigned")
         {
-            field(Canceled; Rec."BET FN Canceled")
+            field("BET FN Canceled"; Rec."BET FN Canceled")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the record is canceled.';
             }
-            field("Cancel Date"; Rec."BET FN Cancel Date")
+            field("BET FN Cancel Date"; Rec."BET FN Cancel Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Cancel Date.';
             }
-            field("Canceled Quantity"; Rec."BET FN Canceled Quantity")
+            field("BET FN Canceled Quantity"; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the canceled quantity.';
@@ -152,17 +152,17 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         addlast(Control1)
         {
-            field("Agent No."; Rec."BET FN Agent No")
+            field("BET FN Agent No"; Rec."BET FN Agent No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Agent No.';
             }
-            field("Commission Code"; Rec."BET FN Commission Code")
+            field("BET FN Commission Code"; Rec."BET FN Commission Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Commission Code.';
             }
-            field("No. of Commission Lines"; Rec."BET FN No Of Commission Lines")
+            field("BET FN No Of Commission Lines"; Rec."BET FN No Of Commission Lines")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the number of Commission Lines.';
@@ -275,7 +275,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     CancelSelectedLines(false);
                 end;
             }
-            action("Provision % ändern")
+            action("BET FN Change Commission %")
             {
                 ApplicationArea = All;
                 Caption = 'Change Commission %';

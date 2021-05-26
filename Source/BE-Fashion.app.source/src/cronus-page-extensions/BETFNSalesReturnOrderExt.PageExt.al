@@ -8,10 +8,10 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
     {
         addafter(Status)
         {
-            group("Fast Entry")
+            group("BET FN Fast Entry")
             {
                 Caption = 'Fast Entry';
-                field(FastEntry; ItemNo2_G)
+                field("BET FN FastEntry"; ItemNo2_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
@@ -35,7 +35,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
         addafter("Shipment Date")
         {
-            field("Last Tracking ID"; Rec."BET FN Last Tracking ID")
+            field("BET FN Last Tracking ID"; Rec."BET FN Last Tracking ID")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Last Tracking ID.';
@@ -58,10 +58,10 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
         addafter("Foreign Trade")
         {
-            group(Item)
+            group("BET FN Item")
             {
                 Caption = 'Item';
-                field(ScanField; Barcode_G)
+                field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Scanfield.';
@@ -98,13 +98,13 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         CurrPage.SalesLines.Page.FindLastRecord_FN();
                     end;
                 }
-                field(Cancel_G; Cancel_G)
+                field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the scanned item will be cancelled.';
                     Caption = 'Cancel';
                 }
-                field(ReturnReason_G; ReturnReason_G)
+                field("BET FN ReturnReason"; ReturnReason_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Return Reason.';
@@ -134,53 +134,53 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         end;
                     end;
                 }
-                field(ReturnReasonText_G; ReturnReasonText_G)
+                field("BET FN ReturnReasonText"; ReturnReasonText_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Return Reason Description.';
                     Caption = 'Return Reason Description';
                     Editable = false;
                 }
-                group(Information)
+                group("BET FN Information")
                 {
                     Caption = 'Information';
                     Editable = false;
-                    field(LastScanItemNo_G; LastScanItemNo_G)
+                    field("BET FN LastScanItemNo"; LastScanItemNo_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
-                    field(LastScanItemDescription_G; LastScanItemDescription_G)
+                    field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the item description of the scanned item.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
-                    field("LastScanColour_G + '  ' + LastScanColourText_G"; LastScanColour_G + '  ' + LastScanColourText_G)
+                    field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the colour of the scanned item.';
                         Caption = 'Colour';
                         Editable = false;
                     }
-                    field(LastScanSize_G; LastScanSize_G)
+                    field("BET FN LastScanSize"; LastScanSize_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the size of the scanned item.';
                         Caption = 'Size';
                         Editable = false;
                     }
-                    field(LastEAN_G; LastEAN_G)
+                    field("BET FN LastEAN"; LastEAN_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the EAN of the scanned item.';
                         Caption = 'EAN';
                         Editable = false;
                     }
-                    field(QtyScannedLastSKU_G; QtyScannedLastSKU_G)
+                    field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the quantity of the scanned item.';
@@ -189,7 +189,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                     }
-                    field(QtyTotalScanned_G; QtyTotalScanned_G)
+                    field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the total scanned quantity.';
@@ -204,14 +204,14 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
         addfirst(factboxes)
         {
-            part(Control5079217; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");
                 Visible = false;
             }
-            part(Control5079218; "Item Replenishment FactBox")
+            part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = SalesLines;
@@ -249,7 +249,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
         addafter("F&unctions")
         {
-            group(Print)
+            group("BET FN Print")
             {
                 Caption = 'Print';
                 action("BET FN Create Shipping Label")

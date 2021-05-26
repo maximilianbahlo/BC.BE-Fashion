@@ -8,7 +8,7 @@ pageextension 5079201 "BET FN Salespersons Purchasers" extends "Salespersons/Pur
     {
         addafter("&Salesperson")
         {
-            group(PDM)
+            group("BET FN PDM")
             {
                 Caption = 'PDM';
                 action("BET FN Calendar")

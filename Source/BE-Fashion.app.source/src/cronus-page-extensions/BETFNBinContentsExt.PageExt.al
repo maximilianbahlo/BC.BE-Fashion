@@ -8,7 +8,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
     {
         addafter("Zone Code")
         {
-            field("Zone Description"; Rec."BET FN Zone Description")
+            field("BET FN Zone Description"; Rec."BET FN Zone Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Zone Description.';
@@ -16,7 +16,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
         }
         addafter("Bin Code")
         {
-            field("Bin Description"; Rec."BET FN Bin Description")
+            field("BET FN Bin Description"; Rec."BET FN Bin Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Bin Description.';
@@ -24,7 +24,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
         }
         addafter("Item No.")
         {
-            field("Item No. 2"; Rec."BET FN Item No 2")
+            field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
@@ -32,27 +32,27 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
         }
         addafter("Variant Code")
         {
-            field("Size Run"; Rec."BET FN Size Run")
+            field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
             }
-            field(Size; Rec."BET FN Size")
+            field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field(Colour; Rec."BET FN Colour")
+            field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
-            field("Colour Description"; Rec."BET FN Colour Description")
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Description.';
             }
-            field("Item Category Code"; Rec."BET FN Item Category Code")
+            field("BET FN Item Category Code"; Rec."BET FN Item Category Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item Category Code.';
@@ -60,7 +60,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
         }
         addbefore("Fixed")
         {
-            field("Negative Whse. Act. Line"; NegativeWhseActLine_G)
+            field("BET FN Negative Whse. Act. Line"; NegativeWhseActLine_G)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Negative Whse. Act. Line.';
@@ -68,7 +68,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
                 Caption = 'Exp. Neg. (Whse. Act.)';
                 DecimalPlaces = 0 : 2;
             }
-            field("Negative Transfer Line"; NegatveTransferiLine_G)
+            field("BET FN Negative Transfer Line"; NegatveTransferiLine_G)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Negative Transfer Line.';
@@ -76,7 +76,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
                 Caption = 'Exp. Neg. (Transfer H.)';
                 DecimalPlaces = 0 : 2;
             }
-            field("Positive Whse. Act. Line"; PositiveWhseActLine_G)
+            field("BET FN Positive Whse. Act. Line"; PositiveWhseActLine_G)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Positive Whse. Act. Line.';
@@ -84,7 +84,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
                 Caption = 'Exp. Pos. (Whse. Act.)';
                 DecimalPlaces = 0 : 2;
             }
-            field("Positive Transfer Line"; PositiveTransferiLine_G)
+            field("BET FN Positive Transfer Line"; PositiveTransferiLine_G)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Positive Transfer Line.';
@@ -92,7 +92,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
                 Caption = 'Exp. Pos. (Transfer H.)';
                 DecimalPlaces = 0 : 2;
             }
-            field("Physical Inventory"; PhysicalInventory_G)
+            field("BET FN Physical Inventory"; PhysicalInventory_G)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Physical Inventory.';
@@ -105,22 +105,22 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
         }
         addafter("Fixed")
         {
-            field("Last Phys. Inv. Date"; Rec."BET FN Last Physical Invt Date")
+            field("BET FN Last Physical Invt Date"; Rec."BET FN Last Physical Invt Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Last Phys. Inv. Date.';
             }
-            field("Last Phys. Inv. User"; Rec."BET FN Last Physical Invt User")
+            field("BET FN Last Physical Invt User"; Rec."BET FN Last Physical Invt User")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Last Phys. Inv. User.';
             }
-            field("Last Phys. Inv. Time"; Rec."BET FN Last Physical Invt Time")
+            field("BET FN Last Physical Invt Time"; Rec."BET FN Last Physical Invt Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Last Phys. Inv. Time.';
             }
-            field("Registering Date"; Rec."BET FN Registering Date")
+            field("BET FN Registering Date"; Rec."BET FN Registering Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Registering Date.';
