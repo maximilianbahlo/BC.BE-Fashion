@@ -664,6 +664,11 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Delete Date Formular IN ORDERS Archiv';
             Description = 'beterna BL 16.03.2017';
         }
+        field(309; "Storage Provider"; Enum "BET FN EDI Storage Provider")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Storage Provider';
+        }
     }
 
     keys

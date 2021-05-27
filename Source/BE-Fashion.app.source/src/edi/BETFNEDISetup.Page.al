@@ -97,6 +97,11 @@ page 5079440 "BET FN EDI Setup"
             group("File Paths")
             {
                 Caption = 'File Paths';
+                field("Storage Provider"; Rec."Storage Provider")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Storage Provider.';
+                }
                 group(Produktiv)
                 {
                     Caption = 'Live System';

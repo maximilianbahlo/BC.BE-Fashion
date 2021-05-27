@@ -31,7 +31,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         RecRef_LTR: RecordRef;
-        File_L: File;
         FileDate_L: Date;
         FileTime_L: Time;
         TempFileName_L: Text;
@@ -40,7 +39,12 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         ConstSeparator_L: Text;
         LastFieldNo_L: Integer;
         FileCreated_L: Boolean;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
+        ExportFileList: List of [Text];
+        StartTime: Time;
+        ErrorResponse, ExportPath_L : Text[250];
+        WriteStatus: Boolean;
     begin
         if TempOUTORDERSHeaderTemp_GTT.IsEmpty() then
             exit;
@@ -48,6 +52,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
+        StartTime := Time();
 
         TempOUTORDERSHeaderTemp_GTT.Reset();
         TempOUTORDERSHeaderTemp_GTT.SetCurrentKey("ID Receiver");
@@ -56,18 +61,11 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                 if (not TempGLN_LTT.Get(TempOUTORDERSHeaderTemp_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
-                    EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDERS", FileCreated_L);
-
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTORDERSHeaderTemp_GTT."Message Name", TempOUTORDERSHeaderTemp_GTT."ID Receiver", TempOUTORDERSHeaderTemp_GTT."No.",
-                                                     EDIEventJournal_LT."Document Type"::"OUT ORDERS", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
-                    then
-                        exit;
-
                     // Datei Kopfsatz
                     RecRef_LTR.GetTable(TempOUTORDERSHeaderTemp_GTT);
                     LastFieldNo_L := TempOUTORDERSHeaderTemp_GTT.FieldNo("ID Sender");
                     if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDERSHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
-                        File_L.Write(Line_L);
+                        ExportFileList.Add(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
                         TempGLN_LTT.Init();
@@ -80,7 +78,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                 RecRef_LTR.GetTable(TempOUTORDERSHeaderTemp_GTT);
                 LastFieldNo_L := OUTORDERSHeader_LT.FieldNo("Remain Correction Indicator");
                 if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDERSHeaderTemp_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
-                    File_L.Write(Line_L);
+                    ExportFileList.Add(Line_L);
 
                 // Positionsdaten
                 OUTORDERSLine_LT.Reset();
@@ -92,7 +90,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                     repeat
                         RecRef_LTR.GetTable(OUTORDERSLine_LT);
                         if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTORDERSLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, false) then
-                            File_L.Write(Line_L);
+                            ExportFileList.Add(Line_L);
                         if not HideDialog_G then
                             DialogMgt_LC.UpdateDialog(0);
                     until OUTORDERSLine_LT.Next() = 0;
@@ -105,7 +103,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                 RecRef_LTR.GetTable(TempOUTORDERSHeaderTemp_GTT);
                 LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTORDERSHeaderTemp_GTT);
                 if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDERSHeaderTemp_GTT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, true) then
-                    File_L.Write(Line_L);
+                    ExportFileList.Add(Line_L);
 
                 OUTORDERSHeader_LT.Get(TempOUTORDERSHeaderTemp_GTT."No.");
                 OUTORDERSHeader_LT."File created" := true;
@@ -124,7 +122,21 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
             until TempOUTORDERSHeaderTemp_GTT.Next() = 0;
 
-        EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDERS", FileCreated_L);
+        FileName_L := GetFileName(TempOUTORDERSHeaderTemp_GTT."Message Name", TempOUTORDERSHeaderTemp_GTT."No.");
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDERSHeaderTemp_GTT."ID Receiver", ErrorResponse);
+        EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FileName_L, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS", StartTime);
+    end;
+
+    /// <summary>
+    /// Gets the name of the file.
+    /// </summary>
+    /// <param name="MessageName">The EDI message name.</param>
+    /// <param name="DocumentNo">The document number.</param>
+    /// <returns>The name of the file.</returns>
+    local procedure GetFileName(MessageName: Text[6]; DocumentNo: Code[20]): Text[250]
+    begin
+        exit(MessageName + DocumentNo + Format(WorkDate(), 8, '<Year4><Month,2><Day,2>') + DelChr(Format(Time()), '=', '.,:/ ') + '.csv');
     end;
 
     procedure AddORDERSToGlobalTempRec(OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header")

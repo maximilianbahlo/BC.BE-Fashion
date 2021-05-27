@@ -43,24 +43,24 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         TempINORDERSHeader_LTT: Record "BET FN IN ORDERS Header" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
-        FileManagement_LC: Codeunit "File Management";
+        TempBlob: Codeunit "Temp Blob";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        FileInStream: InStream;
+        ImportFileList: List of [Text];
+        ReadText: Text;
         RecordKey_L: Text[6];
-        NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
         ConstKeyLine_L: Text[6];
         ConstKeySum_L: Text[6];
-        ImportFile_L: File;
         Line_L: Text[1024];
-        FileIsOpen_L: Boolean;
+        NextLineNo_L: Integer;
         LineIndex_L: Integer;
         CouldNotBeOpenedErr: Label 'Could not be opened.';
-        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
-        ImportFromFileTxt: Label 'Import from file';
-        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1 = line number';
+        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1 = line number';
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
@@ -72,28 +72,13 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        ImportFile_L.TextMode(true);
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        // BEDAV CZ 14.03.16...
-        FileIsOpen_L := false;
-        if EDISetup_LT."Use UTF-8 Files" then
-            FileIsOpen_L := ImportFile_L.Open(FileName_P, TextEncoding::UTF8) //BEDAV BL 02.01.2017 statt: FileName_P
-        else
-            FileIsOpen_L := ImportFile_L.Open(FileName_P); //BEDAV BL 02.01.2017 statt: FileName_P
-        //... BEDAV CZ 14.03.16
-
-        if FileIsOpen_L then begin  // BEDAV CZ 14.03.16
-
-            // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then begin
-                Clear(DialogMgt_L);
-                DialogMgt_L.OpenDialog(ImportFile_L.Len(), ImportFromFileTxt);
-            end;
-            // ... Fashion BEDAV YB 30.11.16
+        if ImportFileList.Count() > 0 then begin
             repeat
-                ImportFile_L.Read(Line_L);
-
                 LineIndex_L := LineIndex_L + 1;
+                Line_L := ImportFileList.Get(LineIndex_L);
 
                 // BEDAV CZ 14.03.16...
                 if LineIndex_L = 1 then
@@ -214,22 +199,11 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                     else begin
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDERS");
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDERS Header", EDIEventJournal_LT."Event No.");
-                            ImportFile_L.Close();
                         end;
                 end;
-                // Fashion BEDAV YB 30.11.16 ...
-                if not HideDialog_G then
-                    DialogMgt_L.UpdateDialogToIndexValue(ImportFile_L.Pos());
-            // ... Fashion BEDAV YB 30.11.16
+            until ImportFileList.Count() = LineIndex_L;
 
-            until ImportFile_L.Pos() = ImportFile_L.Len();
-
-            ImportFile_L.Close();
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN ORDERS");
-            // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then
-                DialogMgt_L.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN ORDERS");
 

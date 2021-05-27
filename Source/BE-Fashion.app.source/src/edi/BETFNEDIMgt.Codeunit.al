@@ -1,12 +1,12 @@
 /// <summary>
-/// 
+///
 /// Modules: [edi]
 /// </summary>
 codeunit 5079459 "BET FN EDI Mgt"
 {
     // BEDAV USC 17.10.14 - Korrektur in Fkt. ConvertInternalPrice, gibt ansonsten für alle Werte zwischen 0 und -1 einen falschen Wert zurück
     // BEDAV USC 03.07.15 - Änderung in Fkt. "FinishJournalEntry", damit Windows-Ereignisprotokoll unnötig belastet wird, wenn keine Datei gefunden wird.
-    // 
+    //
     // BEDAV CZ 10.02.16 neue Findungsfunktionen für GLN + Interne Teilnehmernummer im Kontext des Source Type
     //                   zugeordnete Fehlertabellen
     // BEDAV CZ 15.03.16 Priorität bei File Import
@@ -17,15 +17,15 @@ codeunit 5079459 "BET FN EDI Mgt"
     // BEDAV BL 09.05.2016 - GetItemCrossRefNo
     // Fashion CZ 23.05.16 Kennzeichen, ob Datei für akt. Mandanten vorgesehen ist
     //                     Falls NAS-Job, dann sollen Dateien, welche nicht für aktuellen Mandanten vorgesehen sind weggefiltert werden
-    // 
+    //
     // Fashion CZ 24.05.16 Fkt. CheckIfEdiDocExists gelöscht
     // BEDAV BL 25.05.2016 Fkt. GetLocationCodeFromGLN gelöscht --> Jetzt über GetInternalParticipantNo2
     // BEDAV BL 27.05.2016 Fkt. GetCustLocationNo,GetCustDeptNo,GetCustWareGrp gelöscht. EDI Special Allocations nicht mehr genutzt
     //                     EDI Adresse aus GetGLN / GetInternalParticipantNo / GetInternalParticipantNo2 entfernt
     // BEDAV USC 14.09.16 Fkt. Ansi2Ascii aus CU GeneralMgt aus NAV 2016 Standard übernommen
     // BEDAV YB 30.11.2016 : UTF-8 Formatierung im Dateibrowser berücksichtigen  (Ticket 752)
-    // 
-    // 
+    //
+    //
     // BEDAV FL 09.02.17 ARchivierung EDI ERROR Codes inkl. Archiv Datum --> Verwendung in der Löschfunktion
 
 
@@ -340,6 +340,29 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal_PT."Document Type" := DocumentType_P;     // BEDAV CZ 14.03.16
 
         EDIEventJournal_PT.Modify();
+    end;
+
+    procedure CreateEventJournalEntry2(var EDIEventJournal: Record "BET FN EDI Event Journal"; FileName: Text[250]; Error: Boolean; ErrorText: Text; DocumentType: Integer; StartTime: Time)
+    begin
+        EDIEventJournal.Init();
+        EDIEventJournal."Event No." := '';
+        EDIEventJournal.Insert(true);
+        EDIEventJournal."Event Date" := WorkDate();
+        EDIEventJournal."Event Time" := StartTime;
+        EDIEventJournal."Start Time" := StartTime;
+
+        // BEDAV USC 03.07.15 aus Huber
+        if FileName <> '' then
+            EDIEventJournal."File Name" := FileName;
+
+        EDIEventJournal."Has Error" := Error;
+        EDIEventJournal."Error Text" := CopyStr(ErrorText, 1, MaxStrLen(EDIEventJournal."Error Text"));
+        EDIEventJournal."End Time" := Time();
+
+        // Setzt die Belegart auf den EDI Eventjournalposten
+        EDIEventJournal."Document Type" := DocumentType;     // BEDAV CZ 14.03.16
+
+        EDIEventJournal.Modify();
     end;
 
     procedure ConvertInternalDate(InternalDate_P: Date): Text[8]
@@ -2207,15 +2230,65 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         Field_LT: Record "Field";
         RecRef_LTR: RecordRef;
+        LastFieldNo: Integer;
+        IsHandled: Boolean;
     begin
         if not Variant_PV.IsRecord() then
             exit(0);
 
         RecRef_LTR.GetTable(Variant_PV);
-        Field_LT.SetRange(TableNo, RecRef_LTR.Number());
-        Field_LT.SetRange(Class, Field_LT.Class::Normal);
-        Field_LT.FindLast();
-        exit(Field_LT."No.")
+
+        IsHandled := false;
+        OnBeforeGetLastFieldNo(RecRef_LTR, LastFieldNo, IsHandled);
+        if IsHandled then
+            exit(LastFieldNo);
+
+        case RecRef_LTR.RecordId().TableNo() of
+            #region OUT DESADV
+            Database::"BET FN OUT DESADV Line":
+                exit(1028);
+            Database::"BET FN VERPAC Line":
+                exit(1014);
+            #endregion
+            #region OUT INVOIC
+            Database::"BET FN OUT INVOIC Header":
+                exit(3018);
+            Database::"BET FN OUT INVOIC Hdr Ext":
+                exit(2577);
+            Database::"BET FN OUT INVOIC Line":
+                exit(1063);
+            #endregion
+            #region OUT INVRPT
+            Database::"BET FN OUT INVRPT Header":
+                exit(2017);
+            Database::"BET FN OUT INVRPT Line":
+                exit(1021);
+            #endregion
+            #region OUT ORDERS
+            Database::"BET FN OUT ORDERS Header":
+                exit(3003);
+            Database::"BET FN OUT ORDERS Line":
+                exit(1020);
+            #endregion
+            #region OUT ORDRSP
+            Database::"BET FN OUT ORDRSP Line":
+                exit(1038);
+            #endregion
+            #region OUT PRICAT
+            Database::"BET FN OUT PRICAT Header":
+                exit(1004);
+            Database::"BET FN OUT PRICAT Line":
+                exit(1095);
+            #endregion
+            #region OUT SLSRPT
+            Database::"BET FN OUT SLSRPT Header":
+                exit(2009);
+            Database::"BET FN OUT SLSRPT Line":
+                exit(1019);
+        #endregion
+        end;
+
+        exit(0);
     end;
 
     procedure CheckSummarizedExportPerReceiverID(TableID_P: Integer): Boolean
@@ -2447,6 +2520,11 @@ codeunit 5079459 "BET FN EDI Mgt"
                 BETFNEDISetup.TestField("EDI Export Archive Path");
             exit(BETFNEDISetup."EDI Export Archive Path");
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetLastFieldNo(RecRef_LTR: RecordRef; var LastFieldNo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
