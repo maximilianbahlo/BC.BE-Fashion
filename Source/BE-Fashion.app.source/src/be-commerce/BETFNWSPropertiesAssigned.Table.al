@@ -88,7 +88,7 @@ table 5407557 "BET FN WS Properties Assigned"
             Caption = 'Source Type Description';
             FieldClass = FlowField;
         }
-        field(50000; "Freight Charge Type"; Option)
+        field(9; "Freight Charge Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Freight Charge Type';
@@ -101,7 +101,7 @@ table 5407557 "BET FN WS Properties Assigned"
                     "Freight Charge No." := '';
             end;
         }
-        field(50001; "Freight Charge No."; Code[20])
+        field(10; "Freight Charge No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Freight Charge No.';
@@ -109,7 +109,7 @@ table 5407557 "BET FN WS Properties Assigned"
             ELSE
             IF ("Freight Charge Type" = CONST(Resource)) Resource;
         }
-        field(50002; "Voucher Type"; Option)
+        field(11; "Voucher Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Voucher Type';
@@ -122,7 +122,7 @@ table 5407557 "BET FN WS Properties Assigned"
                     "Voucher No." := '';
             end;
         }
-        field(50003; "Voucher No."; Code[20])
+        field(12; "Voucher No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Voucher No.';
@@ -130,7 +130,7 @@ table 5407557 "BET FN WS Properties Assigned"
             ELSE
             IF ("Voucher Type" = CONST(Resource)) Resource;
         }
-        field(50004; "Discount Type"; Option)
+        field(13; "Discount Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Discount Type';
@@ -143,7 +143,7 @@ table 5407557 "BET FN WS Properties Assigned"
                     "Discount No." := '';
             end;
         }
-        field(50005; "Discount No."; Code[20])
+        field(14; "Discount No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Discount No.';
@@ -151,28 +151,28 @@ table 5407557 "BET FN WS Properties Assigned"
             ELSE
             IF ("Discount Type" = CONST(Resource)) Resource;
         }
-        field(50006; "Customer Posting Group"; Code[20])
+        field(15; "Customer Posting Group"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Customer Posting Group";
         }
-        field(50007; "Gen. Bus. Posting Group"; Code[20])
+        field(16; "Gen. Bus. Posting Group"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
         }
-        field(50008; "VAT Bus. Posting Group"; Code[20])
+        field(17; "VAT Bus. Posting Group"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'VAT Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "VAT Business Posting Group";
         }
-        field(50009; "Customer Price Group"; Code[10])
+        field(18; "Customer Price Group"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Price Group';

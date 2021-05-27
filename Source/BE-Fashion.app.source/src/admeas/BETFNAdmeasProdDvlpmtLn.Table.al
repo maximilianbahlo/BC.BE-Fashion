@@ -550,18 +550,18 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
                 FormatField(120);
             end;
         }
-        field(67500; "Template Name"; Code[10])
+        field(10; "Template Name"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Template Name';
             TableRelation = "BET FN Admeasurement Template";
         }
-        field(67501; "Template Line No."; Integer)
+        field(11; "Template Line No."; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Template Line No.';
         }
-        field(67502; Hinweis; Text[250])
+        field(12; Hinweis; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'Hint';

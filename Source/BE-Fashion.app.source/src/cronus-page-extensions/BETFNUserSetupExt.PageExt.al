@@ -56,11 +56,6 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the posting of Logistic Corrections is allowed.';
             }
-            field("BET FN Payment Release Allowed"; Rec."BET FN Payment Release Allowed")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies if the release of payments is allowed.';
-            }
         }
     }
 }

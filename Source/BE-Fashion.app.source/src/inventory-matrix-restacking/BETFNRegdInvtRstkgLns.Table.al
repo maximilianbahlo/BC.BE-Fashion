@@ -44,58 +44,21 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
         }
-        field(60300; "Remaining Quantity"; Decimal)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Remaining Quantity';
-            DecimalPlaces = 0 : 5;
-            Description = 'RM 28.07.2008';
-        }
-        field(60301; "Applies-to Entry"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Applies-to Entry';
-            Description = 'RM 28.07.2008';
-        }
-        field(60302; Open; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Open';
-            Description = 'RM 28.07.2008';
-        }
-        field(60303; Positive; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Positive';
-            Description = 'RM 28.07.2008';
-        }
-        field(60304; "External Document No."; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'External Document No.';
-            Description = 'RM 28.07.2008';
-        }
-        field(60305; "Group No."; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Group No.';
-            Description = '090219 LINK';
-        }
-        field(63400; "Variant Code"; Code[10])
+        field(10; "Variant Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Description = 'AC FLB 210207';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
-        field(63401; "Item Category Code"; Code[20])
+        field(11; "Item Category Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'AC FLB 220207, beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
-        field(63402; "Vendor No."; Code[20])
+        field(12; "Vendor No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor No.';
@@ -103,61 +66,61 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
             Editable = false;
             TableRelation = Vendor;
         }
-        field(63403; "Vendor Item No."; Text[35])
+        field(13; "Vendor Item No."; Text[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'AC FLB 220207';
         }
-        field(63404; "Vendor Item Form"; Code[20])
+        field(14; "Vendor Item Form"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item Form';
             Description = 'AC FLB 220207';
         }
-        field(63405; Colour; Code[10])
+        field(15; Colour; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
-        field(63406; "Size Run"; Code[10])
+        field(16; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run';
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
-        field(63407; Size; Code[10])
+        field(17; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
-        field(63408; "Colour Text"; Text[50])
+        field(18; "Colour Text"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Text';
             Description = 'AC FLB 220207 RM 12.10.2007 Item No ergänzt';
             Editable = false;
         }
-        field(63409; "Vendor Name"; Text[50])
+        field(19; "Vendor Name"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Name';
             Description = 'AC FLB 220207';
             Editable = false;
         }
-        field(63410; "Item Description"; Text[50])
+        field(20; "Item Description"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Description';
             Description = 'AC FLB 220207';
             Editable = false;
         }
-        field(63411; "User ID"; Code[50])
+        field(21; "User ID"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'User ID';
@@ -168,73 +131,110 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
             //TestTableRelation = false;
             ValidateTableRelation = false;
         }
-        field(63412; "Registration No."; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Registration No.';
-            Description = 'AC FLB 270207';
-        }
-        field(63413; "Registration Date"; Date)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Registration Date';
-            Description = 'AC FLB 270207';
-        }
-        field(63414; "Registration Time"; Time)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Registration Time';
-            Description = 'AC FLB 270207';
-        }
-        field(63415; "Creation Date"; Date)
+        field(22; "Creation Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Date';
             Description = 'AC FLB 270207';
         }
-        field(63416; "Creation Time"; Time)
+        field(23; "Creation Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Time';
             Description = 'AC FLB 270207';
         }
-        field(63417; "First Printing Date"; Date)
+        field(24; "First Printing Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'First Printing Date';
             Description = 'AC FLB 010307';
         }
-        field(63418; "First Printing Time"; Time)
+        field(25; "Ident No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident No.';
+            Description = 'BEDAV LOS 090717';
+            TableRelation = "BET FN Identification Card";
+        }
+        field(26; "Remaining Quantity"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Remaining Quantity';
+            DecimalPlaces = 0 : 5;
+            Description = 'RM 28.07.2008';
+        }
+        field(27; "Applies-to Entry"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Applies-to Entry';
+            Description = 'RM 28.07.2008';
+        }
+        field(28; Open; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Open';
+            Description = 'RM 28.07.2008';
+        }
+        field(29; Positive; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Positive';
+            Description = 'RM 28.07.2008';
+        }
+        field(30; "External Document No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'External Document No.';
+            Description = 'RM 28.07.2008';
+        }
+        field(31; "Group No."; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Group No.';
+            Description = '090219 LINK';
+        }
+        field(32; "Registration No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Registration No.';
+            Description = 'AC FLB 270207';
+        }
+        field(33; "Registration Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Registration Date';
+            Description = 'AC FLB 270207';
+        }
+        field(34; "Registration Time"; Time)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Registration Time';
+            Description = 'AC FLB 270207';
+        }
+        field(35; "First Printing Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Druckzeit';
             Description = 'RM 28.07.2008';
         }
-        field(63419; Printed; Boolean)
+        field(36; Printed; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Printed';
             Description = 'RM 28.07.2008';
         }
-        field(63420; "Entry No."; Integer)
+        field(37; "Entry No."; Integer)
         {
             DataClassification = CustomerContent;
             AutoIncrement = true;
             Caption = 'Entry No.';
             Description = 'RM 29.07.2008 PRIMARY KEY';
         }
-        field(63421; "Applied Document No."; Text[30])
+        field(38; "Applied Document No."; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Applied-Document No.';
             Description = 'RM 29.07.2008';
-        }
-        field(64300; "Ident No."; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Ident No.';
-            Description = 'BEDAV LOS 090717';
-            TableRelation = "BET FN Identification Card";
         }
     }
 

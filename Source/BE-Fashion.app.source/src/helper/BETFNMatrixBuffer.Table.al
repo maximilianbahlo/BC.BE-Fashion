@@ -362,20 +362,20 @@ table 5079202 "BET FN Matrix Buffer"
             Caption = 'Amount Total';
             DecimalPlaces = 2 : 2;
         }
-        field(65201; "Lot Code"; Code[10])
+        field(17; "Lot Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
             Description = 'Fashion EKM';
         }
-        field(65202; "Lot Quantity"; Integer)
+        field(18; "Lot Quantity"; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Number of Lots';
             Description = 'Fashion EKM';
         }
-        field(65203; "Lot Type"; Option)
+        field(19; "Lot Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Type';
@@ -383,31 +383,31 @@ table 5079202 "BET FN Matrix Buffer"
             OptionCaption = 'Single Colour,Multi Colour';
             OptionMembers = "Single Colour","Multi Colour";
         }
-        field(65204; "Lot Exists"; Boolean)
+        field(20; "Lot Exists"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Lot exists';
             Description = 'Fashion EKM';
         }
-        field(65206; "Entry No. Price"; Integer)
+        field(21; "Entry No. Price"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Entry No. Price';
             Description = 'Fashion EKM';
         }
-        field(65207; Rest; Boolean)
+        field(22; Rest; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Rest';
             Description = 'Fashion EKM';
         }
-        field(65208; "Origin Order No."; Code[20])
+        field(23; "Origin Order No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Origin Order No.';
             Description = 'Fashion EKM';
         }
-        field(65209; "Item No. (Old)"; Code[20])
+        field(24; "Item No. (Old)"; Code[20])
         {
 
             CalcFormula = Lookup("BET FN Colours Assigned"."Item No." WHERE("Item No." = FIELD("Item No."),
@@ -417,7 +417,7 @@ table 5079202 "BET FN Matrix Buffer"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(65210; "Item No. Filter"; Code[20])
+        field(25; "Item No. Filter"; Code[20])
         {
 
             Caption = 'Item Filter';
@@ -425,14 +425,14 @@ table 5079202 "BET FN Matrix Buffer"
             FieldClass = FlowFilter;
             TableRelation = Item;
         }
-        field(65211; "Date Filter Txt"; Text[30])
+        field(26; "Date Filter Txt"; Text[30])
         {
 
             Caption = 'Date Filter';
             Description = 'Fashion EKM';
             FieldClass = FlowFilter;
         }
-        field(65212; "Item Colour Filter"; Code[35])
+        field(27; "Item Colour Filter"; Code[35])
         {
 
             Caption = 'Colour Filter';
@@ -440,13 +440,13 @@ table 5079202 "BET FN Matrix Buffer"
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
-        field(65213; "Size Run Group"; Code[10])
+        field(28; "Size Run Group"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Group';
             Description = 'Fashion EKM';
         }
-        field(65214; "Statistic Colour Code"; Code[10])
+        field(29; "Statistic Colour Code"; Code[10])
         {
 
             CalcFormula = Lookup("BET FN Colours Assigned"."Statistic Colour Code" WHERE("Item No." = FIELD("Item No."),

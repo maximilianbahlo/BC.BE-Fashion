@@ -290,13 +290,13 @@ table 5138690 "BET FN Admeasurement Scale Ln"
             DataClassification = CustomerContent;
             Caption = 'Tolerance';
         }
-        field(67500; "Template Name"; Code[10])
+        field(8; "Template Name"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Template Name';
             TableRelation = "BET FN Admeasurement Template";
         }
-        field(67501; "Template Line No."; Integer)
+        field(9; "Template Line No."; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Template Line No.';

@@ -44,7 +44,7 @@ table 5079215 "BET FN Colour"
             DataClassification = CustomerContent;
             Caption = 'Transfer To Cash Reg.';
         }
-        field(65201; Dummy; Boolean)
+        field(3; Dummy; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Dummy';

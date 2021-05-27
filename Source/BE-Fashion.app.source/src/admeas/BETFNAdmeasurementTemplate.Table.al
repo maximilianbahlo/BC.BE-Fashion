@@ -56,7 +56,7 @@ table 5138697 "BET FN Admeasurement Template"
             Caption = 'Template Column Header';
             TableRelation = "BET FN Admeasurement Col Tmplt".Code;
         }
-        field(50000; Picture; BLOB)
+        field(6; Picture; BLOB)
         {
             DataClassification = CustomerContent;
             Caption = 'Picture';

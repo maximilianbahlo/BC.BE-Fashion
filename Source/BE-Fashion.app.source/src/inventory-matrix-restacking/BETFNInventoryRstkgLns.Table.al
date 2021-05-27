@@ -42,21 +42,21 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
         }
-        field(63400; "Variant Code"; Code[10])
+        field(10; "Variant Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Description = 'AC FLB 210207';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
-        field(63401; "Item Category Code"; Code[20])
+        field(11; "Item Category Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'AC FLB 220207, beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
-        field(63402; "Vendor No."; Code[20])
+        field(12; "Vendor No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor No.';
@@ -64,40 +64,40 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             Editable = false;
             TableRelation = Vendor;
         }
-        field(63403; "Vendor Item No."; Text[35])
+        field(13; "Vendor Item No."; Text[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'AC FLB 220207';
         }
-        field(63404; "Vendor Item Form"; Code[20])
+        field(14; "Vendor Item Form"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item Form';
             Description = 'AC FLB 220207';
         }
-        field(63405; Colour; Code[35])
+        field(15; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
-        field(63406; "Size Run"; Code[10])
+        field(16; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run';
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
-        field(63407; Size; Code[10])
+        field(17; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
-        field(63408; "Colour Text"; Text[50])
+        field(18; "Colour Text"; Text[50])
         {
 
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Colour Code" = FIELD(Colour),
@@ -107,7 +107,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(63409; "Vendor Name"; Text[100])
+        field(19; "Vendor Name"; Text[100])
         {
 
             CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
@@ -116,7 +116,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(63410; "Item Description"; Text[100])
+        field(20; "Item Description"; Text[100])
         {
 
             CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
@@ -125,7 +125,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(63411; "User ID"; Code[50])
+        field(21; "User ID"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'User ID';
@@ -136,25 +136,25 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             //TestTableRelation = false;
             ValidateTableRelation = false;
         }
-        field(63415; "Creation Date"; Date)
+        field(22; "Creation Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Date';
             Description = 'AC FLB 270207';
         }
-        field(63416; "Creation Time"; Time)
+        field(23; "Creation Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Time';
             Description = 'AC FLB 270207';
         }
-        field(63417; "First Printing Date"; Date)
+        field(24; "First Printing Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'First Printing Date';
             Description = 'AC FLB 010307';
         }
-        field(64300; "Ident No."; Code[20])
+        field(25; "Ident No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Ident No.';

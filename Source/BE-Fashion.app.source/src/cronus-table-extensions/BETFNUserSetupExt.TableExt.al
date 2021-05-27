@@ -44,11 +44,6 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
             Caption = 'Whse. Pos. & Neg. Adj. allowed';
             Description = 'FN MDE';
         }
-        field(5157802; "BET FN Payment Release Allowed"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Payment Approval allowed';
-        }
         field(5407621; "BET FN Allowance Post Log Cor"; Boolean)
         {
             DataClassification = CustomerContent;

@@ -150,7 +150,7 @@ table 5138689 "BET FN Admeasurement Scale"
             Caption = 'Created by User';
             Description = 'beterna FD 21.06.17';
         }
-        field(50000; Picture; BLOB)
+        field(17; Picture; BLOB)
         {
             DataClassification = CustomerContent;
             Caption = 'Picture';

@@ -797,7 +797,7 @@ table 5079200 "BET FN Fashion Setup"
             OptionCaption = 'Internal Colour,Vendor Colour,Statistic Colour';
             OptionMembers = "Internal Colour","Vendor Colour","Statistic Colour";
         }
-        field(86000; "Company Start ID No. Series"; Code[5])
+        field(13; "Company Start ID No. Series"; Code[5])
         {
             DataClassification = CustomerContent;
             Caption = 'Company Start ID No. Series';

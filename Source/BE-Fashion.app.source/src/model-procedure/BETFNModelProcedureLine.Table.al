@@ -20,6 +20,71 @@ table 5138678 "BET FN Model Procedure Line"
             DataClassification = CustomerContent;
             Caption = 'Item No.';
         }
+        field(2; "Process Chain No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Process Chain No.';
+            Description = 'Fashion PK';
+            TableRelation = "BET FN Process Chain Header";
+        }
+        field(3; "Confirmed Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Confirmed Date';
+            Description = 'Fashion PK';
+
+            trigger OnValidate()
+            var
+                ModProcLine_LT: Record "BET FN Model Procedure Line";
+            begin
+                //ML FD 20.04.12
+                if not SkipStatusCheck_G then begin
+                    CheckOrderStatus(Rec);
+
+                    if ("Confirmed Date" <> 0D) and
+                       ("Confirmed Date" <> xRec."Confirmed Date")
+                    then
+                        Status := Status::Finished
+                    else
+                        Status := Status::Open;
+                end;
+
+                if ("Confirmed Date" <> xRec."Confirmed Date") then begin
+                    if ("Confirmed Date" <> 0D) then begin
+                        Status := Status::Finished;
+
+                        CalcProcessChainDue(Rec, true);
+
+                        ModProcLine_LT.Reset();
+                        ModProcLine_LT.SetRange("Item No.", "Item No.");
+                        ModProcLine_LT.SetRange("Process Chain No.", "Process Chain No.");
+                        ModProcLine_LT.SetRange("Line No.", LastLineNo_G);
+                        if ModProcLine_LT.FindLast() then
+                            ReCalcProcessChainDue(ModProcLine_LT);
+                    end;
+
+                    //ML FD 23.11.12...
+                    /*
+                    //Vorhergehende Prozessschritte auf erledigt setzen, falls übersprungen
+                    ModProcLine_LT.Reset();
+                    ModProcLine_LT.SetRange("Item No.","Item No.");
+                    ModProcLine_LT.SetRange("Process Chain No.","Process Chain No.");
+                    ModProcLine_LT.SetFilter("Line No.",'<%1',"Line No.");
+                    ModProcLine_LT.SetRange(Status,ModProcLine_LT.Status::Open);
+                    if not ModProcLine_LT.IsEmpty() THEN
+                      ModProcLine_LT.ModifyAll(Status,ModProcLine_LT.Status::Finished);
+                    */
+                    //...ML FD 23.11.12
+
+                    //Aktualisiere Bestellung
+                    if ("Document Type" = "Document Type"::Order) and
+                       ("Document No." <> '')
+                    then
+                        UpdatePurchOrderDates("Document No.");
+                end;
+
+            end;
+        }
         field(5; "Line No."; Integer)
         {
             DataClassification = CustomerContent;
@@ -30,6 +95,29 @@ table 5138678 "BET FN Model Procedure Line"
             DataClassification = CustomerContent;
             Caption = 'Model Procedur Template Code';
             TableRelation = "BET FN Model Procedure Tmplt";
+        }
+        field(7; "Affects Ending Date"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Affects Ending Date';
+            Description = 'Fashion PK';
+        }
+        field(8; "Table ID"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Table ID';
+            Description = 'Fashion PK';
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
+        }
+        field(9; "Table Name"; Text[50])
+        {
+
+            CalcFormula = Lookup(AllObj."Object Name" WHERE("Object Type" = CONST(Table),
+                                                             "Object ID" = FIELD("Table ID")));
+            Caption = 'Table Name';
+            Description = 'Fashion PK';
+            Editable = false;
+            FieldClass = FlowField;
         }
         field(10; "Preparation Date"; Date)
         {
@@ -42,6 +130,29 @@ table 5138678 "BET FN Model Procedure Line"
             Caption = 'Responsibility';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+        }
+        field(12; "Field ID"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Field ID';
+            Description = 'Fashion PK';
+            TableRelation = Field."No." WHERE(TableNo = FIELD("Table ID"));
+        }
+        field(13; "Field Name"; Text[50])
+        {
+
+            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Table ID"),
+                                                        "No." = FIELD("Field ID")));
+            Caption = 'Field Name';
+            Description = 'Fashion PK';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(14; "Linked To var. Order Status"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Linked To var. Order Status';
+            Description = 'Fashion PK';
         }
         field(15; "Task Code"; Code[10])
         {
@@ -59,15 +170,55 @@ table 5138678 "BET FN Model Procedure Line"
                 end;
             end;
         }
+        field(16; "Linked To Order Status Text"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Linked To Order Status Text';
+            Description = 'Fashion PK';
+            Editable = false;
+        }
+        field(17; "Variable Shipping Time"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variable Shipping Time';
+            Description = 'Fashion PK';
+        }
+        field(18; "Inbound Update Only"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Inbound Update Only';
+            Description = 'Fashion PK';
+        }
+        field(19; "Status Picture"; BLOB)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Status Picture';
+            Description = 'Fashion PK';
+            SubType = Bitmap;
+        }
         field(20; Description; Text[80])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';
         }
+        field(21; "Active Version"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Active Version';
+            Description = 'Fashion PK';
+        }
         field(22; "Description 2"; Text[80])
         {
             DataClassification = CustomerContent;
             Caption = 'Description 2';
+        }
+        field(23; "Calculation Condition"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Calculation Condition';
+            Description = 'Fashion PK';
+            OptionCaption = '<<>,>,<>';
+            OptionMembers = "0","1","2";
         }
         field(35; Status; Option)
         {
@@ -278,157 +429,6 @@ table 5138678 "BET FN Model Procedure Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Quantity';
-        }
-        field(65200; "Process Chain No."; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Process Chain No.';
-            Description = 'Fashion PK';
-            TableRelation = "BET FN Process Chain Header";
-        }
-        field(65201; "Confirmed Date"; Date)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Confirmed Date';
-            Description = 'Fashion PK';
-
-            trigger OnValidate()
-            var
-                ModProcLine_LT: Record "BET FN Model Procedure Line";
-            begin
-                //ML FD 20.04.12
-                if not SkipStatusCheck_G then begin
-                    CheckOrderStatus(Rec);
-
-                    if ("Confirmed Date" <> 0D) and
-                       ("Confirmed Date" <> xRec."Confirmed Date")
-                    then
-                        Status := Status::Finished
-                    else
-                        Status := Status::Open;
-                end;
-
-                if ("Confirmed Date" <> xRec."Confirmed Date") then begin
-                    if ("Confirmed Date" <> 0D) then begin
-                        Status := Status::Finished;
-
-                        CalcProcessChainDue(Rec, true);
-
-                        ModProcLine_LT.Reset();
-                        ModProcLine_LT.SetRange("Item No.", "Item No.");
-                        ModProcLine_LT.SetRange("Process Chain No.", "Process Chain No.");
-                        ModProcLine_LT.SetRange("Line No.", LastLineNo_G);
-                        if ModProcLine_LT.FindLast() then
-                            ReCalcProcessChainDue(ModProcLine_LT);
-                    end;
-
-                    //ML FD 23.11.12...
-                    /*
-                    //Vorhergehende Prozessschritte auf erledigt setzen, falls übersprungen
-                    ModProcLine_LT.Reset();
-                    ModProcLine_LT.SetRange("Item No.","Item No.");
-                    ModProcLine_LT.SetRange("Process Chain No.","Process Chain No.");
-                    ModProcLine_LT.SetFilter("Line No.",'<%1',"Line No.");
-                    ModProcLine_LT.SetRange(Status,ModProcLine_LT.Status::Open);
-                    if not ModProcLine_LT.IsEmpty() THEN
-                      ModProcLine_LT.ModifyAll(Status,ModProcLine_LT.Status::Finished);
-                    */
-                    //...ML FD 23.11.12
-
-                    //Aktualisiere Bestellung
-                    if ("Document Type" = "Document Type"::Order) and
-                       ("Document No." <> '')
-                    then
-                        UpdatePurchOrderDates("Document No.");
-                end;
-
-            end;
-        }
-        field(65202; "Table ID"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Table ID';
-            Description = 'Fashion PK';
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
-        }
-        field(65203; "Field ID"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Field ID';
-            Description = 'Fashion PK';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Table ID"));
-        }
-        field(65204; "Calculation Condition"; Option)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Calculation Condition';
-            Description = 'Fashion PK';
-            OptionCaption = '<<>,>,<>';
-            OptionMembers = "0","1","2";
-        }
-        field(65205; "Affects Ending Date"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Affects Ending Date';
-            Description = 'Fashion PK';
-        }
-        field(65206; "Active Version"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Active Version';
-            Description = 'Fashion PK';
-        }
-        field(65207; "Table Name"; Text[50])
-        {
-
-            CalcFormula = Lookup(AllObj."Object Name" WHERE("Object Type" = CONST(Table),
-                                                             "Object ID" = FIELD("Table ID")));
-            Caption = 'Table Name';
-            Description = 'Fashion PK';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(65208; "Field Name"; Text[50])
-        {
-
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Table ID"),
-                                                        "No." = FIELD("Field ID")));
-            Caption = 'Field Name';
-            Description = 'Fashion PK';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(65209; "Linked To var. Order Status"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Linked To var. Order Status';
-            Description = 'Fashion PK';
-        }
-        field(65210; "Linked To Order Status Text"; Text[50])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Linked To Order Status Text';
-            Description = 'Fashion PK';
-            Editable = false;
-        }
-        field(65211; "Variable Shipping Time"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Variable Shipping Time';
-            Description = 'Fashion PK';
-        }
-        field(65212; "Inbound Update Only"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Inbound Update Only';
-            Description = 'Fashion PK';
-        }
-        field(65213; "Status Picture"; BLOB)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Status Picture';
-            Description = 'Fashion PK';
-            SubType = Bitmap;
         }
     }
 

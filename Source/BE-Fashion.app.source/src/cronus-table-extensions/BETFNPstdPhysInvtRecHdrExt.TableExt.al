@@ -18,7 +18,7 @@ tableextension 5407681 "BET FN Pstd PhysInvtRecHdr Ext" extends "Pstd. Phys. Inv
 
     fields
     {
-        field(21; "BET FN Posting Date"; Date)
+        field(5079200; "BET FN Posting Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Posting Date';

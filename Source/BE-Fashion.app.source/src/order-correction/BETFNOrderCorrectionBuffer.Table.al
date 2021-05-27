@@ -165,6 +165,17 @@ table 5079254 "BET FN Order Correction Buffer"
             DataClassification = CustomerContent;
             Caption = 'Source No.Address 8';
         }
+        field(28; "Item No. 2"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Item No. 2';
+        }
+        field(29; "Document Table No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            BlankZero = true;
+            Caption = 'Document Table No.';
+        }
         field(30; "Colour Description"; Text[50])
         {
 
@@ -190,25 +201,14 @@ table 5079254 "BET FN Order Correction Buffer"
             DataClassification = CustomerContent;
             Caption = 'New Shipment Date';
         }
-        field(65700; "Item No. 2"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Item No. 2';
-        }
-        field(65701; "Document Table No."; Integer)
-        {
-            DataClassification = CustomerContent;
-            BlankZero = true;
-            Caption = 'Document Table No.';
-        }
-        field(65702; "Affected Quantity"; Decimal)
+        field(33; "Affected Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Affected Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
-        field(65703; "Customer Name"; Text[100])
+        field(34; "Customer Name"; Text[100])
         {
 
             CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Source No.")));

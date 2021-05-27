@@ -71,7 +71,7 @@ table 5079208 "BET FN Sizes Assigned"
             Caption = 'Print Size';
             Description = 'BEDAV USC 20.05.14';
         }
-        field(65200; "Capture Disabled"; Boolean)
+        field(5; "Capture Disabled"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Capture Disabled';
@@ -82,14 +82,14 @@ table 5079208 "BET FN Sizes Assigned"
                 UpdateSizesAssignedByGroup(Rec, FieldNo("Capture Disabled"));  // Fashion EKM
             end;
         }
-        field(65201; "Size Run Group"; Code[10])
+        field(6; "Size Run Group"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Group';
             Description = 'Fashion EKM';
             TableRelation = "BET FN Size Run Group";
         }
-        field(65202; "Short Description"; Text[30])
+        field(7; "Short Description"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Short Description';

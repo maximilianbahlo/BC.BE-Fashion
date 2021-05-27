@@ -76,6 +76,30 @@ table 5079211 "BET FN Lot Header"
             Caption = 'Lot Description';
             Description = 'BEDAV THK 14.04.16';
         }
+        field(7; "Size Run Group"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size Run Group';
+            Description = 'Fashion EKM';
+            TableRelation = "BET FN Size Run Group";
+
+            trigger OnValidate()
+            begin
+                CheckLotDetailLines(Rec);  // BEDAV THK 14.04.16
+            end;
+        }
+        field(8; "Source Type"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Type';
+            Description = 'Fashion EKM';
+        }
+        field(9; "Source No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source No.';
+            Description = 'Fashion EKM';
+        }
         field(10; "Quantity per Lot"; Decimal)
         {
 
@@ -178,36 +202,12 @@ table 5079211 "BET FN Lot Header"
             Description = 'BEDAV MTH 13.07.15';
             TableRelation = "BET FN Shop Classification";
         }
-        field(65200; "Size Run Group"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Size Run Group';
-            Description = 'Fashion EKM';
-            TableRelation = "BET FN Size Run Group";
-
-            trigger OnValidate()
-            begin
-                CheckLotDetailLines(Rec);  // BEDAV THK 14.04.16
-            end;
-        }
-        field(65201; "Created From Order No."; Code[20])
+        field(16; "Created From Order No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Created From Order No.';
             Description = 'Fashion EKM';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
-        }
-        field(65202; "Source Type"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source Type';
-            Description = 'Fashion EKM';
-        }
-        field(65203; "Source No."; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source No.';
-            Description = 'Fashion EKM';
         }
     }
 

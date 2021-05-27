@@ -86,13 +86,13 @@ table 5407570 "BET FN HTTP Setup"
             Caption = 'Webshop Channel Description';
             FieldClass = FlowField;
         }
-        field(70900; "Update Item Command"; Text[50])
+        field(19; "Update Item Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Item Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70901; "Update Item Command LU"; Text[250])
+        field(20; "Update Item Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Item Command")));
@@ -100,13 +100,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70902; "Update Stock Command"; Text[50])
+        field(21; "Update Stock Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Stock Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70903; "Update Stock Command LU"; Text[250])
+        field(22; "Update Stock Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Stock Command")));
@@ -114,13 +114,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70904; "Update Price Command"; Text[50])
+        field(23; "Update Price Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Price Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70905; "Update Price Command LU"; Text[250])
+        field(24; "Update Price Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Price Command")));
@@ -128,13 +128,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70906; "Update Dyn.Attribute Command"; Text[50])
+        field(25; "Update Dyn.Attribute Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Dyn.Attribute Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70907; "Update DynAttribute Command LU"; Text[250])
+        field(26; "Update DynAttribute Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Dyn.Attribute Command")));
@@ -142,13 +142,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70908; "Update Brand Command"; Text[50])
+        field(27; "Update Brand Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Brand Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70909; "Update Brand Command LU"; Text[250])
+        field(28; "Update Brand Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Brand Command")));
@@ -156,13 +156,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70910; "Update Shop Category Command"; Text[50])
+        field(29; "Update Shop Category Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Shop Category Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70911; "Update Shop Cat. Command LU"; Text[250])
+        field(30; "Update Shop Cat. Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Shop Category Command")));
@@ -170,13 +170,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70912; "Update Contact Command"; Text[50])
+        field(31; "Update Contact Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Contact Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70913; "Update Contact Command LU"; Text[250])
+        field(32; "Update Contact Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Contact Command")));
@@ -184,13 +184,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70914; "Update Sale Cancel Command"; Text[50])
+        field(33; "Update Sale Cancel Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Sale Cancel Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70915; "Update Sale Cancel Command LU"; Text[250])
+        field(34; "Update Sale Cancel Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Sale Cancel Command")));
@@ -198,13 +198,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70916; "Update Sale Cancel Res.Command"; Text[50])
+        field(35; "Update Sale Cancel Res.Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Sale Cancel Res.Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70917; "Update Sale Canc.ResCommand LU"; Text[250])
+        field(36; "Update Sale Canc.ResCommand LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Sale Cancel Res.Command")));
@@ -212,13 +212,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70918; "Update Sale Shipped Command"; Text[50])
+        field(37; "Update Sale Shipped Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Sale Shipped Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70919; "Update Sale Shipped Command LU"; Text[250])
+        field(38; "Update Sale Shipped Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Sale Shipped Command")));
@@ -226,13 +226,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70920; "Update Sale Return Command"; Text[50])
+        field(39; "Update Sale Return Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Sale Return Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70921; "Update Sale Return Command LU"; Text[250])
+        field(40; "Update Sale Return Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Sale Return Command")));
@@ -240,13 +240,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70922; "Update Voucher Command"; Text[50])
+        field(41; "Update Voucher Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Voucher Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70923; "Update Voucher Command LU"; Text[250])
+        field(42; "Update Voucher Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Voucher Command")));
@@ -254,13 +254,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70924; "Update Discount Reason Command"; Text[50])
+        field(43; "Update Discount Reason Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Discount Reason Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70925; "Update Disc. Reason Command LU"; Text[250])
+        field(44; "Update Disc. Reason Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Discount Reason Command")));
@@ -268,13 +268,13 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70926; "Update CreditMemo Post Command"; Text[50])
+        field(45; "Update CreditMemo Post Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update CreditMemo Post Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70927; "Update Cred.MemoPostCommand LU"; Text[250])
+        field(46; "Update Cred.MemoPostCommand LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update CreditMemo Post Command")));
@@ -282,83 +282,83 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70928; "Activate Item Request"; Boolean)
+        field(47; "Activate Item Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Item Request';
         }
-        field(70929; "Activate Stock Request"; Boolean)
+        field(48; "Activate Stock Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Stock Request';
         }
-        field(70930; "Activate Price Request"; Boolean)
+        field(49; "Activate Price Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Price Request';
         }
-        field(70931; "Activate Dyn.Attribute Request"; Boolean)
+        field(50; "Activate Dyn.Attribute Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Dyn.Attribute Request';
         }
-        field(70932; "Activate Brand Request"; Boolean)
+        field(51; "Activate Brand Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Brand Request';
         }
-        field(70933; "Activate ShopCategory Request"; Boolean)
+        field(52; "Activate ShopCategory Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate ShopCategory Request';
         }
-        field(70934; "Activate Contact Request"; Boolean)
+        field(53; "Activate Contact Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Contact Request';
         }
-        field(70935; "Activate Sales Cancel Request"; Boolean)
+        field(54; "Activate Sales Cancel Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Sales Cancel Request';
         }
-        field(70936; "Activate SaleCancReset Request"; Boolean)
+        field(55; "Activate SaleCancReset Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate SaleCancReset Request';
         }
-        field(70937; "Activate Sale Shipped Request"; Boolean)
+        field(56; "Activate Sale Shipped Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Sale Shipped Request';
         }
-        field(70938; "Activate Sale Return Request"; Boolean)
+        field(57; "Activate Sale Return Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Sale Return Request';
         }
-        field(70939; "Activate Voucher Request"; Boolean)
+        field(58; "Activate Voucher Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Voucher Request';
         }
-        field(70940; "Activate Disc.Reason Request"; Boolean)
+        field(59; "Activate Disc.Reason Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Disc.Reason Request';
         }
-        field(70941; "Activate Credit Memo Request"; Boolean)
+        field(60; "Activate Credit Memo Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Credit Memo Request';
         }
-        field(70943; "Update Stock Doc. Command"; Text[50])
+        field(61; "Update Stock Doc. Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Stock Doc. Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70944; "Update Stock Doc. Command LU"; Text[250])
+        field(62; "Update Stock Doc. Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Stock Doc. Command")));
@@ -366,18 +366,18 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70945; "Activate Stock Doc. Request"; Boolean)
+        field(63; "Activate Stock Doc. Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Stock Doc. Request';
         }
-        field(70946; "Update Freetext Attr. Command"; Text[50])
+        field(64; "Update Freetext Attr. Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Freetext Attr. Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70947; "Update FreetextAttr.Command LU"; Text[250])
+        field(65; "Update FreetextAttr.Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Freetext Attr. Command")));
@@ -385,18 +385,18 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70948; "Activate Freetext Attr.Request"; Boolean)
+        field(66; "Activate Freetext Attr.Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Freetext Attr.Request';
         }
-        field(70949; "Update Web Doc Process Command"; Text[50])
+        field(67; "Update Web Doc Process Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Web Doc Process Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70950; "Update Web Doc Process Com. LU"; Text[250])
+        field(68; "Update Web Doc Process Com. LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Web Doc Process Command")));
@@ -404,18 +404,18 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70951; "Activate Web Doc Process Req."; Boolean)
+        field(69; "Activate Web Doc Process Req."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Web Doc Process Req.';
         }
-        field(70952; "Update Location Command"; Text[50])
+        field(70; "Update Location Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Location Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70953; "Update Location Command LU"; Text[250])
+        field(71; "Update Location Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Location Command")));
@@ -423,18 +423,18 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70954; "Activate Location Request"; Boolean)
+        field(72; "Activate Location Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Location Request';
         }
-        field(70955; "Update Sale Invoiced Command"; Text[50])
+        field(73; "Update Sale Invoiced Command"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Update Sale Invoiced Command';
             TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(70956; "Update SaleInvoiced Command LU"; Text[250])
+        field(74; "Update SaleInvoiced Command LU"; Text[250])
         {
 
             CalcFormula = Lookup("BET FN HTTP Request Command"."Request Command" WHERE(Request = FIELD("Update Sale Invoiced Command")));
@@ -442,7 +442,7 @@ table 5407570 "BET FN HTTP Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(70957; "Activate Sale Invoiced Request"; Boolean)
+        field(75; "Activate Sale Invoiced Request"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Activate Sale Invoiced Request';

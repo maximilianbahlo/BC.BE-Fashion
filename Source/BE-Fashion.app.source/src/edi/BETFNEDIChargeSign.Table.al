@@ -21,7 +21,7 @@ table 5407725 "BET FN EDI Charge Sign"
             DataClassification = CustomerContent;
             Caption = 'Charge Sign';
         }
-        field(99999; "Decimal Buffer"; Decimal)
+        field(3; "Decimal Buffer"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Decimal Buffer';

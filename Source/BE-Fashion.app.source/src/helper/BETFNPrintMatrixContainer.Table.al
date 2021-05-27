@@ -1138,20 +1138,20 @@ table 5079403 "BET FN Print Matrix Container"
             Caption = 'Sum';
             DecimalPlaces = 0 : 2;
         }
-        field(70000; "Colour Description"; Text[50])
+        field(31; "Colour Description"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 16.10.15 Text30 => Text50';
             Editable = true;
         }
-        field(70002; "No. 2"; Code[20])
+        field(32; "No. 2"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
             TableRelation = Item."No.";
         }
-        field(70003; "Statistic Colour Code"; Code[10])
+        field(33; "Statistic Colour Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
@@ -1159,14 +1159,14 @@ table 5079403 "BET FN Print Matrix Container"
             Editable = false;
             TableRelation = "BET FN Statistic Colour";
         }
-        field(70004; "Source Document"; Enum "Warehouse Activity Source Document")
+        field(34; "Source Document"; Enum "Warehouse Activity Source Document")
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document';
             Description = 'FN CLI 15.03.18';
             Editable = false;
         }
-        field(70005; "Source Table"; Integer)
+        field(35; "Source Table"; Integer)
         {
 
             Caption = 'Source Table';

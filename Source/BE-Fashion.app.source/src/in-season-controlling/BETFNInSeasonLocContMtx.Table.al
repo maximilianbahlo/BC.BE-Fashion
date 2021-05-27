@@ -91,12 +91,12 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
             DataClassification = CustomerContent;
             Caption = 'Total Sales Rate';
         }
-        field(67801; "Branch Sales Rate"; Decimal)
+        field(5; "Branch Sales Rate"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Branch Sales Rate';
         }
-        field(67802; "Location Code"; Code[10])
+        field(6; "Location Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Location';
@@ -110,20 +110,20 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
                     "Location Name" := Location_LT.Name;
             end;
         }
-        field(67803; "Branch Stock Turnover"; Decimal)
+        field(7; "Branch Stock Turnover"; Decimal)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Branch Stock Turnover';
         }
-        field(67804; "Branch Sales Quantity"; Decimal)
+        field(8; "Branch Sales Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Branch Sales Quantity';
             DecimalPlaces = 0 : 5;
         }
-        field(67805; "Location Name"; Text[100])
+        field(13; "Location Name"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Location Name';

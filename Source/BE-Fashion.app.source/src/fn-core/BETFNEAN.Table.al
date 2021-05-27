@@ -465,7 +465,7 @@ table 5079220 "BET FN EAN"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(64000; "From EDI Import"; Boolean)
+        field(8; "From EDI Import"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'From EDI Import';
