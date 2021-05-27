@@ -3,7 +3,7 @@
 /// 
 /// Modules: [edi]
 /// </summary>
-codeunit 5079262 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
+codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
 {
     trigger OnRun()
     begin
