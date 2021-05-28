@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -977,4 +978,4 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     begin
     end;
 }
-
+#endif

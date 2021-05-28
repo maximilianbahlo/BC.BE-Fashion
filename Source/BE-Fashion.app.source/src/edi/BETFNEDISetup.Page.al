@@ -1,5 +1,5 @@
+#if ONPREM
 /// <summary>
-/// 
 /// 
 /// Modules: [edi]
 /// </summary>
@@ -753,4 +753,4 @@ page 5079440 "BET FN EDI Setup"
         end;
     end;
 }
-
+#endif

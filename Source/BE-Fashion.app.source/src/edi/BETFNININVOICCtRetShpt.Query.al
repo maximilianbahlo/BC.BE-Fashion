@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -42,4 +43,4 @@ query 5407708 "BET FN IN INVOIC Ct Ret Shpt"
         }
     }
 }
-
+#endif

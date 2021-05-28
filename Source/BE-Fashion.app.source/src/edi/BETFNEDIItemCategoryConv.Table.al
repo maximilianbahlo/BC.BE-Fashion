@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -92,4 +93,4 @@ table 5079443 "BET FN EDI Item Category Conv"
     {
     }
 }
-
+#endif

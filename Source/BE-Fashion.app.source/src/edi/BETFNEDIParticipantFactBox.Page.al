@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -160,4 +161,4 @@ page 5407760 "BET FN EDI Participant FactBox"
             UnmappedColours_G := EDIColourConversion_LT.Count();
     end;
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -189,4 +190,4 @@ codeunit 5407721 "BET FN T5407798FileTransHdrEH"
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo("Max. No. of Filetransfers"));
     end;
 }
-
+#endif

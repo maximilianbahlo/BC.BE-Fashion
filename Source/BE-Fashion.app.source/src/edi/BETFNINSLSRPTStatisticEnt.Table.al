@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -265,4 +266,4 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         exit(0);
     end;
 }
-
+#endif

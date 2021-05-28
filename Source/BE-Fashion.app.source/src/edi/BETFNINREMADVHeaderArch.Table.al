@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -220,4 +221,4 @@ table 5232534 "BET FN IN REMADV Header Arch"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN REMADV Header", "No.", 0); //beterna BL 16.03.2017
     end;
 }
-
+#endif

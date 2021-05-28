@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -122,4 +123,4 @@ table 5079492 "BET FN VERPAC Line"
     {
     }
 }
-
+#endif

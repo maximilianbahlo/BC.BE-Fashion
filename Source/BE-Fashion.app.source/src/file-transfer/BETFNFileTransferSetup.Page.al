@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -80,4 +81,4 @@ page 5407802 "BET FN File Transfer Setup"
         end;
     end;
 }
-
+#endif

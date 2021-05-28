@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -105,4 +106,4 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
     {
     }
 }
-
+#endif

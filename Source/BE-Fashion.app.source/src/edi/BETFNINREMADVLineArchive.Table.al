@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -150,4 +151,4 @@ table 5232535 "BET FN IN REMADV Line Archive"
         // ... beterna BL 16.03.2017
     end;
 }
-
+#endif

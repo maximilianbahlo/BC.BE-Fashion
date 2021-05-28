@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 ///
 /// Modules: [edi]
@@ -2527,4 +2528,4 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
     end;
 }
-
+#endif

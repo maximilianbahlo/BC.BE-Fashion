@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -676,4 +677,4 @@ table 5079477 "BET FN IN INVOIC Header Arch"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVOIC Header", "No.", 0); //beterna BL 16.03.2017
     end;
 }
-
+#endif

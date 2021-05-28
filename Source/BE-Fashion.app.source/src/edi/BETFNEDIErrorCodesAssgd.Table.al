@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -77,4 +78,4 @@ table 5407705 "BET FN EDI Error Codes Assgd"
         Error('Verboten.');
     end;
 }
-
+#endif

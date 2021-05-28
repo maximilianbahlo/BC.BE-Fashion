@@ -41,7 +41,9 @@ codeunit 5079258 "BET FN Install"
         BETFNCommissionSetup: Record "BET FN Commission Setup";
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        #if ONPREM
         BETFNFileTransferSetup: Record "BET FN File Transfer Setup";
+        #endif
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNPDMSetup: Record "BET FN PDM Setup";
         BETFNPrintContainerSetup: Record "BET FN Print Container Setup";
@@ -80,10 +82,12 @@ codeunit 5079258 "BET FN Install"
                 if not BETFNProvidingSetup.Get() then
                     BETFNProvidingSetup.Insert();
 
+                #if ONPREM
                 // [file-transfer]
                 BETFNFileTransferSetup.ChangeCompany(Company.Name);
                 if not BETFNFileTransferSetup.Get() then
                     BETFNFileTransferSetup.Insert();
+                #endif
 
                 // [fn-core]
                 BETFNFashionSetup.ChangeCompany(Company.Name);

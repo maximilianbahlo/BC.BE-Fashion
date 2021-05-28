@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -426,4 +427,4 @@ page 5079436 "BET FN IN INVOIC Archive Subp"
     {
     }
 }
-
+#endif

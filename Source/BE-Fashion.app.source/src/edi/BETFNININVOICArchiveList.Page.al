@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -498,4 +499,4 @@ page 5079484 "BET FN IN INVOIC Archive List"
     {
     }
 }
-
+#endif

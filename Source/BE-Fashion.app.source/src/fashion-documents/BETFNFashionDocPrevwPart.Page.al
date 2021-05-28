@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -144,4 +145,4 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     end;
 
 }
-
+#endif

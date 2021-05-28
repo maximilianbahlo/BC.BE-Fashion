@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -508,4 +509,4 @@ table 5079476 "BET FN IN INVOIC Line"
         EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
     end;
 }
-
+#endif

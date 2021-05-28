@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -61,4 +62,4 @@ page 5407775 "BET FN EDI Ptnr Prod Gr Convs"
     {
     }
 }
-
+#endif

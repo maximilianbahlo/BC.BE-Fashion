@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -343,4 +344,4 @@ page 5079461 "BET FN OUT ORDER"
         }
     }
 }
-
+#endif

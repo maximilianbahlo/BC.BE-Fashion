@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -45,4 +46,4 @@ codeunit 5407722 "BET FN T5407799FileTransLnEH"
         FileTransferMgt_LC.TestStatusOnHold(Rec."Document No.");
     end;
 }
-
+#endif

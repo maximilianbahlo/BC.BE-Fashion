@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -188,4 +189,4 @@ table 5407711 "BET FN EDI Export Header"
 
     end;
 }
-
+#endif

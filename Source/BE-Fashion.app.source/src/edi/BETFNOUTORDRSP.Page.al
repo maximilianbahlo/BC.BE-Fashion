@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -171,4 +172,4 @@ page 5079486 "BET FN OUT ORDRSP"
         }
     }
 }
-
+#endif

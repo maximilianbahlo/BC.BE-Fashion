@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -219,4 +220,4 @@ page 5407778 "BET FN IN SLSRPT Archive Subp"
     {
     }
 }
-
+#endif

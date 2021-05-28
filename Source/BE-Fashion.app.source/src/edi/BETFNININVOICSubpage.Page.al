@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -481,4 +482,4 @@ page 5079490 "BET FN IN INVOIC Subpage"
         }
     }
 }
-
+#endif

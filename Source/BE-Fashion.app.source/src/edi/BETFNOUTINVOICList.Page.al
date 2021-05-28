@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -452,4 +453,4 @@ page 5079423 "BET FN OUT INVOIC List"
         }
     }
 }
-
+#endif

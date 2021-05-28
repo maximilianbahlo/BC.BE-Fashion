@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -74,4 +75,4 @@ table 5407707 "BET FN EDI Partner Order Type"
         Error('Verboten.');
     end;
 }
-
+#endif

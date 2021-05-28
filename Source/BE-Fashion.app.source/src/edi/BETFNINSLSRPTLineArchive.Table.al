@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -375,4 +376,4 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
         exit('');
     end;
 }
-
+#endif

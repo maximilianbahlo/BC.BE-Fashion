@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -85,4 +86,4 @@ page 5407791 "BET FN IN INVRPT Stats FactB"
     {
     }
 }
-
+#endif

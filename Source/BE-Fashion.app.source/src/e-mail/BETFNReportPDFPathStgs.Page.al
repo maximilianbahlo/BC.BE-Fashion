@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [e-mail]
 /// Modules: 
@@ -44,4 +45,4 @@ page 5232565 "BET FN Report PDF Path Stgs"
     {
     }
 }
-
+#endif

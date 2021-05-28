@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -298,4 +299,4 @@ page 5079473 "BET FN IN INVRPT Subpage"
         }
     }
 }
-
+#endif

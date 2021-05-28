@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -372,4 +373,4 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         exit(10);
     end;
 }
-
+#endif

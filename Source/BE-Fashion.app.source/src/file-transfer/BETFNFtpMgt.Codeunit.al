@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -336,4 +337,4 @@ codeunit 5407595 "BET FN Ftp Mgt"
         exit(CryptographyManagement_LC.GenerateHash(InStream_P, HashAlgorithmType::MD5));
     end;
 }
-
+#endif

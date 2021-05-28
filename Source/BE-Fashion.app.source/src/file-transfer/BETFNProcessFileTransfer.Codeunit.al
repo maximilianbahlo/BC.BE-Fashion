@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -262,4 +263,4 @@ codeunit 5407724 "BET FN Process File Transfer"
         exit(0);
     end;
 }
-
+#endif

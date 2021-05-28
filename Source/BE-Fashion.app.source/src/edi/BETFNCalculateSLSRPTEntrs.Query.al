@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -78,4 +79,4 @@ query 5407704 "BET FN Calculate SLSRPT Entrs"
         }
     }
 }
-
+#endif

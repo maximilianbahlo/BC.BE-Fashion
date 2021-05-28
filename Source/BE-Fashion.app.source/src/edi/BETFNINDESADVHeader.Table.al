@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -225,4 +226,4 @@ table 5079481 "BET FN IN DESADV Header"
         end;
     end;
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -109,4 +110,4 @@ page 5407787 "BET FN VERPAC"
         }
     }
 }
-
+#endif

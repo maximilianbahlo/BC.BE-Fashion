@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -518,4 +519,4 @@ page 5079458 "BET FN IN ORDERS"
         }
     }
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -114,4 +115,4 @@ report 5079463 "BET FN EAN Import Protocol"
         EAN_Import_ProtocolCaptionLbl: Label 'EAN Import Protocol';
         IN_PRICAT_Line_Archive__Vendor_Item_No__CaptionLbl: Label 'Vendor Item No.';
 }
-
+#endif

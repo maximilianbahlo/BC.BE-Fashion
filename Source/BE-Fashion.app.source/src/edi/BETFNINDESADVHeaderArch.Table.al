@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -234,4 +235,4 @@ table 5079483 "BET FN IN DESADV Header Arch"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN DESADV Header", "No.", 0); //beterna BL 16.03.2017
     end;
 }
-
+#endif

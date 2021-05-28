@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// Provides the default implementation for EDI storage (On-Premises).
 /// 
@@ -10,13 +11,11 @@ codeunit 5079264 "BET FN EDI On-Premises Storage" implements "BET FN EDI Storage
 
     end;
 
-    [Scope('OnPrem')]
     procedure DownloadFile(FilePath: Text[250]): Boolean;
     begin
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure FileExists(FilePath: Text[250]): Boolean;
     var
         FileManagement: Codeunit "File Management";
@@ -24,7 +23,6 @@ codeunit 5079264 "BET FN EDI On-Premises Storage" implements "BET FN EDI Storage
         exit(FileManagement.ServerFileExists(FilePath));
     end;
 
-    [Scope('OnPrem')]
     procedure ReadDirectory(Path: Text[250]): List of [Text];
     begin
 
@@ -35,7 +33,6 @@ codeunit 5079264 "BET FN EDI On-Premises Storage" implements "BET FN EDI Storage
     /// </summary>
     /// <param name="TempBlob">The TempBlob codeunit containing the file content.</param>
     /// <param name="FilePath">The path to the file.</param>
-    [Scope('OnPrem')]
     procedure ReadFile(FilePath: Text[250]): List of [Text];
     var
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -76,7 +73,6 @@ codeunit 5079264 "BET FN EDI On-Premises Storage" implements "BET FN EDI Storage
     /// <param name="IDReceiver">The id of the receiver.</param>
     /// <param name="ErrorResponse">The error response of the write process.</param>
     /// <returns>true when successful, false otherwise.</returns>
-    [Scope('OnPrem')]
     procedure WriteFile(FileContent: List of [Text]; FileName: Text[250]; IDReceiver: Text[35]; var ErrorResponse: Text[250]): Boolean;
     var
         FileManagement: Codeunit "File Management";
@@ -104,15 +100,12 @@ codeunit 5079264 "BET FN EDI On-Premises Storage" implements "BET FN EDI Storage
         exit(true);
     end;
 
-    #region On-Premises procedures
-
     /// <summary>
     /// Gets the full path of a file.
     /// </summary>
     /// <param name="ExportPath">The path to the export directory.</param>
     /// <param name="FileName">The name of the file to export.</param>
     /// <returns>The full path.</returns>
-    [Scope('OnPrem')]
     local procedure GetFullFilePath(ExportPath: Text[250]; FileName: Text[250]): Text[250]
     var
         FileManagement: Codeunit "File Management";
@@ -132,7 +125,6 @@ codeunit 5079264 "BET FN EDI On-Premises Storage" implements "BET FN EDI Storage
     /// </summary>
     /// <param name="ILNReceiver">The ILN receiver code.</param>
     /// <returns>The export path.</returns>
-    [Scope('OnPrem')]
     local procedure GetExportPath(ILNReceiver: Code[13]): Text[250]
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -158,6 +150,5 @@ codeunit 5079264 "BET FN EDI On-Premises Storage" implements "BET FN EDI Storage
 
         exit(ExportPath);
     end;
-
-    #endregion
 }
+#endif

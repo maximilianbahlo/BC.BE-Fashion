@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -61,4 +62,4 @@ page 5407773 "BET FN EDI Ptnr ItemHrchy Conv"
     {
     }
 }
-
+#endif

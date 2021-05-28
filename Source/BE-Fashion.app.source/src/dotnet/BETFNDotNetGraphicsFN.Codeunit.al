@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [dotnet]
 /// Modules: 
@@ -16,7 +17,6 @@ codeunit 5407562 "BET FN DotNet Graphics FN"
     var
         DotNetGraphics: DotNet Graphics;
 
-    [Scope('OnPrem')]
     procedure GetGraphics(var DotNetGraphics2: DotNet Graphics)
     begin
         DotNetGraphics2 := DotNetGraphics;
@@ -98,4 +98,4 @@ codeunit 5407562 "BET FN DotNet Graphics FN"
         DotNetGraphics.FillRectangle(DotNetBrush, 0, 0, Width, Height);
     end;
 }
-
+#endif

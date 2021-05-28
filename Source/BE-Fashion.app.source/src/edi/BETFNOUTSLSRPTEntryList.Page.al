@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -228,4 +229,4 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
         CurrPage.SetSelectionFilter(OUTSLSRPTEntry_PT);
     end;
 }
-
+#endif

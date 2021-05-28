@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -45,4 +46,4 @@ page 5407788 "BET FN EDI Charge Signs"
     {
     }
 }
-
+#endif

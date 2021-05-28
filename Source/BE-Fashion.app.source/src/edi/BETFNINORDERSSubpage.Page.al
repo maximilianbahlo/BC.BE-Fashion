@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -274,4 +275,4 @@ page 5079459 "BET FN IN ORDERS Subpage"
         }
     }
 }
-
+#endif

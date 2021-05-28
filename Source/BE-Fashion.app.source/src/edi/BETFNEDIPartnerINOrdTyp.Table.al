@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -63,4 +64,4 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
     {
     }
 }
-
+#endif

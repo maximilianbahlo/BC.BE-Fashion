@@ -45,5 +45,6 @@
     "features": [
         "TranslationFile",
         "NoImplicitWith"
-    ]
+    ],
+    "preprocessorSymbols": ["ONPREM"]
 }

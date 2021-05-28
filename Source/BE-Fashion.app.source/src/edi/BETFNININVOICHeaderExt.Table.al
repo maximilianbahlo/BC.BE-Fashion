@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -437,4 +438,4 @@ table 5079495 "BET FN IN INVOIC Header Ext"
         ININVOICHeader_LT.Get("No.");
     end;
 }
-
+#endif

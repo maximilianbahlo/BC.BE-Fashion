@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [dotnet]
 /// Modules: 
@@ -69,4 +70,4 @@ codeunit 5407563 "BET FN DotNet Interpol Mode FN"
         exit(DotNetInterpolationMode.NearestNeighbor);
     end;
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -143,4 +144,4 @@ page 5079488 "BET FN OUT ORDRSP List"
         }
     }
 }
-
+#endif

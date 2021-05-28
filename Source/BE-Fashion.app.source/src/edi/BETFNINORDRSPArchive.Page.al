@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -310,4 +311,4 @@ page 5079481 "BET FN IN ORDRSP Archive"
         }
     }
 }
-
+#endif

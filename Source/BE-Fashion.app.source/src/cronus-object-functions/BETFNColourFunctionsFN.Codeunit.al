@@ -34,6 +34,7 @@ codeunit 5407590 "BET FN Colour Functions FN"
         exit(Red_P + Green_P * 256 + Blue_P * 256 * 256);
     end;
 
+#if ONPREM
     procedure CreateImageFromColor(NavColor_P: Integer; var Width_P: Integer; var Height_P: Integer; var OutStream_P: OutStream)
     var
         DotNet_Image_LC: Codeunit "BET FN DotNet Image FN";
@@ -55,7 +56,9 @@ codeunit 5407590 "BET FN Colour Functions FN"
             DotNet_Image_LC.Save(OutStream_P, DotNet_ImageFormat_LC);
         end;
     end;
+#endif
 
+#if ONPREM
     procedure CreateCircleImageFromColor(NavColor_P: Integer; var Width_P: Integer; var Height_P: Integer; var OutStream_P: OutStream)
     var
         DotNet_Image_LC: Codeunit "BET FN DotNet Image FN";
@@ -84,5 +87,6 @@ codeunit 5407590 "BET FN Colour Functions FN"
             DotNet_Image_LC.Save(OutStream_P, DotNet_ImageFormat_LC);
         end;
     end;
+#endif
 }
 

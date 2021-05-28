@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -156,4 +157,4 @@ page 5407764 "BET FN Export Schedule List"
         ExportScheduleMgt_GC: Codeunit "BET FN Export Schedule Mgt";
         DaysEditable_G: Boolean;
 }
-
+#endif

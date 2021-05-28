@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [e-mail]
 /// Modules: 
@@ -142,4 +143,4 @@ page 5232566 "BET FN Email Document Entries"
         }
     }
 }
-
+#endif

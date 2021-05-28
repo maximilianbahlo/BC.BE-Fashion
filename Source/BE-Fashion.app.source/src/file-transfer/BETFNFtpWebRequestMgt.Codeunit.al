@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -245,4 +246,4 @@ codeunit 5407596 "BET FN Ftp Web Request Mgt"
         FtpWebRequest.UsePassive := UsePassive;
     end;
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [dotnet]
 /// Modules: 
@@ -65,4 +66,4 @@ codeunit 5407560 "BET FN DotNet Image FN"
         DotNetImage.Dispose();
     end;
 }
-
+#endif

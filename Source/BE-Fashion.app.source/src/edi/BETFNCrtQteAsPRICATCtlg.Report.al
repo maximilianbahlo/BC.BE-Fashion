@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -286,4 +287,4 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
             ExportToFile_G := false;
     end;
 }
-
+#endif

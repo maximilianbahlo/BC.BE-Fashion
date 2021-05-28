@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -64,4 +65,4 @@ table 5407801 "BET FN File Transfer Setup"
     {
     }
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -23,4 +24,4 @@ codeunit 5407702 "BET FN EDI Import Start Mgt"
         // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."ORDERS Message name",TRUE,TRUE);
     end;
 }
-
+#endif

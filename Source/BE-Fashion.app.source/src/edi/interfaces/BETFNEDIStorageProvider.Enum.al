@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// Defines available EDI storage provider.
 /// 
@@ -18,3 +19,4 @@ enum 5079221 "BET FN EDI Storage Provider" implements "BET FN EDI Storage"
         Implementation = "BET FN EDI Storage" = "BET FN EDI On-Premises Storage";
     }
 }
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -69,4 +70,4 @@ codeunit 5407723 "BET FN Bat File Trans Job Runr"
         end;
     end;
 }
-
+#endif

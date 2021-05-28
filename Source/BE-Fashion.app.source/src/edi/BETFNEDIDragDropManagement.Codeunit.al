@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// Handles the EDI file transfer between Business Central and the control add-in.
 /// 
@@ -82,3 +83,4 @@ codeunit 5079259 "BET FN EDI DragDrop Management"
         exit(CurrentFileName);
     end;
 }
+#endif

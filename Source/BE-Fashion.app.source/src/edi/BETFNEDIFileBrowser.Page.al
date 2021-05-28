@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -132,4 +133,4 @@ page 5079441 "BET FN EDI File Browser"
     end;
 
 }
-
+#endif

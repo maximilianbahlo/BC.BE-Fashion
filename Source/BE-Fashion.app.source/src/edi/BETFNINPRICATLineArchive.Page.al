@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// 
 /// 
@@ -709,4 +710,4 @@ page 5079466 "BET FN IN PRICAT Line Archive"
         Found_L := Rec.FindFirst();
     end;
 }
-
+#endif

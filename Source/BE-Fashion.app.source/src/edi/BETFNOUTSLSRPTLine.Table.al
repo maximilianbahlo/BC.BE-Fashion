@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -141,4 +142,4 @@ table 5079463 "BET FN OUT SLSRPT Line"
     {
     }
 }
-
+#endif

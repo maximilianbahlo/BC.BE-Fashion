@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [dotnet]
 /// Modules: 
@@ -54,4 +55,4 @@ codeunit 5407574 "BET FN DotNet Uri FN"
         exit(DotNetUri.EscapeUriString(Text));
     end;
 }
-
+#endif

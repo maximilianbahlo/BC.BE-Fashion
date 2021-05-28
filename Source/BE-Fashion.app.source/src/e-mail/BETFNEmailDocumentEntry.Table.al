@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [e-mail]
 /// Modules: 
@@ -162,4 +163,4 @@ table 5079422 "BET FN Email Document Entry"
         Error(RenameNotAllowedErr);
     end;
 }
-
+#endif

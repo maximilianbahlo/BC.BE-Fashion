@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -310,4 +311,4 @@ page 5079474 "BET FN IN INVRPT List"
         }
     }
 }
-
+#endif

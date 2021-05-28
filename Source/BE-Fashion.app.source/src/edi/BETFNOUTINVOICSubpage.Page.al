@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -342,4 +343,4 @@ page 5079422 "BET FN OUT INVOIC Subpage"
     {
     }
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -2173,4 +2174,4 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     end;
 }
-
+#endif

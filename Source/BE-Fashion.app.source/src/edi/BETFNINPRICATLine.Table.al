@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -788,4 +789,4 @@ table 5079451 "BET FN IN PRICAT Line"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN PRICAT Line", "Document No.", "Line No.");
     end;
 }
-
+#endif

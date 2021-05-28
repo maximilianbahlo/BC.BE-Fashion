@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [dotnet]
 /// Modules: 
@@ -29,4 +30,4 @@ codeunit 5407575 "BET FN DotNet Colour FN"
         DotNetColor := DotNetColor.FromArgb(A, R, G, B);
     end;
 }
-
+#endif

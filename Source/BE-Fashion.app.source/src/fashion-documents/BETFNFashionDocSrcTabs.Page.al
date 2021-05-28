@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -126,4 +127,4 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
     }
 
 }
-
+#endif

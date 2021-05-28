@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -552,4 +553,4 @@ page 5407780 "BET FN IN INVRPT Archive"
         NavigateForm.Run();
     end;
 }
-
+#endif

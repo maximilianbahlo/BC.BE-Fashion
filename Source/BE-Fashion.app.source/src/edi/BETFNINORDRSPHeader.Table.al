@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -261,4 +262,4 @@ table 5079469 "BET FN IN ORDRSP Header"
         end;
     end;
 }
-
+#endif

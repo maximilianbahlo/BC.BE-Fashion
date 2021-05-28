@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -531,4 +532,4 @@ page 5079456 "BET FN IN PRICAT NewVendItemNo"
         }
     }
 }
-
+#endif

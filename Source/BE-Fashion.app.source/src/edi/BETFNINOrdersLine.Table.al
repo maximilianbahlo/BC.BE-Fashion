@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -236,4 +237,4 @@ table 5079457 "BET FN IN Orders Line"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN Orders Line", "Document No.", "Line No.");
     end;
 }
-
+#endif

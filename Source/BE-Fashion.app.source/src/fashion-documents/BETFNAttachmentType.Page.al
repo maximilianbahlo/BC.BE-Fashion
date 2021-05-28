@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -53,4 +54,4 @@ page 5138705 "BET FN Attachment Type"
         CurrPage.Editable(not CurrPage.LookupMode());
     end;
 }
-
+#endif

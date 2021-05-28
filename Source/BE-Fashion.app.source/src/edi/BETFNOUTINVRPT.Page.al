@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -253,4 +254,4 @@ page 5079475 "BET FN OUT INVRPT"
         }
     }
 }
-
+#endif

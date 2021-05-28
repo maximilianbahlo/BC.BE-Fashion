@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -41,4 +42,4 @@ report 5079440 "BET FN Init OUT SLSRPT Entrs"
         }
     }
 }
-
+#endif

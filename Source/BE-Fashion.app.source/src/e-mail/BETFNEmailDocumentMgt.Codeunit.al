@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [e-mail]
 /// Modules: 
@@ -720,4 +721,4 @@ codeunit 5079207 "BET FN Email Document Mgt"
         exit(true);
     end;
 }
-
+#endif

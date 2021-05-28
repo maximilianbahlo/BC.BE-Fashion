@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -435,4 +436,4 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         HideDialog_G := HideDialog_P;
     end;
 }
-
+#endif

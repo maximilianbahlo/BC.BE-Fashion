@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -128,4 +129,4 @@ codeunit 5407597 "BET FN Ftp Web Request Helper"
         exit(Uri.Host());
     end;
 }
-
+#endif

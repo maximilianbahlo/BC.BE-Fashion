@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -201,4 +202,4 @@ page 5232586 "BET FN IN REMADV"
         }
     }
 }
-
+#endif

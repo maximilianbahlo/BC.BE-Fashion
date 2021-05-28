@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -84,4 +85,4 @@ page 5407762 "BET FN EDI Item Information"
         ItemVariant_GT: Record "Item Variant";
         Item_GT: Record Item;
 }
-
+#endif

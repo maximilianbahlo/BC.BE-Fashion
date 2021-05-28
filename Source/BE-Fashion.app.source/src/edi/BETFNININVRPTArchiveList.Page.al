@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -323,4 +324,4 @@ page 5407782 "BET FN IN INVRPT Archive List"
     {
     }
 }
-
+#endif

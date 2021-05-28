@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -277,4 +278,4 @@ page 5079469 "BET FN IN SLSRPT List"
         }
     }
 }
-
+#endif

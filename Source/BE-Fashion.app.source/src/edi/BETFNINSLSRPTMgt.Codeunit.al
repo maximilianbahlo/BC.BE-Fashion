@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -1658,4 +1659,4 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             until INSLSRPTLine_PT.Next() = 0;
     end;
 }
-
+#endif

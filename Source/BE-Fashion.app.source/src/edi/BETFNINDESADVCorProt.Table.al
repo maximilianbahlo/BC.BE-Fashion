@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -78,4 +79,4 @@ table 5079490 "BET FN IN DESADV Cor Prot"
     {
     }
 }
-
+#endif

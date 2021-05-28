@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -49,4 +50,4 @@ table 5407701 "BET FN GLN"
         Error('Verboten.');
     end;
 }
-
+#endif

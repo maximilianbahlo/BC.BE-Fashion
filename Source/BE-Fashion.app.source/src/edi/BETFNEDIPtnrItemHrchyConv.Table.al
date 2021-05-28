@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -66,4 +67,4 @@ table 5407713 "BET FN EDI Ptnr ItemHrchy Conv"
     {
     }
 }
-
+#endif

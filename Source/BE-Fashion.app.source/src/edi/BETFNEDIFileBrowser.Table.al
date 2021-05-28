@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -71,4 +72,4 @@ table 5079442 "BET FN EDI File Browser"
     {
     }
 }
-
+#endif

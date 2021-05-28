@@ -1906,6 +1906,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         ShipAgLabelUrl_LT.Insert();
     end;
 
+#if ONPREM
     procedure Base64ToFile(Base64Text_P: BigText; FilePath_P: Text; Rotate_P: Boolean): Boolean
     var
         FileMgt_LC: Codeunit "File Management";
@@ -1944,6 +1945,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             Rename(TempFileName_L, FilePath_P);
         exit(true);
     end;
+#endif
 
     procedure EventJnlStart(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup")
     var

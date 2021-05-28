@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -105,4 +106,4 @@ query 5407705 "BET FN Calc INVRPT Expt Ent Lt"
         }
     }
 }
-
+#endif

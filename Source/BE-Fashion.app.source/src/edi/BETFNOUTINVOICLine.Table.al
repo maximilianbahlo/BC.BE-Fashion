@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -396,4 +397,4 @@ table 5079480 "BET FN OUT INVOIC Line"
     {
     }
 }
-
+#endif

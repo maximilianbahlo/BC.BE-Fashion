@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -163,4 +164,4 @@ table 5407708 "BET FN Export Schedule"
         EDIExportSchedule_LT.Modify();
     end;
 }
-
+#endif

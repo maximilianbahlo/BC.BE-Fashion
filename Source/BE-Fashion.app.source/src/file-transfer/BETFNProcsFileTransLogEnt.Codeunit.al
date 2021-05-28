@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -82,4 +83,4 @@ codeunit 5407725 "BET FN Procs FileTrans Log Ent"
         Password_P := FileTransferHeader_LT.Password;
     end;
 }
-
+#endif

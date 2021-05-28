@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -521,4 +522,4 @@ table 5079478 "BET FN IN INVOIC Line Archive"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVOIC Line", "Document No.", "Line No."); //beterna BL 16.03.2017
     end;
 }
-
+#endif

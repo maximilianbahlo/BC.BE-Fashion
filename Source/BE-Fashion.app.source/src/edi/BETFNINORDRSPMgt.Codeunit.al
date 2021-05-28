@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -1143,4 +1144,4 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         end;
     end;
 }
-
+#endif

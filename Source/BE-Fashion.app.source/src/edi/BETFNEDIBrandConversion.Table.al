@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -60,4 +61,4 @@ table 5079449 "BET FN EDI Brand Conversion"
     {
     }
 }
-
+#endif

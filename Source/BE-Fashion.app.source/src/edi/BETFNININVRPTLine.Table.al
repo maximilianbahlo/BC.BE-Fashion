@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -289,4 +290,4 @@ table 5079466 "BET FN IN INVRPT Line"
             exit(ININVRPTHeader_LT."Currency Code (internal)");
     end;
 }
-
+#endif

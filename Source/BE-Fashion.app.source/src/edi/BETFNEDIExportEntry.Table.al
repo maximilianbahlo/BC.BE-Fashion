@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -347,4 +348,4 @@ table 5407709 "BET FN EDI Export Entry"
         Error(RenameNotAllowedErr);
     end;
 }
-
+#endif

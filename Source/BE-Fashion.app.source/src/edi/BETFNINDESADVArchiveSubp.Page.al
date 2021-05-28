@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -289,4 +290,4 @@ page 5079432 "BET FN IN DESADV Archive Subp"
     {
     }
 }
-
+#endif

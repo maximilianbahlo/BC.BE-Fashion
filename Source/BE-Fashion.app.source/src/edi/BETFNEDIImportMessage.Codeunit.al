@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -85,4 +86,4 @@ codeunit 5407704 "BET FN EDI Import Message"
         HideDialog_G := HideDialog_P;
     end;
 }
-
+#endif

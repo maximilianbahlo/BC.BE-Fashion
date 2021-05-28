@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -36,4 +37,4 @@ page 5232665 "BET FN RECADV Diff IN Qty Typ"
     {
     }
 }
-
+#endif

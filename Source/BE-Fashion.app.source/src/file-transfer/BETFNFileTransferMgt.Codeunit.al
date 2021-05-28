@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -381,4 +382,4 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         exit(CopyStr(FtpManagement_LC.GetMD5Checksum(InStream_P), 1, 250));
     end;
 }
-
+#endif

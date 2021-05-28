@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -118,4 +119,4 @@ page 5407765 "BET FN Export Schedule Card"
     var
         DaysEditable_G: Boolean;
 }
-
+#endif

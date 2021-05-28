@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -75,4 +76,4 @@ page 5079444 "BET FN EDI Size Conversion"
     {
     }
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [file-transfer]
 /// Modules: 
@@ -144,4 +145,4 @@ table 5407799 "BET FN File Transfer Line"
     {
     }
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -203,4 +204,4 @@ page 5079477 "BET FN OUT INVRPT List"
     {
     }
 }
-
+#endif

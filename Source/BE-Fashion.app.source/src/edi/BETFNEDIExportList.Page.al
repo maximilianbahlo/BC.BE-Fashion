@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -101,4 +102,4 @@ page 5407769 "BET FN EDI Export List"
     {
     }
 }
-
+#endif

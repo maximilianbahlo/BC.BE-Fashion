@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -388,4 +389,4 @@ table 5079472 "BET FN IN ORDRSP Line Archive"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN ORDRSP Line", "Document No.", "Line No."); //beterna BL 16.03.2017
     end;
 }
-
+#endif

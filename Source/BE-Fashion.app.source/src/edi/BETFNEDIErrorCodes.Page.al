@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -82,4 +83,4 @@ page 5407754 "BET FN EDI Error Codes"
         }
     }
 }
-
+#endif

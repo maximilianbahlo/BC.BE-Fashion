@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -201,4 +202,4 @@ page 5407785 "BET FN IN ORDERS Archive Subp"
     {
     }
 }
-
+#endif

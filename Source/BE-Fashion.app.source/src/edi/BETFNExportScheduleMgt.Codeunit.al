@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -427,4 +428,4 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         EDIExportHeader_PT.Modify();
     end;
 }
-
+#endif

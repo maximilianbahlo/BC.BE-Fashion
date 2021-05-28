@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -274,4 +275,4 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         SourceLineEntryNo_G := SourceLineEntryNo_P;
     end;
 }
-
+#endif

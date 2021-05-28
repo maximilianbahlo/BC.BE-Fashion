@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [dotnet]
 /// Modules: 
@@ -54,4 +55,4 @@ codeunit 5407567 "BET FN DotNet SmoothingMode FN"
         exit(DotNetSmoothingMode.None);
     end;
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -665,4 +666,4 @@ page 5407751 "BET FN EDI Partner Card"
         }
     }
 }
-
+#endif

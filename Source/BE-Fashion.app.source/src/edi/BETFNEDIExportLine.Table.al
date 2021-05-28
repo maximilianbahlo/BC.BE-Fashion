@@ -1,4 +1,5 @@
-/// <summary>
+#if ONPREM
+// <summary>
 /// [edi]
 /// Modules: 
 /// </summary>
@@ -196,4 +197,4 @@ table 5407712 "BET FN EDI Export Line"
         EDIExportHeader_GT.TestField("EDI Export Entry Created", false);
     end;
 }
-
+#endif

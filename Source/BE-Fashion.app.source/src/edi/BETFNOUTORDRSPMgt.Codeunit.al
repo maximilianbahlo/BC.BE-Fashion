@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -424,4 +425,4 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         HideDialog_G := HideDialog_P;
     end;
 }
-
+#endif

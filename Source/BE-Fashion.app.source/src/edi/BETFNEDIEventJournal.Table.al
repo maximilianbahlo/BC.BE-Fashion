@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -115,4 +116,4 @@ table 5079487 "BET FN EDI Event Journal"
         end;
     end;
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -406,4 +407,4 @@ table 5079456 "BET FN IN ORDERS Header"
         end;
     end;
 }
-
+#endif

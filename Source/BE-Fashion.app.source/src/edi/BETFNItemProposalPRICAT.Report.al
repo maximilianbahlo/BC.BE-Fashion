@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -145,4 +146,4 @@ report 5079468 "BET FN Item Proposal PRICAT"
         SalesLine_GT.Insert(true);
     end;
 }
-
+#endif

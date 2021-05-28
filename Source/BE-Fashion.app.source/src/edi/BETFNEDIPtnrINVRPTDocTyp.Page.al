@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -77,4 +78,4 @@ page 5407790 "BET FN EDI Ptnr INVRPT Doc Typ"
     {
     }
 }
-
+#endif

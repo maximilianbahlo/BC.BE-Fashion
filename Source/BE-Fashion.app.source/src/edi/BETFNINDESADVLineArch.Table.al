@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -356,4 +357,4 @@ table 5079484 "BET FN IN DESADV Line Arch"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN DESADV Line", "Document No.", "Line No."); //beterna BL 16.03.2017
     end;
 }
-
+#endif

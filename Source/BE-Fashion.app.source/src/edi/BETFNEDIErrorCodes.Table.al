@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -257,4 +258,4 @@ table 5407703 "BET FN EDI Error Codes"
         EDIErrorCodes_LT.Insert();
     end;
 }
-
+#endif

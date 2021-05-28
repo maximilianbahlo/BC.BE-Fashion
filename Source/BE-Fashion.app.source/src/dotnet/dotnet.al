@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// Contains all .NET references of the application
 /// .
@@ -63,3 +64,4 @@ dotnet
         }
     }
 }
+#endif

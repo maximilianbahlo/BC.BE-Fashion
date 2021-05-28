@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -188,4 +189,4 @@ page 5079498 "BET FN OUT DESADV List"
         }
     }
 }
-
+#endif

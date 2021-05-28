@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -287,4 +288,4 @@ table 5079460 "BET FN IN SLSRPT Header"
         end;
     end;
 }
-
+#endif

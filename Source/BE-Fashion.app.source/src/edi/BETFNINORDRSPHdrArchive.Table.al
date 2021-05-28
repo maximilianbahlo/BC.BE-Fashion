@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -269,4 +270,4 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN ORDRSP Header", "No.", 0); //beterna BL 16.03.2017
     end;
 }
-
+#endif

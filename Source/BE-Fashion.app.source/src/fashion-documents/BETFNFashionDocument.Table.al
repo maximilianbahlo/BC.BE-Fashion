@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: [shipping-label]
@@ -371,4 +372,4 @@ table 5232722 "BET FN Fashion Document"
             FashionDocumentMgt_LC.GetImageFromURLForFashionDocument(Rec);
     end;
 }
-
+#endif

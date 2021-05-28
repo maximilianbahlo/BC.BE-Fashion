@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -52,4 +53,4 @@ page 5407757 "BET FN EDI Error Codes  Arch"
     {
     }
 }
-
+#endif

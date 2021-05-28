@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -241,4 +242,4 @@ page 5079495 "BET FN IN DESADV List"
         }
     }
 }
-
+#endif

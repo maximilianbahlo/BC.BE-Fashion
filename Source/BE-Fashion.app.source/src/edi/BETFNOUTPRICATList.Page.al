@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -142,4 +143,4 @@ page 5079455 "BET FN OUT PRICAT List"
         }
     }
 }
-
+#endif
