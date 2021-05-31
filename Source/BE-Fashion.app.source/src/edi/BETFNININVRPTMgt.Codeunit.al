@@ -31,6 +31,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         TempININVRPTHeader_LTT: Record "BET FN IN INVRPT Header" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
         ReadText: Text;
@@ -61,6 +62,13 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then begin
+                Clear(DialogMgt_L);
+                DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileTxt);
+            end;
+            // ... Fashion BEDAV YB 30.11.16
+
             repeat
                 LineIndex_L := LineIndex_L + 1;
                 Line_L := ImportFileList.Get(LineIndex_L);
@@ -165,9 +173,19 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVRPT");
                         end;
                 end;
+
+                // Fashion BEDAV YB 30.11.16 ...
+                if not HideDialog_G then
+                    DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
+            // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN INVRPT");
+
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then
+                DialogMgt_L.CloseDialog();
+            // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN INVRPT");
 

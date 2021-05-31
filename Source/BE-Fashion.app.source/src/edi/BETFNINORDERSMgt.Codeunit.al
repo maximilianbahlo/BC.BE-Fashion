@@ -44,6 +44,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         TempINORDERSHeader_LTT: Record "BET FN IN ORDERS Header" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
         ReadText: Text;
@@ -58,6 +59,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         NextLineNo_L: Integer;
         LineIndex_L: Integer;
         CouldNotBeOpenedErr: Label 'Could not be opened.';
+        ImportFromFileLbl: Label 'Import from file';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1 = line number';
         UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1 = line number';
     begin
@@ -75,6 +77,13 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then begin
+                Clear(DialogMgt_L);
+                DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileLbl);
+            end;
+            // ... Fashion BEDAV YB 30.11.16
+
             repeat
                 LineIndex_L := LineIndex_L + 1;
                 Line_L := ImportFileList.Get(LineIndex_L);
@@ -200,9 +209,18 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDERS Header", EDIEventJournal_LT."Event No.");
                         end;
                 end;
+                // Fashion BEDAV YB 30.11.16 ...
+                if not HideDialog_G then
+                    DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
+            // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN ORDERS");
+
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then
+                DialogMgt_L.CloseDialog();
+            // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN ORDERS");
 

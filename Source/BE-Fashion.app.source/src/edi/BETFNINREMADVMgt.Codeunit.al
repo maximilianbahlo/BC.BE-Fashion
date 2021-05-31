@@ -27,6 +27,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         ConstKeyHeader_L: Text[6];
         ConstKeyLine_L: Text[6];
         ConstKeySum_L: Text[6];
+        Window_L: Dialog;
         Line_L: Text[1024];
         LineIndex_L: Integer;
         RecordKey_L: Text[6];
@@ -51,6 +52,9 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
+            if GuiAllowed() then
+                Window_L.Open(ImportFromFileTxt + '@1@@@@@@@@@@@@@@@@@@@@');
+
             repeat
                 LineIndex_L := LineIndex_L + 1;
                 Line_L := ImportFileList.Get(LineIndex_L);
@@ -143,6 +147,9 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN REMADV Header", EDIEventJournal_LT."Event No.");
                         end;
                 end;
+
+                if GuiAllowed() then
+                    Window_L.Update(1, Round(ImportFileList.Count() / ImportFileList.Count() * 10000, 1));
             until ImportFileList.Count() = LineIndex_L;
 
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', 15);
