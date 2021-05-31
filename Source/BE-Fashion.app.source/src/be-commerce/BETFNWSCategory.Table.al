@@ -194,6 +194,7 @@ table 5407546 "BET FN WS Category"
                                                     ''
                                                     );
 
+        SetLowestLevel("Webshop Channel Code", Code, "Parent Category Code");
         WebshopMgt_GC.SetUpdateWebshopCategory("Webshop Channel Code", Code);
     end;
 
@@ -318,6 +319,23 @@ table 5407546 "BET FN WS Category"
         Text_L := StrSubstNo(TextLbl, WebshopCategory_PT."Webshop Channel Code", Text_L);
 
         exit(Text_L);
+    end;
+
+    procedure SetLowestLevel(WebshopChannelCode_P: Code[10]; WebshopCategoryCode_P: Code[20]; ParentCategoryCode_P: Code[20])
+    var
+        WebshopCategory_LT: Record "BET FN WS Category";
+    begin
+        WebshopCategory_LT.Reset();
+        WebshopCategory_LT.SetCurrentKey("Webshop Channel Code", Code, "Parent Category Code");
+        WebshopCategory_LT.SetRange("Webshop Channel Code", WebshopChannelCode_P);
+        WebshopCategory_LT.SetFilter(Code, '<>%1', WebshopCategoryCode_P);
+        WebshopCategory_LT.SetRange("Parent Category Code", ParentCategoryCode_P);
+        if WebshopCategory_LT.IsEmpty then begin
+            WebshopCategory_LT.LockTable();
+            WebshopCategory_LT.Get(WebshopChannelCode_P, ParentCategoryCode_P);
+            WebshopCategory_LT."Lowest Level" := true;
+            WebshopCategory_LT.Modify(true);
+        end;
     end;
 }
 
