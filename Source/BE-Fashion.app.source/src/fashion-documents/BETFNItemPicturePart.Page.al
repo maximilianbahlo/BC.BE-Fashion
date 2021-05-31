@@ -137,18 +137,19 @@ page 5232583 "BET FN Item Picture Part"
         if UserHideAttachment_G then
             exit;
         // Show MediaSet field from item - bugged in bc16
-        // if IsNullGuid(Rec.Picture.MediaId()) then begin
-        //     // Use fashion documents if item has no image on own record
-        //     Clear(Picture);
+        if IsNullGuid(Rec.Picture.MediaId()) then begin
+            // Use fashion documents if item has no image on own record
+            Clear(Rec.Picture);
 
-        //     FashionDocument_LT.Reset();
-        //     FashionDocument_LT.SetRange("Source Table", Database::Item);
-        //     FashionDocument_LT.SetRange("Source Field 1", "No.");
-        //     FashionDocument_LT.SetRange("Default Picture", true);
+            FashionDocument_LT.Reset();
+            FashionDocument_LT.SetRange("Source Table", Database::Item);
+            FashionDocument_LT.SetRange("Source Field 1", Rec."No.");
+            FashionDocument_LT.SetRange("Default Picture", true);
 
-        //     if FashionDocument_LT.FindFirst() then
-        //         Picture.Insert(FashionDocument_LT.Media.MediaId());
-        // end;
+            if FashionDocument_LT.FindFirst() then
+                // Rec.Picture.Insert(FashionDocument_LT.Media.MediaId());
+                Rec.Picture := FashionDocument_LT.Media;
+        end;
     end;
 
     local procedure OpenFashionDocumentsForColoursAssigned()
