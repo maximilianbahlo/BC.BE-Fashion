@@ -10799,7 +10799,7 @@
         </trans-unit>
         <trans-unit id="Table 1198370187 - Field 1789400218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
-          <target state="translated">Pegel</target>
+          <target state="translated">Ebene</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cost Of BOM - Field Level - Property Caption</note>
         </trans-unit>
@@ -86729,7 +86729,7 @@
         </trans-unit>
         <trans-unit id="Table 1861920081 - Field 1789400218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
-          <target state="translated">Pegel</target>
+          <target state="translated">Level</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shpg Agt Lbl XML Buf - Field Level - Property Caption</note>
         </trans-unit>
@@ -91139,7 +91139,7 @@
         </trans-unit>
         <trans-unit id="Table 600999897 - Field 1789400218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
-          <target state="translated">Pegel</target>
+          <target state="translated">Level</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN WS Category - Field Level - Property Caption</note>
         </trans-unit>
@@ -206765,7 +206765,7 @@
         </trans-unit>
         <trans-unit id="Page 2568572332 - Control 1789400218 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Level.</source>
-          <target state="translated">Gibt 'Pegel' an.</target>
+          <target state="translated">Gibt 'Verdichtungsebene' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Physical Inventory Devs - Control Level - Property ToolTip</note>
         </trans-unit>
@@ -210989,7 +210989,7 @@
         </trans-unit>
         <trans-unit id="Page 1618562760 - Control 369599678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
-          <target state="translated">Pegel</target>
+          <target state="translated">Ebene</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document Lvls - Control Planning Document Level Index - Property Caption</note>
         </trans-unit>
@@ -211619,7 +211619,7 @@
         </trans-unit>
         <trans-unit id="Page 3053978452 - Control 2200046723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
-          <target state="translated">Pegel</target>
+          <target state="translated">Ebene</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Entry Analysis - Control Indentation - Property Caption</note>
         </trans-unit>
@@ -256979,7 +256979,7 @@
         </trans-unit>
         <trans-unit id="Page 2650162291 - Control 1789400218 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Level.</source>
-          <target state="translated">Gibt 'Pegel' an.</target>
+          <target state="translated">Gibt 'Level' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Categories - Control Level - Property ToolTip</note>
         </trans-unit>
@@ -269321,7 +269321,7 @@
         </trans-unit>
         <trans-unit id="Report 1198370187 - NamedType 173431073" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
-          <target state="translated">Pegel</target>
+          <target state="translated">Ebene</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cost Of BOM - NamedType PADSTR____Level________FORMAT_Level_CaptionLbl</note>
         </trans-unit>
@@ -273995,7 +273995,7 @@
         </trans-unit>
         <trans-unit id="Report 891558798 - Control 2856368978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
-          <target state="translated">Pegel</target>
+          <target state="translated">Ebene</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Planning Document Cmpsn - Control Control1117300004 - Property Caption</note>
         </trans-unit>
