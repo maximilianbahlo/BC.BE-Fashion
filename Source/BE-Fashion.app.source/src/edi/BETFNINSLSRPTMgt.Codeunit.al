@@ -34,9 +34,10 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
         TempINSLSRPTHeader_LTT: Record "BET FN IN SLSRPT Header" temporary;
-        FileManagement_LC: Codeunit "File Management";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
+        ReadText: Text;
         LineIndex_L: Integer;
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
@@ -45,9 +46,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
         ConstKeyLine_L: Text[6];
-        ImportFile_L: File;
         Line_L: Text[1024];
-        FileIsOpen_L: Boolean;
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         ImportFromFileTxt: Label 'Import from file';
@@ -62,28 +61,13 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        ImportFile_L.TextMode(true);
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        // BEDAV CZ 14.03.16...
-        FileIsOpen_L := false;
-        if EDISetup_LT."Use UTF-8 Files" then
-            FileIsOpen_L := ImportFile_L.Open(FileName_P, TextEncoding::UTF8)
-        else
-            FileIsOpen_L := ImportFile_L.Open(FileName_P);
-        // ...BEDAV CZ 14.03.16
-
-        if FileIsOpen_L then begin      // BEDAV CZ 14.03.16
-                                        // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then begin
-                Clear(DialogMgt_L);
-                DialogMgt_L.OpenDialog(ImportFile_L.Len(), ImportFromFileTxt);
-            end;
-            // ... Fashion BEDAV YB 30.11.16
-            LineIndex_L := 0;
+        if ImportFileList.Count() > 0 then begin
             repeat
-                ImportFile_L.Read(Line_L);
-
                 LineIndex_L := LineIndex_L + 1;
+                Line_L := ImportFileList.Get(LineIndex_L);
 
                 // BEDAV CZ 14.03.16...
                 if LineIndex_L = 1 then
@@ -91,6 +75,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 // ...BEDAV CZ 14.03.16
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
                        ((PreviousRecordKey_L = ConstKeyHeader_L) and (RecordKey_L = ConstKeyLine_L)) or
@@ -176,22 +161,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     else begin
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN SLSRPT");
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN SLSRPT Header", EDIEventJournal_LT."Event No.");
-                            ImportFile_L.Close();
                         end;
                 end;
-                // Fashion BEDAV YB 30.11.16 ...
-                if not HideDialog_G then
-                    DialogMgt_L.UpdateDialogToIndexValue(ImportFile_L.Pos());
-            // ... Fashion BEDAV YB 30.11.16
-            until ImportFile_L.Pos() = ImportFile_L.Len();
+            until ImportFileList.Count() = LineIndex_L;
 
-            ImportFile_L.Close();
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN SLSRPT");
-            // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then
-                DialogMgt_L.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
-
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN SLSRPT");
 

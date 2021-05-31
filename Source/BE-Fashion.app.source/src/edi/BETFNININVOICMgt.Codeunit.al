@@ -31,21 +31,20 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         TempININVOICHeaderTemp_LTT: Record "BET FN IN INVOIC Header" temporary;
         ININVOICHeaderExtension_LT: Record "BET FN IN INVOIC Header Ext";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        FileManagement_LC: Codeunit "File Management";
-        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
+        ReadText: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
         ConstKeyLine_L: Text[6];
         ConstKeySum_L: Text[6];
-        ImportFile_L: File;
         Line_L: Text[1024];
         LineIndex_L: Integer;
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
         ConstKeyHeaderExtension_L: Text[6];
-        FileIsOpen_L: Boolean;
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         ImportFromFileLbl: Label 'Import from file';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
@@ -62,33 +61,19 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        // BEDAV CZ 14.03.16...
-        FileIsOpen_L := false;
-        if EDISetup_LT."Use UTF-8 Files" then
-            FileIsOpen_L := ImportFile_L.Open(FileName_P, TextEncoding::UTF8)
-        else
-            FileIsOpen_L := ImportFile_L.Open(FileName_P);
-        // ...BEDAV CZ 14.03.16
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        ImportFile_L.TextMode(true);
-
-        if FileIsOpen_L then begin
-            // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then begin
-                Clear(DialogMgt_L);
-                DialogMgt_L.OpenDialog(ImportFile_L.Len(), ImportFromFileLbl);
-            end;
-            // ... Fashion BEDAV YB 30.11.16
-            LineIndex_L := 0;
+        if ImportFileList.Count() > 0 then begin
             repeat
-                ImportFile_L.Read(Line_L);
-
                 LineIndex_L := LineIndex_L + 1;
+                Line_L := ImportFileList.Get(LineIndex_L);
 
                 if LineIndex_L = 1 then
                     EDIMgt_LC.RemoveBOM(Line_L);
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
                     if not (
                         ((PreviousRecordKey_L = ConstKeyInformation_L)
@@ -372,24 +357,11 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                     else begin
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVOIC");
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN INVOIC Header", EDIEventJournal_LT."Event No.");
-                            ImportFile_L.Close();
                         end;
                 end;
+            until ImportFileList.Count() = LineIndex_L;
 
-                // Fashion BEDAV YB 30.11.16 ...
-                if not HideDialog_G then
-                    DialogMgt_L.UpdateDialogToIndexValue(ImportFile_L.Pos());
-            // ... Fashion BEDAV YB 30.11.16
-            until ImportFile_L.Pos() = ImportFile_L.Len();
-
-            ImportFile_L.Close();
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN INVOIC");
-
-            // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then
-                DialogMgt_L.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
-
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN INVOIC");
 

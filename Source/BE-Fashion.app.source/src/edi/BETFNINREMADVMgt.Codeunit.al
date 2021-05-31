@@ -18,23 +18,20 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
         TempINREMADVHeader_LTT: Record "BET FN IN REMADV Header" temporary;
-        FileManagement_LC: Codeunit "File Management";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
+        ReadText: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
         ConstKeyLine_L: Text[6];
         ConstKeySum_L: Text[6];
-        ImportFile_L: File;
-        Window_L: Dialog;
         Line_L: Text[1024];
         LineIndex_L: Integer;
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
-        TimeStamp_L: Text[14];
-        FileNameWithoutPath_L: Text;
-        ArchiveFileName_L: Text[250];
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         ImportFromFileTxt: Label 'Import from file';
@@ -50,17 +47,16 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        ImportFile_L.TextMode(true);
-        if ImportFile_L.Open(FileName_P) then begin
-            if GuiAllowed() then
-                Window_L.Open(ImportFromFileTxt + '@1@@@@@@@@@@@@@@@@@@@@');
-            LineIndex_L := 0;
-            repeat
-                ImportFile_L.Read(Line_L);
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
+        if ImportFileList.Count() > 0 then begin
+            repeat
                 LineIndex_L := LineIndex_L + 1;
+                Line_L := ImportFileList.Get(LineIndex_L);
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
                        ((PreviousRecordKey_L = ConstKeyHeader_L) and (RecordKey_L = ConstKeyLine_L)) or
@@ -145,31 +141,17 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                     else begin
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), 15);
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN REMADV Header", EDIEventJournal_LT."Event No.");
-                            ImportFile_L.Close();
                         end;
                 end;
+            until ImportFileList.Count() = LineIndex_L;
 
-                if GuiAllowed() then
-                    Window_L.Update(1, Round(ImportFile_L.Pos() / ImportFile_L.Len() * 10000, 1));
-            until ImportFile_L.Pos() = ImportFile_L.Len();
-
-            ImportFile_L.Close();
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', 15);
-
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, 15);
 
+        EDIMgt_LC.ArchiveFile(FileName_P);
+
         Commit();
-
-        EDISetup_LT.TestField("EDI Import Archive Path");
-        TimeStamp_L := Format(WorkDate(), 0, '<Closing><Year><Month,2><Day,2>') + Format(Time(), 0, '<Hours24><Minutes,2><Seconds,2>') + '_';
-
-        ArchiveFileName_L := EDISetup_LT."EDI Import Archive Path" + TimeStamp_L + CopyStr(FileName_P, StrLen(EDISetup_LT."EDI Import Path") + 1);
-        Rename(FileName_P, ArchiveFileName_L);
-        FileNameWithoutPath_L := FileManagement_LC.GetFileName(FileName_P);
-
-        Copy(FileName_P, EDISetup_LT."EDI Import Archive Path" + TimeStamp_L + FileNameWithoutPath_L);
-        Erase(FileName_P);
 
         TempINREMADVHeader_LTT.Reset();
         if TempINREMADVHeader_LTT.Find('-') then

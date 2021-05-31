@@ -27,9 +27,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        FileManagement_LC: Codeunit "File Management";
-        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
-        ImportFile_L: File;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
+        ReadText: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyLine_L: Text[6];
@@ -39,7 +39,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         HeaderCreated_L: Boolean;
-        FileIsOpen_L: Boolean;
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         ImportFromFileTxt: Label 'Import from file';
@@ -53,37 +52,19 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
-        ImportFile_L.TextMode(true);
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        // BEDAV CZ 14.03.16...
-        FileIsOpen_L := false;
-        if EDISetup_LT."Use UTF-8 Files" then
-            FileIsOpen_L := ImportFile_L.Open(FileName_P, TextEncoding::UTF8)
-        else
-            FileIsOpen_L := ImportFile_L.Open(FileName_P);
-        // ...BEDAV CZ 14.03.16
-
-
-
-        if FileIsOpen_L then begin
-            // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then begin
-                Clear(DialogMgt_L);
-                DialogMgt_L.OpenDialog(ImportFile_L.Len(), ImportFromFileTxt);
-            end;
-            // ... Fashion BEDAV YB 30.11.16
-
-            LineIndex_L := 0;
+        if ImportFileList.Count() > 0 then begin
             repeat
-                ImportFile_L.Read(Line_L);
-
                 LineIndex_L := LineIndex_L + 1;
+                Line_L := ImportFileList.Get(LineIndex_L);
 
                 if LineIndex_L = 1 then
                     EDIMgt_LC.RemoveBOM(Line_L);
 
-
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
@@ -230,32 +211,15 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                     else begin
                             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT");
                             EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
-                            ImportFile_L.Close();
                         end;
                 end;
+            until ImportFileList.Count() = LineIndex_L;
 
-                // Fashion BEDAV YB 30.11.16 ...
-                if not HideDialog_G then
-                    DialogMgt_L.UpdateDialogToIndexValue(ImportFile_L.Pos());
-            // ... Fashion BEDAV YB 30.11.16
-
-            until ImportFile_L.Pos() = ImportFile_L.Len();
-
-            ImportFile_L.Close();
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN PRICAT");
-
-            // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then
-                DialogMgt_L.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
-
         end else begin
-
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN PRICAT");
-
             Commit();
             exit;
-
         end;
 
 

@@ -44,9 +44,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         TempINORDERSHeader_LTT: Record "BET FN IN ORDERS Header" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        TempBlob: Codeunit "Temp Blob";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
-        FileInStream: InStream;
         ImportFileList: List of [Text];
         ReadText: Text;
         RecordKey_L: Text[6];
