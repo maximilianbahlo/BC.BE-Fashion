@@ -34,17 +34,15 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         RecRef_LTR: RecordRef;
         FileDate_L: Date;
         FileTime_L: Time;
-        TempFileName_L: Text;
         FileName_L: Text;
         Line_L: Text;
         ConstSeparator_L: Text;
         LastFieldNo_L: Integer;
-        FileCreated_L: Boolean;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
         ExportFileList: List of [Text];
         StartTime: Time;
-        ErrorResponse, ExportPath_L : Text[250];
+        ErrorResponse: Text[250];
         WriteStatus: Boolean;
     begin
         if TempOUTORDERSHeaderTemp_GTT.IsEmpty() then
@@ -123,21 +121,10 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
             until TempOUTORDERSHeaderTemp_GTT.Next() = 0;
 
-        FileName_L := GetFileName(TempOUTORDERSHeaderTemp_GTT."Message Name", TempOUTORDERSHeaderTemp_GTT."No.");
+        FileName_L := EDIMgt_LC.GetFileName(TempOUTORDERSHeaderTemp_GTT."Message Name", TempOUTORDERSHeaderTemp_GTT."No.");
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDERSHeaderTemp_GTT."ID Receiver", ErrorResponse);
         EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FileName_L, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS", StartTime);
-    end;
-
-    /// <summary>
-    /// Gets the name of the file.
-    /// </summary>
-    /// <param name="MessageName">The EDI message name.</param>
-    /// <param name="DocumentNo">The document number.</param>
-    /// <returns>The name of the file.</returns>
-    local procedure GetFileName(MessageName: Text[6]; DocumentNo: Code[20]): Text[250]
-    begin
-        exit(MessageName + DocumentNo + Format(WorkDate(), 8, '<Year4><Month,2><Day,2>') + DelChr(Format(Time()), '=', '.,:/ ') + '.csv');
     end;
 
     procedure AddORDERSToGlobalTempRec(OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header")

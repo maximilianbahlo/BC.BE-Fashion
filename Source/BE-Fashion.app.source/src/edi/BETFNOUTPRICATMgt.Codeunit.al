@@ -38,11 +38,14 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ExportFileList: List of [Text];
+        StartTime: Time;
+        ErrorResponse: Text[250];
+        WriteStatus: Boolean;
         RecRef_LTR: RecordRef;
-        File_L: File;
         FileTime_L: Time;
         FileDate_L: Date;
-        TempFileName_L: Text;
         FileName_L: Text;
         Line_L: Text;
         ConstSeparator_L: Text;
@@ -56,6 +59,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
+        StartTime := Time();
 
         TempOUTPRICATHeaderTemp_GTT.Reset();
         TempOUTPRICATHeaderTemp_GTT.SetCurrentKey("ID Receiver");
@@ -64,18 +68,11 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                 if (not TempGLN_LTT.Get(TempOUTPRICATHeaderTemp_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
-                    EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT PRICAT", FileCreated_L);
-
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTPRICATHeaderTemp_GTT."Message Name", TempOUTPRICATHeaderTemp_GTT."ID Receiver", TempOUTPRICATHeaderTemp_GTT."No.",
-                                                     EDIEventJournal_LT."Document Type"::"OUT PRICAT", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
-                    then
-                        exit;
-
                     // Datei Kopfsatz
                     RecRef_LTR.GetTable(TempOUTPRICATHeaderTemp_GTT);
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTPRICATHeaderTemp_GTT); //statt: OUTPRICATHeaderTemp_GT.FieldNo("ID Sender");
                     if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTPRICATHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
-                        File_L.Write(Line_L);
+                        ExportFileList.Add(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
                         TempGLN_LTT.Init();
@@ -94,7 +91,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                     repeat
                         RecRef_LTR.GetTable(OUTPRICATLine_LT);
                         if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTPRICATLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
-                            File_L.Write(Line_L);
+                            ExportFileList.Add(Line_L);
                         if not HideDialog_G then
                             DialogMgt_LC.UpdateDialog(0);
                     until OUTPRICATLine_LT.Next() = 0;
@@ -120,7 +117,10 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
             until TempOUTPRICATHeaderTemp_GTT.Next() = 0;
 
-        EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT PRICAT", FileCreated_L);
+        FileName_L := EDIMgt_LC.GetFileName(TempOUTPRICATHeaderTemp_GTT."Message Name", TempOUTPRICATHeaderTemp_GTT."No.");
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTPRICATHeaderTemp_GTT."ID Receiver", ErrorResponse);
+        EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FileName_L, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT PRICAT", StartTime);
     end;
 
     procedure AddPRICATToGlobalTempRec(OUTPRICATHeader_PT: Record "BET FN OUT PRICAT Header")

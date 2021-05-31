@@ -41,16 +41,18 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         RecRef_LTR: RecordRef;
-        File_L: File;
         FileDate_L: Date;
         FileTime_L: Time;
-        TempFileName_L: Text;
         FileName_L: Text;
         Line_L: Text;
         ConstSeparator_L: Text;
         LastFieldNo_L: Integer;
-        FileCreated_L: Boolean;
         ExportingToFileTxt: Label 'Exporting to file';
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ExportFileList: List of [Text];
+        StartTime: Time;
+        ErrorResponse: Text[250];
+        WriteStatus: Boolean;
     begin
         if TempOUTINVOICHeader_GTT.IsEmpty() then
             exit;
@@ -58,6 +60,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
+        StartTime := Time();
 
         TempOUTINVOICHeader_GTT.Reset();
         TempOUTINVOICHeader_GTT.SetCurrentKey("ID Receiver");
@@ -66,18 +69,11 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 if (not TempGLN_LTT.Get(TempOUTINVOICHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
-                    EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVOIC", FileCreated_L);
-
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTINVOICHeader_GTT."Message Name", TempOUTINVOICHeader_GTT."ID Receiver", TempOUTINVOICHeader_GTT."No.",
-                                                     EDIEventJournal_LT."Document Type"::"OUT INVOIC", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
-                    then
-                        exit;
-
                     // Datei Kopfsatz
                     RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
                     LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("ID Sender");
                     if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
-                        File_L.Write(Line_L);
+                        ExportFileList.Add(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
                         TempGLN_LTT.Init();
@@ -90,14 +86,14 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
                 LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("Valuta Days");
                 if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
-                    File_L.Write(Line_L);
+                    ExportFileList.Add(Line_L);
 
                 // INVKO2
                 if OUTINVOICHeaderExtension_LT.Get(TempOUTINVOICHeader_GTT."No.") then begin
                     RecRef_LTR.GetTable(OUTINVOICHeaderExtension_LT);
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVOICHeaderExtension_LT);
                     if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICHeaderExtension_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, false) then
-                        File_L.Write(Line_L);
+                        ExportFileList.Add(Line_L);
                 end;
 
                 // Positionsdaten
@@ -110,7 +106,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     repeat
                         RecRef_LTR.GetTable(OUTINVOICLine_LT);
                         if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, false) then
-                            File_L.Write(Line_L);
+                            ExportFileList.Add(Line_L);
                         if not HideDialog_G then
                             DialogMgt_LC.UpdateDialog(0);
                     until OUTINVOICLine_LT.Next() = 0;
@@ -122,7 +118,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
                 LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTINVOICHeader_GTT);
                 if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, false) then
-                    File_L.Write(Line_L);
+                    ExportFileList.Add(Line_L);
 
                 OUTINVOICHeader_LT.Get(TempOUTINVOICHeader_GTT."No.");
                 OUTINVOICHeader_LT."File created" := true;
@@ -141,7 +137,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
             until TempOUTINVOICHeader_GTT.Next() = 0;
 
-        EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVOIC", FileCreated_L);
+        FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeader_GTT."Message Name", TempOUTINVOICHeader_GTT."No.");
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeader_GTT."ID Receiver", ErrorResponse);
+        EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FileName_L, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC", StartTime);
     end;
 
     procedure AddINVOICToGlobalTempRec(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header")

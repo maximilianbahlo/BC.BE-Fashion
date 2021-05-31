@@ -2170,63 +2170,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    procedure CheckCreateFile(var FileName_P: Text; var TempFileName_P: Text; MessageName_P: Code[6]; IDReceiver_P: Code[20]; DocumentNo_P: Code[20]; EdiDocumentType_P: Integer; var File_P: File; var FileCreated_P: Boolean; var FileDate_P: Date; var FileTime_P: Time; var EDIEventJournal_PT: Record "BET FN EDI Event Journal"): Boolean
-    var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        FileManagement_LC: Codeunit "File Management";
-        LoopStartTime_L: Time;
-        FileAlreadyExistsErr: Label 'File already exists';
-    begin
-        EDISetup_LT.Get();
-
-        FileName_P := EDIMgt_LC.GetFileName(MessageName_P, IDReceiver_P, DocumentNo_P);
-        LoopStartTime_L := Time();
-
-        while Exists(FileName_P) and (Time() - LoopStartTime_L < 10000) do begin
-            FileName_P := EDIMgt_LC.GetFileName(MessageName_P, IDReceiver_P, DocumentNo_P);
-        end;
-
-        EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_PT, false);
-        if Exists(FileName_P) then begin
-            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
-            exit(false);
-        end;
-
-        TempFileName_P := TemporaryPath() + FileManagement_LC.GetFileName(FileName_P);
-
-        File_P.WriteMode(true);
-        File_P.TextMode(true);
-
-        if EDISetup_LT."Use UTF-8 Files" then
-            File_P.Create(TempFileName_P, TextEncoding::UTF8)
-        else
-            File_P.Create(TempFileName_P);
-
-        FileCreated_P := true;
-        FileDate_P := Today();
-        FileTime_P := Time();
-
-        exit(true);
-    end;
-
-    procedure CopyTempFile2File(var File_P: File; FileName_P: Text; TempFileName_P: Text; var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; EdiDocumentType_P: Integer; FileCreated_P: Boolean)
-    var
-        FileManagement_LC: Codeunit "File Management";
-    begin
-        if not FileCreated_P then
-            exit;
-
-        File_P.Close();
-        if GuiAllowed() then begin
-            FileManagement_LC.DownloadHandler(TempFileName_P, '', '', '', FileName_P);
-        end else begin
-            Rename(TempFileName_P, FileName_P);
-        end;
-        FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, false, '', EdiDocumentType_P);
-        Commit();
-    end;
-
     procedure GetLastFieldNo(Variant_PV: Variant): Integer
     var
         Field_LT: Record "Field";
@@ -2521,6 +2464,17 @@ codeunit 5079459 "BET FN EDI Mgt"
                 BETFNEDISetup.TestField("EDI Export Archive Path");
             exit(BETFNEDISetup."EDI Export Archive Path");
         end;
+    end;
+    
+    /// <summary>
+    /// Gets the name of the file.
+    /// </summary>
+    /// <param name="MessageName">The EDI message name.</param>
+    /// <param name="DocumentNo">The document number.</param>
+    /// <returns>The name of the file.</returns>
+    procedure GetFileName(MessageName: Text[6]; DocumentNo: Code[20]): Text[250]
+    begin
+        exit(MessageName + DocumentNo + Format(WorkDate(), 8, '<Year4><Month,2><Day,2>') + DelChr(Format(Time()), '=', '.,:/ ') + '.csv');
     end;
 
     [IntegrationEvent(false, false)]

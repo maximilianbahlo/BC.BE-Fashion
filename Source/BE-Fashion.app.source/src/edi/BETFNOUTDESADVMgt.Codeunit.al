@@ -43,16 +43,18 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         RecRef_LTR: RecordRef;
-        File_L: File;
         FileDate_L: Date;
         FileTime_L: Time;
-        TempFileName_L: Text;
         FileName_L: Text;
         Line_L: Text;
         ConstSeparator_L: Text;
         LastFieldNo_L: Integer;
-        FileCreated_L: Boolean;
         ExportingToFileTxt: Label 'Exporting to file';
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ExportFileList: List of [Text];
+        StartTime: Time;
+        ErrorResponse: Text[250];
+        WriteStatus: Boolean;
     begin
         if TempOUTDESADVHeader_GTT.IsEmpty() then
             exit;
@@ -60,6 +62,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
+        StartTime := Time();
 
         TempOUTDESADVHeader_GTT.Reset();
         TempOUTDESADVHeader_GTT.SetCurrentKey("ID Receiver");
@@ -68,18 +71,11 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                 if (not TempGLN_LTT.Get(TempOUTDESADVHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
-                    EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT DESADV", FileCreated_L);
-
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTDESADVHeader_GTT."Message Name", TempOUTDESADVHeader_GTT."ID Receiver", TempOUTDESADVHeader_GTT."No.",
-                                                     EDIEventJournal_LT."Document Type"::"OUT DESADV", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
-                    then
-                        exit;
-
                     // Datei Kopfsatz
                     RecRef_LTR.GetTable(TempOUTDESADVHeader_GTT);
                     LastFieldNo_L := TempOUTDESADVHeader_GTT.FieldNo("ID Sender");
                     if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTDESADVHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
-                        File_L.Write(Line_L);
+                        ExportFileList.Add(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
                         TempGLN_LTT.Init();
@@ -87,7 +83,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                         TempGLN_LTT.Insert();
                     end;                                  //beterna DAN 18.09.17
                 end;
-
 
                 // OUT VERPAC
                 VERPACLine_LT.Reset();
@@ -99,14 +94,32 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                     repeat
                         RecRef_LTR.GetTable(VERPACLine_LT);
                         if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, VERPACLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
-                            File_L.Write(Line_L);
+                            ExportFileList.Add(Line_L);
                         if not HideDialog_G then
                             DialogMgt_LC.UpdateDialog(0);
 
                         if TempOUTDESADVHeader_GTT."Send Package Data" = TempOUTDESADVHeader_GTT."Send Package Data"::Detail then begin
                             // OUT DESADV Zeilen
                             SetHideDialog(true);
-                            ExportOUTDesadvLine(File_L, ConstSeparator_L, VERPACLine_LT."Source No.");
+
+                            // Positionsdaten
+                            OUTDESADVLine_LT.Reset();
+                            OUTDESADVLine_LT.SetRange("Document No.", TempOUTDESADVHeader_GTT."No.");
+                            OUTDESADVLine_LT.SetFilter("Source No.", VERPACLine_LT."Source No.");
+                            if OUTDESADVLine_LT.FindSet() then begin
+                                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTDESADVLine_LT);
+                                if not HideDialog_G then
+                                    DialogMgt_LC.OpenDialog(OUTDESADVLine_LT.Count(), ExportingToFileTxt);
+                                repeat
+                                    RecRef_LTR.GetTable(OUTDESADVLine_LT);
+                                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTDESADVLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                                        ExportFileList.Add(Line_L);
+                                    if not HideDialog_G then
+                                        DialogMgt_LC.UpdateDialog(0);
+                                until OUTDESADVLine_LT.Next() = 0;
+                                if not HideDialog_G then
+                                    DialogMgt_LC.CloseDialog();
+                            end;
                             SetHideDialog(false);
                         end;
 
@@ -118,7 +131,25 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                 // OUT DESADV Zeilen exportieren, wenn wenn keine Paketdetails gesendet werden sollen
                 if not (TempOUTDESADVHeader_GTT."Send Package Data" = TempOUTDESADVHeader_GTT."Send Package Data"::Detail) then begin
                     SetHideDialog(true);
-                    ExportOUTDesadvLine(File_L, ConstSeparator_L, VERPACLine_LT."Source No.");
+
+                    // Positionsdaten
+                    OUTDESADVLine_LT.Reset();
+                    OUTDESADVLine_LT.SetRange("Document No.", TempOUTDESADVHeader_GTT."No.");
+                    OUTDESADVLine_LT.SetFilter("Source No.", VERPACLine_LT."Source No.");
+                    if OUTDESADVLine_LT.FindSet() then begin
+                        LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTDESADVLine_LT);
+                        if not HideDialog_G then
+                            DialogMgt_LC.OpenDialog(OUTDESADVLine_LT.Count(), ExportingToFileTxt);
+                        repeat
+                            RecRef_LTR.GetTable(OUTDESADVLine_LT);
+                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTDESADVLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                                ExportFileList.Add(Line_L);
+                            if not HideDialog_G then
+                                DialogMgt_LC.UpdateDialog(0);
+                        until OUTDESADVLine_LT.Next() = 0;
+                        if not HideDialog_G then
+                            DialogMgt_LC.CloseDialog();
+                    end;
                     SetHideDialog(false);
                 end;
 
@@ -139,37 +170,10 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
             until TempOUTDESADVHeader_GTT.Next() = 0;
 
-        EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT DESADV", FileCreated_L);
-    end;
-
-    local procedure ExportOUTDesadvLine(var File_P: File; ConstSeparator_P: Text; SourceNoFilter_P: Code[20])
-    var
-        OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        RecRef_LTR: RecordRef;
-        LastFieldNo_L: Integer;
-        Line_L: Text;
-        ExportingToFileTxt: Label 'Exporting to file';
-    begin
-        // Positionsdaten
-        OUTDESADVLine_LT.Reset();
-        OUTDESADVLine_LT.SetRange("Document No.", TempOUTDESADVHeader_GTT."No.");
-        OUTDESADVLine_LT.SetFilter("Source No.", SourceNoFilter_P);
-        if OUTDESADVLine_LT.FindSet() then begin
-            LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTDESADVLine_LT);
-            if not HideDialog_G then
-                DialogMgt_LC.OpenDialog(OUTDESADVLine_LT.Count(), ExportingToFileTxt);
-            repeat
-                RecRef_LTR.GetTable(OUTDESADVLine_LT);
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTDESADVLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_P, false, true) then
-                    File_P.Write(Line_L);
-                if not HideDialog_G then
-                    DialogMgt_LC.UpdateDialog(0);
-            until OUTDESADVLine_LT.Next() = 0;
-            if not HideDialog_G then
-                DialogMgt_LC.CloseDialog();
-        end;
+        FileName_L := EDIMgt_LC.GetFileName(TempOUTDESADVHeader_GTT."Message Name", TempOUTDESADVHeader_GTT."No.");
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTDESADVHeader_GTT."ID Receiver", ErrorResponse);
+        EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FileName_L, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT DESADV", StartTime);
     end;
 
     procedure AddDESADVToGlobalTempRec(OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header")

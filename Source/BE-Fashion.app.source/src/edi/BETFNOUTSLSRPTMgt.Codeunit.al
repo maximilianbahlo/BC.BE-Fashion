@@ -32,8 +32,9 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ExportFileList: List of [Text];
         RecRef_LTR: RecordRef;
-        File_L: File;
         FileDate_L: Date;
         FileTime_L: Time;
         FileName_L: Text;
@@ -41,7 +42,9 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         ConstSeparator_L: Text;
         TempFileName_L: Text;
         LastFieldNo_L: Integer;
-        FileCreated_L: Boolean;
+        ErrorResponse: Text[250];
+        WriteStatus: Boolean;
+        StartTime: Time;
         ExportingToFileLbl: Label 'Exporting to file';
     begin
         if TempOUTSLSRPTHeader_GTT.IsEmpty() then
@@ -50,6 +53,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
+        StartTime := Time();
 
         TempOUTSLSRPTHeader_GTT.Reset();
         TempOUTSLSRPTHeader_GTT.SetCurrentKey("ID Receiver");
@@ -58,18 +62,11 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                 if (not TempGLN_LTT.Get(TempOUTSLSRPTHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
-                    EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", FileCreated_L);
-
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTSLSRPTHeader_GTT."Message Name", TempOUTSLSRPTHeader_GTT."ID Receiver", TempOUTSLSRPTHeader_GTT."No.",
-                                                     EDIEventJournal_LT."Document Type"::"OUT SLSRPT", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
-                    then
-                        exit;
-
                     // Datei Kopfsatz
                     RecRef_LTR.GetTable(TempOUTSLSRPTHeader_GTT);
                     LastFieldNo_L := TempOUTSLSRPTHeader_GTT.FieldNo("ID Sender");
                     if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTSLSRPTHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
-                        File_L.Write(Line_L);
+                        ExportFileList.Add(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
                         TempGLN_LTT.Init();
@@ -82,7 +79,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                 RecRef_LTR.GetTable(TempOUTSLSRPTHeader_GTT);
                 LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTSLSRPTHeader_GTT);
                 if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTSLSRPTHeader_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
-                    File_L.Write(Line_L);
+                    ExportFileList.Add(Line_L);
 
                 // Positionsdaten
                 OUTSLSRPTLine_LT.Reset();
@@ -94,7 +91,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                     repeat
                         RecRef_LTR.GetTable(OUTSLSRPTLine_LT);
                         if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTSLSRPTLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
-                            File_L.Write(Line_L);
+                            ExportFileList.Add(Line_L);
                         if not HideDialog_G then
                             DialogMgt_LC.UpdateDialog(0);
                     until OUTSLSRPTLine_LT.Next() = 0;
@@ -126,7 +123,10 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
             until TempOUTSLSRPTHeader_GTT.Next() = 0;
 
-        EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", FileCreated_L);
+        FileName_L := EDIMgt_LC.GetFileName(TempOUTSLSRPTHeader_GTT."Message Name", TempOUTSLSRPTHeader_GTT."No.");
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTSLSRPTHeader_GTT."ID Receiver", ErrorResponse);
+        EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FileName_L, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", StartTime);
     end;
 
     procedure AddSLSRPTToGlobalTempRec(OUTSLSRPTHeader_PT: Record "BET FN OUT SLSRPT Header")
