@@ -565,7 +565,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         OutStream_L: OutStream;
     begin
         TempBlob_PC.CreateOutStream(OutStream_L);
-        if FashionDocument_PT.Media.Count() > 1 then begin
+        if FashionDocument_PT.Media.Count() > 0 then begin
             TenantMedia_LT.get(FashionDocument_PT.Media.ITEM(1));
             TenantMedia_LT.CalcFields(Content);
             TenantMedia_LT.Content.CreateInStream(InStream_L);
