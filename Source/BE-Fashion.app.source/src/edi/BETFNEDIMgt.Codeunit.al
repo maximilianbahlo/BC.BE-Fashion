@@ -153,25 +153,20 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         FileManagement_LC: Codeunit "File Management";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ImportFile_L: File;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
         Line_L: Text[1024];
         StringBuffer_L: Text[250];
         ErrorText_L: Text;
-        FileOpen_L: Boolean;
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
 
-        ImportFile_L.TextMode(true);
-        // Fashion BEDAV YB 30.11.16 ...
-        if EDISetup_LT."Use UTF-8 Files" then
-            FileOpen_L := ImportFile_L.Open(FileName_P, TextEncoding::UTF8)
-        else
-            FileOpen_L := ImportFile_L.Open(FileName_P);
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        if FileOpen_L then begin
-            // ... Fashion BEDAV YB 30.11.16
-            ImportFile_L.Read(Line_L);
+        if ImportFileList.Count() > 0 then begin
+            Line_L := ImportFileList.Get(1);
             RemoveBOM(Line_L);
 
             EDIFileBrowser_PT."File Name" := FileName_P;
@@ -214,8 +209,6 @@ codeunit 5079459 "BET FN EDI Mgt"
                     EDIFileBrowser_PT.Priority := 10;
             end;
             // ... BEDAV CZ 15.03.16
-
-            ImportFile_L.Close();
         end;
     end;
 
