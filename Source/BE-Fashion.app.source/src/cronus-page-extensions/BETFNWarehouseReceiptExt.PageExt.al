@@ -6,6 +6,23 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
 {
     layout
     {
+        modify("Bin Code")
+        {
+            editable = IsBinMandantory_G;
+            Importance = Additional;
+        }
+        modify("Zone Code")
+        {
+            editable = IsBinMandantory_G;
+            Importance = Additional;
+        }
+        modify("Location Code")
+        {
+            trigger OnAfterValidate()
+            begin
+                IsBinMandatory(rec."Location Code");
+            end;
+        }
         addafter("Document Status")
         {
             field("BET FN Destination Type"; Rec."BET FN Destination Type")
@@ -244,6 +261,8 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 Caption = 'Label Print Jobs';
                 Description = 'FN,LPJ';
                 Image = PrintChecklistReport;
+                Promoted = true;
+                PromotedCategory = Process;
                 RunObject = Page "BET FN Label Print Jobs";
                 RunPageLink = "Source Type" = CONST(7316),
                                   "Source No." = FIELD("No.");
@@ -335,6 +354,27 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
         PurchOrder_G := '';
     end;
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        IsBinMandatory(rec."Location Code");
+    end;
+
+    trigger OnOpenPage()
+    begin
+        IsBinMandatory(rec."Location Code");
+    end;
+
+    local procedure IsBinMandatory(Location_P: Code[10])
+    var
+        Location_LT: Record Location;
+    begin
+        IsBinMandantory_G := (Location_P <> '') and
+                             Location_LT.get(Location_P) and
+                             Location_LT."Bin Mandatory";
+        CurrPage.Update(false);
+    end;
+
     var
         PurchOrder_G: Code[20];
+        IsBinMandantory_G: Boolean;
 }
