@@ -43,13 +43,11 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
 
     local procedure InitLine(var MDEControlLine_PT: Record "BET FN MDE Control Line"; CompanyName_P: Text[50]; Type_P: Integer; var EntryNo_P: Integer)
     begin
-        with MDEControlLine_PT do begin
-            Init();
-            "Enty No." := EntryNo_P;
-            Company := CompanyName_P;
-            "Picking Type" := Type_P;
-            Insert();
-        end;
+        MDEControlLine_PT.Init();
+        MDEControlLine_PT."Enty No." := EntryNo_P;
+        MDEControlLine_PT.Company := CompanyName_P;
+        MDEControlLine_PT."Picking Type" := Type_P;
+        MDEControlLine_PT.Insert();
 
         EntryNo_P += 1;
     end;

@@ -524,31 +524,25 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure AddFieldsFromTransOrderLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; TransferLine_PT: Record "Transfer Line")
     begin
-        with TransferLine_PT do begin
-            ScanCheckLine_PT."Location Code" := "Transfer-from Code";
-            ScanCheckLine_PT."New Location Code" := "Transfer-to Code";
-            ScanCheckLine_PT.Validate("Qty. Expected", Quantity);
-            ScanCheckLine_PT."EAN-Code" := "BET FN EAN Code";
-        end;
+        ScanCheckLine_PT."Location Code" := TransferLine_PT."Transfer-from Code";
+        ScanCheckLine_PT."New Location Code" := TransferLine_PT."Transfer-to Code";
+        ScanCheckLine_PT.Validate("Qty. Expected", TransferLine_PT.Quantity);
+        ScanCheckLine_PT."EAN-Code" := TransferLine_PT."BET FN EAN Code";
     end;
 
     local procedure AddFieldsFromTransReceiptLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; TransferReceiptLine_PT: Record "Transfer Receipt Line")
     begin
-        with TransferReceiptLine_PT do begin
-            ScanCheckLine_PT."Location Code" := "Transfer-from Code";
-            ScanCheckLine_PT."New Location Code" := "Transfer-to Code";
-            ScanCheckLine_PT.Validate("Qty. Expected", Quantity);
-            ScanCheckLine_PT."EAN-Code" := "BET FN EAN Code";
-        end;
+        ScanCheckLine_PT."Location Code" := TransferReceiptLine_PT."Transfer-from Code";
+        ScanCheckLine_PT."New Location Code" := TransferReceiptLine_PT."Transfer-to Code";
+        ScanCheckLine_PT.Validate("Qty. Expected", TransferReceiptLine_PT.Quantity);
+        ScanCheckLine_PT."EAN-Code" := TransferReceiptLine_PT."BET FN EAN Code";
     end;
 
     local procedure AddFieldsFromWhseReceiptLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     begin
-        with WarehouseReceiptLine_PT do begin
-            ScanCheckLine_PT."Location Code" := "Location Code";
-            ScanCheckLine_PT.Validate("Qty. Expected", Quantity);
-            ScanCheckLine_PT."EAN-Code" := "BET FN EAN Code";
-        end;
+        ScanCheckLine_PT."Location Code" := WarehouseReceiptLine_PT."Location Code";
+        ScanCheckLine_PT.Validate("Qty. Expected", WarehouseReceiptLine_PT.Quantity);
+        ScanCheckLine_PT."EAN-Code" := WarehouseReceiptLine_PT."BET FN EAN Code";
     end;
 
     local procedure AddFieldsFromItemLedgerEntry(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; ItemLedgerEntry_PT: Record "Item Ledger Entry"; Factor_P: Integer)

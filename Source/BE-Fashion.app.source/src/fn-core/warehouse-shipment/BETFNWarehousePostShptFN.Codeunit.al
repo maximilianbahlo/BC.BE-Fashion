@@ -250,187 +250,187 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
         OnBeforeInitSourceDocumentHeader(WhseShptLine);
 
-        with WhseShptLine do
-            case "Source Type" of
-                DATABASE::"Sales Line":
-                    begin
-                        IsHandled := false;
-                        OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(SalesHeader, WhseShptLine, ValidatePostingDate, IsHandled);
-                        if not IsHandled then
-                            if (SalesHeader."Posting Date" = 0D) or
-                            (SalesHeader."Posting Date" <> WhseShptHeader."Posting Date") or ValidatePostingDate
-                            then begin
-                                OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader(SalesHeader, Invoice);
-                                SalesRelease.Reopen(SalesHeader);
-                                SalesRelease.SetSkipCheckReleaseRestrictions;
-                                SalesHeader.SetHideValidationDialog(true);
-                                SalesHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
-                                OnInitSourceDocumentHeaderOnBeforeReleaseSalesHeader(SalesHeader, WhseShptHeader, WhseShptLine);
+        // with WhseShptLine do
+        case WhseShptLine."Source Type" of
+            DATABASE::"Sales Line":
+                begin
+                    IsHandled := false;
+                    OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(SalesHeader, WhseShptLine, ValidatePostingDate, IsHandled);
+                    if not IsHandled then
+                        if (SalesHeader."Posting Date" = 0D) or
+                        (SalesHeader."Posting Date" <> WhseShptHeader."Posting Date") or ValidatePostingDate
+                        then begin
+                            OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader(SalesHeader, Invoice);
+                            SalesRelease.Reopen(SalesHeader);
+                            SalesRelease.SetSkipCheckReleaseRestrictions;
+                            SalesHeader.SetHideValidationDialog(true);
+                            SalesHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
+                            OnInitSourceDocumentHeaderOnBeforeReleaseSalesHeader(SalesHeader, WhseShptHeader, WhseShptLine);
 
-                                // BE-Fashion ...
-                                // statt: 
-                                // SalesRelease.Run(SalesHeader);
-                                ReRelease_L := true;
-                                // ... BE-Fashion
-                                ModifyHeader := true;
-                            end;
-                        // BE-Fashion ... 
-                        // auskommentiert:
-                        // if (WhseShptHeader."Shipment Date" <> 0D) and
-                        //    (WhseShptHeader."Shipment Date" <> SalesHeader."Shipment Date")
-                        // then begin
-                        //     SalesHeader."Shipment Date" := WhseShptHeader."Shipment Date";
-                        //     ModifyHeader := true;
-                        // end;
-                        // ... BE-Fashion
-                        if (WhseShptHeader."External Document No." <> '') and
-                           (WhseShptHeader."External Document No." <> SalesHeader."External Document No.")
-                        then begin
-                            SalesHeader."External Document No." := WhseShptHeader."External Document No.";
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipping Agent Code" <> '') and
-                           (WhseShptHeader."Shipping Agent Code" <> SalesHeader."Shipping Agent Code")
-                        then begin
-                            SalesHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
-                            SalesHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipping Agent Service Code" <> '') and
-                           (WhseShptHeader."Shipping Agent Service Code" <>
-                            SalesHeader."Shipping Agent Service Code")
-                        then begin
-                            SalesHeader."Shipping Agent Service Code" :=
-                              WhseShptHeader."Shipping Agent Service Code";
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipment Method Code" <> '') and
-                           (WhseShptHeader."Shipment Method Code" <> SalesHeader."Shipment Method Code")
-                        then begin
-                            SalesHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
-                            ModifyHeader := true;
-                        end;
-                        OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader, WhseShptHeader, ModifyHeader, Invoice, WhseShptLine);
-                        if ModifyHeader then begin
-                            SalesHeader.Modify();
                             // BE-Fashion ...
-                            if ReRelease_L then
-                                SalesRelease.Run(SalesHeader);
+                            // statt: 
+                            // SalesRelease.Run(SalesHeader);
+                            ReRelease_L := true;
                             // ... BE-Fashion
+                            ModifyHeader := true;
                         end;
+                    // BE-Fashion ... 
+                    // auskommentiert:
+                    // if (WhseShptHeader."Shipment Date" <> 0D) and
+                    //    (WhseShptHeader."Shipment Date" <> SalesHeader."Shipment Date")
+                    // then begin
+                    //     SalesHeader."Shipment Date" := WhseShptHeader."Shipment Date";
+                    //     ModifyHeader := true;
+                    // end;
+                    // ... BE-Fashion
+                    if (WhseShptHeader."External Document No." <> '') and
+                        (WhseShptHeader."External Document No." <> SalesHeader."External Document No.")
+                    then begin
+                        SalesHeader."External Document No." := WhseShptHeader."External Document No.";
+                        ModifyHeader := true;
                     end;
-                DATABASE::"Purchase Line": // Return Order
-                    begin
-                        if (PurchHeader."Posting Date" = 0D) or
-                           (PurchHeader."Posting Date" <> WhseShptHeader."Posting Date")
-                        then begin
-                            OnInitSourceDocumentHeaderOnBeforeReopenPurchHeader(WhseShptLine);
-                            PurchRelease.Reopen(PurchHeader);
-                            PurchRelease.SetSkipCheckReleaseRestrictions;
-                            PurchHeader.SetHideValidationDialog(true);
-                            PurchHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
-                            PurchRelease.Run(PurchHeader);
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipment Date" <> 0D) and
-                           (WhseShptHeader."Shipment Date" <> PurchHeader."Expected Receipt Date")
-                        then begin
-                            PurchHeader."Expected Receipt Date" := WhseShptHeader."Shipment Date";
-                            ModifyHeader := true;
-                        end;
-                        if WhseShptHeader."External Document No." <> '' then begin
-                            PurchHeader."Vendor Authorization No." := WhseShptHeader."External Document No.";
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipment Method Code" <> '') and
-                           (WhseShptHeader."Shipment Method Code" <> PurchHeader."Shipment Method Code")
-                        then begin
-                            PurchHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
-                            ModifyHeader := true;
-                        end;
-                        OnInitSourceDocumentHeaderOnBeforePurchHeaderModify(PurchHeader, WhseShptHeader, ModifyHeader);
-                        if ModifyHeader then
-                            PurchHeader.Modify();
+                    if (WhseShptHeader."Shipping Agent Code" <> '') and
+                        (WhseShptHeader."Shipping Agent Code" <> SalesHeader."Shipping Agent Code")
+                    then begin
+                        SalesHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
+                        SalesHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
+                        ModifyHeader := true;
                     end;
-                DATABASE::"Transfer Line":
-                    begin
-                        if (TransHeader."Posting Date" = 0D) or
-                           (TransHeader."Posting Date" <> WhseShptHeader."Posting Date")
-                        then begin
-                            TransHeader.CalledFromWarehouse(true);
-                            TransHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipment Date" <> 0D) and
-                           (TransHeader."Shipment Date" <> WhseShptHeader."Shipment Date")
-                        then begin
-                            TransHeader."Shipment Date" := WhseShptHeader."Shipment Date";
-                            ModifyHeader := true;
-                        end;
-                        if WhseShptHeader."External Document No." <> '' then begin
-                            TransHeader."External Document No." := WhseShptHeader."External Document No.";
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipping Agent Code" <> '') and
-                           (WhseShptHeader."Shipping Agent Code" <> TransHeader."Shipping Agent Code")
-                        then begin
-                            TransHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
-                            TransHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipping Agent Service Code" <> '') and
-                           (WhseShptHeader."Shipping Agent Service Code" <>
-                            TransHeader."Shipping Agent Service Code")
-                        then begin
-                            TransHeader."Shipping Agent Service Code" :=
-                              WhseShptHeader."Shipping Agent Service Code";
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipment Method Code" <> '') and
-                           (WhseShptHeader."Shipment Method Code" <> TransHeader."Shipment Method Code")
-                        then begin
-                            TransHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
-                            ModifyHeader := true;
-                        end;
-                        OnInitSourceDocumentHeaderOnBeforeTransHeaderModify(TransHeader, WhseShptHeader, ModifyHeader);
-                        if ModifyHeader then
-                            TransHeader.Modify();
+                    if (WhseShptHeader."Shipping Agent Service Code" <> '') and
+                        (WhseShptHeader."Shipping Agent Service Code" <>
+                        SalesHeader."Shipping Agent Service Code")
+                    then begin
+                        SalesHeader."Shipping Agent Service Code" :=
+                            WhseShptHeader."Shipping Agent Service Code";
+                        ModifyHeader := true;
                     end;
-                DATABASE::"Service Line":
-                    begin
-                        if (ServiceHeader."Posting Date" = 0D) or (ServiceHeader."Posting Date" <> WhseShptHeader."Posting Date") then begin
-                            ReleaseServiceDocument.Reopen(ServiceHeader);
-                            ServiceHeader.SetHideValidationDialog(true);
-                            ServiceHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
-                            ReleaseServiceDocument.Run(ServiceHeader);
-                            ServiceHeader.Modify();
-                        end;
-                        if (WhseShptHeader."Shipping Agent Code" <> '') and
-                           (WhseShptHeader."Shipping Agent Code" <> ServiceHeader."Shipping Agent Code")
-                        then begin
-                            ServiceHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
-                            ServiceHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipping Agent Service Code" <> '') and
-                           (WhseShptHeader."Shipping Agent Service Code" <> ServiceHeader."Shipping Agent Service Code")
-                        then begin
-                            ServiceHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
-                            ModifyHeader := true;
-                        end;
-                        if (WhseShptHeader."Shipment Method Code" <> '') and
-                           (WhseShptHeader."Shipment Method Code" <> ServiceHeader."Shipment Method Code")
-                        then begin
-                            ServiceHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
-                            ModifyHeader := true;
-                        end;
-                        OnInitSourceDocumentHeaderOnBeforeServiceHeaderModify(ServiceHeader, WhseShptHeader, ModifyHeader);
-                        if ModifyHeader then
-                            ServiceHeader.Modify();
+                    if (WhseShptHeader."Shipment Method Code" <> '') and
+                        (WhseShptHeader."Shipment Method Code" <> SalesHeader."Shipment Method Code")
+                    then begin
+                        SalesHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
+                        ModifyHeader := true;
                     end;
-                else
-                    OnInitSourceDocumentHeader(WhseShptHeader, WhseShptLine);
-            end;
+                    OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader, WhseShptHeader, ModifyHeader, Invoice, WhseShptLine);
+                    if ModifyHeader then begin
+                        SalesHeader.Modify();
+                        // BE-Fashion ...
+                        if ReRelease_L then
+                            SalesRelease.Run(SalesHeader);
+                        // ... BE-Fashion
+                    end;
+                end;
+            DATABASE::"Purchase Line": // Return Order
+                begin
+                    if (PurchHeader."Posting Date" = 0D) or
+                        (PurchHeader."Posting Date" <> WhseShptHeader."Posting Date")
+                    then begin
+                        OnInitSourceDocumentHeaderOnBeforeReopenPurchHeader(WhseShptLine);
+                        PurchRelease.Reopen(PurchHeader);
+                        PurchRelease.SetSkipCheckReleaseRestrictions;
+                        PurchHeader.SetHideValidationDialog(true);
+                        PurchHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
+                        PurchRelease.Run(PurchHeader);
+                        ModifyHeader := true;
+                    end;
+                    if (WhseShptHeader."Shipment Date" <> 0D) and
+                        (WhseShptHeader."Shipment Date" <> PurchHeader."Expected Receipt Date")
+                    then begin
+                        PurchHeader."Expected Receipt Date" := WhseShptHeader."Shipment Date";
+                        ModifyHeader := true;
+                    end;
+                    if WhseShptHeader."External Document No." <> '' then begin
+                        PurchHeader."Vendor Authorization No." := WhseShptHeader."External Document No.";
+                        ModifyHeader := true;
+                    end;
+                    if (WhseShptHeader."Shipment Method Code" <> '') and
+                        (WhseShptHeader."Shipment Method Code" <> PurchHeader."Shipment Method Code")
+                    then begin
+                        PurchHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
+                        ModifyHeader := true;
+                    end;
+                    OnInitSourceDocumentHeaderOnBeforePurchHeaderModify(PurchHeader, WhseShptHeader, ModifyHeader);
+                    if ModifyHeader then
+                        PurchHeader.Modify();
+                end;
+            DATABASE::"Transfer Line":
+                begin
+                    if (TransHeader."Posting Date" = 0D) or
+                        (TransHeader."Posting Date" <> WhseShptHeader."Posting Date")
+                    then begin
+                        TransHeader.CalledFromWarehouse(true);
+                        TransHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
+                        ModifyHeader := true;
+                    end;
+                    if (WhseShptHeader."Shipment Date" <> 0D) and
+                        (TransHeader."Shipment Date" <> WhseShptHeader."Shipment Date")
+                    then begin
+                        TransHeader."Shipment Date" := WhseShptHeader."Shipment Date";
+                        ModifyHeader := true;
+                    end;
+                    if WhseShptHeader."External Document No." <> '' then begin
+                        TransHeader."External Document No." := WhseShptHeader."External Document No.";
+                        ModifyHeader := true;
+                    end;
+                    if (WhseShptHeader."Shipping Agent Code" <> '') and
+                        (WhseShptHeader."Shipping Agent Code" <> TransHeader."Shipping Agent Code")
+                    then begin
+                        TransHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
+                        TransHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
+                        ModifyHeader := true;
+                    end;
+                    if (WhseShptHeader."Shipping Agent Service Code" <> '') and
+                        (WhseShptHeader."Shipping Agent Service Code" <>
+                        TransHeader."Shipping Agent Service Code")
+                    then begin
+                        TransHeader."Shipping Agent Service Code" :=
+                            WhseShptHeader."Shipping Agent Service Code";
+                        ModifyHeader := true;
+                    end;
+                    if (WhseShptHeader."Shipment Method Code" <> '') and
+                        (WhseShptHeader."Shipment Method Code" <> TransHeader."Shipment Method Code")
+                    then begin
+                        TransHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
+                        ModifyHeader := true;
+                    end;
+                    OnInitSourceDocumentHeaderOnBeforeTransHeaderModify(TransHeader, WhseShptHeader, ModifyHeader);
+                    if ModifyHeader then
+                        TransHeader.Modify();
+                end;
+            DATABASE::"Service Line":
+                begin
+                    if (ServiceHeader."Posting Date" = 0D) or (ServiceHeader."Posting Date" <> WhseShptHeader."Posting Date") then begin
+                        ReleaseServiceDocument.Reopen(ServiceHeader);
+                        ServiceHeader.SetHideValidationDialog(true);
+                        ServiceHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
+                        ReleaseServiceDocument.Run(ServiceHeader);
+                        ServiceHeader.Modify();
+                    end;
+                    if (WhseShptHeader."Shipping Agent Code" <> '') and
+                        (WhseShptHeader."Shipping Agent Code" <> ServiceHeader."Shipping Agent Code")
+                    then begin
+                        ServiceHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
+                        ServiceHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
+                        ModifyHeader := true;
+                    end;
+                    if (WhseShptHeader."Shipping Agent Service Code" <> '') and
+                        (WhseShptHeader."Shipping Agent Service Code" <> ServiceHeader."Shipping Agent Service Code")
+                    then begin
+                        ServiceHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
+                        ModifyHeader := true;
+                    end;
+                    if (WhseShptHeader."Shipment Method Code" <> '') and
+                        (WhseShptHeader."Shipment Method Code" <> ServiceHeader."Shipment Method Code")
+                    then begin
+                        ServiceHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
+                        ModifyHeader := true;
+                    end;
+                    OnInitSourceDocumentHeaderOnBeforeServiceHeaderModify(ServiceHeader, WhseShptHeader, ModifyHeader);
+                    if ModifyHeader then
+                        ServiceHeader.Modify();
+                end;
+            else
+                OnInitSourceDocumentHeader(WhseShptHeader, WhseShptLine);
+        end;
 
         OnAfterInitSourceDocumentHeader(WhseShptLine);
     end;
@@ -786,109 +786,109 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         if IsHandled then
             exit;
 
-        with WhseShptLine do begin
-            SalesLine.SetRange("Document Type", "Source Subtype");
-            SalesLine.SetRange("Document No.", "Source No.");
-            OnHandleSalesLineOnBeforeSalesLineFind(SalesLine);
-            // BE-Fashion ...
-            SalesLine.LockTable();
-            // ... BE-Fashion
-            if SalesLine.Find('-') then
-                repeat
-                    SetRange("Source Line No.", SalesLine."Line No.");
+        // with WhseShptLine do begin
+        SalesLine.SetRange("Document Type", WhseShptLine."Source Subtype");
+        SalesLine.SetRange("Document No.", WhseShptLine."Source No.");
+        OnHandleSalesLineOnBeforeSalesLineFind(SalesLine);
+        // BE-Fashion ...
+        SalesLine.LockTable();
+        // ... BE-Fashion
+        if SalesLine.Find('-') then
+            repeat
+                WhseShptLine.SetRange("Source Line No.", SalesLine."Line No.");
 
-                    // BE-Fashion ...
-                    if WhseShptLine.FindFirst() and (WhseShptLine.Next() = 1) then
-                        Error(MoreThanOneXForOneYFoundErr, WhseShptLine.TableCaption(), SalesLine.TableCaption());
-                    // ... BE-Fashion
+                // BE-Fashion ...
+                if WhseShptLine.FindFirst() and (WhseShptLine.Next() = 1) then
+                    Error(MoreThanOneXForOneYFoundErr, WhseShptLine.TableCaption(), SalesLine.TableCaption());
+                // ... BE-Fashion
 
-                    if Find('-') then begin
-                        OnAfterFindWhseShptLineForSalesLine(WhseShptLine, SalesLine);
-                        if "Source Document" = "Source Document"::"Sales Order" then begin
-                            SumOfQtyToShip := 0;
-                            SumOfQtyToShipBase := 0;
-                            GetATOAndNonATOLines(ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound);
-                            if ATOLineFound then begin
-                                SumOfQtyToShip += ATOWhseShptLine."Qty. to Ship";
-                                SumOfQtyToShipBase += ATOWhseShptLine."Qty. to Ship (Base)";
-                            end;
-                            if NonATOLineFound then begin
-                                SumOfQtyToShip += NonATOWhseShptLine."Qty. to Ship";
-                                SumOfQtyToShipBase += NonATOWhseShptLine."Qty. to Ship (Base)";
-                            end;
-
-                            OnHandleSalesLineOnSourceDocumentSalesOrderOnBeforeModifyLine(SalesLine, WhseShptLine, Invoice);
-
-                            // BE-Fashion ... or ModifyLine added
-                            // statt: 
-                            // ModifyLine := SalesLine."Qty. to Ship" <> SumOfQtyToShip;
-                            ModifyLine := (SalesLine."Qty. to Ship" <> SumOfQtyToShip) or ModifyLine;
-                            // ... BE-Fashion
-                            if ModifyLine then begin
-                                UpdateSaleslineQtyToShip(SalesLine, WhseShptLine, ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound, SumOfQtyToShip, SumOfQtyToShipBase);
-                                if ATOLineFound then
-                                    ATOLink.UpdateQtyToAsmFromWhseShptLine(ATOWhseShptLine);
-                                if Invoice then
-                                    SalesLine.Validate(
-                                      "Qty. to Invoice",
-                                      SalesLine."Qty. to Ship" + SalesLine."Quantity Shipped" - SalesLine."Quantity Invoiced");
-                            end;
-                        end else begin
-                            ModifyLine := SalesLine."Return Qty. to Receive" <> -"Qty. to Ship";
-                            if ModifyLine then begin
-                                SalesLine.Validate("Return Qty. to Receive", -"Qty. to Ship");
-                                OnHandleSalesLineOnAfterValidateRetQtytoReceive(SalesLine, WhseShptLine);
-                                if Invoice then
-                                    SalesLine.Validate(
-                                      "Qty. to Invoice",
-                                      -"Qty. to Ship" + SalesLine."Return Qty. Received" - SalesLine."Quantity Invoiced");
-                            end;
+                if WhseShptLine.Find('-') then begin
+                    OnAfterFindWhseShptLineForSalesLine(WhseShptLine, SalesLine);
+                    if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Sales Order" then begin
+                        SumOfQtyToShip := 0;
+                        SumOfQtyToShipBase := 0;
+                        WhseShptLine.GetATOAndNonATOLines(ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound);
+                        if ATOLineFound then begin
+                            SumOfQtyToShip += ATOWhseShptLine."Qty. to Ship";
+                            SumOfQtyToShipBase += ATOWhseShptLine."Qty. to Ship (Base)";
                         end;
-                        if (WhseShptHeader."Shipment Date" <> 0D) and
-                           (SalesLine."Shipment Date" <> WhseShptHeader."Shipment Date") and
-                           ("Qty. to Ship" = "Qty. Outstanding")
-                        then begin
-                            SalesLine."Shipment Date" := WhseShptHeader."Shipment Date";
-                            ModifyLine := true;
-                            if ATOLineFound then
-                                if AsmHeader.Get(ATOLink."Assembly Document Type", ATOLink."Assembly Document No.") then begin
-                                    AsmHeader."Due Date" := WhseShptHeader."Shipment Date";
-                                    AsmHeader.Modify(true);
-                                end;
+                        if NonATOLineFound then begin
+                            SumOfQtyToShip += NonATOWhseShptLine."Qty. to Ship";
+                            SumOfQtyToShipBase += NonATOWhseShptLine."Qty. to Ship (Base)";
                         end;
-                        if SalesLine."Bin Code" <> "Bin Code" then begin
-                            SalesLine."Bin Code" := "Bin Code";
-                            ModifyLine := true;
+
+                        OnHandleSalesLineOnSourceDocumentSalesOrderOnBeforeModifyLine(SalesLine, WhseShptLine, Invoice);
+
+                        // BE-Fashion ... or ModifyLine added
+                        // statt: 
+                        // ModifyLine := SalesLine."Qty. to Ship" <> SumOfQtyToShip;
+                        ModifyLine := (SalesLine."Qty. to Ship" <> SumOfQtyToShip) or ModifyLine;
+                        // ... BE-Fashion
+                        if ModifyLine then begin
+                            UpdateSaleslineQtyToShip(SalesLine, WhseShptLine, ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound, SumOfQtyToShip, SumOfQtyToShipBase);
                             if ATOLineFound then
-                                ATOLink.UpdateAsmBinCodeFromWhseShptLine(ATOWhseShptLine);
+                                ATOLink.UpdateQtyToAsmFromWhseShptLine(ATOWhseShptLine);
+                            if Invoice then
+                                SalesLine.Validate(
+                                    "Qty. to Invoice",
+                                    SalesLine."Qty. to Ship" + SalesLine."Quantity Shipped" - SalesLine."Quantity Invoiced");
                         end;
                     end else begin
-                        // BE-Fashion ...
-                        if SalesLine.Type = SalesLine.Type::Item then begin
-                            // ... BE-Fashion
-                            ModifyLine :=
-                              ((SalesHeader."Shipping Advice" = SalesHeader."Shipping Advice"::Partial) or
-                               (SalesLine.Type = SalesLine.Type::Item)) and
-                              ((SalesLine."Qty. to Ship" <> 0) or
-                               (SalesLine."Return Qty. to Receive" <> 0) or
-                               (SalesLine."Qty. to Invoice" <> 0));
-
-                            if ModifyLine then begin
-                                if "Source Document" = "Source Document"::"Sales Order" then
-                                    SalesLine.Validate("Qty. to Ship", 0)
-                                else
-                                    SalesLine.Validate("Return Qty. to Receive", 0);
-                                SalesLine.Validate("Qty. to Invoice", 0);
-                            end;
-                            // BE-Fashion ...
+                        ModifyLine := SalesLine."Return Qty. to Receive" <> -WhseShptLine."Qty. to Ship";
+                        if ModifyLine then begin
+                            SalesLine.Validate("Return Qty. to Receive", -WhseShptLine."Qty. to Ship");
+                            OnHandleSalesLineOnAfterValidateRetQtytoReceive(SalesLine, WhseShptLine);
+                            if Invoice then
+                                SalesLine.Validate(
+                                    "Qty. to Invoice",
+                                    -WhseShptLine."Qty. to Ship" + SalesLine."Return Qty. Received" - SalesLine."Quantity Invoiced");
                         end;
-                        // ... BE-Fashion 
                     end;
-                    OnBeforeSalesLineModify(SalesLine, WhseShptLine, ModifyLine, Invoice);
-                    if ModifyLine then
-                        SalesLine.Modify();
-                until SalesLine.Next = 0;
-        end;
+                    if (WhseShptHeader."Shipment Date" <> 0D) and
+                        (SalesLine."Shipment Date" <> WhseShptHeader."Shipment Date") and
+                        (WhseShptLine."Qty. to Ship" = WhseShptLine."Qty. Outstanding")
+                    then begin
+                        SalesLine."Shipment Date" := WhseShptHeader."Shipment Date";
+                        ModifyLine := true;
+                        if ATOLineFound then
+                            if AsmHeader.Get(ATOLink."Assembly Document Type", ATOLink."Assembly Document No.") then begin
+                                AsmHeader."Due Date" := WhseShptHeader."Shipment Date";
+                                AsmHeader.Modify(true);
+                            end;
+                    end;
+                    if SalesLine."Bin Code" <> WhseShptLine."Bin Code" then begin
+                        SalesLine."Bin Code" := WhseShptLine."Bin Code";
+                        ModifyLine := true;
+                        if ATOLineFound then
+                            ATOLink.UpdateAsmBinCodeFromWhseShptLine(ATOWhseShptLine);
+                    end;
+                end else begin
+                    // BE-Fashion ...
+                    if SalesLine.Type = SalesLine.Type::Item then begin
+                        // ... BE-Fashion
+                        ModifyLine :=
+                            ((SalesHeader."Shipping Advice" = SalesHeader."Shipping Advice"::Partial) or
+                            (SalesLine.Type = SalesLine.Type::Item)) and
+                            ((SalesLine."Qty. to Ship" <> 0) or
+                            (SalesLine."Return Qty. to Receive" <> 0) or
+                            (SalesLine."Qty. to Invoice" <> 0));
+
+                        if ModifyLine then begin
+                            if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Sales Order" then
+                                SalesLine.Validate("Qty. to Ship", 0)
+                            else
+                                SalesLine.Validate("Return Qty. to Receive", 0);
+                            SalesLine.Validate("Qty. to Invoice", 0);
+                        end;
+                        // BE-Fashion ...
+                    end;
+                    // ... BE-Fashion 
+                end;
+                OnBeforeSalesLineModify(SalesLine, WhseShptLine, ModifyLine, Invoice);
+                if ModifyLine then
+                    SalesLine.Modify();
+            until SalesLine.Next = 0;
+        // end;
     end;
 
     local procedure UpdateSaleslineQtyToShip(var SalesLine: Record "Sales Line"; var WhseShptLine: Record "Warehouse Shipment Line"; var ATOWhseShptLine: Record "Warehouse Shipment Line"; var NonATOWhseShptLine: Record "Warehouse Shipment Line"; var ATOLineFound: Boolean; var NonATOLineFound: Boolean; SumOfQtyToShip: Decimal; SumOfQtyToShipBase: Decimal)
