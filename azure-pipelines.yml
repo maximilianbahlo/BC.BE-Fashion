@@ -122,7 +122,7 @@ stages:
           $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
           
           #update version tagsdependency.json
-          $dependencyJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\dependency.json"
+          $dependencyJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\dependency-build.json"
           $dependencyJSON = @{}
           $dependencyJSON = (Get-Content -Path $dependencyJSONPath) | ConvertFrom-Json
           $appNode = $dependencyJSON | where { $_.Name -eq "BE-Fashion" }
