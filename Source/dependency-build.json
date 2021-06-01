@@ -58,5 +58,30 @@
         "Scope":  "Tenant",
         "AppFile":  "C:\\Applications\\BaseApp\\Test\\Microsoft_Tests-TestLibraries.app",
 		"NavAppSyncMode": "Add"
+    },
+    {
+        "Id":  "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
+        "Name":  "BE-Fashion",
+        "Version":  "18.0.23013.23795",
+        "Publisher":  "BE-terna GmbH",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "",
+        "SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion.app.source",
+		"NavAppSyncMode": "ForceSync",
+		"CopyDotnetPackages": 1,
+		"UseDevEndpoint": 1
+    },
+    {
+        "Id":  "776916b8-9ccb-4b66-9272-c0542e6290de",
+        "Name":  "BE-Fashion Tests",
+        "Version":  "18.0.23013.23795",
+        "Publisher":  "BE-terna GmbH",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "",
+		"SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion-Tests.app.source",
+		"NavAppSyncMode": "Add",
+		"UseDevEndpoint": 1
     }
 ]
