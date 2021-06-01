@@ -134,7 +134,7 @@ stages:
       displayName: 'PublishAllApps'
       inputs:
         filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
-        arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency.json"'
+        arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-build.json"'
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
 
