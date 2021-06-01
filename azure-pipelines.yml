@@ -122,17 +122,6 @@ stages:
           $appJSON2.version = $appJSON2.version+$(Build.BuildId)
           $appJSON2.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
           $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
-          
-          exit
-          #update version tagsdependency.json
-          $dependencyJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\dependency-build.json"
-          $dependencyJSON = @{}
-          $dependencyJSON = (Get-Content -Path $dependencyJSONPath) | ConvertFrom-Json
-          $appNode = $dependencyJSON | where { $_.Name -eq "BE-Fashion" }
-          $appNode.Version = $appJSON.version
-          $appNode2 = $dependencyJSON | where { $_.Name -eq "BE-Fashion Tests" }
-          $appNode2.Version = $appJSON2.version
-          $dependencyJSON | ConvertTo-Json | Set-Content $dependencyJSONPath
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
