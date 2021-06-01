@@ -123,6 +123,7 @@ stages:
           $appJSON2.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
           $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
           
+          exit
           #update version tagsdependency.json
           $dependencyJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\dependency-build.json"
           $dependencyJSON = @{}
