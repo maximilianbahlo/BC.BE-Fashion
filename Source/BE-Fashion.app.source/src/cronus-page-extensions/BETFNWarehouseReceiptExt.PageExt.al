@@ -21,6 +21,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             trigger OnAfterValidate()
             begin
                 IsBinMandatory(rec."Location Code");
+                SetCreateAdviceAllowed(rec."Location Code");
             end;
         }
         addafter("Document Status")
@@ -98,6 +99,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if an advice will be created.';
+                    Editable = CreateAdviceAllowed_G;
                 }
                 field("BET FN Expected Receipt Date"; Rec."BET FN Expected Receipt Date")
                 {
@@ -109,6 +111,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if an advice will be finished.';
+                    Editable = IsSourceAdvice_G;
                 }
             }
         }
@@ -357,11 +360,15 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     trigger OnAfterGetCurrRecord()
     begin
         IsBinMandatory(rec."Location Code");
+        IsSourceAdvice();
+        SetCreateAdviceAllowed(rec."Location Code");
     end;
 
     trigger OnOpenPage()
     begin
         IsBinMandatory(rec."Location Code");
+        IsSourceAdvice();
+        SetCreateAdviceAllowed(rec."Location Code");
     end;
 
     local procedure IsBinMandatory(Location_P: Code[10])
@@ -374,7 +381,26 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
         CurrPage.Update(false);
     end;
 
+    local procedure IsSourceAdvice()
+    var
+    begin
+        IsSourceAdvice_G := rec."BET FN Source Type" = 5079407;
+    end;
+
+    local procedure SetCreateAdviceAllowed(Location_P: Code[10])
+    var
+        Location_LT: Record Location;
+    begin
+        if Location_LT.get(Location_P) then
+            CreateAdviceAllowed_G := (not IsSourceAdvice_G and (Location_LT."BET FN Advice Def Target Loc" <> '') and Location_LT."BET FN Advice Location")
+        else
+            CreateAdviceAllowed_G := false;
+
+    end;
+
     var
         PurchOrder_G: Code[20];
         IsBinMandantory_G: Boolean;
+        IsSourceAdvice_G: Boolean;
+        CreateAdviceAllowed_G: Boolean;
 }

@@ -6,6 +6,15 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
 {
     layout
     {
+        modify("Source No.")
+        {
+            Visible = false;
+        }
+        modify("Source Document")
+        {
+            Visible = false;
+        }
+
         addafter("Source No.")
         {
             field("BET FN Order No"; Rec."BET FN Order No")
@@ -13,12 +22,14 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order No.';
                 Editable = false;
+                Visible = false;
             }
             field("BET FN Order Line No"; Rec."BET FN Order Line No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Line No.';
                 Editable = false;
+                Visible = false;
             }
         }
 
@@ -43,6 +54,12 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour.';
             }
+            field("BET FN Colour Description"; Rec."BET FN Colour Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour Description.';
+            }
+
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
@@ -61,11 +78,13 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Code.';
+                Visible = false;
             }
             field("BET FN Vendor Colour Desc"; Rec."BET FN Vendor Colour Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Description.';
+                Visible = false;
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
