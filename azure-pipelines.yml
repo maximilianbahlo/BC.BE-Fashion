@@ -5,6 +5,8 @@ trigger:
 
 pool:
   name: BC.BE-Fashion
+  demands:
+    Agent.ComputerName -equals "BETLPZSRV02"
 
 variables:
 - name: devtoolkitdir
