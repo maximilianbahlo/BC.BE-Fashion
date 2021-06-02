@@ -100,7 +100,7 @@ stages:
         TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         OverWrite: true
     - task: InlinePowershell@1
-      displayName: Set Build-ID
+      displayName: 'Update app.jsons'
       inputs:
         Script: |
           # Update BE-Fashion app.json
