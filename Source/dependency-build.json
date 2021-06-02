@@ -20,16 +20,6 @@
 		"NavAppSyncMode": "Add"
     },
     {
-        "Id":  "23de40a6-dfe8-4f80-80db-d70f83ce8caf",
-        "Name":  "Test Runner",
-        "Version":  "18.0.23013.23795",
-        "Publisher":  "Microsoft",
-        "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\TestFramework\\TestRunner\\Microsoft_Test Runner.app",
-		"NavAppSyncMode": "Add"
-    },
-    {
         "Id":  "9856ae4f-d1a7-46ef-89bb-6ef056398228",
         "Name":  "System Application Test Library",
         "Version":  "18.0.23013.23795",
