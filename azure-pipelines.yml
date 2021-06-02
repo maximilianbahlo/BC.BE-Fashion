@@ -89,6 +89,7 @@ stages:
     steps:
     - checkout: self
     - task: DeleteFiles@1
+      displayName: 'Delete Repo BC.BE-Fashion'
       inputs:
         SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         Contents: '*'
@@ -102,25 +103,29 @@ stages:
       displayName: Set Build-ID
       inputs:
         Script: |
-          # be-fashion
+          # Update BE-Fashion app.json
           $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json"
           $appJSON = @{}
           $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
           # update version
           $appJSON.version = $appJSON.version+$(Build.BuildId)
           $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
-          $appJSON | ConvertTo-Json | Set-Content $appJSONPath
+          # update target
+          $appJSON.target = $(AppTarget)
+          $appJSON | ConvertTo-Json | Set-Content $appJSONPath          
           
-          # be-fashion-test
+          # Update BE-Fashion Tests app.json
           $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json"
           $appJSON2 = @{}
           $appJSON2 = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
-          # update version tag in dependencies
+          # update BE-Fashion version in dependencies
           $depNode = $appJSON2.dependencies | where { $_.Name -eq "BE-Fashion" }
           $depNode.version = $appJSON.version
-          # update version tag
+          # update version
           $appJSON2.version = $appJSON2.version+$(Build.BuildId)
           $appJSON2.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
+          # update target
+          $appJSON.target = $(AppTarget)
           $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
     - task: PowerShell@2
       displayName: 'PublishAllApps'
