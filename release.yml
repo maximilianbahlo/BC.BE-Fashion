@@ -77,4 +77,5 @@ stages:
                    -BCMemoryLimit $(BCMemoryLimit)
                    -SQLMemoryLimit $(SQLMemoryLimit)
                    -PW $(PW)
+                   -DatabaseBackup $(DatabaseBackup)
         errorActionPreference: 'continue'
