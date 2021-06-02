@@ -51,7 +51,7 @@ stages:
     - task: PowerShell@2
       displayName: 'InstallNavContainer' 
       inputs:
-        filePath: '$(BaseFolder)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
+        filePath: 'D:\Repo\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
         arguments: >-
                    -BaseFolder "$(BaseFolder)\"
                    -ArtifactVersion $(ArtifactVersion)
