@@ -111,7 +111,7 @@ stages:
           $appJSON.version = $appJSON.version+$(Build.BuildId)
           $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
           # update target
-          $appJSON.target = $(AppTarget)
+          $appJSON.target = "$(AppTarget)"
           $appJSON | ConvertTo-Json | Set-Content $appJSONPath          
           
           # Update BE-Fashion Tests app.json
@@ -125,7 +125,7 @@ stages:
           $appJSON2.version = $appJSON2.version+$(Build.BuildId)
           $appJSON2.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
           # update target
-          $appJSON.target = $(AppTarget)
+          $appJSON.target = "$(AppTarget)"
           $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
     - task: PowerShell@2
       displayName: 'PublishAllApps'
