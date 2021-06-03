@@ -79,4 +79,4 @@ stages:
                    -PW $(PW)
                    -DatabaseBackup $(DatabaseBackup)
         errorActionPreference: 'continue'
-#todo: auth methode implementieren, variable für source container, variablengruppen hinzufügen, condition wann script ausgeführt wird
+#todo: condition wann script ausgeführt wird
