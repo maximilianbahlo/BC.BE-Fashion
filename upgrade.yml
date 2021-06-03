@@ -127,7 +127,7 @@ stages:
           Push-Location $CurrentProject
           docker-compose -f "docker-compose.yml" down
           docker-compose -f "docker-compose.yml" up -d --build
-          ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
+        ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
     - task: PowerShell@2
       displayName: 'Publish System and System Application'
       inputs:
