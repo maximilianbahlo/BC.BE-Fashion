@@ -49,6 +49,7 @@ stages:
         Contents: '*'
         RemoveSourceFolder: true
     - task: PowerShell@2
+      enabled: false
       displayName: 'New Upgrade Container' 
       inputs:
         filePath: 'D:\apps\$(SourceContainer)\links\upgrade\New-UpgradeContainer.ps1'
@@ -83,7 +84,15 @@ stages:
   jobs:
   - job: Environment
     steps:
-    - task:
-    
+    - task: PowerShell@2
+      displayName: 'Restore source database as Dynamics2'
+      inputs:
+        filePath: '$(BaseFolder)\$(ProjectName)\links\Restore-Database.ps1'
+        arguments: '-DatabaseName Dynamics2 -NoRestart'
+    - task: PowerShell@2
+      displayName: 'Invoke database conversion'
+      inputs:
+        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Invoke-NAVAppDBConversion.ps1'
+        arguments: '-DatabaseName Dynamics2'
 
 #todo: condition wann script ausgeführt wird
