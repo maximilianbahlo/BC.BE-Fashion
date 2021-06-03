@@ -4,9 +4,9 @@
 /// </summary>
 controladdin "BET FN Drag Drop"
 {
-    RequestedHeight = 200;
-    MinimumHeight = 200;
-    MaximumHeight = 500;
+    RequestedHeight = 100;
+    MinimumHeight = 100;
+    MaximumHeight = 100;
     RequestedWidth = 200;
     MinimumWidth = 200;
     MaximumWidth = 500;

@@ -1,7 +1,7 @@
 #droparea {
     background-color: #fff;
     border: 3px dotted #9e9e9e;
-    height: 100px;
+    height: 94px;
     padding: 0px;
     text-align: center;
     vertical-align: middle;
@@ -34,8 +34,9 @@
     background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwQAADsEBuJFr7QAAAO1JREFUWEftk00KwjAQhXsXxQu4ElwJXkuyzSm8nDuXggs32tZ5Tdr8TiYilHzwoO0M875NOwel38Ic6VIh/qOcvPoIJHCIixF4Ugol6gkUSsgFNhRInGgjk/oCTAmpAFB6R4HEmSYJficw/B0ZElKBVJJkLy6wS2JJkr3IpAk0gSaQzSoFlD5Md4fnKLUF5uUZEliqgb8cCUhgQUq8HPFIYChlXhSOQ3DAxC6JxSE4YGJK9hT/u0NwwAR3/iiwHQOWd5fzidUI2Ch97fMYk6S2wLf8PpazBEoDzLcbZZC40DSCfawkwHyDgKe86z5m9jILUBJmlwAAAABJRU5ErkJggg==) no-repeat center;
     display: inline-block;
     height: 32px;
-    margin-bottom: 5px;
-    margin-top: 10px;
+    /* margin-bottom: 5px; */
+    /* margin-top: 10px; */
+    margin-top: 5px;
     width: 32px;
 }
 
