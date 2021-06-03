@@ -54,7 +54,7 @@ stages:
         filePath: 'D:\apps\$(SourceContainer)\links\upgrade\New-UpgradeContainer.ps1'
         arguments: >-
                    -ToolkitPath "D:\Repo\${{ variables.devtoolkitdir }}\"
-                   -BaseFolder "$(BaseFolder)\"
+                   -BaseFolder "$(BaseFolder)"
                    -ArtifactVersion $(ArtifactVersion)
                    -ArtifactCountry $(ArtifactCountry)
                    -ArtifactType $(ArtifactType)
