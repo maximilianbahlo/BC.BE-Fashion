@@ -53,6 +53,7 @@ stages:
       inputs:
         filePath: 'D:\apps\$(SourceContainer)\links\upgrade\New-UpgradeContainer.ps1'
         arguments: >-
+                   -ToolkitPath "D:\Repo\${{ variables.devtoolkitdir }}\"
                    -BaseFolder "$(BaseFolder)\"
                    -ArtifactVersion $(ArtifactVersion)
                    -ArtifactCountry $(ArtifactCountry)
@@ -74,9 +75,7 @@ stages:
                    -artifactBasePath "c:\bcartifacts.cache"
                    -IsPipeline
                    -GitRepository $(Build.SourcesDirectory)
-                   -BCMemoryLimit $(BCMemoryLimit)
-                   -SQLMemoryLimit $(SQLMemoryLimit)
-                   -PW $(PW)
-                   -DatabaseBackup $(DatabaseBackup)
+                   -GitBranch $(Build.SourceBranchName)
+                   -DatabasePassword $(PW)
         errorActionPreference: 'continue'
 #todo: condition wann script ausgeführt wird
