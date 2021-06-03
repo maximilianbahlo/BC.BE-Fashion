@@ -73,7 +73,6 @@ stages:
                    -DatabasePort $(DatabasePort)
                    -SqlImage $(SqlImage)
                    -artifactBasePath "c:\bcartifacts.cache"
-                   -IsPipeline
                    -GitRepository $(Build.SourcesDirectory)
                    -GitBranch $(Build.SourceBranchName)
                    -DatabasePassword $(PW)
