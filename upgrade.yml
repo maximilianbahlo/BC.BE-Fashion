@@ -49,7 +49,7 @@ stages:
         Contents: '*'
         RemoveSourceFolder: true
     - task: PowerShell@2
-      displayName: 'InstallNavContainer' 
+      displayName: 'New Upgrade Container' 
       inputs:
         filePath: 'D:\apps\$(SourceContainer)\links\upgrade\New-UpgradeContainer.ps1'
         arguments: >-
@@ -78,4 +78,12 @@ stages:
                    -DatabasePassword $(PW)
                    -IsPipeLine
         errorActionPreference: 'Stop'
+- stage: upgrade
+  displayName: Execute upgrade steps
+  jobs:
+  - job: Environment
+    steps:
+    - task:
+    
+
 #todo: condition wann script ausgeführt wird
