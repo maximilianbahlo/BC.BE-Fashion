@@ -77,5 +77,5 @@ stages:
                    -GitRepository $(Build.SourcesDirectory)
                    -GitBranch $(Build.SourceBranchName)
                    -DatabasePassword $(PW)
-        errorActionPreference: 'continue'
+        errorActionPreference: 'Stop'
 #todo: condition wann script ausgeführt wird
