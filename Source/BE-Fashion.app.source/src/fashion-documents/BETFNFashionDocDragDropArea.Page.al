@@ -1,0 +1,55 @@
+#if ONPREM
+/// <summary>
+/// [fashion-documents]
+/// Defines a drag and drop area for importing fashion documents.
+/// </summary>
+page 5079270 "BET FN FNDoc DragDrop Area"
+{
+    PageType = CardPart;
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    // SourceTable = "BET FN EDI File Browser";
+    Caption = 'Local file import';
+    // SourceTableTemporary = true;
+
+    layout
+    {
+        area(Content)
+        {
+            usercontrol(DragDrop; "BET FN Drag Drop")
+            {
+                ApplicationArea = All;
+
+                trigger OnReady()
+                begin
+                    CurrPage.DragDrop.Create();
+                end;
+
+                trigger OnInitializeTransfer(FileName: Text)
+                begin
+                    BETFNDragDropManagement.InitializeTransfer(FileName);
+                    CurrPage.DragDrop.Transfer(FileName);
+                end;
+
+                trigger OnTransfer(Data: Text)
+                begin
+                    BETFNDragDropManagement.Transfer(Data);
+                    CurrPage.DragDrop.Transfer(BETFNDragDropManagement.GetCurrentFileName());
+                end;
+
+                trigger OnFinalizeTransfer()
+                begin
+                    BETFNDragDropManagement.FinalizeTransfer(Enum::"BET FN DragDrop Area"::"Fashion Documents");
+                end;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    var
+        BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
+}
+#endif

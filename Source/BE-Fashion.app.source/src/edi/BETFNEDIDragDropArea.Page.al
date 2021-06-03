@@ -27,19 +27,19 @@ page 5079471 "BET FN EDI DragDrop Area"
 
                 trigger OnInitializeTransfer(FileName: Text)
                 begin
-                    BETFNEDIDragDropManagement.InitializeTransfer(FileName);
+                    BETFNDragDropManagement.InitializeTransfer(FileName);
                     CurrPage.DragDrop.Transfer(FileName);
                 end;
 
                 trigger OnTransfer(Data: Text)
                 begin
-                    BETFNEDIDragDropManagement.Transfer(Data);
-                    CurrPage.DragDrop.Transfer(BETFNEDIDragDropManagement.GetCurrentFileName());
+                    BETFNDragDropManagement.Transfer(Data);
+                    CurrPage.DragDrop.Transfer(BETFNDragDropManagement.GetCurrentFileName());
                 end;
 
                 trigger OnFinalizeTransfer()
                 begin
-                    BETFNEDIDragDropManagement.FinalizeTransfer();
+                    BETFNDragDropManagement.FinalizeTransfer(Enum::"BET FN DragDrop Area"::EDI);
                     UpdateEDIFileBrowser();
                 end;
             }
@@ -65,7 +65,7 @@ page 5079471 "BET FN EDI DragDrop Area"
     end;
 
     var
-        BETFNEDIDragDropManagement: Codeunit "BET FN EDI DragDrop Management";
+        BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
         TempBETFNEDIFileBrowser2: Record "BET FN EDI File Browser" temporary;
 }
 #endif
