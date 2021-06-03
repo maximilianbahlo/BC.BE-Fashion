@@ -1,0 +1,82 @@
+# Perform Minor/Major Upgrade
+
+pool:
+  name: BC.BE-Fashion
+  demands:
+    Agent.ComputerName -equals BETLPZSRV01
+
+variables:
+- name: devtoolkitdir
+  value: BC.DevToolkit
+
+stages:
+- stage: environment
+  displayName: Create upgrade container
+  jobs:
+  - job: Environment
+    steps:
+    - checkout: none
+    - task: InlinePowershell@1
+      displayName: 'Get BC.DevToolkit'
+      inputs:
+        Script: |
+          param (
+              [Parameter(Mandatory=$true)]
+              [ValidateNotNullOrEmpty()]
+              [string] $TargetPath
+          )
+          Set-Location $TargetPath      
+          $env:GIT_REDIRECT_STDERR = '2>&1'
+          $AUTH=[Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes(":$(REPO_PAT)"))
+          if($false -eq (Test-Path -Path ${{ variables.devtoolkitdir }})){
+              git clone $(DevToolkitRepo) ${{ variables.devtoolkitdir }}
+          }
+          Set-Location ${{ variables.devtoolkitdir }}
+          git checkout $(DevToolkitBranch)
+          git pull
+        ScriptArguments: '-TargetPath D:\Repo\'
+    - task: PowerShell@2
+      displayName: 'Compose down project'
+      inputs:
+        filePath: 'D:\Repo\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
+        arguments: '-BaseFolder $(BaseFolder)'
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
+    - task: DeleteFiles@1
+      displayName: 'Remove project'
+      inputs:
+        SourceFolder: '$(BaseFolder)\$(ProjectName)'
+        Contents: '*'
+        RemoveSourceFolder: true
+    - task: PowerShell@2
+      displayName: 'InstallNavContainer' 
+      inputs:
+        filePath: 'D:\apps\data-maintenance\links\upgrade\New-UpgradeContainer.ps1'
+        arguments: >-
+                   -BaseFolder "$(BaseFolder)\"
+                   -ArtifactVersion $(ArtifactVersion)
+                   -ArtifactCountry $(ArtifactCountry)
+                   -ArtifactType $(ArtifactType)
+                   -ArtifactStorageAccount $(ArtifactStorageAccount)
+                   -ArtifactSelect $(ArtifactSelect)
+                   -AuthMethode $(AuthMethode)
+                   -ProjectName $(ProjectName)
+                   -WebClientPort $(WebClientPort)
+                   -SecureWebClientPort $(SecureWebClientPort)
+                   -FileSharePort $(FileSharePort)
+                   -ManagementServicesPort $(ManagementServicesPort)
+                   -ClientServicesPort $(ClientServicesPort)
+                   -SoapServicesPort $(SoapServicesPort)
+                   -ODataServicesPort $(ODataServicesPort)
+                   -DeveloperServicesPort $(DeveloperServicesPort)
+                   -DatabasePort $(DatabasePort)
+                   -SqlImage $(SqlImage)
+                   -artifactBasePath "c:\bcartifacts.cache"
+                   -IsPipeline
+                   -GitRepository $(Build.SourcesDirectory)
+                   -BCMemoryLimit $(BCMemoryLimit)
+                   -SQLMemoryLimit $(SQLMemoryLimit)
+                   -PW $(PW)
+                   -DatabaseBackup $(DatabaseBackup)
+        errorActionPreference: 'continue'
+#todo: auth methode implementieren, variable für source container, variablengruppen hinzufügen, condition wann script ausgeführt wird
