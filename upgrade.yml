@@ -49,7 +49,6 @@ stages:
         Contents: '*'
         RemoveSourceFolder: true
     - task: PowerShell@2
-      enabled: false
       displayName: 'New Upgrade Container' 
       inputs:
         filePath: 'D:\apps\$(SourceContainer)\links\upgrade\New-UpgradeContainer.ps1'
@@ -94,5 +93,49 @@ stages:
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Invoke-NAVAppDBConversion.ps1'
         arguments: '-DatabaseName Dynamics2'
+    - task: InlinePowershell@1
+      displayName: 'Restart container with converted database'
+      inputs:
+        Script:  |
+          $composeYaml = Join-Path (Join-Path $(BaseFolder) $(ProjectName)) "docker-compose.yml"
+          $composeYamlContent = Get-Content $composeYaml -Encoding UTF8
+          $composeYamlContent | ForEach-Object { 
+              if($_ -match "Dynamics.(ldf|mdf)")
+                  {
+                      $newLine = $_ -replace "Dynamics.ldf","Dynamics2.ldf"
+                      $newLine = $newLine -replace "Dynamics.mdf","Dynamics2.mdf"
+                      $newLine 
+                  } else {
+                      $_
+                  }      
+              } | Set-Content $composeYaml 
 
+          Push-Location $CurrentProject
+          docker-compose -f "docker-compose.yml" down
+          docker-compose -f "docker-compose.yml" up -d --build
+    - task: PowerShell@2
+      displayName: 'Publish System and System Application'
+      inputs:
+        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Publish-SystemApp.ps1'
+    - task: PowerShell@2
+      displayName: 'Publish Base Application'
+      inputs:
+        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\PublishAndInstall-App.ps1'
+        arguments: -RunUpgrade -Name "Base Application" -appFileInContainer "C:\Applications\BaseApp\Source\Microsoft_Base Application.app"
+    - task: PowerShell@2
+      displayName: 'Publish Base Application'
+      inputs:
+        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\PublishAndInstall-App.ps1'
+        arguments: -RunUpgrade -Name "Application" -appFileInContainer "C:\dl\onprem\*\de\Applications\Application\Source\Microsoft_Application.app"
+    - task: PowerShell@2
+      displayName: 'PublishAllApps'
+      inputs:
+        filePath: '$(BaseFolder)\$(ProjectName)\links\Publish-AllApps.ps1'
+        arguments: '-dependencyJSON "$(Build.Repository.Name)\$(UpgradeDependencyJSON)"'
+        errorActionPreference: 'stop'
+        ignoreLASTEXITCODE: false
+    - task: PowerShell@2
+      displayName: 'Update control addins'
+      inputs:
+        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Update-ControlAddins.ps1'
 #todo: condition wann script ausgeführt wird
