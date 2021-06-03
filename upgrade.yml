@@ -52,7 +52,6 @@ stages:
       displayName: 'Backup source database'
       inputs:
         filePath: '$(BaseFolder)\$(SourceContainer)\links\Backup-Database.ps1'
-        arguments: '-DatabaseName Dynamics2 -NoRestart -Confirm'
     - task: PowerShell@2
       displayName: 'New Upgrade Container' 
       inputs:
