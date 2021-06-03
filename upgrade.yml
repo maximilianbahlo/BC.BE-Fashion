@@ -76,5 +76,6 @@ stages:
                    -GitRepository $(Build.SourcesDirectory)
                    -GitBranch $(Build.SourceBranchName)
                    -DatabasePassword $(PW)
+                   -IsPipeLine
         errorActionPreference: 'Stop'
 #todo: condition wann script ausgeführt wird
