@@ -51,7 +51,7 @@ stages:
     - task: PowerShell@2
       displayName: 'InstallNavContainer' 
       inputs:
-        filePath: 'D:\apps\data-maintenance\links\upgrade\New-UpgradeContainer.ps1'
+        filePath: 'D:\apps\$(SourceContainer)\links\upgrade\New-UpgradeContainer.ps1'
         arguments: >-
                    -BaseFolder "$(BaseFolder)\"
                    -ArtifactVersion $(ArtifactVersion)
