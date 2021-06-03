@@ -52,6 +52,8 @@ stages:
       displayName: 'Backup source database'
       inputs:
         filePath: '$(BaseFolder)\$(SourceContainer)\links\Backup-Database.ps1'
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
     - task: PowerShell@2
       displayName: 'New Upgrade Container' 
       inputs:
