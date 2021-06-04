@@ -8,7 +8,7 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET FN DragDrop"
 {
     Access = Internal;
 
-    procedure FinalizeTransfer(Data: Text; FileName: Text);
+    procedure FinalizeTransfer(RecRef: RecordRef; Data: Text; FileName: Text);
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
