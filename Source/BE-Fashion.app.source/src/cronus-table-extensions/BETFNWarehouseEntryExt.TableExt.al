@@ -74,8 +74,8 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
         field(5232660; "BET FN Source Type Name"; Text[30])
         {
 
-            CalcFormula = Lookup(Object.Name WHERE(Type = CONST(Table),
-                                                    ID = FIELD("Source Type")));
+            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object Type" = CONST(Table),
+                                                    "Object ID" = FIELD("Source Type")));
             Caption = 'Source Type Name';
             Editable = false;
             FieldClass = FlowField;

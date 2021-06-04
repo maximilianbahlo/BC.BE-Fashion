@@ -102,20 +102,20 @@ table 5138637 "BET FN Planning Setup"
 
             trigger OnLookup()
             var
-                Object_LT: Record "Object";
+                Object_LT: Record "AllObjWithCaption";
             begin
                 Object_LT.Reset();
-                Object_LT.SetRange(Type, Object_LT.Type::Table);
+                Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
                 if Page.RunModal(Page::"Table Objects", Object_LT) = Action::LookupOK then
-                    "Export Table No." := Object_LT.ID;
+                    "Export Table No." := Object_LT."Object ID";
             end;
 
             trigger OnValidate()
             var
-                Object_LT: Record "Object";
+                Object_LT: Record "AllObjWithCaption";
                 IndexTableNotFoundErr: Label 'Index Table not found.';
             begin
-                if not Object_LT.Get(Object_LT.Type::Table, '', "Export Table No.") then
+                if not Object_LT.Get(Object_LT."Object Type"::Table, '', "Export Table No.") then
                     Error(IndexTableNotFoundErr);
             end;
         }

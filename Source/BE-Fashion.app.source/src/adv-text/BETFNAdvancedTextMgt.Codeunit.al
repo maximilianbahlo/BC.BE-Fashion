@@ -454,7 +454,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
     var
         AdvancedTextMgtTable_LT: Record "BET FN Advanced Text Mgt Tab";
         AdvTextMgtTableCatAss_LT: Record "BET FN Adv Txt Mgt Tab Cat";
-        Object_LT: Record "Object";
+        Object_LT: Record "AllObjWithCaption";
         RecRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
         TableCaption_L: Text;
@@ -468,11 +468,11 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
             exit;
 
         Object_LT.Reset();
-        Object_LT.SetRange(Type, Object_LT.Type::Table);
-        Object_LT.SetRange(ID, TableNo_P);
+        Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
+        Object_LT.SetRange("Object ID", TableNo_P);
         if Object_LT.FindFirst() then begin
-            Object_LT.CalcFields(Caption);
-            TableCaption_L := Object_LT.Caption;
+            Object_LT.CalcFields("Object Caption");
+            TableCaption_L := Object_LT."Object Caption";
         end;
 
         AdvTextMgtTableCatAss_LT.Reset();

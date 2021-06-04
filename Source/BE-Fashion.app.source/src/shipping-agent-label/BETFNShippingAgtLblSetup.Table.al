@@ -870,7 +870,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             Caption = 'FedEx Label Report No.';
             DataClassification = CustomerContent;
             MinValue = 0;
-            TableRelation = Object.ID where(Type = const(Report));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Report));
             ValidateTableRelation = false;
         }
         field(810; "FedEx Label File Type"; Enum "BET FN Shipping Agent Label File Type")

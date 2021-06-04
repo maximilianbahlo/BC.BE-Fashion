@@ -99,16 +99,16 @@ page 5138667 "BET FN Fields List"
 
     trigger OnOpenPage()
     var
-        Object_LT: Record "Object";
+        Object_LT: Record "AllObjWithCaption";
     begin
         Object_LT.Reset();
-        Object_LT.SetRange(Type, Object_LT.Type::Table);
+        Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
         Rec.FilterGroup(2);
-        Object_LT.SetFilter(ID, Rec.GetFilter(TableNo));
+        Object_LT.SetFilter("Object ID", Rec.GetFilter(TableNo));
         Rec.FilterGroup(0);
         if Object_LT.FindFirst() then begin
-            Object_LT.CalcFields(Caption);
-            CurrPage.Caption('Tabelle:   ' + Object_LT.Caption);
+            Object_LT.CalcFields("Object Caption");
+            CurrPage.Caption('Tabelle:   ' + Object_LT."Object Caption");
         end;
     end;
 }

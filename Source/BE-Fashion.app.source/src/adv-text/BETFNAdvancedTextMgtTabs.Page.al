@@ -119,15 +119,15 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
 
     procedure GetTableCaption()
     var
-        Object_LT: Record "Object";
+        Object_LT: Record "AllObjWithCaption";
     begin
         Clear(TableCaption_G);
         Object_LT.Reset();
-        Object_LT.SetRange(Type, Object_LT.Type::Table);
-        Object_LT.SetRange(ID, Rec."Table No.");
+        Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
+        Object_LT.SetRange("Object ID", Rec."Table No.");
         if Object_LT.FindFirst() then begin
-            Object_LT.CalcFields(Caption);
-            TableCaption_G := Object_LT.Caption;
+            Object_LT.CalcFields("Object Caption");
+            TableCaption_G := Object_LT."Object Caption";
         end;
     end;
 }
