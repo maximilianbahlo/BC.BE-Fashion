@@ -35,15 +35,15 @@ table 5138641 "BET FN Planning Level"
 
             trigger OnValidate()
             var
-                Object_LT: Record "Object";
+                Object_LT: Record "AllObjWithCaption";
             begin
                 if xRec."Index Table No." <> Rec."Index Table No." then
                     if CheckUsed(xRec) then
                         Error(IndexAlreadyInUseErr);
-                if not Object_LT.Get(Object_LT.Type::Table, '', "Index Table No.") then
+                if not Object_LT.Get(Object_LT."Object Type"::Table, '', "Index Table No.") then
                     Error(IndexTableNotFoundErr);
-                Object_LT.CalcFields(Caption);
-                "Index Description" := Object_LT.Caption;
+                Object_LT.CalcFields("Object Caption");
+                "Index Description" := Object_LT."Object Caption";
             end;
         }
         field(4; "Assigned to Index"; Code[20])

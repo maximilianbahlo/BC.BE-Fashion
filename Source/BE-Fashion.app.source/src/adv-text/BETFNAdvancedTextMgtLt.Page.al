@@ -184,15 +184,15 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
 
     trigger OnAfterGetRecord()
     var
-        Object_LT: Record "Object";
+        Object_LT: Record "AllObjWithCaption";
     begin
         if Rec."Source Table" <> 0 then begin
             Object_LT.Reset();
-            Object_LT.SetRange(Type, Object_LT.Type::Table);
-            Object_LT.SetRange(ID, Rec."Source Table");
+            Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
+            Object_LT.SetRange("Object ID", Rec."Source Table");
             if Object_LT.FindFirst() then begin
-                Object_LT.CalcFields(Caption);
-                SourceTableCaption_G := Object_LT.Caption;
+                Object_LT.CalcFields("Object Caption");
+                SourceTableCaption_G := Object_LT."Object Caption";
             end;
         end;
     end;

@@ -181,6 +181,10 @@ page 5138707 "BET FN Fashion Documents"
         }
         area(factboxes)
         {
+            part(BETFNFNDocDragDropArea; "BET FN FNDoc DragDrop Area")
+            {
+                ApplicationArea = All;
+            }
             part(Control5079200; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
@@ -324,7 +328,13 @@ page 5138707 "BET FN Fashion Documents"
         CurrPage.LookupMode(true);
     end;
 
+    trigger OnOpenPage()
+    begin
+        CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourcePage);
+    end;
+
     var
+        SourcePage: RecordRef;
         Source1Visible_G: Boolean;
         Source2Visible_G: Boolean;
         Source3Visible_G: Boolean;
@@ -372,6 +382,8 @@ page 5138707 "BET FN Fashion Documents"
         FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
         FashionDocumentSourceTables_LT: Record "BET FN Fashion Doc Src Tabs";
     begin
+        SourcePage := RecRef_PRR;
+
         FashionDocTypesAssigned_LT.Reset();
         FashionDocTypesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number());
 
@@ -385,6 +397,8 @@ page 5138707 "BET FN Fashion Documents"
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
         i: Integer;
     begin
+        SourcePage := RecRef_PRR;
+
         FashionDocumentMgt_LC.FillFashionDocumentsArray(RecRef_PRR, SourceArray_G, OptionValueCaption_G);
 
         TableNo_G := RecRef_PRR.Number();

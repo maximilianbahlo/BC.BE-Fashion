@@ -145,13 +145,13 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
 
     trigger OnAfterGetRecord()
     var
-        Object_LT: Record "Object";
+        Object_LT: Record "AllObjWithCaption";
     begin
-        if Object_LT.Get(Object_LT.Type::Table, '', Rec."Source Type") then
-            Object_LT.CalcFields(Caption)
+        if Object_LT.Get(Object_LT."Object Type"::Table, '', Rec."Source Type") then
+            Object_LT.CalcFields("Object Caption")
         else
             Clear(Object_LT);
-        SourceTypeDescr_G := Object_LT.Caption;
+        SourceTypeDescr_G := Object_LT."Object Caption";
     end;
 
     var

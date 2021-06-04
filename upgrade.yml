@@ -83,6 +83,7 @@ stages:
                    -GitBranch $(Build.SourceBranchName)
                    -DatabasePassword $(PW)
                    -IsPipeLine
+                   -DependencyJSON $(DependencyJSON)
         errorActionPreference: 'Stop'
 - stage: upgrade
   displayName: Execute upgrade steps
@@ -111,7 +112,8 @@ stages:
               [ValidateNotNullOrEmpty()]
               [string] $BaseFolder
           )
-          $composeYaml = Join-Path "$(BaseFolder)\$(ProjectName)" "docker-compose.yml"
+          $CurrentProject = Join-Path $(BaseFolder) $(ProjectName)
+          $composeYaml = Join-Path $CurrentProject "docker-compose.yml"
           $composeYamlContent = Get-Content $composeYaml -Encoding UTF8
           $composeYamlContent | ForEach-Object { 
               if($_ -match "Dynamics.(ldf|mdf)")
@@ -125,9 +127,12 @@ stages:
               } | Set-Content $composeYaml 
 
           Push-Location $CurrentProject
-          docker-compose -f "docker-compose.yml" down
-          docker-compose -f "docker-compose.yml" up -d --build
+          (docker-compose -f "docker-compose.yml" down) 2> $null
+          docker-compose -f "docker-compose.yml" up -d --build --no-color
+          Start-Sleep -Seconds 180 #wait until container is ready
         ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
+      continueOnError: true
+      
     - task: PowerShell@2
       displayName: 'Publish System and System Application'
       inputs:
@@ -135,13 +140,14 @@ stages:
     - task: PowerShell@2
       displayName: 'Publish Base Application'
       inputs:
-        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\PublishAndInstall-App.ps1'
-        arguments: -RunUpgrade -Name "Base Application" -appFileInContainer "C:\Applications\BaseApp\Source\Microsoft_Base Application.app"
+        filePath: '$(BaseFolder)\$(ProjectName)\links\PublishAndInstall-App.ps1'
+        arguments: -RunUpgrade -Name "Base Application" -appFileInContainer "C:\Applications\BaseApp\Source\Microsoft_Base Application.app" -Scope Global
     - task: PowerShell@2
-      displayName: 'Publish Base Application'
+      displayName: 'Publish Application'
       inputs:
-        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\PublishAndInstall-App.ps1'
-        arguments: -RunUpgrade -Name "Application" -appFileInContainer "C:\dl\onprem\*\de\Applications\Application\Source\Microsoft_Application.app"
+        filePath: '$(BaseFolder)\$(ProjectName)\links\PublishAndInstall-App.ps1'
+        arguments: -RunUpgrade -Name "Application" -appFileInContainer "C:\dl\onprem\*\de\Applications\Application\Source\Microsoft_Application.app" -Scope Global
+
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
@@ -153,4 +159,3 @@ stages:
       displayName: 'Update control addins'
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Update-ControlAddins.ps1'
-#todo: backup vor deinstallation der apps, condition wann script ausgeführt wird

@@ -38,8 +38,10 @@ page 5079471 "BET FN EDI DragDrop Area"
                 end;
 
                 trigger OnFinalizeTransfer()
+                var
+                    RecRef: RecordRef;
                 begin
-                    BETFNDragDropManagement.FinalizeTransfer(Enum::"BET FN DragDrop Area"::EDI);
+                    BETFNDragDropManagement.FinalizeTransfer(Enum::"BET FN DragDrop Area"::EDI, RecRef);
                     UpdateEDIFileBrowser();
                 end;
             }

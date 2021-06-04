@@ -346,14 +346,14 @@ codeunit 5079250 "BET FN Item Update Analy View"
 
     local procedure UpdateWindowHeader(TableID_P: Integer; EntryNo_P: Integer)
     var
-        Object_LT: Record "Object";
+        Object_LT: Record "AllObjWithCaption";
     begin
         WinLastEntryNo_G := EntryNo_P;
         WinPrevEntryNo_G := 0;
         WinTotalCounter_G := 0;
-        Object_LT.Get(Object_LT.Type::Table, '', TableID_P);
+        Object_LT.Get(Object_LT."Object Type"::Table, '', TableID_P);
         Window_G.Update(1, AnalysisView_GT.Code);
-        Window_G.Update(2, Object_LT.Name);
+        Window_G.Update(2, Object_LT."Object Name");
         Window_G.Update(3, 0);
         Window_G.Update(4, 0);
         Window_G.Update(5, 0);

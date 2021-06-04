@@ -547,7 +547,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindDependenciesPerName(FieldRefToFindWith_P: FieldRef)
     var
-        TempObject_LT: Record "Object" temporary;
+        TempObject_LT: Record "AllObjWithCaption" temporary;
         FieldToFindWith_LT: Record "Field";
         FieldSearch_LT: Record "Field";
         RecRefToFindWith_L: RecordRef;
@@ -568,8 +568,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                   FieldRefToFindWith_P.Value());
                 if RecRefSearch_L.FindFirst() then begin
                     TempObject_LT.Init();
-                    TempObject_LT.Type := TempObject_LT.Type::Table;
-                    TempObject_LT.ID := RecRefSearch_L.Number();
+                    TempObject_LT."Object Type" := TempObject_LT."Object Type"::Table;
+                    TempObject_LT."Object ID" := RecRefSearch_L.Number();
                     TempObject_LT.Insert();
                 end;
             until FieldSearch_LT.Next() = 0;

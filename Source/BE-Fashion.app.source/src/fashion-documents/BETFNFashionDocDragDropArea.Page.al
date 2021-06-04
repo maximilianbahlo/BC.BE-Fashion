@@ -1,6 +1,7 @@
 #if ONPREM
 /// <summary>
 /// [fashion-documents]
+/// 
 /// Defines a drag and drop area for importing fashion documents.
 /// </summary>
 page 5079270 "BET FN FNDoc DragDrop Area"
@@ -8,9 +9,7 @@ page 5079270 "BET FN FNDoc DragDrop Area"
     PageType = CardPart;
     ApplicationArea = All;
     UsageCategory = Administration;
-    // SourceTable = "BET FN EDI File Browser";
     Caption = 'Local file import';
-    // SourceTableTemporary = true;
 
     layout
     {
@@ -39,7 +38,7 @@ page 5079270 "BET FN FNDoc DragDrop Area"
 
                 trigger OnFinalizeTransfer()
                 begin
-                    BETFNDragDropManagement.FinalizeTransfer(Enum::"BET FN DragDrop Area"::"Fashion Documents");
+                    BETFNDragDropManagement.FinalizeTransfer(Enum::"BET FN DragDrop Area"::"Fashion Documents", RecRef);
                 end;
             }
         }
@@ -50,6 +49,12 @@ page 5079270 "BET FN FNDoc DragDrop Area"
     }
 
     var
+        RecRef: RecordRef;
         BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
+
+    procedure SetRecRef(RecRef2: RecordRef)
+    begin
+        RecRef := RecRef2;
+    end;
 }
 #endif
