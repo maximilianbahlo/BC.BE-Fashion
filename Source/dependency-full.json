@@ -38,7 +38,6 @@
     {
         "Id":  "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
         "Name":  "BE-Fashion",
-        "Version":  "18.0.23013.23795",
         "Publisher":  "BE-terna GmbH",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -79,14 +78,37 @@
 		"NavAppSyncMode": "Add"
     },
     {
-        "Id":  "c4795dd0-aee3-47cc-b020-2ee93a47d4c4",
-        "Name":  "Tests-Workflow",
+        "Id":  "9856ae4f-d1a7-46ef-89bb-6ef056398228",
+        "Name":  "System Application Test Library",
         "Version":  "18.0.23013.23795",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\BaseApp\\Test\\Microsoft_Tests-Workflow.app",
-		"NavAppSyncMode": "Add"
+        "AppFile":  "C:\\Applications\\System Application\\Test\\Microsoft_System Application Test Library.app",
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
+    },
+    {
+        "Id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
+        "Name":  "Library Variable Storage",
+        "Version":  "18.0.23013.23795",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app",
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
+    },
+    {
+        "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
+        "Name":  "Tests-TestLibraries",
+        "Version":  "18.0.23013.23795",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Applications\\BaseApp\\Test\\Microsoft_Tests-TestLibraries.app",
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id":  "776916b8-9ccb-4b66-9272-c0542e6290de",
