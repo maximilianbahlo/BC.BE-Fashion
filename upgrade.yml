@@ -83,7 +83,12 @@ stages:
                    -GitBranch $(Build.SourceBranchName)
                    -DatabasePassword $(PW)
                    -IsPipeLine
+                   -DependencyJSON $(DependencyJSON)
         errorActionPreference: 'Stop'
+    - task: ManualIntervention@8
+      inputs:
+        instructions: 'Confirm that all apps are uninstalled'
+        emailRecipients: 'stefan.keck@be-terna.com'
 - stage: upgrade
   displayName: Execute upgrade steps
   jobs:
@@ -146,6 +151,10 @@ stages:
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\PublishAndInstall-App.ps1'
         arguments: -RunUpgrade -Name "Application" -appFileInContainer "C:\dl\onprem\*\de\Applications\Application\Source\Microsoft_Application.app" -Scope Global
+    - task: ManualIntervention@8
+      inputs:
+        instructions: 'Update app.json'
+        emailRecipients: 'stefan.keck@be-terna.com'
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
