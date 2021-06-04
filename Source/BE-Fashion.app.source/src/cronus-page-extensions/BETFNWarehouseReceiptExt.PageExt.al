@@ -20,10 +20,13 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
         {
             trigger OnAfterValidate()
             begin
+                CurrPage.SaveRecord();
                 IsBinMandatory(rec."Location Code");
                 SetCreateAdviceAllowed(rec."Location Code");
             end;
         }
+
+
         addafter("Document Status")
         {
             field("BET FN Destination Type"; Rec."BET FN Destination Type")

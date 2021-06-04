@@ -1237,8 +1237,10 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
     begin
         // Nachgelagerte Lagerplatzpostenbuchung
         BETFNRegisterWhseJnlLines();
-
-        PostedWhseRcptHeader_LT.Get(WhseRcptHeader."Receiving No.");
+        if WhseRcptHeader."Receiving No." <> '' then
+            PostedWhseRcptHeader_LT.Get(WhseRcptHeader."Receiving No.")
+        else
+            PostedWhseRcptHeader_LT.Get(WhseRcptHeader."Last Receiving No.");
 
         // Einkaufsrechnung erstellen
         if CreateInvoice_G then
@@ -1246,11 +1248,11 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
 
         // [advice]
         if WhseRcptHeader."BET FN Create Advice" then
-            AdviceMgt_LC.CreateAdvDocFromPostedWhseRcpt(WhseRcptHeader."Receiving No.");
+            AdviceMgt_LC.CreateAdvDocFromPostedWhseRcpt(PostedWhseRcptHeader_LT."No.");
 
         // [quality-check] Umlagerung QS für Bestellungen und Avise
-        BETFNTransfer2Quality(WhseRcptHeader."Receiving No.");
-        BETFNCreateQSDocument(WhseRcptHeader."Receiving No.");//BEDAV SF 27.05.16
+        BETFNTransfer2Quality(PostedWhseRcptHeader_LT."No.");
+        BETFNCreateQSDocument(PostedWhseRcptHeader_LT."No.");//BEDAV SF 27.05.16
 
         // [intercompany]
         if WhseRcptHeader."BET FN Crtd Frm ICInbx Transac" then

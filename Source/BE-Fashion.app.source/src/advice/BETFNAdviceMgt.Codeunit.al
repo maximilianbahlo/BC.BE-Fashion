@@ -359,7 +359,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             repeat
                 QtyPosAdj_L := 0;
                 if not CheckAdviceLineOverShip_LT."Not orderd" then begin
-                    if not (CheckAdviceLineOverShip_LT."Qty. to Receive Total" <=
+                    if (CheckAdviceLineOverShip_LT."Qty. to Receive Total" <=
                       (CheckAdviceLineOverShip_LT.Quantity - CheckAdviceLineOverShip_LT."Quantity Received Total"))
                     then begin
                         // Keine Überlieferung
