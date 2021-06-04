@@ -111,7 +111,7 @@ stages:
               [ValidateNotNullOrEmpty()]
               [string] $BaseFolder
           )
-          $composeYaml = Join-Path "$(BaseFolder)\$(ProjectName)"" "docker-compose.yml"
+          $composeYaml = Join-Path "$(BaseFolder)\$(ProjectName)" "docker-compose.yml"
           $composeYamlContent = Get-Content $composeYaml -Encoding UTF8
           $composeYamlContent | ForEach-Object { 
               if($_ -match "Dynamics.(ldf|mdf)")
