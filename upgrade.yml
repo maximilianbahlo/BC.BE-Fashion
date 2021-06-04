@@ -129,6 +129,8 @@ stages:
           (docker-compose -f "docker-compose.yml" down) 2> $null
           docker-compose -f "docker-compose.yml" up -d --build --no-color
         ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
+      continueOnError: true
+      
     - task: PowerShell@2
       displayName: 'Publish System and System Application'
       inputs:
