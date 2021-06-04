@@ -139,12 +139,12 @@ stages:
       displayName: 'Publish Base Application'
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\PublishAndInstall-App.ps1'
-        arguments: -RunUpgrade -Name "Base Application" -appFileInContainer "C:\Applications\BaseApp\Source\Microsoft_Base Application.app"
+        arguments: -RunUpgrade -Name "Base Application" -appFileInContainer "C:\Applications\BaseApp\Source\Microsoft_Base Application.app" -Scope Global
     - task: PowerShell@2
       displayName: 'Publish Base Application'
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\PublishAndInstall-App.ps1'
-        arguments: -RunUpgrade -Name "Application" -appFileInContainer "C:\dl\onprem\*\de\Applications\Application\Source\Microsoft_Application.app"
+        arguments: -RunUpgrade -Name "Application" -appFileInContainer "C:\dl\onprem\*\de\Applications\Application\Source\Microsoft_Application.app" -Scope Global
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
