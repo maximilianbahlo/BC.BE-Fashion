@@ -128,6 +128,7 @@ stages:
           Push-Location $CurrentProject
           (docker-compose -f "docker-compose.yml" down) 2> $null
           docker-compose -f "docker-compose.yml" up -d --build --no-color
+          Start-Sleep -Seconds 180 #wait until container is ready
         ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
       continueOnError: true
       
