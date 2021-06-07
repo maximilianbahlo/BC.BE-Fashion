@@ -163,7 +163,7 @@ stages:
       displayName: 'PublishAllApps'
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\Publish-AllApps.ps1'
-        arguments: '-dependencyJSON "$(UpgradeDependencyJSON)"'
+        arguments: '-dependencyJSON "$(UpgradeDependencyJSON)" -SkipUninstall'
         errorActionPreference: 'stop'
         ignoreLASTEXITCODE: false
     - task: PowerShell@2
