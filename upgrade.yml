@@ -15,7 +15,6 @@ stages:
   jobs:
   - job: Environment
     steps:
-    - checkout: none
     - task: InlinePowershell@1
       displayName: 'Get BC.DevToolkit'
       inputs:
