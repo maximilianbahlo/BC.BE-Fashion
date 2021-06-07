@@ -51,6 +51,7 @@ stages:
       displayName: 'Backup source database'
       inputs:
         filePath: '$(BaseFolder)\$(SourceContainer)\links\Backup-Database.ps1'
+        arguments: '-IsPipeline'
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
     - task: PowerShell@2
@@ -93,7 +94,7 @@ stages:
       displayName: 'Restore source database as Dynamics2'
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\Restore-Database.ps1'
-        arguments: '-DatabaseName Dynamics2 -NoRestart -Confirm'
+        arguments: '-DatabaseName Dynamics2 -NoRestart -Confirm -DatabaseBackup "$(BaseFolder)\$(ProjectName)\data\databases\upgr_source.bak"'
     - task: PowerShell@2
       displayName: 'Invoke database conversion'
       inputs:
@@ -151,7 +152,7 @@ stages:
       displayName: 'PublishAllApps'
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\Publish-AllApps.ps1'
-        arguments: '-dependencyJSON "$(Build.Repository.Name)\$(UpgradeDependencyJSON)"'
+        arguments: '-dependencyJSON "$(UpgradeDependencyJSON)"'
         errorActionPreference: 'stop'
         ignoreLASTEXITCODE: false
     - task: PowerShell@2

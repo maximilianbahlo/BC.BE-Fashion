@@ -32,6 +32,9 @@ codeunit 5079424 "BET FN Document Mailing Funcs"
     procedure SendAttachmentWithBodyWithExtendedText_FN(DocumentNo_P: Code[20]; SourceType: Integer; SourceSubtype: Integer; EmailDocType_P: Text[50]; SendTo_P: Text; SendToName_P: Text; ParmAttachmentFilePath: Text; var ExtendedTextLine_PT: Record "Extended Text Line")
     var
         TempEmailItem: Record "Email Item" temporary;
+        FileManagement: Codeunit "File Management";
+        TempBlob: Codeunit "Temp Blob";
+        AttachmentStream: InStream;
         AttachmentFileName: Text;
         LR_L: Char;
         FF_L: Char;
@@ -47,8 +50,9 @@ codeunit 5079424 "BET FN Document Mailing Funcs"
         TempEmailItem.Subject := CopyStr(StrSubstNo(EmailSubjectCapTxt, SendToName_P, EmailDocType_P, DocumentNo_P), 1, MaxStrLen(TempEmailItem.Subject));
 
         TempEmailItem.SetBodyText('');
-        TempEmailItem."Attachment File Path" := CopyStr(ParmAttachmentFilePath, 1, MaxStrLen(TempEmailItem."Attachment File Path"));
-        TempEmailItem."Attachment Name" := CopyStr(AttachmentFileName, 1, MaxStrLen(TempEmailItem."Attachment Name"));
+        FileManagement.BLOBImportFromServerFile(TempBlob, ParmAttachmentFilePath);
+        TempBlob.CreateInStream(AttachmentStream);
+        TempEmailItem.AddAttachment(AttachmentStream, AttachmentFileName);
         // Zur Sicherheit: Nur Textzeilen verwenden, wenn diese zuvor in der vorherigen Fkt. auch gefiltert übergeben wurden.
         LR_L := 13;
         FF_L := 10;
