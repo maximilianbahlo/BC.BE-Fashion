@@ -2,7 +2,7 @@
     {
         "Id":  "63ca2fa4-4f03-4f2b-a480-172fef340d3f",
         "Name":  "System Application",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -14,7 +14,7 @@
     {
         "Id":  "437dbf0e-84ff-417a-965d-ed2bb9650972",
         "Name":  "Base Application",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -26,7 +26,7 @@
     {
         "Id":  "c1335042-3002-4257-bf8a-75c898ccb1b8",
         "Name":  "Application",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -38,7 +38,7 @@
     {
         "Id":  "23de40a6-dfe8-4f80-80db-d70f83ce8caf",
         "Name":  "Test Runner",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -49,7 +49,7 @@
     {
         "Id":  "08d69832-9231-429e-be2c-8bab2c96905b",
         "Name":  "Email - Current User Connector",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -60,7 +60,7 @@
     {
         "Id":  "b0c41a2d-9ebe-4773-a22f-86bd69e75949",
         "Name":  "ELSTER VAT Localization for Germany",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -71,7 +71,7 @@
     {
         "Id":  "66562109-c5eb-437e-bb8b-f4809337714e",
         "Name":  "OnPrem Permissions (DACH)",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -82,7 +82,7 @@
     {
         "Id":  "e6328152-bb29-4664-9dae-3bc7eaae1fd8",
         "Name":  "Email - Outlook REST API",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -93,7 +93,7 @@
     {
         "Id":  "8c972578-fe72-4aa5-ae51-cc5575fef2ea",
         "Name":  "Send To Email Printer",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -104,7 +104,7 @@
     {
         "Id":  "8afe7b40-8c87-4beb-ada0-451d1761bf95",
         "Name":  "_Exclude_APIV1_",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -115,7 +115,7 @@
     {
         "Id":  "3d5b2137-efeb-4014-8489-41d37f8fd4c3",
         "Name":  "Late Payment Prediction",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -126,7 +126,7 @@
     {
         "Id":  "2654d7e7-9afd-4947-9e02-6bb8f3e0cd04",
         "Name":  "Universal Print Integration (Preview)",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -137,7 +137,7 @@
     {
         "Id":  "8ac0f4d5-2f64-438c-8441-3cabccd78edc",
         "Name":  "OnPrem Permissions",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -148,7 +148,7 @@
     {
         "Id":  "68e13fa3-217a-4be0-9141-99e5bf0ca818",
         "Name":  "Email - SMTP Connector",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -159,7 +159,7 @@
     {
         "Id":  "8b3609cf-3947-44c3-9f20-ce6edc6da33f",
         "Name":  "_Exclude_ClientAddIns_",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -170,7 +170,7 @@
     {
         "Id":  "16319982-4995-4fb1-8fb2-2b1e13773e3b",
         "Name":  "AMC Banking 365 Fundamentals",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -181,7 +181,7 @@
     {
         "Id":  "bae453ed-0fd8-4416-afdc-4b09db6c12c3",
         "Name":  "WorldPay Payments Standard",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -192,7 +192,7 @@
     {
         "Id":  "10cb69d9-bc8a-4d27-970a-9e110e9db2a5",
         "Name":  "_Exclude_APIV2_",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -203,7 +203,7 @@
     {
         "Id":  "c526b3e9-b8ca-4683-81ba-fcd5f6b1472a",
         "Name":  "Sales and Inventory Forecast",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -214,7 +214,7 @@
     {
         "Id":  "2a89f298-7ffd-44a5-a7ce-e08dac98abce",
         "Name":  "Essential Business Headlines",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -225,7 +225,7 @@
     {
         "Id":  "79b1a79a-2f66-4736-bc1b-8abb3537eb51",
         "Name":  "Simplified Bank Statement Import",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -236,7 +236,7 @@
     {
         "Id":  "75f1590f-55c5-4501-ae63-bada5534e852",
         "Name":  "Performance Toolkit",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -247,7 +247,7 @@
     {
         "Id":  "d09fa965-9a2a-424d-b704-69f3b54ed0ce",
         "Name":  "PayPal Payments Standard",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -258,7 +258,7 @@
     {
         "Id":  "8aceb66c8-472e-437c-81d3-27e6c07d0f14",
         "Name":  "Email - Microsoft 365 Connector",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -269,7 +269,7 @@
     {
         "Id":  "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
         "Name":  "BE-Fashion",
-        "Version":  "18.0.23013.23795",
+        "Version":  "18.1.24822.26330",
         "Publisher":  "BE-terna GmbH",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
