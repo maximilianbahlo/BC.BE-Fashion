@@ -274,7 +274,7 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "",
-        "SourceDir": "C:\\Source\\BE-Fashion.app.source",
+        "SourceDir": "C:\\Source\\s\\Source\\BE-Fashion.app.source",
 		"NavAppSyncMode": "ForceSync",
 		"CopyDotnetPackages": 1,
 		"UseDevEndpoint": 1,
