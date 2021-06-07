@@ -128,7 +128,7 @@ stages:
 
           # delete .vsix to trigger client-copy
           $SearchFolder = Join-Path $CurrentProject "\data\dynamics\Client\"
-          $vsixExt = (Get-ChildItem -Path $SearchFolder -Include *.vsix -Recurse).FullName)
+          $vsixExt = (Get-ChildItem -Path $SearchFolder -Include *.vsix -Recurse).FullName
           Remove-Item -Path $vsixExt
 
           Push-Location $CurrentProject
