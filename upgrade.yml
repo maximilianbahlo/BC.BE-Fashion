@@ -93,7 +93,7 @@ stages:
       displayName: 'Restore source database as Dynamics2'
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\Restore-Database.ps1'
-        arguments: '-DatabaseName Dynamics2 -NoRestart -Confirm -DatabaseBackup "upgr_source.bak"'
+        arguments: '-DatabaseName Dynamics2 -NoRestart -Confirm -DatabaseBackup "$(BaseFolder)\$(ProjectName)\data\databases\upgr_source.bak"'
     - task: PowerShell@2
       displayName: 'Invoke database conversion'
       inputs:
