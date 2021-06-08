@@ -12,8 +12,8 @@
     "logo": "images/logo.png",
     "dependencies": [],
     "screenshots": [],
-    "platform": "18.1.0.0",
-    "application": "18.0.0.0",
+    "platform": "18.0.0.0",
+    "application": "18.1.0.0",
     "idRanges": [{
             "from": 5079200,
             "to": 5079499
