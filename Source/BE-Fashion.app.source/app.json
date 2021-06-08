@@ -2,7 +2,7 @@
     "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
     "name": "BE-Fashion",
     "publisher": "BE-terna GmbH",
-    "version": "18.0.23013.23795",
+    "version": "18.1.24822.26330",
     "brief": "BE-Fashion",
     "description": "BE-Fashion verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
     "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
@@ -12,7 +12,7 @@
     "logo": "images/logo.png",
     "dependencies": [],
     "screenshots": [],
-    "platform": "18.0.0.0",
+    "platform": "18.1.0.0",
     "application": "18.0.0.0",
     "idRanges": [{
             "from": 5079200,

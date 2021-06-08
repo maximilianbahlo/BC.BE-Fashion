@@ -1,41 +1,5 @@
 [
     {
-        "Id":  "63ca2fa4-4f03-4f2b-a480-172fef340d3f",
-        "Name":  "System Application",
-        "Version":  "18.1.24822.26330",
-        "Publisher":  "Microsoft",
-        "ExtensionType":  "ModernDev",
-        "Scope":  "Global",
-        "AppFile":  "C:\\Applications\\System Application\\Source\\Microsoft_System Application.app",
-        "SourceDir": "",
-		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
-    },    
-    {
-        "Id":  "437dbf0e-84ff-417a-965d-ed2bb9650972",
-        "Name":  "Base Application",
-        "Version":  "18.1.24822.26330",
-        "Publisher":  "Microsoft",
-        "ExtensionType":  "ModernDev",
-        "Scope":  "Global",
-        "AppFile":  "C:\\Applications\\BaseApp\\Source\\Microsoft_Base Application.app",
-        "SourceDir": "",
-		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
-    },    
-    {
-        "Id":  "c1335042-3002-4257-bf8a-75c898ccb1b8",
-        "Name":  "Application",
-        "Version":  "18.1.24822.26330",
-        "Publisher":  "Microsoft",
-        "ExtensionType":  "ModernDev",
-        "Scope":  "Global",
-        "AppFile":  "C:\\Applications\\Application\\Source\\Microsoft_Application.app",
-        "SourceDir": "",
-		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
-    },
-    {
         "Id":  "23de40a6-dfe8-4f80-80db-d70f83ce8caf",
         "Name":  "Test Runner",
         "Version":  "18.1.24822.26330",
