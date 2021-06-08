@@ -88,7 +88,7 @@ stages:
 - stage: upgrade
   displayName: Execute upgrade steps
   jobs:
-  - job: Environment
+  - job: upgrade
     steps:
     - task: PowerShell@2
       displayName: 'Restore source database as Dynamics2'
@@ -126,10 +126,21 @@ stages:
                   }      
               } | Set-Content $composeYaml 
 
+          # delete .vsix to trigger client-copy
+          $SearchFolder = Join-Path $CurrentProject "\data\dynamics\Client\"
+          $vsixExt = (Get-ChildItem -Path $SearchFolder -Include *.vsix -Recurse).FullName
+          Remove-Item -Path $vsixExt
+
           Push-Location $CurrentProject
           (docker-compose -f "docker-compose.yml" down) 2> $null
           docker-compose -f "docker-compose.yml" up -d --build --no-color
-          Start-Sleep -Seconds 180 #wait until container is ready
+
+          # wait until container is ready
+          while (-not ((Get-ChildItem -Path $SearchFolder -Include Finhlink.exe -Recurse).FullName) -or 
+            -not ((Get-ChildItem -Path $SearchFolder -Include *.vsix -Recurse).FullName)) { 
+            Write-Host "." -NoNewline
+            Start-Sleep -Seconds 2
+          }
         ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
       continueOnError: true
       
@@ -152,7 +163,7 @@ stages:
       displayName: 'PublishAllApps'
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\Publish-AllApps.ps1'
-        arguments: '-dependencyJSON "$(UpgradeDependencyJSON)"'
+        arguments: '-dependencyJSON "$(UpgradeDependencyJSON)" -SkipUninstall'
         errorActionPreference: 'stop'
         ignoreLASTEXITCODE: false
     - task: PowerShell@2
