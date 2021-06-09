@@ -76,7 +76,6 @@ stages:
                    -SqlImage $(SqlImage)
                    -artifactBasePath "c:\bcartifacts.cache"
                    -IsPipeline
-                   -GitRepository $(Build.SourcesDirectory)
                    -BCMemoryLimit $(BCMemoryLimit)
                    -SQLMemoryLimit $(SQLMemoryLimit)
                    -PW $(PW)
@@ -101,6 +100,7 @@ stages:
         OverWrite: true
 
     - task: UniversalPackages@0
+      displayName: 'Get BC.Controladdins'
       inputs:
         command: 'download'
         downloadDirectory: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
