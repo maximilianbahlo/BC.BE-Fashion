@@ -99,12 +99,14 @@ stages:
         Contents: '**'
         TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         OverWrite: true
+
     - task: UniversalPackages@0
       inputs:
         command: 'download'
         downloadDirectory: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
         feedsToUse: 'internal'
-        vstsFeed: '7df34bcf-5cd1-4106-a9b3-d7583cdfa146'
+        vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
+        vstsFeedPackage: 'bbae382a-4cb1-4460-a687-ed62da7cba5e'
         vstsPackageVersion: '*'
     - task: InlinePowershell@1
       displayName: 'Update app.jsons'
@@ -173,8 +175,8 @@ stages:
       inputs:
         SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         Contents: |
-          **\BE-Fashion.app.source\*.app
-          **\BE-Fashion-Tests.app.source\*.app
+          **\*.app
+          !**\.alpackages\*.app
         TargetFolder: $(Build.ArtifactStagingDirectory)
     - task: PublishPipelineArtifact@1
       inputs:
