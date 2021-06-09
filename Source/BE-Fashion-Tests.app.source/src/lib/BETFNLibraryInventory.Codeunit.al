@@ -32,7 +32,7 @@ codeunit 92001 "BET FN Library - Inventory"
         Item."Description 2" := copystr(LibraryRandom.RandText(MAXSTRLEN(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
 
         // Fashion AG Buchungsgruppen
-        Item.Validate("Gen. Prod. Posting Group", 'HANDEL');
+        Item.Validate("Gen. Prod. Posting Group", 'BET FN HANDEL');
         Item.Validate("VAT Prod. Posting Group", 'VAT19');
         Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
         Item.Validate("Inventory Posting Group", '1');
@@ -318,7 +318,7 @@ codeunit 92001 "BET FN Library - Inventory"
     procedure CreateFullItemCategory(var ItemCategory: Record "Item Category")
     begin
         CreateItemCategory(ItemCategory);
-        ItemCategory.Validate("BET FN Def Gen Prod Post Gr", 'HANDEL');
+        ItemCategory.Validate("BET FN Def Gen Prod Post Gr", 'BET FN HANDEL');
         ItemCategory.Validate("BET FN Def Inventory Post Gr", '1');
         ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", 'NATIONAL');
         ItemCategory.Modify(true);

@@ -179,7 +179,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // Create Gen. Product Posting Groups
         clear(GenProductPostingGroup);
-        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'HANDEL', 'HANDEL', 'VAT19', true);
+        BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'BET FN HANDEL', 'BET FN HANDEL', 'VAT19', true);
         clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.', 'OHNE MWST', true);
         clear(GenProductPostingGroup);
@@ -350,7 +350,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // General Posting Setup
         // "" - HANDEL
         Clear(GeneralPostingSetup);
-        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'BET FN HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -485,7 +485,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EU" - HANDEL
         Clear(GeneralPostingSetup);
-        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'BET FN HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -647,7 +647,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "EXPORT" - HANDEL
         Clear(GeneralPostingSetup);
-        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'BET FN HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -809,7 +809,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "INNERBETR" - HANDEL
         Clear(GeneralPostingSetup);
-        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'BET FN HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -917,7 +917,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "KBS" - HANDEL
         Clear(GeneralPostingSetup);
-        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'KBS', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'KBS', 'BET FN HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
@@ -971,7 +971,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // "NATIONAL" - HANDEL
         Clear(GeneralPostingSetup);
-        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'HANDEL');
+        BETFNLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'NATIONAL', 'BET FN HANDEL');
         GeneralPostingSetup."Sales Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
         GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
