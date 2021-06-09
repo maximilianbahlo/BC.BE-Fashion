@@ -105,7 +105,7 @@ stages:
         downloadDirectory: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
         feedsToUse: 'internal'
         vstsFeed: '7df34bcf-5cd1-4106-a9b3-d7583cdfa146'
-        vstsPackageVersion: 'latest'
+        vstsPackageVersion: '*'
     - task: InlinePowershell@1
       displayName: 'Update app.jsons'
       inputs:
