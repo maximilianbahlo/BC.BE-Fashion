@@ -178,6 +178,7 @@ stages:
           **\*.app
           !**\.alpackages\*.app
         TargetFolder: $(Build.ArtifactStagingDirectory)
+        flattenFolders: true
     - task: PublishPipelineArtifact@1
       inputs:
         targetPath: '$(Build.ArtifactStagingDirectory)'
