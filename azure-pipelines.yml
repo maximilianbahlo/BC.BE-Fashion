@@ -99,6 +99,15 @@ stages:
         Contents: '**'
         TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         OverWrite: true
+    - task: DownloadPackage@1
+      displayName: 'Get BC.Controladdins latest'
+      inputs:
+        packageType: 'upack'
+        feed: '77cb6f14-6be9-4cd9-8ce4-78c2349049a8/1ae51d21-978c-41c8-8cd3-1244883dbcd4'
+        view: 'ce333fa7-9c75-4b3e-9207-ef120f34a9e9'
+        definition: '9dca40b2-74e4-4279-8364-5a8f4b8cb699'
+        version: 'latest'
+        downloadPath: 'BC.Controladdin'
     - task: InlinePowershell@1
       displayName: 'Update app.jsons'
       inputs:
