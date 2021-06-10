@@ -931,13 +931,14 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         FashItemCatVendor_LT: Record "BET FN Item Category Vendor";
         SizesAssi_LT: Record "BET FN Sizes Assigned";
         PurchHeader_LT: Record "Purchase Header";
+        Currency_LT: Record Currency;
     begin
         if ItemCat_LT.Get(PurchaseLine_PT."Item Category Code") then begin
             if PurchaseLine_PT.Description = '' then
                 PurchaseLine_PT.Description := CopyStr(ItemCat_LT.Description, 1, 30);
             if (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) then begin
                 if not Item_LT.Get(PurchaseLine_PT."No.") then begin
-                    PurchaseLine_PT.GetPurchHeader();
+                    PurchaseLine_PT.GetPurchHeader(PurchHeader_LT, Currency_LT);
                     PurchHeader_LT.TestField("Buy-from Vendor No.");
                     if PurchaseLine_PT.Type = PurchaseLine_PT.Type::" " then
                         PurchaseLine_PT.Type := PurchaseLine_PT.Type::Item;
