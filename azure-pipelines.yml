@@ -88,9 +88,9 @@ stages:
     steps:
     - checkout: self
     - task: DeleteFiles@1
-      displayName: 'Delete Repo BC.BE-Fashion'
+      displayName: 'Delete Source Directory'
       inputs:
-        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
+        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
         Contents: '*'
     - task: CopyFiles@2
       inputs:
