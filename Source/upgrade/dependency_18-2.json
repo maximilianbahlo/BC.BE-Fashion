@@ -239,7 +239,7 @@
         "AppFile":  "C:\\Source\\BE-terna GmbH_BE-terna Controladdins_*.app",
 		"NavAppSyncMode": "ForceSync",
 		"CopyDotnetPackages": 0,
-		"UseDevEndpoint": 1,
+		"UseDevEndpoint": 0,
         "RunUpgrade": 1
     },
     {
