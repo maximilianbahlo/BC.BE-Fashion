@@ -116,6 +116,14 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             CalcGrossSalesPrice_FN(PurchaseLine_PT);
     end;
 
+    procedure CalcGrossSalesPriceForVariantCode(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
+    var
+        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
+    begin
+        // Calc Gross Sales Price
+        PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Expected Receipt Date"));
+    end;
+
     procedure CalcGrossSalesPrice_FN(var PurchaseLine_PT: Record "Purchase Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";

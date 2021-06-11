@@ -299,9 +299,13 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
-        if not Rec.IsTemporary() then
+        if not Rec.IsTemporary() then begin
             // [cronus-object-functions] Set FN fields after variant validation.
             PurchaseLineFunctions_LC.ValidateVariant_FN(Rec, xRec);
+
+            // [cronus-object-functions] Calc Gross Sales Price.
+            PurchaseLineFunctions_LC.CalcGrossSalesPriceForVariantCode(Rec, xRec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Item Category Code', false, false)]
