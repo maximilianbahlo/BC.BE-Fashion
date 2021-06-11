@@ -173,7 +173,7 @@ stages:
     steps:
     - task: CopyFiles@2
       inputs:
-        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
+        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
         Contents: |
           **\*.app
           !**\.alpackages\*.app
