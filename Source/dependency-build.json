@@ -50,6 +50,18 @@
 		"NavAppSyncMode": "Add"
     },
     {
+        "Id":  "b7410277-5d42-4ef0-84a6-d7094455e1aa",
+        "Name":  "BE-terna Controladdins",
+        "Publisher":  "BE-terna GmbH",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Source\\BE-terna GmbH_BE-terna Controladdins_*.app",
+        "SourceDir": "",
+		"NavAppSyncMode": "ForceSync",
+		"CopyDotnetPackages": 0,
+		"UseDevEndpoint": 1
+    },
+    {
         "Id":  "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
         "Name":  "BE-Fashion",
         "Publisher":  "BE-terna GmbH",
