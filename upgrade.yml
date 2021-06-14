@@ -139,6 +139,7 @@ stages:
             Write-Host "." -NoNewline
             Start-Sleep -Seconds 2
           }
+          Start-Sleep -Seconds 30
         ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
       continueOnError: true
       
