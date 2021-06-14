@@ -112,6 +112,13 @@ stages:
         SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
         Contents: 'upgr_source.bak'
         TargetFolder: '$(BaseFolder)\$(ProjectName)\data\databases\'
+    - task: CopyFiles@2
+      displayName: 'Copy sources to upgrade container'
+      inputs:
+        SourceFolder: '$(Build.SourcesDirectory)'
+        Contents: '**'
+        TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
+        OverWrite: true
 - stage: upgrade
   displayName: Execute upgrade steps
   jobs:
@@ -163,14 +170,14 @@ stages:
           docker-compose -f "docker-compose.yml" up -d --build --no-color
 
           # wait until container is ready
-          while (-not ((Get-ChildItem -Path $SearchFolder -Include Finhlink.exe -Recurse).FullName) -or 
-            -not ((Get-ChildItem -Path $SearchFolder -Include *.vsix -Recurse).FullName)) { 
+          $ClientDirectory = Join-Path $CurrentProject "\data\dynamics\Client\"
+          while (-not ((Get-ChildItem -Path $ClientDirectory -Include Finhlink.exe -Recurse).FullName) -or 
+            -not ((Get-ChildItem -Path $ClientDirectory -Include *.vsix -Recurse).FullName)) { 
             Write-Host "." -NoNewline
             Start-Sleep -Seconds 2
           }
         ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
       continueOnError: true
-      
     - task: PowerShell@2
       displayName: 'Publish System and System Application'
       inputs:
