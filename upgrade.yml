@@ -74,7 +74,7 @@ stages:
       displayName: 'Backup source database'
       inputs:
         filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
-        arguments: '-BackupFileName -IsPipeline'
+        arguments: '-IsPipeline -BackupFileName upgr_source.bak'
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
     - task: PowerShell@2
