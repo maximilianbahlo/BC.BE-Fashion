@@ -127,6 +127,11 @@ stages:
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Invoke-NAVAppDBConversion.ps1'
         arguments: '-DatabaseName Dynamics2'
+    - task: DeleteFiles@1
+      displayName: 'Delete client directory'
+      inputs:
+        SourceFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Client\'
+        Contents: '**/*'
     - task: InlinePowershell@1
       displayName: 'Restart container with converted database'
       inputs:
@@ -153,11 +158,6 @@ stages:
                   }      
               } | Set-Content $composeYaml 
 
-          # delete .vsix to trigger client-copy
-          $SearchFolder = Join-Path $CurrentProject "\data\dynamics\Client\"
-          $vsixExt = (Get-ChildItem -Path $SearchFolder -Include *.vsix -Recurse).FullName
-          Remove-Item -Path $vsixExt
-
           Push-Location $CurrentProject
           (docker-compose -f "docker-compose.yml" down) 2> $null
           docker-compose -f "docker-compose.yml" up -d --build --no-color
@@ -168,7 +168,6 @@ stages:
             Write-Host "." -NoNewline
             Start-Sleep -Seconds 2
           }
-          Start-Sleep -Seconds 30
         ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
       continueOnError: true
       
