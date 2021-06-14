@@ -50,16 +50,38 @@ stages:
     - task: PowerShell@2
       displayName: 'Backup source database'
       inputs:
-        filePath: '$(BaseFolder)\$(SourceContainer)\links\Backup-Database.ps1'
+        filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
         arguments: '-IsPipeline'
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
+    - task: PowerShell@2
+      displayName: 'Uninstall all apps'
+      inputs:
+        filePath: '$(BaseFolder)\$(SourceProjectName)\links\Unpublish-AllApps.ps1'
+        arguments: '-DependencyJSON $(DependencyJSON)'
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
+    - task: PowerShell@2
+      displayName: 'Unpublish System.app'
+      inputs:
+        filePath: '$(BaseFolder)\$(SourceProjectName)\links\upgrade\Unpublish-SystemApp.ps1'
+    - task: DeleteFiles@1
+      displayName: 'Delete existing backup'
+      inputs:
+        SourceFolder: '$(BaseFolder)\$(ProjectName)\data\databases\'
+        Contents: 'upgr_source.bak' 
+    - task: PowerShell@2
+      displayName: 'Backup source database'
+      inputs:
+        filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
+        arguments: '-BackupFileName -IsPipeline'
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
     - task: PowerShell@2
       displayName: 'New Upgrade Container' 
       inputs:
-        filePath: '$(BaseFolder)\$(SourceContainer)\links\upgrade\New-UpgradeContainer.ps1'
+        filePath: 'D:\Repo\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
         arguments: >-
-                   -ToolkitPath "D:\Repo\${{ variables.devtoolkitdir }}\"
                    -BaseFolder "$(BaseFolder)"
                    -ArtifactVersion $(ArtifactVersion)
                    -ArtifactCountry $(ArtifactCountry)
@@ -79,10 +101,17 @@ stages:
                    -DatabasePort $(DatabasePort)
                    -SqlImage $(SqlImage)
                    -artifactBasePath "c:\bcartifacts.cache"
-                   -DatabasePassword $(PW)
-                   -IsPipeLine
-                   -DependencyJSON $(DependencyJSON)
+                   -IsPipeline
+                   -BCMemoryLimit $(BCMemoryLimit)
+                   -SQLMemoryLimit $(SQLMemoryLimit)
+                   -PW $(PW)
         errorActionPreference: 'Stop'
+    - task: CopyFiles@2
+      displayName: 'Copy db to upgrade container' 
+      inputs:
+        SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
+        Contents: 'upgr_source.bak'
+        TargetFolder: '$(BaseFolder)\$(ProjectName)\data\databases\'
 - stage: upgrade
   displayName: Execute upgrade steps
   jobs:
