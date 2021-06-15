@@ -325,7 +325,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
-        "AppFile":  "C:\\Applications\\Onprem Permissions\\Source\\Microsoft_OnPrem Permissions.app",
+        "AppFile":  "C:\\Applications\\Onprem Permissions DACH\\Source\\Microsoft_OnPrem Permissions DACH.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },

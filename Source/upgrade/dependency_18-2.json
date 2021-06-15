@@ -11,6 +11,17 @@
         "RunUpgrade": 1
     },
     {
+        "Id":  "e6328152-bb29-4664-9dae-3bc7eaae1fd8",
+        "Name":  "Email - Outlook REST API",
+        "Version":  "18.2.26217.26490",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "C:\\Applications\\Email - Outlook REST API\\Source\\Microsoft_Email - Outlook REST API.app",
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
+    },
+    {
         "Id":  "08d69832-9231-429e-be2c-8bab2c96905b",
         "Name":  "Email - Current User Connector",
         "Version":  "18.2.26217.26490",
@@ -39,18 +50,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
-        "AppFile":  "C:\\Applications\\Onprem Permissions\\Source\\Microsoft_OnPrem Permissions.app",
-		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
-    },
-    {
-        "Id":  "e6328152-bb29-4664-9dae-3bc7eaae1fd8",
-        "Name":  "Email - Outlook REST API",
-        "Version":  "18.2.26217.26490",
-        "Publisher":  "Microsoft",
-        "ExtensionType":  "ModernDev",
-        "Scope":  "Global",
-        "AppFile":  "C:\\Applications\\Email - Outlook REST API\\Source\\Microsoft_Email - Outlook REST API.app",
+        "AppFile":  "C:\\Applications\\Onprem Permissions DACH\\Source\\Microsoft_OnPrem Permissions DACH.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },
