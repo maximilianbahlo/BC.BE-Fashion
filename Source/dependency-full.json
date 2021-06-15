@@ -64,7 +64,7 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "",
-        "SourceDir": "C:\\Source\\BE-Fashion.app.source",
+        "SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion.app.source",
 		"NavAppSyncMode": "ForceSync",
 		"CopyDotnetPackages": 1,
 		"UseDevEndpoint": 1
@@ -275,6 +275,17 @@
         "NavAppSyncMode": "Add"
     },
     {
+        "Id":  "e6328152-bb29-4664-9dae-3bc7eaae1fd8",
+        "Name":  "Email - Outlook REST API",
+        "Version":  "18.1.24822.26330",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "C:\\Applications\\Email - Outlook REST API\\Source\\Microsoft_Email - Outlook REST API.app",
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
+    },
+    {
         "Id":  "08d69832-9231-429e-be2c-8bab2c96905b",
         "Name":  "Email - Current User Connector",
         "Version":  "18.1.24822.26330",
@@ -337,17 +348,6 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
         "AppFile":  "C:\\Applications\\SimplifiedBankStatementImport\\Source\\Microsoft_Simplified Bank Statement Import.app",
-		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
-    },
-    {
-        "Id":  "e6328152-bb29-4664-9dae-3bc7eaae1fd8",
-        "Name":  "Email - Outlook REST API",
-        "Version":  "18.1.24822.26330",
-        "Publisher":  "Microsoft",
-        "ExtensionType":  "ModernDev",
-        "Scope":  "Global",
-        "AppFile":  "C:\\Applications\\Email - Outlook REST API\\Source\\Microsoft_Email - Outlook REST API.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },
