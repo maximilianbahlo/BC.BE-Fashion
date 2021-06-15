@@ -1,20 +1,36 @@
 <#
     .SYNOPSIS
-        This script performs additionel steps that are required to build the BE-Fashion app.
+        This script performs additionel steps that are required to build the BE-Fashion app. Please install the azure devops extension first: "az extension add --name azure-devops".
     .PARAMETER SourcePath
         Specifies the source path of the DevToolkit-App.
     .EXAMPLE
-        .\AdditionalSetup.ps1 -SourcePath "D:\Apps\bc18-cu1-de\data\dynamics\Source\
+        .\AdditionalSetup.ps1
 #>
 
-Param (
-    [parameter(Mandatory = $true)]
-    [string] $SourcePath
-)
+#Requires -RunAsAdministrator
 
-# Install azure extension
+$SourcePath = Join-Path $PSScriptRoot "..\..\"
+
+# login to azure
+Write-Host "login to azure..." -ForegroundColor Magenta
+az login
+
+# Install azure extension. This is only needed if az version is < 2.12.0, otherwise "dynamic install" will be used.
+# https://docs.microsoft.com/de-de/cli/azure/azure-cli-extensions-overview#install-extensions-automatically
 # az extension add --name azure-devops
 
 # Get latest BE-terna Controladdins
 # https://dev.azure.com/BE-terna-Development/BC.Controladdins
+Write-Host "Get latest BE-terna Controladdins..." -ForegroundColor Magenta
 az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.Controladdins" --name "bc.controladdin-main" --version "*" --path $SourcePath
+
+# Copy dotnetpackages to BE-Fashion
+Write-Host "Copy dotnetpackages to BE-Fashion..." -ForegroundColor Magenta
+. (Join-Path $PSScriptRoot "..\..\..\..\..\links\GetMicrosoftDotNetPackages.ps1") -TargetDirectory "C:\Source\BC.BE-Fashion\Source\BE-Fashion.app.source"
+
+# Publish the current stack
+Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in the dependency-build.json (y/n):" -ForegroundColor Magenta
+$confirmation = Read-Host
+if ($confirmation -eq 'y') {
+    . (Join-Path $PSScriptRoot "..\..\..\..\..\links\Publish-AllApps.ps1") -DependencyJSON "BC.BE-Fashion\Source\dependency-build.json"
+}
