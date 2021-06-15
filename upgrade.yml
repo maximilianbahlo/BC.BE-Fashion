@@ -188,6 +188,7 @@ stages:
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Publish-SystemApp.ps1'
         errorActionPreference: continue
+        ignoreLASTEXITCODE: true
     - task: PowerShell@2
       displayName: 'Publish Base Application'
       inputs:
