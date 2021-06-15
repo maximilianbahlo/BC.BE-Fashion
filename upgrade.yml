@@ -124,6 +124,15 @@ stages:
         Contents: '**'
         TargetFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         OverWrite: true
+    - task: UniversalPackages@0
+      displayName: 'Get BC.Controladdins'
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\'
+        feedsToUse: 'internal'
+        vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
+        vstsFeedPackage: 'bbae382a-4cb1-4460-a687-ed62da7cba5e'
+        vstsPackageVersion: '*'
 - stage: upgrade
   displayName: Execute upgrade steps
   jobs:
