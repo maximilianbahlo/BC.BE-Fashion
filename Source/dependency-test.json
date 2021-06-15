@@ -1,0 +1,52 @@
+[
+    {
+        "Id":  "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
+        "Name":  "Any",
+        "Version":  "18.2.26217.26490",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Any\\Microsoft_Any.app",
+		"NavAppSyncMode": "Add"
+    },
+    {
+        "Id":  "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
+        "Name":  "Library Assert",
+        "Version":  "18.2.26217.26490",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Assert\\Microsoft_Library Assert.app",
+		"NavAppSyncMode": "Add"
+    },
+    {
+        "Id":  "9856ae4f-d1a7-46ef-89bb-6ef056398228",
+        "Name":  "System Application Test Library",
+        "Version":  "18.2.26217.26490",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Applications\\System Application\\Test\\Microsoft_System Application Test Library.app",
+		"NavAppSyncMode": "Add"
+    },
+	{
+        "Id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
+        "Name":  "Library Variable Storage",
+        "Version":  "18.2.26217.26490",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app",
+		"NavAppSyncMode": "Add"
+    },
+    {
+        "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
+        "Name":  "Tests-TestLibraries",
+        "Version":  "18.2.26217.26490",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Applications\\BaseApp\\Test\\Microsoft_Tests-TestLibraries.app",
+		"NavAppSyncMode": "Add"
+    }
+]
