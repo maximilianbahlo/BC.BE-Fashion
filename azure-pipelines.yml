@@ -93,6 +93,7 @@ stages:
         SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
         Contents: '*'
     - task: CopyFiles@2
+      displayName: 'Copy sources to container'
       inputs:
         SourceFolder: '$(Build.SourcesDirectory)'
         Contents: '**'

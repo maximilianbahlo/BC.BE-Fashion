@@ -47,19 +47,46 @@ stages:
         SourceFolder: '$(BaseFolder)\$(ProjectName)'
         Contents: '*'
         RemoveSourceFolder: true
+    - task: DeleteFiles@1
+      displayName: 'Delete existing .bak'
+      inputs:
+        SourceFolder: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
+        Contents: 'upgr_source.bak'
+    - task: PowerShell@2
+      displayName: 'Backup source database to .bak'
+      inputs:
+        filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
+        arguments: '-IsPipeline -BackupFileName upgr_source.bak'
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
+    - task: PowerShell@2
+      displayName: 'Uninstall all apps'
+      inputs:
+        filePath: '$(BaseFolder)\$(SourceProjectName)\links\Unpublish-AllApps.ps1'
+        arguments: '-DependencyJSON $(DependencyJSON)'
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
+    - task: PowerShell@2
+      displayName: 'Unpublish System.app'
+      inputs:
+        filePath: '$(BaseFolder)\$(SourceProjectName)\links\upgrade\Unpublish-SystemApp.ps1'
+    - task: DeleteFiles@1
+      displayName: 'Delete existing backup'
+      inputs:
+        SourceFolder: '$(BaseFolder)\$(ProjectName)\data\databases\'
+        Contents: 'upgr_source.bak' 
     - task: PowerShell@2
       displayName: 'Backup source database'
       inputs:
-        filePath: '$(BaseFolder)\$(SourceContainer)\links\Backup-Database.ps1'
-        arguments: '-IsPipeline'
+        filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
+        arguments: '-IsPipeline -BackupFileName upgr_source.bak'
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
     - task: PowerShell@2
       displayName: 'New Upgrade Container' 
       inputs:
-        filePath: '$(BaseFolder)\$(SourceContainer)\links\upgrade\New-UpgradeContainer.ps1'
+        filePath: 'D:\Repo\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
         arguments: >-
-                   -ToolkitPath "D:\Repo\${{ variables.devtoolkitdir }}\"
                    -BaseFolder "$(BaseFolder)"
                    -ArtifactVersion $(ArtifactVersion)
                    -ArtifactCountry $(ArtifactCountry)
@@ -79,10 +106,24 @@ stages:
                    -DatabasePort $(DatabasePort)
                    -SqlImage $(SqlImage)
                    -artifactBasePath "c:\bcartifacts.cache"
-                   -DatabasePassword $(PW)
-                   -IsPipeLine
-                   -DependencyJSON $(DependencyJSON)
+                   -IsPipeline
+                   -BCMemoryLimit $(BCMemoryLimit)
+                   -SQLMemoryLimit $(SQLMemoryLimit)
+                   -PW $(PW)
         errorActionPreference: 'Stop'
+    - task: CopyFiles@2
+      displayName: 'Copy db to upgrade container' 
+      inputs:
+        SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
+        Contents: 'upgr_source.bak'
+        TargetFolder: '$(BaseFolder)\$(ProjectName)\data\databases\'
+    - task: CopyFiles@2
+      displayName: 'Copy sources to upgrade container'
+      inputs:
+        SourceFolder: '$(Build.SourcesDirectory)'
+        Contents: '**'
+        TargetFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
+        OverWrite: true
 - stage: upgrade
   displayName: Execute upgrade steps
   jobs:
@@ -98,6 +139,11 @@ stages:
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Invoke-NAVAppDBConversion.ps1'
         arguments: '-DatabaseName Dynamics2'
+    - task: DeleteFiles@1
+      displayName: 'Delete client directory'
+      inputs:
+        SourceFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Client\'
+        Contents: '**/*'
     - task: InlinePowershell@1
       displayName: 'Restart container with converted database'
       inputs:
@@ -124,28 +170,25 @@ stages:
                   }      
               } | Set-Content $composeYaml 
 
-          # delete .vsix to trigger client-copy
-          $SearchFolder = Join-Path $CurrentProject "\data\dynamics\Client\"
-          $vsixExt = (Get-ChildItem -Path $SearchFolder -Include *.vsix -Recurse).FullName
-          Remove-Item -Path $vsixExt
-
           Push-Location $CurrentProject
           (docker-compose -f "docker-compose.yml" down) 2> $null
           docker-compose -f "docker-compose.yml" up -d --build --no-color
 
           # wait until container is ready
-          while (-not ((Get-ChildItem -Path $SearchFolder -Include Finhlink.exe -Recurse).FullName) -or 
-            -not ((Get-ChildItem -Path $SearchFolder -Include *.vsix -Recurse).FullName)) { 
+          $ClientDirectory = Join-Path $CurrentProject "\data\dynamics\Client\"
+          while (-not ((Get-ChildItem -Path $ClientDirectory -Include Finhlink.exe -Recurse).FullName) -or 
+            -not ((Get-ChildItem -Path $ClientDirectory -Include *.vsix -Recurse).FullName)) { 
             Write-Host "." -NoNewline
             Start-Sleep -Seconds 2
           }
         ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
       continueOnError: true
-      
     - task: PowerShell@2
       displayName: 'Publish System and System Application'
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Publish-SystemApp.ps1'
+        errorActionPreference: continue
+        ignoreLASTEXITCODE: true
     - task: PowerShell@2
       displayName: 'Publish Base Application'
       inputs:
@@ -156,7 +199,6 @@ stages:
       inputs:
         filePath: '$(BaseFolder)\$(ProjectName)\links\PublishAndInstall-App.ps1'
         arguments: -RunUpgrade -Name "Application" -appFileInContainer "C:\dl\onprem\*\de\Applications\Application\Source\Microsoft_Application.app" -Scope Global
-
     - task: PowerShell@2
       displayName: 'PublishAllApps'
       inputs:
