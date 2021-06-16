@@ -121,6 +121,9 @@ stages:
           $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json"
           $appJSON = @{}
           $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
+          # update BE-terna Controladdins version in dependencies
+          $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-terna Controladdins" }
+          $depNode.version = $controladdinVersion
           # update version
           $appJSON.version = $appJSON.version+$(Build.BuildId)
           $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
@@ -135,9 +138,6 @@ stages:
           # update BE-Fashion version in dependencies
           $depNode = $appJSON2.dependencies | where { $_.Name -eq "BE-Fashion" }
           $depNode.version = $appJSON.version
-          # update BE-terna Controladdins version in dependencies
-          $depNode = $appJSON2.dependencies | where { $_.Name -eq "BE-terna Controladdins" }
-          $depNode.version = $controladdinVersion
           # update version
           $appJSON2.version = $appJSON2.version+$(Build.BuildId)
           $appJSON2.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
