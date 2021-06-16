@@ -10,7 +10,12 @@
     "help": "https://www.be-terna.com/be-fashion/manual/",
     "url": "https://www.be-terna.com/be-fashion/",
     "logo": "images/logo.png",
-    "dependencies": [],
+    "dependencies": [{
+        "id": "b7410277-5d42-4ef0-84a6-d7094455e1aa",
+        "name": "BE-terna Controladdins",
+        "publisher": "BE-terna GmbH",
+        "version": "18.1.24822.26330"
+    }],
     "screenshots": [],
     "platform": "18.0.0.0",
     "application": "18.2.0.0",
