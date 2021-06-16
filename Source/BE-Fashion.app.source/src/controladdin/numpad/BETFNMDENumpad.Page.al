@@ -15,7 +15,7 @@ page 5407675 "BET FN MDE Numpad"
     {
         area(content)
         {
-            usercontrol(Numpad; "BET FN Numpad")
+            usercontrol(BETADDNumpad; "BET ADD Numpad")
             {
                 ApplicationArea = All;
 
@@ -40,8 +40,8 @@ page 5407675 "BET FN MDE Numpad"
 
     local procedure InitializeNumpad()
     begin
-        CurrPage.Numpad.Create();
-        CurrPage.Numpad.Value(0);
+        CurrPage.BETADDNumpad.Create();
+        CurrPage.BETADDNumpad.Value(0);
     end;
 
     local procedure ValidateNumpad(NewValue: Decimal)
@@ -59,7 +59,7 @@ page 5407675 "BET FN MDE Numpad"
     begin
         CurrPage.Caption(RecordQtyLbl);
         Value := InitValue;
-        CurrPage.Numpad.Value(InitValue);
+        CurrPage.BETADDNumpad.Value(InitValue);
 
         //Ein Datensatz wg. Lookup
         Rec.Init();

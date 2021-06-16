@@ -15,7 +15,7 @@ page 5079417 "BET FN TextEditor Demo"
         {
             group(GroupName)
             {
-                usercontrol(TextEditor; "BET FN TextEditor")
+                usercontrol(BETADDTextEditor; "BET ADD TextEditor")
                 {
                     ApplicationArea = All;
 
@@ -23,7 +23,7 @@ page 5079417 "BET FN TextEditor Demo"
                     var
                         Config: JsonObject;
                     begin
-                        CurrPage.TextEditor.Create(Config);
+                        CurrPage.BETADDTextEditor.Create(Config);
                     end;
 
                     trigger OnValidate(Text: Text)

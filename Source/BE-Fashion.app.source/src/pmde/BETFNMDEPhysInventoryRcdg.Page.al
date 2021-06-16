@@ -19,11 +19,11 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     {
         area(content)
         {
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -37,7 +37,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -51,7 +51,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                     ValidateScanField(Value);
                 end;
             }
-            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
                 ApplicationArea = All;
 
@@ -219,14 +219,14 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         if TempMDEProcess_GTT."Location Code" <> '' then begin
             ScanState_G := ScanState_G::"Phys.Inventory";
 
-            CurrPage.Button.Create();
-            CurrPage.Button.Text(WarehouseReceiptLbl);
+            CurrPage.BETADDButton.Create();
+            CurrPage.BETADDButton.Text(WarehouseReceiptLbl);
             // Format(NodeID_G::GuidingButtonID)
         end else begin
             ScanState_G := ScanState_G::Location;
 
-            CurrPage.Button.Create();
-            CurrPage.Button.Text(ChooseLocationLbl);
+            CurrPage.BETADDButton.Create();
+            CurrPage.BETADDButton.Text(ChooseLocationLbl);
             // Format(NodeID_G::GuidingButtonID)
         end;
         Cancel_G := false;
@@ -260,13 +260,13 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         //Anzeige je Nach Status
         if TempMDEProcess_GTT."Location Code" <> '' then begin
             ScanState_G := ScanState_G::"Phys.Inventory";
-            CurrPage.ScanField.Create();
-            CurrPage.ScanField.Title(ChooseWarehouseReceiptLbl);
+            CurrPage.BETADDScanField.Create();
+            CurrPage.BETADDScanField.Title(ChooseWarehouseReceiptLbl);
             // Format(NodeID_G::PutBoxID), '', 'keypressevent:true,scanactive:false');
         end else begin
             ScanState_G := ScanState_G::Location;
-            CurrPage.ScanField.Create();
-            CurrPage.ScanField.Title(LocationLbl);
+            CurrPage.BETADDScanField.Create();
+            CurrPage.BETADDScanField.Title(LocationLbl);
             // Format(NodeID_G::PutBoxID), '', 'keypressevent:true,scanactive:false');
         end;
         Cancel_G := false;
@@ -290,8 +290,8 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     var
         CancelLbl: Label 'Cancel Active/Cancel Inactive';
     begin
-        CurrPage.ToggleSwitch.Create();
-        CurrPage.ToggleSwitch.Text(CancelLbl);
+        CurrPage.BETADDToggleSwitch.Create();
+        CurrPage.BETADDToggleSwitch.Text(CancelLbl);
         // Format(NodeID_G::ToggleSwitchID)
         Cancel_G := false;
     end;
@@ -304,9 +304,9 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         end;
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType")
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType")
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50);
     end;
 
@@ -318,12 +318,12 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         MDEProcess_PT.TestField("Phys. Inventory Order No.");
         MDEProcess_PT.TestField("Phys. Inventory Recording No.");
         if MDEPhysInventoryMgt_LC.ScannedItemCodeIsValid(MDEProcess_PT, TempMDEProcess_GTT, Value_P, ErrorMessage_L, Cancel_G) then begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Success);
+            PlaySound(Enum::"BET ADD AudioType"::Success);
         end else begin
             Message(ErrorMessage_L);
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error);
+            PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -332,17 +332,17 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         ErrorMessage_L: Text;
     begin
         if MDEPhysInventoryMgt_LC.LocationCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Success);
-            CurrPage.Button.Text(InventoryOrderLbl);
+            PlaySound(Enum::"BET ADD AudioType"::Success);
+            CurrPage.BETADDButton.Text(InventoryOrderLbl);
 
-            CurrPage.ScanField.Text('');
-            CurrPage.ScanField.Title(InventoryOrderLbl);
+            CurrPage.BETADDScanField.Text('');
+            CurrPage.BETADDScanField.Title(InventoryOrderLbl);
             ScanState_G := ScanState_G::"Phys.Inventory";
         end else begin
             Message(ErrorMessage_L);
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error);
+            PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
     local procedure PhysInventoryScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -351,17 +351,17 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         ErrorMessage_L: Text;
     begin
         if MDEPhysInventoryMgt_LC.PhysInvOrderCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Success);
-            CurrPage.Button.Text(newRecordingLbl);
+            PlaySound(Enum::"BET ADD AudioType"::Success);
+            CurrPage.BETADDButton.Text(newRecordingLbl);
 
-            CurrPage.ScanField.Text('');
-            CurrPage.ScanField.Title(RecordingLbl);
+            CurrPage.BETADDScanField.Text('');
+            CurrPage.BETADDScanField.Title(RecordingLbl);
             ScanState_G := ScanState_G::Recording;
         end else begin
             Message(ErrorMessage_L);
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error);
+            PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
     local procedure RecordingScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -370,18 +370,18 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         ErrorMessage_L: Text;
     begin
         if MDEPhysInventoryMgt_LC.PhysInvRecordingCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Success);
-            CurrPage.Button.Text(newRecordingLbl);
+            PlaySound(Enum::"BET ADD AudioType"::Success);
+            CurrPage.BETADDButton.Text(newRecordingLbl);
 
-            CurrPage.ScanField.Text('');
-            CurrPage.ScanField.Title(ItemLbl);
+            CurrPage.BETADDScanField.Text('');
+            CurrPage.BETADDScanField.Title(ItemLbl);
 
             ScanState_G := ScanState_G::Item;
         end else begin
             Message(ErrorMessage_L);
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error);
+            PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
     local procedure ShowScanResult(var MDEProcess_PT: Record "BET FN MDE Process")
@@ -404,7 +404,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin
         MDEPhysInventoryMgt_LC.CreateNewPhysInvtRecording(MDEProcess_PT);
-        CurrPage.ToggleSwitch.State(false);
+        CurrPage.BETADDToggleSwitch.State(false);
         Cancel_G := false;
         ScanState_G := ScanState_G::Item
     end;

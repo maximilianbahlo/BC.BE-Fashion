@@ -14,11 +14,11 @@ page 5407721 "BET FN MDE Bin Information"
     {
         area(content)
         {
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -32,7 +32,7 @@ page 5407721 "BET FN MDE Bin Information"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -126,10 +126,10 @@ page 5407721 "BET FN MDE Bin Information"
     /// </summary>
     local procedure InitializeButton()
     begin
-        CurrPage.Button.Create();
-        CurrPage.Button.Text('Stellplatz');
-        CurrPage.Button.Width('100%');
-        CurrPage.Button.Color(Enum::"BET FN Controladdin Color"::Blue);
+        CurrPage.BETADDButton.Create();
+        CurrPage.BETADDButton.Text('Stellplatz');
+        CurrPage.BETADDButton.Width('100%');
+        CurrPage.BETADDButton.Color(Enum::"BET ADD Controladdin Color"::Blue);
         //   Format(NodeID_G::GuidingButtonID)
     end;
 
@@ -147,8 +147,8 @@ page 5407721 "BET FN MDE Bin Information"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.ScanField.Create();
-        CurrPage.ScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
+        CurrPage.BETADDScanField.Create();
+        CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
         //   'value:,title:' +  + ',icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true0');
         //   Format(NodeID_G::PutBoxID)
     end;
@@ -162,23 +162,23 @@ page 5407721 "BET FN MDE Bin Information"
         if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
             if Value_P <> '' then begin
                 if not MDEGeneralMgt_GC.LookUpBin(LocationCode_G, Bin_GT, Value_P) then
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value_P));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value_P));
                 Bin_GT.CalcFields("BET FN No Of Bin Contents");
             end;
         end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, '');
+            PlaySound(Enum::"BET ADD AudioType"::Error, '');
         end;
         ClearPutBox();
     end;
 
     local procedure ClearPutBox()
     begin
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         if Message_P <> '' then begin

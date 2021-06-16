@@ -14,11 +14,11 @@ page 5407723 "BET FN MDE Package Information"
     {
         area(content)
         {
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -32,7 +32,7 @@ page 5407723 "BET FN MDE Package Information"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -167,9 +167,9 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure InitializeButton()
     begin
-        CurrPage.Button.Create();
-        CurrPage.Button.Text('Paket');
-        CurrPage.Button.Width('100%');
+        CurrPage.BETADDButton.Create();
+        CurrPage.BETADDButton.Text('Paket');
+        CurrPage.BETADDButton.Width('100%');
         // Format(NodeID_G::GuidingButtonID)
     end;
 
@@ -183,8 +183,8 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.ScanField.Create();
-        CurrPage.ScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
+        CurrPage.BETADDScanField.Create();
+        CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
         // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true
     end;
 
@@ -193,10 +193,10 @@ page 5407723 "BET FN MDE Package Information"
         if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
             if Value <> '' then begin
                 if not MDEGeneralMgt_GC.LookUpPackage(PackageHeader_GT, Value) then
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value));
             end;
         end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, '');
+            PlaySound(Enum::"BET ADD AudioType"::Error, '');
         end;
 
         UpdateValues();
@@ -205,12 +205,12 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         if Message_P <> '' then begin

@@ -10,26 +10,26 @@ page 5079418 "BET FN DragDrop Area"
         {
             group(GroupName)
             {
-                usercontrol(DragDrop; "BET FN Drag Drop")
+                usercontrol(BETADDDragDrop; "BET ADD Drag Drop")
                 {
                     ApplicationArea = All;
 
                     trigger OnReady()
                     begin
-                        CurrPage.DragDrop.Create();
+                        CurrPage.BETADDDragDrop.Create();
                     end;
 
                     trigger OnInitializeTransfer(Filename: Text)
                     begin
                         Clear(BETFNFileDropManagement);
                         BETFNFileDropManagement.InitializeTransfer(Filename);
-                        CurrPage.DragDrop.Transfer(Filename);
+                        CurrPage.BETADDDragDrop.Transfer(Filename);
                     end;
 
                     trigger OnTransfer(Data: Text)
                     begin
                         BETFNFileDropManagement.Transfer(Data);
-                        CurrPage.DragDrop.Transfer(BETFNFileDropManagement.GetCurrentFileName());
+                        CurrPage.BETADDDragDrop.Transfer(BETFNFileDropManagement.GetCurrentFileName());
                     end;
 
                     trigger OnFinalizeTransfer()

@@ -12,11 +12,11 @@ page 5407720 "BET FN MDE SKU Information"
     {
         area(content)
         {
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -30,7 +30,7 @@ page 5407720 "BET FN MDE SKU Information"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -158,9 +158,9 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure InitializeButton()
     begin
-        CurrPage.Button.Create();
-        CurrPage.Button.Text('Scanne/Erfasse Lagerort');
-        CurrPage.Button.Width('100%');
+        CurrPage.BETADDButton.Create();
+        CurrPage.BETADDButton.Text('Scanne/Erfasse Lagerort');
+        CurrPage.BETADDButton.Width('100%');
         //   Format(NodeID_G::GuidingButtonID),
     end;
 
@@ -175,8 +175,8 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.ScanField.Create();
-        CurrPage.ScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
+        CurrPage.BETADDScanField.Create();
+        CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
         //   Format(NodeID_G::PutBoxID),
         //   icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true' 
     end;
@@ -206,10 +206,10 @@ page 5407720 "BET FN MDE SKU Information"
                 end;
                 if HasError_L then begin
                     ClearPutBox();
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
                 end;
             end else begin
-                PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
+                PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
             end;
             EAN_GT.CalcFields(Inventory);
         end;
@@ -218,12 +218,12 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         case ErrorOption_G of
@@ -258,7 +258,7 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure UpdatePutBox()
     begin
-        CurrPage.ScanField.Text('Scanne/Erfasse Barcode');
+        CurrPage.BETADDScanField.Text('Scanne/Erfasse Barcode');
     end;
 
     #region Scan

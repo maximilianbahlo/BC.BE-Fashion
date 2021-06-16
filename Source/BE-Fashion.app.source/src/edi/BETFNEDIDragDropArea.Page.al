@@ -16,25 +16,25 @@ page 5079471 "BET FN EDI DragDrop Area"
     {
         area(Content)
         {
-            usercontrol(DragDrop; "BET FN Drag Drop")
+            usercontrol(BETADDDragDrop; "BET ADD Drag Drop")
             {
                 ApplicationArea = All;
 
                 trigger OnReady()
                 begin
-                    CurrPage.DragDrop.Create();
+                    CurrPage.BETADDDragDrop.Create();
                 end;
 
                 trigger OnInitializeTransfer(FileName: Text)
                 begin
                     BETFNDragDropManagement.InitializeTransfer(FileName);
-                    CurrPage.DragDrop.Transfer(FileName);
+                    CurrPage.BETADDDragDrop.Transfer(FileName);
                 end;
 
                 trigger OnTransfer(Data: Text)
                 begin
                     BETFNDragDropManagement.Transfer(Data);
-                    CurrPage.DragDrop.Transfer(BETFNDragDropManagement.GetCurrentFileName());
+                    CurrPage.BETADDDragDrop.Transfer(BETFNDragDropManagement.GetCurrentFileName());
                 end;
 
                 trigger OnFinalizeTransfer()

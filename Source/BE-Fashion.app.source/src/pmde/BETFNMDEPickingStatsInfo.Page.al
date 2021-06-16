@@ -12,11 +12,11 @@ page 5407726 "BET FN MDE Picking Stats Info"
     {
         area(content)
         {
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -30,7 +30,7 @@ page 5407726 "BET FN MDE Picking Stats Info"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -44,7 +44,7 @@ page 5407726 "BET FN MDE Picking Stats Info"
                     ValidateScanField(Value);
                 end;
             }
-            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
                 ApplicationArea = All;
 
@@ -154,9 +154,9 @@ page 5407726 "BET FN MDE Picking Stats Info"
 
     local procedure InitializeButton()
     begin
-        CurrPage.Button.Create();
-        CurrPage.Button.Text(LogisticDocumentLbl);
-        CurrPage.Button.Width('100%');
+        CurrPage.BETADDButton.Create();
+        CurrPage.BETADDButton.Text(LogisticDocumentLbl);
+        CurrPage.BETADDButton.Width('100%');
         // Format(NodeID_G::GuidingButtonID)
     end;
 
@@ -169,8 +169,8 @@ page 5407726 "BET FN MDE Picking Stats Info"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.ScanField.Create();
-        CurrPage.ScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
+        CurrPage.BETADDScanField.Create();
+        CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
         // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true');
     end;
 
@@ -179,12 +179,12 @@ page 5407726 "BET FN MDE Picking Stats Info"
         if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
             if Value <> '' then begin
                 if not MDEInformationMgt_GC.LookUpLogisticDocument(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT, Value, LogisticType_G) then
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value))
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value))
                 else
                     CalcValues();
             end;
         end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, '');
+            PlaySound(Enum::"BET ADD AudioType"::Error, '');
         end;
         ClearPutBox();
     end;
@@ -193,9 +193,9 @@ page 5407726 "BET FN MDE Picking Stats Info"
     var
         SwitchDocTypLbl: Label 'Whse.Shipment/Picking';
     begin
-        CurrPage.ToggleSwitch.Create();
-        CurrPage.ToggleSwitch.Text(SwitchDocTypLbl);
-        CurrPage.ToggleSwitch.State(true);
+        CurrPage.BETADDToggleSwitch.Create();
+        CurrPage.BETADDToggleSwitch.Text(SwitchDocTypLbl);
+        CurrPage.BETADDToggleSwitch.State(true);
         // Format(NodeID_G::ToggleSwitch)    
     end;
 
@@ -210,12 +210,12 @@ page 5407726 "BET FN MDE Picking Stats Info"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         if Message_P <> '' then begin

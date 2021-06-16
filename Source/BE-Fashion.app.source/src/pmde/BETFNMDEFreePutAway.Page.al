@@ -14,15 +14,15 @@ page 5407678 "BET FN MDE Free Put Away"
     {
         area(content)
         {
-            usercontrol(FocusHandler; "BET FN FocusHandler")
+            usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -36,7 +36,7 @@ page 5407678 "BET FN MDE Free Put Away"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -50,7 +50,7 @@ page 5407678 "BET FN MDE Free Put Away"
                     ValidateScanField(Value);
                 end;
             }
-            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
                 ApplicationArea = All;
 
@@ -188,9 +188,9 @@ page 5407678 "BET FN MDE Free Put Away"
     local procedure InitializeButton()
     begin
         // Format(NodeID_G::GuidingButtonID)
-        CurrPage.Button.Create();
-        CurrPage.Button.Text(FreePutAwayLbl);
-        CurrPage.Button.Width('100%');
+        CurrPage.BETADDButton.Create();
+        CurrPage.BETADDButton.Text(FreePutAwayLbl);
+        CurrPage.BETADDButton.Width('100%');
     end;
 
     local procedure ValidateButton()
@@ -205,9 +205,9 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.ScanField.Create();
-        CurrPage.ScanField.Title(ScanLocationLbl);
-        CurrPage.ScanField.Disable();
+        CurrPage.BETADDScanField.Create();
+        CurrPage.BETADDScanField.Title(ScanLocationLbl);
+        CurrPage.BETADDScanField.Disable();
         // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
     end;
 
@@ -240,19 +240,19 @@ page 5407678 "BET FN MDE Free Put Away"
                 UpdatePutBox();
                 if HasError_L then begin
                     ClearPutBox();
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value, MDEFreeMovementMgt_GC.GetFreePutAwayCaption()));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value, MDEFreeMovementMgt_GC.GetFreePutAwayCaption()));
                 end;
             end;
         end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(ScanValueIsNotValidErr, Value, MDEFreeMovementMgt_GC.GetFreePutAwayCaption()));
+            PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(ScanValueIsNotValidErr, Value, MDEFreeMovementMgt_GC.GetFreePutAwayCaption()));
         end;
         ClearPutBox();
     end;
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.ToggleSwitch.Create();
-        CurrPage.ToggleSwitch.Text(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Create();
+        CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
         // Format(NodeID_G::ToggleSwitch)
     end;
 
@@ -264,14 +264,14 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     var
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         case ErrorOption_G of
@@ -303,12 +303,12 @@ page 5407678 "BET FN MDE Free Put Away"
     local procedure UpdatePutBox()
     begin
         if TempMDEProcess_GTT."Transfer Bin Code" = '' then begin
-            CurrPage.ScanField.Title('Scanne/Erfasse Quell-Stellplatz');
+            CurrPage.BETADDScanField.Title('Scanne/Erfasse Quell-Stellplatz');
         end else
             if TempMDEProcess_GTT.Barcode = '' then begin
-                CurrPage.ScanField.Title('Scanne/Erfasse Barcode');
+                CurrPage.BETADDScanField.Title('Scanne/Erfasse Barcode');
             end else begin
-                CurrPage.ScanField.Title('Scanne/Erfasse Ziel-Stellplatz');
+                CurrPage.BETADDScanField.Title('Scanne/Erfasse Ziel-Stellplatz');
             end;
     end;
 
@@ -365,9 +365,9 @@ page 5407678 "BET FN MDE Free Put Away"
         end;
 
         if not TempMDEProcess_GTT."Is Cancel" then begin
-            CurrPage.ToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
-            CurrPage.ToggleSwitch.State(false);
-            CurrPage.ToggleSwitch.Enable();
+            CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+            CurrPage.BETADDToggleSwitch.State(false);
+            CurrPage.BETADDToggleSwitch.Enable();
         end;
     end;
 }

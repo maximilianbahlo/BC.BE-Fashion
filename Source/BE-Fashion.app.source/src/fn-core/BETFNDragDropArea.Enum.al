@@ -1,7 +1,7 @@
 /// <summary>
 /// Defines the areas where the DragDrop feature shall be used.
 /// </summary>
-enum 5079222 "BET FN DragDrop Area" implements "BET FN DragDrop"
+enum 5079222 "BET FN DragDrop Area" implements "BET ADD DragDrop"
 {
     Extensible = true;
 
@@ -11,7 +11,7 @@ enum 5079222 "BET FN DragDrop Area" implements "BET FN DragDrop"
     value(0; EDI)
     {
         Caption = 'EDI';
-        Implementation = "BET FN DragDrop" = "BET FN EDI DragDrop Management";
+        Implementation = "BET ADD DragDrop" = "BET FN EDI DragDrop Management";
     }
 
     /// <summary>
@@ -20,6 +20,6 @@ enum 5079222 "BET FN DragDrop Area" implements "BET FN DragDrop"
     value(1; "Fashion Documents")
     {
         Caption = 'Fashion Documents';
-        Implementation = "BET FN DragDrop" = "BET FN FNDoc DragDrop Mgt";
+        Implementation = "BET ADD DragDrop" = "BET FN FNDoc DragDrop Mgt";
     }
 }

@@ -16,11 +16,11 @@ page 5407725 "BET FN MDE Picking Carrg Info"
     {
         area(content)
         {
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -34,7 +34,7 @@ page 5407725 "BET FN MDE Picking Carrg Info"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -131,9 +131,9 @@ page 5407725 "BET FN MDE Picking Carrg Info"
 
     local procedure InitializeButton()
     begin
-        CurrPage.Button.Create();
-        CurrPage.Button.Text('Kommissionierwagen');
-        CurrPage.Button.Width('100%');
+        CurrPage.BETADDButton.Create();
+        CurrPage.BETADDButton.Text('Kommissionierwagen');
+        CurrPage.BETADDButton.Width('100%');
         // Format(NodeID_G::GuidingButtonID)
     end;
 
@@ -147,8 +147,8 @@ page 5407725 "BET FN MDE Picking Carrg Info"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.ScanField.Create();
-        CurrPage.ScanField.Title(MDEInformationMgt_GC.GetPickingCarriageCaption());
+        CurrPage.BETADDScanField.Create();
+        CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetPickingCarriageCaption());
         // Format(NodeID_G::PutBoxID)icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true0');
     end;
 
@@ -158,26 +158,26 @@ page 5407725 "BET FN MDE Picking Carrg Info"
             Clear(Rec);
             if Value <> '' then begin
                 if not MDEMultiPickWhseMgt_GC.LookupPickingCarriage(PickingCarriageHeader_GT, Value, 6) then begin
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, MDEInformationMgt_GC.GetPickingCarriageCaption(), Value));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, MDEInformationMgt_GC.GetPickingCarriageCaption(), Value));
                 end else begin
                     InsertPickingCarriageToShow();
                 end;
 
             end;
         end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, '');
+            PlaySound(Enum::"BET ADD AudioType"::Error, '');
         end;
         ClearPutBox();
     end;
 
     local procedure ClearPutBox()
     begin
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         if Message_P <> '' then begin

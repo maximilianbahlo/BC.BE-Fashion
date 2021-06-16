@@ -18,11 +18,11 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     {
         area(content)
         {
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -36,7 +36,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -286,7 +286,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
                         ErrorOption_G := ErrorOption_G::"Fehler in CU";
                         ClearPutBox();
-                        PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, '');
+                        PlaySound(Enum::"BET ADD AudioType"::ErrorScan, '');
                         TempMDEProcess_GTT."Is Stock Out" := false;
                     end;
                     DeactivateScan_G := false;
@@ -324,9 +324,9 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure InitializeButton()
     begin
-        CurrPage.Button.Create();
-        CurrPage.Button.Text(PickingCarriageLbl);
-        CurrPage.Button.Width('100%');
+        CurrPage.BETADDButton.Create();
+        CurrPage.BETADDButton.Text(PickingCarriageLbl);
+        CurrPage.BETADDButton.Width('100%');
         // Format(NodeID_G::GuidingButtonID)
     end;
 
@@ -346,15 +346,15 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     begin
         //wenn alles befüllt, dann direkt starte mit Container oder EAN
         if (TempMDEProcess_GTT."Source Document No." <> '') and (TempMDEProcess_GTT."Picking Carriage No." <> '') then begin
-            CurrPage.ScanField.Create();
-            CurrPage.ScanField.Title(RecordBinLbl);
-            CurrPage.ScanField.Disable();
+            CurrPage.BETADDScanField.Create();
+            CurrPage.BETADDScanField.Title(RecordBinLbl);
+            CurrPage.BETADDScanField.Disable();
             // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true
 
         end else begin
-            CurrPage.ScanField.Create();
-            CurrPage.ScanField.Title(ScanRecordPickingCarriageLbl);
-            CurrPage.ScanField.Disable();
+            CurrPage.BETADDScanField.Create();
+            CurrPage.BETADDScanField.Title(ScanRecordPickingCarriageLbl);
+            CurrPage.BETADDScanField.Disable();
             // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true
         end;
     end;
@@ -366,7 +366,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         // bei deaktiviertem Scanner kein Event
         if DeactivateScan_G then begin
             ClearPutBox();
-            CurrPage.SoundHandler.Play(Enum::"BET FN BET FN AudioType"::ErrorScan);
+            CurrPage.BETADDSoundHandler.Play(Enum::"BET ADD AudioType"::ErrorScan);
             exit;
         end;
 
@@ -396,7 +396,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 end;
                 if HasError_L then begin
                     ClearPutBox();
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value));
                 end;
             end;
         end;
@@ -408,12 +408,12 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.ScanField.Title('');
+        CurrPage.BETADDScanField.Title('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         case ErrorOption_G of
@@ -450,26 +450,26 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     local procedure UpdatePutBox()
     begin
         if TempMDEProcess_GTT."Picking Carriage No." = '' then begin
-            CurrPage.ScanField.Text('');
-            CurrPage.ScanField.Title('Scanne/Erfasse Waagennummer');
-            CurrPage.ScanField.Disable();
+            CurrPage.BETADDScanField.Text('');
+            CurrPage.BETADDScanField.Title('Scanne/Erfasse Waagennummer');
+            CurrPage.BETADDScanField.Disable();
             // icon:keyboard,theme:default,keypressevent:true,scanActive:true');
         end else
             if TempMDEProcess_GTT."Bin Code" = '' then begin
-                CurrPage.ScanField.Text('');
-                CurrPage.ScanField.Title('Erfasse Stellplatz');
-                CurrPage.ScanField.Disable();
+                CurrPage.BETADDScanField.Text('');
+                CurrPage.BETADDScanField.Title('Erfasse Stellplatz');
+                CurrPage.BETADDScanField.Disable();
                 // icon:keyboard,theme:default,keypressevent:true,scanActive:true');
             end else
                 if TempMDEProcess_GTT.Barcode = '' then begin
-                    CurrPage.ScanField.Text('');
-                    CurrPage.ScanField.Title('Erfasse Barcode');
-                    CurrPage.ScanField.Disable();
+                    CurrPage.BETADDScanField.Text('');
+                    CurrPage.BETADDScanField.Title('Erfasse Barcode');
+                    CurrPage.BETADDScanField.Disable();
                     // icon:keyboard,theme:default,keypressevent:true,scanActive:true');
                 end else begin
-                    CurrPage.ScanField.Text('');
-                    CurrPage.ScanField.Title('Erfasse Behälternr.');
-                    CurrPage.ScanField.Disable();
+                    CurrPage.BETADDScanField.Text('');
+                    CurrPage.BETADDScanField.Title('Erfasse Behälternr.');
+                    CurrPage.BETADDScanField.Disable();
                     // icon:keyboard,theme:default,keypressevent:true,scanActive:true');
                 end;
     end;

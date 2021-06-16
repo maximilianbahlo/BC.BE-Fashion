@@ -14,13 +14,13 @@ page 5079400 "BET FN SignatureField Demo"
         {
             group(GroupName)
             {
-                usercontrol(SignatureField; "BET FN SignatureField")
+                usercontrol(BETADDSignatureField; "BET ADD SignatureField")
                 {
                     ApplicationArea = All;
 
                     trigger OnReady()
                     begin
-                        CurrPage.SignatureField.Create();
+                        CurrPage.BETADDSignatureField.Create();
                     end;
 
                     trigger OnValidate(Value: Text)
@@ -45,7 +45,7 @@ page 5079400 "BET FN SignatureField Demo"
 
                 trigger OnAction()
                 begin
-                    CurrPage.SignatureField.Validate();
+                    CurrPage.BETADDSignatureField.Validate();
                 end;
             }
         }

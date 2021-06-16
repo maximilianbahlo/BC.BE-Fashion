@@ -67,7 +67,7 @@ page 5407685 "BET FN Scan Check Brick"
                         Clear(Scan_G);
                         Cancel_G := false;
                         CurrPage.Update(false);
-                        CurrPage.FocusHandler.Focus(BarcodeScanCapLbl);
+                        CurrPage.BETADDFocusHandler.Focus(BarcodeScanCapLbl);
 
                     end;
                 }
@@ -221,7 +221,7 @@ page 5407685 "BET FN Scan Check Brick"
                         BlankZero = true;
                         Caption = 'Differenzmenge';
                     }
-                    usercontrol(FocusHandler; "BET FN FocusHandler")
+                    usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
                     {
                         ApplicationArea = All;
                     }
@@ -693,7 +693,7 @@ page 5407685 "BET FN Scan Check Brick"
     begin
         Qty_G := 1;
         SetGlobals(ScanCheckHeader_GT);
-        CurrPage.FocusHandler.Focus(BarcodeScanCapLbl);
+        CurrPage.BETADDFocusHandler.Focus(BarcodeScanCapLbl);
     end;
 
     var

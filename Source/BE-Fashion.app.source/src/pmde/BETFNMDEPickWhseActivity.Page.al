@@ -21,11 +21,11 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     {
         area(content)
         {
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -39,7 +39,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -53,7 +53,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     ValidateScanField(Value);
                 end;
             }
-            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
                 ApplicationArea = All;
 
@@ -285,7 +285,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
                         ErrorOption_G := ErrorOption_G::"Fehler in CU";
                         ClearPutBox();
-                        PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, '');
+                        PlaySound(Enum::"BET ADD AudioType"::ErrorScan, '');
                         TempMDEProcess_GTT."Is Stock Out" := false;
                     end;
                     DeactivateScan_G := false;
@@ -342,9 +342,9 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure InitializeButton()
     begin
-        CurrPage.Button.Create();
-        CurrPage.Button.Text(PickLbl);
-        CurrPage.Button.Width('100%');
+        CurrPage.BETADDButton.Create();
+        CurrPage.BETADDButton.Text(PickLbl);
+        CurrPage.BETADDButton.Width('100%');
         // Format(NodeID_G::GuidingButtonID)
     end;
 
@@ -365,27 +365,27 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
         if FromExternal_G then begin
             if TempMDEProcess_GTT."Curr. Package to Pick in" = '' then begin
-                CurrPage.ScanField.Create();
-                CurrPage.ScanField.Title(RegisterPackageLbl);
-                CurrPage.ScanField.Disable();
+                CurrPage.BETADDScanField.Create();
+                CurrPage.BETADDScanField.Title(RegisterPackageLbl);
+                CurrPage.BETADDScanField.Disable();
                 // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.ScanField.Create();
-                    CurrPage.ScanField.Title(RecordBinLbl);
-                    CurrPage.ScanField.Disable();
+                    CurrPage.BETADDScanField.Create();
+                    CurrPage.BETADDScanField.Title(RecordBinLbl);
+                    CurrPage.BETADDScanField.Disable();
                     // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
                 end else begin
-                    CurrPage.ScanField.Create();
-                    CurrPage.ScanField.Title(RecordBarcodeLbl);
-                    CurrPage.ScanField.Disable();
+                    CurrPage.BETADDScanField.Create();
+                    CurrPage.BETADDScanField.Title(RecordBarcodeLbl);
+                    CurrPage.BETADDScanField.Disable();
                     // Format(NodeID_G::PutBoxID), icon:keyboard,theme:default,keypressevent:true,scanActive:true');
                 end;
             end;
         end else begin
-            CurrPage.ScanField.Create();
-            CurrPage.ScanField.Title(ScanRecordPickLbl);
-            CurrPage.ScanField.Disable();
+            CurrPage.BETADDScanField.Create();
+            CurrPage.BETADDScanField.Title(ScanRecordPickLbl);
+            CurrPage.BETADDScanField.Disable();
             // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
         end;
     end;
@@ -436,7 +436,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                                 CheckAndCreateAwaitingPackage(TempMDEProcess_GTT, HasError_L, Value);//Paket muss angescannt werden (neu, oder vorhanden)?
                                 if HasError_L then begin
                                     ClearPutBox();
-                                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueNotValidMsg, Value, MDEPickWhseMgt_GC.GetWhseActPickCaption()));
+                                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueNotValidMsg, Value, MDEPickWhseMgt_GC.GetWhseActPickCaption()));
                                 end;
                             end;
                     end;
@@ -447,14 +447,14 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
                 if HasError_L then begin
                     ClearPutBox();
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueNotValidMsg, Value, MDEPickWhseMgt_GC.GetWhseActPickCaption()));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueNotValidMsg, Value, MDEPickWhseMgt_GC.GetWhseActPickCaption()));
                 end else begin
                     UpdatePutBoxID()
                 end;
 
             end;
         end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(ValueNotValidMsg, Value, MDEPickWhseMgt_GC.GetWhseActPickCaption()));
+            PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(ValueNotValidMsg, Value, MDEPickWhseMgt_GC.GetWhseActPickCaption()));
         end;
         UpdateQuantities();
         FillLines();
@@ -464,8 +464,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.ToggleSwitch.Create();
-        CurrPage.ToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+        CurrPage.BETADDToggleSwitch.Create();
+        CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
         // FORMAT(NodeID_G::ToggleSwitch)
     end;
 
@@ -481,16 +481,16 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     var
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
         Text001_L: Label 'Invalid value scanned.';
         Text002_L: Label 'Package or Carrier necessary.';
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         case ErrorOption_G of
@@ -537,26 +537,26 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     local procedure UpdatePutBoxID()
     begin
         if TempMDEProcess_GTT."Source Document No." = '' then begin
-            CurrPage.ScanField.Text('');
-            CurrPage.ScanField.Title('Scanne/Erfasse Kommissionierung');
-            CurrPage.ScanField.Disable();
+            CurrPage.BETADDScanField.Text('');
+            CurrPage.BETADDScanField.Title('Scanne/Erfasse Kommissionierung');
+            CurrPage.BETADDScanField.Disable();
             // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
         end else
             if TempMDEProcess_GTT."Curr. Package to Pick in" = '' then begin
-                CurrPage.ScanField.Text('');
-                CurrPage.ScanField.Title('Registriere Paket');
-                CurrPage.ScanField.Disable();
+                CurrPage.BETADDScanField.Text('');
+                CurrPage.BETADDScanField.Title('Registriere Paket');
+                CurrPage.BETADDScanField.Disable();
                 // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.ScanField.Text('');
-                    CurrPage.ScanField.Title('Erfasse Stellplatz');
-                    CurrPage.ScanField.Disable();
+                    CurrPage.BETADDScanField.Text('');
+                    CurrPage.BETADDScanField.Title('Erfasse Stellplatz');
+                    CurrPage.BETADDScanField.Disable();
                     // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
                 end else begin
-                    CurrPage.ScanField.Text('');
-                    CurrPage.ScanField.Title('Erfasse Barcode');
-                    CurrPage.ScanField.Disable();
+                    CurrPage.BETADDScanField.Text('');
+                    CurrPage.BETADDScanField.Title('Erfasse Barcode');
+                    CurrPage.BETADDScanField.Disable();
                     // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
                 end;
             end;
@@ -715,9 +715,9 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         end;
 
         if not TempMDEProcess_GTT."Is Cancel" then begin
-            CurrPage.ToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
-            CurrPage.ToggleSwitch.State(false);
-            CurrPage.ToggleSwitch.Enable();
+            CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+            CurrPage.BETADDToggleSwitch.State(false);
+            CurrPage.BETADDToggleSwitch.Enable();
             // FORMAT(NodeID_G::ToggleSwitch)
         end;
         UpdatePutBoxID();

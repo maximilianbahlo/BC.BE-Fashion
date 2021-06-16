@@ -15,7 +15,7 @@ page 5407688 "BET FN MDE Picture Preview"
     {
         area(content)
         {
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -29,7 +29,7 @@ page 5407688 "BET FN MDE Picture Preview"
                     ValidateButton();
                 end;
             }
-            usercontrol(Picture; "BET FN Picture")
+            usercontrol(BETADDPicture; "BET ADD Picture")
             {
                 ApplicationArea = All;
 
@@ -86,12 +86,12 @@ page 5407688 "BET FN MDE Picture Preview"
             Lenght_L := Base64Img_L.Length();
             if Lenght_L <> 0 then begin
                 if ShowMorePictures_G then begin
-                    CurrPage.Button.Create();
-                    CurrPage.Button.Text(NextPictureLbl);
+                    CurrPage.BETADDButton.Create();
+                    CurrPage.BETADDButton.Text(NextPictureLbl);
                     // Format(NodeID_G::NextButtonID)
                 end;
 
-                CurrPage.Picture.Create();
+                CurrPage.BETADDPicture.Create();
                 // Format(NodeID_G::ItemPictureID),'url:' + Format(Base64Img_L) + ',width:100%,height:auto,caption:' + StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
             end;
         end;

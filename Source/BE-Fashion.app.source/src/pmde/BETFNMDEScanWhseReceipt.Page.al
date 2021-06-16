@@ -16,15 +16,15 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     {
         area(content)
         {
-            usercontrol(FocusHandler; "BET FN FocusHandler")
+            usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(SoundHandler; "BET FN SoundHandler")
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(Button; "BET FN Button")
+            usercontrol(BETADDButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -38,7 +38,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                     ValidateButton();
                 end;
             }
-            usercontrol(ScanField; "BET FN ScanField")
+            usercontrol(BETADDScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -52,7 +52,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                     ValidateScanField(Value);
                 end;
             }
-            usercontrol(ToggleSwitch; "BET FN ToggleSwitch")
+            usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
                 ApplicationArea = All;
 
@@ -188,9 +188,9 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure InitializeButton()
     begin
-        CurrPage.Button.Create();
-        CurrPage.Button.Text(RecordWhseReceiptLbl);
-        CurrPage.Button.Width('100%');
+        CurrPage.BETADDButton.Create();
+        CurrPage.BETADDButton.Text(RecordWhseReceiptLbl);
+        CurrPage.BETADDButton.Width('100%');
         // Format(NodeID_G::GuidingButtonID)
     end;
 
@@ -225,9 +225,9 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.ScanField.Create();
-        CurrPage.ScanField.Title(ScanLocationLbl);
-        CurrPage.ScanField.Disable();
+        CurrPage.BETADDScanField.Create();
+        CurrPage.BETADDScanField.Title(ScanLocationLbl);
+        CurrPage.BETADDScanField.Disable();
         // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
     end;
 
@@ -263,18 +263,18 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                         else begin
                                 if Value <> '' then begin
                                     ClearPutBox();
-                                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value));
+                                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value));
                                 end;
                             end;
                     end;
                 end;
                 if HasError_L then begin
                     ClearPutBox();
-                    PlaySound(Enum::"BET FN BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
                 end;
             end;
         end else begin
-            PlaySound(Enum::"BET FN BET FN AudioType"::Error, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
+            PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
         end;
 
         UpdateStatistic();
@@ -285,8 +285,8 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.ToggleSwitch.Create();
-        CurrPage.ToggleSwitch.Text(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Create();
+        CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
         // Format(NodeID_G::ToggleSwitch)
     end;
 
@@ -308,17 +308,17 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.ScanField.Text('');
+        CurrPage.BETADDScanField.Text('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET FN BET FN AudioType"; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     var
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
         ScanValueIsNotValidErr: Label 'Invalid value scanned.';
         ChooseLocationErr: Label 'Select Location.';
         ChooseWhseReceiptErr: Label 'Wareneingang muss angegeben werden.';
     begin
-        CurrPage.SoundHandler.Play(BETFNAudioType);
+        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         case ErrorOption_G of
@@ -359,9 +359,9 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     begin
         case true of
             WarehouseReceiptHeader_GT."No." = '':
-                CurrPage.ScanField.Title('Scanne/Erfasse Wareneingang');
+                CurrPage.BETADDScanField.Title('Scanne/Erfasse Wareneingang');
             else
-                CurrPage.ScanField.Title('Scanne/Menge/Barcode');
+                CurrPage.BETADDScanField.Title('Scanne/Menge/Barcode');
         end;
     end;
 
@@ -428,9 +428,9 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
         end;
         if not MDEProcess_PTT."Is Cancel" then begin
-            CurrPage.ToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
-            CurrPage.ToggleSwitch.Enable();
-            CurrPage.ToggleSwitch.State(false);
+            CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+            CurrPage.BETADDToggleSwitch.Enable();
+            CurrPage.BETADDToggleSwitch.State(false);
         end;
     end;
 

@@ -13,7 +13,7 @@ page 5079401 "BET FN Scheduler Demo"
     {
         area(Content)
         {
-            usercontrol(Scheduler; "BET FN Scheduler")
+            usercontrol(BETADDScheduler; "BET ADD Scheduler")
             {
                 ApplicationArea = All;
 
@@ -36,8 +36,8 @@ page 5079401 "BET FN Scheduler Demo"
                     Event_L.Add('start', '2021-01-12');
                     Event_L.Add('end', '2021-01-18');
                     EventArray.Add(Event_L);
-                    CurrPage.Scheduler.Create();
-                    CurrPage.Scheduler.AddEvents(EventArray);
+                    CurrPage.BETADDScheduler.Create();
+                    CurrPage.BETADDScheduler.AddEvents(EventArray);
                 end;
 
                 trigger OnDateClick(Value: JsonObject)

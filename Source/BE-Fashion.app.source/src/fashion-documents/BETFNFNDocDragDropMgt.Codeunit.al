@@ -2,7 +2,7 @@
 /// Handles the Fashion document file transfer.
 /// 
 /// </summary>
-codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET FN DragDrop"
+codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
 {
     trigger OnRun()
     begin

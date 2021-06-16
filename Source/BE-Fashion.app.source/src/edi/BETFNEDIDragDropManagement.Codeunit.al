@@ -4,7 +4,7 @@
 /// 
 /// Modules: [edi]
 /// </summary>
-codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET FN DragDrop"
+codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
 {
     Access = Internal;
 

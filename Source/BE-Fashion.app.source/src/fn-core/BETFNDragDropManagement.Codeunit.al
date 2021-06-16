@@ -46,7 +46,7 @@ codeunit 5079266 "BET FN DragDrop Management"
     /// <param name="RecRec">The record reference of the source document.</param>
     procedure FinalizeTransfer(BETFNDragDropArea: Enum "BET FN DragDrop Area"; RecRef: RecordRef)
     var
-        BETFNDragDrop: Interface "BET FN DragDrop";
+        BETFNDragDrop: Interface "BET ADD DragDrop";
     begin
         BETFNDragDrop := BETFNDragDropArea;
         BETFNDragDrop.FinalizeTransfer(RecRef, GetData(), GetCurrentFileName());
