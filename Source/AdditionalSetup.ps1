@@ -7,6 +7,11 @@
         .\AdditionalSetup.ps1
 #>
 
+Param (
+    [string] 
+    $DependencyJSON = "BC.BE-Fashion\Source\dependency.json"
+)
+
 #Requires -RunAsAdministrator
 
 $SourcePath = Join-Path $PSScriptRoot "..\..\"
@@ -29,8 +34,8 @@ Write-Host "Copy dotnetpackages to BE-Fashion..." -ForegroundColor Magenta
 . (Join-Path $PSScriptRoot "..\..\..\..\..\links\GetMicrosoftDotNetPackages.ps1") -TargetDirectory "C:\Source\BC.BE-Fashion\Source\BE-Fashion.app.source"
 
 # Publish the current stack
-Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in the dependency-build.json (y/n):" -ForegroundColor Magenta
+Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in $DependencyJSON (y/n):" -ForegroundColor Magenta
 $confirmation = Read-Host
 if ($confirmation -eq 'y') {
-    . (Join-Path $PSScriptRoot "..\..\..\..\..\links\Publish-AllApps.ps1") -DependencyJSON "BC.BE-Fashion\Source\dependency-build.json"
+    . (Join-Path $PSScriptRoot "..\..\..\..\..\links\Publish-AllApps.ps1") -DependencyJSON $DependencyJSON
 }
