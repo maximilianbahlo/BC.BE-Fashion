@@ -114,7 +114,7 @@ stages:
       inputs:
         Script: |
           # Get BE-terna Controladdins version
-          $file = Get-Item -Path "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\"
+          $file = Get-Item -Path "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\BE-terna GmbH_BE-terna Controladdins_*.app"
           $controladdinVersion = ($file.BaseName -Split "_")[2]
           
           # Update BE-Fashion app.json
