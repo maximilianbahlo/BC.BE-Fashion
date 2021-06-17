@@ -405,6 +405,14 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     begin
         PurchaseLineFunctions_LC.FillBETFNVendorItemNo(Rec);
     end;
+    // OnValidateLineDiscountPercentOnAfterTestStatusOpen
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnValidateLineDiscountPercentOnAfterTestStatusOpen', '', false, false)]
+    local procedure OnValidateLineDisc_FN(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer; var IsHandled: Boolean)
 
+    var
+        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+    begin
+        PurchaseLineFunctions_LC.SetIsHandledOnOnValidateLineDiscountPercentOnAfterTestStatusOpen(PurchaseLine, IsHandled);
+    end;
 }
 

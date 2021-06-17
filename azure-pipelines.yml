@@ -113,10 +113,17 @@ stages:
       displayName: 'Update app.jsons'
       inputs:
         Script: |
+          # Get BE-terna Controladdins version
+          $file = Get-Item -Path "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\BE-terna GmbH_BE-terna Controladdins_*.app"
+          $controladdinVersion = ($file.BaseName -Split "_")[2]
+          
           # Update BE-Fashion app.json
           $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json"
           $appJSON = @{}
           $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
+          # update BE-terna Controladdins version in dependencies
+          $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-terna Controladdins" }
+          $depNode.version = $controladdinVersion
           # update version
           $appJSON.version = $appJSON.version+$(Build.BuildId)
           $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)

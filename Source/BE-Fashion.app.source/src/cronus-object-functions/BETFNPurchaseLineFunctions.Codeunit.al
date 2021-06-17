@@ -1244,5 +1244,45 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             end;
         end;
     end;
+
+    procedure SetIsHandledOnOnValidateLineDiscountPercentOnAfterTestStatusOpen(var PurchaseLine_PT: Record "Purchase Line"; var IsHandled: Boolean)
+    var
+        PurchHeader_LT: Record "Purchase Header";
+        CurrExchangeRate_LT: Record "Currency Exchange Rate";
+        DiscountAmountPerQty: Decimal;
+        OverheadRateFCY: Decimal;
+    begin
+        if (PurchaseLine_PT."No." = '') and (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) then begin
+
+            DiscountAmountPerQty := 0;
+            OverheadRateFCY := 0;
+            PurchHeader_LT.get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
+
+            if PurchaseLine_PT."VAT Calculation Type" = PurchaseLine_PT."VAT Calculation Type"::"Full VAT" then
+                PurchaseLine_PT."Unit Cost" := 0
+            else
+                if PurchHeader_LT."Prices Including VAT" then
+                    PurchaseLine_PT."Unit Cost" :=
+                      (PurchaseLine_PT."Direct Unit Cost" - DiscountAmountPerQty) * (1 + PurchaseLine_PT."Indirect Cost %" / 100) / (1 + PurchaseLine_PT."VAT %" / 100) +
+                      OverheadRateFCY - PurchaseLine_PT."VAT Difference"
+                else
+                    PurchaseLine_PT."Unit Cost" :=
+                      (PurchaseLine_PT."Direct Unit Cost" - DiscountAmountPerQty) * (1 + PurchaseLine_PT."Indirect Cost %" / 100) +
+                      OverheadRateFCY;
+
+
+            if PurchHeader_LT."Currency Code" <> '' then begin
+                PurchHeader_LT.TestField("Currency Factor");
+                PurchaseLine_PT."Unit Cost (LCY)" :=
+                  CurrExchangeRate_LT.ExchangeAmtFCYToLCY(
+                    PurchaseLine_PT.GetDate(), PurchHeader_LT."Currency Code",
+                    PurchaseLine_PT."Unit Cost", PurchHeader_LT."Currency Factor");
+            end else
+                PurchaseLine_PT."Unit Cost (LCY)" := PurchaseLine_PT."Unit Cost";
+            IsHandled := true;
+        end else
+            IsHandled := false;
+
+    end;
 }
 
