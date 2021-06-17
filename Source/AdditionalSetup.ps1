@@ -27,6 +27,10 @@ az login
 # Get latest BE-terna Controladdins
 # https://dev.azure.com/BE-terna-Development/BC.Controladdins
 Write-Host "Get latest BE-terna Controladdins..." -ForegroundColor Magenta
+$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dynamics\Source\BE-terna GmbH_BE-terna Controladdins_*.app")
+if($ExistingApp){
+    Remove-Item -Path $ExistingApp.FullName
+   }
 az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.Controladdins" --name "bc.controladdin-main" --version "*" --path $SourcePath
 
 # Copy dotnetpackages to BE-Fashion
