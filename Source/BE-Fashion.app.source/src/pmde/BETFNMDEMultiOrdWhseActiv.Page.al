@@ -327,7 +327,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(PickingCarriageLbl);
         CurrPage.BETADDButton.Width('100%');
-        // Format(NodeID_G::GuidingButtonID)
     end;
 
     local procedure ValidateButton()
@@ -348,14 +347,11 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         if (TempMDEProcess_GTT."Source Document No." <> '') and (TempMDEProcess_GTT."Picking Carriage No." <> '') then begin
             CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(RecordBinLbl);
-            CurrPage.BETADDScanField.Disable();
-            // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true
-
+            CurrPage.BETADDScanField.Enable();
         end else begin
             CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(ScanRecordPickingCarriageLbl);
-            CurrPage.BETADDScanField.Disable();
-            // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true
+            CurrPage.BETADDScanField.Enable();
         end;
     end;
 
@@ -370,7 +366,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             exit;
         end;
 
-        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then begin
@@ -387,11 +383,11 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                         ScannedValueIs_G::"Picking Carriage":
                             ScanPickingCarriage(Value, HasError_L);
                         ScannedValueIs_G::Bin:
-                            ScanBin(Value, HasError_L);
+                            StartProcess(Value, HasError_L);
                         ScannedValueIs_G::"Container No.":
-                            ScanContainerNo(Value, HasError_L);
+                            StartProcess(Value, HasError_L);
                         ScannedValueIs_G::EAN:
-                            ScanEAN(Value, HasError_L);
+                            StartProcess(Value, HasError_L);
                     end;
                 end;
                 if HasError_L then begin
@@ -432,19 +428,13 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure ActivateScan(Activate_P: Boolean)
     begin
-        // if Activate_P then begin
-        //     DeactivateScan_G := not Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'false')
-        // end else begin
-        //     DeactivateScan_G := Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'true');
-        // end;
+        if Activate_P then begin
+            DeactivateScan_G := not Activate_P;
+            CurrPage.BETADDScanField.Enable();
+        end else begin
+            DeactivateScan_G := Activate_P;
+            CurrPage.BETADDScanField.Disable();
+        end;
     end;
 
     local procedure UpdatePutBox()
@@ -452,25 +442,21 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         if TempMDEProcess_GTT."Picking Carriage No." = '' then begin
             CurrPage.BETADDScanField.Text('');
             CurrPage.BETADDScanField.Title('Scanne/Erfasse Waagennummer');
-            CurrPage.BETADDScanField.Disable();
-            // icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+            CurrPage.BETADDScanField.Enable();
         end else
             if TempMDEProcess_GTT."Bin Code" = '' then begin
                 CurrPage.BETADDScanField.Text('');
                 CurrPage.BETADDScanField.Title('Erfasse Stellplatz');
-                CurrPage.BETADDScanField.Disable();
-                // icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+                CurrPage.BETADDScanField.Enable();
             end else
                 if TempMDEProcess_GTT.Barcode = '' then begin
                     CurrPage.BETADDScanField.Text('');
                     CurrPage.BETADDScanField.Title('Erfasse Barcode');
-                    CurrPage.BETADDScanField.Disable();
-                    // icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+                    CurrPage.BETADDScanField.Enable();
                 end else begin
                     CurrPage.BETADDScanField.Text('');
                     CurrPage.BETADDScanField.Title('Erfasse Behälternr.');
-                    CurrPage.BETADDScanField.Disable();
-                    // icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+                    CurrPage.BETADDScanField.Enable();
                 end;
     end;
 
@@ -511,21 +497,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             MDEMultiPickWhseMgt_GC.InitMDEProcessFromMultiOrder(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT);
             UpdatePutBox();
         end;
-    end;
-
-    local procedure ScanContainerNo(Value_P: Text; var HasError_P: Boolean)
-    begin
-        StartProcess(Value_P, HasError_P);
-    end;
-
-    local procedure ScanEAN(Value_P: Text; var HasError_P: Boolean)
-    begin
-        StartProcess(Value_P, HasError_P);
-    end;
-
-    local procedure ScanBin(Value_P: Text; var HasError_P: Boolean)
-    begin
-        StartProcess(Value_P, HasError_P);
     end;
 
     local procedure StartProcess(Value_P: Text; var HasError_P: Boolean)

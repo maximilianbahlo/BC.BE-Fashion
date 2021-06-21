@@ -170,7 +170,6 @@ page 5407723 "BET FN MDE Package Information"
         CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text('Paket');
         CurrPage.BETADDButton.Width('100%');
-        // Format(NodeID_G::GuidingButtonID)
     end;
 
     local procedure ValidateButton()
@@ -185,12 +184,12 @@ page 5407723 "BET FN MDE Package Information"
     begin
         CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
-        // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true
+        CurrPage.BETADDScanField.Enable();
     end;
 
     local procedure ValidateScanField(Value: Text)
     begin
-        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             if Value <> '' then begin
                 if not MDEGeneralMgt_GC.LookUpPackage(PackageHeader_GT, Value) then
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value));
@@ -221,19 +220,13 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure ActivateScan(Activate_P: Boolean)
     begin
-        // if Activate_P then begin
-        //     DeactivateScan_G := not Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'false')
-        // end else begin
-        //     DeactivateScan_G := Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'true');
-        // end;
+        if Activate_P then begin
+            DeactivateScan_G := not Activate_P;
+            CurrPage.BETADDScanField.Enable();
+        end else begin
+            DeactivateScan_G := Activate_P;
+            CurrPage.BETADDScanField.Disable();
+        end;
     end;
 
     local procedure UpdateValues()

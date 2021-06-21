@@ -191,7 +191,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(RecordWhseReceiptLbl);
         CurrPage.BETADDButton.Width('100%');
-        // Format(NodeID_G::GuidingButtonID)
     end;
 
     local procedure ValidateButton()
@@ -227,8 +226,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     begin
         CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(ScanLocationLbl);
-        CurrPage.BETADDScanField.Disable();
-        // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+        CurrPage.BETADDScanField.Enable();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -240,7 +238,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         if DeactivateScan_G then
             exit;
 
-        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then
@@ -287,7 +285,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     begin
         CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
-        // Format(NodeID_G::ToggleSwitch)
     end;
 
     local procedure ValidateToggleSwitch(Value: Boolean)
@@ -342,16 +339,10 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            // CurrPage.Xpansion.UpdateElement(
-            //   Format(NodeID_G::PutBoxID),
-            //   'keypressevent',
-            //   'false')
+            CurrPage.BETADDScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            // CurrPage.Xpansion.UpdateElement(
-            //   Format(NodeID_G::PutBoxID),
-            //   'keypressevent',
-            //   'true');
+            CurrPage.BETADDScanField.Disable();
         end;
     end;
 

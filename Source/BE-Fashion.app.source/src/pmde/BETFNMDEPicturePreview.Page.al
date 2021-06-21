@@ -64,16 +64,6 @@ page 5407688 "BET FN MDE Picture Preview"
     end;
 
     local procedure InitializePicture()
-    begin
-        InitXpansionMDE();
-    end;
-
-    local procedure ValidatePicture()
-    begin
-
-    end;
-
-    local procedure InitXpansionMDE()
     var
         Base64Img_L: BigText;
         Buffer_L: Text;
@@ -88,11 +78,12 @@ page 5407688 "BET FN MDE Picture Preview"
                 if ShowMorePictures_G then begin
                     CurrPage.BETADDButton.Create();
                     CurrPage.BETADDButton.Text(NextPictureLbl);
-                    // Format(NodeID_G::NextButtonID)
                 end;
 
                 CurrPage.BETADDPicture.Create();
-                // Format(NodeID_G::ItemPictureID),'url:' + Format(Base64Img_L) + ',width:100%,height:auto,caption:' + StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
+                CurrPage.BETADDPicture.Caption(StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
+                CurrPage.BETADDPicture.Source(Format(Base64Img_L));
+                CurrPage.BETADDPicture.Width('100%');
             end;
         end;
     end;
@@ -140,13 +131,12 @@ page 5407688 "BET FN MDE Picture Preview"
             ActualPicture_G += 1;
             if ActualPicture_G > PictureCount_G then
                 ActualPicture_G := 1;
-            // CurrPage.Xpansion.UpdateElement(
-            //   Format(NodeID_G::ItemPictureID),
-            //   'init',
-            //   'url:' + Format(Base64Img_L) + ',width:100%,height:auto,caption:' + StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
+
+            CurrPage.BETADDPicture.Source(Format(Base64Img_L));
+            CurrPage.BETADDPicture.Width('100%');
+            CurrPage.BETADDPicture.Caption(StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
         end;
     end;
-
 
     procedure SetItem(var Item_PTT: Record Item temporary)
     begin

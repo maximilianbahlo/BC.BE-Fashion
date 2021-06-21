@@ -345,7 +345,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(PickLbl);
         CurrPage.BETADDButton.Width('100%');
-        // Format(NodeID_G::GuidingButtonID)
     end;
 
     local procedure ValidateButton()
@@ -367,26 +366,22 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             if TempMDEProcess_GTT."Curr. Package to Pick in" = '' then begin
                 CurrPage.BETADDScanField.Create();
                 CurrPage.BETADDScanField.Title(RegisterPackageLbl);
-                CurrPage.BETADDScanField.Disable();
-                // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+                CurrPage.BETADDScanField.Enable();
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
                     CurrPage.BETADDScanField.Create();
                     CurrPage.BETADDScanField.Title(RecordBinLbl);
-                    CurrPage.BETADDScanField.Disable();
-                    // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+                    CurrPage.BETADDScanField.Enable();
                 end else begin
                     CurrPage.BETADDScanField.Create();
                     CurrPage.BETADDScanField.Title(RecordBarcodeLbl);
-                    CurrPage.BETADDScanField.Disable();
-                    // Format(NodeID_G::PutBoxID), icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+                    CurrPage.BETADDScanField.Enable();
                 end;
             end;
         end else begin
             CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(ScanRecordPickLbl);
-            CurrPage.BETADDScanField.Disable();
-            // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+            CurrPage.BETADDScanField.Enable();
         end;
     end;
 
@@ -394,7 +389,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     var
         HasError_L: Boolean;
     begin
-        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
 
@@ -427,9 +422,9 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                         ScannedValueIs_G::Quantity:
                             ScanQuantity(Value);
                         ScannedValueIs_G::Bin:
-                            ScanBin(Value, HasError_L);
+                            ScanEANandBIN(Value, HasError_L);
                         ScannedValueIs_G::EAN:
-                            ScanEAN(Value, HasError_L);
+                            ScanEANandBIN(Value, HasError_L);
                         ScannedValueIs_G::Package:
                             ScanPackage(TempMDEProcess_GTT, Value, HasError_L);
                         else begin
@@ -466,7 +461,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
         CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
-        // FORMAT(NodeID_G::ToggleSwitch)
     end;
 
     local procedure ValidateToggleSwitch(Value: Boolean)
@@ -512,16 +506,10 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            // CurrPage.Xpansion.UpdateElement(
-            //   Format(NodeID_G::PutBoxID),
-            //   'keypressevent',
-            //   'false')
+            CurrPage.BETADDScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            // CurrPage.Xpansion.UpdateElement(
-            //   Format(NodeID_G::PutBoxID),
-            //   'keypressevent',
-            //   'true');
+            CurrPage.BETADDScanField.Disable();
         end;
     end;
 
@@ -539,25 +527,21 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         if TempMDEProcess_GTT."Source Document No." = '' then begin
             CurrPage.BETADDScanField.Text('');
             CurrPage.BETADDScanField.Title('Scanne/Erfasse Kommissionierung');
-            CurrPage.BETADDScanField.Disable();
-            // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+            CurrPage.BETADDScanField.Enable();
         end else
             if TempMDEProcess_GTT."Curr. Package to Pick in" = '' then begin
                 CurrPage.BETADDScanField.Text('');
                 CurrPage.BETADDScanField.Title('Registriere Paket');
-                CurrPage.BETADDScanField.Disable();
-                // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+                CurrPage.BETADDScanField.Enable();
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
                     CurrPage.BETADDScanField.Text('');
                     CurrPage.BETADDScanField.Title('Erfasse Stellplatz');
-                    CurrPage.BETADDScanField.Disable();
-                    // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+                    CurrPage.BETADDScanField.Enable();
                 end else begin
                     CurrPage.BETADDScanField.Text('');
                     CurrPage.BETADDScanField.Title('Erfasse Barcode');
-                    CurrPage.BETADDScanField.Disable();
-                    // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,scanActive:true');
+                    CurrPage.BETADDScanField.Enable();
                 end;
             end;
     end;
@@ -667,11 +651,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         // IF NOT EVALUATE(DecimalBuffer_L,Value_P) THEN
         //  ERROR(Text002_G);
         // MDEProcess_GTT.Quantity := DecimalBuffer_L;
-        // CurrPage.Xpansion.Focus(FORMAT(NodeID_G::PutBoxID));
-    end;
-
-    local procedure "###Start Scan###"()
-    begin
+        // CurrPage.BETADDScanField.Focus();
     end;
 
     local procedure ScanWhseDocument(Value_P: Text; var HasError_P: Boolean)
@@ -685,16 +665,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     local procedure ScanQuantity(Value_P: Text)
     begin
         Evaluate(TempMDEProcess_GTT.Quantity, Value_P);
-    end;
-
-    local procedure ScanEAN(Value_P: Text; var HasError_P: Boolean)
-    begin
-        ScanEANandBIN(Value_P, HasError_P);
-    end;
-
-    local procedure ScanBin(Value_P: Text; var HasError_P: Boolean)
-    begin
-        ScanEANandBIN(Value_P, HasError_P);
     end;
 
     local procedure ScanEANandBIN(Value_P: Text; var HasError_P: Boolean)
@@ -718,7 +688,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
             CurrPage.BETADDToggleSwitch.State(false);
             CurrPage.BETADDToggleSwitch.Enable();
-            // FORMAT(NodeID_G::ToggleSwitch)
         end;
         UpdatePutBoxID();
     end;

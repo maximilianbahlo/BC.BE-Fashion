@@ -157,7 +157,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
         CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(LogisticDocumentLbl);
         CurrPage.BETADDButton.Width('100%');
-        // Format(NodeID_G::GuidingButtonID)
     end;
 
     local procedure ValidateButton()
@@ -171,12 +170,12 @@ page 5407726 "BET FN MDE Picking Stats Info"
     begin
         CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
-        // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true');
+        CurrPage.BETADDScanField.Enable();
     end;
 
     local procedure ValidateScanField(Value: Text)
     begin
-        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             if Value <> '' then begin
                 if not MDEInformationMgt_GC.LookUpLogisticDocument(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT, Value, LogisticType_G) then
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value))
@@ -196,7 +195,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
         CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(SwitchDocTypLbl);
         CurrPage.BETADDToggleSwitch.State(true);
-        // Format(NodeID_G::ToggleSwitch)    
     end;
 
     local procedure ValidateToggleSwitch(Value: Boolean)
@@ -226,19 +224,13 @@ page 5407726 "BET FN MDE Picking Stats Info"
 
     local procedure ActivateScan(Activate_P: Boolean)
     begin
-        // if Activate_P then begin
-        //     DeactivateScan_G := not Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'false')
-        // end else begin
-        //     DeactivateScan_G := Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'true');
-        // end;
+        if Activate_P then begin
+            DeactivateScan_G := not Activate_P;
+            CurrPage.BETADDScanField.Enable();
+        end else begin
+            DeactivateScan_G := Activate_P;
+            CurrPage.BETADDScanField.Disable();
+        end;
     end;
 
     local procedure StartNodeQuantityField(Value_P: Text)

@@ -196,7 +196,6 @@ page 5407676 "BET FN MDE Put Away"
         CurrPage.BETADDButton.Text(PutAwayLbl);
         CurrPage.BETADDButton.Width('100%');
         CurrPage.BETADDButton.Color(Enum::"BET ADD Controladdin Color"::Blue);
-        // ID: Format(NodeID_G::GuidingButtonID)
     end;
 
     /// <summary>
@@ -224,7 +223,7 @@ page 5407676 "BET FN MDE Put Away"
     begin
         CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(ScanLocationLbl);
-        // Format(NodeID_G::PutBoxID), '', 'value:,icon:keyboard,keypressevent:true,disabled:true,scanActive:true');
+        CurrPage.BETADDScanField.Enable();
     end;
 
     /// <summary>
@@ -235,8 +234,7 @@ page 5407676 "BET FN MDE Put Away"
     var
         HasError_P: Boolean;
     begin
-        // TODO: change = OnValidate, keypress = ?
-        if (not DeactivateScan_G) /*and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             if Value_P <> '' then begin
                 HasError_P := StrLen(Value_P) > 20;
                 if not HasError_P then
@@ -277,7 +275,6 @@ page 5407676 "BET FN MDE Put Away"
     begin
         CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
-        // ID: Format(NodeID_G::ToggleSwitch)
     end;
 
     /// <summary>
@@ -324,16 +321,10 @@ page 5407676 "BET FN MDE Put Away"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            // CurrPage.Xpansion.UpdateElement(
-            //   Format(NodeID_G::PutBoxID),
-            //   'keypressevent',
-            //   'false')
+            CurrPage.BETADDScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            // CurrPage.Xpansion.UpdateElement(
-            //   Format(NodeID_G::PutBoxID),
-            //   'keypressevent',
-            //   'true');
+            CurrPage.BETADDScanField.Disable();
         end;
     end;
 
