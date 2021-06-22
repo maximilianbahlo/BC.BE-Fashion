@@ -134,7 +134,6 @@ page 5407725 "BET FN MDE Picking Carrg Info"
         CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text('Kommissionierwagen');
         CurrPage.BETADDButton.Width('100%');
-        // Format(NodeID_G::GuidingButtonID)
     end;
 
     local procedure ValidateButton()
@@ -149,12 +148,12 @@ page 5407725 "BET FN MDE Picking Carrg Info"
     begin
         CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetPickingCarriageCaption());
-        // Format(NodeID_G::PutBoxID)icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true0');
+        CurrPage.BETADDScanField.Enable();
     end;
 
     local procedure ValidateScanField(Value: Text)
     begin
-        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             Clear(Rec);
             if Value <> '' then begin
                 if not MDEMultiPickWhseMgt_GC.LookupPickingCarriage(PickingCarriageHeader_GT, Value, 6) then begin
@@ -188,19 +187,13 @@ page 5407725 "BET FN MDE Picking Carrg Info"
 
     local procedure ActivateScan(Activate_P: Boolean)
     begin
-        // if Activate_P then begin
-        //     DeactivateScan_G := not Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'false')
-        // end else begin
-        //     DeactivateScan_G := Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'true');
-        // end;
+        if Activate_P then begin
+            DeactivateScan_G := not Activate_P;
+            CurrPage.BETADDScanField.Enable();
+        end else begin
+            DeactivateScan_G := Activate_P;
+            CurrPage.BETADDScanField.Disable();
+        end;
     end;
 
     local procedure InsertPickingCarriageToShow()

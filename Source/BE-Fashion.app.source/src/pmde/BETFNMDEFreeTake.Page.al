@@ -170,14 +170,11 @@ page 5407677 "BET FN MDE Free Take"
         ScanLocationLbl: Label 'Scan/Record Location';
         ActivateCancelLbl: Label 'Cancel Activate/Cancel Deactivate';
 
-
-
     local procedure InitializeButton()
     begin
         CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(FreeTakeLbl);
         CurrPage.BETADDButton.Width('100%');
-        // Format(NodeID_G::GuidingButtonID)
     end;
 
     local procedure ValidateButton()
@@ -194,15 +191,14 @@ page 5407677 "BET FN MDE Free Take"
     begin
         CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(ScanLocationLbl);
-        CurrPage.BETADDScanField.Disable();
-        // Format(NodeID_G::PutBoxID),icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+        CurrPage.BETADDScanField.Enable();
     end;
 
     local procedure ValidateScanField(Value: Text)
     var
         HasError_L: Boolean;
     begin
-        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then
@@ -217,9 +213,9 @@ page 5407677 "BET FN MDE Free Take"
                         ScannedValueIs_G::Lagerort:
                             ScanLocation(Value, HasError_L);
                         ScannedValueIs_G::Bin:
-                            ScanBin(Value, HasError_L); //Ziel und Quelle
+                            ScanEANandBIN(Value, HasError_L); //Ziel und Quelle
                         ScannedValueIs_G::EAN:
-                            ScanEAN(Value, HasError_L);
+                            ScanEANandBIN(Value, HasError_L);
                         ScannedValueIs_G::Quantity:
                             ScanQuantity(Value);
                     end;
@@ -240,7 +236,6 @@ page 5407677 "BET FN MDE Free Take"
     begin
         CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
-        // Format(NodeID_G::ToggleSwitch)
     end;
 
     local procedure ValidateToggleSwitch(Value: Boolean)
@@ -278,13 +273,13 @@ page 5407677 "BET FN MDE Free Take"
 
     local procedure ActivateScan(Activate_P: Boolean)
     begin
-        // if Activate_P then begin
-        //     DeactivateScan_G := not Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'keypressevent', 'false')
-        // end else begin
-        //     DeactivateScan_G := Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'keypressevent', 'true');
-        // end;
+        if Activate_P then begin
+            DeactivateScan_G := not Activate_P;
+            CurrPage.BETADDScanField.Enable();
+        end else begin
+            DeactivateScan_G := Activate_P;
+            CurrPage.BETADDScanField.Disable();
+        end;
     end;
 
     local procedure UpdatePutBox()
@@ -324,16 +319,6 @@ page 5407677 "BET FN MDE Free Take"
     local procedure ScanQuantity(Value_P: Text)
     begin
         Evaluate(TempMDEProcess_GTT.Quantity, Value_P);
-    end;
-
-    local procedure ScanEAN(Value_P: Text; var HasError_P: Boolean)
-    begin
-        ScanEANandBIN(Value_P, HasError_P);
-    end;
-
-    local procedure ScanBin(Value_P: Text; var HasError_P: Boolean)
-    begin
-        ScanEANandBIN(Value_P, HasError_P);
     end;
 
     local procedure ScanEANandBIN(Value_P: Text; var HasError_P: Boolean)

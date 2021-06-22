@@ -161,7 +161,6 @@ page 5407720 "BET FN MDE SKU Information"
         CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text('Scanne/Erfasse Lagerort');
         CurrPage.BETADDButton.Width('100%');
-        //   Format(NodeID_G::GuidingButtonID),
     end;
 
     local procedure ValidateButton()
@@ -177,15 +176,14 @@ page 5407720 "BET FN MDE SKU Information"
     begin
         CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
-        //   Format(NodeID_G::PutBoxID),
-        //   icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true' 
+        CurrPage.BETADDScanField.Enable();
     end;
 
     local procedure ValidateScanField(Value: Text)
     var
         HasError_L: Boolean;
     begin
-        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then
@@ -243,16 +241,10 @@ page 5407720 "BET FN MDE SKU Information"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            // CurrPage.Xpansion.UpdateElement(
-            //   Format(NodeID_G::PutBoxID),
-            //   'keypressevent',
-            //   'false')
+            CurrPage.BETADDScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            // CurrPage.Xpansion.UpdateElement(
-            //   Format(NodeID_G::PutBoxID),
-            //   'keypressevent',
-            //   'true');
+            CurrPage.BETADDScanField.Disable();
         end;
     end;
 

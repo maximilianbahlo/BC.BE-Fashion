@@ -90,13 +90,12 @@ codeunit 5407596 "BET FN Ftp Web Request Mgt"
     [TryFunction]
     procedure CheckUrl(Url: Text)
     var
-        Uri: DotNet Uri;
-        UriKind: DotNet UriKind;
+        Uri: Codeunit Uri;
     begin
-        if not Uri.TryCreate(Url, UriKind.Absolute, Uri) then
+        if not Uri.IsValidUri(Url) then
             Error(InvalidUrlErr);
 
-        if not GlobalSkipCheckHttps and not (Uri.Scheme() = 'https') then
+        if not GlobalSkipCheckHttps and not (Uri.GetScheme() = 'https') then
             Error(NonSecureUrlErr);
     end;
 

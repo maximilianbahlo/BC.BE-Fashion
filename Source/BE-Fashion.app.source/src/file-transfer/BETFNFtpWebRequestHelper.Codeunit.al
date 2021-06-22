@@ -119,14 +119,12 @@ codeunit 5407597 "BET FN Ftp Web Request Helper"
 
     procedure GetHostNameFromUrl(Url: Text): Text
     var
-        Uri2: Codeunit Uri;
-        Uri: DotNet Uri;
+        Uri: Codeunit Uri;
     begin
-        if not Uri2.IsValidUri(Url) then
+        if not Uri.IsValidUri(Url) then
             Error(InvalidUriErr);
 
-        Uri := Uri.Uri(Url);
-        exit(Uri.Host());
+        exit(Uri.GetHost());
     end;
 }
 #endif

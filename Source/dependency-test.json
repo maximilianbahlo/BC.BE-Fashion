@@ -7,7 +7,8 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Any\\Microsoft_Any.app",
-		"NavAppSyncMode": "Add"
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id":  "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
@@ -17,7 +18,8 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Assert\\Microsoft_Library Assert.app",
-		"NavAppSyncMode": "Add"
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id":  "9856ae4f-d1a7-46ef-89bb-6ef056398228",
@@ -27,7 +29,8 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "C:\\Applications\\System Application\\Test\\Microsoft_System Application Test Library.app",
-		"NavAppSyncMode": "Add"
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
 	{
         "Id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
@@ -37,7 +40,8 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app",
-		"NavAppSyncMode": "Add"
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
@@ -47,6 +51,7 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "C:\\Applications\\BaseApp\\Test\\Microsoft_Tests-TestLibraries.app",
-		"NavAppSyncMode": "Add"
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     }
 ]

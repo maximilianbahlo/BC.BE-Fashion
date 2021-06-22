@@ -120,7 +120,6 @@ page 5407721 "BET FN MDE Bin Information"
         ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1, %2';
         BinContentLbl: Label 'Bin';
 
-
     /// <summary>
     /// Initializes the Button controladdin.
     /// </summary>
@@ -130,7 +129,6 @@ page 5407721 "BET FN MDE Bin Information"
         CurrPage.BETADDButton.Text('Stellplatz');
         CurrPage.BETADDButton.Width('100%');
         CurrPage.BETADDButton.Color(Enum::"BET ADD Controladdin Color"::Blue);
-        //   Format(NodeID_G::GuidingButtonID)
     end;
 
     /// <summary>
@@ -149,8 +147,7 @@ page 5407721 "BET FN MDE Bin Information"
     begin
         CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
-        //   'value:,title:' +  + ',icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true0');
-        //   Format(NodeID_G::PutBoxID)
+        CurrPage.BETADDScanField.Enable();
     end;
 
     /// <summary>
@@ -159,7 +156,7 @@ page 5407721 "BET FN MDE Bin Information"
     /// <param name="Value_P">The new value of the ScanField.</param>
     local procedure ValidateScanField(Value_P: Text)
     begin
-        if (not DeactivateScan_G)/* and (EventName_P in ['change', 'keypress'])*/ then begin
+        if (not DeactivateScan_G) then begin
             if Value_P <> '' then begin
                 if not MDEGeneralMgt_GC.LookUpBin(LocationCode_G, Bin_GT, Value_P) then
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value_P));
@@ -189,19 +186,13 @@ page 5407721 "BET FN MDE Bin Information"
 
     local procedure ActivateScan(Activate_P: Boolean)
     begin
-        // if Activate_P then begin
-        //     DeactivateScan_G := not Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'false')
-        // end else begin
-        //     DeactivateScan_G := Activate_P;
-        //     CurrPage.Xpansion.UpdateElement(
-        //       Format(NodeID_G::PutBoxID),
-        //       'keypressevent',
-        //       'true');
-        // end;
+        if Activate_P then begin
+            DeactivateScan_G := not Activate_P;
+            CurrPage.BETADDScanField.Enable();
+        end else begin
+            DeactivateScan_G := Activate_P;
+            CurrPage.BETADDScanField.Disable();
+        end;
     end;
 }
 
