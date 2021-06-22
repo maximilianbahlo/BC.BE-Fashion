@@ -81,6 +81,12 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         {
             Visible = false;
         }
+        modify("Unit Cost (LCY)")
+        {
+            Visible = true;
+
+        }
+
         addafter("No.")
         {
             field("BET FN No 2"; Rec."BET FN No 2")
@@ -123,6 +129,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
         addafter("Unit Price (LCY)")
         {
+
             field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
@@ -520,7 +527,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Tooltip = 'Matrix Prefacing';
                 Ellipsis = true;
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+F7';
+                ShortCutKey = 'STGR+F7';
                 Promoted = true;
                 PromotedIsBig = true;
 
