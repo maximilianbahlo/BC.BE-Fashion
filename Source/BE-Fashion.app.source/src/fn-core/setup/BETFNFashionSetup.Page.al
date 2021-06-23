@@ -457,6 +457,20 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Item No. 2 is used instead of Item No. in Reports.';
                 }
+                group("Item Creation from Purchase Order")
+                {
+                    Caption = 'Item Creation from Purchase Order';
+                    field("Item Creation Purchase Prices"; Rec."Item Creation Purchase Price")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies which price list is used when an item is created from a purchase order.';
+                    }
+                    field("Item Creation Sales Prices"; Rec."Item Creation Sales Price")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies which price list is used when an item is created from a purchase order.';
+                    }
+                }
             }
             group("Sales Order")
             {

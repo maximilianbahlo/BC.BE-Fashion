@@ -1128,6 +1128,18 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "No. Series";
         }
         #endregion [restacking]
+        #region [core-data-creation]
+        field(5407862; "Item Creation Purchase Price"; Enum "BET FN Item Creation Price List Type")
+        {
+            Caption = 'Item Creation Purchase Price List';
+            DataClassification = CustomerContent;
+        }
+        field(5407863; "Item Creation Sales Price"; Enum "BET FN Item Creation Price List Type")
+        {
+            Caption = 'Item Creation Sales Price List';
+            DataClassification = CustomerContent;
+        }
+        #endregion [core-data-creation]
     }
 
     keys

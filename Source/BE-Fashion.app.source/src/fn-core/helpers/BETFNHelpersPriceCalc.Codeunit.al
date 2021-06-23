@@ -22,29 +22,46 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="SkipModify"></param>
     procedure CreateOrUseDefaultPriceListHeader(var PriceListHeader: Record "Price List Header"; Description: Text[250]; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status"; AmountType: Enum "Price Amount Type"; SkipModify: Boolean)
     var
-        DefaultCode: Code[20];
+        PriceListManagement: Codeunit "Price List Management";
+        DefaultPriceListCode: Code[20];
         PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
     begin
         case PriceType of
             PriceType::Purchase:
                 begin
-                    // #todo 18.1 default header prüfen
-                    DefaultCode := '';
+                    DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceType, SourceGroup, false);
                 end;
             PriceType::Sale:
                 begin
-                    // #todo default header prüfen
-                    DefaultCode := '';
+                    DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceType, SourceGroup, false);
                 end;
             else
-                OnAfterFindDefaultPriceListHeaderForSalesType(PriceListHeader, DefaultCode, PriceType);
+                OnAfterFindDefaultPriceListHeaderForSalesType(PriceListHeader, DefaultPriceListCode, PriceType);
         end;
 
-        if DefaultCode <> '' then
-            if not PriceListHeader.Get(DefaultCode) then
+        if DefaultPriceListCode <> '' then begin
+            if not PriceListHeader.Get(DefaultPriceListCode) then
                 Error(PriceListMissingErr)
-            else
-                CreatePriceListHeader(PriceListHeader, Description, SourceGroup, SourceType, SourceNo, PriceType, CurrencyCode, StartingDate, EndingDate, PriceStatus, AmountType, SkipModify);
+        end else
+            CreatePriceListHeader(PriceListHeader, Description, SourceGroup, SourceType, SourceNo, PriceType, CurrencyCode, StartingDate, EndingDate, PriceStatus, AmountType, false, SkipModify);
+    end;
+
+    /// <summary>
+    /// Find a price list header that matches the price list line.
+    /// </summary>
+    /// <returns>Existing matching price list header</returns>
+    procedure FindPriceListHeader(var PriceListHeader: Record "Price List Header"; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status"; AmountType: Enum "Price Amount Type"): Boolean;
+    begin
+        PriceListHeader.SetRange("Source Group", SourceGroup);
+        PriceListHeader.SetRange("Price Type", PriceType);
+        PriceListHeader.SetRange("Source Type", SourceType);
+        PriceListHeader.SetRange("Source No.", SourceNo);
+        PriceListHeader.SetRange("Starting Date", StartingDate);
+        PriceListHeader.SetRange("Ending Date", EndingDate);
+        PriceListHeader.SetRange("Currency Code", CurrencyCode);
+        PriceListHeader.SetRange("Amount Type", AmountType);
+        PriceListHeader.SetRange(Status, PriceStatus);
+        exit(PriceListHeader.FindLast());
     end;
 
     /// <summary>
@@ -53,7 +70,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="PriceListLine">Specifies the price list line that is used for filtering.</param>
     /// <param name="PriceListHeader">Specifies the found price list header.</param>
     /// <returns>Existing matching price list header</returns>
-    procedure FindPriceListHeader(var PriceListLine: Record "Price List Line"; var PriceListHeader: Record "Price List Header"): Boolean;
+    procedure FindPriceListHeader(PriceListLine: Record "Price List Line"; var PriceListHeader: Record "Price List Header"): Boolean;
     begin
         PriceListHeader.SetRange("Price Type", PriceListLine."Price Type");
         PriceListHeader.SetRange("Source Type", PriceListLine."Source Type");
@@ -80,8 +97,10 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="StartingDate"></param>
     /// <param name="EndingDate"></param>
     /// <param name="PriceStatus"></param>
+    /// <param name="AmountType"></param>
+    /// <param name="AllowUpdatingDefaults"></param>
     /// <param name="SkipModify"></param>
-    procedure CreatePriceListHeader(var PriceListHeader: Record "Price List Header"; Description: Text[250]; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status"; AmountType: Enum "Price Amount Type"; SkipModify: Boolean)
+    procedure CreatePriceListHeader(var PriceListHeader: Record "Price List Header"; Description: Text[250]; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status"; AmountType: Enum "Price Amount Type"; AllowUpdatingDefaults: Boolean; SkipModify: Boolean)
     begin
         PriceListHeader.Init();
         PriceListHeader."Source Group" := SourceGroup;
@@ -99,6 +118,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         PriceListHeader.Validate("Starting Date", StartingDate);
         PriceListHeader.Validate("Ending Date", EndingDate);
         PriceListHeader.Status := PriceStatus;
+        PriceListHeader."Allow Updating Defaults" := AllowUpdatingDefaults;
 
         OnAfterInsertHeader(PriceListHeader, SourceGroup, SourceType, SourceNo, PriceType, CurrencyCode, StartingDate, EndingDate, PriceStatus);
 
@@ -123,7 +143,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="StartingDate"></param>
     /// <param name="EndingDate"></param>
     /// <param name="LineValue"></param>
-    procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; var LineNo: Integer; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AmountType: Enum "Price Amount Type"; AssetType: enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceValue: Decimal; DiscountValue: Decimal; PriceStatus: Enum "Price Status")
+    procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; var LineNo: Integer; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AmountType: Enum "Price Amount Type"; AssetType: enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceValue: Decimal; DiscountValue: Decimal; PriceStatus: Enum "Price Status"; CurrencyCode: Code[10]; UnitofMeasureCode: Code[10]; SuggestedRetailPrice: Decimal)
     begin
         PriceListLine.Init();
         if LineNo = 0 then
@@ -132,11 +152,13 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
             PriceListLine."Line No." := LineNo;
             LineNo := LineNo + 10000;
         end;
+        PriceListLine.Validate("Source Type", SourceType);
+        PriceListLine.Validate("Source No.", SourceNo);
+        if PriceListLine."Parent Source No." <> '' then
+            PriceListLine.Validate("Parent Source No.", ParentSourceNo);
         PriceListLine."Price List Code" := PriceListCode;
         PriceListLine."Price Type" := PriceType;
-        PriceListLine.Validate("Source Type", SourceType);
-        PriceListLine.Validate("Parent Source No.", ParentSourceNo);
-        PriceListLine.Validate("Source No.", SourceNo);
+
         PriceListLine.Validate("Asset Type", AssetType);
         PriceListLine.Validate("Asset No.", AssetNo);
         if VariantCode <> '' then
@@ -170,9 +192,22 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
                         PriceListLine.Validate("Line Discount %", DiscountValue);
                 end;
         end;
-        PriceListLine.Validate("Starting Date", StartingDate);
-        PriceListLine.Validate("Ending Date", EndingDate);
+
+        if StartingDate <> 0D then
+            PriceListLine.Validate("Starting Date", StartingDate);
+
+        if EndingDate <> 0D then
+            PriceListLine.Validate("Ending Date", EndingDate);
         PriceListLine.Status := PriceStatus;
+
+        if CurrencyCode <> '' then
+            PriceListLine.Validate("Currency Code", CurrencyCode);
+
+        if UnitofMeasureCode <> '' then
+            PriceListLine.Validate("Unit of Measure Code", UnitofMeasureCode);
+
+        if PriceListLine."Price Type" = PriceListLine."Price Type"::Sale then
+            PriceListLine."BET FN Suggested Retail Price" := SuggestedRetailPrice;
         PriceListLine.Insert(true);
     end;
 

@@ -229,6 +229,7 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 WorkDate(), // EndingDate
                                                 PriceListHeader.Status::Active, // PriceStatus
                                                 PriceListHeader."Amount Type"::Any, //PriceAmountType
+                                                false,
                                                 false);
 
         // [THEN] Price list header exists
@@ -280,6 +281,7 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 EndingDate, // EndingDate
                                                 PriceListHeader.Status::Draft, // PriceStatus
                                                 PriceListHeader."Amount Type"::Discount, //PriceAmountType
+                                                false,
                                                 false);
 
         // [THEN] Price list header exists
@@ -334,9 +336,11 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 WorkDate(), // EndingDate
                                                 PriceListHeader.Status::Active, // PriceStatus
                                                 PriceListHeader."Amount Type"::Any, //PriceAmountType
+                                                false,
                                                 false);
 
         // [WHEN] Create price list line
+        NextLineNo := 0;
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
         NextLineNo, // LineNo
         PriceListHeader.Code, // PriceListCode
@@ -352,7 +356,10 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListHeader."Ending Date", // EndingDate 
         10, // LineValue (Unit Price)
         0,  // DiscountValue (Line Discount)
-        PriceListHeader.Status);
+        PriceListHeader.Status,
+        '', // Currency Code
+        '', // Unit of Measure Code
+        10); // Suggested Retail Price
 
         // [THEN] Price Line exists
         PriceListLine.Reset();
@@ -367,6 +374,86 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListLine.SetRange("Amount Type", PriceListHeader."Amount Type");
         PriceListLine.SetRange("Parent Source No.", '');
         PriceListLine.SetRange("Unit Price", 10);
+        PriceListLine.SetRange("Line Discount %", 0);
+        Assert.RecordIsNotEmpty(PriceListLine);
+
+        // teardown
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
+    procedure CreateSuggestedRetailPrice()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        NextLineNo: Integer;
+    begin
+        // [FEATURE] [price-calculation] [helpers]
+        // [SCENARIO] Check generic helper function: CreatePriceListLine().
+        // [SCENARIO] Create a new price list header and add a line with a suggested retail price.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+
+        // [GIVEN] Create item
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [GIVEN] Create a new sales price list header with generic helper function
+        CustomerPriceGroup.Get('RETAIL');
+        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                                '', // Description
+                                                PriceListHeader."Source Group"::Customer, // SourceGroup
+                                                PriceListHeader."Source Type"::"Customer Price Group", // SourceType
+                                                CustomerPriceGroup.Code, // SourceNo
+                                                PriceListHeader."Price Type"::Sale, // PriceType
+                                                CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
+                                                WorkDate(), // StartingDate
+                                                WorkDate(), // EndingDate
+                                                PriceListHeader.Status::Active, // PriceStatus
+                                                PriceListHeader."Amount Type"::Any, //PriceAmountType
+                                                false,
+                                                false);
+
+        // [WHEN] Create price list line
+        NextLineNo := 0;
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
+        NextLineNo, // LineNo
+        PriceListHeader.Code, // PriceListCode
+        PriceListHeader."Price Type", // PriceType
+        PriceListHeader."Source Type", // SourceType
+        PriceListHeader."Parent Source No.", // ParentSourceNo
+        PriceListHeader."Source No.", // SourceNo
+        PriceListHeader."Amount Type", // AmountType
+        PriceListLine."Asset Type"::Item, // AssetType
+        Item."No.", // AssetNo
+        ItemVariant.Code, // VariantCode
+        PriceListHeader."Starting Date", // StartingDate
+        PriceListHeader."Ending Date", // EndingDate 
+        10, // LineValue (Unit Price)
+        0,  // DiscountValue (Line Discount)
+        PriceListHeader.Status,
+        '', // Currency Code
+        '', // Unit of Measure Code
+        20); // Suggested Retail Price
+
+        // [THEN] Price Line exists
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price List Code", PriceListHeader.Code);
+        PriceListLine.SetRange("Source Type", PriceListHeader."Source Type");
+        PriceListLine.SetRange("Source No.", PriceListHeader."Source No.");
+        PriceListLine.SetRange("Price Type", PriceListHeader."Price Type");
+        PriceListLine.SetRange("Currency Code", PriceListHeader."Currency Code");
+        PriceListLine.SetRange("Starting Date", PriceListHeader."Starting Date");
+        PriceListLine.SetRange("Ending Date", PriceListHeader."Ending Date");
+        PriceListLine.SetRange(Status, PriceListHeader.Status);
+        PriceListLine.SetRange("Amount Type", PriceListHeader."Amount Type");
+        PriceListLine.SetRange("Parent Source No.", '');
+        PriceListLine.SetRange("Unit Price", 10);
+        PriceListLine.SetRange("BET FN Suggested Retail Price", 20);
         PriceListLine.SetRange("Line Discount %", 0);
         Assert.RecordIsNotEmpty(PriceListLine);
 
@@ -412,6 +499,7 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 EndingDate, // EndingDate
                                                 PriceListHeader.Status::Draft, // PriceStatus
                                                 PriceListHeader."Amount Type"::Any, //PriceAmountType
+                                                false,
                                                 false);
 
         // [WHEN] Create price list line
@@ -419,7 +507,7 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
                                                     NextLineNo, // LineNo
                                                     PriceListHeader.Code, // PriceListCode
-                                                    PriceListHeader."Price Type", // PriceType
+                                                    PriceListLine."Price Type"::Sale, // PriceType
                                                     PriceListHeader."Source Type", // SourceType
                                                     PriceListHeader."Parent Source No.", // ParentSourceNo
                                                     PriceListHeader."Source No.", // SourceNo
@@ -431,7 +519,10 @@ codeunit 92058 "BET FN Pr Calculation"
                                                     PriceListHeader."Ending Date", // EndingDate 
                                                     10, // LineValue (Unit Price)
                                                     10,  // DiscountValue (Line Discount)
-                                                    PriceListHeader.Status);
+                                                    PriceListHeader.Status,
+                                                    '', // Currency Code
+                                                    '',
+                                                    10); // UoM Code
 
         // [THEN] Price Line exists
         PriceListLine.Reset();
@@ -448,11 +539,13 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListLine.SetRange("Parent Source No.", '');
         PriceListLine.SetRange("Unit Cost", 10);
         PriceListLine.SetRange("Line Discount %", 10);
+        PriceListLine.SetRange("Unit of Measure Code", PriceListLine."Unit of Measure Code");
         Assert.RecordIsNotEmpty(PriceListLine);
 
         // teardown
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
+
 
 
     #endregion

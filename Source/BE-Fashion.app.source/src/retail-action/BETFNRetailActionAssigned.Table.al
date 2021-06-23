@@ -366,7 +366,10 @@ table 5079257 "BET FN Retail Action Assigned"
                                                     0D, // EndingDate
                                                     RetailAction."Unit Price", // PriceValue
                                                     0, // DiscountValue
-                                                    PriceListHeader.Status);
+                                                    PriceListHeader.Status,
+                                                    RetailAction."Currency Code", // CurrencyCode
+                                                    '', // Unit of Measure Code
+                                                    RetailAction."Unit Price"); // Suggested Retail Price
         until RetailAction.Next() = 0;
     end;
 }
