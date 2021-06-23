@@ -230,13 +230,11 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
 
             CurrPage.BETADDButton.Create();
             CurrPage.BETADDButton.Text(RegisterLbl);
-            // Format(NodeID_G::GuidingButtonID)
         end else begin
             ScanState_G := ScanState_G::Location;
 
             CurrPage.BETADDButton.Create();
             CurrPage.BETADDButton.Text(ChooseLocationLbl);
-            // Format(NodeID_G::GuidingButtonID)
         end;
         Cancel_G := false;
     end;
@@ -266,15 +264,13 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         if TempMDEProcess_GTT."Location Code" <> '' then begin
             ScanState_G := ScanState_G::Bin;
 
-            CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(BinLbl);
-            // Format(NodeID_G::PutBoxID), '', 'keypressevent:true,scanactive:false,focus:true');
+            CurrPage.BETADDScanField.Focus();
         end else begin
             ScanState_G := ScanState_G::Location;
 
-            CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(LocationLbl);
-            // Format(NodeID_G::PutBoxID), keypressevent:true,scanactive:false,focus:true');
+            CurrPage.BETADDScanField.Focus();
         end;
         Cancel_G := false;
     end;
@@ -297,7 +293,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     begin
         CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(CancelActiveInactiveLbl);
-        // Format(NodeID_G::ToggleSwitchID)
         Cancel_G := false;
     end;
 

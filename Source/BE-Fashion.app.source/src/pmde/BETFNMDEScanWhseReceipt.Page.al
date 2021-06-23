@@ -224,7 +224,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(ScanLocationLbl);
         CurrPage.BETADDScanField.Enable();
     end;

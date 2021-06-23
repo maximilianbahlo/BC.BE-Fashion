@@ -221,7 +221,6 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(ScanLocationLbl);
         CurrPage.BETADDScanField.Enable();
     end;

@@ -204,7 +204,6 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(ScanLocationLbl);
         CurrPage.BETADDScanField.Enable();
     end;

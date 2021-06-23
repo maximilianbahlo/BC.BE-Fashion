@@ -221,13 +221,11 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
 
             CurrPage.BETADDButton.Create();
             CurrPage.BETADDButton.Text(WarehouseReceiptLbl);
-            // Format(NodeID_G::GuidingButtonID)
         end else begin
             ScanState_G := ScanState_G::Location;
 
             CurrPage.BETADDButton.Create();
             CurrPage.BETADDButton.Text(ChooseLocationLbl);
-            // Format(NodeID_G::GuidingButtonID)
         end;
         Cancel_G := false;
     end;
@@ -260,14 +258,10 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         //Anzeige je Nach Status
         if TempMDEProcess_GTT."Location Code" <> '' then begin
             ScanState_G := ScanState_G::"Phys.Inventory";
-            CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(ChooseWarehouseReceiptLbl);
-            // Format(NodeID_G::PutBoxID), '', 'keypressevent:true,scanactive:false');
         end else begin
             ScanState_G := ScanState_G::Location;
-            CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(LocationLbl);
-            // Format(NodeID_G::PutBoxID), '', 'keypressevent:true,scanactive:false');
         end;
         Cancel_G := false;
     end;
@@ -292,7 +286,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     begin
         CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(CancelLbl);
-        // Format(NodeID_G::ToggleSwitchID)
         Cancel_G := false;
     end;
 

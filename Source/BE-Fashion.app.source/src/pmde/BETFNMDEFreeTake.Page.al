@@ -189,7 +189,6 @@ page 5407677 "BET FN MDE Free Take"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(ScanLocationLbl);
         CurrPage.BETADDScanField.Enable();
     end;

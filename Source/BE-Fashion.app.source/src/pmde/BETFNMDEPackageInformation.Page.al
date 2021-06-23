@@ -182,7 +182,6 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
         CurrPage.BETADDScanField.Enable();
     end;

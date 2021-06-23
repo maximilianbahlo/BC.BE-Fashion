@@ -345,11 +345,9 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     begin
         //wenn alles befüllt, dann direkt starte mit Container oder EAN
         if (TempMDEProcess_GTT."Source Document No." <> '') and (TempMDEProcess_GTT."Picking Carriage No." <> '') then begin
-            CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(RecordBinLbl);
             CurrPage.BETADDScanField.Enable();
         end else begin
-            CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(ScanRecordPickingCarriageLbl);
             CurrPage.BETADDScanField.Enable();
         end;

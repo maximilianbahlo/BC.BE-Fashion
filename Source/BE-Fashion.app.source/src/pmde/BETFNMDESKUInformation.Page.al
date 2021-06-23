@@ -174,7 +174,6 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
         CurrPage.BETADDScanField.Enable();
     end;

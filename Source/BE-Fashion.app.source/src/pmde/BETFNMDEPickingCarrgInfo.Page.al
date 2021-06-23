@@ -146,7 +146,6 @@ page 5407725 "BET FN MDE Picking Carrg Info"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetPickingCarriageCaption());
         CurrPage.BETADDScanField.Enable();
     end;

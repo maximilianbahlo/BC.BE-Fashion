@@ -168,7 +168,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
         CurrPage.BETADDScanField.Enable();
     end;

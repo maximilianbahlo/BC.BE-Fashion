@@ -145,7 +145,6 @@ page 5407721 "BET FN MDE Bin Information"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Create();
         CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
         CurrPage.BETADDScanField.Enable();
     end;

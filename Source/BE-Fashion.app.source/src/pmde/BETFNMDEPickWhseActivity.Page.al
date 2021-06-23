@@ -364,22 +364,18 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
         if FromExternal_G then begin
             if TempMDEProcess_GTT."Curr. Package to Pick in" = '' then begin
-                CurrPage.BETADDScanField.Create();
                 CurrPage.BETADDScanField.Title(RegisterPackageLbl);
                 CurrPage.BETADDScanField.Enable();
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.BETADDScanField.Create();
                     CurrPage.BETADDScanField.Title(RecordBinLbl);
                     CurrPage.BETADDScanField.Enable();
                 end else begin
-                    CurrPage.BETADDScanField.Create();
                     CurrPage.BETADDScanField.Title(RecordBarcodeLbl);
                     CurrPage.BETADDScanField.Enable();
                 end;
             end;
         end else begin
-            CurrPage.BETADDScanField.Create();
             CurrPage.BETADDScanField.Title(ScanRecordPickLbl);
             CurrPage.BETADDScanField.Enable();
         end;
