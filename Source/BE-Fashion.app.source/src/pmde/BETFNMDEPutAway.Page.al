@@ -192,7 +192,6 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(PutAwayLbl);
         CurrPage.BETADDButton.Width('100%');
         CurrPage.BETADDButton.Color(Enum::"BET ADD Controladdin Color"::Blue);
@@ -272,7 +271,6 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
     end;
 

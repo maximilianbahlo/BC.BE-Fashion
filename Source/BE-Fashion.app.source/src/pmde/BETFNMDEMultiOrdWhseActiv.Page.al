@@ -324,7 +324,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(PickingCarriageLbl);
         CurrPage.BETADDButton.Width('100%');
     end;

@@ -279,7 +279,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
             end;
         end;
 
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(TextPushButton_L);
         NegAdjustment_G := true;
         Cancel_G := false;
@@ -360,7 +359,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
             end;
         end;
 
-        CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(CancelScanLbl);
         NegAdjustment_G := true;
         Cancel_G := false;

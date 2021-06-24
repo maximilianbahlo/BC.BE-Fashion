@@ -188,7 +188,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(RecordWhseReceiptLbl);
         CurrPage.BETADDButton.Width('100%');
     end;
@@ -282,7 +281,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
     end;
 

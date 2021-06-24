@@ -279,7 +279,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text('Kommissionierwagen');
         CurrPage.BETADDButton.Width('100%');
     end;

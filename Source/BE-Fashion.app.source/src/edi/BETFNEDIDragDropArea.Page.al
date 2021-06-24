@@ -20,11 +20,6 @@ page 5079471 "BET FN EDI DragDrop Area"
             {
                 ApplicationArea = All;
 
-                trigger OnReady()
-                begin
-                    CurrPage.BETADDDragDrop.Create();
-                end;
-
                 trigger OnInitializeTransfer(FileName: Text)
                 begin
                     BETFNDragDropManagement.InitializeTransfer(FileName);

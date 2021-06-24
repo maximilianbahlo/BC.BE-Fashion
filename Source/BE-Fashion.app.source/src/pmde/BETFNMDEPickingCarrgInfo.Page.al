@@ -131,7 +131,6 @@ page 5407725 "BET FN MDE Picking Carrg Info"
 
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text('Kommissionierwagen');
         CurrPage.BETADDButton.Width('100%');
     end;

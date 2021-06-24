@@ -342,7 +342,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(PickLbl);
         CurrPage.BETADDButton.Width('100%');
     end;
@@ -455,7 +454,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
     end;
 

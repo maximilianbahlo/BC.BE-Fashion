@@ -158,7 +158,6 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text('Scanne/Erfasse Lagerort');
         CurrPage.BETADDButton.Width('100%');
     end;

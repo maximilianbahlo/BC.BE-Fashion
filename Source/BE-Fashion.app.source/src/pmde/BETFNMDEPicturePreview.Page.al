@@ -76,7 +76,6 @@ page 5407688 "BET FN MDE Picture Preview"
             Lenght_L := Base64Img_L.Length();
             if Lenght_L <> 0 then begin
                 if ShowMorePictures_G then begin
-                    CurrPage.BETADDButton.Create();
                     CurrPage.BETADDButton.Text(NextPictureLbl);
                 end;
 

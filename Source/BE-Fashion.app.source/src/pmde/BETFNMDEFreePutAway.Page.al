@@ -187,7 +187,6 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(FreePutAwayLbl);
         CurrPage.BETADDButton.Width('100%');
     end;
@@ -248,7 +247,6 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
     end;
 

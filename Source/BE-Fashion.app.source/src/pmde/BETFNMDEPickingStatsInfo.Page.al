@@ -154,7 +154,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
 
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text(LogisticDocumentLbl);
         CurrPage.BETADDButton.Width('100%');
     end;
@@ -191,7 +190,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
     var
         SwitchDocTypLbl: Label 'Whse.Shipment/Picking';
     begin
-        CurrPage.BETADDToggleSwitch.Create();
         CurrPage.BETADDToggleSwitch.Text(SwitchDocTypLbl);
         CurrPage.BETADDToggleSwitch.State(true);
     end;

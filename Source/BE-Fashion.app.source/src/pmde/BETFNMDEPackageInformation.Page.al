@@ -167,7 +167,6 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Create();
         CurrPage.BETADDButton.Text('Paket');
         CurrPage.BETADDButton.Width('100%');
     end;

@@ -19,11 +19,6 @@ page 5079270 "BET FN FNDoc DragDrop Area"
             {
                 ApplicationArea = All;
 
-                trigger OnReady()
-                begin
-                    CurrPage.BETADDDragDrop.Create();
-                end;
-
                 trigger OnInitializeTransfer(FileName: Text)
                 begin
                     BETFNDragDropManagement.InitializeTransfer(FileName);

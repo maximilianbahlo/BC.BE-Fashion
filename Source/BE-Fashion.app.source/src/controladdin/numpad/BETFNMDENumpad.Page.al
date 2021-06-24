@@ -40,7 +40,6 @@ page 5407675 "BET FN MDE Numpad"
 
     local procedure InitializeNumpad()
     begin
-        CurrPage.BETADDNumpad.Create();
         CurrPage.BETADDNumpad.Value(0);
     end;
 

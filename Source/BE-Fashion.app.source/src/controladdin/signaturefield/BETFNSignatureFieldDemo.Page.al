@@ -18,11 +18,6 @@ page 5079400 "BET FN SignatureField Demo"
                 {
                     ApplicationArea = All;
 
-                    trigger OnReady()
-                    begin
-                        CurrPage.BETADDSignatureField.Create();
-                    end;
-
                     trigger OnValidate(Value: Text)
                     begin
                         Message(Value);
