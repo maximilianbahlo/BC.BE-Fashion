@@ -8,13 +8,144 @@ codeunit 92012 "BET FN Library - EDI"
     end;
 
     /// <summary>
-    /// EDI Partner anlegen
+    /// Create EDI Partner
     /// </summary>
     procedure CreateEDIPartner(var BETFNEDIPartner: Record "BET FN EDI Partner")
     begin
         BETFNEDIPartner.Init();
         BETFNEDIPartner.Code := LibraryUtility.GenerateRandomCode(BETFNEDIPartner.FIELDNO(Code), DATABASE::"BET FN EDI Partner");
-        BETFNEDIPartner.Insert();
+        BETFNEDIPartner.Insert(true);
     end;
+
+    procedure CreateGLN(var BETFNGLN: Record "BET FN GLN")
+    var
+        LibraryRandom: Codeunit "Library - Random";
+        i: Integer;
+        String: Text[13];
+    begin
+        LibraryRandom.Init();
+        for i := 1 to 13 do
+            String[i] := LibraryRandom.RandIntInRange(48, 57);
+
+        BETFNGLN.Init();
+        BETFNGLN.GLN := String;
+        BETFNGLN.Insert(true);
+    end;
+
+    procedure CreateGLNParticipant(var BETFNGLNParticipants: Record "BET FN GLN Participants"; GLN: Text[13]; SourceType: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; SourceNo: Code[20]; SourceNo2: Code[20]; Parameter1: Code[10])
+    begin
+        BETFNGLNParticipants.Init();
+        BETFNGLNParticipants.GLN := GLN;
+        BETFNGLNParticipants."Source Type" := SourceType;
+        BETFNGLNParticipants.Validate("Source No.", SourceNo);
+        if SourceNo2 <> '' then
+            BETFNGLNParticipants.Validate("Source No. 2", SourceNo2);
+        BETFNGLNParticipants."Parameter 1" := Parameter1;
+        BETFNGLNParticipants.Insert();
+    end;
+
+    procedure CreateINPRICATHEADER(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"; IDSender: Text[35]; IDReceiver: Text[35])
+    begin
+        BETFNINPRICATHeader.Init();
+        BETFNINPRICATHeader."No." := '';
+        BETFNINPRICATHeader.Insert(true);
+        BETFNINPRICATHeader.Description := CopyStr(LibraryUtility.GenerateRandomText(MaxStrLen(BETFNINPRICATHeader.Description)), 1, MaxStrLen(BETFNINPRICATHeader.Description));
+        BETFNINPRICATHeader."Import Date" := WorkDate();
+        BETFNINPRICATHeader."Import Time" := System.Time();
+        BETFNINPRICATHeader."ID Sender" := IDSender;
+        BETFNINPRICATHeader."ID Receiver" := IDReceiver;
+        BETFNINPRICATHeader.Modify();
+    end;
+
+    procedure CreateEDIColourConversion(var BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion"; VendorNo: Code[20]; VendorColourCode: Text[35]; VendorColourText: Text[35]; EDIPartnerCode: Code[10]; ColourCodeInternal: Text[35]; VendorColourCodeInternal: Code[35]; VendorColourDescriptionInternal: Text[30])
+    begin
+        BETFNEDIColourConversion.Init();
+        BETFNEDIColourConversion."Vendor No. internal" := VendorNo;
+        BETFNEDIColourConversion."Vendor Colour" := VendorColourCode;
+        BETFNEDIColourConversion."Vendor Colour Text" := VendorColourText;
+        BETFNEDIColourConversion."Creation Date" := WorkDate();
+        BETFNEDIColourConversion."EDI Partner Code" := EDIPartnerCode;
+        BETFNEDIColourConversion.validate("Colour (internal)", ColourCodeInternal);
+        BETFNEDIColourConversion."Vendor Colour (internal)" := VendorColourCodeInternal;
+        BETFNEDIColourConversion."Vendor Colour Descr. (int.)" := VendorColourDescriptionInternal;
+        BETFNEDIColourConversion.Insert(true);
+    end;
+
+    procedure CreateEDIItemCatConversion(var BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv"; VendorNo: Code[20]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20])
+    begin
+        BETFNEDIItemCategoryConv.Init();
+        BETFNEDIItemCategoryConv."Vendor No. internal" := VendorNo;
+        BETFNEDIItemCategoryConv."Vendor Item Category Code" := VendorItemCatCode;
+        BETFNEDIItemCategoryConv."BTE Item Category Code" := BTEItemCatCode;
+        BETFNEDIItemCategoryConv."MODA Item Category Code" := MODAItemCatCode;
+        BETFNEDIItemCategoryConv."Creation Date" := WorkDate();
+        BETFNEDIItemCategoryConv."EDI Partner Code" := EDIPartnerCode;
+        BETFNEDIItemCategoryConv.validate("Item Category Code", ItemCategoryCodeInternal);
+        BETFNEDIItemCategoryConv.Insert(true);
+    end;
+
+    procedure CreateEDISizeConversion(BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; VendorNo: Code[20]; VendorSizeRunCode: Code[35]; VendorSizeCode: Code[35]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20]; SizeRunCodeInternal: Code[10]; SizeCodeInternal: Code[10])
+    begin
+        BETFNEDISizeConversion.Init();
+        BETFNEDISizeConversion."Vendor No. internal" := VendorNo;
+        BETFNEDISizeConversion."Vendor Size Run" := VendorSizeRunCode;
+        BETFNEDISizeConversion."Vendor Size" := VendorSizeCode;
+        BETFNEDISizeConversion."Creation Date" := WorkDate();
+        BETFNEDISizeConversion."Vendor Item Category Code" := VendorItemCatCode;
+        BETFNEDISizeConversion."BTE Item Category Code" := BTEItemCatCode;
+        BETFNEDISizeConversion."MODA Item Category Code" := MODAItemCatCode;
+        BETFNEDISizeConversion."EDI Partner Code" := EDIPartnerCode;
+        BETFNEDISizeConversion."Item Category Code" := ItemCategoryCodeInternal;
+        BETFNEDISizeConversion.validate("Size Run (internal)", SizeRunCodeInternal);
+        BETFNEDISizeConversion.validate("Size (internal)", SizeCodeInternal);
+        BETFNEDISizeConversion.Insert(true);
+    end;
+
+    procedure CreateEDISeasonConversion(var BETFNEDISeasonConversion: Record "BET FN EDI Season Conversion"; VendorNo: Code[20]; VendorSeasonCode: Code[35]; EDIPartnerCode: Code[10]; SeasonCodeInternal: Code[10])
+    begin
+        BETFNEDISeasonConversion.Init();
+        BETFNEDISeasonConversion."Vendor No. internal" := VendorNo;
+        BETFNEDISeasonConversion."Vendor Season" := VendorSeasonCode;
+        BETFNEDISeasonConversion."Creation Date" := WorkDate();
+        BETFNEDISeasonConversion."EDI Partner Code" := EDIPartnerCode;
+        BETFNEDISeasonConversion.validate("Season (internal)", SeasonCodeInternal);
+        BETFNEDISeasonConversion.Insert(true);
+    end;
+
+    procedure CreateEDIBrandConversion(var BETFNEDIBrandConversion: Record "BET FN EDI Brand Conversion"; VendorNo: Code[20]; VendorBrandCode: Code[35]; EDIPartnerCode: Code[10]; BrandCodeInternal: Code[10])
+    begin
+        BETFNEDIBrandConversion.Init();
+        BETFNEDIBrandConversion."Vendor No. internal" := VendorNo;
+        BETFNEDIBrandConversion."Vendor Brand" := VendorBrandCode;
+        BETFNEDIBrandConversion."Creation Date" := WorkDate();
+        BETFNEDIBrandConversion."EDI Partner Code" := EDIPartnerCode;
+        BETFNEDIBrandConversion.validate("Brand (internal)", BrandCodeInternal);
+        BETFNEDIBrandConversion.Insert(true);
+    end;
+
+    procedure ProcessINPRICAT(BETFNINPRICATHeader: Record "BET FN IN PRICAT Header")
+    var
+        BETFNINPRICATMgt: Codeunit "BET FN IN PRICAT Mgt";
+    begin
+        BETFNINPRICATMgt.ProcessInPricat(BETFNINPRICATHeader, true, false);
+    end;
+
+    procedure CreateVendorColour(var BETFNVendorColour: Record "BET FN Vendor Colour"; VendorNo: Code[20]; VendorColourCode: Text[35]; VendorColourText: Text[35]; ColourCodeInternal: Code[35])
+    begin
+        BETFNVendorColour.Init();
+        BETFNVendorColour."Vendor No." := VendorNo;
+        BETFNVendorColour."Vendor Colour Code" := VendorColourCode;
+        BETFNVendorColour."PRICAT Colour and Description" := CopyStr(VendorColourCode + ' ' + VendorColourText, 1, MaxStrLen(BETFNVendorColour."PRICAT Colour and Description"));
+        BETFNVendorColour."Vendor Colour Description" := CopyStr(BETFNVendorColour."PRICAT Colour and Description", 1, MaxStrLen(BETFNVendorColour."Vendor Colour Description"));
+        if ColourCodeInternal <> '' then
+            BETFNVendorColour.Validate("Colour Code", ColourCodeInternal);
+        BETFNVendorColour.Insert();
+    end;
+
+
+
+
+
+
 }
 

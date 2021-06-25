@@ -73,6 +73,16 @@ page 5079440 "BET FN EDI Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if master data will be created from EDI-documents.';
                 }
+                field("Purchase Price List Type"; Rec."Purchase Price List Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies which price list is used when a purchase price is created from an IN PRICAT-document.';
+                }
+                field("Sales Price List Type"; Rec."Sales Price List Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies which price list is used when a sales price is created from an IN PRICAT-document.';
+                }
                 field("Use UTF-8 Files"; Rec."Use UTF-8 Files")
                 {
                     ApplicationArea = All;

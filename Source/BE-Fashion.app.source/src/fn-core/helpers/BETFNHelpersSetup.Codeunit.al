@@ -1,6 +1,6 @@
 /// <summary>
 /// This codeunit contains generic helper functions related to setups.
-/// [fn-core] [helpers]
+/// [fn-core] [helpers] [edi]
 /// </summary>
 codeunit 5079260 "BET FN Helpers - Setup"
 {
@@ -690,6 +690,27 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    procedure EnableUseVendorColourAsInternal()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.LockTable();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Vendor Colour as Internal" := true;
+        BETFNFashionSetup.Modify();
+    end;
+
+    procedure DisableUseVendorColourAsInternal()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.LockTable();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Vendor Colour as Internal" := false;
+        BETFNFashionSetup.Modify();
+    end;
+
+
     /// <summary>
     /// Nachgelagerte FN Whse Buchung aktivieren
     /// </summary>
@@ -715,6 +736,34 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := false;
         BETFNBEWarehouseSetup.Modify();
     end;
+
+    #region [edi]
+    /// <summary>
+    /// Enable master data creation from EDI documents.
+    /// </summary>
+    procedure EnableEDIMasterDataCreation()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.LockTable();
+        BETFNEDISetup.Get();
+        BETFNEDISetup."Create Master Data" := true;
+        BETFNEDISetup.Modify();
+    end;
+
+    /// <summary>
+    /// Disable master data creation from EDI documents.
+    /// </summary>
+    procedure DisableEDIMasterDataCreation()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.LockTable();
+        BETFNEDISetup.Get();
+        BETFNEDISetup."Create Master Data" := false;
+        BETFNEDISetup.Modify();
+    end;
+    #endregion [edi]
 
     /// <summary>
     /// Returns the current BE-Fashion Setup.

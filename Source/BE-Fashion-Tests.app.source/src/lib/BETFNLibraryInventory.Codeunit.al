@@ -884,5 +884,21 @@ codeunit 92001 "BET FN Library - Inventory"
     begin
         CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice);
     end;
+
+    procedure CreateItemCategorySizeRun(var BETFNItemCategorySizeRun: Record "BET FN Item Category Size Run"; ItemCategoryCode: Code[20]; SizeRunCode: Code[10])
+    begin
+        BETFNItemCategorySizeRun.Init();
+        BETFNItemCategorySizeRun.Validate("Item Category Code", ItemCategoryCode);
+        BETFNItemCategorySizeRun.Validate("Size Run", SizeRunCode);
+        BETFNItemCategorySizeRun.Insert(true);
+    end;
+
+    procedure CreateBrandsAssigned(var BETFNBrandsAssigned: Record "BET FN Brands Assigned"; VendorNo: Code[20]; BrandCode: Code[10])
+    begin
+        BETFNBrandsAssigned.Init();
+        BETFNBrandsAssigned.validate("Vendor No.", VendorNo);
+        BETFNBrandsAssigned.Validate("Brand Code", BrandCode);
+        BETFNBrandsAssigned.Insert(true);
+    end;
 }
 

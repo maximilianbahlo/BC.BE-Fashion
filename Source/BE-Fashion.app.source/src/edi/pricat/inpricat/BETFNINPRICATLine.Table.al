@@ -704,13 +704,13 @@ table 5079451 "BET FN IN PRICAT Line"
             Description = 'BEDAV CZ 11.02.16';
             TableRelation = "Country/Region";
         }
-        field(5407719; "Currency Code (Purchase)"; Text[35])
+        field(5407719; "Currency Code (Purchase)"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Currency Code (Purchase)';
             Description = 'BEDAV CZ 11.02.16';
         }
-        field(5407720; "Currency Code (Sale)"; Text[35])
+        field(5407720; "Currency Code (Sale)"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Currency Code (Sale)';

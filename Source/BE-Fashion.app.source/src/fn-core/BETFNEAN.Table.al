@@ -231,12 +231,12 @@ table 5079220 "BET FN EAN"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(24; "Vendor Size Run"; Code[10])
+        field(24; "Vendor Size Run"; Text[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Size Run';
         }
-        field(25; "Vendor Size"; Code[10])
+        field(25; "Vendor Size"; Text[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Size';
@@ -287,7 +287,7 @@ table 5079220 "BET FN EAN"
             DataClassification = CustomerContent;
             Caption = 'Lead Time Calculation';
         }
-        field(50; "Document No."; Code[20])
+        field(50; "Document No."; Text[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';

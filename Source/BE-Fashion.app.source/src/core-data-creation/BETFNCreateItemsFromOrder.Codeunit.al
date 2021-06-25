@@ -451,18 +451,18 @@ codeunit 5079300 "BET FN Create Items From Order"
                                             )
                     then
                         BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
-                                             Description,
-                                             Enum::"Price Source Group"::Customer,
-                                             Enum::"Price Source Type"::"Customer Price Group",
-                                             BETFNFashionSetup."Retail Price Group",
-                                             Enum::"Price Type"::Sale,
-                                             '', // always LCY
-                                             0D,
-                                             0D,
-                                             Enum::"Price Status"::Draft,
-                                             Enum::"Price Amount Type"::Price,
-                                             false,
-                                             false);
+                                                                    Description,
+                                                                    Enum::"Price Source Group"::Customer,
+                                                                    Enum::"Price Source Type"::"Customer Price Group",
+                                                                    BETFNFashionSetup."Retail Price Group",
+                                                                    Enum::"Price Type"::Sale,
+                                                                    '', // always LCY
+                                                                    0D,
+                                                                    0D,
+                                                                    Enum::"Price Status"::Draft,
+                                                                    Enum::"Price Amount Type"::Price,
+                                                                    false,
+                                                                    false);
                 end;
             else
                 OnCreateSalesPriceListHeaderPriceListType(PriceListHeader, PurchaseLine, Description);
@@ -490,7 +490,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                 end;
             BETFNFashionSetup."Item Creation Purchase Price"::"New Price List":
                 begin
-                    BETFNHelpersPriceCalc.CreateOrUseDefaultPriceListHeader(PriceListHeader,
+                    BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
                                                                             Description,
                                                                             Enum::"Price Source Group"::Vendor,
                                                                             Enum::"Price Source Type"::Vendor,
@@ -501,7 +501,8 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                             0D,
                                                                             Enum::"Price Status"::Draft,
                                                                             Enum::"Price Amount Type"::Price,
-                                                                            true);
+                                                                            false,
+                                                                            false);
                 end;
             BETFNFashionSetup."Item Creation Purchase Price"::"Existing Price List":
                 begin
@@ -517,18 +518,19 @@ codeunit 5079300 "BET FN Create Items From Order"
                                             Enum::"Price Amount Type"::Price
                                             )
                     then
-                        BETFNHelpersPriceCalc.CreateOrUseDefaultPriceListHeader(PriceListHeader,
-                                                                                Description,
-                                                                                Enum::"Price Source Group"::Vendor,
-                                                                                Enum::"Price Source Type"::Vendor,
-                                                                                PurchaseLine."Buy-from Vendor No.",
-                                                                                Enum::"Price Type"::Purchase,
-                                                                                GeneralLedgerSetup.GetCurrencyCode(PurchaseLine."Currency Code"),
-                                                                                PurchaseLine."Order Date",
-                                                                                0D,
-                                                                                Enum::"Price Status"::Draft,
-                                                                                Enum::"Price Amount Type"::Price,
-                                                                                true);
+                        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                                                    Description,
+                                                                    Enum::"Price Source Group"::Vendor,
+                                                                    Enum::"Price Source Type"::Vendor,
+                                                                    PurchaseLine."Buy-from Vendor No.",
+                                                                    Enum::"Price Type"::Purchase,
+                                                                    GeneralLedgerSetup.GetCurrencyCode(PurchaseLine."Currency Code"),
+                                                                    PurchaseLine."Order Date",
+                                                                    0D,
+                                                                    Enum::"Price Status"::Draft,
+                                                                    Enum::"Price Amount Type"::Price,
+                                                                    false,
+                                                                    false);
                 end;
             else
                 OnCreatePurchasePriceListHeaderPriceListType(PriceListHeader, PurchaseLine, Description);
@@ -724,7 +726,6 @@ codeunit 5079300 "BET FN Create Items From Order"
     local procedure OnCreatePurchasePriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; Description: Text[250]);
     begin
     end;
-
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line");

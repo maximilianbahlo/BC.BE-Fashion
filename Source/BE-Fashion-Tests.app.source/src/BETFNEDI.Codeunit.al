@@ -1,0 +1,1138 @@
+codeunit 92025 "BET FN EDI"
+{
+
+    Subtype = Test;
+    TestPermissions = NonRestrictive;
+
+    trigger OnRun()
+    begin
+    end;
+
+    var
+        Assert: Codeunit Assert;
+        BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        LibrarySetupStorage: Codeunit "Library - Setup Storage";
+        LibraryUtility: Codeunit "Library - Utility";
+        LibraryRandom: Codeunit "Library - Random";
+        LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        isInitialized: Boolean;
+
+    [Test]
+    procedure CreateNewItemFromINPRICAT()
+    var
+        Vendor: Record Vendor;
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNGLNParticipants: Record "BET FN GLN Participants";
+        BETFNGLN: Record "BET FN GLN";
+        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
+        BETFNColour: Record "BET FN Colour";
+        ItemCategory: Record "Item Category";
+        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
+        BETFNSizesTotal: Record "BET FN Sizes Total";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNItemCategorySizeRun: Record "BET FN Item Category Size Run";
+        BETFNEDIBrandConversion: Record "BET FN EDI Brand Conversion";
+        BETFNEDISeasonConversion: Record "BET FN EDI Season Conversion";
+        BETFNVendorColour: Record "BET FN Vendor Colour";
+        BETFNBrandsAssigned: Record "BET FN Brands Assigned";
+        BETFNBrand: Record "BET FN Brand";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNSeason: Record "BET FN Season";
+        Item: Record Item;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        VendorItemNo: Text[20];
+        VendorColourCode: Text[35];
+        VendorColourText: Text[35];
+        VendorItemCatCode: Code[35];
+        ProductGroupCodeBTE: Code[35];
+        ProductGroupCodeDTB: Code[35];
+        VendorSizeRunCode: Code[35];
+        VendorSizeCode: Code[35];
+        VendorBrandCode: Code[35];
+        VendorSeasonCode: Code[35];
+        CurrencyCode: Text[3];
+        PurchasePrice: Text[17];
+        SalesPrice: Text[17];
+        VendorItemDescription: Text[70];
+    begin
+        // beterna SKe 24.06.2021
+        // [FEATURE] [edi]
+        // [SCENARIO] Process IN PRICAT that creates a new item.
+
+        Initialize();
+        BETFNHelpersSetup.EnableEDIMasterDataCreation();
+        BETFNHelpersSetup.DisableUseVendorColourAsInternal();
+
+        // [GIVEN] Create Vendor with full EDI Partner Setup
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
+        Vendor."BET FN Use Vendor Colours" := true;
+        Vendor.Modify();
+        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner.Modify();
+        BETFNLibraryEDI.CreateGLN(BETFNGLN);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
+
+        // [GIVEN] Create IN PRICAT
+        BETFNLibraryEDI.CreateINPRICATHEADER(BETFNINPRICATHeader, BETFNGLN.GLN, '');
+
+        // Create colour and conversion
+        VendorColourCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        VendorColourText := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateColour(BETFNColour);
+        BETFNLibraryEDI.CreateEDIColourConversion(BETFNEDIColourConversion, Vendor."No.", VendorColourCode, VendorColourText, BETFNEDIPartner.Code, BETFNColour.Code, VendorColourCode, CopyStr(VendorColourText, 1, 30));
+        BETFNLibraryEDI.CreateVendorColour(BETFNVendorColour, Vendor."No.", VendorColourCode, VendorColourText, BETFNColour.Code);
+
+        // Create item category and conversion
+        VendorItemCatCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateFullItemCategory(ItemCategory);
+        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryConv, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
+
+        // Create size run and conversion
+        VendorSizeRunCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        VendorSizeCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateFullSizeRun(BETFNSizesTotal, BETFNSizeRunsTotal);
+        BETFNLibraryInventory.CreateItemCategorySizeRun(BETFNItemCategorySizeRun, ItemCategory.Code, BETFNSizeRunsTotal.Code);
+        BETFNLibraryEDI.CreateEDISizeConversion(BETFNEDISizeConversion, Vendor."No.", VendorSizeRunCode, VendorSizeCode, VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code, BETFNSizeRunsTotal.Code, BETFNSizesTotal.Code);
+
+        // Create brand conversion
+        VendorBrandCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateBrand(BETFNBrand);
+        BETFNLibraryInventory.CreateBrandsAssigned(BETFNBrandsAssigned, Vendor."No.", BETFNBrand.Code);
+        BETFNLibraryEDI.CreateEDIBrandConversion(BETFNEDIBrandConversion, Vendor."No.", VendorBrandCode, BETFNEDIPartner.Code, BETFNBrand.Code);
+
+        // Create Season conversion
+        VendorSeasonCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateSeason(BETFNSeason);
+        BETFNLibraryEDI.CreateEDISeasonConversion(BETFNEDISeasonConversion, Vendor."No.", VendorSeasonCode, BETFNEDIPartner.Code, BETFNSeason.Code);
+
+        GeneralLedgerSetup.Get();
+        CurrencyCode := CopyStr(GeneralLedgerSetup."LCY Code", 1, 3);
+        // PurchasePrice := Format(LibraryRandom.RandDecInRange(1, 50, 2));
+        // SalesPrice := Format(LibraryRandom.RandDecInRange(1, 50, 2));
+        PurchasePrice := '1000';
+        SalesPrice := '2000';
+        VendorItemDescription := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(70, 0), 1, 70);
+        VendorItemNo := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(19, 0), 1, 19) + '1';
+        ProductGroupCodeBTE := '';
+        ProductGroupCodeDTB := '';
+
+        // Create IN PRICAT Line
+        BETFNINPRICATLine.Init();
+        BETFNINPRICATLine."Document No." := BETFNINPRICATHeader."No.";
+        BETFNINPRICATLine."Line No." := 10000;
+        BETFNINPRICATLine."Record Key" := 'PRICAT';
+        BETFNINPRICATLine."EDI Partner Code" := BETFNEDIPartner.Code; // Pflicht
+        // external fields
+        BETFNINPRICATLine."Catalog Document No." := '';
+        BETFNINPRICATLine."Message Function Code" := '';
+        BETFNINPRICATLine."Document Date" := '';
+        BETFNINPRICATLine."GLN Vendor" := BETFNGLN.GLN; // Pflicht
+        BETFNINPRICATLine."Additional Partner ID Vendor" := '';
+        BETFNINPRICATLine."GLN Customer" := 'xxx'; // Pflicht
+        BETFNINPRICATLine."Additional Partner ID Customer" := '';
+        BETFNINPRICATLine."Product Group Type Code" := '';
+        BETFNINPRICATLine."Product Group Code" := '';
+        BETFNINPRICATLine."Product Group Text" := '';
+        BETFNINPRICATLine."Position No." := '';
+        BETFNINPRICATLine."Action Request Code" := '';
+        BETFNINPRICATLine."Availability Advice Code" := '';
+        BETFNINPRICATLine.EAN := '1823910740908'; // Pflicht
+        BETFNINPRICATLine."Vendor Item No." := VendorItemNo; // Pflicht
+        BETFNINPRICATLine."Customer Item No." := '';
+        BETFNINPRICATLine."Size 1" := VendorSizeRunCode; // Pflicht
+        BETFNINPRICATLine."Size 2" := VendorSizeCode;
+        BETFNINPRICATLine."Colour Description" := VendorColourText; // Pflicht
+        BETFNINPRICATLine."Form-/Model Code" := '';
+        BETFNINPRICATLine."Tariff No." := '';
+        BETFNINPRICATLine."Serial No." := '';
+        BETFNINPRICATLine."Vendor Item Description" := VendorItemDescription; // Pflicht
+        BETFNINPRICATLine."Origin Country Code" := '';
+        BETFNINPRICATLine."Starting Date Availability" := '';
+        BETFNINPRICATLine."Finish Date Availability" := '';
+        BETFNINPRICATLine."Catalog Price Purchase" := PurchasePrice; // Pflicht
+        BETFNINPRICATLine."Currency Code (Purch.)" := CurrencyCode; // Pflicht
+        BETFNINPRICATLine."Suggested Retail Price" := SalesPrice; // Pflicht
+        BETFNINPRICATLine."Currency Code (Sales)" := CurrencyCode; // Pflicht
+        BETFNINPRICATLine."Label Price (LCY)" := '';
+        BETFNINPRICATLine."Currency Code (Label)" := '';
+        BETFNINPRICATLine."Minimum Order Quantity" := '';
+        BETFNINPRICATLine."Maximum Order Quantity" := '';
+        BETFNINPRICATLine."Measuring Unit of Order Qty." := '';
+        BETFNINPRICATLine."No. of Consumer Units" := '';
+        BETFNINPRICATLine."Packing Type" := '';
+        BETFNINPRICATLine."EAN of Substitutes" := '';
+        BETFNINPRICATLine.Colour := VendorColourCode; // Pflicht
+        BETFNINPRICATLine."Product Group Code Vendor" := VendorItemCatCode;
+        BETFNINPRICATLine."Product Group Code Customer" := '';
+        BETFNINPRICATLine."Product Group Code DTB" := ProductGroupCodeDTB;
+        BETFNINPRICATLine."Purchasing Dept. Code" := '';
+        BETFNINPRICATLine."PLU Text" := '';
+        BETFNINPRICATLine."First Possible Order Date" := '';
+        BETFNINPRICATLine."Last Possible Order Date" := '';
+        BETFNINPRICATLine."Earliest Delivery Date" := '';
+        BETFNINPRICATLine."Latest Delivery Date" := '';
+        BETFNINPRICATLine."Sales Campaign Code" := '';
+        BETFNINPRICATLine."Sales Campaign Price" := '';
+        BETFNINPRICATLine."First Validity Date (Cmp. Pr.)" := '';
+        BETFNINPRICATLine."Last Validity Date (Cmp. Pr.)" := '';
+        BETFNINPRICATLine.Season := VendorSeasonCode; // Pflicht
+        BETFNINPRICATLine."Collection Code" := '';
+        BETFNINPRICATLine."Brand/Division" := VendorBrandCode; // Pflicht
+        BETFNINPRICATLine.Gender := '';
+        BETFNINPRICATLine."Special Item" := '';
+        BETFNINPRICATLine."Area Item" := '';
+        BETFNINPRICATLine.NOS := '';
+        BETFNINPRICATLine.Consignment := '';
+        BETFNINPRICATLine."Private Brand" := '';
+        BETFNINPRICATLine.Present := '';
+        BETFNINPRICATLine.Length := '';
+        BETFNINPRICATLine.Width := '';
+        BETFNINPRICATLine.Height := '';
+        BETFNINPRICATLine."Measuring Unit of Dimensions" := '';
+        BETFNINPRICATLine."Gross Weight" := '';
+        BETFNINPRICATLine."Net Weight" := '';
+        BETFNINPRICATLine."Measuring Unit of Weights" := '';
+        BETFNINPRICATLine."Handling Instruction Code" := '';
+        BETFNINPRICATLine."Handling Instruction Descr." := '';
+        BETFNINPRICATLine."Image No." := '';
+        BETFNINPRICATLine.Material := '';
+        BETFNINPRICATLine."Function" := '';
+        BETFNINPRICATLine."Care Instruction Code" := '';
+        BETFNINPRICATLine.Design := '';
+        BETFNINPRICATLine."Product Group Code BTE" := ProductGroupCodeBTE;
+        BETFNINPRICATLine."GLN Manufacturer" := '';
+        BETFNINPRICATLine."Manufacturer Item No." := '';
+        BETFNINPRICATLine."Manufacturer Colour" := '';
+        BETFNINPRICATLine."Manufacturer Size" := '';
+        BETFNINPRICATLine."Manufacturer Purch. Price" := '';
+        BETFNINPRICATLine."Base Price Group" := '';
+        BETFNINPRICATLine."Base Price Group, Descr." := '';
+        BETFNINPRICATLine."Rounding rule" := '';
+        BETFNINPRICATLine."Area" := '';
+        BETFNINPRICATLine.Responsibility := '';
+        BETFNINPRICATLine.VAT := '';
+        BETFNINPRICATLine.Fedas := '';
+        BETFNINPRICATLine."Picture No. 2" := '';
+        BETFNINPRICATLine."Picture No. 3" := '';
+        BETFNINPRICATLine."Picture No. 4" := '';
+        BETFNINPRICATLine."BTE Season Code" := '';
+        BETFNINPRICATLine.Insert();
+
+        // [WHEN] Process IN PRICAT
+        BETFNLibraryEDI.ProcessINPRICAT(BETFNINPRICATHeader);
+
+        // [THEN] Item must exist
+        Item.Reset();
+        Item.SetRange("Vendor Item No.", VendorItemNo);
+        Item.SetRange("Vendor No.", Vendor."No.");
+        Item.SetRange("BET FN Created From IN PRICAT", true);
+        Assert.RecordIsNotEmpty(Item);
+    end;
+
+    [Test]
+    procedure CreateNewItemFromINPRICATAndUseDefaultPriceLists()
+    var
+        Vendor: Record Vendor;
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNGLNParticipants: Record "BET FN GLN Participants";
+        BETFNGLN: Record "BET FN GLN";
+        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
+        BETFNColour: Record "BET FN Colour";
+        ItemCategory: Record "Item Category";
+        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
+        BETFNSizesTotal: Record "BET FN Sizes Total";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNItemCategorySizeRun: Record "BET FN Item Category Size Run";
+        BETFNEDIBrandConversion: Record "BET FN EDI Brand Conversion";
+        BETFNEDISeasonConversion: Record "BET FN EDI Season Conversion";
+        BETFNVendorColour: Record "BET FN Vendor Colour";
+        BETFNBrandsAssigned: Record "BET FN Brands Assigned";
+        BETFNBrand: Record "BET FN Brand";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNSeason: Record "BET FN Season";
+        Item: Record Item;
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        PriceListHeader2: Record "Price List Header";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        VendorItemNo: Text[20];
+        VendorColourCode: Text[35];
+        VendorColourText: Text[35];
+        VendorItemCatCode: Code[35];
+        ProductGroupCodeBTE: Code[35];
+        ProductGroupCodeDTB: Code[35];
+        VendorSizeRunCode: Code[35];
+        VendorSizeCode: Code[35];
+        VendorBrandCode: Code[35];
+        VendorSeasonCode: Code[35];
+        CurrencyCode: Text[3];
+        PurchasePrice: Text[17];
+        SalesPrice: Text[17];
+        VendorItemDescription: Text[70];
+    begin
+        // beterna SKe 24.06.2021
+        // [FEATURE] [edi]
+        // [SCENARIO] Process IN PRICAT that creates a new item. Use default sales and purchase price lists.
+
+        Initialize();
+        BETFNFashionSetup.Get();
+        BETFNHelpersSetup.EnableEDIMasterDataCreation();
+        BETFNHelpersSetup.DisableUseVendorColourAsInternal();
+        SetPriceListOption(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+
+        // [GIVEN] Setup default sales and purchaseprice list header        
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor));
+        PriceListHeader2.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
+
+        // [GIVEN] Create Vendor with full EDI Partner Setup
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
+        Vendor."BET FN Use Vendor Colours" := true;
+        Vendor.Modify();
+        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner.Modify();
+        BETFNLibraryEDI.CreateGLN(BETFNGLN);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
+
+        // [GIVEN] Create IN PRICAT
+        BETFNLibraryEDI.CreateINPRICATHEADER(BETFNINPRICATHeader, BETFNGLN.GLN, '');
+
+        // Create colour and conversion
+        VendorColourCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        VendorColourText := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateColour(BETFNColour);
+        BETFNLibraryEDI.CreateEDIColourConversion(BETFNEDIColourConversion, Vendor."No.", VendorColourCode, VendorColourText, BETFNEDIPartner.Code, BETFNColour.Code, VendorColourCode, CopyStr(VendorColourText, 1, 30));
+        BETFNLibraryEDI.CreateVendorColour(BETFNVendorColour, Vendor."No.", VendorColourCode, VendorColourText, BETFNColour.Code);
+
+        // Create item category and conversion
+        VendorItemCatCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateFullItemCategory(ItemCategory);
+        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryConv, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
+
+        // Create size run and conversion
+        VendorSizeRunCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        VendorSizeCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateFullSizeRun(BETFNSizesTotal, BETFNSizeRunsTotal);
+        BETFNLibraryInventory.CreateItemCategorySizeRun(BETFNItemCategorySizeRun, ItemCategory.Code, BETFNSizeRunsTotal.Code);
+        BETFNLibraryEDI.CreateEDISizeConversion(BETFNEDISizeConversion, Vendor."No.", VendorSizeRunCode, VendorSizeCode, VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code, BETFNSizeRunsTotal.Code, BETFNSizesTotal.Code);
+
+        // Create brand conversion
+        VendorBrandCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateBrand(BETFNBrand);
+        BETFNLibraryInventory.CreateBrandsAssigned(BETFNBrandsAssigned, Vendor."No.", BETFNBrand.Code);
+        BETFNLibraryEDI.CreateEDIBrandConversion(BETFNEDIBrandConversion, Vendor."No.", VendorBrandCode, BETFNEDIPartner.Code, BETFNBrand.Code);
+
+        // Create Season conversion
+        VendorSeasonCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateSeason(BETFNSeason);
+        BETFNLibraryEDI.CreateEDISeasonConversion(BETFNEDISeasonConversion, Vendor."No.", VendorSeasonCode, BETFNEDIPartner.Code, BETFNSeason.Code);
+
+        GeneralLedgerSetup.Get();
+        CurrencyCode := CopyStr(GeneralLedgerSetup."LCY Code", 1, 3);
+        // PurchasePrice := Format(LibraryRandom.RandDecInRange(1, 50, 2));
+        // SalesPrice := Format(LibraryRandom.RandDecInRange(1, 50, 2));
+        PurchasePrice := '1000';
+        SalesPrice := '2000';
+        VendorItemDescription := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(70, 0), 1, 70);
+        VendorItemNo := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(19, 0), 1, 19) + '2';
+        ProductGroupCodeBTE := '';
+        ProductGroupCodeDTB := '';
+
+        // Create IN PRICAT Line
+        BETFNINPRICATLine.Init();
+        BETFNINPRICATLine."Document No." := BETFNINPRICATHeader."No.";
+        BETFNINPRICATLine."Line No." := 10000;
+        BETFNINPRICATLine."Record Key" := 'PRICAT';
+        BETFNINPRICATLine."EDI Partner Code" := BETFNEDIPartner.Code; // Pflicht
+        // external fields
+        BETFNINPRICATLine."Catalog Document No." := '';
+        BETFNINPRICATLine."Message Function Code" := '';
+        BETFNINPRICATLine."Document Date" := '';
+        BETFNINPRICATLine."GLN Vendor" := BETFNGLN.GLN; // Pflicht
+        BETFNINPRICATLine."Additional Partner ID Vendor" := '';
+        BETFNINPRICATLine."GLN Customer" := 'xxx'; // Pflicht
+        BETFNINPRICATLine."Additional Partner ID Customer" := '';
+        BETFNINPRICATLine."Product Group Type Code" := '';
+        BETFNINPRICATLine."Product Group Code" := '';
+        BETFNINPRICATLine."Product Group Text" := '';
+        BETFNINPRICATLine."Position No." := '';
+        BETFNINPRICATLine."Action Request Code" := '';
+        BETFNINPRICATLine."Availability Advice Code" := '';
+        BETFNINPRICATLine.EAN := '4180121522660'; // Pflicht
+        BETFNINPRICATLine."Vendor Item No." := VendorItemNo; // Pflicht
+        BETFNINPRICATLine."Customer Item No." := '';
+        BETFNINPRICATLine."Size 1" := VendorSizeRunCode; // Pflicht
+        BETFNINPRICATLine."Size 2" := VendorSizeCode;
+        BETFNINPRICATLine."Colour Description" := VendorColourText; // Pflicht
+        BETFNINPRICATLine."Form-/Model Code" := '';
+        BETFNINPRICATLine."Tariff No." := '';
+        BETFNINPRICATLine."Serial No." := '';
+        BETFNINPRICATLine."Vendor Item Description" := VendorItemDescription; // Pflicht
+        BETFNINPRICATLine."Origin Country Code" := '';
+        BETFNINPRICATLine."Starting Date Availability" := '';
+        BETFNINPRICATLine."Finish Date Availability" := '';
+        BETFNINPRICATLine."Catalog Price Purchase" := PurchasePrice; // Pflicht
+        BETFNINPRICATLine."Currency Code (Purch.)" := CurrencyCode; // Pflicht
+        BETFNINPRICATLine."Suggested Retail Price" := SalesPrice; // Pflicht
+        BETFNINPRICATLine."Currency Code (Sales)" := CurrencyCode; // Pflicht
+        BETFNINPRICATLine."Label Price (LCY)" := '';
+        BETFNINPRICATLine."Currency Code (Label)" := '';
+        BETFNINPRICATLine."Minimum Order Quantity" := '';
+        BETFNINPRICATLine."Maximum Order Quantity" := '';
+        BETFNINPRICATLine."Measuring Unit of Order Qty." := '';
+        BETFNINPRICATLine."No. of Consumer Units" := '';
+        BETFNINPRICATLine."Packing Type" := '';
+        BETFNINPRICATLine."EAN of Substitutes" := '';
+        BETFNINPRICATLine.Colour := VendorColourCode; // Pflicht
+        BETFNINPRICATLine."Product Group Code Vendor" := VendorItemCatCode;
+        BETFNINPRICATLine."Product Group Code Customer" := '';
+        BETFNINPRICATLine."Product Group Code DTB" := ProductGroupCodeDTB;
+        BETFNINPRICATLine."Purchasing Dept. Code" := '';
+        BETFNINPRICATLine."PLU Text" := '';
+        BETFNINPRICATLine."First Possible Order Date" := '';
+        BETFNINPRICATLine."Last Possible Order Date" := '';
+        BETFNINPRICATLine."Earliest Delivery Date" := '';
+        BETFNINPRICATLine."Latest Delivery Date" := '';
+        BETFNINPRICATLine."Sales Campaign Code" := '';
+        BETFNINPRICATLine."Sales Campaign Price" := '';
+        BETFNINPRICATLine."First Validity Date (Cmp. Pr.)" := '';
+        BETFNINPRICATLine."Last Validity Date (Cmp. Pr.)" := '';
+        BETFNINPRICATLine.Season := VendorSeasonCode; // Pflicht
+        BETFNINPRICATLine."Collection Code" := '';
+        BETFNINPRICATLine."Brand/Division" := VendorBrandCode; // Pflicht
+        BETFNINPRICATLine.Gender := '';
+        BETFNINPRICATLine."Special Item" := '';
+        BETFNINPRICATLine."Area Item" := '';
+        BETFNINPRICATLine.NOS := '';
+        BETFNINPRICATLine.Consignment := '';
+        BETFNINPRICATLine."Private Brand" := '';
+        BETFNINPRICATLine.Present := '';
+        BETFNINPRICATLine.Length := '';
+        BETFNINPRICATLine.Width := '';
+        BETFNINPRICATLine.Height := '';
+        BETFNINPRICATLine."Measuring Unit of Dimensions" := '';
+        BETFNINPRICATLine."Gross Weight" := '';
+        BETFNINPRICATLine."Net Weight" := '';
+        BETFNINPRICATLine."Measuring Unit of Weights" := '';
+        BETFNINPRICATLine."Handling Instruction Code" := '';
+        BETFNINPRICATLine."Handling Instruction Descr." := '';
+        BETFNINPRICATLine."Image No." := '';
+        BETFNINPRICATLine.Material := '';
+        BETFNINPRICATLine."Function" := '';
+        BETFNINPRICATLine."Care Instruction Code" := '';
+        BETFNINPRICATLine.Design := '';
+        BETFNINPRICATLine."Product Group Code BTE" := ProductGroupCodeBTE;
+        BETFNINPRICATLine."GLN Manufacturer" := '';
+        BETFNINPRICATLine."Manufacturer Item No." := '';
+        BETFNINPRICATLine."Manufacturer Colour" := '';
+        BETFNINPRICATLine."Manufacturer Size" := '';
+        BETFNINPRICATLine."Manufacturer Purch. Price" := '';
+        BETFNINPRICATLine."Base Price Group" := '';
+        BETFNINPRICATLine."Base Price Group, Descr." := '';
+        BETFNINPRICATLine."Rounding rule" := '';
+        BETFNINPRICATLine."Area" := '';
+        BETFNINPRICATLine.Responsibility := '';
+        BETFNINPRICATLine.VAT := '';
+        BETFNINPRICATLine.Fedas := '';
+        BETFNINPRICATLine."Picture No. 2" := '';
+        BETFNINPRICATLine."Picture No. 3" := '';
+        BETFNINPRICATLine."Picture No. 4" := '';
+        BETFNINPRICATLine."BTE Season Code" := '';
+        BETFNINPRICATLine.Insert();
+
+        // [WHEN] Process IN PRICAT
+        BETFNLibraryEDI.ProcessINPRICAT(BETFNINPRICATHeader);
+        Item.Reset();
+        Item.SetRange("Vendor Item No.", VendorItemNo);
+        Item.SetRange("Vendor No.", Vendor."No.");
+        Item.SetRange("BET FN Created From IN PRICAT", true);
+        Item.FindLast();
+
+        // [THEN] Purchase Price must exist in default price list
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price List Code", PriceListHeader.Code);
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
+        PriceListLine.SetRange("Source No.", Vendor."No.");
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Purchase)");
+        PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
+        PriceListLine.SetRange("Ending Date", 0D);
+        PriceListLine.SetRange("Unit Cost", 1000);
+        PriceListLine.SetRange("Unit of Measure Code", '');
+        PriceListLine.SetRange("Minimum Quantity", 0);
+        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
+        Assert.RecordIsNotEmpty(PriceListLine);
+
+        // [THEN] Sales Price must exist in default price list
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price List Code", PriceListHeader2.Code);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
+        PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
+        PriceListLine.SetRange("Ending Date", 0D);
+        PriceListLine.SetRange("Unit Price", 2000);
+        PriceListLine.SetRange("BET FN Suggested Retail Price", 2000);
+        PriceListLine.SetRange("Unit of Measure Code", '');
+        PriceListLine.SetRange("Minimum Quantity", 0);
+        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
+        Assert.RecordIsNotEmpty(PriceListLine);
+    end;
+
+    [Test]
+    procedure CreateNewItemFromINPRICATAndUseNewPriceLists()
+    var
+        Vendor: Record Vendor;
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNGLNParticipants: Record "BET FN GLN Participants";
+        BETFNGLN: Record "BET FN GLN";
+        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
+        BETFNColour: Record "BET FN Colour";
+        ItemCategory: Record "Item Category";
+        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
+        BETFNSizesTotal: Record "BET FN Sizes Total";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNItemCategorySizeRun: Record "BET FN Item Category Size Run";
+        BETFNEDIBrandConversion: Record "BET FN EDI Brand Conversion";
+        BETFNEDISeasonConversion: Record "BET FN EDI Season Conversion";
+        BETFNVendorColour: Record "BET FN Vendor Colour";
+        BETFNBrandsAssigned: Record "BET FN Brands Assigned";
+        BETFNBrand: Record "BET FN Brand";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNSeason: Record "BET FN Season";
+        Item: Record Item;
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        PriceListHeader2: Record "Price List Header";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        VendorItemNo: Text[20];
+        VendorColourCode: Text[35];
+        VendorColourText: Text[35];
+        VendorItemCatCode: Code[35];
+        ProductGroupCodeBTE: Code[35];
+        ProductGroupCodeDTB: Code[35];
+        VendorSizeRunCode: Code[35];
+        VendorSizeCode: Code[35];
+        VendorBrandCode: Code[35];
+        VendorSeasonCode: Code[35];
+        CurrencyCode: Text[3];
+        PurchasePrice: Text[17];
+        SalesPrice: Text[17];
+        VendorItemDescription: Text[70];
+    begin
+        // beterna SKe 24.06.2021
+        // [FEATURE] [edi]
+        // [SCENARIO] Process IN PRICAT that creates a new item. Use default sales and purchase price lists.
+
+        Initialize();
+        BETFNFashionSetup.Get();
+        BETFNHelpersSetup.EnableEDIMasterDataCreation();
+        BETFNHelpersSetup.DisableUseVendorColourAsInternal();
+        SetPriceListOption(Enum::"BET FN Item Creation Price List Type"::"New Price List");
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+
+        // [GIVEN] Disable default sales and purchase price list header  
+        LibraryPriceCalculation.ClearDefaultPriceList(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor);
+        LibraryPriceCalculation.ClearDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer);
+
+        // [GIVEN] Create Vendor with full EDI Partner Setup
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
+        Vendor."BET FN Use Vendor Colours" := true;
+        Vendor.Modify();
+        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner.Modify();
+        BETFNLibraryEDI.CreateGLN(BETFNGLN);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
+
+        // [GIVEN] Create IN PRICAT
+        BETFNLibraryEDI.CreateINPRICATHEADER(BETFNINPRICATHeader, BETFNGLN.GLN, '');
+
+        // Create colour and conversion
+        VendorColourCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        VendorColourText := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateColour(BETFNColour);
+        BETFNLibraryEDI.CreateEDIColourConversion(BETFNEDIColourConversion, Vendor."No.", VendorColourCode, VendorColourText, BETFNEDIPartner.Code, BETFNColour.Code, VendorColourCode, CopyStr(VendorColourText, 1, 30));
+        BETFNLibraryEDI.CreateVendorColour(BETFNVendorColour, Vendor."No.", VendorColourCode, VendorColourText, BETFNColour.Code);
+
+        // Create item category and conversion
+        VendorItemCatCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateFullItemCategory(ItemCategory);
+        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryConv, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
+
+        // Create size run and conversion
+        VendorSizeRunCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        VendorSizeCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateFullSizeRun(BETFNSizesTotal, BETFNSizeRunsTotal);
+        BETFNLibraryInventory.CreateItemCategorySizeRun(BETFNItemCategorySizeRun, ItemCategory.Code, BETFNSizeRunsTotal.Code);
+        BETFNLibraryEDI.CreateEDISizeConversion(BETFNEDISizeConversion, Vendor."No.", VendorSizeRunCode, VendorSizeCode, VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code, BETFNSizeRunsTotal.Code, BETFNSizesTotal.Code);
+
+        // Create brand conversion
+        VendorBrandCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateBrand(BETFNBrand);
+        BETFNLibraryInventory.CreateBrandsAssigned(BETFNBrandsAssigned, Vendor."No.", BETFNBrand.Code);
+        BETFNLibraryEDI.CreateEDIBrandConversion(BETFNEDIBrandConversion, Vendor."No.", VendorBrandCode, BETFNEDIPartner.Code, BETFNBrand.Code);
+
+        // Create Season conversion
+        VendorSeasonCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateSeason(BETFNSeason);
+        BETFNLibraryEDI.CreateEDISeasonConversion(BETFNEDISeasonConversion, Vendor."No.", VendorSeasonCode, BETFNEDIPartner.Code, BETFNSeason.Code);
+
+        GeneralLedgerSetup.Get();
+        CurrencyCode := CopyStr(GeneralLedgerSetup."LCY Code", 1, 3);
+        // PurchasePrice := Format(LibraryRandom.RandDecInRange(1, 50, 2));
+        // SalesPrice := Format(LibraryRandom.RandDecInRange(1, 50, 2));
+        PurchasePrice := '1000';
+        SalesPrice := '2000';
+        VendorItemDescription := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(70, 0), 1, 70);
+        VendorItemNo := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(19, 0), 1, 19) + '3';
+        ProductGroupCodeBTE := '';
+        ProductGroupCodeDTB := '';
+
+        // Create IN PRICAT Line
+        BETFNINPRICATLine.Init();
+        BETFNINPRICATLine."Document No." := BETFNINPRICATHeader."No.";
+        BETFNINPRICATLine."Line No." := 10000;
+        BETFNINPRICATLine."Record Key" := 'PRICAT';
+        BETFNINPRICATLine."EDI Partner Code" := BETFNEDIPartner.Code; // Pflicht
+        // external fields
+        BETFNINPRICATLine."Catalog Document No." := '';
+        BETFNINPRICATLine."Message Function Code" := '';
+        BETFNINPRICATLine."Document Date" := '';
+        BETFNINPRICATLine."GLN Vendor" := BETFNGLN.GLN; // Pflicht
+        BETFNINPRICATLine."Additional Partner ID Vendor" := '';
+        BETFNINPRICATLine."GLN Customer" := 'xxx'; // Pflicht
+        BETFNINPRICATLine."Additional Partner ID Customer" := '';
+        BETFNINPRICATLine."Product Group Type Code" := '';
+        BETFNINPRICATLine."Product Group Code" := '';
+        BETFNINPRICATLine."Product Group Text" := '';
+        BETFNINPRICATLine."Position No." := '';
+        BETFNINPRICATLine."Action Request Code" := '';
+        BETFNINPRICATLine."Availability Advice Code" := '';
+        BETFNINPRICATLine.EAN := '3856399488205'; // Pflicht
+        BETFNINPRICATLine."Vendor Item No." := VendorItemNo; // Pflicht
+        BETFNINPRICATLine."Customer Item No." := '';
+        BETFNINPRICATLine."Size 1" := VendorSizeRunCode; // Pflicht
+        BETFNINPRICATLine."Size 2" := VendorSizeCode;
+        BETFNINPRICATLine."Colour Description" := VendorColourText; // Pflicht
+        BETFNINPRICATLine."Form-/Model Code" := '';
+        BETFNINPRICATLine."Tariff No." := '';
+        BETFNINPRICATLine."Serial No." := '';
+        BETFNINPRICATLine."Vendor Item Description" := VendorItemDescription; // Pflicht
+        BETFNINPRICATLine."Origin Country Code" := '';
+        BETFNINPRICATLine."Starting Date Availability" := '';
+        BETFNINPRICATLine."Finish Date Availability" := '';
+        BETFNINPRICATLine."Catalog Price Purchase" := PurchasePrice; // Pflicht
+        BETFNINPRICATLine."Currency Code (Purch.)" := CurrencyCode; // Pflicht
+        BETFNINPRICATLine."Suggested Retail Price" := SalesPrice; // Pflicht
+        BETFNINPRICATLine."Currency Code (Sales)" := CurrencyCode; // Pflicht
+        BETFNINPRICATLine."Label Price (LCY)" := '';
+        BETFNINPRICATLine."Currency Code (Label)" := '';
+        BETFNINPRICATLine."Minimum Order Quantity" := '';
+        BETFNINPRICATLine."Maximum Order Quantity" := '';
+        BETFNINPRICATLine."Measuring Unit of Order Qty." := '';
+        BETFNINPRICATLine."No. of Consumer Units" := '';
+        BETFNINPRICATLine."Packing Type" := '';
+        BETFNINPRICATLine."EAN of Substitutes" := '';
+        BETFNINPRICATLine.Colour := VendorColourCode; // Pflicht
+        BETFNINPRICATLine."Product Group Code Vendor" := VendorItemCatCode;
+        BETFNINPRICATLine."Product Group Code Customer" := '';
+        BETFNINPRICATLine."Product Group Code DTB" := ProductGroupCodeDTB;
+        BETFNINPRICATLine."Purchasing Dept. Code" := '';
+        BETFNINPRICATLine."PLU Text" := '';
+        BETFNINPRICATLine."First Possible Order Date" := '';
+        BETFNINPRICATLine."Last Possible Order Date" := '';
+        BETFNINPRICATLine."Earliest Delivery Date" := '';
+        BETFNINPRICATLine."Latest Delivery Date" := '';
+        BETFNINPRICATLine."Sales Campaign Code" := '';
+        BETFNINPRICATLine."Sales Campaign Price" := '';
+        BETFNINPRICATLine."First Validity Date (Cmp. Pr.)" := '';
+        BETFNINPRICATLine."Last Validity Date (Cmp. Pr.)" := '';
+        BETFNINPRICATLine.Season := VendorSeasonCode; // Pflicht
+        BETFNINPRICATLine."Collection Code" := '';
+        BETFNINPRICATLine."Brand/Division" := VendorBrandCode; // Pflicht
+        BETFNINPRICATLine.Gender := '';
+        BETFNINPRICATLine."Special Item" := '';
+        BETFNINPRICATLine."Area Item" := '';
+        BETFNINPRICATLine.NOS := '';
+        BETFNINPRICATLine.Consignment := '';
+        BETFNINPRICATLine."Private Brand" := '';
+        BETFNINPRICATLine.Present := '';
+        BETFNINPRICATLine.Length := '';
+        BETFNINPRICATLine.Width := '';
+        BETFNINPRICATLine.Height := '';
+        BETFNINPRICATLine."Measuring Unit of Dimensions" := '';
+        BETFNINPRICATLine."Gross Weight" := '';
+        BETFNINPRICATLine."Net Weight" := '';
+        BETFNINPRICATLine."Measuring Unit of Weights" := '';
+        BETFNINPRICATLine."Handling Instruction Code" := '';
+        BETFNINPRICATLine."Handling Instruction Descr." := '';
+        BETFNINPRICATLine."Image No." := '';
+        BETFNINPRICATLine.Material := '';
+        BETFNINPRICATLine."Function" := '';
+        BETFNINPRICATLine."Care Instruction Code" := '';
+        BETFNINPRICATLine.Design := '';
+        BETFNINPRICATLine."Product Group Code BTE" := ProductGroupCodeBTE;
+        BETFNINPRICATLine."GLN Manufacturer" := '';
+        BETFNINPRICATLine."Manufacturer Item No." := '';
+        BETFNINPRICATLine."Manufacturer Colour" := '';
+        BETFNINPRICATLine."Manufacturer Size" := '';
+        BETFNINPRICATLine."Manufacturer Purch. Price" := '';
+        BETFNINPRICATLine."Base Price Group" := '';
+        BETFNINPRICATLine."Base Price Group, Descr." := '';
+        BETFNINPRICATLine."Rounding rule" := '';
+        BETFNINPRICATLine."Area" := '';
+        BETFNINPRICATLine.Responsibility := '';
+        BETFNINPRICATLine.VAT := '';
+        BETFNINPRICATLine.Fedas := '';
+        BETFNINPRICATLine."Picture No. 2" := '';
+        BETFNINPRICATLine."Picture No. 3" := '';
+        BETFNINPRICATLine."Picture No. 4" := '';
+        BETFNINPRICATLine."BTE Season Code" := '';
+        BETFNINPRICATLine.Insert();
+
+        // [WHEN] Process IN PRICAT
+        BETFNLibraryEDI.ProcessINPRICAT(BETFNINPRICATHeader);
+        Item.Reset();
+        Item.SetRange("Vendor Item No.", VendorItemNo);
+        Item.SetRange("Vendor No.", Vendor."No.");
+        Item.SetRange("BET FN Created From IN PRICAT", true);
+        Item.FindLast();
+
+        // [THEN] Purchase Price must exist in default price list
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
+        PriceListLine.SetRange("Source No.", Vendor."No.");
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Purchase)");
+        PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
+        PriceListLine.SetRange("Ending Date", 0D);
+        PriceListLine.SetRange("Unit Cost", 1000);
+        PriceListLine.SetRange("Unit of Measure Code", '');
+        PriceListLine.SetRange("Minimum Quantity", 0);
+        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
+        Assert.RecordIsNotEmpty(PriceListLine);
+
+        // [THEN] New purchase price list header must exist.
+        PriceListLine.FindFirst();
+        PriceListHeader.Get(PriceListLine."Price List Code");
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price List Code", PriceListHeader.Code);
+        Assert.RecordCount(PriceListLine, 1);
+
+        // [THEN] Sales Price must exist in default price list
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
+        PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
+        PriceListLine.SetRange("Ending Date", 0D);
+        PriceListLine.SetRange("Unit Price", 2000);
+        PriceListLine.SetRange("BET FN Suggested Retail Price", 2000);
+        PriceListLine.SetRange("Unit of Measure Code", '');
+        PriceListLine.SetRange("Minimum Quantity", 0);
+        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
+        Assert.RecordIsNotEmpty(PriceListLine);
+
+        // [THEN] New sales price list header must exist.
+        PriceListLine.FindFirst();
+        PriceListHeader2.Get(PriceListLine."Price List Code");
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price List Code", PriceListHeader2.Code);
+        Assert.RecordCount(PriceListLine, 1);
+    end;
+
+    [Test]
+    procedure CreateNewItemFromINPRICATAndUseExistingPriceLists()
+    var
+        Vendor: Record Vendor;
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNGLNParticipants: Record "BET FN GLN Participants";
+        BETFNGLN: Record "BET FN GLN";
+        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
+        BETFNColour: Record "BET FN Colour";
+        ItemCategory: Record "Item Category";
+        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
+        BETFNSizesTotal: Record "BET FN Sizes Total";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNItemCategorySizeRun: Record "BET FN Item Category Size Run";
+        BETFNEDIBrandConversion: Record "BET FN EDI Brand Conversion";
+        BETFNEDISeasonConversion: Record "BET FN EDI Season Conversion";
+        BETFNVendorColour: Record "BET FN Vendor Colour";
+        BETFNBrandsAssigned: Record "BET FN Brands Assigned";
+        BETFNBrand: Record "BET FN Brand";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNSeason: Record "BET FN Season";
+        Item: Record Item;
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        PriceListHeader2: Record "Price List Header";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        VendorItemNo: Text[20];
+        VendorColourCode: Text[35];
+        VendorColourText: Text[35];
+        VendorItemCatCode: Code[35];
+        ProductGroupCodeBTE: Code[35];
+        ProductGroupCodeDTB: Code[35];
+        VendorSizeRunCode: Code[35];
+        VendorSizeCode: Code[35];
+        VendorBrandCode: Code[35];
+        VendorSeasonCode: Code[35];
+        CurrencyCode: Text[3];
+        PurchasePrice: Text[17];
+        SalesPrice: Text[17];
+        VendorItemDescription: Text[70];
+    begin
+        // beterna SKe 24.06.2021
+        // [FEATURE] [edi]
+        // [SCENARIO] Process IN PRICAT that creates a new item. Use default sales and purchase price lists.
+
+        Initialize();
+        BETFNFashionSetup.Get();
+        BETFNHelpersSetup.EnableEDIMasterDataCreation();
+        BETFNHelpersSetup.DisableUseVendorColourAsInternal();
+        SetPriceListOption(Enum::"BET FN Item Creation Price List Type"::"Existing Price List");
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+
+        // [GIVEN] Disable default sales and purchase price list header  
+        LibraryPriceCalculation.ClearDefaultPriceList(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor);
+        LibraryPriceCalculation.ClearDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer);
+
+        // [GIVEN] Create Vendor with full EDI Partner Setup
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
+        Vendor."BET FN Use Vendor Colours" := true;
+        Vendor.Modify();
+        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner.Modify();
+        BETFNLibraryEDI.CreateGLN(BETFNGLN);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
+
+        // [GIVEN] Create IN PRICAT
+        BETFNLibraryEDI.CreateINPRICATHEADER(BETFNINPRICATHeader, BETFNGLN.GLN, '');
+
+        // Create colour and conversion
+        VendorColourCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        VendorColourText := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateColour(BETFNColour);
+        BETFNLibraryEDI.CreateEDIColourConversion(BETFNEDIColourConversion, Vendor."No.", VendorColourCode, VendorColourText, BETFNEDIPartner.Code, BETFNColour.Code, VendorColourCode, CopyStr(VendorColourText, 1, 30));
+        BETFNLibraryEDI.CreateVendorColour(BETFNVendorColour, Vendor."No.", VendorColourCode, VendorColourText, BETFNColour.Code);
+
+        // Create item category and conversion
+        VendorItemCatCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateFullItemCategory(ItemCategory);
+        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryConv, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
+
+        // Create size run and conversion
+        VendorSizeRunCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        VendorSizeCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateFullSizeRun(BETFNSizesTotal, BETFNSizeRunsTotal);
+        BETFNLibraryInventory.CreateItemCategorySizeRun(BETFNItemCategorySizeRun, ItemCategory.Code, BETFNSizeRunsTotal.Code);
+        BETFNLibraryEDI.CreateEDISizeConversion(BETFNEDISizeConversion, Vendor."No.", VendorSizeRunCode, VendorSizeCode, VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code, BETFNSizeRunsTotal.Code, BETFNSizesTotal.Code);
+
+        // Create brand conversion
+        VendorBrandCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateBrand(BETFNBrand);
+        BETFNLibraryInventory.CreateBrandsAssigned(BETFNBrandsAssigned, Vendor."No.", BETFNBrand.Code);
+        BETFNLibraryEDI.CreateEDIBrandConversion(BETFNEDIBrandConversion, Vendor."No.", VendorBrandCode, BETFNEDIPartner.Code, BETFNBrand.Code);
+
+        // Create Season conversion
+        VendorSeasonCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
+        BETFNLibraryInventory.CreateSeason(BETFNSeason);
+        BETFNLibraryEDI.CreateEDISeasonConversion(BETFNEDISeasonConversion, Vendor."No.", VendorSeasonCode, BETFNEDIPartner.Code, BETFNSeason.Code);
+
+        GeneralLedgerSetup.Get();
+        CurrencyCode := CopyStr(GeneralLedgerSetup."LCY Code", 1, 3);
+        // PurchasePrice := Format(LibraryRandom.RandDecInRange(1, 50, 2));
+        // SalesPrice := Format(LibraryRandom.RandDecInRange(1, 50, 2));
+        PurchasePrice := '1000';
+        SalesPrice := '2000';
+        VendorItemDescription := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(70, 0), 1, 70);
+        VendorItemNo := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(19, 0), 1, 19) + '4';
+        ProductGroupCodeBTE := '';
+        ProductGroupCodeDTB := '';
+
+        // Create IN PRICAT Line
+        BETFNINPRICATLine.Init();
+        BETFNINPRICATLine."Document No." := BETFNINPRICATHeader."No.";
+        BETFNINPRICATLine."Line No." := 10000;
+        BETFNINPRICATLine."Record Key" := 'PRICAT';
+        BETFNINPRICATLine."EDI Partner Code" := BETFNEDIPartner.Code; // Pflicht
+        // external fields
+        BETFNINPRICATLine."Catalog Document No." := '';
+        BETFNINPRICATLine."Message Function Code" := '';
+        BETFNINPRICATLine."Document Date" := '';
+        BETFNINPRICATLine."GLN Vendor" := BETFNGLN.GLN; // Pflicht
+        BETFNINPRICATLine."Additional Partner ID Vendor" := '';
+        BETFNINPRICATLine."GLN Customer" := 'xxx'; // Pflicht
+        BETFNINPRICATLine."Additional Partner ID Customer" := '';
+        BETFNINPRICATLine."Product Group Type Code" := '';
+        BETFNINPRICATLine."Product Group Code" := '';
+        BETFNINPRICATLine."Product Group Text" := '';
+        BETFNINPRICATLine."Position No." := '';
+        BETFNINPRICATLine."Action Request Code" := '';
+        BETFNINPRICATLine."Availability Advice Code" := '';
+        BETFNINPRICATLine.EAN := '2617735958605'; // Pflicht
+        BETFNINPRICATLine."Vendor Item No." := VendorItemNo; // Pflicht
+        BETFNINPRICATLine."Customer Item No." := '';
+        BETFNINPRICATLine."Size 1" := VendorSizeRunCode; // Pflicht
+        BETFNINPRICATLine."Size 2" := VendorSizeCode;
+        BETFNINPRICATLine."Colour Description" := VendorColourText; // Pflicht
+        BETFNINPRICATLine."Form-/Model Code" := '';
+        BETFNINPRICATLine."Tariff No." := '';
+        BETFNINPRICATLine."Serial No." := '';
+        BETFNINPRICATLine."Vendor Item Description" := VendorItemDescription; // Pflicht
+        BETFNINPRICATLine."Origin Country Code" := '';
+        BETFNINPRICATLine."Starting Date Availability" := '';
+        BETFNINPRICATLine."Finish Date Availability" := '';
+        BETFNINPRICATLine."Catalog Price Purchase" := PurchasePrice; // Pflicht
+        BETFNINPRICATLine."Currency Code (Purch.)" := CurrencyCode; // Pflicht
+        BETFNINPRICATLine."Suggested Retail Price" := SalesPrice; // Pflicht
+        BETFNINPRICATLine."Currency Code (Sales)" := CurrencyCode; // Pflicht
+        BETFNINPRICATLine."Label Price (LCY)" := '';
+        BETFNINPRICATLine."Currency Code (Label)" := '';
+        BETFNINPRICATLine."Minimum Order Quantity" := '';
+        BETFNINPRICATLine."Maximum Order Quantity" := '';
+        BETFNINPRICATLine."Measuring Unit of Order Qty." := '';
+        BETFNINPRICATLine."No. of Consumer Units" := '';
+        BETFNINPRICATLine."Packing Type" := '';
+        BETFNINPRICATLine."EAN of Substitutes" := '';
+        BETFNINPRICATLine.Colour := VendorColourCode; // Pflicht
+        BETFNINPRICATLine."Product Group Code Vendor" := VendorItemCatCode;
+        BETFNINPRICATLine."Product Group Code Customer" := '';
+        BETFNINPRICATLine."Product Group Code DTB" := ProductGroupCodeDTB;
+        BETFNINPRICATLine."Purchasing Dept. Code" := '';
+        BETFNINPRICATLine."PLU Text" := '';
+        BETFNINPRICATLine."First Possible Order Date" := '';
+        BETFNINPRICATLine."Last Possible Order Date" := '';
+        BETFNINPRICATLine."Earliest Delivery Date" := '';
+        BETFNINPRICATLine."Latest Delivery Date" := '';
+        BETFNINPRICATLine."Sales Campaign Code" := '';
+        BETFNINPRICATLine."Sales Campaign Price" := '';
+        BETFNINPRICATLine."First Validity Date (Cmp. Pr.)" := '';
+        BETFNINPRICATLine."Last Validity Date (Cmp. Pr.)" := '';
+        BETFNINPRICATLine.Season := VendorSeasonCode; // Pflicht
+        BETFNINPRICATLine."Collection Code" := '';
+        BETFNINPRICATLine."Brand/Division" := VendorBrandCode; // Pflicht
+        BETFNINPRICATLine.Gender := '';
+        BETFNINPRICATLine."Special Item" := '';
+        BETFNINPRICATLine."Area Item" := '';
+        BETFNINPRICATLine.NOS := '';
+        BETFNINPRICATLine.Consignment := '';
+        BETFNINPRICATLine."Private Brand" := '';
+        BETFNINPRICATLine.Present := '';
+        BETFNINPRICATLine.Length := '';
+        BETFNINPRICATLine.Width := '';
+        BETFNINPRICATLine.Height := '';
+        BETFNINPRICATLine."Measuring Unit of Dimensions" := '';
+        BETFNINPRICATLine."Gross Weight" := '';
+        BETFNINPRICATLine."Net Weight" := '';
+        BETFNINPRICATLine."Measuring Unit of Weights" := '';
+        BETFNINPRICATLine."Handling Instruction Code" := '';
+        BETFNINPRICATLine."Handling Instruction Descr." := '';
+        BETFNINPRICATLine."Image No." := '';
+        BETFNINPRICATLine.Material := '';
+        BETFNINPRICATLine."Function" := '';
+        BETFNINPRICATLine."Care Instruction Code" := '';
+        BETFNINPRICATLine.Design := '';
+        BETFNINPRICATLine."Product Group Code BTE" := ProductGroupCodeBTE;
+        BETFNINPRICATLine."GLN Manufacturer" := '';
+        BETFNINPRICATLine."Manufacturer Item No." := '';
+        BETFNINPRICATLine."Manufacturer Colour" := '';
+        BETFNINPRICATLine."Manufacturer Size" := '';
+        BETFNINPRICATLine."Manufacturer Purch. Price" := '';
+        BETFNINPRICATLine."Base Price Group" := '';
+        BETFNINPRICATLine."Base Price Group, Descr." := '';
+        BETFNINPRICATLine."Rounding rule" := '';
+        BETFNINPRICATLine."Area" := '';
+        BETFNINPRICATLine.Responsibility := '';
+        BETFNINPRICATLine.VAT := '';
+        BETFNINPRICATLine.Fedas := '';
+        BETFNINPRICATLine."Picture No. 2" := '';
+        BETFNINPRICATLine."Picture No. 3" := '';
+        BETFNINPRICATLine."Picture No. 4" := '';
+        BETFNINPRICATLine."BTE Season Code" := '';
+        BETFNINPRICATLine.Insert();
+
+        // [GIVEN] Create Purchase Price List
+        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                                    '',
+                                                    Enum::"Price Source Group"::Vendor,
+                                                    Enum::"Price Source Type"::Vendor,
+                                                    Vendor."No.",
+                                                    Enum::"Price Type"::Purchase,
+                                                    BETFNINPRICATLine."Currency Code (Purchase)",
+                                                    BETFNINPRICATLine."Starting Date Price (int.)",
+                                                    0D,
+                                                    Enum::"Price Status"::Draft,
+                                                    Enum::"Price Amount Type"::Price,
+                                                    false,
+                                                    false);
+
+        // [GIVEN] Create Sales Price List
+        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                             '',
+                             Enum::"Price Source Group"::Customer,
+                             Enum::"Price Source Type"::"Customer Price Group",
+                             BETFNFashionSetup."Retail Price Group",
+                             Enum::"Price Type"::Sale,
+                             BETFNINPRICATLine."Currency Code (Sale)", // always LCY
+                             BETFNINPRICATLine."Starting Date Price (int.)",
+                             0D,
+                             Enum::"Price Status"::Draft,
+                             Enum::"Price Amount Type"::Price,
+                             false,
+                             false);
+
+        // [WHEN] Process IN PRICAT
+        BETFNLibraryEDI.ProcessINPRICAT(BETFNINPRICATHeader);
+        Item.Reset();
+        Item.SetRange("Vendor Item No.", VendorItemNo);
+        Item.SetRange("Vendor No.", Vendor."No.");
+        Item.SetRange("BET FN Created From IN PRICAT", true);
+        Item.FindLast();
+
+        // [THEN] Purchase Price must exist in default price list
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
+        PriceListLine.SetRange("Source No.", Vendor."No.");
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Purchase)");
+        PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
+        PriceListLine.SetRange("Ending Date", 0D);
+        PriceListLine.SetRange("Unit Cost", 1000);
+        PriceListLine.SetRange("Unit of Measure Code", '');
+        PriceListLine.SetRange("Minimum Quantity", 0);
+        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
+        Assert.RecordIsNotEmpty(PriceListLine);
+
+        // [THEN] New purchase price list header must exist.
+        PriceListLine.FindFirst();
+        PriceListHeader.Get(PriceListLine."Price List Code");
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price List Code", PriceListHeader.Code);
+        Assert.RecordCount(PriceListLine, 1);
+
+        // [THEN] Sales Price must exist in default price list
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
+        PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
+        PriceListLine.SetRange("Ending Date", 0D);
+        PriceListLine.SetRange("Unit Price", 2000);
+        PriceListLine.SetRange("BET FN Suggested Retail Price", 2000);
+        PriceListLine.SetRange("Unit of Measure Code", '');
+        PriceListLine.SetRange("Minimum Quantity", 0);
+        PriceListLine.Setrange("Variant Code", '1');
+        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
+        Assert.RecordIsNotEmpty(PriceListLine);
+
+        // [THEN] New sales price list header must exist.
+        PriceListLine.FindFirst();
+        PriceListHeader2.Get(PriceListLine."Price List Code");
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price List Code", PriceListHeader2.Code);
+        Assert.RecordCount(PriceListLine, 1);
+    end;
+
+    local procedure SetPriceListOption(NewValue: Enum "BET FN Item Creation Price List Type")
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.Get();
+        BETFNEDISetup."Sales Price List Type" := NewValue;
+        BETFNEDISetup."Purchase Price List Type" := NewValue;
+        BETFNEDISetup.Modify();
+    end;
+
+    local procedure Initialize()
+    var
+        PurchaseHeader: Record "Purchase Header";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
+        LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+    begin
+        LibraryVariableStorage.Clear();
+        LibrarySetupStorage.Restore();
+        PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyVendorAddressNotificationId());
+        PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
+
+        // Lazy Setup.
+        IF isInitialized THEN
+            EXIT;
+
+        // Create FN Demo Data
+        BETFNCreateFNDemoData.Run();
+
+        // FN Standardeinrichtung aktivieren
+        BETFNFashionInitialize.EnableDefaultFNChecks();
+
+        // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
+        BETFNHelpersSetup.DeleteItemJournalLines();
+
+        LibraryERMCountryData.CreateVATData();
+        LibraryERMCountryData.UpdateGeneralLedgerSetup();
+        LibraryERMCountryData.UpdateSalesReceivablesSetup();
+        LibraryERMCountryData.UpdatePurchasesPayablesSetup();
+        LibraryERMCountryData.UpdateGeneralPostingSetup();
+        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+        LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+        isInitialized := TRUE;
+        Commit();
+    end;
+
+}
