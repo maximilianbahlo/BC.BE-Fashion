@@ -763,7 +763,26 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNEDISetup."Create Master Data" := false;
         BETFNEDISetup.Modify();
     end;
-    #endregion [edi]
+
+    /// <summary>
+    /// Initialize EDI Setup with default BTE message names.
+    /// </summary>
+    procedure SetBTEEDIMessageNames()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.Get();
+        BETFNEDISetup."DESADV Message name" := 'DESADV';
+        BETFNEDISetup."PRICAT Message Name" := 'PRICAT';
+        BETFNEDISetup."ORDERS Message name" := 'ORDERS';
+        BETFNEDISetup."ORDRSP Message name" := 'ORDRSP';
+        BETFNEDISetup."DESADV Message name" := 'DESADV';
+        BETFNEDISetup."INVOIC Message name" := 'INVOIC';
+        BETFNEDISetup."SLSRPT Message name" := 'SLSRPT';
+        BETFNEDISetup."INVRPT Message name" := 'INVRPT';
+        BETFNEDISetup.Modify();
+    end;
+    #endregion [edi]    
 
     /// <summary>
     /// Returns the current BE-Fashion Setup.

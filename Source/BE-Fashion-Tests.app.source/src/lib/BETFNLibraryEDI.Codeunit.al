@@ -142,7 +142,14 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNVendorColour.Insert();
     end;
 
-
+    procedure CreateEDIErrorCode(var BETFNEDIErrorCodes: Record "BET FN EDI Error Codes"; MessageType: Option; Description: Text[250])
+    begin
+        BETFNEDIErrorCodes.Init();
+        BETFNEDIErrorCodes."Error Code" := LibraryUtility.GenerateRandomCode(BETFNEDIErrorCodes.FIELDNO("Error Code"), DATABASE::"BET FN EDI Error Codes");
+        BETFNEDIErrorCodes."Message Type" := MessageType;
+        BETFNEDIErrorCodes."Error Description" := Description;
+        BETFNEDIErrorCodes.Insert();
+    end;
 
 
 

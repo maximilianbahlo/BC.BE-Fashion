@@ -1124,6 +1124,8 @@ codeunit 92025 "BET FN EDI"
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();
 
+        BETFNHelpersSetup.SetBTEEDIMessageNames(); // hier weiter: tests müssen auf cronus laufen
+
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
