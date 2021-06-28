@@ -1119,6 +1119,10 @@ codeunit 92002 "BET FN Core Data Creation"
         IF isInitialized_G THEN
             EXIT;
 
+        // Create default price lists
+        LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer);
+        LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor);
+
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 

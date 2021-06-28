@@ -228,7 +228,7 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 WorkDate(), // StartingDate
                                                 WorkDate(), // EndingDate
                                                 PriceListHeader.Status::Active, // PriceStatus
-                                                PriceListHeader."Amount Type"::Any, //PriceAmountType
+                                                PriceListHeader."Amount Type"::Price, //PriceAmountType
                                                 false,
                                                 false);
 
@@ -242,7 +242,7 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListHeader.SetRange("Starting Date", WorkDate());
         PriceListHeader.SetRange("Ending Date", WorkDate());
         PriceListHeader.SetRange(Status, PriceListHeader.Status::Active);
-        PriceListHeader.SetRange("Amount Type", PriceListHeader."Amount Type"::Any);
+        PriceListHeader.SetRange("Amount Type", PriceListHeader."Amount Type");
         PriceListHeader.SetRange("Parent Source No.", '');
         Assert.RecordIsNotEmpty(PriceListHeader);
 
@@ -280,7 +280,7 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 WorkDate(), // StartingDate
                                                 EndingDate, // EndingDate
                                                 PriceListHeader.Status::Draft, // PriceStatus
-                                                PriceListHeader."Amount Type"::Discount, //PriceAmountType
+                                                PriceListHeader."Amount Type"::Price, //PriceAmountType
                                                 false,
                                                 false);
 
@@ -294,7 +294,7 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListHeader.SetRange("Starting Date", WorkDate());
         PriceListHeader.SetRange("Ending Date", EndingDate);
         PriceListHeader.SetRange(Status, PriceListHeader.Status::Draft);
-        PriceListHeader.SetRange("Amount Type", PriceListHeader."Amount Type"::Discount);
+        PriceListHeader.SetRange("Amount Type", PriceListHeader."Amount Type");
         PriceListHeader.SetRange("Parent Source No.", '');
         Assert.RecordIsNotEmpty(PriceListHeader);
 
@@ -335,7 +335,7 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 WorkDate(), // StartingDate
                                                 WorkDate(), // EndingDate
                                                 PriceListHeader.Status::Active, // PriceStatus
-                                                PriceListHeader."Amount Type"::Any, //PriceAmountType
+                                                PriceListHeader."Amount Type"::Price, //PriceAmountType
                                                 false,
                                                 false);
 
@@ -414,7 +414,7 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 WorkDate(), // StartingDate
                                                 WorkDate(), // EndingDate
                                                 PriceListHeader.Status::Active, // PriceStatus
-                                                PriceListHeader."Amount Type"::Any, //PriceAmountType
+                                                PriceListHeader."Amount Type"::Price, //PriceAmountType
                                                 false,
                                                 false);
 
@@ -507,7 +507,7 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
                                                     NextLineNo, // LineNo
                                                     PriceListHeader.Code, // PriceListCode
-                                                    PriceListLine."Price Type"::Sale, // PriceType
+                                                    PriceListHeader."Price Type", // PriceType
                                                     PriceListHeader."Source Type", // SourceType
                                                     PriceListHeader."Parent Source No.", // ParentSourceNo
                                                     PriceListHeader."Source No.", // SourceNo

@@ -340,31 +340,13 @@ codeunit 5079300 "BET FN Create Items From Order"
     var
         PriceListHeader: Record "Price List Header";
         PriceListHeader2: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        NextLineNo: Integer;
     begin
         BETFNFashionSetup.Testfield("Retail Price Group");
         CustomerPriceGroup.Get(BETFNFashionSetup."Retail Price Group");
 
-        CreateSalesPriceListHeader(PriceListHeader, PurchaseLine);
-        CreateSalesPriceListLine(PriceListHeader, PurchaseLine);
-
-        CreatePurchasePriceListHeader(PriceListHeader2, PurchaseLine);
-        CreatePurchasePriceListLine(PriceListHeader2, PurchaseLine);
-    end;
-
-    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
-    var
-        PriceListLine: Record "Price List Line";
-        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        NextLineNo: Integer;
-        IsHandled: Boolean;
-        Description: Text[250];
-    begin
-        IsHandled := false;
-        OnBeforeCreateSalesPriceListLine(PriceListLine, PriceListHeader, PurchaseLine, Description, IsHandled);
-        if IsHandled then
-            exit;
-
-        NextLineNo := 0;
+        // Sales price
         PriceListLine.Reset();
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
@@ -381,26 +363,82 @@ codeunit 5079300 "BET FN Create Items From Order"
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         OnAfterSetPriceListLineFilter(PriceListLine, PriceListHeader, PurchaseLine);
         if PriceListLine.IsEmpty() then begin
-            BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
-                                        NextLineNo, // LineNo = 0
-                                        PriceListHeader.Code, // PriceListCode
-                                        PriceListLine."Price Type"::Sale, // PriceType
-                                        PriceListLine."Source Type"::"Customer Price Group", // SourceType
-                                        '', // ParentSourceNo
-                                        BETFNFashionSetup."Retail Price Group", // SourceNo
-                                        PriceListLine."Amount Type"::Price, // AmountType
-                                        PriceListLine."Asset Type"::Item, // AssetType
-                                        PurchaseLine."No.", // AssetNo
-                                        '', // VariantCode
-                                        0D, // StartingDate
-                                        0D, // EndingDate
-                                        PurchaseLine."BET FN Gross Sales Price LCY", // PriceValue
-                                        0, // DiscountValue
-                                        PriceListLine.Status::Draft,
-                                        '', // CurrencyCode -> always LCY
-                                        PurchaseLine."Unit of Measure Code", // Unit of Measure Code
-                                        PurchaseLine."BET FN Gross Sales Price LCY"); // Suggested Retail Price
+            CreateSalesPriceListHeader(PriceListHeader, PurchaseLine);
+            CreateSalesPriceListLine(PriceListHeader, PurchaseLine);
         end;
+
+        // Purchase price
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
+        PriceListLine.SetRange("Source No.", PurchaseLine."Buy-from Vendor No.");
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", PurchaseLine."No.");
+        PriceListLine.SetRange("Starting Date", PurchaseLine."Order Date");
+        PriceListLine.SetRange("Ending Date", 0D);
+        PriceListLine.SetRange("Unit Cost", PurchaseLine."Direct Unit Cost");
+        PriceListLine.SetRange("Line Discount %", 0);
+        PriceListLine.SetRange("Currency Code", PurchaseLine."Currency Code");
+        PriceListLine.SetRange("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
+        PriceListLine.SetRange("Minimum Quantity", 0);
+        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        OnAfterSetPriceListLineFilter2(PriceListLine, PriceListHeader, PurchaseLine);
+        if PriceListLine.IsEmpty() then begin
+            CreatePurchasePriceListHeader(PriceListHeader2, PurchaseLine);
+            CreatePurchasePriceListLine(PriceListHeader2, PurchaseLine);
+        end;
+    end;
+
+    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
+    var
+        PriceListLine: Record "Price List Line";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        NextLineNo: Integer;
+        IsHandled: Boolean;
+        Description: Text[250];
+    begin
+        IsHandled := false;
+        OnBeforeCreateSalesPriceListLine(PriceListLine, PriceListHeader, PurchaseLine, Description, IsHandled);
+        if IsHandled then
+            exit;
+
+        // NextLineNo := 0;
+        // PriceListLine.Reset();
+        // PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        // PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        // PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        // PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        // PriceListLine.SetRange("Asset No.", PurchaseLine."No.");
+        // PriceListLine.SetRange("Starting Date", 0D);
+        // PriceListLine.SetRange("Ending Date", 0D);
+        // PriceListLine.SetRange("Unit Price", PurchaseLine."BET FN Gross Sales Price LCY");
+        // PriceListLine.SetRange("Line Discount %", 0);
+        // PriceListLine.SetFilter("Currency Code", ''); // -> always LCY
+        // PriceListLine.SetRange("BET FN Suggested Retail Price", PurchaseLine."BET FN Gross Sales Price LCY");
+        // PriceListLine.SetRange("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
+        // PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        // OnAfterSetPriceListLineFilter(PriceListLine, PriceListHeader, PurchaseLine);
+        // if PriceListLine.IsEmpty() then begin
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
+                                    NextLineNo, // LineNo = 0
+                                    PriceListHeader.Code, // PriceListCode
+                                    PriceListLine."Price Type"::Sale, // PriceType
+                                    PriceListLine."Source Type"::"Customer Price Group", // SourceType
+                                    '', // ParentSourceNo
+                                    BETFNFashionSetup."Retail Price Group", // SourceNo
+                                    PriceListLine."Amount Type"::Price, // AmountType
+                                    PriceListLine."Asset Type"::Item, // AssetType
+                                    PurchaseLine."No.", // AssetNo
+                                    '', // VariantCode
+                                    0D, // StartingDate
+                                    0D, // EndingDate
+                                    PurchaseLine."BET FN Gross Sales Price LCY", // PriceValue
+                                    0, // DiscountValue
+                                    PriceListLine.Status::Draft,
+                                    '', // CurrencyCode -> always LCY
+                                    PurchaseLine."Unit of Measure Code", // Unit of Measure Code
+                                    PurchaseLine."BET FN Gross Sales Price LCY"); // Suggested Retail Price
+        // end;
     end;
 
     local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
@@ -554,42 +592,42 @@ codeunit 5079300 "BET FN Create Items From Order"
             exit;
 
         NextLineNo := 0;
-        PriceListLine.Reset();
-        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
-        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
-        PriceListLine.SetRange("Source No.", PurchaseLine."Buy-from Vendor No.");
-        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
-        PriceListLine.SetRange("Asset No.", PurchaseLine."No.");
-        PriceListLine.SetRange("Starting Date", PurchaseLine."Order Date");
-        PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Cost", PurchaseLine."Direct Unit Cost");
-        PriceListLine.SetRange("Line Discount %", 0);
-        PriceListLine.SetRange("Currency Code", PurchaseLine."Currency Code");
-        PriceListLine.SetRange("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
-        PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
-        OnAfterSetPriceListLineFilter2(PriceListLine, PriceListHeader, PurchaseLine);
-        if PriceListLine.IsEmpty() then begin
-            BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
-                                        NextLineNo, // LineNo = 0
-                                        PriceListHeader.Code, // PriceListCode
-                                        PriceListLine."Price Type"::Purchase, // PriceType
-                                        PriceListLine."Source Type"::Vendor, // SourceType
-                                        '', // ParentSourceNo
-                                        PurchaseLine."Buy-from Vendor No.", // SourceNo
-                                        PriceListLine."Amount Type"::Price, // AmountType
-                                        PriceListLine."Asset Type"::Item, // AssetType
-                                        PurchaseLine."No.", // AssetNo
-                                        '', // VariantCode
-                                        PurchaseLine."Order Date", // StartingDate
-                                        0D, // EndingDate
-                                        PurchaseLine."Direct Unit Cost", // PriceValue
-                                        0, // DiscountValue
-                                        PriceListLine.Status::Draft,
-                                        PurchaseLine."Currency Code", // CurrencyCode
-                                        PurchaseLine."Unit of Measure Code", // Unit of Measure Code
-                                        0); // Suggested Retail Price
-        end;
+        // PriceListLine.Reset();
+        // PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
+        // PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
+        // PriceListLine.SetRange("Source No.", PurchaseLine."Buy-from Vendor No.");
+        // PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        // PriceListLine.SetRange("Asset No.", PurchaseLine."No.");
+        // PriceListLine.SetRange("Starting Date", PurchaseLine."Order Date");
+        // PriceListLine.SetRange("Ending Date", 0D);
+        // PriceListLine.SetRange("Unit Cost", PurchaseLine."Direct Unit Cost");
+        // PriceListLine.SetRange("Line Discount %", 0);
+        // PriceListLine.SetRange("Currency Code", PurchaseLine."Currency Code");
+        // PriceListLine.SetRange("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
+        // PriceListLine.SetRange("Minimum Quantity", 0);
+        // PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        // OnAfterSetPriceListLineFilter2(PriceListLine, PriceListHeader, PurchaseLine);
+        // if PriceListLine.IsEmpty() then begin
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
+                                    NextLineNo, // LineNo = 0
+                                    PriceListHeader.Code, // PriceListCode
+                                    PriceListLine."Price Type"::Purchase, // PriceType
+                                    PriceListLine."Source Type"::Vendor, // SourceType
+                                    '', // ParentSourceNo
+                                    PurchaseLine."Buy-from Vendor No.", // SourceNo
+                                    PriceListLine."Amount Type"::Price, // AmountType
+                                    PriceListLine."Asset Type"::Item, // AssetType
+                                    PurchaseLine."No.", // AssetNo
+                                    '', // VariantCode
+                                    PurchaseLine."Order Date", // StartingDate
+                                    0D, // EndingDate
+                                    PurchaseLine."Direct Unit Cost", // PriceValue
+                                    0, // DiscountValue
+                                    PriceListLine.Status::Draft,
+                                    PurchaseLine."Currency Code", // CurrencyCode
+                                    PurchaseLine."Unit of Measure Code", // Unit of Measure Code
+                                    0); // Suggested Retail Price
+        // end;
     end;
 
     local procedure CreatePricesV15(RecPurchLine_PT: Record "Purchase Line")
