@@ -158,6 +158,14 @@ page 5232603 "BET FN Logistician Role Center"
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
                 }
+                action("Fashion Warehouse Setup")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Fashion Warehouse Setup';
+                    Tooltip = 'Fashion Warehouse Setup';
+                    Image = WarehouseSetup;
+                    RunObject = Page "BET FN BE Warehouse Setup";
+                }
             }
             group(History)
             {

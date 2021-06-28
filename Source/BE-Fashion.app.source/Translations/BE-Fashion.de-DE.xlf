@@ -182475,6 +182475,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Fashion Setup - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 161601526 - Action 1377619226 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Warehouse Setup</source>
+          <target state="translated">Fashion Logistik Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Fashion Warehouse Setup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 161601526 - Action 1377619226 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Warehouse Setup</source>
+          <target state="translated">Fashion Logistik Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Fashion Warehouse Setup - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 161601526 - Action 3921990236 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchases &amp; Payables Setup</source>
           <target state="translated">Kreditoren &amp; Einkauf Einrichtung</target>
