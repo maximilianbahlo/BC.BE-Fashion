@@ -137,11 +137,11 @@ page 5232603 "BET FN Logistician Role Center"
                     Image = StatisticsDocument;
                     RunObject = Page "BET FN MDE Control Lines";
                 }
-                 action("Scanpage")
+                 action("Control Scanning Shipment")
                 {
                     ApplicationArea = All;
-                    Caption = 'Scanpage';
-                    Tooltip = 'Scanpage';
+                    Caption = 'Control Scanning Shipment';
+                    Tooltip = 'Control Scanning Shipment';
                     Image = BarCode;
                     RunObject = Page "BET FN Scanpage";
                 }
