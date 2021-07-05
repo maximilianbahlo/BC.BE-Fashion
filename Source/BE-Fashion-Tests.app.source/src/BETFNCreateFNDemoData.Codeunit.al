@@ -64,6 +64,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         WarehouseSetup: Record "Warehouse Setup";
         BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
         GeneralLedgerSetup: Record "General Ledger Setup";
@@ -84,6 +85,10 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         if not BETFNQualityCheckSetup.Get() then
             BETFNQualityCheckSetup.Insert();
+
+        // [edi]
+        if not BETFNEDIErrorCodesSetup.Get() then
+            BETFNEDIErrorCodesSetup.Insert();
 
         // CRONUS
         if not SalesReceivablesSetup.Get() then

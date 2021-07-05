@@ -690,6 +690,27 @@ codeunit 92058 "BET FN Pr Calculation"
         JobsSetup.Modify();
     end;
 
+    procedure SetAllowEditingActivePrice(PriceType: Enum "Price Type"): Boolean;
+    var
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+    begin
+        case PriceType of
+            "Price Type"::Sale:
+                begin
+                    SalesReceivablesSetup.Get();
+                    SalesReceivablesSetup."Allow Editing Active Price" := true;
+                    SalesReceivablesSetup.Modify();
+                end;
+            "Price Type"::Purchase:
+                begin
+                    PurchasesPayablesSetup.Get();
+                    PurchasesPayablesSetup."Allow Editing Active Price" := true;
+                    PurchasesPayablesSetup.Modify();
+                end;
+        end;
+    end;
+
     local procedure Initialize()
     var
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
@@ -708,6 +729,9 @@ codeunit 92058 "BET FN Pr Calculation"
 
         // FN Standardeinrichtung aktivieren
         BETFNFashionInitialize.EnableDefaultFNChecks();
+
+        SetAllowEditingActivePrice(Enum::"Price Type"::Purchase);
+        SetAllowEditingActivePrice(Enum::"Price Type"::Sale);
 
         // FN Preisfindung aktivieren
         // LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
