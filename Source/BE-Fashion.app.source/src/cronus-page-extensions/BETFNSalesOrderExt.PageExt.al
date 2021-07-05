@@ -322,13 +322,18 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                             Cancel_G := false;
                     end;
                 }
-                field("BET FN ScannFieldFocusHandler"; Barcode_G)
+                usercontrol("BET ADD ScanField"; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scannfeld.';
-                    Caption = 'Scannfeld';
 
-                    trigger OnValidate()
+                    trigger OnReady()
+                    var
+                        Caption_L: Label 'Scanfield';
+                    begin
+                        CurrPage."BET ADD ScanField".Title(Caption_L);
+                    end;
+
+                    trigger OnValidate(Value: Text)
                     var
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -338,10 +343,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                             Cancel_G := false;
 
                         Rec.Modify(true);
-                        Barcode_L := Barcode_G;
+                        Barcode_L := Value;
 
                         BarcodeScanMgt_LC.SetOpenMatrix(OpenMatrix_G);
-                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_G, Rec, Cancel_G, '');
+                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, '');
+
+                        // InsertSalesLinesFromScanfield clears Barcode at the end -> Reassign Value for now
+                        Barcode_L := Value;
 
                         SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec, Barcode_L,
                                                   LastScanItemNo_G,
@@ -353,7 +361,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                                                   QtyScannedLastSKU_G,
                                                   QtyTotalScanned_G);
 
-                        Clear(Barcode_G);
                         Cancel_G := false;
                         CurrPage.Update(false);
                     end;
@@ -939,7 +946,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         LastScanSize_G: Code[10];
         LastScanColour_G: Code[35];
         LastScanColourText_G: Text[50];
-        Barcode_G: Code[20];
         ItemNo2_G: Code[20];
         LastEAN_G: Code[20];
         QtyScannedLastSKU_G: Decimal;
