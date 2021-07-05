@@ -239,20 +239,41 @@ page 5079253 "BET FN Price Mgt Subpage"
                               "Line No." = FIELD("Line No.");
                 RunPageView = SORTING("Document No.", "Line No.", "Entry No.");
             }
+            action(SalesPriceLists)
+            {
+                AccessByPermission = TableData "Sales Price Access" = R;
+                ApplicationArea = Basic, Suite;
+                Caption = 'Sales Prices';
+                Image = Price;
+                ToolTip = 'Show existing sales prices.';
+
+                trigger OnAction()
+                var
+                    Item: Record Item;
+                    AmountType: Enum "Price Amount Type";
+                    PriceType: Enum "Price Type";
+                begin
+                    if Item.get(Rec."Item No.") then
+                        Item.ShowPriceListLines(PriceType::Sale, AmountType::Price);
+                end;
+            }
+
         }
     }
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         //BEDAV FD 18.12.15...
-        FashionSetup_GT.Get();
-        UseColour_G := FashionSetup_GT."Default Reduction Level" = FashionSetup_GT."Default Reduction Level"::"Item Colour";
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        UseColour := BETFNFashionSetup."Default Reduction Level" = BETFNFashionSetup."Default Reduction Level"::"Item Colour";
         //...BEDAV FD 18.12.15
     end;
 
     var
-        FashionSetup_GT: Record "BET FN Fashion Setup";
-        UseColour_G: Boolean;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        UseColour: Boolean;
 
     local procedure ReductionMethodOnAfterValidate()
     begin
@@ -277,9 +298,5 @@ page 5079253 "BET FN Price Mgt Subpage"
         Page.RunModal(Page::"BET FN Price Mgt Locs", PriceMgtLocation_LT);
     end;
 
-    procedure MeldeZeile(var Zeile_P: Record "BET FN Price Mgt Line")
-    begin
-        Zeile_P := Rec;
-    end;
 }
 

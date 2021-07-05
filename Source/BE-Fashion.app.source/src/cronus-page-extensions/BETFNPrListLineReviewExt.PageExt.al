@@ -26,6 +26,29 @@ pageextension 5079260 "BET FN Pr List Line Review Ext" extends "Price List Line 
             }
         }
 
+        addlast("Control1")
+        {
+            field("BET FN Source Type"; Rec."BET FN Source Type")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the source of this price line.';
+                Editable = false;
+            }
+            field("BET FN Source No"; Rec."BET FN Source No")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the source no. of this price line.';
+                Editable = false;
+            }
+            // BET FN Sales Price list - ggf entfernen
+            //     field("BET FN Price List Code"; Rec."BET FN Price List Code")
+            //     {
+            //         ApplicationArea = All;
+            //         Tooltip = 'Specifies the Price List Code.';
+            //         Editable = false;
+            //     }
+        }
+
         modify("Unit of Measure Code")
         {
             Visible = false;
@@ -44,16 +67,6 @@ pageextension 5079260 "BET FN Pr List Line Review Ext" extends "Price List Line 
                 Tooltip = 'Specifies the Suggested Retail Price.';
             }
         }
-        // BET FN Sales Price list - ggf entfernen
-        // addlast("Control1")
-        // {
-        //     field("BET FN Price List Code"; Rec."BET FN Price List Code")
-        //     {
-        //         ApplicationArea = All;
-        //         Tooltip = 'Specifies the Price List Code.';
-        //         Editable = false;
-        //     }
-        // }
     }
 
 }

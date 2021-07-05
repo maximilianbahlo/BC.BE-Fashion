@@ -156,6 +156,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     local procedure FillSalesLine(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; SizeRunCode: Code[20]; SizeCode: Code[10]; ColourCode: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date)
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        Item: Record Item;
     begin
         SalesLine."Sell-to Customer No." := CustomerCode;
         SalesLine."Customer Price Group" := CustomerPriceGroupCode;
@@ -174,6 +175,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         SalesLine."Shipment Date" := PriceDate;
         SalesLine."BET FN Order Date" := PriceDate;
         SalesLine."Currency Code" := CurrencyCode;
+
+        Item.Get(ItemNo);
+        SalesLine."VAT Prod. Posting Group" := Item."VAT Prod. Posting Group";
 
         // über CopyValuesFromSalesLineToBuffer() werden die Felder "VAT Bus. Posting Group" und
         // "Prices Including Tax" des Price Calculation Buffers entweder aus dem Debitor oder der Debitorenpreissgruppe  gefüllt.
@@ -204,12 +208,15 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
         if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then begin
             PriceCalculationBuffer."Prices Including Tax" := Customer."Prices Including VAT";
-            SalesLine."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
+            // BC14: SalesLine."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
+            PriceCalculationBuffer."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
         end else
             if SalesLine."Customer Price Group" <> '' then begin
                 CustomerPriceGroup.Get(SalesLine."Customer Price Group");
-                SalesLine."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
-                PriceCalculationBuffer."Prices Including Tax" := CustomerPriceGroup."Price Includes VAT"
+                // BC14: SalesLine."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
+                PriceCalculationBuffer."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
+                PriceCalculationBuffer."Prices Including Tax" := CustomerPriceGroup."Price Includes VAT";
+
             end;
     end;
 

@@ -111,6 +111,27 @@ page 5232623 "BET FN Posted Price Mgt Subp"
 
     actions
     {
+        area(processing)
+        {
+            action(SalesPriceLists)
+            {
+                AccessByPermission = TableData "Sales Price Access" = R;
+                ApplicationArea = Basic, Suite;
+                Caption = 'Sales Prices';
+                Image = Price;
+                ToolTip = 'Show existing sales prices.';
+
+                trigger OnAction()
+                var
+                    Item: Record Item;
+                    AmountType: Enum "Price Amount Type";
+                    PriceType: Enum "Price Type";
+                begin
+                    if Item.get(Rec."Item No.") then
+                        Item.ShowPriceListLines(PriceType::Sale, AmountType::Price);
+                end;
+            }
+        }
     }
 }
 

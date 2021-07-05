@@ -53,10 +53,21 @@ table 5079252 "BET FN Price Mgt Line"
 
             trigger OnValidate()
             var
+                PriceManagement_LT: Record "BET FN Price Mgt Header";
+                PriceManagementLine_LT: Record "BET FN Price Mgt Line";
                 Item_LT: Record Item;
-                PriceManagementMgt_LT: Codeunit "BET FN Price Mgt";
+                PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
+                ItemAlreadyExistsErr: Label 'The Item %1 does already exist in this document.', Comment = '%1';
             begin
                 TestField("Perform Reduction", false);   //beterna MTH 15.02.17
+
+                // früher OnInsert:
+                GetFashionSetup();
+                Prepared := true;
+                "Preparing Date" := WorkDate();
+
+                InitHeaderDefaults();
+                // .. früher OnInsert
 
                 if "Item No." <> xRec."Item No." then begin
                     Validate("Colour Code", '');   //beterna MTH 15.02.17
@@ -70,8 +81,21 @@ table 5079252 "BET FN Price Mgt Line"
                     Description := Item_LT.Description;
                 end;
 
-                Clear(PriceManagementMgt_LT);
-                "Variant Prices Exist" := PriceManagementMgt_LT.CheckVariantPrices(Rec);
+                Clear(PriceManagementMgt_LC);
+                "Variant Prices Exist" := PriceManagementMgt_LC.CheckVariantPrices(Rec);
+
+                // früher OnInsert:
+                PriceManagementLine_LT.Reset();
+                PriceManagementLine_LT.SetRange("Document No.", "Document No.");
+                PriceManagementLine_LT.SetRange("Item No.", "Item No.");
+                if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
+                    PriceManagementLine_LT.SetRange("Colour Code", "Colour Code");                                              //BEDAV FD 18.12.15
+                if not PriceManagementLine_LT.IsEmpty() then
+                    Error(ItemAlreadyExistsErr, "Item No.");
+
+                // Clear(PriceManagementMgt_LC);
+                // "Variant Prices Exist" := PriceManagementMgt_LC.CheckVariantPrices(Rec);
+                // .. früher OnInsert
             end;
         }
         field(12; Description; Text[100])
@@ -511,22 +535,23 @@ table 5079252 "BET FN Price Mgt Line"
         PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
         ItemAlreadyExistsErr: Label 'The Item %1 does already exist in this document.', Comment = '%1';
     begin
-        GetFashionSetup();
-        Prepared := true;
-        "Preparing Date" := WorkDate();
+        // analog anderer Belegzeilen bei Validierung der Nr.
+        // GetFashionSetup();
+        // Prepared := true;
+        // "Preparing Date" := WorkDate();
 
-        InitHeaderDefaults();
+        // InitHeaderDefaults();
 
-        PriceManagementLine_LT.Reset();
-        PriceManagementLine_LT.SetRange("Document No.", "Document No.");
-        PriceManagementLine_LT.SetRange("Item No.", "Item No.");
-        if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
-            PriceManagementLine_LT.SetRange("Colour Code", "Colour Code");                                              //BEDAV FD 18.12.15
-        if not PriceManagementLine_LT.IsEmpty() then
-            Error(ItemAlreadyExistsErr, "Item No.");
+        // PriceManagementLine_LT.Reset();
+        // PriceManagementLine_LT.SetRange("Document No.", "Document No.");
+        // PriceManagementLine_LT.SetRange("Item No.", "Item No.");
+        // if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
+        //     PriceManagementLine_LT.SetRange("Colour Code", "Colour Code");                                              //BEDAV FD 18.12.15
+        // if not PriceManagementLine_LT.IsEmpty() then
+        //     Error(ItemAlreadyExistsErr, "Item No.");
 
-        Clear(PriceManagementMgt_LC);
-        "Variant Prices Exist" := PriceManagementMgt_LC.CheckVariantPrices(Rec);
+        // Clear(PriceManagementMgt_LC);
+        // "Variant Prices Exist" := PriceManagementMgt_LC.CheckVariantPrices(Rec);
     end;
 
     trigger OnModify()

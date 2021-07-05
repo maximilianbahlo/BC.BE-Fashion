@@ -54,8 +54,53 @@ codeunit 5079244 "BET FN Price List Mgt"
 
     #endregion called from eh
 
+    procedure LookupBETFNPriceListSourceType(SourceType: Enum "BET FN Price List Source Type"; SourceID: Guid)
+    var
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        PurchaseLine: Record "Purchase Line";
+        PurchaseHeader: Record "Purchase Header";
+        BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
+    begin
+        case SourceType of
+            SourceType::" ":
+                exit;
+            SourceType::"IN PRICAT":
+                if BETFNINPRICATLine.GetBySystemId(SourceID) then begin
+                    BETFNINPRICATHeader.Get(BETFNINPRICATLine."Document No.");
+                    Page.Run(0, BETFNINPRICATHeader);
+                    exit;
+                end;
+            SourceType::"Price Management":
+                if BETFNPriceMgtDetailLine.GetBySystemId(SourceID) then begin
+                    BETFNPriceMgtHeader.Get(BETFNPriceMgtDetailLine."Document No.");
+                    Page.Run(0, BETFNPriceMgtHeader);
+                    exit;
+                end;
+            SourceType::"Purchase Order":
+                if PurchaseLine.GetBySystemId(SourceID) then begin
+                    PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
+                    Page.Run(0, PurchaseHeader);
+                    exit;
+                end;
+            SourceType::"Retail Action":
+                if BETFNRetailActionAssigned.GetBySystemId(SourceID) then begin
+                    exit;
+                end;
+            else
+                OnLookupBETFNPriceListSourceType(SourceType, SourceID);
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckIfCurrencyBelongsToCustPrGroup(var PriceListHeader: Record "Price List Header"; var xPriceListHeader: Record "Price List Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnLookupBETFNPriceListSourceType(SourceType: Enum "BET FN Price List Source Type"; SourceID: Guid)
     begin
     end;
 

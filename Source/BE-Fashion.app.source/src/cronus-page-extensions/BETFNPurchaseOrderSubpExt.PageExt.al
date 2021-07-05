@@ -589,22 +589,28 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
     procedure BETFNCreateItem()
     var
-        Item_LT: Record Item;
-        CreateItemProc_LC: Codeunit "BET FN Create Items From Order";
-        CreateItemCardQst: Label 'Create Item-Card now ?';
+        Item: Record Item;
+        BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
+        CreateItemCardQst: Label 'Create new item?';
     begin
         CurrPage.SaveRecord();
         if (Rec.Type <> Rec.Type::Item) then
             exit;
         if (Rec."No." <> '') then
-            Item_LT.Get(Rec."No.")
+            Item.Get(Rec."No.")
         else begin
             Rec.TestField("BET FN Size Run");
             Rec.TestField("BET FN Colour");
             if Confirm(CreateItemCardQst, true) then begin
                 CurrPage.SaveRecord();
-                CreateItemProc_LC.CreateItemFromOrderLine(Rec);
-                Clear(CreateItemProc_LC);
+                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceType(Enum::"BET FN Price List Source Type"::"Purchase Order");
+                // BETFNCreateItemsFromOrder.SetBETFNPriceListSourceSubtype();
+                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceNo(Rec."Document No.");
+                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceLineNo(Rec."Line No.");
+                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceNo(Rec."Document No.");
+                BETFNCreateItemsFromOrder.SetBETFNPriceListSourceID(Rec.SystemId);
+                BETFNCreateItemsFromOrder.CreateItemFromOrderLine(Rec);
+                Clear(BETFNCreateItemsFromOrder);
                 CurrPage.Update();
                 Commit();
             end;

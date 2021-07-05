@@ -4,11 +4,13 @@
 /// </summary>
 pageextension 5079259 "BET FN Price List Lines Ext" extends "Price List Lines"
 {
+
     layout
     {
         addafter("Variant Code")
         {
-            field("BET FN Colour Code"; Rec."BET FN Colour Code")
+            field("BET FN Colour Code";
+            Rec."BET FN Colour Code")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Colour Code.';
@@ -57,6 +59,65 @@ pageextension 5079259 "BET FN Price List Lines Ext" extends "Price List Lines"
                 Tooltip = 'Specifies the Price List Code.';
                 Editable = false;
             }
+            field("BET FN Source Type"; Rec."BET FN Source Type")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the source of this price line.';
+                Editable = false;
+            }
+            field("BET FN Source No"; Rec."BET FN Source No")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the source no. of this price line.';
+                Editable = false;
+            }
+        }
+
+    }
+
+    actions
+    {
+        addfirst(Processing)
+        {
+            action("Show Source Document")
+            {
+                AccessByPermission = TableData "Sales Price Access" = R;
+                ApplicationArea = Basic, Suite;
+                Caption = 'Open Source Document';
+                Image = Price;
+                Visible = ShowBETFNSourceType;
+                ToolTip = 'Show the source document of the price line.';
+
+                trigger OnAction()
+                var
+                    BETFNPriceListMgt: Codeunit "BET FN Price List Mgt";
+                begin
+                    BETFNPriceListMgt.LookupBETFNPriceListSourceType(Rec."BET FN Source Type", Rec."BET FN Source ID");
+                end;
+
+            }
         }
     }
+
+    var
+        ShowBETFNSourceType: Boolean;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        SetShowBETFNSourceType();
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        SetShowBETFNSourceType();
+    end;
+
+    local procedure SetShowBETFNSourceType()
+    begin
+        If Rec."BET FN Source Type" <> Rec."BET FN Source Type"::" " then
+            ShowBETFNSourceType := true
+        else
+            ShowBETFNSourceType := false;
+    end;
+
 }

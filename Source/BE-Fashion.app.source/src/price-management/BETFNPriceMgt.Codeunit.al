@@ -297,21 +297,33 @@ codeunit 5079252 "BET FN Price Mgt"
 
     procedure ReleasePriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
-        PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        PriceManagementLine_LT: Record "BET FN Price Mgt Line";
+        Item: Record Item;
+        VATPostingSetup: Record "VAT Posting Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        CustomerPriceGroup: Record "Customer Price Group";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+        ExtendedPriceEnabled: Boolean;
         IsHandled: Boolean;
-        NothingToReleaseErr: Label 'There is nothing to release.';
         AlreadyReleasedMsg: Label '%1 %2 is already released.', Comment = '%1, %2';
+        CalculateTxt: Label 'Calculate: ';
         DoYouWantToReleaseQst: Label 'Do you really want to release %1 %2?', Comment = '%1, %2';
         ProcessingHasToBeFinishedMsg: Label 'Processing of %1 %2 has to be finished.', Comment = '%1, %2';
-        CalculateTxt: Label 'Calculate: ';
+        NothingToReleaseErr: Label 'There is nothing to release.';
     begin
         // Release price management
         IsHandled := false;
         OnBeforeReleasePriceManagement(PriceManagement_PT, IsHandled);
         if IsHandled then
             exit;
+
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        CustomerPriceGroup.Get(PriceManagement_PT."Customer Price Group");
 
         case PriceManagement_PT.Status of
             PriceManagement_PT.Status::Open:
@@ -346,7 +358,7 @@ codeunit 5079252 "BET FN Price Mgt"
                             // Create location notifications
                             CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_LT);
                             // Create sales prices
-                            UpdatePriceTable(PriceMgtDetailLine_LT);
+                            UpdatePriceTable(PriceMgtDetailLine_LT, ExtendedPriceEnabled, Item, VATPostingSetup, BETFNPriceMgtLine, BETFNFashionSetup."Price Mgt Sales Price List", CustomerPriceGroup);
                             DialogMgt_LC.UpdateDialog(10);
                         until PriceMgtDetailLine_LT.Next() = 0;
                         DialogMgt_LC.CloseDialog();
@@ -591,7 +603,289 @@ codeunit 5079252 "BET FN Price Mgt"
         Page.Run(Page::"BET FN Price Mgt", PriceManagement_LT);
     end;
 
-    procedure UpdatePriceTable(var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
+    local procedure UpdatePriceTable(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; ExtendedPriceEnabled: Boolean; var Item: Record Item; var VATPostingSetup: Record "VAT Posting Setup"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Price List Type"; CustomerPriceGroup: Record "Customer Price Group")
+    begin
+        if ExtendedPriceEnabled then
+            UpdatePriceTableV16(PriceMgtDetailLine, Item, VATPostingSetup, BETFNPriceMgtLine, PriceMgtSalesPriceList, CustomerPriceGroup)
+        else
+            UpdatePriceTableV15(PriceMgtDetailLine);
+    end;
+
+    local procedure UpdatePriceTableV16(var BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var Item: Record Item; var VATPostingSetup: Record "VAT Posting Setup"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Price List Type"; CustomerPriceGroup: Record "Customer Price Group")
+    begin
+        if not BETFNPriceMgtDetailLine."Change Sales Price Table" then
+            exit;
+
+        // Set Ending Date for Customer Price Group
+        if (BETFNPriceMgtLine."Document No." <> BETFNPriceMgtDetailLine."Document No.") and (BETFNPriceMgtLine."Line No." <> BETFNPriceMgtDetailLine."Line No.") then
+            BETFNPriceMgtLine.Get(BETFNPriceMgtDetailLine."Document No.", BETFNPriceMgtDetailLine."Line No.");
+        SetEndingDateOnExistingPriceListLines(BETFNPriceMgtDetailLine, BETFNPriceMgtLine);
+
+        // Create or modify Sales Price lines
+        if Item."No." <> BETFNPriceMgtDetailLine."Item No." then
+            Item.Get(BETFNPriceMgtDetailLine."Item No.");
+        CreateOrUpdatePriceListLines(BETFNPriceMgtDetailLine, BETFNPriceMgtLine, Item, VATPostingSetup, PriceMgtSalesPriceList, CustomerPriceGroup);
+    end;
+
+    local procedure CreateOrUpdatePriceListLines(BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; Item: Record Item; VATPostingSetup: Record "VAT Posting Setup"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Price List Type"; CustomerPriceGroup: Record "Customer Price Group")
+    var
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        VariantCode: Code[10];
+    begin
+        // Get variant code for creation
+        if BETFNPriceMgtLine."All Variants Included" then
+            if not CheckNewVariantPrices(BETFNPriceMgtDetailLine) then
+                VariantCode := BETFNPriceMgtDetailLine."Variant Code"
+            else
+                VariantCode := ''
+        else
+            VariantCode := BETFNPriceMgtDetailLine."Variant Code";
+
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source Type", Enum::"Price Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", BETFNPriceMgtDetailLine."Customer Price Group");
+        PriceListLine.SetRange("Currency Code", CustomerPriceGroup."BET FN Currency Code");
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", BETFNPriceMgtDetailLine."Item No.");
+        PriceListLine.SetFilter("Variant Code", '%1|%2', '', BETFNPriceMgtDetailLine."Variant Code");
+        PriceListLine.SetRange("Starting Date", 0D, BETFNPriceMgtDetailLine."Reduction Date");
+        PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, BETFNPriceMgtDetailLine."Reduction Date");
+        OnBeforePriceLineExists(PriceListLine, BETFNPriceMgtDetailLine, BETFNPriceMgtLine, Item, VATPostingSetup, PriceMgtSalesPriceList, CustomerPriceGroup);
+        if not PriceListLine.FindLast() then begin
+            // Price not existing -> create price line
+            CreateSalesPriceListHeader(PriceListHeader,
+                                        PriceMgtSalesPriceList,
+                                        CustomerPriceGroup."BET FN Currency Code",
+                                        Enum::"Price Source Type"::"Customer Price Group",
+                                        BETFNPriceMgtDetailLine."Customer Price Group",
+                                        BETFNPriceMgtDetailLine."Reduction Date",
+                                        Enum::"BET FN Price List Source Type"::"Price Management", // BET FN Source Type
+                                        BETFNPriceMgtDetailLine."Document No.", // BET FN Source No
+                                        BETFNPriceMgtDetailLine."Line No.", // BET FN Source Line No
+                                        BETFNPriceMgtDetailLine.SystemId // BET FN Source ID
+                                        );
+            CreateSalesPriceListLine(PriceListHeader,
+                                        BETFNPriceMgtDetailLine."Item No.",
+                                        VariantCode, Item."Base Unit of Measure",
+                                        CustomerPriceGroup."BET FN Currency Code",
+                                        PriceListHeader."Source Type",
+                                        PriceListHeader."Source No.",
+                                        BETFNPriceMgtDetailLine."Reduction Date",
+                                        BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)",
+                                        0,
+                                        Enum::"BET FN Price List Source Type"::"Price Management", // BET FN Source Type
+                                        BETFNPriceMgtDetailLine."Document No.", // BET FN Source No
+                                        BETFNPriceMgtDetailLine."Line No.", // BET FN Source Line No
+                                        BETFNPriceMgtDetailLine.SystemId // BET FN Source ID
+                                        );
+        end else begin
+            if (PriceListLine."Starting Date" = BETFNPriceMgtDetailLine."Reduction Date") and CheckNewVariantPrices(BETFNPriceMgtDetailLine) then begin
+                // Keep & update existing price line if variant-specific prices have not been defined. Calculate VAT if neccessary.
+                if not PriceListLine."Price Includes VAT" then begin
+                    if (VATPostingSetup."VAT Bus. Posting Group" <> Item."VAT Bus. Posting Gr. (Price)") and (VATPostingSetup."VAT Prod. Posting Group" <> Item."VAT Prod. Posting Group") then
+                        VATPostingSetup.Get(Item."VAT Bus. Posting Gr. (Price)", Item."VAT Prod. Posting Group");
+
+                    if VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Normal VAT" then begin
+                        PriceListLine."Unit Price" := Round(BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)" /
+                                                        (1 + VATPostingSetup."VAT %" / 100), 0.00001);
+                    end;
+                end else
+                    PriceListLine."Unit Price" := BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)";
+                PriceListLine.Modify(true);
+            end else begin
+                // Individual variant price existing -> create new price line
+                CreateSalesPriceListHeader(PriceListHeader,
+                                            PriceMgtSalesPriceList,
+                                            CustomerPriceGroup."BET FN Currency Code",
+                                            Enum::"Price Source Type"::"Customer Price Group",
+                                            BETFNPriceMgtDetailLine."Customer Price Group",
+                                            BETFNPriceMgtDetailLine."Reduction Date",
+                                            Enum::"BET FN Price List Source Type"::"Price Management", // BET FN Source Type
+                                            BETFNPriceMgtDetailLine."Document No.", // BET FN Source No
+                                            BETFNPriceMgtDetailLine."Line No.", // BET FN Source Line No
+                                            BETFNPriceMgtDetailLine.SystemId // BET FN Source ID
+                                            );
+                CreateSalesPriceListLine(PriceListHeader,
+                                            BETFNPriceMgtDetailLine."Item No.",
+                                            VariantCode,
+                                            Item."Base Unit of Measure",
+                                            CustomerPriceGroup."BET FN Currency Code",
+                                            Enum::"Price Source Type"::"Customer Price Group",
+                                            CustomerPriceGroup.Code,
+                                            BETFNPriceMgtDetailLine."Reduction Date",
+                                            BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)",
+                                            0,
+                                            Enum::"BET FN Price List Source Type"::"Price Management", // BET FN Source Type
+                                                 BETFNPriceMgtDetailLine."Document No.", // BET FN Source No
+                                            BETFNPriceMgtDetailLine."Line No.", // BET FN Source Line No
+                                            BETFNPriceMgtDetailLine.SystemId // BET FN Source ID
+                                            );
+            end;
+        end;
+    end;
+
+    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                               StartingDate: Date;
+                                                                                                                                                                                               GrSalesPrice: Decimal;
+                                                                                                                                                                                               SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    var
+        PriceListLine: Record "Price List Line";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        NextLineNo: Integer;
+        IsHandled: Boolean;
+        Description: Text[250];
+    begin
+        IsHandled := false;
+        OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice);
+        if IsHandled then
+            exit;
+
+        // use gross sales price if suggested retail price is zero
+        if SuggestedRetailPrice <= 0 then
+            SuggestedRetailPrice := GrSalesPrice;
+
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
+                                    NextLineNo, // LineNo = 0
+                                    PriceListHeader.Code, // PriceListCode
+                                    PriceListLine."Price Type"::Sale, // PriceType
+                                    PriceSourceType, // SourceType
+                                    '', // ParentSourceNo
+                                    SourceNo, // SourceNo
+                                    PriceListLine."Amount Type"::Price, // AmountType
+                                    PriceListLine."Asset Type"::Item, // AssetType
+                                    ItemNo, // AssetNo
+                                    VariantCode, // VariantCode
+                                    StartingDate, // StartingDate
+                                    0D, // EndingDate
+                                    GrSalesPrice, // PriceValue
+                                    0, // DiscountValue
+                                    PriceListHeader.Status,
+                                    CurrencyCode, // CurrencyCode
+                                    UOMCode, // Unit of Measure Code
+                                    SuggestedRetailPrice, // Suggested Retail Price
+                                    BETFNSourceType, // BET FN Source Type
+                                    BETFNSourceNo, // BET FN Source No
+                                    BETFNSourceLineNo, // BET FN Source Line No
+                                    BETFNSourceId // BET FN Source ID
+                                    );
+    end;
+
+    local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Price List Type"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                       StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    var
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        PriceListManagement: Codeunit "Price List Management";
+        Description: Text[250];
+        DefaultPriceListCode: Code[20];
+        PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
+    begin
+        OnBeforeCreateSalesPriceListHeader(PriceListHeader, Description, PriceMgtSalesPriceList, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
+
+        case PriceMgtSalesPriceList of
+            PriceMgtSalesPriceList::"Default Price List":
+                begin
+                    DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceListHeader."Price Type"::Sale, PriceListHeader."Source Group"::Customer, true);
+                    if not PriceListHeader.Get(DefaultPriceListCode) then
+                        Error(PriceListMissingErr)
+                end;
+            PriceMgtSalesPriceList::"New Price List":
+                begin
+                    BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                                                Description,
+                                                                Enum::"Price Source Group"::Customer,
+                                                                PriceSourceType,
+                                                                SourceNo,
+                                                                Enum::"Price Type"::Sale,
+                                                                CurrencyCode,
+                                                                StartingDate,
+                                                                0D,
+                                                                Enum::"Price Status"::Draft,
+                                                                Enum::"Price Amount Type"::Price,
+                                                                false,
+                                                                BETFNSourceType, // BET FN Source Type
+                                                                BETFNSourceNo, // BET FN Source No
+                                                                BETFNSourceLineNo, // BET FN Source Line No
+                                                                BETFNSourceId, // BET FN Source ID
+                                                                false);
+                end;
+            PriceMgtSalesPriceList::"Existing Price List":
+                begin
+                    if not BETFNHelpersPriceCalc.FindPriceListHeader(PriceListHeader,
+                                            Enum::"Price Source Group"::Customer,
+                                            PriceSourceType,
+                                            SourceNo,
+                                            Enum::"Price Type"::Sale,
+                                            CurrencyCode,
+                                            StartingDate,
+                                            0D,
+                                            Enum::"Price Status"::Draft,
+                                            Enum::"Price Amount Type"::Price
+                                            )
+                    then
+                        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                                                    Description,
+                                                                    Enum::"Price Source Group"::Customer,
+                                                                    PriceSourceType,
+                                                                    SourceNo,
+                                                                    Enum::"Price Type"::Sale,
+                                                                    CurrencyCode,
+                                                                    StartingDate,
+                                                                    0D,
+                                                                    Enum::"Price Status"::Draft,
+                                                                    Enum::"Price Amount Type"::Price,
+                                                                    false,
+                                                                    BETFNSourceType, // BET FN Source Type
+                                                                    BETFNSourceNo, // BET FN Source No
+                                                                    BETFNSourceLineNo, // BET FN Source Line No
+                                                                    BETFNSourceId, // BET FN Source ID
+                                                                    false);
+                end;
+            else
+                OnCreateSalesPriceListHeaderPriceListType(PriceListHeader, Description, PriceMgtSalesPriceList, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
+        end;
+
+        OnAfterCreateSalesPriceListHeader(PriceListHeader, PriceMgtSalesPriceList, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
+    end;
+
+    local procedure SetEndingDateOnExistingPriceListLines(BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line")
+    var
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        EndingDate: Date;
+    begin
+        PriceListLine.Reset();
+        PriceListLine.SetCurrentKey("Price List Code", "Line No.");
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source Type", Enum::"Price Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", BETFNPriceMgtDetailLine."Customer Price Group");
+        // PriceListLine.SetRange("Currency Code", CustomerPriceGroup."BET FN Currency Code");
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", BETFNPriceMgtDetailLine."Item No.");
+        if not BETFNPriceMgtLine."All Variants Included" then
+            PriceListLine.SetRange("Variant Code", BETFNPriceMgtDetailLine."Variant Code")
+        else
+            PriceListLine.SetFilter("Variant Code", '%1|%2', '', BETFNPriceMgtDetailLine."Variant Code");
+        PriceListLine.SetFilter("Starting Date", '<%1', BETFNPriceMgtDetailLine."Reduction Date");
+        PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, BETFNPriceMgtDetailLine."Reduction Date");
+        if PriceListLine.FindSet(true, false) then
+            repeat
+                if PriceListLine."Price List Code" <> PriceListHeader.Code then
+                    PriceListHeader.Get(PriceListLine."Price List Code");
+
+                // update ending price if allowed
+                EndingDate := CalcDate('<-1D>', BETFNPriceMgtDetailLine."Reduction Date");
+                if (PriceListHeader."Ending Date" = EndingDate) or (PriceListHeader."Allow Updating Defaults") then begin
+                    PriceListLine.Validate("Ending Date", EndingDate);
+                    PriceListLine.Modify(true);
+                end;
+            // update ending price if allowed #todo
+            // kopf beenden, wenn keine abweichenden zeilen
+            until PriceListLine.Next() = 0;
+    end;
+
+    local procedure UpdatePriceTableV15(var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     var
         PriceMgtLine_LT: Record "BET FN Price Mgt Line";
         SalesPrice_LT: Record "Sales Price";
@@ -637,7 +931,7 @@ codeunit 5079252 "BET FN Price Mgt"
             SalesPrice_LT.SetRange("Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
             SalesPrice_LT.SetRange("Sales Code", PriceMgtDetailLine_PT."Customer Price Group");
             if not SalesPrice_LT.FindLast() then
-                InsertPriceLine(SalesPrice_LT, Item_LT, PriceMgtDetailLine_PT)
+                InsertPriceLineV15(SalesPrice_LT, Item_LT, PriceMgtDetailLine_PT)
             else
                 if (SalesPrice_LT."Starting Date" = PriceMgtDetailLine_PT."Reduction Date") and CheckNewVariantPrices(PriceMgtDetailLine_PT) then begin
                     // keep existing price line for item without variant and update price
@@ -650,7 +944,7 @@ codeunit 5079252 "BET FN Price Mgt"
                         SalesPrice_LT."Unit Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
                     SalesPrice_LT.Modify(true);
                 end else
-                    InsertPriceLine(SalesPrice_LT, Item_LT, PriceMgtDetailLine_PT);
+                    InsertPriceLineV15(SalesPrice_LT, Item_LT, PriceMgtDetailLine_PT);
         end;
 
         OnAfterUpdatePriceTable(PriceMgtDetailLine_PT);
@@ -668,7 +962,7 @@ codeunit 5079252 "BET FN Price Mgt"
         exit(0);
     end;
 
-    procedure InsertPriceLine(var SalesPrice_PT: Record "Sales Price"; Item_PT: Record Item; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
+    procedure InsertPriceLineV15(var SalesPrice_PT: Record "Sales Price"; Item_PT: Record Item; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         IsHandled: Boolean;
@@ -702,7 +996,19 @@ codeunit 5079252 "BET FN Price Mgt"
         OnAfterSalesPriceInsert(SalesPrice_PT, Item_PT, PriceMgtDetailLine_PT);
     end;
 
-    procedure CheckVariantPrices(var PriceManagementLine_PT: Record "BET FN Price Mgt Line"): Boolean
+    procedure CheckVariantPrices(var PriceManagementLine: Record "BET FN Price Mgt Line"): Boolean
+    var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+        ExtendedPriceEnabled: Boolean;
+    begin
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+        if ExtendedPriceEnabled then
+            exit(CheckVariantPricesV16(PriceManagementLine))
+        else
+            exit(CheckVariantPricesV15(PriceManagementLine))
+    end;
+
+    procedure CheckVariantPricesV15(var PriceManagementLine_PT: Record "BET FN Price Mgt Line"): Boolean
     var
         SalesPrice_LT: Record "Sales Price";
         ItemVariant_LT: Record "Item Variant";
@@ -726,6 +1032,37 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceManagementLine_PT."Curr. Gross Sales Price (LCY)" := Round(TempSalesLine_LTT."Unit Price");
 
         exit(VariantPriceExists_L);
+    end;
+
+    /// <summary>
+    /// Check if all variants have the same sale price or individual variant prices exist.
+    /// </summary>
+    /// <param name="PriceManagementLine"></param>
+    /// <returns>true if viariant-specifig prices exist</returns>
+    procedure CheckVariantPricesV16(var PriceManagementLine: Record "BET FN Price Mgt Line"): Boolean
+    var
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        TempSalesLine: Record "Sales Line" temporary;
+        SalesPriceCalcFunctions: Codeunit "BET FN Sales Price Calc Funcs";
+        VariantPriceExists: Boolean;
+    begin
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", PriceManagementLine."Customer Price Group");
+        PriceListLine.SetRange("Asset No.", PriceManagementLine."Item No.");
+        PriceListLine.SetFilter("Starting Date", '<%1', PriceManagementLine."Reduction Date");
+        PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, PriceManagementLine."Reduction Date");
+        PriceListLine.SetFilter("Variant Code", '<>%1', '');
+        PriceListLine.SetRange(Status, PriceListLine.Status::Active);
+        VariantPriceExists := not PriceListLine.IsEmpty();
+
+        SalesPriceCalcFunctions.GetSalesPrice_FN(TempSalesLine, '', PriceManagementLine."Item No.", ItemVariant, '', '',
+                                              PriceManagementLine."Customer Price Group", WorkDate());
+        PriceManagementLine."Curr. Gross Sales Price (LCY)" := Round(TempSalesLine."Unit Price");
+
+        exit(VariantPriceExists);
     end;
 
     procedure CheckNewVariantPrices(var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"): Boolean
@@ -1354,6 +1691,38 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePriceManagementLine(PriceManagementLine: Record "BET FN Price Mgt Line"; PriceManagement: Record "BET FN Price Mgt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                       StartingDate: Date;
+                                                                                                                                                                                                       GrSalesPrice: Decimal;
+                                                                                                                                                                                                       SuggestedRetailPrice: Decimal);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePriceLineExists(var PriceListLine: Record "Price List Line"; BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; Item: Record Item; VATPostingSetup: Record "VAT Posting Setup"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Price List Type"; CustomerPriceGroup: Record "Customer Price Group")
+    begin
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Price List Type"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                          StartingDate: Date);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Price List Type"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                                              StartingDate: Date);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Price List Type"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                                           StartingDate: Date);
     begin
     end;
 }

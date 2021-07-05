@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: [scancheck] [restacking]
+/// Modules: [scancheck] [restacking] [price-management] [core-data-creation]
 /// </summary>
 page 5079200 "BET FN Fashion Setup"
 {
@@ -786,6 +786,15 @@ page 5079200 "BET FN Fashion Setup"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the default Sanction Account.';
+                    }
+                }
+                group("Price Management")
+                {
+                    Caption = 'Price Management';
+                    field("Price Mgt Sales Price List"; Rec."Price Mgt Sales Price List")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies which price list is used for new sales prices by the price management.';
                     }
                 }
             }

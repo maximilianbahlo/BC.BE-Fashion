@@ -55,6 +55,10 @@ codeunit 5079300 "BET FN Create Items From Order"
         CalledFromEDI: Boolean;
         SkipPriceCreation: Boolean;
         ItemAlreadyExistsErr: Label 'Item %1 already exists. Check number series.', Comment = '%1';
+        PriceListBETFNSourceType: Enum "BET FN Price List Source Type";
+        PriceListBETFNSourceNo: Code[20];
+        PriceListBETFNSourceLineNo: Integer;
+        PriceListBETFNSourceID: Guid;
 
     /// <summary>
     /// Creates an item with the values of the purchase line.
@@ -336,6 +340,42 @@ codeunit 5079300 "BET FN Create Items From Order"
             CreatePricesV15(PurchaseLine);
     end;
 
+    /// <summary>
+    /// Defines the price list source type that is used for the created sales/purchase prices.
+    /// </summary>
+    /// <param name="NewValue"></param>
+    procedure SetBETFNPriceListSourceType(NewValue: Enum "BET FN Price List Source Type")
+    begin
+        PriceListBETFNSourceType := NewValue;
+    end;
+
+    /// <summary>
+    /// Defines the price list source no that is used for the created sales/purchase prices.
+    /// </summary>
+    /// <param name="NewValue"></param>
+    procedure SetBETFNPriceListSourceNo(NewValue: Code[20])
+    begin
+        PriceListBETFNSourceNo := NewValue;
+    end;
+
+    /// <summary>
+    /// Defines the price list source line no that is used for the created sales/purchase prices.
+    /// </summary>
+    /// <param name="NewValue"></param>
+    procedure SetBETFNPriceListSourceLineNo(NewValue: Integer)
+    begin
+        PriceListBETFNSourceLineNo := NewValue;
+    end;
+
+    /// <summary>
+    /// Defines the price list source id that is used for the created sales/purchase prices.
+    /// </summary>
+    /// <param name="NewValue"></param>
+    procedure SetBETFNPriceListSourceID(NewValue: Guid)
+    begin
+        PriceListBETFNSourceID := NewValue;
+    end;
+
     local procedure CreatePricesV16(PurchaseLine: Record "Purchase Line")
     var
         PriceListHeader: Record "Price List Header";
@@ -434,10 +474,15 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     0D, // EndingDate
                                     PurchaseLine."BET FN Gross Sales Price LCY", // PriceValue
                                     0, // DiscountValue
-                                    PriceListLine.Status::Draft,
+                                    PriceListHeader.Status,
                                     '', // CurrencyCode -> always LCY
                                     PurchaseLine."Unit of Measure Code", // Unit of Measure Code
-                                    PurchaseLine."BET FN Gross Sales Price LCY"); // Suggested Retail Price
+                                    PurchaseLine."BET FN Gross Sales Price LCY", // Suggested Retail Price
+                                    PriceListBETFNSourceType, // BET FN Source Type
+                                    PriceListBETFNSourceNo, // BET FN Source No
+                                    PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                    PriceListBETFNSourceId // BET FN Source ID
+                                    );
         // end;
     end;
 
@@ -472,6 +517,10 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                 Enum::"Price Status"::Draft,
                                                                 Enum::"Price Amount Type"::Price,
                                                                 false,
+                                                                PriceListBETFNSourceType, // BET FN Source Type
+                                                                PriceListBETFNSourceNo, // BET FN Source No
+                                                                PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                                                PriceListBETFNSourceId, // BET FN Source ID
                                                                 false);
                 end;
             BETFNFashionSetup."Item Creation Sales Price"::"Existing Price List":
@@ -500,6 +549,10 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                     Enum::"Price Status"::Draft,
                                                                     Enum::"Price Amount Type"::Price,
                                                                     false,
+                                                                    PriceListBETFNSourceType, // BET FN Source Type
+                                                                    PriceListBETFNSourceNo, // BET FN Source No
+                                                                    PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                                                    PriceListBETFNSourceId, // BET FN Source ID
                                                                     false);
                 end;
             else
@@ -540,6 +593,10 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                             Enum::"Price Status"::Draft,
                                                                             Enum::"Price Amount Type"::Price,
                                                                             false,
+                                                                            PriceListBETFNSourceType, // BET FN Source Type
+                                                                            PriceListBETFNSourceNo, // BET FN Source No
+                                                                            PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                                                            PriceListBETFNSourceId, // BET FN Source ID
                                                                             false);
                 end;
             BETFNFashionSetup."Item Creation Purchase Price"::"Existing Price List":
@@ -568,6 +625,10 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                     Enum::"Price Status"::Draft,
                                                                     Enum::"Price Amount Type"::Price,
                                                                     false,
+                                                                    PriceListBETFNSourceType, // BET FN Source Type
+                                                                    PriceListBETFNSourceNo, // BET FN Source No
+                                                                    PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                                                    PriceListBETFNSourceId, // BET FN Source ID
                                                                     false);
                 end;
             else
@@ -623,10 +684,15 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     0D, // EndingDate
                                     PurchaseLine."Direct Unit Cost", // PriceValue
                                     0, // DiscountValue
-                                    PriceListLine.Status::Draft,
+                                    PriceListHeader.Status,
                                     PurchaseLine."Currency Code", // CurrencyCode
                                     PurchaseLine."Unit of Measure Code", // Unit of Measure Code
-                                    0); // Suggested Retail Price
+                                    0, // Suggested Retail Price
+                                    PriceListBETFNSourceType, // BET FN Source Type
+                                    PriceListBETFNSourceNo, // BET FN Source No
+                                    PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                    PriceListBETFNSourceId // BET FN Source ID
+                                    );
         // end;
     end;
 

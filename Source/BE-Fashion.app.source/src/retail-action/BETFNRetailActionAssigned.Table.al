@@ -323,33 +323,37 @@ table 5079257 "BET FN Retail Action Assigned"
 
     local procedure CreateSalesPriceLinesV16(Campaign: Record Campaign)
     var
-        RetailAction: Record "BET FN Retail Action Assigned";
+        BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         NextLineNo: Integer;
     begin
-        RetailAction.Reset();
-        RetailAction.SetRange(RetailAction.Action, Campaign."No.");
-        if RetailAction.FindSet(true, false) then
+        BETFNRetailActionAssigned.Reset();
+        BETFNRetailActionAssigned.SetRange(BETFNRetailActionAssigned.Action, Campaign."No.");
+        if BETFNRetailActionAssigned.FindSet(true, false) then
             BETFNHelpersPriceCalc.CreateOrUseDefaultPriceListHeader(PriceListHeader,
                                                             '', // Description
                                                             PriceListHeader."Source Group"::Customer, // SourceGroup
                                                             PriceListHeader."Source Type"::Campaign, // SourceType
                                                             Campaign."No.", // SourceNo
                                                             PriceListHeader."Price Type"::Sale, // PriceType
-                                                            RetailAction."Currency Code", // CurrencyCode
+                                                            BETFNRetailActionAssigned."Currency Code", // CurrencyCode
                                                             Campaign."Starting Date", // StartingDate
                                                             0D, // EndingDate
                                                             PriceListHeader.Status::Active, // PriceStatus
                                                             PriceListHeader."Amount Type"::Any, // AmountType
+                                                            Enum::"BET FN Price List Source Type"::"Retail Action", // BET FN Source Type
+                                                            BETFNRetailActionAssigned.Action, // BET FN Source No
+                                                            0, // BET FN Source Line No
+                                                            BETFNRetailActionAssigned.SystemId, // BET FN Source ID
                                                             true); // SkipModify
         // #todo 18.1: flag für abweichende Zeilen setzen
         PriceListHeader.Modify();
         NextLineNo := BETFNHelpersPriceCalc.GetNextLineNo(PriceListHeader);
         repeat
-            RetailAction.TestField("Unit Price");
-            RetailAction.TestField("Campaign Unit Price");
+            BETFNRetailActionAssigned.TestField("Unit Price");
+            BETFNRetailActionAssigned.TestField("Campaign Unit Price");
 
             BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
                                                     NextLineNo, // LineNo
@@ -360,17 +364,22 @@ table 5079257 "BET FN Retail Action Assigned"
                                                     Campaign."No.", // SourceNo
                                                     PriceListHeader."Amount Type", // AmountType
                                                     PriceListLine."Asset Type"::Item, // AssetType
-                                                    RetailAction."Item No.", // AssetNo
+                                                    BETFNRetailActionAssigned."Item No.", // AssetNo
                                                     '', // VariantCode
-                                                    RetailAction."Campaign Starting Date", // StartingDate
+                                                    BETFNRetailActionAssigned."Campaign Starting Date", // StartingDate
                                                     0D, // EndingDate
-                                                    RetailAction."Unit Price", // PriceValue
+                                                    BETFNRetailActionAssigned."Unit Price", // PriceValue
                                                     0, // DiscountValue
                                                     PriceListHeader.Status,
-                                                    RetailAction."Currency Code", // CurrencyCode
+                                                    BETFNRetailActionAssigned."Currency Code", // CurrencyCode
                                                     '', // Unit of Measure Code
-                                                    RetailAction."Unit Price"); // Suggested Retail Price
-        until RetailAction.Next() = 0;
+                                                    BETFNRetailActionAssigned."Unit Price", // Suggested Retail Price
+                                                    Enum::"BET FN Price List Source Type"::"Retail Action", // BET FN Source Type
+                                                    BETFNRetailActionAssigned.Action, // BET FN Source No
+                                                    0, // BET FN Source Line No
+                                                    BETFNRetailActionAssigned.SystemId // BET FN Source ID
+                                                    );
+        until BETFNRetailActionAssigned.Next() = 0;
     end;
 }
 

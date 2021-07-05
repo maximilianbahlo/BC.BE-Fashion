@@ -451,6 +451,7 @@ codeunit 92002 "BET FN Core Data Creation"
         DirectUnitCost: Decimal;
         UnitCostLCY: Decimal;
         ItemDescription: Text[100];
+        NullGuid: Guid;
     begin
         // beterna SKe 18.06.2021
         // [FEATURE] [core-data-creation]
@@ -519,7 +520,11 @@ codeunit 92002 "BET FN Core Data Creation"
                              Enum::"Price Status"::Draft,
                              Enum::"Price Amount Type"::Price,
                              false,
-                             false);
+                            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                            '', // BET FN Source No
+                            0, // BET FN Source Line No
+                            NullGuid, // BET FN Source ID
+                            false);
 
         // [WHEN] Execute CreatePrices() for item creation
         BETFNCreateItemsFromOrder.CreatePrices(TempPurchaseLine);
@@ -632,7 +637,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
-        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.SetRange("BET FN Suggested Retail Price", TempPurchaseLine."BET FN Gross Sales Price LCY");
@@ -738,7 +743,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
-        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.SetRange("Asset No.", ItemNo);
@@ -760,8 +765,9 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Unit Cost", TempPurchaseLine."Direct Unit Cost");
         PriceListLine.SetRange("Unit of Measure Code", TempPurchaseLine."Unit of Measure Code");
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
+        Assert.RecordCount(PriceListLine, 1);
 
         // teardown
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
@@ -854,7 +860,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Unit Cost", TempPurchaseLine."Direct Unit Cost");
         PriceListLine.SetRange("Unit of Measure Code", TempPurchaseLine."Unit of Measure Code");
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);
 
@@ -948,7 +954,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Unit Cost", TempPurchaseLine."Direct Unit Cost");
         PriceListLine.SetRange("Unit of Measure Code", TempPurchaseLine."Unit of Measure Code");
         PriceListLine.SetRange("Minimum Quantity", 0);
-        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);
 
@@ -985,6 +991,7 @@ codeunit 92002 "BET FN Core Data Creation"
         DirectUnitCost: Decimal;
         UnitCostLCY: Decimal;
         ItemDescription: Text[100];
+        NullGuid: Guid;
     begin
         // beterna SKe 18.06.2021
         // [FEATURE] [core-data-creation]
@@ -1053,6 +1060,10 @@ codeunit 92002 "BET FN Core Data Creation"
                                                     Enum::"Price Status"::Draft,
                                                     Enum::"Price Amount Type"::Price,
                                                     false,
+                                                    Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                                    '', // BET FN Source No
+                                                    0, // BET FN Source Line No
+                                                    NullGuid, // BET FN Source ID
                                                     false);
 
         // [WHEN] Execute CreatePrices() for item creation

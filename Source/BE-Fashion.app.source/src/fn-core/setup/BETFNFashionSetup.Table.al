@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: [scancheck] [restacking]
+/// Modules: [scancheck] [restacking] [price-management] [core-data-creation]
 /// </summary>
 table 5079200 "BET FN Fashion Setup"
 {
@@ -1140,6 +1140,13 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
         }
         #endregion [core-data-creation]
+        #region [price-management]
+        field(5407864; "Price Mgt Sales Price List"; Enum "BET FN Item Creation Price List Type")
+        {
+            Caption = 'Price Mgt Sales Price List';
+            DataClassification = CustomerContent;
+        }
+        #endregion [price-management]
     }
 
     keys

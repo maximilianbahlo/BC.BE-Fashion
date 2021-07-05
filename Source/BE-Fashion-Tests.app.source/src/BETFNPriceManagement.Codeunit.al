@@ -11,6 +11,7 @@ codeunit 92022 "BET FN Price Management"
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         isInitialized: Boolean;
 
     trigger OnRun()
@@ -32,6 +33,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new item and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
@@ -67,6 +69,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -103,6 +106,7 @@ codeunit 92022 "BET FN Price Management"
         // [SCENARIO] Create price management for one item with item variants and check detail lines
         Initialize();
         SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new price mgt line
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -155,6 +159,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0);
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -207,6 +212,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0);
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -252,6 +258,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0);
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -298,6 +305,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new price management and reduce sales price by 10%
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -329,6 +337,7 @@ codeunit 92022 "BET FN Price Management"
             SalesPrice.SetRange("Item No.", Item."No.");
             SalesPrice.SetRange("Variant Code", ItemVariant.Code);
             SalesPrice.SetRange("Ending Date", CalcDate('<-1D>', BETFNPriceMgtDetailLine."Reduction Date"));
+            SalesPrice.FindFirst();
 
             // check new price
             SalesPrice.Reset();
@@ -360,6 +369,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new price management
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -415,6 +425,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create price management with reduction date = workdate
         BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
@@ -477,6 +488,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new price management
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -551,6 +563,7 @@ codeunit 92022 "BET FN Price Management"
 
         Initialize();
         SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
 
         // [GIVEN] Create new price management
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -561,6 +574,475 @@ codeunit 92022 "BET FN Price Management"
         SalesPrice.SetRange("Item No.", Item."No.");
         SalesPrice.DeleteAll();
         AddItemVariantSalesPrices(Item, BETFNPriceMgtHeader, 100);
+
+        AddStockForItem(Item, 100, BETFNPriceMgtHeader."Customer Price Group");
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+        BETFNPriceMgtLine.Validate("Reduction Method", BETFNPriceMgtLine."Reduction Method"::"Reduction %");
+        BETFNPriceMgtLine.Validate(Value, 50); // 50%
+        BETFNPriceMgtLine.Modify(true);
+
+        // [WHEN] Post new price management
+        FinishAndReleasePriceMgt(BETFNPriceMgtHeader);
+        PostPriceMgt(BETFNPriceMgtHeader);
+
+        // [THEN] Stock value entries must exist
+        BETFNPostedPriceMgtHeader.Reset();
+        BETFNPostedPriceMgtHeader.SetRange("Source Document No.", BETFNPriceMgtHeader."No.");
+        BETFNPostedPriceMgtHeader.FindFirst();
+
+        BETFNPostedPriceMgtDtlLn.Reset();
+        BETFNPostedPriceMgtDtlLn.SetRange("Document No.", BETFNPostedPriceMgtHeader."No.");
+        BETFNPostedPriceMgtDtlLn.FindSet();
+        repeat
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange(Open, true);
+            ItemLedgerEntry.SetRange("Item No.", BETFNPostedPriceMgtDtlLn."Item No.");
+            ItemLedgerEntry.SetRange("Variant Code", BETFNPostedPriceMgtDtlLn."Variant Code");
+            ItemLedgerEntry.FindSet();
+            repeat
+                Clear(OldValuationPrice);
+                Clear(NewValuationPrice);
+
+                BETFNStockValueEntry.Reset();
+                BETFNStockValueEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
+                BETFNStockValueEntry.SetFilter("Document No.", '<>%1', BETFNPostedPriceMgtHeader."No.");
+                if not BETFNStockValueEntry.IsEmpty() then begin
+                    BETFNStockValueEntry.CalcSums("Valuation Price");
+                    OldValuationPrice := BETFNStockValueEntry."Valuation Price";
+                end else
+                    Clear(OldValuationPrice);
+
+                NewValuationPrice := BETFNPostedPriceMgtDtlLn."New Gross Sales Price (LCY)" - OldValuationPrice;
+
+                BETFNStockValueEntry.Reset();
+                BETFNStockValueEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
+                BETFNStockValueEntry.SetRange("Document No.", BETFNPostedPriceMgtHeader."No.");
+                BETFNStockValueEntry.FindFirst();
+                BETFNStockValueEntry.TestField("Posting Date", WorkDate());
+                BETFNStockValueEntry.TestField("Item No.", ItemLedgerEntry."Item No.");
+                BETFNStockValueEntry.TestField("Variant Code", ItemLedgerEntry."Variant Code");
+                BETFNStockValueEntry.TestField("Location Code", ItemLedgerEntry."Location Code");
+                BETFNStockValueEntry.TestField("Item Ledger Entry Type", ItemLedgerEntry."Entry Type");
+                BETFNStockValueEntry.TestField("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
+                BETFNStockValueEntry.TestField(Positive, ItemLedgerEntry.Positive);
+                BETFNStockValueEntry.TestField("Stock Value Entry Type", BETFNStockValueEntry."Stock Value Entry Type"::Reduction);
+                BETFNStockValueEntry.TestField("Valued Quantity", ItemLedgerEntry."Remaining Quantity");
+                BETFNStockValueEntry.TestField("Valuation Price", NewValuationPrice);
+                BETFNStockValueEntry.TestField("Sales Stock Value", BETFNStockValueEntry."Valued Quantity" * BETFNStockValueEntry."Valuation Price");
+                BETFNStockValueEntry.TestField("Reduction (Expected)", -BETFNStockValueEntry."Sales Stock Value");
+                BETFNStockValueEntry.TestField("Reduction (Actual)", 0);
+                BETFNStockValueEntry.TestField("Reduction Quantity", ItemLedgerEntry."Remaining Quantity");
+                BETFNStockValueEntry.TestField(Expected, true);
+                BETFNStockValueEntry.TestField("Equation Location Code", ItemLedgerEntry."BET FN Equation Location Code");
+                BETFNStockValueEntry.TestField("Size Run", ItemLedgerEntry."BET FN Size Run");
+                BETFNStockValueEntry.TestField(Size, ItemLedgerEntry."BET FN Size");
+                BETFNStockValueEntry.TestField(Colour, ItemLedgerEntry."BET FN Colour");
+                BETFNStockValueEntry.TestField("EAN-Code", ItemLedgerEntry."BET FN EAN Code");
+                BETFNStockValueEntry.TestField("Ident Numbers Type", ItemLedgerEntry."BET FN Identification Nos Type");
+                BETFNStockValueEntry.TestField("Serial No.", ItemLedgerEntry."Serial No.");
+                BETFNStockValueEntry.TestField("Lot No.", ItemLedgerEntry."Lot No.");
+            until ItemLedgerEntry.Next() = 0;
+        until BETFNPostedPriceMgtDtlLn.Next() = 0;
+    end;
+
+    //v16
+    [Test]
+    procedure CreatePriceManagementForOneItemV16()
+    var
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+    begin
+        // beterna SKe 28.06.2021
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Create price management for one item
+
+        Initialize();
+        SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+
+        // [GIVEN] Create new item and new price management document with retail cust. price group
+        BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+
+        // [WHEN] Create new line
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+        BETFNPriceMgtLine.Validate("Perform Reduction", true);
+        BETFNPriceMgtLine.Modify(true);
+
+        // [THEN] Line must contain current sales price
+        FindFirstSalesPriceV16(PriceListLine, Item, ItemVariant, BETFNPriceMgtHeader."Customer Price Group");
+
+        BETFNPriceMgtLine.Reset();
+        BETFNPriceMgtLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+        BETFNPriceMgtLine.FindLast();
+        BETFNPriceMgtLine.TestField("Curr. Gross Sales Price (LCY)", PriceListLine."Unit Price");
+    end;
+
+    [Test]
+    procedure CreatePriceManagementForOneItemWithVariantsV16()
+    var
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        ItemVariant2: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+    begin
+        // beterna SKe 30.06.2021
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Create price management for one item with item variants
+
+        Initialize();
+        SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+
+        // [GIVEN] Create new item with variants and new price management document with retail cust. price group
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+
+        // [WHEN] Create new line
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+        BETFNPriceMgtLine.Validate("Perform Reduction", true);
+        BETFNPriceMgtLine.Modify(true);
+
+        // [THEN] Line must contain current sales price
+        FindFirstSalesPriceV16(PriceListLine, Item, ItemVariant2, BETFNPriceMgtHeader."Customer Price Group");
+
+        BETFNPriceMgtLine.Reset();
+        BETFNPriceMgtLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+        BETFNPriceMgtLine.FindLast();
+        BETFNPriceMgtLine.TestField("Curr. Gross Sales Price (LCY)", PriceListLine."Unit Price");
+        BETFNPriceMgtLine.TestField("Variant Prices Exist", false);
+    end;
+
+    [Test]
+    procedure CreatePriceManagementAndCheckDetailLines16()
+    var
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        ItemVariant2: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+    begin
+        // beterna SKe 01.07.2021
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Create price management for one item with item variants and check detail lines
+        Initialize();
+        SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+
+        // [GIVEN] Create new price mgt line
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+        BETFNPriceMgtLine.Validate("Perform Reduction", true);
+        BETFNPriceMgtLine.Modify(true);
+
+        // [THEN] Detail lines must be created
+        FindFirstSalesPriceV16(PriceListLine, Item, ItemVariant2, BETFNPriceMgtHeader."Customer Price Group");
+
+        BETFNPriceMgtLine.Reset();
+        BETFNPriceMgtLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", Item."No.");
+        repeat
+            BETFNPriceMgtDetailLine.Reset();
+            BETFNPriceMgtDetailLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+            BETFNPriceMgtDetailLine.SetRange("Item No.", Item."No.");
+            BETFNPriceMgtDetailLine.SetRange("Variant Code", ItemVariant.Code);
+            BETFNPriceMgtDetailLine.FindFirst();
+            BETFNPriceMgtDetailLine.TestField("Curr. Gross Sales Price (LCY)", PriceListLine."Unit Price");
+            BETFNPriceMgtDetailLine.TestField("Colour Code", ItemVariant."BET FN Colour");
+            BETFNPriceMgtDetailLine.TestField("Customer Price Group", BETFNPriceMgtHeader."Customer Price Group");
+            // PriceManagementDetailLine.TestField("EAN-Code"); Feld ist nie gefüllt
+            BETFNPriceMgtDetailLine.TestField("Item Category Code", Item."Item Category Code");
+            BETFNPriceMgtDetailLine.TestField("Item No.", Item."No.");
+            BETFNPriceMgtDetailLine.TestField(Season, Item."BET FN Season");
+            BETFNPriceMgtDetailLine.TestField("Size Code", ItemVariant."BET FN Size");
+            BETFNPriceMgtDetailLine.TestField("Size Run", ItemVariant."BET FN Size Run");
+            BETFNPriceMgtDetailLine.TestField("Vendor Item No.", Item."Vendor Item No.");
+            BETFNPriceMgtDetailLine.TestField("Vendor No.", Item."Vendor No.");
+        until ItemVariant.Next() = 0;
+    end;
+
+    [Test]
+    procedure CreatePriceManagementWithVariantPricesV16()
+    var
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+    begin
+        // beterna SKe 01.07.2021
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Create price management for one item with item variants that have different sales prices
+
+        Initialize();
+        SetFNSetupReductionLevel(0);
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+
+        // [GIVEN] Create new item with variants and new price management document with retail cust. price group
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+        BETFNPriceMgtLine.Validate("Perform Reduction", true);
+        BETFNPriceMgtLine.Modify(true);
+
+        // [THEN] Line must contain current sales price and marked with "Variant Prices Exist"
+        BETFNPriceMgtLine.Reset();
+        BETFNPriceMgtLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+        BETFNPriceMgtLine.FindLast();
+        BETFNPriceMgtLine.TestField("Variant Prices Exist", true);
+
+        // [THEN] Detail lines must contain variant prices
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", Item."No.");
+        repeat
+            // find unit price
+            PriceListLine.Reset();
+            PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+            PriceListLine.SetRange("Source No.", BETFNPriceMgtHeader."Customer Price Group");
+            PriceListLine.SetRange("Asset No.", Item."No.");
+            PriceListLine.SetRange("Variant Code", ItemVariant.Code);
+            PriceListLine.FindFirst();
+
+            BETFNPriceMgtDetailLine.Reset();
+            BETFNPriceMgtDetailLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+            BETFNPriceMgtDetailLine.SetRange("Item No.", Item."No.");
+            BETFNPriceMgtDetailLine.SetRange("Variant Code", ItemVariant.Code);
+            BETFNPriceMgtDetailLine.FindFirst();
+            Assert.AreNearlyEqual(PriceListLine."Unit Price", BETFNPriceMgtDetailLine."Curr. Gross Sales Price (LCY)", 0.0001, 'Unit Price differs');
+        until ItemVariant.Next() = 0;
+    end;
+
+    [Test]
+    procedure ReduceByPercentageWithoutRoundedPricesTableV16()
+    var
+        BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+    begin
+        // beterna SKe 01.07.2021
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Create price management. Reduce sales price by 10% and check detail lines. Do not use rounded prices table.
+
+        Initialize();
+        SetFNSetupReductionLevel(0);
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+
+        // [GIVEN] Create new item with variants and new price management document with retail cust. price group
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+
+        // [WHEN] Reduce sales price by 10%
+        BETFNPriceMgtLine.Validate("Reduction Method", BETFNPriceMgtLine."Reduction Method"::"Reduction %");
+        BETFNPriceMgtLine."Use Rounded Prices Table" := false;
+        BETFNPriceMgtLine.Validate(Value, 10); // 10%
+        BETFNPriceMgtLine.Modify(true);
+
+        // [THEN] Detail lines must contain new gross sales price reduced by 10%
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", Item."No.");
+        repeat
+            FindFirstSalesPriceV16(PriceListLine, Item, ItemVariant, BETFNPriceMgtHeader."Customer Price Group");
+
+            BETFNPriceMgtDetailLine.Reset();
+            BETFNPriceMgtDetailLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+            BETFNPriceMgtDetailLine.SetRange("Item No.", Item."No.");
+            BETFNPriceMgtDetailLine.SetRange("Variant Code", ItemVariant.Code);
+            BETFNPriceMgtDetailLine.FindFirst();
+            Assert.AreNearlyEqual(BETFNPriceMgtDetailLine."Curr. Gross Sales Price (LCY)" * 0.9, BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)", 0.01, 'New Gross Sales Price differs');
+        until ItemVariant.Next() = 0;
+    end;
+
+    [Test]
+    procedure ReduceByPercentageWithRoundedPricesTableV16()
+    var
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+        ReducedSalesPrice: Decimal;
+    begin
+        // beterna SKe 01.07.2021
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Create price management. Reduce sales price by 10% and check detail lines. Use rounded prices table.
+
+        Initialize();
+        SetFNSetupReductionLevel(0);
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+
+        // [GIVEN] Create new item with variants and new price management document with retail cust. price group
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+
+        // [WHEN] Reduce sales price by 10%
+        BETFNPriceMgtLine.Validate("Reduction Method", BETFNPriceMgtLine."Reduction Method"::"Reduction %");
+        BETFNPriceMgtLine.Validate(Value, 10); // 10%
+        BETFNPriceMgtLine.Modify(true);
+
+        // [THEN] Detail lines must contain new rounded gross sales price found in rounded prices table.
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", Item."No.");
+        repeat
+            FindFirstSalesPriceV16(PriceListLine, Item, ItemVariant, BETFNPriceMgtHeader."Customer Price Group");
+
+            ReducedSalesPrice := PriceListLine."Unit Price" * ((100 - 10) / 100); // 10%
+
+            BETFNPriceMgtDetailLine.Reset();
+            BETFNPriceMgtDetailLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+            BETFNPriceMgtDetailLine.SetRange("Item No.", Item."No.");
+            BETFNPriceMgtDetailLine.SetRange("Variant Code", ItemVariant.Code);
+            BETFNPriceMgtDetailLine.FindFirst();
+            Assert.AreEqual(Round(GetRoundedPrice(ReducedSalesPrice, BETFNPriceMgtDetailLine), 2), Round(BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)", 2), 'New rounded Gross Sales Price differs');
+        until ItemVariant.Next() = 0;
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmHandlerFinish')]
+    procedure CreatePriceManagementForOneItemAndReleaseV16()
+    var
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+    begin
+        // beterna SKe 01.07.2021
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Create price management for one item and release. Check created price items.
+
+        Initialize();
+        SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+
+        // [GIVEN] Create new price management and reduce sales price by 10%
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+        BETFNPriceMgtLine.Validate("Reduction Method", BETFNPriceMgtLine."Reduction Method"::"Reduction %");
+        BETFNPriceMgtLine.Validate(Value, 10); // 10%
+        BETFNPriceMgtLine.Modify(true);
+
+        // [WHEN] Release price management
+        FinishAndReleasePriceMgt(BETFNPriceMgtHeader);
+
+        // [THEN] New Sales prices must be created
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", Item."No.");
+        ItemVariant.FindSet();
+        repeat
+            BETFNPriceMgtDetailLine.Reset();
+            BETFNPriceMgtDetailLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
+            BETFNPriceMgtDetailLine.SetRange("Item No.", Item."No.");
+            BETFNPriceMgtDetailLine.SetRange("Variant Code", ItemVariant.Code);
+            BETFNPriceMgtDetailLine.FindFirst();
+
+            // check old price
+            PriceListLine.Reset();
+            PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+            PriceListLine.SetRange("Source No.", BETFNPriceMgtHeader."Customer Price Group");
+            PriceListLine.SetRange("Asset No.", Item."No.");
+            PriceListLine.SetRange("Variant Code", ItemVariant.Code);
+            PriceListLine.SetRange("Ending Date", CalcDate('<-1D>', BETFNPriceMgtDetailLine."Reduction Date"));
+            PriceListLine.FindFirst();
+
+            // check new price
+            PriceListLine.Reset();
+            PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+            PriceListLine.SetRange("Source No.", BETFNPriceMgtHeader."Customer Price Group");
+            PriceListLine.SetRange("Asset No.", Item."No.");
+            PriceListLine.SetRange("Variant Code", ItemVariant.Code);
+            PriceListLine.SetRange("Unit Price", BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)"); // rounding issues may occur
+            PriceListLine.SetRange("BET FN Source Type", Enum::"BET FN Price List Source Type"::"Price Management");
+            PriceListLine.SetRange("BET FN Source No", BETFNPriceMgtDetailLine."Document No.");
+            PriceListLine.SetRange("BET FN Source Line No", BETFNPriceMgtDetailLine."Line No.");
+            PriceListLine.SetRange("BET FN Source ID", BETFNPriceMgtDetailLine.SystemId);
+            PriceListLine.FindFirst();
+            PriceListLine.TestField("Starting Date", BETFNPriceMgtDetailLine."Reduction Date");
+        until ItemVariant.Next() = 0;
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmHandlerFinish,MsgHandler')]
+    procedure PostPriceManagementAndCheckStockValueEntriesV16()
+    var
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
+        BETFNPostedPriceMgtDtlLn: Record "BET FN Posted Price Mgt Dtl Ln";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        BETFNStockValueEntry: Record "BET FN Stock Value Entry";
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        OldValuationPrice: Decimal;
+        NewValuationPrice: Decimal;
+    begin
+        // beterna SKe 01.07.2021
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Post price management and check stock value entries
+
+        Initialize();
+        SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+
+        // [GIVEN] Create new price management
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+
+        // Create variant prices
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.DeleteAll();
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
 
         AddStockForItem(Item, 100, BETFNPriceMgtHeader."Customer Price Group");
         CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
@@ -650,6 +1132,15 @@ codeunit 92022 "BET FN Price Management"
 
     #region helpers
 
+    local procedure SetPriceMgtSalesPriceListType(NewType: Enum "BET FN Item Creation Price List Type")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Price Mgt Sales Price List" := NewType;
+        BETFNFashionSetup.Modify();
+    end;
+
     local procedure AddStockForItem(Item: Record Item; Quantity: Decimal; CustPriceGr: Code[10])
     var
         Location: Record Location;
@@ -734,6 +1225,22 @@ codeunit 92022 "BET FN Price Management"
     end;
 
     /// <summary>
+    /// Find first sales price
+    /// </summary>
+    local procedure FindFirstSalesPriceV16(var PriceListLine: Record "Price List Line"; Item: Record Item; ItemVariant: Record "Item Variant"; CustPriceGr: Code[10])
+    begin
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", CustPriceGr);
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        if ItemVariant.Code <> '' then
+            PriceListLine.SetRange("Variant Code", ItemVariant.Code);
+        PriceListLine.FindFirst();
+    end;
+
+    /// <summary>
     /// Add sales price for each variant
     /// </summary>
     /// <param name="Item"></param>
@@ -746,6 +1253,7 @@ codeunit 92022 "BET FN Price Management"
     begin
         ItemVariant.Reset();
         ItemVariant.SetRange("Item No.", Item."No.");
+        ItemVariant.FindSet();
         repeat
             SalesPrice.Init();
             SalesPrice."Sales Type" := SalesPrice."Sales Type"::"Customer Price Group";
@@ -755,6 +1263,62 @@ codeunit 92022 "BET FN Price Management"
             SalesPrice.Validate("Unit Price", BaseUnitPrice);
             BaseUnitPrice := BaseUnitPrice + BaseUnitPrice * 0.1;
             SalesPrice.insert(true);
+        until ItemVariant.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Add sales price for each variant. Increase price by 10%.
+    /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="BETFNPriceMgtHeader"></param>
+    /// <param name="BaseUnitPrice"></param>
+    local procedure AddItemVariantSalesPricesV16(PriceListHeader: Record "Price List Header"; Item: Record Item; BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; BaseUnitPrice: Decimal)
+    var
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        NextLineNo: Integer;
+        NullGuid: Guid;
+    begin
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", Item."No.");
+        ItemVariant.FindSet();
+        repeat
+            // SalesPrice.Init();
+            // SalesPrice."Sales Type" := SalesPrice."Sales Type"::"Customer Price Group";
+            // SalesPrice."Sales Code" := BETFNPriceMgtHeader."Customer Price Group";
+            // SalesPrice.Validate("Item No.", Item."No.");
+            // SalesPrice.Validate("Variant Code", ItemVariant.Code);
+            // SalesPrice.Validate("Unit Price", BaseUnitPrice);
+            // BaseUnitPrice := BaseUnitPrice + BaseUnitPrice * 0.1;
+            // SalesPrice.insert(true);
+
+            NextLineNo := 0;
+            BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
+                                NextLineNo, // LineNo = 0
+                                PriceListHeader.Code, // PriceListCode
+                                PriceListLine."Price Type"::Sale, // PriceType
+                                PriceListLine."Source Type"::"Customer Price Group", // SourceType
+                                '', // ParentSourceNo
+                                BETFNPriceMgtHeader."Customer Price Group", // SourceNo
+                                PriceListLine."Amount Type"::Price, // AmountType
+                                PriceListLine."Asset Type"::Item, // AssetType
+                                Item."No.", // AssetNo
+                                ItemVariant.Code, // VariantCode
+                                0D, // StartingDate
+                                0D, // EndingDate
+                                BaseUnitPrice, // PriceValue
+                                0, // DiscountValue
+                                PriceListLine.Status::Active,
+                                '', // CurrencyCode -> always LCY
+                                '', // Unit of Measure Code
+                                0,
+                                Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                '', // BET FN Source No
+                                0, // BET FN Source Line No
+                                NullGuid // BET FN Source ID
+                                ); // Suggested Retail Price
+            BaseUnitPrice := BaseUnitPrice + BaseUnitPrice * 0.1;
         until ItemVariant.Next() = 0;
     end;
 

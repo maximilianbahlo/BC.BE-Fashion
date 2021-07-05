@@ -60,6 +60,29 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
             DataClassification = CustomerContent;
             Caption = 'Suggested Retail Price';
         }
-        #endregion 
+        #endregion
+        #region sourcefields
+        field(5079359; "BET FN Source Type"; Enum "BET FN Price List Source Type")
+        {
+            Caption = 'Source Type';
+            DataClassification = CustomerContent;
+        }
+        field(5079360; "BET FN Source No"; Code[20])
+        {
+            Caption = 'Source No.';
+            DataClassification = CustomerContent;
+
+        }
+        field(5079361; "BET FN Source Line No"; Integer)
+        {
+            Caption = 'Source Line No.';
+            DataClassification = CustomerContent;
+        }
+        field(5079363; "BET FN Source ID"; Guid)
+        {
+            Caption = 'Source Id';
+            DataClassification = CustomerContent;
+        }
+        #endregion sourcefields
     }
 }

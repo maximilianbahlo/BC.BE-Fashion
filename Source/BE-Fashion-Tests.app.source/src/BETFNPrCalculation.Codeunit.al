@@ -206,6 +206,7 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListHeader: Record "Price List Header";
         CustomerPriceGroup: Record "Customer Price Group";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        NullGuid: Guid;
     begin
         // [FEATURE] [price-calculation] [helpers]
         // [SCENARIO] Check generic helper function: CreatePriceListHeader().
@@ -230,6 +231,10 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 PriceListHeader.Status::Active, // PriceStatus
                                                 PriceListHeader."Amount Type"::Price, //PriceAmountType
                                                 false,
+                                                Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                                 '', // BET FN Source No
+                                                0, // BET FN Source Line No
+                                                NullGuid, // BET FN Source ID
                                                 false);
 
         // [THEN] Price list header exists
@@ -257,6 +262,7 @@ codeunit 92058 "BET FN Pr Calculation"
         Vendor: Record Vendor;
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         EndingDate: Date;
+        NullGuid: Guid;
     begin
         // [FEATURE] [price-calculation] [helpers]
         // [SCENARIO] Check generic helper function: CreatePriceListHeader().
@@ -282,6 +288,10 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 PriceListHeader.Status::Draft, // PriceStatus
                                                 PriceListHeader."Amount Type"::Price, //PriceAmountType
                                                 false,
+                                                Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                                '', // BET FN Source No
+                                                0, // BET FN Source Line No
+                                                NullGuid, // BET FN Source ID
                                                 false);
 
         // [THEN] Price list header exists
@@ -312,6 +322,7 @@ codeunit 92058 "BET FN Pr Calculation"
         CustomerPriceGroup: Record "Customer Price Group";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         NextLineNo: Integer;
+        NullGuid: Guid;
     begin
         // [FEATURE] [price-calculation] [helpers]
         // [SCENARIO] Check generic helper function: CreatePriceListLine().
@@ -337,6 +348,10 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 PriceListHeader.Status::Active, // PriceStatus
                                                 PriceListHeader."Amount Type"::Price, //PriceAmountType
                                                 false,
+                                                Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                                '', // BET FN Source No
+                                                0, // BET FN Source Line No
+                                                NullGuid, // BET FN Source ID
                                                 false);
 
         // [WHEN] Create price list line
@@ -359,7 +374,12 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListHeader.Status,
         '', // Currency Code
         '', // Unit of Measure Code
-        10); // Suggested Retail Price
+        10, // Suggested Retail Price
+        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+        '', // BET FN Source No
+        0, // BET FN Source Line No
+        NullGuid // BET FN Source ID
+        );
 
         // [THEN] Price Line exists
         PriceListLine.Reset();
@@ -391,6 +411,7 @@ codeunit 92058 "BET FN Pr Calculation"
         CustomerPriceGroup: Record "Customer Price Group";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         NextLineNo: Integer;
+        NullGuid: Guid;
     begin
         // [FEATURE] [price-calculation] [helpers]
         // [SCENARIO] Check generic helper function: CreatePriceListLine().
@@ -416,6 +437,10 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 PriceListHeader.Status::Active, // PriceStatus
                                                 PriceListHeader."Amount Type"::Price, //PriceAmountType
                                                 false,
+                                                Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                                '', // BET FN Source No
+                                                0, // BET FN Source Line No
+                                                NullGuid, // BET FN Source ID
                                                 false);
 
         // [WHEN] Create price list line
@@ -438,7 +463,12 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListHeader.Status,
         '', // Currency Code
         '', // Unit of Measure Code
-        20); // Suggested Retail Price
+        20, // Suggested Retail Price
+        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+        '', // BET FN Source No
+        0, // BET FN Source Line No
+        NullGuid // BET FN Source ID
+        );
 
         // [THEN] Price Line exists
         PriceListLine.Reset();
@@ -472,6 +502,7 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         EndingDate: Date;
         NextLineNo: Integer;
+        NullGuid: Guid;
     begin
         // [FEATURE] [price-calculation] [helpers]
         // [SCENARIO] Check generic helper function: CreatePriceListHeader().
@@ -500,6 +531,10 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 PriceListHeader.Status::Draft, // PriceStatus
                                                 PriceListHeader."Amount Type"::Any, //PriceAmountType
                                                 false,
+                                                Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                                '', // BET FN Source No
+                                                0, // BET FN Source Line No
+                                                NullGuid, // BET FN Source ID
                                                 false);
 
         // [WHEN] Create price list line
@@ -522,7 +557,12 @@ codeunit 92058 "BET FN Pr Calculation"
                                                     PriceListHeader.Status,
                                                     '', // Currency Code
                                                     '',
-                                                    10); // UoM Code
+                                                    10,
+                                                    Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                                    '', // BET FN Source No
+                                                    0, // BET FN Source Line No
+                                                    NullGuid // BET FN Source ID
+                                                    );
 
         // [THEN] Price Line exists
         PriceListLine.Reset();

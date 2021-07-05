@@ -824,6 +824,7 @@ codeunit 92025 "BET FN EDI"
         PurchasePrice: Text[17];
         SalesPrice: Text[17];
         VendorItemDescription: Text[70];
+        NullGuid: Guid;
     begin
         // beterna SKe 24.06.2021
         // [FEATURE] [edi]
@@ -1010,6 +1011,10 @@ codeunit 92025 "BET FN EDI"
                                                     Enum::"Price Status"::Draft,
                                                     Enum::"Price Amount Type"::Price,
                                                     false,
+                                                    Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                                    '', // BET FN Source No
+                                                    0, // BET FN Source Line No
+                                                    NullGuid, // BET FN Source ID
                                                     false);
 
         // [GIVEN] Create Sales Price List
@@ -1025,6 +1030,10 @@ codeunit 92025 "BET FN EDI"
                              Enum::"Price Status"::Draft,
                              Enum::"Price Amount Type"::Price,
                              false,
+                            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                            '', // BET FN Source No
+                            0, // BET FN Source Line No
+                            NullGuid, // BET FN Source ID
                              false);
 
         // [WHEN] Process IN PRICAT
@@ -1051,6 +1060,10 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.Setrange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
+        PriceListLine.SetRange("BET FN Source Type", Enum::"BET FN Price List Source Type"::"IN PRICAT");
+        PriceListLine.SetRange("BET FN Source No", BETFNINPRICATLine."Document No.");
+        PriceListLine.SetRange("BET FN Source Line No", BETFNINPRICATLine."Line No.");
+        PriceListLine.SetRange("BET FN Source ID", BETFNINPRICATLine.SystemId);
         Assert.RecordIsNotEmpty(PriceListLine);
 
         // [THEN] New purchase price list header must exist.
@@ -1078,6 +1091,10 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.Setrange("Variant Code", '1');
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
+        PriceListLine.SetRange("BET FN Source Type", Enum::"BET FN Price List Source Type"::"IN PRICAT");
+        PriceListLine.SetRange("BET FN Source No", BETFNINPRICATLine."Document No.");
+        PriceListLine.SetRange("BET FN Source Line No", BETFNINPRICATLine."Line No.");
+        PriceListLine.SetRange("BET FN Source ID", BETFNINPRICATLine.SystemId);
         Assert.RecordIsNotEmpty(PriceListLine);
 
         // [THEN] New sales price list header must exist.
@@ -1124,7 +1141,7 @@ codeunit 92025 "BET FN EDI"
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();
 
-        BETFNHelpersSetup.SetBTEEDIMessageNames(); // hier weiter: tests müssen auf cronus laufen
+        BETFNHelpersSetup.SetBTEEDIMessageNames();
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
