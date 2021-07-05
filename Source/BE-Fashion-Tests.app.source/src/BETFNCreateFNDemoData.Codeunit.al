@@ -1200,6 +1200,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         WarehouseSetup: Record "Warehouse Setup";
+        BETFNEDISetup: REcord "BET FN EDI Setup";
     begin
         // beterna SKe 18.12.2019
         // Create FN No. Series
@@ -1574,6 +1575,79 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNFashionSetup."Collective Invoice Nos." := NoSeries.Code;
 
         BETFNFashionSetup.Modify();
+
+        // [edi]
+        BETFNEDISetup.Get();
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INPRICAT', 'INPRICAT', true, true, 'INPR00010', 'INPR99990');
+        BETFNEDISetup."IN PRICAT-Nos." := 'INPRICAT';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'OUTPRICAT', 'OUTPRICAT', true, true, 'D00010', 'D99990');
+        BETFNEDISetup."OUT PRICAT-Nos." := 'OUTPRICAT';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'OUTORDERS', 'OUTORDERS', true, true, 'D00010', 'D99990');
+        BETFNEDISetup."OUT ORDERS-Nos." := 'OUTORDERS';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'EVENT', 'EVENT', true, true, 'D00010', 'D99990');
+        BETFNEDISetup."Event Nos." := 'EVENT';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INORDER', 'INORDER', true, true, '00010', '99990');
+        BETFNEDISetup."IN ORDERS-Nos." := 'INORDER';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INSLSRPT', 'INSLSRPT', true, true, '00010', '99990');
+        BETFNEDISetup."IN SLSRPT-Nos." := 'INSLSRPT';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INORDRSP', 'INORDRSP', true, true, '00010', '99990');
+        BETFNEDISetup."IN ORDRSP-Nos." := 'INORDRSP';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ININVRPT', 'ININVRPT', true, true, '00010', '99990');
+        BETFNEDISetup."IN INVRPT-Nos." := 'ININVRPT';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'OUTORDRSP', 'OUTORDRSP', true, true, '00010', '99990');
+        BETFNEDISetup."OUT ORDRSP-Nos." := 'OUTORDRSP';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'OUTDESADV', 'OUTDESADV', true, true, '00010', '99990');
+        BETFNEDISetup."OUT DESADV-Nos." := 'OUTDESADV';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'DESADV', 'DESADV', true, true, '00010', '99990');
+        BETFNEDISetup."DESADV Message name" := 'DESADV';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'OUTINVOIC', 'OUTINVOIC', true, true, '00010', '99990');
+        BETFNEDISetup."OUT INVOIC-Nos." := 'OUTINVOIC';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INPRICAT', 'INPRICAT', true, true, '00010', '99990');
+        BETFNEDISetup."IN PRICAT-Nos." := 'INPRICAT';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'INDESADV', 'INDESADV', true, true, '00010', '99990');
+        BETFNEDISetup."IN DESADV-Nos." := 'INDESADV';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'OUTSLSRPT', 'OUTSLSRPT', true, true, '00010', '99990');
+        BETFNEDISetup."OUT SLSRPT-Nos." := 'OUTSLSRPT';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ININVOIC', 'ININVOIC', true, true, '00010', '99990');
+        BETFNEDISetup."IN INVOIC-Nos." := 'ININVOIC';
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'OUTINVRPT', 'OUTINVRPT', true, true, '00010', '99990');
+        BETFNEDISetup."OUT INVRPT-Nos." := 'OUTINVRPT';
+
+        BETFNEDISetup.Modify();
     end;
 
     procedure SetupAdviceProcess()

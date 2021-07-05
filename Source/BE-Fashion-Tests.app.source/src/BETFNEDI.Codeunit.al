@@ -477,7 +477,7 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.Setrange("Variant Code", '1');
-        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is active
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);
 
@@ -497,7 +497,7 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.Setrange("Variant Code", '1');
-        PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
+        PriceListLine.SetRange(Status, PriceListHeader2.Status); // default price list is active
         PriceListLine.SetRange("Amount Type", PriceListLine."Amount Type"::Price);
         Assert.RecordIsNotEmpty(PriceListLine);
     end;

@@ -144,7 +144,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         PriceListHeader."Currency Code" := CurrencyCode;
         PriceListHeader.Validate("Starting Date", StartingDate);
         PriceListHeader.Validate("Ending Date", EndingDate);
-        PriceListHeader.Status := PriceStatus;
+        PriceListHeader.Validate(Status, PriceStatus);
         PriceListHeader."Allow Updating Defaults" := AllowUpdatingDefaults;
         PriceListHeader."BET FN Source No" := BETFNSourceNo;
         PriceListHeader."BET FN Source Line No" := BETFNSourceLineNo;

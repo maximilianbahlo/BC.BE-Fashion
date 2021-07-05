@@ -347,7 +347,7 @@ codeunit 92058 "BET FN Pr Calculation"
                                                 WorkDate(), // EndingDate
                                                 PriceListHeader.Status::Active, // PriceStatus
                                                 PriceListHeader."Amount Type"::Price, //PriceAmountType
-                                                false,
+                                                false, // Allow updating default
                                                 Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
                                                 '', // BET FN Source No
                                                 0, // BET FN Source Line No
