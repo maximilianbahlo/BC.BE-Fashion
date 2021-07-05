@@ -644,7 +644,20 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     end;
 
-    procedure GetFirstSalesPriceLine(Item_PT: Record Item; ColourCode_P: Code[35]): Decimal
+    procedure GetFirstSalesPriceLine(Item: Record Item; ColourCode: Code[35]): Decimal
+    var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+        ExtendedPriceEnabled: Boolean;
+    begin
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+
+        if ExtendedPriceEnabled then
+            GetFirstSalesPriceLineV16(Item, ColourCode)
+        else
+            GetFirstSalesPriceLineV15(Item, ColourCode);
+    end;
+
+    procedure GetFirstSalesPriceLineV15(Item_PT: Record Item; ColourCode_P: Code[35]): Decimal
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         SalesPrice_LT: Record "Sales Price";
@@ -659,7 +672,29 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         SalesPrice_LT.SetRange(SalesPrice_LT."Sales Code", PriceGroup_G);
         if SalesPrice_LT.FindFirst() then
             exit(SalesPrice_LT."Unit Price");
+    end;
 
+    /// <summary>
+    ///  Erster vorhandener VK-Preis.
+    /// </summary>
+    /// <returns>unit price</returns>
+    local procedure GetFirstSalesPriceLineV16(Item: Record Item; ColourCode: Code[35]): Decimal
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        PriceListLine: Record "Price List Line";
+    begin
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.TestField("Retail Price Group");
+
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        if ColourCode <> '' then
+            PriceListLine.SetRange("BET FN Colour Code", ColourCode);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", PriceGroup_G);
+        if PriceListLine.FindFirst() then
+            exit(PriceListLine."Unit Price");
     end;
 
     local procedure GetFirstItemCatReceiptDate(ItemCat_P: Code[20]): Date
