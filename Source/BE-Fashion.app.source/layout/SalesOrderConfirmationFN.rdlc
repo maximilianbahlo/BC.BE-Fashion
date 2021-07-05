@@ -12806,7 +12806,7 @@
                             </Tablix>
                             <Rectangle Name="HeaderFirstPage">
                               <ReportItems>
-                               <Rectangle Name="Fensterumschlag_Fenster">
+                                <Rectangle Name="Fensterumschlag_Fenster">
                                   <ReportItems>
                                     <Textbox Name="CustAddr_6_1">
                                       <KeepTogether>true</KeepTogether>
@@ -31768,12 +31768,6 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

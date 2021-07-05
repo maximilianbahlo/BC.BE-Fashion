@@ -11,175 +11,6 @@
       <rd:DataSourceID>4a27e893-81ef-49c7-8a1d-4a5d812425f4</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="Quality_Check_Header_No">
-          <DataField>Quality_Check_Header_No</DataField>
-        </Field>
-        <Field Name="CompanyInfo__Phone_No__">
-          <DataField>CompanyInfo__Phone_No__</DataField>
-        </Field>
-        <Field Name="CompanyInfo__Fax_No__">
-          <DataField>CompanyInfo__Fax_No__</DataField>
-        </Field>
-        <Field Name="CompanyInfo__VAT_Registration_No__">
-          <DataField>CompanyInfo__VAT_Registration_No__</DataField>
-        </Field>
-        <Field Name="CompanyInfo__Giro_No__">
-          <DataField>CompanyInfo__Giro_No__</DataField>
-        </Field>
-        <Field Name="CompanyInfo__Bank_Name_">
-          <DataField>CompanyInfo__Bank_Name_</DataField>
-        </Field>
-        <Field Name="CompanyInfo__Bank_Account_No__">
-          <DataField>CompanyInfo__Bank_Account_No__</DataField>
-        </Field>
-        <Field Name="CompanyInfo_Picture">
-          <DataField>CompanyInfo_Picture</DataField>
-        </Field>
-        <Field Name="CompanyInfoCity">
-          <DataField>CompanyInfoCity</DataField>
-        </Field>
-        <Field Name="SupplierText">
-          <DataField>SupplierText</DataField>
-        </Field>
-        <Field Name="OrderText_G">
-          <DataField>OrderText_G</DataField>
-        </Field>
-        <Field Name="ItemText_G">
-          <DataField>ItemText_G</DataField>
-        </Field>
-        <Field Name="AttributeText_G">
-          <DataField>AttributeText_G</DataField>
-        </Field>
-        <Field Name="ItemNameText_G">
-          <DataField>ItemNameText_G</DataField>
-        </Field>
-        <Field Name="QuantityText_G">
-          <DataField>QuantityText_G</DataField>
-        </Field>
-        <Field Name="WeightText1_G">
-          <DataField>WeightText1_G</DataField>
-        </Field>
-        <Field Name="WeightText2_G">
-          <DataField>WeightText2_G</DataField>
-        </Field>
-        <Field Name="QualityCheckNo">
-          <DataField>QualityCheckNo</DataField>
-        </Field>
-        <Field Name="OrderNo">
-          <DataField>OrderNo</DataField>
-        </Field>
-        <Field Name="WhseRecNo">
-          <DataField>WhseRecNo</DataField>
-        </Field>
-        <Field Name="Released">
-          <DataField>Released</DataField>
-        </Field>
-        <Field Name="ReleaseDate">
-          <DataField>ReleaseDate</DataField>
-        </Field>
-        <Field Name="ItemNo">
-          <DataField>ItemNo</DataField>
-        </Field>
-        <Field Name="QualityCheckNoLbl">
-          <DataField>QualityCheckNoLbl</DataField>
-        </Field>
-        <Field Name="SupplierLbl">
-          <DataField>SupplierLbl</DataField>
-        </Field>
-        <Field Name="OrderWhseReceiptLbl">
-          <DataField>OrderWhseReceiptLbl</DataField>
-        </Field>
-        <Field Name="DelivQtyLbl">
-          <DataField>DelivQtyLbl</DataField>
-        </Field>
-        <Field Name="ArtAttributesLbl">
-          <DataField>ArtAttributesLbl</DataField>
-        </Field>
-        <Field Name="ArtNoLbl">
-          <DataField>ArtNoLbl</DataField>
-        </Field>
-        <Field Name="ReportLbl">
-          <DataField>ReportLbl</DataField>
-        </Field>
-        <Field Name="CriteriaLbl">
-          <DataField>CriteriaLbl</DataField>
-        </Field>
-        <Field Name="CheckOkLbl">
-          <DataField>CheckOkLbl</DataField>
-        </Field>
-        <Field Name="CheckMinorLbl">
-          <DataField>CheckMinorLbl</DataField>
-        </Field>
-        <Field Name="CheckNotOkLbl">
-          <DataField>CheckNotOkLbl</DataField>
-        </Field>
-        <Field Name="CheckRevLbl">
-          <DataField>CheckRevLbl</DataField>
-        </Field>
-        <Field Name="MeasBy_Lbl">
-          <DataField>MeasBy_Lbl</DataField>
-        </Field>
-        <Field Name="CheckBy_Lbl">
-          <DataField>CheckBy_Lbl</DataField>
-        </Field>
-        <Field Name="CheckDate_Lbl">
-          <DataField>CheckDate_Lbl</DataField>
-        </Field>
-        <Field Name="ApprBy_Lbl">
-          <DataField>ApprBy_Lbl</DataField>
-        </Field>
-        <Field Name="LineNo">
-          <DataField>LineNo</DataField>
-        </Field>
-        <Field Name="DelReleasedLbl">
-          <DataField>DelReleasedLbl</DataField>
-        </Field>
-        <Field Name="ItemDesc">
-          <DataField>ItemDesc</DataField>
-        </Field>
-        <Field Name="ItemDesc_Label">
-          <DataField>ItemDesc_Label</DataField>
-        </Field>
-        <Field Name="CheckOk">
-          <DataField>CheckOk</DataField>
-        </Field>
-        <Field Name="CheckOkMinorDefects">
-          <DataField>CheckOkMinorDefects</DataField>
-        </Field>
-        <Field Name="CheckNotOk">
-          <DataField>CheckNotOk</DataField>
-        </Field>
-        <Field Name="PostProcNeeded">
-          <DataField>PostProcNeeded</DataField>
-        </Field>
-        <Field Name="Comment_G">
-          <DataField>Comment_G</DataField>
-        </Field>
-        <Field Name="Criteria_G">
-          <DataField>Criteria_G</DataField>
-        </Field>
-        <Field Name="CheckDate">
-          <DataField>CheckDate</DataField>
-        </Field>
-        <Field Name="CheckedByUser">
-          <DataField>CheckedByUser</DataField>
-        </Field>
-        <Field Name="MeasByName">
-          <DataField>MeasByName</DataField>
-        </Field>
-        <Field Name="ApprByName">
-          <DataField>ApprByName</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -2094,12 +1925,6 @@
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -2139,4 +1964,173 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>455bfe26-0862-4e82-a39b-e441615884ff</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="Quality_Check_Header_No">
+          <DataField>Quality_Check_Header_No</DataField>
+        </Field>
+        <Field Name="CompanyInfo__Phone_No__">
+          <DataField>CompanyInfo__Phone_No__</DataField>
+        </Field>
+        <Field Name="CompanyInfo__Fax_No__">
+          <DataField>CompanyInfo__Fax_No__</DataField>
+        </Field>
+        <Field Name="CompanyInfo__VAT_Registration_No__">
+          <DataField>CompanyInfo__VAT_Registration_No__</DataField>
+        </Field>
+        <Field Name="CompanyInfo__Giro_No__">
+          <DataField>CompanyInfo__Giro_No__</DataField>
+        </Field>
+        <Field Name="CompanyInfo__Bank_Name_">
+          <DataField>CompanyInfo__Bank_Name_</DataField>
+        </Field>
+        <Field Name="CompanyInfo__Bank_Account_No__">
+          <DataField>CompanyInfo__Bank_Account_No__</DataField>
+        </Field>
+        <Field Name="CompanyInfo_Picture">
+          <DataField>CompanyInfo_Picture</DataField>
+        </Field>
+        <Field Name="CompanyInfoCity">
+          <DataField>CompanyInfoCity</DataField>
+        </Field>
+        <Field Name="SupplierText_G">
+          <DataField>SupplierText_G</DataField>
+        </Field>
+        <Field Name="OrderText_G">
+          <DataField>OrderText_G</DataField>
+        </Field>
+        <Field Name="ItemText_G">
+          <DataField>ItemText_G</DataField>
+        </Field>
+        <Field Name="AttributeText_G">
+          <DataField>AttributeText_G</DataField>
+        </Field>
+        <Field Name="ItemNameText_G">
+          <DataField>ItemNameText_G</DataField>
+        </Field>
+        <Field Name="QuantityText_G">
+          <DataField>QuantityText_G</DataField>
+        </Field>
+        <Field Name="WeightText1_G">
+          <DataField>WeightText1_G</DataField>
+        </Field>
+        <Field Name="WeightText2_G">
+          <DataField>WeightText2_G</DataField>
+        </Field>
+        <Field Name="QualityCheckNo">
+          <DataField>QualityCheckNo</DataField>
+        </Field>
+        <Field Name="OrderNo">
+          <DataField>OrderNo</DataField>
+        </Field>
+        <Field Name="WhseRecNo">
+          <DataField>WhseRecNo</DataField>
+        </Field>
+        <Field Name="Released">
+          <DataField>Released</DataField>
+        </Field>
+        <Field Name="ReleaseDate">
+          <DataField>ReleaseDate</DataField>
+        </Field>
+        <Field Name="ItemNo">
+          <DataField>ItemNo</DataField>
+        </Field>
+        <Field Name="QualityCheckNoLbl">
+          <DataField>QualityCheckNoLbl</DataField>
+        </Field>
+        <Field Name="SupplierLbl">
+          <DataField>SupplierLbl</DataField>
+        </Field>
+        <Field Name="OrderWhseReceiptLbl">
+          <DataField>OrderWhseReceiptLbl</DataField>
+        </Field>
+        <Field Name="DelivQtyLbl">
+          <DataField>DelivQtyLbl</DataField>
+        </Field>
+        <Field Name="ArtAttributesLbl">
+          <DataField>ArtAttributesLbl</DataField>
+        </Field>
+        <Field Name="ArtNoLbl">
+          <DataField>ArtNoLbl</DataField>
+        </Field>
+        <Field Name="ReportLbl">
+          <DataField>ReportLbl</DataField>
+        </Field>
+        <Field Name="CriteriaLbl">
+          <DataField>CriteriaLbl</DataField>
+        </Field>
+        <Field Name="CheckOkLbl">
+          <DataField>CheckOkLbl</DataField>
+        </Field>
+        <Field Name="CheckMinorLbl">
+          <DataField>CheckMinorLbl</DataField>
+        </Field>
+        <Field Name="CheckNotOkLbl">
+          <DataField>CheckNotOkLbl</DataField>
+        </Field>
+        <Field Name="CheckRevLbl">
+          <DataField>CheckRevLbl</DataField>
+        </Field>
+        <Field Name="MeasBy_Lbl">
+          <DataField>MeasBy_Lbl</DataField>
+        </Field>
+        <Field Name="CheckBy_Lbl">
+          <DataField>CheckBy_Lbl</DataField>
+        </Field>
+        <Field Name="CheckDate_Lbl">
+          <DataField>CheckDate_Lbl</DataField>
+        </Field>
+        <Field Name="ApprBy_Lbl">
+          <DataField>ApprBy_Lbl</DataField>
+        </Field>
+        <Field Name="LineNo">
+          <DataField>LineNo</DataField>
+        </Field>
+        <Field Name="DelReleasedLbl">
+          <DataField>DelReleasedLbl</DataField>
+        </Field>
+        <Field Name="ItemDesc">
+          <DataField>ItemDesc</DataField>
+        </Field>
+        <Field Name="ItemDesc_Label">
+          <DataField>ItemDesc_Label</DataField>
+        </Field>
+        <Field Name="CheckOk">
+          <DataField>CheckOk</DataField>
+        </Field>
+        <Field Name="CheckOkMinorDefects">
+          <DataField>CheckOkMinorDefects</DataField>
+        </Field>
+        <Field Name="CheckNotOk">
+          <DataField>CheckNotOk</DataField>
+        </Field>
+        <Field Name="PostProcNeeded">
+          <DataField>PostProcNeeded</DataField>
+        </Field>
+        <Field Name="Comment_G">
+          <DataField>Comment_G</DataField>
+        </Field>
+        <Field Name="Criteria_G">
+          <DataField>Criteria_G</DataField>
+        </Field>
+        <Field Name="CheckDate">
+          <DataField>CheckDate</DataField>
+        </Field>
+        <Field Name="CheckedByUser">
+          <DataField>CheckedByUser</DataField>
+        </Field>
+        <Field Name="MeasByName">
+          <DataField>MeasByName</DataField>
+        </Field>
+        <Field Name="ApprByName">
+          <DataField>ApprByName</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>
