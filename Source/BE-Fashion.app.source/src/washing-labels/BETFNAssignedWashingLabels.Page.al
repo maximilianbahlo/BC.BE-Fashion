@@ -53,6 +53,11 @@ page 5079345 "BET FN Assigned Washing Labels"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture.';
                 }
+                field(Sequence; Rec.Sequence)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sequence.';
+                }
             }
         }
     }
