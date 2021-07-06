@@ -527,45 +527,17 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addlast(navigation)
         {
-            group("BET FN Distribution2")
+            action("BET FN Verteilerposten")
             {
-                Caption = '&Distribution';
-                action("BET FN Verteilerposten")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Distribution Entries';
-                    Tooltip = 'Distribution Entries';
-                    Image = Entries;
-                    RunObject = Page "BET FN Distribution Entry List";
-                    RunPageLink = "Source Type" = CONST(39),
+                ApplicationArea = All;
+                Caption = 'Distribution Entries';
+                Tooltip = 'Distribution Entries';
+                Image = Entries;
+                RunObject = Page "BET FN Distribution Entry List";
+                RunPageLink = "Source Type" = CONST(39),
                                 "Source Subtype" = FIELD("Document Type"),
                                 "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Source No.", "Source Type", "Distribution No.");
-                }
-                action("BET FN Order Split List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Order Splits';
-                    Tooltip = 'Order Splits';
-                    Image = ShowList;
-                    Promoted = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
-                    RunObject = Page "BET FN Purchase Order Split Lt";
-                    RunPageLink = "Source Document No." = FIELD("No.");
-                }
-                action("BET FN Splited Purchase Orders")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Split Orders';
-                    Tooltip = 'Show the attached purchase split orders for this purchase order.';
-                    Image = ShowList;
-                    Promoted = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
-                    RunObject = Page "Purchase Order List";
-                    RunPageLink = "BET FN Attached To Order" = FIELD("No.");
-                }
+                RunPageView = SORTING("Source No.", "Source Type", "Distribution No.");
             }
         }
 
@@ -783,6 +755,34 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     DistributionHeader_LT.SetRange("Source Document No.", Rec."No.");
                     Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
                 end;
+            }
+        }
+
+        addlast("O&rder")
+        {
+            action("BET FN Order Split List")
+            {
+                ApplicationArea = All;
+                Caption = 'Order Splits';
+                Tooltip = 'Order Splits';
+                Image = ShowList;
+                Promoted = true;
+                PromotedCategory = Category5;
+                PromotedIsBig = true;
+                RunObject = Page "BET FN Purchase Order Split Lt";
+                RunPageLink = "Source Document No." = FIELD("No.");
+            }
+            action("BET FN Splited Purchase Orders")
+            {
+                ApplicationArea = All;
+                Caption = 'Purchase Split Orders';
+                Tooltip = 'Show the attached purchase split orders for this purchase order.';
+                Image = ShowList;
+                Promoted = true;
+                PromotedCategory = Category5;
+                PromotedIsBig = true;
+                RunObject = Page "Purchase Order List";
+                RunPageLink = "BET FN Attached To Order" = FIELD("No.");
             }
         }
     }
