@@ -53,6 +53,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
         PurchaseLine_LT.SetFilter("No.", '<>%1', '');
         PurchaseLine_LT.SetFilter("Variant Code", '<>%1', '');
+        PurchaseLine_LT.SetFilter(Quantity, '>0');
         if PurchaseLine_LT.FindSet(true, false) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
