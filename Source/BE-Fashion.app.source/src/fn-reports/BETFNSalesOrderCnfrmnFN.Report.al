@@ -2079,7 +2079,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
             trigger OnAfterGetRecord()
             var
                 TempPrepmtSalesLine: Record "Sales Line" temporary;
-                TempSalesLine: Record "Sales Line" temporary;
+                TempSalesLine2: Record "Sales Line" temporary;
                 SalesPost: Codeunit "Sales-Post";
                 Language_LC: Codeunit Language;
             begin
@@ -2229,9 +2229,9 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                 SalesPostPrepmt.GetSalesLines("Sales Header", 0, TempPrepmtSalesLine);
 
                 if (not TempPrepmtSalesLine.IsEmpty()) then begin
-                    SalesPostPrepmt.GetSalesLinesToDeduct("Sales Header", TempSalesLine);
-                    if not TempSalesLine.IsEmpty() then
-                        SalesPostPrepmt.CalcVATAmountLines("Sales Header", TempSalesLine, TempPrepmtVATAmountLineDeduct, 1);
+                    SalesPostPrepmt.GetSalesLinesToDeduct("Sales Header", TempSalesLine2);
+                    if not TempSalesLine2.IsEmpty() then
+                        SalesPostPrepmt.CalcVATAmountLines("Sales Header", TempSalesLine2, TempPrepmtVATAmountLineDeduct, 1);
                 end;
                 SalesPostPrepmt.CalcVATAmountLines("Sales Header", TempPrepmtSalesLine, TempPrepmtVATAmountLine, 0);
                 if TempPrepmtVATAmountLine.FindSet() then
