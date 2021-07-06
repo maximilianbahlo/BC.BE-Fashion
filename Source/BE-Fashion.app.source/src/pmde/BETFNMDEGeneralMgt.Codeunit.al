@@ -556,15 +556,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     procedure LookupNumpad(Value_P: Decimal): Decimal
     var
-        Integer_LT: Record "Integer";
         MDENumpad_LP: Page "BET FN MDE Numpad";
     begin
-        Integer_LT.Get(1);
         Clear(MDENumpad_LP);
         if Value_P <> 0 then
             MDENumpad_LP.SetInitValue(Value_P);
-        MDENumpad_LP.SetRecord(Integer_LT);
-        MDENumpad_LP.Editable(false);
         MDENumpad_LP.LookupMode(true);
         if MDENumpad_LP.RunModal() = Action::LookupOK then begin
             exit(MDENumpad_LP.GetValue());
