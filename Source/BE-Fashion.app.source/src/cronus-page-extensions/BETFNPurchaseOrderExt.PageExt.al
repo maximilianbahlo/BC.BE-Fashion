@@ -586,6 +586,27 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
         }
 
+        addlast("F&unctions")
+        {
+            action("BET FN Order Split Single Sizes")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Order Split';
+                Tooltip = 'Create an order split to transfer remaining quantities of single sizes to a new purchase order.';
+                Image = Splitlines;
+                Promoted = true;
+                PromotedCategory = Category5;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    OrderSplitMgt_LC: Codeunit "BET FN Purchase Order Spt Mgt";
+                begin
+                    OrderSplitMgt_LC.CallOrderSplit(Rec);
+                end;
+            }
+        }
+
         addafter("F&unctions")
         {
             action("BET FN Create Label Print Job")
@@ -734,55 +755,34 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addlast(processing)
         {
-            group("BET FN Distribution")
+            action("BET FN &Distribute By Branch")
             {
-                Caption = '&Distribution';
-                action("BET FN &Distribute By Branch")
-                {
-                    ApplicationArea = All;
-                    Caption = '&Distribute by Branches';
-                    Tooltip = '&Distribute by Branches';
-                    Image = OrderTracking;
-                    Promoted = true;
-                    PromotedCategory = Process;
+                ApplicationArea = All;
+                Caption = '&Distribute by Branches';
+                Tooltip = '&Distribute by Branches';
+                Image = OrderTracking;
+                Promoted = true;
+                PromotedCategory = Process;
 
-                    trigger OnAction()
-                    var
-                        DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
-                        ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
-                        DirectOrderCannotDistributeErr: Label 'Direct order can not distribute %1once more.', Comment = '%1';
-                    begin
-                        if Rec."BET FN Direct Order" then
-                            Error(DirectOrderCannotDistributeErr, Rec."No.");
+                trigger OnAction()
+                var
+                    DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
+                    ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
+                    DirectOrderCannotDistributeErr: Label 'Direct order can not distribute %1once more.', Comment = '%1';
+                begin
+                    if Rec."BET FN Direct Order" then
+                        Error(DirectOrderCannotDistributeErr, Rec."No.");
 
-                        // CurrPage.PurchLines.Page.CreateItem();   // BEDAV MTH 29.06.15 ausk.
-                        Clear(ItemDistributionMgt_LC);
-                        ItemDistributionMgt_LC.CreateDistribHeaderFromPurchOrder(Rec);
-                        Commit();
+                    // CurrPage.PurchLines.Page.CreateItem();   // BEDAV MTH 29.06.15 ausk.
+                    Clear(ItemDistributionMgt_LC);
+                    ItemDistributionMgt_LC.CreateDistribHeaderFromPurchOrder(Rec);
+                    Commit();
 
-                        DistributionHeader_LT.Reset();
-                        DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Purchase);
-                        DistributionHeader_LT.SetRange("Source Document No.", Rec."No.");
-                        Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
-                    end;
-                }
-                action("BET FN Order Split Single Sizes")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create Order Split';
-                    Tooltip = 'Create an order split to transfer remaining quantities of single sizes to a new purchase order.';
-                    Image = Splitlines;
-                    Promoted = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
-
-                    trigger OnAction()
-                    var
-                        OrderSplitMgt_LC: Codeunit "BET FN Purchase Order Spt Mgt";
-                    begin
-                        OrderSplitMgt_LC.CallOrderSplit(Rec);
-                    end;
-                }
+                    DistributionHeader_LT.Reset();
+                    DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Purchase);
+                    DistributionHeader_LT.SetRange("Source Document No.", Rec."No.");
+                    Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
+                end;
             }
         }
     }
