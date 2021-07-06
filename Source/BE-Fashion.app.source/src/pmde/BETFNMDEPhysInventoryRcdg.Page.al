@@ -280,7 +280,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
 
     local procedure InitializeToggleSwitch()
     var
-        CancelLbl: Label 'Cancel Active/Cancel Inactive';
+        CancelLbl: Label 'Cancel';
     begin
         CurrPage.BETADDToggleSwitch.Text(CancelLbl);
         Cancel_G := false;

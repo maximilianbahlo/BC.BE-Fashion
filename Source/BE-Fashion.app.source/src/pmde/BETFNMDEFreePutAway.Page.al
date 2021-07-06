@@ -183,7 +183,7 @@ page 5407678 "BET FN MDE Free Put Away"
         ChooseLocationErr: Label 'Select Location.';
         FreePutAwayLbl: Label 'Free Put Away';
         ScanLocationLbl: Label 'Scan/Record Location';
-        ActivateCancelLbl: Label 'Cancel Activate/Cancel Deactivate';
+        ActivateCancelLbl: Label 'Cancel';
 
     local procedure InitializeButton()
     begin
@@ -359,7 +359,7 @@ page 5407678 "BET FN MDE Free Put Away"
         end;
 
         if not TempMDEProcess_GTT."Is Cancel" then begin
-            CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+            CurrPage.BETADDToggleSwitch.Text('Storno');
             CurrPage.BETADDToggleSwitch.State(false);
             CurrPage.BETADDToggleSwitch.Enable();
         end;

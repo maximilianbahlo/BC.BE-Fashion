@@ -175,7 +175,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         NodeValueNotImplementedErr: Label 'Node id %1 not implemented.', Comment = '%1';
         RecordWhseReceiptLbl: Label 'Record Whs. Receipt';
         ScanLocationLbl: Label 'Scan/Record Location';
-        ActivateCancelLbl: Label 'Cancel Activate/Cancel Deactivate';
+        ActivateCancelLbl: Label 'Cancel';
 
     local procedure SetScanFactor()
     var
@@ -416,7 +416,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
         end;
         if not MDEProcess_PTT."Is Cancel" then begin
-            CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+            CurrPage.BETADDToggleSwitch.Text('Storno');
             CurrPage.BETADDToggleSwitch.Enable();
             CurrPage.BETADDToggleSwitch.State(false);
         end;

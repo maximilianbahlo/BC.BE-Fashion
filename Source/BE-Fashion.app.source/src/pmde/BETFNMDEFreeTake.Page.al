@@ -168,7 +168,7 @@ page 5407677 "BET FN MDE Free Take"
         ChooseLocationErr: Label 'Select Location.';
         FreeTakeLbl: Label 'Free Take';
         ScanLocationLbl: Label 'Scan/Record Location';
-        ActivateCancelLbl: Label 'Cancel Activate/Cancel Deactivate';
+        ActivateCancelLbl: Label 'Cancel';
 
     local procedure InitializeButton()
     begin
@@ -336,7 +336,7 @@ page 5407677 "BET FN MDE Free Take"
             end;
 
             if not TempMDEProcess_GTT."Is Cancel" then begin  // IF (NOT HasError_L) AND (ScannedValueIs_G = ScannedValueIs_G::EAN) THEN BEGIN
-                CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+                CurrPage.BETADDToggleSwitch.Text('Storno');
                 CurrPage.BETADDToggleSwitch.Enable();
                 CurrPage.BETADDToggleSwitch.State(false);
             end;

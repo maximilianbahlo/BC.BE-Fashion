@@ -248,7 +248,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
         DeactivateScan_G: Boolean;
         PostLbl: Label 'Post';
         BinLbl: Label 'Bin';
-        CancelScanLbl: Label 'Cancel Active/Cancel Inactive';
+        CancelScanLbl: Label 'Cancel';
         ItemLbl: Label 'Item';
         LocationLbl: Label 'Location';
         NodeNotImplementedErr: Label 'Node id %1 not implemented.', Comment = '%1';

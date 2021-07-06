@@ -185,7 +185,7 @@ page 5407676 "BET FN MDE Put Away"
         ChooseLocationErr: Label 'Select Location.';
         PutAwayLbl: Label 'Put Away';
         ScanLocationLbl: Label 'Scan/Record Location';
-        ActivateCancelLbl: Label 'Cancel Activate/Cancel Deactivate';
+        ActivateCancelLbl: Label 'Cancel';
 
     /// <summary>
     /// Initializes the Button controladdin.
@@ -372,7 +372,7 @@ page 5407676 "BET FN MDE Put Away"
         end;
 
         if not TempMDEProcess_GTT."Is Cancel" then begin
-            CurrPage.BETADDToggleSwitch.Text('Storno Aktiviert/Storno Deaktiviert');
+            CurrPage.BETADDToggleSwitch.Text('Storno');
         end;
     end;
 }

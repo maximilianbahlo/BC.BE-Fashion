@@ -287,7 +287,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
 
     local procedure InitializeToggleSwitch()
     var
-        CancelActiveInactiveLbl: Label 'Cancel Active/Cancel Inactive';
+        CancelActiveInactiveLbl: Label 'Cancel';
     begin
         CurrPage.BETADDToggleSwitch.Text(CancelActiveInactiveLbl);
         Cancel_G := false;
