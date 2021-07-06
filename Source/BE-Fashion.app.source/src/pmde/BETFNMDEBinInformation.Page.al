@@ -127,7 +127,6 @@ page 5407721 "BET FN MDE Bin Information"
     begin
         CurrPage.BETADDButton.Text('Stellplatz');
         CurrPage.BETADDButton.Width('100%');
-        CurrPage.BETADDButton.Color(Enum::"BET ADD Controladdin Color"::Blue);
     end;
 
     /// <summary>

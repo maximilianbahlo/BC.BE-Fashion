@@ -194,7 +194,6 @@ page 5407676 "BET FN MDE Put Away"
     begin
         CurrPage.BETADDButton.Text(PutAwayLbl);
         CurrPage.BETADDButton.Width('100%');
-        CurrPage.BETADDButton.Color(Enum::"BET ADD Controladdin Color"::Blue);
     end;
 
     /// <summary>
