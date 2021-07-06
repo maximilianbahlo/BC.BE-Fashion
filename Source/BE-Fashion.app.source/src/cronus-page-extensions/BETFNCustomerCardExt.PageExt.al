@@ -204,7 +204,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             }
             group("BET FN Transfer")
             {
-                Caption = 'Transfer';
+                Caption = 'Transfer Customer';
                 field("BET FN Transfer Customer"; Rec."BET FN Transfer Customer")
                 {
                     ApplicationArea = All;
