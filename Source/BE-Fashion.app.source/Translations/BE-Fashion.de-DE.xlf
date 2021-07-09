@@ -88541,7 +88541,7 @@
         </trans-unit>
         <trans-unit id="Table 2911514577 - Field 1019507432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish</source>
-          <target state="translated">QS Beenden</target>
+          <target state="translated">Abschließen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Temporary Dim Mgt Buf - Field Finish_P - Property Caption</note>
         </trans-unit>
@@ -112940,6 +112940,12 @@
           <target state="translated">Gibt 'Bild' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assigned Washing Labels - Control Picture - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4136384589 - Control 4154341761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Sequence.</source>
+          <target state="translated">Gibt die Sequenz an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Assigned Washing Labels - Control Sequence - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4136384589 - Control 1318645338 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Washing Label Code.</source>
@@ -184486,8 +184492,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Put Away - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3446291632 - NamedType 228571943" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Activate/Cancel Deactivate</source>
-          <target state="translated">Storno Aktiviert/Storno Deaktiviert</target>
+          <source>Cancel</source>
+          <target state="translated">Stornieren</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Put Away - NamedType ActivateCancelLbl</note>
         </trans-unit>
@@ -184636,8 +184643,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Take - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3305949628 - NamedType 228571943" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Activate/Cancel Deactivate</source>
-          <target state="translated">Storno Aktiviert/Storno Deaktiviert</target>
+          <source>Cancel</source>
+          <target state="translated">Stornieren</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Take - NamedType ActivateCancelLbl</note>
         </trans-unit>
@@ -185764,8 +185772,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - Method InitializeScanField - NamedType LocationLbl</note>
         </trans-unit>
         <trans-unit id="Page 459468534 - Method 3341693812 - NamedType 3693773013" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Active/Cancel Inactive</source>
-          <target state="translated">Storno Aktiviert/Storno Deaktiviert</target>
+          <source>Cancel</source>
+          <target state="translated">Stornieren</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - Method InitializeToggleSwitch - NamedType CancelActiveInactiveLbl</note>
         </trans-unit>
@@ -185968,8 +185977,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Method InitializeScanField - NamedType LocationLbl</note>
         </trans-unit>
         <trans-unit id="Page 3729455775 - Method 3341693812 - NamedType 44179640" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Active/Cancel Inactive</source>
-          <target state="translated">Storno Aktiviert/Storno Deaktiviert</target>
+          <source>Cancel</source>
+          <target state="translated">Stornieren</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Method InitializeToggleSwitch - NamedType CancelLbl</note>
         </trans-unit>
@@ -186844,8 +186854,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - NamedType 228571943" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Activate/Cancel Deactivate</source>
-          <target state="translated">Storno Aktiviert/Storno Deaktiviert</target>
+          <source>Cancel</source>
+          <target state="translated">Stornieren</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - NamedType ActivateCancelLbl</note>
         </trans-unit>
@@ -187000,8 +187011,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1755523239 - NamedType 228571943" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Activate/Cancel Deactivate</source>
-          <target state="translated">Storno Aktiviert/Storno Deaktiviert</target>
+          <source>Cancel</source>
+          <target state="translated">Stornieren</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - NamedType ActivateCancelLbl</note>
         </trans-unit>
@@ -187612,8 +187624,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - NamedType CanceldbyUserErr</note>
         </trans-unit>
         <trans-unit id="Page 2808787888 - NamedType 90047205" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Active/Cancel Inactive</source>
-          <target state="translated">Storno Aktiviert/Storno Deaktiviert</target>
+          <source>Cancel</source>
+          <target state="translated">Stornieren</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - NamedType CancelScanLbl</note>
         </trans-unit>
@@ -292611,6 +292624,48 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN &amp;External Procedures - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 748166999 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>&amp;Distribute by Branches</source>
+          <target state="translated">&amp;Filialverteiler</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN &amp;Distribute By Branch - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 748166999 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>&amp;Distribute by Branches</source>
+          <target state="translated">&amp;Filialverteiler</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN &amp;Distribute By Branch - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 748166999 - Method 1377591017 - NamedType 3357683700" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1131956313">
+          <source>Direct order can not distribute %1once more.</source>
+          <target state="translated">Sie können die Direktorder %1 nicht noch einmal verteilen.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN &amp;Distribute By Branch - Method OnAction - NamedType DirectOrderCannotDistributeErr</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 1640418783 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Order Splits</source>
+          <target state="translated">Order-Splits</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Order Split List - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 1640418783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Order Splits</source>
+          <target state="translated">Order-Splits</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Order Split List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 3957474930 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Show the attached purchase split orders for this purchase order.</source>
+          <target state="translated">Zugeordnete Split-EK-Bestellungen zu dieser Einkaufsbestellung anzeigen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Splited Purchase Orders - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 3957474930 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Purchase Split Orders</source>
+          <target state="translated">Split-EK-Bestellungen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Splited Purchase Orders - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3326755838 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Receipt Lines</source>
           <target state="translated">Wareneingangszeilen</target>
@@ -292719,36 +292774,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Quality Check Documents - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 2937207421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>&amp;Distribution</source>
-          <target state="translated">&amp;Verteiler</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Distribution2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 1640418783 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Order Splits</source>
-          <target state="translated">Order-Splits</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Order Split List - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 1640418783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Order Splits</source>
-          <target state="translated">Order-Splits</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Order Split List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 3957474930 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Show the attached purchase split orders for this purchase order.</source>
-          <target state="translated">Zugeordnete Split-EK-Bestellungen zu dieser Einkaufsbestellung anzeigen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Splited Purchase Orders - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 3957474930 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Purchase Split Orders</source>
-          <target state="translated">Split-EK-Bestellungen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Splited Purchase Orders - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 2580291574 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Distribution Entries</source>
           <target state="translated">Verteilerposten</target>
@@ -292772,6 +292797,18 @@
           <target state="translated">Artikel aus Anfrage holen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Get Items From Quote - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 3520336797 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Create an order split to transfer remaining quantities of single sizes to a new purchase order.</source>
+          <target state="translated">Einen Order-Split erstellen um ausstehende Mengen von Einzelgrößen auf eine neue Einkaufsbestellung zu übertragen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Order Split Single Sizes - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 3520336797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Create Order Split</source>
+          <target state="translated">Order-Split errichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Order Split Single Sizes - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 4206066943 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Cancel</source>
@@ -292886,42 +292923,6 @@
           <target state="translated">PDF direkt als E-Mail senden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN E-Mail Confirmation - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 4164594427 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>&amp;Distribution</source>
-          <target state="translated">&amp;Verteiler</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Distribution - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 748166999 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>&amp;Distribute by Branches</source>
-          <target state="translated">&amp;Filialverteiler</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN &amp;Distribute By Branch - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 748166999 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>&amp;Distribute by Branches</source>
-          <target state="translated">&amp;Filialverteiler</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN &amp;Distribute By Branch - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 748166999 - Method 1377591017 - NamedType 3357683700" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1131956313">
-          <source>Direct order can not distribute %1once more.</source>
-          <target state="translated">Sie können die Direktorder %1 nicht noch einmal verteilen.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN &amp;Distribute By Branch - Method OnAction - NamedType DirectOrderCannotDistributeErr</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 3520336797 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Create an order split to transfer remaining quantities of single sizes to a new purchase order.</source>
-          <target state="translated">Einen Order-Split erstellen um ausstehende Mengen von Einzelgrößen auf eine neue Einkaufsbestellung zu übertragen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Order Split Single Sizes - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Action 3520336797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Create Order Split</source>
-          <target state="translated">Order-Split errichten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Order Split Single Sizes - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Control 1947724440 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Specifies the Language Code.</source>
