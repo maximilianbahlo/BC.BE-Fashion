@@ -65,35 +65,35 @@ page 5407688 "BET FN MDE Picture Preview"
 
     local procedure InitializePicture()
     var
-        Base64Img_L: BigText;
-        Buffer_L: Text;
-        Lenght_L: Integer;
-        Width_L: Integer;
-        Height_L: Integer;
+        Base64Img_L: Text;
     begin
-        if SetFashionDocFromMDEEntry(Rec, FashionDocument_GT) then begin
-            GetImage(Base64Img_L, Width_L, Height_L);
-            Lenght_L := Base64Img_L.Length();
-            if Lenght_L <> 0 then begin
-                if ShowMorePictures_G then begin
-                    CurrPage.BETADDButton.Text(NextPictureLbl);
-                end;
+        if not SetFashionDocFromMDEEntry(Rec, FashionDocument_GT) then
+            exit;
 
-                CurrPage.BETADDPicture.Create();
-                CurrPage.BETADDPicture.Caption(StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
-                CurrPage.BETADDPicture.Source(Format(Base64Img_L));
-                CurrPage.BETADDPicture.Width('100%');
-            end;
+        if not GetImage(Base64Img_L) then
+            exit;
+
+        CurrPage.BETADDPicture.Caption(StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
+        CurrPage.BETADDPicture.Source(Base64Img_L);
+        CurrPage.BETADDPicture.Width('100%');
+
+        if ShowMorePictures_G then begin
+            CurrPage.BETADDButton.Text(NextPictureLbl);
         end;
     end;
 
-    local procedure GetImage(var Base64Img_P: BigText; var Width_P: Integer; var Height_P: Integer): Boolean
+    local procedure GetImage(var Base64Img_P: Text): Boolean
     var
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
+        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        InStream: InStream;
     begin
-        // #todo muss für AL überarbeitet werden
-        // MDEGeneralMgt_LC.ConvertFashionDocImageToBase64BigText(FashionDocument_GT, Base64Img_P, Width_P, Height_P);
-        exit(Base64Img_P.Length <> 0);
+        FashionDocumentMgt_LC.GetPictureFromFDocInBlob(FashionDocument_GT, TempBlob);
+        TempBlob.CreateInStream(InStream);
+        Base64Img_P := Base64Convert.ToBase64(InStream);
+        exit(Base64Img_P <> '');
     end;
 
     local procedure SetFashionDocFromMDEEntry(var Item_PTT: Record Item temporary; var FashionDocument_PT: Record "BET FN Fashion Document"): Boolean
@@ -107,6 +107,7 @@ page 5407688 "BET FN MDE Picture Preview"
         FashionDocument_PT.SetRange("Source Field 1", Item_PTT."No.");
         PictureCount_G := FashionDocument_PT.Count();
         ShowMorePictures_G := PictureCount_G > 1;
+
         if not FashionDocument_PT.FindSet() then
             Message(NoItemPictureMsg, 'EAN', Item_PTT."No.")
         else
@@ -115,24 +116,17 @@ page 5407688 "BET FN MDE Picture Preview"
 
     local procedure NextPicture(var FashionDocument_PT: Record "BET FN Fashion Document")
     var
-        Base64Img_L: BigText;
-        Buffer_L: Text;
-        Lenght_L: Integer;
-        Width_L: Integer;
-        Height_L: Integer;
+        Base64Img_L: Text;
     begin
         if FashionDocument_PT.Next() = 0 then
             SetFashionDocFromMDEEntry(Rec, FashionDocument_PT);
 
-        GetImage(Base64Img_L, Width_L, Height_L);
-        Lenght_L := Base64Img_L.Length();
-        if Lenght_L <> 0 then begin
+        if GetImage(Base64Img_L) then begin
             ActualPicture_G += 1;
             if ActualPicture_G > PictureCount_G then
                 ActualPicture_G := 1;
 
-            CurrPage.BETADDPicture.Source(Format(Base64Img_L));
-            CurrPage.BETADDPicture.Width('100%');
+            CurrPage.BETADDPicture.Source(Base64Img_L);
             CurrPage.BETADDPicture.Caption(StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
         end;
     end;
