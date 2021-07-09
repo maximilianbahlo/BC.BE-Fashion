@@ -189401,7 +189401,7 @@
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1478617252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculated</source>
-          <target state="translated">Kalkuliert</target>
+          <target state="translated">Großhandel Verfügbarkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Calculated - Property Caption</note>
         </trans-unit>
@@ -191009,7 +191009,7 @@
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 1478617252 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculated</source>
-          <target state="translated">Kalkuliert</target>
+          <target state="translated">Großhandel Verfügbarkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Calculated - Property ToolTip</note>
         </trans-unit>
