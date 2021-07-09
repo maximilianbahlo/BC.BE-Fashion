@@ -169841,7 +169841,7 @@
         </trans-unit>
         <trans-unit id="Page 2488649014 - Control 2764901035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target state="translated">Inventur</target>
+          <target state="translated">Bestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Show Inventory - Property Caption</note>
         </trans-unit>
@@ -184494,7 +184494,6 @@
         <trans-unit id="Page 3446291632 - NamedType 228571943" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
           <target state="translated">Stornieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Put Away - NamedType ActivateCancelLbl</note>
         </trans-unit>
@@ -184645,7 +184644,6 @@
         <trans-unit id="Page 3305949628 - NamedType 228571943" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
           <target state="translated">Stornieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Take - NamedType ActivateCancelLbl</note>
         </trans-unit>
@@ -185774,7 +185772,6 @@
         <trans-unit id="Page 459468534 - Method 3341693812 - NamedType 3693773013" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
           <target state="translated">Stornieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - Method InitializeToggleSwitch - NamedType CancelActiveInactiveLbl</note>
         </trans-unit>
@@ -185979,7 +185976,6 @@
         <trans-unit id="Page 3729455775 - Method 3341693812 - NamedType 44179640" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
           <target state="translated">Stornieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Method InitializeToggleSwitch - NamedType CancelLbl</note>
         </trans-unit>
@@ -186856,7 +186852,6 @@
         <trans-unit id="Page 1809363884 - NamedType 228571943" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
           <target state="translated">Stornieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - NamedType ActivateCancelLbl</note>
         </trans-unit>
@@ -187013,7 +187008,6 @@
         <trans-unit id="Page 1755523239 - NamedType 228571943" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
           <target state="translated">Stornieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Scan Whse Receipt - NamedType ActivateCancelLbl</note>
         </trans-unit>
@@ -187626,7 +187620,6 @@
         <trans-unit id="Page 2808787888 - NamedType 90047205" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
           <target state="translated">Stornieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - NamedType CancelScanLbl</note>
         </trans-unit>
