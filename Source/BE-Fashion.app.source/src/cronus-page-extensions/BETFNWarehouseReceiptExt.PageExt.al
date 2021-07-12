@@ -282,7 +282,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             {
                 ApplicationArea = All;
                 Caption = 'Receive Purch. Order/Advice';
-                Tooltip = 'Receive Purch. Order/Advice';
+                Tooltip = 'Specifies the Receive Purch. Order/Advice.';
                 Image = Import;
                 Promoted = true;
                 PromotedCategory = Process;
