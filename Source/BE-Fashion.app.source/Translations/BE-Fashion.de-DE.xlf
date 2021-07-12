@@ -106127,7 +106127,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2837298225 - Method 2572222797 - NamedType 3852211791" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purch. Order No./Advice No. must contain a value.</source>
-          <target state="translated">Einkaufsbestellnr./Avisnr. muss einen Wert beinhalten.</target>
+          <target state="translated">Bestellnr./Avisnr. muss einen Wert beinhalten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Warehouse Receipt Funcs - Method GetSourceDocument_FN - NamedType PurchaseOrderNoMustContainValueErr</note>
         </trans-unit>
@@ -298811,7 +298811,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2058996613 - Control 3333262987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2447066187">
           <source>Purch. Order No./Advice No.</source>
-          <target state="translated">Einkaufsbestellungsnr./Avisnr.</target>
+          <target state="translated">Bestellnr./Avisnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Control BET FN Purch Order - Property Caption</note>
         </trans-unit>
