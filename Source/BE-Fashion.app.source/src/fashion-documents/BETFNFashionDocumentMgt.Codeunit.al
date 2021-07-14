@@ -177,6 +177,49 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     end;
 
     /// <summary>
+    /// Creates a new fashion document from a camera upload.
+    /// </summary>
+    /// <param name="SourceArray_P">Table Array set on page where this procedure is called from.</param>
+    /// <param name="TableNo_P">Table ID set on page where this procedure is called from.</param>
+    procedure CreateNewFNDocFromCameraUpload(SourceArray_P: array[4, 3] of Text; TableNo_P: Integer)
+    var
+        FashionDocument: Record "BET FN Fashion Document";
+        TempBlob: Codeunit "Temp Blob";
+        Camera: Codeunit Camera;
+        PictureInStream: InStream;
+        i: Integer;
+        PictureName: Text;
+    begin
+        TempBlob.CreateInStream(PictureInStream);
+
+        if Camera.GetPicture(PictureInStream, PictureName) then begin
+            FashionDocument.Init();
+            FashionDocument."Entry No." := 0;
+            FashionDocument."Source Table" := TableNo_P;
+
+            for i := 1 to ArrayLen(SourceArray_P) do
+                case i of
+                    1:
+                        FashionDocument."Source Field 1" := SourceArray_P[i] [3];
+                    2:
+                        FashionDocument."Source Field 2" := SourceArray_P[i] [3];
+                    3:
+                        FashionDocument."Source Field 3" := SourceArray_P[i] [3];
+                    4:
+                        FashionDocument."Source Field 4" := SourceArray_P[i] [3];
+                end;
+
+            FashionDocument.Media.ImportStream(PictureInStream, PictureName, 'image/jpeg');
+            FashionDocument.Description := PictureName;
+            FashionDocument."Storage Pointer" := '';
+            FashionDocument."File Name" := PictureName;
+            FashionDocument."Original File Name" := PictureName;
+            FashionDocument."Storage Type" := FashionDocument."Storage Type"::Embedded;
+            FashionDocument.Insert(true);
+        end;
+    end;
+
+    /// <summary>
     /// Deletes media-field on source tables (Item/"Colours Assigned") of the fashion document.
     /// </summary>
     /// <param name="FashionDocument_PT">The fashion document which defines the source tables.</param>

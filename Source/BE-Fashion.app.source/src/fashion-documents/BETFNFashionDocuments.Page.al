@@ -243,25 +243,13 @@ page 5138707 "BET FN Fashion Documents"
                 Caption = 'Take Picture';
                 Image = Camera;
                 ToolTip = 'Activate the camera on the device.';
-                visible = false;
+                Visible = CameraIsAvailable_G;
 
                 trigger OnAction()
                 var
-                    TempBlob: Codeunit "Temp Blob";
-                    CameraInteraction_LP: Page "Camera";
-                    InStream_L: InStream;
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    CameraInteraction_LP.SetAllowEdit(true);
-                    CameraInteraction_LP.SetQuality(100);
-                    CameraInteraction_LP.SetEncodingType(Enum::"Image Encoding"::PNG);
-
-                    CameraInteraction_LP.RunModal();
-
-                    CameraInteraction_LP.GetPicture(TempBlob);
-                    if TempBlob.HasValue() then begin
-                        TempBlob.CreateInStream(InStream_L);
-                        Rec.Media.ImportStream(InStream_L, 'Camera');
-                    end;
+                    FashionDocumentMgt_LC.CreateNewFNDocFromCameraUpload(SourceArray_G, TableNo_G);
                 end;
             }
             action("Download")
@@ -329,8 +317,12 @@ page 5138707 "BET FN Fashion Documents"
     end;
 
     trigger OnOpenPage()
+    var
+        Camera: Codeunit Camera;
     begin
         CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourcePage);
+
+        CameraIsAvailable_G := Camera.IsAvailable();
     end;
 
     var
@@ -347,6 +339,7 @@ page 5138707 "BET FN Fashion Documents"
         ShowOutputSequence_G: Boolean;
         Caption_G: Text;
         IsExternal_G: Boolean;
+        CameraIsAvailable_G: Boolean;
 
     local procedure Caption(): Text
     begin

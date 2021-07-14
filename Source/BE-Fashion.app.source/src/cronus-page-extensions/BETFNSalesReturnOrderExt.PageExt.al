@@ -271,6 +271,48 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 }
             }
         }
+
+        addlast("&Return Order")
+        {
+            action(ExtDocsNew)
+            {
+                ApplicationArea = All;
+                Caption = '&External Documents';
+                Tooltip = 'External Documents';
+                Image = NewSparkle;
+                Promoted = true;
+                PromotedCategory = Category11;
+                Visible = ExtDocsNewVisible_G;
+
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef_LRR: RecordRef;
+                begin
+                    RecordRef_LRR.GetTable(Rec);
+                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                end;
+            }
+            action(ExtDocs)
+            {
+                ApplicationArea = All;
+                Caption = '&External Documents';
+                Tooltip = 'External Documents';
+                Image = Approve;
+                Promoted = true;
+                PromotedCategory = Category11;
+                Visible = ExtDocsVisible_G;
+
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef_LRR: RecordRef;
+                begin
+                    RecordRef_LRR.GetTable(Rec);
+                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                end;
+            }
+        }
     }
 
     trigger OnAfterGetRecord()
@@ -280,6 +322,8 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             ReturnReasonText_G := '';
             Cancel_G := false;
         end;
+
+        SetActionsVisible();
     end;
 
     var
@@ -294,6 +338,8 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
         Cancel_G: Boolean;
+        ExtDocsNewVisible_G: Boolean;
+        ExtDocsVisible_G: Boolean;
         ReturnReasonText_G: Text[80];
         ItemNo2_G: Code[20];
 
@@ -305,5 +351,20 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         BETFNSalesHeaderFunctions.InsertSalesLineFromItemNo2_FN(ItemNo2, Rec, true, ItemNo);
         Clear(ItemNo2_G);
         CurrPage.Update(false);
+    end;
+
+    local procedure SetActionsVisible()
+    var
+        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+        RecRef_LRR: RecordRef;
+    begin
+        RecRef_LRR.GetTable(Rec);
+        if FashionDocumentMgt_LC.CheckHasDocument(RecRef_LRR) then begin
+            ExtDocsNewVisible_G := false;
+            ExtDocsVisible_G := true;
+        end else begin
+            ExtDocsNewVisible_G := true;
+            ExtDocsVisible_G := false;
+        end;
     end;
 }

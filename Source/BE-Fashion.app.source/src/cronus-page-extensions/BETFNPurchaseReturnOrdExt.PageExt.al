@@ -87,6 +87,51 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         }
     }
 
+    actions
+    {
+        addlast("&Return Order")
+        {
+            action(ExtDocsNew)
+            {
+                ApplicationArea = All;
+                Caption = '&External Documents';
+                Tooltip = 'External Documents';
+                Image = NewSparkle;
+                Promoted = true;
+                PromotedCategory = Category11;
+                Visible = ExtDocsNewVisible_G;
+
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef_LRR: RecordRef;
+                begin
+                    RecordRef_LRR.GetTable(Rec);
+                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                end;
+            }
+            action(ExtDocs)
+            {
+                ApplicationArea = All;
+                Caption = '&External Documents';
+                Tooltip = 'External Documents';
+                Image = Approve;
+                Promoted = true;
+                PromotedCategory = Category11;
+                Visible = ExtDocsVisible_G;
+
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef_LRR: RecordRef;
+                begin
+                    RecordRef_LRR.GetTable(Rec);
+                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                end;
+            }
+        }
+    }
+
     trigger OnAfterGetRecord()
     begin
         if Rec."No." <> xRec."No." then begin
@@ -94,11 +139,30 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             ReturnReasonText_G := '';
             Cancel_G := false;
         end;
+
+        SetActionsVisible();
     end;
 
     var
         Barcode_G: Code[20];
         Cancel_G: Boolean;
+        ExtDocsVisible_G: Boolean;
+        ExtDocsNewVisible_G: Boolean;
         ReturnReason_G: Code[10];
         ReturnReasonText_G: Text[30];
+
+    local procedure SetActionsVisible()
+    var
+        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+        RecRef_LRR: RecordRef;
+    begin
+        RecRef_LRR.GetTable(Rec);
+        if FashionDocumentMgt_LC.CheckHasDocument(RecRef_LRR) then begin
+            ExtDocsNewVisible_G := false;
+            ExtDocsVisible_G := true;
+        end else begin
+            ExtDocsNewVisible_G := true;
+            ExtDocsVisible_G := false;
+        end;
+    end;
 }
