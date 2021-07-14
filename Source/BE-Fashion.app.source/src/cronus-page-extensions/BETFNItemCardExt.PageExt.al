@@ -439,17 +439,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     CorrectionMgtItem_LC.StartItemCorrection(Rec."No.", true);
                 end;
             }
-            action("BET FN CreatePrices")
-            {
-                ApplicationArea = All;
-                Caption = 'Create Prices';
-                Tooltip = 'Create Prices';
-                Image = PriceAdjustment;
-                RunObject = Page "BET FN Create Item Prices";
-                RunPageLink = "No." = FIELD("No.");
-                RunPageView = SORTING("No.")
-                                  ORDER(Ascending);
-            }
             action("BET FN CreatePriceManagement")
             {
                 ApplicationArea = All;
