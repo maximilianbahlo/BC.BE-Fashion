@@ -17,9 +17,11 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
 
     procedure GetAverageUnitCostReturnOrders(var SalesLine_PT: Record "Sales Line"; CalledByFieldNo_P: Integer; var UnitCost_P: Decimal): Boolean
     var
-        ItemJournalLine_LT: Record "Item Journal Line";
-        Item_LT: Record Item;
-        PurchPriceCalcMgt_LC: Codeunit "Purch. Price Calc. Mgt.";
+        Item: Record Item;
+        ItemJournalLine: Record "Item Journal Line";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+        PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
+        ExtendedPriceEnabled: Boolean;
     begin
         //Aufruf T37
         if SalesLine_PT."Document Type" in [SalesLine_PT."Document Type"::Invoice,
@@ -48,20 +50,29 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
 
 
         if UnitCost_P = 0 then begin
-            Item_LT.Get(SalesLine_PT."No.");
-            Clear(ItemJournalLine_LT);
-            ItemJournalLine_LT."Item No." := SalesLine_PT."No.";
-            ItemJournalLine_LT."Variant Code" := SalesLine_PT."Variant Code";
-            ItemJournalLine_LT."BET FN Vendor No" := Item_LT."Vendor No.";
-            ItemJournalLine_LT."Location Code" := SalesLine_PT."Location Code";
-            ItemJournalLine_LT."Unit of Measure Code" := SalesLine_PT."Unit of Measure Code";
-            ItemJournalLine_LT."Posting Date" := WorkDate();
+            Item.Get(SalesLine_PT."No.");
+            Clear(ItemJournalLine);
+            ItemJournalLine."Item No." := SalesLine_PT."No.";
+            ItemJournalLine."Variant Code" := SalesLine_PT."Variant Code";
+            ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
+            ItemJournalLine."Location Code" := SalesLine_PT."Location Code";
+            ItemJournalLine."Unit of Measure Code" := SalesLine_PT."Unit of Measure Code";
+            ItemJournalLine."Posting Date" := WorkDate();
 
-            PurchPriceCalcMgt_LC.FindItemJnlLinePrice(ItemJournalLine_LT, 0);
-            UnitCost_P := ItemJournalLine_LT."Unit Amount";
+            // [price-calculation]
+            ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
 
-            if Item_LT."Indirect Cost %" <> 0 then
-                UnitCost_P := UnitCost_P + (UnitCost_P * Item_LT."Indirect Cost %" / 100);
+            if ExtendedPriceEnabled then begin
+                // V16
+                ItemJournalLine.ApplyPrice(Enum::"Price Type"::Purchase, 0);
+            end else begin
+                // V15
+                PurchPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine, 0);
+            end;
+            UnitCost_P := ItemJournalLine."Unit Amount";
+
+            if Item."Indirect Cost %" <> 0 then
+                UnitCost_P := UnitCost_P + (UnitCost_P * Item."Indirect Cost %" / 100);
         end;
 
         exit(true);
@@ -69,7 +80,9 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
 
     procedure GetAverageUnitCostForItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CalledByFieldNo_P: Integer; var UnitCost_P: Decimal): Boolean
     var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
+        ExtendedPriceEnabled: Boolean;
         DecimalBuffer_L: Decimal;
     begin
         //Aufruf T83
@@ -94,7 +107,16 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
                                                true);//Last positiv Unit Cost
 
         if UnitCost_P <= 0 then begin
-            PurchPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine_PT, CalledByFieldNo_P);
+            ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+
+            if ExtendedPriceEnabled then begin
+                // V16
+                ItemJournalLine_PT.ApplyPrice(Enum::"Price Type"::Purchase, CalledByFieldNo_P);
+            end else begin
+                // V15
+                PurchPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine_PT, CalledByFieldNo_P);
+            end;
+
             UnitCost_P := ItemJournalLine_PT."Unit Amount";
             ItemJournalLine_PT."Indirect Cost %" := DecimalBuffer_L;
         end;

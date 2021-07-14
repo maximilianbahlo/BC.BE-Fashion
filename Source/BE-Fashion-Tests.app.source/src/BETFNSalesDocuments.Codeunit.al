@@ -18,6 +18,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         isInitialized: Boolean;
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1 = field, %2 = value, %3  = table';
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
@@ -2611,6 +2612,86 @@ codeunit 92003 "BET FN Sales Documents"
             ItemLedgerEntry.FindFirst();
             Assert.AreEqual(SalesInvoiceLine."BET FN Real Gs Sales Pr LCY", ItemLedgerEntry."BET FN Real Gs Sales Pr LCY", 'Realized Gross Sales Price differs');
         until SalesInvoiceLine.Next() = 0;
+    end;
+
+    [Test]
+    procedure SalesReturnOrderCreationAndCheckUnitCostV15()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Item: Record Item;
+    begin
+        // beterna SKe 07.07.2021
+        // [FEATURE] [Return]
+        // [SCENARIO] Check GetAverageUnitCostReturnOrders() --> avg unit cost is zero. 
+        // [SCENARIO] Return Item with no existing avg unit cost and check that purchase price is used.
+
+        // [GIVEN] Setup FN demonstration data.
+        Initialize();
+
+        // [WHEN] Create sales return order.
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+
+
+        // [THEN] Check that purchase price is used.
+        SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
+
+        // PriceListLine.Reset();
+        // PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
+        // PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        // PriceListLine.SetRange("Asset No.", SalesLine."No.");
+        // PriceListLine.FindFirst();,
+
+        Item.Get(SalesLine."No.");
+
+        Assert.AreNearlyEqual(SalesLine."Unit Cost (LCY)", Item."Unit Cost" * SalesLine."Qty. per Unit of Measure", 0.01, 'wrong unit cost');
+    end;
+
+    [Test]
+    procedure SalesReturnOrderCreationAndCheckUnitCostV16()
+    var
+        Item: Record Item;
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+    begin
+        // beterna SKe 07.07.2021
+        // [FEATURE] [Return]
+        // [SCENARIO] Check GetAverageUnitCostReturnOrders() --> avg unit cost is zero. 
+        // [SCENARIO] Return Item with no existing avg unit cost and check that purchase price is used.
+
+        // [GIVEN] Setup FN demonstration data.
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+
+        // [WHEN] Create sales return order.
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+
+        // [THEN] Check that purchase price is used.
+        SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
+
+        // PriceListLine.Reset();
+        // PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
+        // PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        // PriceListLine.SetRange("Asset No.", SalesLine."No.");
+        // PriceListLine.FindFirst();,
+
+        Item.Get(SalesLine."No.");
+        Assert.AreNearlyEqual(SalesLine."Unit Cost (LCY)", Item."Unit Cost" * SalesLine."Qty. per Unit of Measure", 0.01, 'wrong unit cost');
+
+        // teardown
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
     #region helpers

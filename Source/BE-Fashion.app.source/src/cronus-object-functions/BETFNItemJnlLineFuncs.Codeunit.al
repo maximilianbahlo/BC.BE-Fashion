@@ -650,20 +650,35 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
+    /// <summary>
+    /// Replacement of table 83 "Item Journal Line" GetUnitAmount()
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    /// <param name="CalledByFieldNo"></param>
+    /// <param name="IsHandled"></param>
     procedure GetUnitAmount_FN(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     var
         GLSetup: Record "General Ledger Setup";
         Item: Record Item;
         KeyDataCalcMgt_LC: Codeunit "BET FN Key Data Calculate Mgt";
-        PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
-        SalesPriceCalcMgt: Codeunit "Sales Price Calc. Mgt.";
         UOMMgt: Codeunit "Unit of Measure Management";
         UnitCostValue: Decimal;
         UnitCost: Decimal;
+        PriceType: Enum "Price Type";
     begin
-        // beterna SKe 28.01.2020
+        // beterna SKe 07.07.2021
         IsHandled := true;
-        Item.get(ItemJournalLine."Item No.");
+        Item.Get(ItemJournalLine."Item No.");
+
+        // BE-Fashion ...
+        // statt: RetrieveCosts();
+        RetrieveCosts(ItemJournalLine, UnitCost, Item);
+        // ... BE-Fashion
+        if (ItemJournalLine."Value Entry Type" <> ItemJournalLine."Value Entry Type"::"Direct Cost") or
+           (ItemJournalLine."Item Charge No." <> '')
+        then
+            exit;
+
         UnitCostValue := UnitCost;
         if (CalledByFieldNo = ItemJournalLine.FieldNo(ItemJournalLine.Quantity)) and
            (Item."No." <> '') and (Item."Costing Method" <> Item."Costing Method"::Standard)
@@ -673,35 +688,87 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         case ItemJournalLine."Entry Type" of
             ItemJournalLine."Entry Type"::Purchase:
                 begin
-                    SalesPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine, CalledByFieldNo);
-                    PurchPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine, CalledByFieldNo);
+                    ItemJournalLine.ApplyPrice(PriceType::Purchase, CalledByFieldNo);
+                    ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
                 end;
             ItemJournalLine."Entry Type"::Sale:
-                SalesPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine, CalledByFieldNo);
+                ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
             ItemJournalLine."Entry Type"::"Positive Adjmt.":
                 begin
+                    // BE-Fashion ...
                     KeyDataCalcMgt_LC.GetAverageUnitCostForItemJnlLine(ItemJournalLine, CalledByFieldNo, UnitCost);
                     UnitCostValue := UnitCost;
+                    // ... BE-Fashion
 
                     ItemJournalLine."Unit Amount" :=
                       Round(
                       ((UnitCostValue - ItemJournalLine."Overhead Rate") * ItemJournalLine."Qty. per Unit of Measure") / (1 + ItemJournalLine."Indirect Cost %" / 100),
                         GLSetup."Unit-Amount Rounding Precision");
 
-                    SalesPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine, CalledByFieldNo);
+                    // BE-Fashion ...
+                    ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
+                    // ... BE-Fashion
                 end;
             ItemJournalLine."Entry Type"::"Negative Adjmt.":
                 begin
                     ItemJournalLine."Unit Amount" := UnitCostValue * ItemJournalLine."Qty. per Unit of Measure";
-                    SalesPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine, CalledByFieldNo);
+                    // BE-Fashion ...
+                    ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
+                    // ... BE-Fashion
                 end;
             ItemJournalLine."Entry Type"::Transfer:
                 begin
                     ItemJournalLine."Unit Amount" := 0;
-                    SalesPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine, CalledByFieldNo);
+                    // BE-Fashion ...
+                    ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
+                    // ... BE-Fashion
                 end;
         end;
+    end;
 
+    /// <summary>
+    /// Clone of table 83 "Item Journal Line" RetrieveCosts()
+    /// </summary>
+    local procedure RetrieveCosts(var ItemJournalLine: Record "Item Journal Line"; var UnitCost: Decimal; Item: Record Item)
+    var
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        InventorySetup: Record "Inventory Setup";
+        SKU: Record "Stockkeeping Unit";
+        IsHandled: Boolean;
+    begin
+        // IsHandled := false;
+        // OnBeforeRetrieveCosts(Rec, UnitCost, IsHandled);
+        // if IsHandled then
+        //     exit;
+
+        if (ItemJournalLine."Value Entry Type" <> ItemJournalLine."Value Entry Type"::"Direct Cost") or
+           (ItemJournalLine."Item Charge No." <> '')
+        then
+            exit;
+
+        //statt: ItemJournalLine.ReadGLSetup;
+        GeneralLedgerSetup.Get();
+
+        //statt: ItemJournalLine.GetItem;
+        // Item kommt über param
+
+        //statt: UnitCost := ItemJournalLine.FindUnitCost();
+        InventorySetup.Get();
+        if InventorySetup."Average Cost Calc. Type" = InventorySetup."Average Cost Calc. Type"::Item then
+            UnitCost := Item."Unit Cost"
+        else
+            if SKU.Get(ItemJournalLine."Location Code", ItemJournalLine."Item No.", ItemJournalLine."Variant Code") then
+                UnitCost := SKU."Unit Cost"
+            else
+                UnitCost := Item."Unit Cost";
+
+        // OnRetrieveCostsOnAfterSetUnitCost(Rec, UnitCost, Item);
+
+        if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Transfer then
+            UnitCost := 0
+        else
+            if Item."Costing Method" <> Item."Costing Method"::Standard then
+                UnitCost := Round(UnitCost, GeneralLedgerSetup."Unit-Amount Rounding Precision");
     end;
 
 

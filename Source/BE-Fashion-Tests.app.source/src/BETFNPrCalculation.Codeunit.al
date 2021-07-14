@@ -108,6 +108,7 @@ codeunit 92058 "BET FN Pr Calculation"
         Assert.AreEqual(FoundSalesPrice, CurrentSalesPrice, 'prices not equal');
 
         // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
@@ -148,6 +149,7 @@ codeunit 92058 "BET FN Pr Calculation"
         Assert.AreEqual(CurrentSalesPrice, FoundSalesPrice, 'prices not equal');
 
         // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
@@ -193,6 +195,7 @@ codeunit 92058 "BET FN Pr Calculation"
         Assert.AreEqual(CurrentSalesPrice, FoundSalesPrice, 'prices not equal');
 
         // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
