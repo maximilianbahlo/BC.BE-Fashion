@@ -22,7 +22,7 @@ az login
 
 # Install azure extension. This is only needed if az version is < 2.12.0, otherwise "dynamic install" will be used.
 # https://docs.microsoft.com/de-de/cli/azure/azure-cli-extensions-overview#install-extensions-automatically
-# az extension add --name azure-devops
+az extension add --name azure-devops
 
 # Get latest BE-terna Controladdins
 # https://dev.azure.com/BE-terna-Development/BC.Controladdins
