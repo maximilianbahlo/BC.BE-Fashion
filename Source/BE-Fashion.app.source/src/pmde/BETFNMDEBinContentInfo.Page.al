@@ -4,12 +4,12 @@
 /// </summary>
 page 5407722 "BET FN MDE Bin Content Info"
 {
-    Caption = 'MDE Bin Contents';
-    DataCaptionExpression = DataCaptionExpr_G;
+    Caption = 'Bin Content';
     Editable = false;
     PageType = List;
     SourceTable = "Bin Content";
     UsageCategory = None;
+    CardPageId = "BET FN MDE Bin Ctnt Info Card";
 
     layout
     {
@@ -20,32 +20,46 @@ page 5407722 "BET FN MDE Bin Content Info"
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
+                    Caption = 'Item No.';
                     ToolTip = 'Specifies the current Item No.';
                 }
-                field(CurrentColourDescription; Rec."BET FN Colour" + ' ' + Rec."BET FN Colour Description")
+                field("BET FN Colour"; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
-                    Caption = 'Current Colour Description';
+                    Caption = 'Colour';
+                    ToolTip = 'Specifies the current colour.';
+                }
+                field("BET FN Colour Description"; Rec."BET FN Colour Description")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Colour Description';
                     ToolTip = 'Specifies the current colour description.';
                 }
-                field("Size Run"; Rec."BET FN Size Run")
+                field("BET FN Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
+                    Caption = 'Size Run';
                     ToolTip = 'Specifies the current size run.';
                 }
-                field(Size; Rec."BET FN Size")
+                field("BET FN Size"; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
+                    Caption = 'Size';
                     ToolTip = 'Specifies the current size.';
                 }
-                field("InventoryLbl + FORMAT(PhysicalInventory_G)"; InventoryLbl + Format(PhysicalInventory_G))
+                field("BET FN First EAN"; Rec."BET FN First EAN")
                 {
                     ApplicationArea = All;
-                    Caption = 'physically Inventory';
-                    ShowCaption = false;
+                    Caption = 'First EAN';
+                    ToolTip = 'Specifies the first EAN.';
+                }
+                field(Quantity; Rec.Quantity)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Quantity';
+                    ToolTip = 'Specifies the Quantity.';
                     Style = Strong;
-                    StyleExpr = TRUE;
-                    ToolTip = 'Specifies the current Inventory where the item located.';
+                    StyleExpr = true;
                 }
             }
         }
@@ -65,36 +79,6 @@ page 5407722 "BET FN MDE Bin Content Info"
     actions
     {
     }
-
-    trigger OnAfterGetRecord()
-    begin
-        CalcValues();
-    end;
-
-    trigger OnOpenPage()
-    begin
-        DataCaptionExpr_G := BinContentLbl;
-    end;
-
-    var
-        PhysicalInventory_G: Decimal;
-        DataCaptionExpr_G: Text;
-        InventoryLbl: Label 'Inventory: ';
-        BinContentLbl: Label 'Bin Content';
-
-    procedure CalcValues()
-    var
-        CalcWHSKeydataMgt_LC: Codeunit "BET FN Calc Whse Keydata Mgt";
-    begin
-        // Fashion WHS...
-        PhysicalInventory_G := CalcWHSKeydataMgt_LC.CalcPhysicalInventory(Rec."Item No.",
-                                                                          Rec."Variant Code",
-                                                                          Rec."Location Code",
-                                                                          Rec."Zone Code",
-                                                                          Rec."Bin Code",
-                                                                          false);
-        // ...Fashion WHS
-    end;
 
     procedure SetFilterItemVariant(ItemNo_P: Code[20]; Variant_P: Code[10])
     begin

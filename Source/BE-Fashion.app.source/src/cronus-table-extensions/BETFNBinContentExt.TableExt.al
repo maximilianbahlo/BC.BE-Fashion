@@ -145,4 +145,12 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             Caption = 'Registering Date';
         }
     }
+
+    fieldgroups
+    {
+        addlast(DropDown; "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Colour Description", "BET FN First EAN", Quantity)
+        {
+
+        }
+    }
 }
