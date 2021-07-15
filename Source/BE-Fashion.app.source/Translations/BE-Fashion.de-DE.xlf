@@ -184042,46 +184042,71 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Activities - Action Warehouse Pick (Choosen) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2440393679 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Bin Contents</source>
-          <target state="translated">MDE Lagerplatzinhalt</target>
+          <source>Bin Content</source>
+          <target state="translated">Lagerplatzinhalt</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2440393679 - NamedType 2555563418" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bin Content</source>
-          <target state="translated">Lagerplatzinhalt</target>
+        <trans-unit id="Page 2440393679 - Control 1805367693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current colour.</source>
+          <target state="translated">Gibt die aktuelle Farbe an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - NamedType BinContentLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN Colour - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2440393679 - NamedType 3691251604" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Inventory: </source>
-          <target state="translated">Bestand: </target>
+        <trans-unit id="Page 2440393679 - Control 1805367693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour</source>
+          <target state="translated">Farbe</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - NamedType InventoryLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN Colour - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2440393679 - Control 957829913 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 2440393679 - Control 2417366583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current colour description.</source>
           <target state="translated">Gibt die aktuelle Farbbeschreibung an</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control CurrentColourDescription - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN Colour Description - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2440393679 - Control 957829913 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Current Colour Description</source>
-          <target state="translated">Aktuelle Farbbeschreibung</target>
+        <trans-unit id="Page 2440393679 - Control 2417366583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Description</source>
+          <target state="translated">Farbbeschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control CurrentColourDescription - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN Colour Description - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2440393679 - Control 1324136498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the current Inventory where the item located.</source>
-          <target state="translated">Gibt die aktuellen Bestand an, wo der Artikel liegt.</target>
+        <trans-unit id="Page 2440393679 - Control 2324724525 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the first EAN.</source>
+          <target state="translated">Gibt die erste EAN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control InventoryLbl + FORMAT(PhysicalInventory_G) - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN First EAN - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2440393679 - Control 1324136498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>physically Inventory</source>
-          <target state="translated">phys. Bestand</target>
+        <trans-unit id="Page 2440393679 - Control 2324724525 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>First EAN</source>
+          <target state="translated">Erste EAN</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control InventoryLbl + FORMAT(PhysicalInventory_G) - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN First EAN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2440393679 - Control 28570594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current size.</source>
+          <target state="translated">Gibt die aktuelle Größe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN Size - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2440393679 - Control 28570594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size</source>
+          <target state="translated">Größe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN Size - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2440393679 - Control 1811535545 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current size run.</source>
+          <target state="translated">Gibt den aktuellen Größengang an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN Size Run - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2440393679 - Control 1811535545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run</source>
+          <target state="translated">Größengang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control BET FN Size Run - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2440393679 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current Item No.</source>
@@ -184089,17 +184114,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control Item No. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2440393679 - Control 3964473375 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the current size.</source>
-          <target state="translated">Gibt die aktuelle Größe an.</target>
+        <trans-unit id="Page 2440393679 - Control 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <target state="translated">Artikelnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control Size - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control Item No. - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2440393679 - Control 935208872 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the current size run.</source>
-          <target state="translated">Gibt den aktuellen Größengang an.</target>
+        <trans-unit id="Page 2440393679 - Control 2704404533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity.</source>
+          <target state="translated">Gibt die Menge an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control Size Run - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2440393679 - Control 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target state="translated">Menge</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Content Info - Control Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3674606550 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bin Content</source>
@@ -184208,6 +184239,108 @@
           <target state="translated">Gibt die Zonenbeschreibung an, wo der Artikel liegt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Contents - Control Zone Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bin Content</source>
+          <target state="translated">Lagerplatzinhalt</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 621504254 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the available quantity.</source>
+          <target state="translated">Gibt die verfügbare Menge an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control Available Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 621504254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Available quantity</source>
+          <target state="translated">Verfügbare Menge</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control Available Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 1805367693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current colour.</source>
+          <target state="translated">Gibt die aktuelle Farbe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN Colour - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 1805367693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour</source>
+          <target state="translated">Farbe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN Colour - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 2417366583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current colour description.</source>
+          <target state="translated">Gibt die aktuelle Farbbeschreibung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN Colour Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 2417366583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Description</source>
+          <target state="translated">Farbbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN Colour Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 2324724525 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the first EAN.</source>
+          <target state="translated">Gibt die erste EAN an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN First EAN - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 2324724525 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>First EAN</source>
+          <target state="translated">Erste EAN</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN First EAN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 28570594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current size.</source>
+          <target state="translated">Gibt die aktuelle Größe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN Size - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 28570594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size</source>
+          <target state="translated">Größe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN Size - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 1811535545 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current size run.</source>
+          <target state="translated">Gibt den aktuellen Größengang an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN Size Run - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 1811535545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run</source>
+          <target state="translated">Größengang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control BET FN Size Run - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current Item No.</source>
+          <target state="translated">Gibt die aktuelle Artikelnummer an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <target state="translated">Artikelnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 2704404533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity.</source>
+          <target state="translated">Gibt die Menge an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1297122703 - Control 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target state="translated">Menge</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Ctnt Info Card - Control Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 320225434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>MDE Bin Information</source>
@@ -243213,30 +243346,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction Card - Action Credit Memos - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1610550040 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction Card - Action ExtDocs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1610550040 - Action 1433309894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction Card - Action ExtDocs - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1610550040 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction Card - Action ExtDocsNew - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1610550040 - Action 2053131578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction Card - Action ExtDocsNew - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 1610550040 - Action 2599851673 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Purch. Credit Memos</source>
           <target state="translated">Geb. Einkaufsgutschriften</target>
@@ -243362,30 +243471,6 @@
           <target state="translated">Gutschriften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction List - Action Credit Memos - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 160679806 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction List - Action ExtDocs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 160679806 - Action 1433309894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction List - Action ExtDocs - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 160679806 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction List - Action ExtDocsNew - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 160679806 - Action 2053131578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction List - Action ExtDocsNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 160679806 - Action 2599851673 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Purch. Credit Memos</source>
@@ -293949,54 +294034,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Rcpt Lns Ext - Control BET FN Vendor Shipment No - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1049524685 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Ret Ord Lt Ext - Action ExtDocs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1049524685 - Action 1433309894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Ret Ord Lt Ext - Action ExtDocs - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1049524685 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Ret Ord Lt Ext - Action ExtDocsNew - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1049524685 - Action 2053131578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Ret Ord Lt Ext - Action ExtDocsNew - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1155552686 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Action ExtDocs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1155552686 - Action 1433309894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Action ExtDocs - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1155552686 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Action ExtDocsNew - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1155552686 - Action 2053131578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Action ExtDocsNew - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1155552686 - Control 214146170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
           <source>Item</source>
           <target state="translated">AArtikel</target>
@@ -296553,30 +296590,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BET FN Create Shipping Label - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 73301075 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action ExtDocs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 73301075 - Action 1433309894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action ExtDocs - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 73301075 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action ExtDocsNew - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 73301075 - Action 2053131578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action ExtDocsNew - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 73301075 - Control 3792008981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
           <source>Specifies the Last Tracking ID.</source>
           <target state="translated">Gibt 'Letzte Tracking ID' an.</target>
@@ -296666,30 +296679,6 @@
           <target state="translated">Versandlabel erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BET FN Create Shipping Label - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1948985826 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action ExtDocs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1948985826 - Action 1433309894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action ExtDocs - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1948985826 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action ExtDocsNew - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1948985826 - Action 2053131578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action ExtDocsNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1948985826 - Control 245480921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
           <source>Fast Entry</source>
@@ -298923,30 +298912,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action BET FN Create Label Print Jobs - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 2058996613 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2447066187">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action ExtDocs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2058996613 - Action 1433309894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2447066187">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action ExtDocs - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2058996613 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2447066187">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action ExtDocsNew - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2058996613 - Action 2053131578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2447066187">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action ExtDocsNew - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 2058996613 - Control 3405940291 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2447066187">
           <source>Specifies the Currency Code.</source>
           <target state="translated">Gibt den Währungscode an.</target>
@@ -299120,30 +299085,6 @@
           <target state="translated">Information</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Control BET FN Information - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3795077316 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 871564246">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipts Ext - Action ExtDocs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3795077316 - Action 1433309894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 871564246">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipts Ext - Action ExtDocs - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3795077316 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 871564246">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipts Ext - Action ExtDocsNew - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3795077316 - Action 2053131578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 871564246">
-          <source>&amp;External Documents</source>
-          <target state="translated">&amp;Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipts Ext - Action ExtDocsNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3795077316 - Control 615482885 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 871564246">
           <source>Specifies the Bill of Lading No.</source>
