@@ -1652,7 +1652,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         if CommissionLine_LT."Commission (Agent)" <= 0 then
             Error(InvoiceAmountZeroErr);
 
-        if not CommissionLine_LT.IsEmpty() then
+        if CommissionLine_LT.IsEmpty() then
             Error(NoCommissionLinesCapturedErr);
     end;
 

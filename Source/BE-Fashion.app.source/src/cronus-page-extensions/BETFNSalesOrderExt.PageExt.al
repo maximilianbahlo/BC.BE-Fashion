@@ -72,6 +72,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Priority.';
             }
+            field("BET FN Location Code"; Rec."Location Code")
+            {
+                ApplicationArea = all;
+                ToolTip = 'Specifies the Location Code';
+            }
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;

@@ -140,41 +140,6 @@ page 5079328 "BET FN Commission Calculation"
     {
         area(processing)
         {
-            group(Status)
-            {
-                Caption = 'Status';
-                Image = ReleaseDoc;
-                action(Release)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Close';
-                    Tooltip = 'Close';
-                    Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category4;
-                    ShortCutKey = 'Ctrl+F9';
-
-                    trigger OnAction()
-                    begin
-                        Rec.Validate(Status, Rec.Status::closed);
-                    end;
-                }
-                action("Re&open")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Re&open';
-                    Tooltip = 'Re&open';
-                    Image = ReOpen;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-
-                    trigger OnAction()
-                    begin
-                        Rec.Validate(Status, Rec.Status::open);
-                    end;
-                }
-            }
             group("F&unctions")
             {
                 Caption = 'F&unctions';
@@ -202,6 +167,37 @@ page 5079328 "BET FN Commission Calculation"
                         CommissionCalculation_LR.SetTableView(CommissionHeader_LT);
                         CommissionCalculation_LR.RunModal();
                         CurrPage.Update();
+                    end;
+                }
+                action(Release)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Release';
+                    Image = ReleaseDoc;
+                    Promoted = true;
+                    PromotedIsBig = true;
+                    PromotedCategory = Process;
+                    ShortCutKey = 'Ctrl+F9';
+                    ToolTip = 'Release the document to the next stage of processing. You must reopen the document before you can make changes to it.';
+
+                    trigger OnAction()
+                    begin
+                        Rec.Validate(Status, Rec.Status::closed);
+                    end;
+                }
+                action("Re&open")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Re&open';
+                    Image = ReOpen;
+                    Promoted = true;
+                    PromotedIsBig = true;
+                    PromotedCategory = Process;
+                    ToolTip = 'Reopen the document to change it.';
+
+                    trigger OnAction()
+                    begin
+                        Rec.Validate(Status, Rec.Status::open);
                     end;
                 }
                 action("Recalculate Commission %")
