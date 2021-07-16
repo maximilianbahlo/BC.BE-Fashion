@@ -108,7 +108,8 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Qty. to Receive Part QM".';
-                Visible = true;
+                Visible = IsQSQuantEditable;
+                Editable = IsQSQuantEditable;
             }
         }
     }
@@ -172,4 +173,13 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             }
         }
     }
+    var
+        IsQSQuantEditable: Boolean;
+
+    procedure SetQSQuantEditable(QSQuantEditable_P: Boolean)
+    begin
+        IsQSQuantEditable := QSQuantEditable_P;
+    end;
+
+
 }
