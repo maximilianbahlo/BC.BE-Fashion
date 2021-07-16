@@ -102,5 +102,59 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(5079264; "BET FN Purchase Orders Open"; Integer)
+        {
+            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Order),
+                                                         Status = filter(Open)));
+            Caption = 'Purchase Orders - Open';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079265; "BET FN Purch Ord Pend Approval"; Integer)
+        {
+            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Order),
+                                                         Status = filter("Pending Approval")));
+            Caption = 'Purchase Orders - Pending Approval';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079266; "BET FN Component Providing"; Integer)
+        {
+            CalcFormula = Count("BET FN Component Providing Hdr" WHERE("Providing Registered" = filter(false)));
+            Caption = 'Component Providing - Not Registered';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079267; "BET FN Warehouse Receipts All"; Integer)
+        {
+
+            CalcFormula = Count("Warehouse Receipt Header");
+            Caption = 'Warehouse Receipts - All';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079268; "BET FN Order Proposal Open"; Integer)
+        {
+
+            CalcFormula = Count("BET FN Order Proposal Header" WHERE(Status = filter(Open)));
+            Caption = 'Order Proposals - Open';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079269; "BET FN Order Proposal Ordered"; Integer)
+        {
+            CalcFormula = Count("BET FN Order Proposal Header" WHERE(Status = filter(Ordered)));
+            Caption = 'Order Proposals - Ordered';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079270; "BET FN Purch Return Ords Open"; Integer)
+        {
+            CalcFormula = Count ("Purchase Header" WHERE("Document Type" = FILTER("Return Order"),
+                                                         Status = filter(Open)));
+            Caption = 'Purchase Return Orders - Open';
+            Editable = false;
+            FieldClass = FlowField;
+        }
     }
 }
