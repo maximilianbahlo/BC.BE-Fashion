@@ -115,6 +115,14 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(62; "Purchase Orders"; Integer)
+        {
+            CalcFormula = Count("Purchase Header" WHERE("Document Type" = CONST(Order),
+                                                       "Location Code" = FIELD("Location Filter")));
+            Caption = 'Purchase Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
     }
 
     keys

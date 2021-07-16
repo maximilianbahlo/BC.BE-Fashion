@@ -20,11 +20,11 @@ page 5232607 "BET FN Store Manager Activs"
             cuegroup(Receipts)
             {
                 Caption = 'Receipts';
-                field("Sales Orders";Rec."Sales Orders")
+                field("Sales Orders";Rec."Purchase Orders")
                 {
-                    Tooltip = 'Specifies the value of the Sales Orders field.';
+                    Tooltip = 'Specifies the value of the Purchase Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Sales Order List";
+                    DrillDownPageID = "Purchase Order List";
                 }
                 field("Warehouse Receipts";Rec."Warehouse Receipts")
                 {
