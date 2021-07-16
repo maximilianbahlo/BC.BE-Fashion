@@ -131,5 +131,42 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(5079264; "BET FN Whse Shpt All"; Integer)
+        {
+            CalcFormula = Count("Warehouse Shipment Header");
+            Caption = 'Whse. Shipments - All';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079265; "BET FN Whse Shpt Open"; Integer)
+        {
+            CalcFormula = Count("Warehouse Shipment Header" WHERE(Status = FILTER(Open)));
+            Caption = 'Whse. Shipments - Open';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079266; "BET FN Whse Shpt Overdued"; Integer)
+        {
+
+            CalcFormula = Count("Warehouse Shipment Header" WHERE(Status = FILTER(Open),
+                                                                 "Shipment Date" = FIELD("BET FN Overdue Date Filter")));
+            Caption = 'Whse. Shipments - Overdue';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079267; "BET FN Sales Return Order All"; Integer)
+        {
+            CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER("Return Order")));
+            Caption = 'Sales Return Orders - All';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079268; "BET FN Sales Credit Memo All"; Integer)
+        {
+            CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER("Credit Memo")));
+            Caption = 'Sales Credit Memo - All';
+            Editable = false;
+            FieldClass = FlowField;
+        }
     }
 }
