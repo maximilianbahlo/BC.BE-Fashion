@@ -24,27 +24,49 @@ page 5232608 "BET FN Sales Agent Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
-                    ToolTip = 'Specifies the value of the Sales Orders - All field';
+                    ToolTip = 'Specifies the value of the Sales Orders - All field.';
                 }
                 field("Sales Orders - Overdue"; Rec."BET FN Sales Orders Overdue")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
-                    ToolTip = 'Specifies the value of the Sales Orders - Overdue field';
+                    ToolTip = 'Specifies the value of the Sales Orders - Overdue field.';
                 }
                 field("Whse.Ship.Prepayment to Create"; Rec."BET FN Whse Shpt Prepmt To Crt")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
-                    LookupPageID = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field';
+                    // LookupPageID = "Warehouse Shipment List";
+                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
                 }
                 field("Whse.Ship.Prepayment not Payed"; Rec."BET FN Whse Shpt Prepmt NotPyd")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
-                    LookupPageID = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field';
+                    // LookupPageID = "Warehouse Shipment List";
+                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
+                }
+            }
+            cuegroup(Shipments)
+            {
+                Caption = 'Shipments';
+                field("Whse. Shipments - All"; Rec."BET FN Whse Shpt All")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "Warehouse Shipment List";
+                    ToolTip = 'Specifies the value of the Whse. Shipments - All field.', Comment = '.';
+                }
+                field("Whse. Shipments - Open"; Rec."BET FN Whse Shpt Open")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "Warehouse Shipment List";
+                    ToolTip = 'Specifies the value of the Whse. Shipments - Open field.', Comment = '.';
+                }
+                field("Whse. Shipments - Overdue"; Rec."BET FN Whse Shpt Overdued")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "Warehouse Shipment List";
+                    ToolTip = 'Specifies the value of the Whse. Shipments - Overdue field.', Comment = '.';
                 }
             }
             cuegroup(Invoices)
@@ -54,31 +76,42 @@ page 5232608 "BET FN Sales Agent Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Invoice List";
-                    ToolTip = 'Specifies the value of the Sales Invoices - All field';
-                }
-                field("Sales Return Orders - Open"; Rec."Sales Return Orders - Open")
-                {
-                    ApplicationArea = All;
-                    DrillDownPageID = "Sales Return Order List";
-                    ToolTip = 'Specifies the value of the Sales Return Orders - Open field';
-                }
-                field("Sales Credit Memos - Open"; Rec."Sales Credit Memos - Open")
-                {
-                    ApplicationArea = All;
-                    DrillDownPageID = "Sales Credit Memos";
-                    ToolTip = 'Specifies the value of the Sales Credit Memos - Open field';
+                    ToolTip = 'Specifies the value of the Sales Invoices - All field.';
                 }
                 field("Inv. need Freight Cost Check"; Rec."BET FN Invoice Nd Frt Cst Chk")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Invoice List";
-                    ToolTip = 'Specifies the value of the Inv. need Freight Cost Check field';
+                    ToolTip = 'Specifies the value of the Inv. need Freight Cost Check field.';
                 }
                 field("Shipped Not Invoiced"; Rec."BET FN Shipped Not Invoiced")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Shipments";
-                    ToolTip = 'Specifies the value of the Shipped Not Invoiced field';
+                    ToolTip = 'Specifies the value of the Shipped Not Invoiced field.';
+                }
+            }
+            cuegroup("Returns and Cr. Memos")
+            {
+                Caption = 'Returns and Cr. Memos';
+
+                field("Sales Return Orders - All"; Rec."BET FN Sales Return Order All")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "Sales Return Order List";
+                    ToolTip = 'Specifies the value of the Sales Return Order - All field.';
+                }
+                field("Sales Return Orders - Open"; Rec."Sales Return Orders - Open")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "Sales Return Order List";
+                    ToolTip = 'Specifies the value of the Sales Return Orders - Open field.';
+                }
+                field("Sales Credit Memos - All"; Rec."BET FN Sales Credit Memo All")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "Sales Credit Memos";
+                    ToolTip = 'Specifies the value of the Sales Credit Memos - All field.';
                 }
             }
             cuegroup(Print)
@@ -89,14 +122,14 @@ page 5232608 "BET FN Sales Agent Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Invoices";
                     LookupPageID = "Posted Sales Invoices";
-                    ToolTip = 'Specifies the value of the Posted Invoices to Print field';
+                    ToolTip = 'Specifies the value of the Posted Invoices to Print field.';
                 }
                 field("Posted Cr.Memos to Print"; Rec."BET FN Posted Cr Memos To Prt")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Credit Memos";
                     LookupPageID = "Posted Sales Credit Memos";
-                    ToolTip = 'Specifies the value of the Posted Cr.Memos to Print field';
+                    ToolTip = 'Specifies the value of the Posted Cr.Memos to Print field.';
                 }
             }
             cuegroup("Quality Checks")
@@ -107,86 +140,86 @@ page 5232608 "BET FN Sales Agent Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Quality Checksum";
                     LookupPageID = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Relased QC Documents field';
+                    ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
                 }
                 field("Not Finished QC Documents"; Rec."BET FN Not Finished QC Docs")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Quality Checksum";
                     LookupPageID = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Finished QC Documents field';
+                    ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
                 }
             }
         }
     }
 
-    actions
-    {
-        area(processing)
-        {
-            action("Set Up Cues")
-            {
-                ApplicationArea = Basic, Suite;
-                Caption = 'Set Up Cues';
-                Image = Setup;
-                ToolTip = 'Executes the Set Up Cues action';
+    // actions
+    // {
+    //     area(processing)
+    //     {
+    //         action("Set Up Cues")
+    //         {
+    //             ApplicationArea = Basic, Suite;
+    //             Caption = 'Set Up Cues';
+    //             Image = Setup;
+    //             ToolTip = 'Executes the Set Up Cues action.';
 
-                trigger OnAction()
-                var
-                    CuesAndKPIs_LC: Codeunit "Cues And KPIs";
-                    CueRecordRef_L: RecordRef;
-                begin
-                    CueRecordRef_L.GetTable(Rec);
-                    CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
-                end;
-            }
-            action("New Sales Order")
-            {
-                ApplicationArea = All;
-                Caption = 'New Sales Order';
-                Tooltip = 'New Sales Order';
-                Image = NewOrder;
-                RunObject = Page "Sales Order";
-                RunPageMode = Create;
-            }
-            action("New Customer")
-            {
-                ApplicationArea = All;
-                Caption = 'New Customer';
-                Tooltip = 'New Customer';
-                Image = NewCustomer;
-                RunObject = Page "Customer Card";
-                RunPageMode = Create;
-            }
-            action("New Sales Invoices")
-            {
-                ApplicationArea = All;
-                Caption = 'New Sales Invoices';
-                Tooltip = 'New Sales Invoices';
-                Image = NewSalesInvoice;
-                RunObject = Page "Sales Invoice";
-                RunPageMode = Create;
-            }
-            action("New Return Order")
-            {
-                ApplicationArea = All;
-                Caption = 'New Return Order';
-                Tooltip = 'New Return Order';
-                Image = ReturnOrder;
-                RunObject = Page "Sales Return Order";
-                RunPageMode = Create;
-            }
-            action("New Sales Credit Memo")
-            {
-                ApplicationArea = All;
-                Caption = 'New Sales Credit Memo';
-                Tooltip = 'New Sales Credit Memo';
-                Image = SalesCreditMemo;
-                RunObject = Page "Sales Credit Memo";
-                RunPageMode = Create;
-            }
-        }
-    }
+    //             trigger OnAction()
+    //             var
+    //                 CuesAndKPIs_LC: Codeunit "Cues And KPIs";
+    //                 CueRecordRef_L: RecordRef;
+    //             begin
+    //                 CueRecordRef_L.GetTable(Rec);
+    //                 CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
+    //             end;
+    //         }
+    //         action("New Sales Order")
+    //         {
+    //             ApplicationArea = All;
+    //             Caption = 'New Sales Order';
+    //             Image = NewOrder;
+    //             RunObject = Page "Sales Order";
+    //             RunPageMode = Create;
+    //             ToolTip = 'Executes the New Sales Order action.';
+    //         }
+    //         action("New Customer")
+    //         {
+    //             ApplicationArea = All;
+    //             Caption = 'New Customer';
+    //             Image = NewCustomer;
+    //             RunObject = Page "Customer Card";
+    //             RunPageMode = Create;
+    //             ToolTip = 'Executes the New Customer action.';
+    //         }
+    //         action("New Sales Invoices")
+    //         {
+    //             ApplicationArea = All;
+    //             Caption = 'New Sales Invoices';
+    //             Image = NewSalesInvoice;
+    //             RunObject = Page "Sales Invoice";
+    //             RunPageMode = Create;
+    //             ToolTip = 'Executes the New Sales Invoices action.';
+    //         }
+    //         action("New Return Order")
+    //         {
+    //             ApplicationArea = All;
+    //             Caption = 'New Return Order';
+    //             Image = ReturnOrder;
+    //             RunObject = Page "Sales Return Order";
+    //             RunPageMode = Create;
+    //             ToolTip = 'Executes the New Return Order action.';
+    //         }
+    //         action("New Sales Credit Memo")
+    //         {
+    //             ApplicationArea = All;
+    //             Caption = 'New Sales Credit Memo';
+    //             Image = SalesCreditMemo;
+    //             RunObject = Page "Sales Credit Memo";
+    //             RunPageMode = Create;
+    //             ToolTip = 'Executes the New Sales Credit Memo action.';
+    //         }
+    //     }
+    // }
 
     trigger OnOpenPage()
     begin
