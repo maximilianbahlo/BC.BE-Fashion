@@ -16,29 +16,30 @@ page 5232600 "BET FN Store Manager Role Ctr"
     {
         area(rolecenter)
         {
-            group(Control1900724808)
+            part("BET FN Store Manager Activs"; "BET FN Store Manager Activs")
             {
-                ShowCaption = false;
-                part(Control5079200; "BET FN Store Manager Activs")
-                {
-                    ApplicationArea = All;
-                }
-                systempart(Control1901420308; Outlook)
-                {
-                    ApplicationArea = All;
-                }
+                ApplicationArea = All;
             }
-            group(Control1900724708)
+            part("My Vendors"; "My Vendors")
             {
-                ShowCaption = false;
-                part(Control1905989608; "My Items")
-                {
-                    ApplicationArea = All;
-                }
-                systempart(Control1901377608; MyNotes)
-                {
-                    ApplicationArea = All;
-                }
+                ApplicationArea = All;
+            }
+            part("My Items"; "My Items")
+            {
+                ApplicationArea = All;
+            }
+            part("Report Inbox Part"; "Report Inbox Part")
+            {
+                ApplicationArea = All;
+            }
+            part("Power BI Report Spinner Part"; "Power BI Report Spinner Part")
+            {
+                ApplicationArea = All;
+            }
+            part(Control5079241; "Generic Chart")
+            {
+                ApplicationArea = All;
+                AccessByPermission = TableData "Acc. Schedule Name" = R;
             }
         }
     }
@@ -76,6 +77,74 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     Image = NewDocument;
                     RunObject = Page "BET FN Price Mgt";
                     RunPageMode = Create;
+                }
+            }
+        group(Tasks)
+            {
+                Caption = 'Tasks';
+                action("Sales per Location an Period")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sales per Location an Period';
+                    Tooltip = 'Sales per Location an Period';
+                    Image = Sales;
+                    RunObject = Page "BET FN Sales Per Loc And Prd";
+                }
+                action("Items b&y colours and sizes")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Items b&y colours and sizes';
+                    Tooltip = 'Items b&y colours and sizes';
+                    Image = ItemTrackingLines;
+                    RunObject = Page "BET FN Inventory Matrix";
+                }
+                action("Advanced Inventory Information")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Advanced Inventory Information';
+                    Tooltip = 'Advanced Inventory Information';
+                    Image = ItemTracing;
+                    RunObject = Page "BET FN Advanced Inventory Info";
+                }
+                action("Item Availibilitymatrix")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item Availibilitymatrix';
+                    Tooltip = 'Item Availibilitymatrix';
+                    Image = ItemAvailability;
+                    RunObject = Page "BET FN Item Availability Mtx";
+                }
+                action("Wholesale Availibility")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Wholesale Availibility';
+                    Tooltip = 'Wholesale Availibility';
+                    Image = ItemAvailability;
+                    RunObject = Page "BET FN Whole Sale Availability";
+                }
+                action("Purchase Order Statistic")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Purchase Order Statistic';
+                    Tooltip = 'Purchase Order Statistic';
+                    Image = Statistics;
+                    RunObject = Page "BET FN Purchase Ord Stats Fltr";
+                }
+                action("Item Search")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item Search';
+                    Tooltip = 'Item Search';
+                    Image = Item;
+                    RunObject = Page "BET FN Item Search";
+                }
+                action("Document Search")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Document Search';
+                    Tooltip = 'Document Search';
+                    Image = Find;
+                    RunObject = Page "BET FN Document Search Fashion";
                 }
             }
         }
@@ -160,139 +229,13 @@ page 5232600 "BET FN Store Manager Role Ctr"
             {
                 Caption = 'Master Datas';
                 Image = ReferenceData;
-                action(Items)
+                action(Locations)
                 {
                     ApplicationArea = All;
-                    Caption = 'Items';
-                    Tooltip = 'Items';
-                    RunObject = Page "Item List";
-                }
-                action("EAN List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'EANs';
-                    Tooltip = 'EANs';
-                    RunObject = Page "BET FN EAN List";
-                }
-                action(Division)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Divisions';
-                    Tooltip = 'Divisions';
-                    RunObject = Page "BET FN Division";
-                }
-                action("Main Waregroup")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Main Waregroups';
-                    Tooltip = 'Main Waregroups';
-                    RunObject = Page "BET FN Main Waregroup";
-                }
-                action("Item Categories")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Item Categories';
-                    Tooltip = 'Item Categories';
-                    RunObject = Page "Item Categories";
-                }
-                action("Brands List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Brands';
-                    Tooltip = 'Brands';
-                    RunObject = Page "BET FN Brands List";
-                }
-                action("Size Runs List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Size Runs';
-                    Tooltip = 'Size Runs';
-                    RunObject = Page "BET FN Size Run List";
-                }
-                action("Size List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sizes';
-                    Tooltip = 'Sizes';
-                    RunObject = Page "BET FN Size List";
-                }
-                action(Colours)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Colours';
-                    Tooltip = 'Colours';
-                    RunObject = Page "BET FN Colours";
-                }
-                action("Price Class")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Price Class';
-                    Tooltip = 'Price Class';
-                    RunObject = Page "BET FN Price Classification";
-                }
-                action("Rounded Prices List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Rounded Prices List';
-                    Tooltip = 'Rounded Prices List';
-                    RunObject = Page "BET FN Rounded Prices List";
-                }
-                action("Sales Bonus Codes")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales Bonus Codes';
-                    Tooltip = 'Sales Bonus Codes';
-                    RunObject = Page "BET FN Sales Bonus";
-                }
-                action("Label Type")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Label Type';
-                    Tooltip = 'Label Type';
-                    RunObject = Page "BET FN Label Type";
-                }
-                action("Fashion Dimensions")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Fashion Dimensions';
-                    Tooltip = 'Fashion Dimensions';
-                    RunObject = Page "BET FN Fashion Dimensions";
-                }
-                action(Seasons)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Seasons';
-                    Tooltip = 'Seasons';
-                    RunObject = Page "BET FN Season";
-                }
-                action("Location List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Location List';
-                    Tooltip = 'Location List';
-                    RunObject = Page "Location List";
-                }
-                action("Location Group")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Location Group';
-                    Tooltip = 'Location Group';
-                    RunObject = Page "BET FN Location Group";
-                }
-                action("Sales Zone")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales Zone';
-                    Tooltip = 'Sales Zone';
-                    RunObject = Page "BET FN Sales Zone";
-                }
-                action("Branch Ranking")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Branch Ranking';
-                    Tooltip = 'Branch Ranking';
-                    RunObject = Page "BET FN Branch Ranking";
-                }
+                    Caption = 'Locations';
+                    Tooltip = 'Locations';
+                    RunObject = page "Location List";
+                }                
                 action(Vendors)
                 {
                     ApplicationArea = All;
@@ -300,13 +243,146 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     Tooltip = 'Vendors';
                     RunObject = Page "Vendor List";
                 }
-                action(Customers)
+                action("Label Types")
                 {
                     ApplicationArea = All;
-                    Caption = 'Customers';
-                    Tooltip = 'Customers';
-                    RunObject = Page "Customer List";
+                    Caption = 'Label Types';
+                    Tooltip = 'Label Types';
+                    RunObject = Page "BET FN Label Type";
                 }
+                action(Models)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Models';
+                    Tooltip = 'Models';
+                    RunObject = Page "BET FN Model List";
+                }
+                // action(Items)
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Items';
+                //     Tooltip = 'Items';
+                //     RunObject = Page "Item List";
+                // }
+                // action("EAN List")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'EANs';
+                //     Tooltip = 'EANs';
+                //     RunObject = Page "BET FN EAN List";
+                // }
+                // action(Division)
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Divisions';
+                //     Tooltip = 'Divisions';
+                //     RunObject = Page "BET FN Division";
+                // }
+                // action("Main Waregroup")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Main Waregroups';
+                //     Tooltip = 'Main Waregroups';
+                //     RunObject = Page "BET FN Main Waregroup";
+                // }
+                // action("Item Categories")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Item Categories';
+                //     Tooltip = 'Item Categories';
+                //     RunObject = Page "Item Categories";
+                // }
+                // action("Brands List")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Brands';
+                //     Tooltip = 'Brands';
+                //     RunObject = Page "BET FN Brands List";
+                // }
+                // action("Size Runs List")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Size Runs';
+                //     Tooltip = 'Size Runs';
+                //     RunObject = Page "BET FN Size Run List";
+                // }
+                // action("Size List")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Sizes';
+                //     Tooltip = 'Sizes';
+                //     RunObject = Page "BET FN Size List";
+                // }
+                // action(Colours)
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Colours';
+                //     Tooltip = 'Colours';
+                //     RunObject = Page "BET FN Colours";
+                // }
+                // action("Price Class")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Price Class';
+                //     Tooltip = 'Price Class';
+                //     RunObject = Page "BET FN Price Classification";
+                // }
+                // action("Rounded Prices List")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Rounded Prices List';
+                //     Tooltip = 'Rounded Prices List';
+                //     RunObject = Page "BET FN Rounded Prices List";
+                // }
+                // action("Sales Bonus Codes")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Sales Bonus Codes';
+                //     Tooltip = 'Sales Bonus Codes';
+                //     RunObject = Page "BET FN Sales Bonus";
+                // }
+                // action("Fashion Dimensions")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Fashion Dimensions';
+                //     Tooltip = 'Fashion Dimensions';
+                //     RunObject = Page "BET FN Fashion Dimensions";
+                // }
+                // action(Seasons)
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Seasons';
+                //     Tooltip = 'Seasons';
+                //     RunObject = Page "BET FN Season";
+                // }
+                // action("Location Group")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Location Group';
+                //     Tooltip = 'Location Group';
+                //     RunObject = Page "BET FN Location Group";
+                // }
+                // action("Sales Zone")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Sales Zone';
+                //     Tooltip = 'Sales Zone';
+                //     RunObject = Page "BET FN Sales Zone";
+                // }
+                // action("Branch Ranking")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Branch Ranking';
+                //     Tooltip = 'Branch Ranking';
+                //     RunObject = Page "BET FN Branch Ranking";
+                // }
+                // action(Customers)
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Customers';
+                //     Tooltip = 'Customers';
+                //     RunObject = Page "Customer List";
+                // }
             }
             group("Posted Documents")
             {
@@ -340,6 +416,13 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     Caption = 'Posted Price Management';
                     Tooltip = 'Posted Price Management';
                     RunObject = Page "BET FN Posted Price Mgt Lt";
+                }
+                action("Package Archive")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Package Archive';
+                    Tooltip = 'Package Archive';
+                    RunObject = page "BET FN Package Archive List";
                 }
             }
             group("Control Lines")
@@ -389,6 +472,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     RunObject = Page "BET FN Control Line Co Setup";
                 }
             }
+            
         }
     }
 }
