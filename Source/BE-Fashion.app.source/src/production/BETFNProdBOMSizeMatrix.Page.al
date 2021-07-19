@@ -15,6 +15,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
     InsertAllowed = false;
     PageType = Worksheet;
     SourceTable = "BET FN Prod BOM Mtx Buf";
+
     SourceTableTemporary = true;
     UsageCategory = None;
 
@@ -1274,6 +1275,8 @@ page 5079419 "BET FN Prod BOM Size Matrix"
 
         Rec.Reset();
         TempProdBOMMatrixSize_GT.Copy(Rec, true);
+        Rec.SetFilter("Line Type", '<>%1', rec."Line Type"::Size);
+
     end;
 
     var
