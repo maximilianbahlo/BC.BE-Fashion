@@ -763,7 +763,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         if TempSalesHeader_GTT.FindSet() then
             repeat
                 SalesHeader_LT.Get(TempSalesHeader_GTT."Document Type", TempSalesHeader_GTT."No.");
-                ReleaseSalesDocument_LC.PerformManualRelease(SalesHeader_LT);  // Offene Auftragsköpfe wieder freigeben
+                if CheckCorrectedSalesHeaderForRelease(SalesHeader_LT) then // bei Auftragsmenge = 0 sonst Fehler
+                    ReleaseSalesDocument_LC.PerformManualRelease(SalesHeader_LT);  // Offene Auftragsköpfe wieder freigeben
             until TempSalesHeader_GTT.Next() = 0;
     end;
 
@@ -1022,5 +1023,38 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             exit(Input_P);
         exit('DEU');
     end;
+
+    /// <summary>
+    /// Checks whether a release is necessary / possible after posting the correction document.
+    /// </summary>
+    /// <param name="SalesHeader_PT">The sales header.</param>
+    /// <returns>True if corrected. False otherwise.</returns>
+    procedure CheckCorrectedSalesHeaderForRelease(VAR SalesHeader_PT: Record "Sales Header"): Boolean
+    begin
+        //nach erfolgter Korrektur prüfen, ob VK Auftrag freigebgeben werden darf 
+        SalesHeader_PT.TestField("Document Type", SalesHeader_PT."Document Type"::Order);
+        exit(CheckQuantityCorrectedSalesOrder(SalesHeader_PT));
+
+    end;
+
+    /// <summary>
+    /// Checks the total quantity of the corrected sales order.
+    /// Must not be zero, otherwise error in release.
+    /// </summary>
+    /// <param name="SalesHeader_PT">The sales header.</param>
+    /// <returns>True if sales line is not empty. False otherwise.</returns>
+    procedure CheckQuantityCorrectedSalesOrder(VAR SalesHeader_PT: Record "Sales Header"): Boolean
+    var
+        SalesLine_LT: Record "Sales Line";
+    begin
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        SalesLine_LT.SetFilter(Type, '>%1', 0);
+        SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
+        exit(not SalesLine_LT.IsEmpty());
+    end;
+
+
 }
 
