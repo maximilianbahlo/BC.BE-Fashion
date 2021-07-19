@@ -243,7 +243,6 @@ page 5138707 "BET FN Fashion Documents"
                 Caption = 'Take Picture';
                 Image = Camera;
                 ToolTip = 'Activate the camera on the device.';
-                Visible = CameraIsAvailable_G;
 
                 trigger OnAction()
                 var
@@ -317,12 +316,8 @@ page 5138707 "BET FN Fashion Documents"
     end;
 
     trigger OnOpenPage()
-    var
-        Camera: Codeunit Camera;
     begin
         CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourcePage);
-
-        CameraIsAvailable_G := Camera.IsAvailable();
     end;
 
     var
