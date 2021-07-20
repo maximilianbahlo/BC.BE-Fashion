@@ -77,7 +77,7 @@ page 5407676 "BET FN MDE Put Away"
                 ApplicationArea = All;
                 Caption = 'Barcode';
                 Editable = false;
-                ToolTip = 'Specifies the current Barcode';
+                ToolTip = 'Specifies the current Barcode.';
             }
             field(ItemDescription; TempMDEProcess_GTT."Item Description" + ' ' + TempMDEProcess_GTT."Colour Description" + ' ' + TempMDEProcess_GTT.Size)
             {
@@ -219,8 +219,8 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Title(ScanLocationLbl);
-        CurrPage.BETADDScanField.Enable();
+        CurrPage.BETADDScanField.Caption(ScanLocationLbl);
+        CurrPage.BETADDScanField.Create();
     end;
 
     /// <summary>
@@ -288,7 +288,7 @@ page 5407676 "BET FN MDE Put Away"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -299,8 +299,6 @@ page 5407676 "BET FN MDE Put Away"
         Sleep(50); // Sound vollständig abspielen
 
         case ErrorOption_G of
-            ErrorOption_G::"Ungültiger Wert":
-                Message_P := ScanValueIsNotValidErr;
             ErrorOption_G::Lagerort:
                 Message_P := ChooseLocationErr;
             ErrorOption_G::"Fehler in CU":
@@ -327,9 +325,9 @@ page 5407676 "BET FN MDE Put Away"
     local procedure UpdatePutBox()
     begin
         if TempMDEProcess_GTT.Barcode = '' then begin
-            CurrPage.BETADDScanField.Title('Scanne/Erfasse Barcode');
+            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Barcode');
         end else begin
-            CurrPage.BETADDScanField.Title('Scanne/Erfasse Stellplatz');
+            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Stellplatz');
         end;
     end;
 

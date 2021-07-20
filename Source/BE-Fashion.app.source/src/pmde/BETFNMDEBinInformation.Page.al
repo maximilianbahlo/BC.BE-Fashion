@@ -143,8 +143,8 @@ page 5407721 "BET FN MDE Bin Information"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
-        CurrPage.BETADDScanField.Enable();
+        CurrPage.BETADDScanField.Caption(MDEInformationMgt_GC.GetMDEScanTitle());
+        CurrPage.BETADDScanField.Create();
     end;
 
     /// <summary>
@@ -167,7 +167,7 @@ page 5407721 "BET FN MDE Bin Information"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)

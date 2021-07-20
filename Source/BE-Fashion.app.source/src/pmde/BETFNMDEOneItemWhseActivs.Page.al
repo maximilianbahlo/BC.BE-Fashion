@@ -298,18 +298,18 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     local procedure InitializeScanField()
     begin
         if TempMDEProcess_GTT."Container No." = '' then begin
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title(RecordContainerLbl);
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption(RecordContainerLbl);
+            CurrPage.BETADDScanField.Create();
         end else begin
             if (TempMDEProcess_GTT."Source Document No." <> '') and (TempMDEProcess_GTT."Picking Carriage No." <> '') then begin
-                CurrPage.BETADDScanField.Text('');
-                CurrPage.BETADDScanField.Title(RecordBinLbl);
-                CurrPage.BETADDScanField.Enable();
+                CurrPage.BETADDScanField.Value('');
+                CurrPage.BETADDScanField.Caption(RecordBinLbl);
+                CurrPage.BETADDScanField.Create();
             end else begin
-                CurrPage.BETADDScanField.Text('');
-                CurrPage.BETADDScanField.Title(ScanRecordPickingCarriageLbl);
-                CurrPage.BETADDScanField.Enable();
+                CurrPage.BETADDScanField.Value('');
+                CurrPage.BETADDScanField.Caption(ScanRecordPickingCarriageLbl);
+                CurrPage.BETADDScanField.Create();
             end;
         end;
     end;
@@ -363,7 +363,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -399,23 +399,23 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     local procedure UpdatePutBox()
     begin
         if TempMDEProcess_GTT."Picking Carriage No." = '' then begin
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title('Scanne/Erfasse Waagennummer');
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Waagennummer');
             CurrPage.BETADDScanField.Enable();
         end else
             if TempMDEProcess_GTT."Container No." = '' then begin
-                CurrPage.BETADDScanField.Text('');
-                CurrPage.BETADDScanField.Title('Erfasse Behälternr.');
+                CurrPage.BETADDScanField.Value('');
+                CurrPage.BETADDScanField.Caption('Erfasse Behälternr.');
                 CurrPage.BETADDScanField.Enable();
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.BETADDScanField.Text('');
-                    CurrPage.BETADDScanField.Title('Erfasse Stellplatz');
+                    CurrPage.BETADDScanField.Value('');
+                    CurrPage.BETADDScanField.Caption('Erfasse Stellplatz');
                     CurrPage.BETADDScanField.Enable();
                 end else
                     if TempMDEProcess_GTT.Barcode = '' then begin
-                        CurrPage.BETADDScanField.Text('');
-                        CurrPage.BETADDScanField.Title('Erfasse Barcode');
+                        CurrPage.BETADDScanField.Value('');
+                        CurrPage.BETADDScanField.Caption('Erfasse Barcode');
                         CurrPage.BETADDScanField.Enable();
                     end;
             end;

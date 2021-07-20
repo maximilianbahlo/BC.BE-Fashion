@@ -262,14 +262,15 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         if TempMDEProcess_GTT."Location Code" <> '' then begin
             ScanState_G := ScanState_G::Bin;
 
-            CurrPage.BETADDScanField.Title(BinLbl);
+            CurrPage.BETADDScanField.Caption(BinLbl);
             CurrPage.BETADDScanField.Focus();
         end else begin
             ScanState_G := ScanState_G::Location;
 
-            CurrPage.BETADDScanField.Title(LocationLbl);
+            CurrPage.BETADDScanField.Caption(LocationLbl);
             CurrPage.BETADDScanField.Focus();
         end;
+        CurrPage.BETADDScanField.Create();
         Cancel_G := false;
     end;
 
@@ -319,8 +320,8 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     begin
         if MDEPhysInventoryMgt_LC.BinCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET ADD AudioType"::Success);
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title(ItemLbl);
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption(ItemLbl);
             ScanState_G := ScanState_G::Item;
         end else begin
             Message(ErrorMessage_L);
@@ -340,7 +341,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -353,14 +354,14 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             PlaySound(Enum::"BET ADD AudioType"::Success);
             CurrPage.BETADDButton.Text(RegisterLbl);
 
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title(BinLbl);
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption(BinLbl);
             ScanState_G := ScanState_G::Bin;
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure ShowScanResult(var MDEProcess_PT: Record "BET FN MDE Process")
@@ -394,7 +395,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         if MDEPhysInventoryMgt_LC.RegisterWhsePhysInvt(MDEProcess_PT, TempMDEProcess_GTT) then begin
             Message(PhysInvtRegisteredMsg);
             ScanState_G := ScanState_G::Bin;
-            CurrPage.BETADDScanField.Title(BinLbl);
+            CurrPage.BETADDScanField.Caption(BinLbl);
             CurrPage.BETADDToggleSwitch.State(false);
             Cancel_G := false;
         end;

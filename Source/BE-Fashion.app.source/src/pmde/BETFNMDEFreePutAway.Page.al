@@ -203,8 +203,8 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Title(ScanLocationLbl);
-        CurrPage.BETADDScanField.Enable();
+        CurrPage.BETADDScanField.Caption(ScanLocationLbl);
+        CurrPage.BETADDScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -258,7 +258,7 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -297,12 +297,12 @@ page 5407678 "BET FN MDE Free Put Away"
     local procedure UpdatePutBox()
     begin
         if TempMDEProcess_GTT."Transfer Bin Code" = '' then begin
-            CurrPage.BETADDScanField.Title('Scanne/Erfasse Quell-Stellplatz');
+            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Quell-Stellplatz');
         end else
             if TempMDEProcess_GTT.Barcode = '' then begin
-                CurrPage.BETADDScanField.Title('Scanne/Erfasse Barcode');
+                CurrPage.BETADDScanField.Caption('Scanne/Erfasse Barcode');
             end else begin
-                CurrPage.BETADDScanField.Title('Scanne/Erfasse Ziel-Stellplatz');
+                CurrPage.BETADDScanField.Caption('Scanne/Erfasse Ziel-Stellplatz');
             end;
     end;
 

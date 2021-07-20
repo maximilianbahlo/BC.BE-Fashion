@@ -344,12 +344,11 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     begin
         //wenn alles befüllt, dann direkt starte mit Container oder EAN
         if (TempMDEProcess_GTT."Source Document No." <> '') and (TempMDEProcess_GTT."Picking Carriage No." <> '') then begin
-            CurrPage.BETADDScanField.Title(RecordBinLbl);
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETADDScanField.Caption(RecordBinLbl);
         end else begin
-            CurrPage.BETADDScanField.Title(ScanRecordPickingCarriageLbl);
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETADDScanField.Caption(ScanRecordPickingCarriageLbl);
         end;
+        CurrPage.BETADDScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -401,7 +400,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Title('');
+        CurrPage.BETADDScanField.Caption('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -437,22 +436,22 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     local procedure UpdatePutBox()
     begin
         if TempMDEProcess_GTT."Picking Carriage No." = '' then begin
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title('Scanne/Erfasse Waagennummer');
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Waagennummer');
             CurrPage.BETADDScanField.Enable();
         end else
             if TempMDEProcess_GTT."Bin Code" = '' then begin
-                CurrPage.BETADDScanField.Text('');
-                CurrPage.BETADDScanField.Title('Erfasse Stellplatz');
+                CurrPage.BETADDScanField.Value('');
+                CurrPage.BETADDScanField.Caption('Erfasse Stellplatz');
                 CurrPage.BETADDScanField.Enable();
             end else
                 if TempMDEProcess_GTT.Barcode = '' then begin
-                    CurrPage.BETADDScanField.Text('');
-                    CurrPage.BETADDScanField.Title('Erfasse Barcode');
+                    CurrPage.BETADDScanField.Value('');
+                    CurrPage.BETADDScanField.Caption('Erfasse Barcode');
                     CurrPage.BETADDScanField.Enable();
                 end else begin
-                    CurrPage.BETADDScanField.Text('');
-                    CurrPage.BETADDScanField.Title('Erfasse Behälternr.');
+                    CurrPage.BETADDScanField.Value('');
+                    CurrPage.BETADDScanField.Caption('Erfasse Behälternr.');
                     CurrPage.BETADDScanField.Enable();
                 end;
     end;

@@ -363,21 +363,18 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
         if FromExternal_G then begin
             if TempMDEProcess_GTT."Curr. Package to Pick in" = '' then begin
-                CurrPage.BETADDScanField.Title(RegisterPackageLbl);
-                CurrPage.BETADDScanField.Enable();
+                CurrPage.BETADDScanField.Caption(RegisterPackageLbl);
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.BETADDScanField.Title(RecordBinLbl);
-                    CurrPage.BETADDScanField.Enable();
+                    CurrPage.BETADDScanField.Caption(RecordBinLbl);
                 end else begin
-                    CurrPage.BETADDScanField.Title(RecordBarcodeLbl);
-                    CurrPage.BETADDScanField.Enable();
+                    CurrPage.BETADDScanField.Caption(RecordBarcodeLbl);
                 end;
             end;
         end else begin
-            CurrPage.BETADDScanField.Title(ScanRecordPickLbl);
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETADDScanField.Caption(ScanRecordPickLbl);
         end;
+        CurrPage.BETADDScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -469,7 +466,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -519,22 +516,22 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     local procedure UpdatePutBoxID()
     begin
         if TempMDEProcess_GTT."Source Document No." = '' then begin
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title('Scanne/Erfasse Kommissionierung');
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Kommissionierung');
             CurrPage.BETADDScanField.Enable();
         end else
             if TempMDEProcess_GTT."Curr. Package to Pick in" = '' then begin
-                CurrPage.BETADDScanField.Text('');
-                CurrPage.BETADDScanField.Title('Registriere Paket');
+                CurrPage.BETADDScanField.Value('');
+                CurrPage.BETADDScanField.Caption('Registriere Paket');
                 CurrPage.BETADDScanField.Enable();
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.BETADDScanField.Text('');
-                    CurrPage.BETADDScanField.Title('Erfasse Stellplatz');
+                    CurrPage.BETADDScanField.Value('');
+                    CurrPage.BETADDScanField.Caption('Erfasse Stellplatz');
                     CurrPage.BETADDScanField.Enable();
                 end else begin
-                    CurrPage.BETADDScanField.Text('');
-                    CurrPage.BETADDScanField.Title('Erfasse Barcode');
+                    CurrPage.BETADDScanField.Value('');
+                    CurrPage.BETADDScanField.Caption('Erfasse Barcode');
                     CurrPage.BETADDScanField.Enable();
                 end;
             end;

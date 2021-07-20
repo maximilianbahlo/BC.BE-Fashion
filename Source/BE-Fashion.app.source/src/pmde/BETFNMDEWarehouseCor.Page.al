@@ -322,7 +322,8 @@ page 5407716 "BET FN MDE Warehouse Cor"
             end;
         end;
 
-        CurrPage.BETADDScanField.Text(Text_L);
+        CurrPage.BETADDScanField.Value(Text_L);
+        CurrPage.BETADDScanField.Create();
         NegAdjustment_G := true;
         Cancel_G := false;
     end;
@@ -391,8 +392,8 @@ page 5407716 "BET FN MDE Warehouse Cor"
     begin
         if MDEWarehouseCorrectionMgt_LC.BinCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET ADD AudioType"::Success);
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title(ItemLbl);
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption(ItemLbl);
             ScanState_G := ScanState_G::Item;
         end else begin
             Message(ErrorMessage_L);
@@ -412,7 +413,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -436,14 +437,14 @@ page 5407716 "BET FN MDE Warehouse Cor"
 
             CurrPage.BETADDButton.Text(PostLbl);
 
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title(BinLbl);
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption(BinLbl);
             ScanState_G := ScanState_G::Bin;
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure ShowScanResult(var MDEProcess_PT: Record "BET FN MDE Process")
@@ -489,7 +490,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
         MDEWarehouseCorrectionMgt_LC: Codeunit "BET FN MDE Warehouse Cor Mgt";
     begin
         if MDEWarehouseCorrectionMgt_LC.SelectLocation(MDEProcess_PT) then begin
-            CurrPage.BETADDScanField.Text('');
+            CurrPage.BETADDScanField.Value('');
             SetScanStateFromLocation(MDEProcess_PT);
         end;
     end;
@@ -508,10 +509,10 @@ page 5407716 "BET FN MDE Warehouse Cor"
     begin
         Location_LT.Get(MDEProcess_PT."Location Code");
         if Location_LT."Bin Mandatory" then begin
-            CurrPage.BETADDScanField.Title(BinLbl);
+            CurrPage.BETADDScanField.Caption(BinLbl);
             ScanState_G := ScanState_G::Bin;
         end else begin
-            CurrPage.BETADDScanField.Title(ItemLbl);
+            CurrPage.BETADDScanField.Caption(ItemLbl);
             ScanState_G := ScanState_G::Item;
         end;
     end;

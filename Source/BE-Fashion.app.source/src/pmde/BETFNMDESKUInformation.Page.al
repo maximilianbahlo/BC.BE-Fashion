@@ -173,8 +173,8 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetMDEScanTitle());
-        CurrPage.BETADDScanField.Enable();
+        CurrPage.BETADDScanField.Caption(MDEInformationMgt_GC.GetMDEScanTitle());
+        CurrPage.BETADDScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -214,7 +214,7 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -248,7 +248,7 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure UpdatePutBox()
     begin
-        CurrPage.BETADDScanField.Text('Scanne/Erfasse Barcode');
+        CurrPage.BETADDScanField.Value('Scanne/Erfasse Barcode');
     end;
 
     #region Scan

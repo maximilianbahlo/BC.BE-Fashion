@@ -145,8 +145,8 @@ page 5407725 "BET FN MDE Picking Carrg Info"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Title(MDEInformationMgt_GC.GetPickingCarriageCaption());
-        CurrPage.BETADDScanField.Enable();
+        CurrPage.BETADDScanField.Caption(MDEInformationMgt_GC.GetPickingCarriageCaption());
+        CurrPage.BETADDScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -169,7 +169,7 @@ page 5407725 "BET FN MDE Picking Carrg Info"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)

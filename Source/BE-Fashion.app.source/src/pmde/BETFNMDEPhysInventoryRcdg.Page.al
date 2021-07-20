@@ -256,11 +256,12 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         //Anzeige je Nach Status
         if TempMDEProcess_GTT."Location Code" <> '' then begin
             ScanState_G := ScanState_G::"Phys.Inventory";
-            CurrPage.BETADDScanField.Title(ChooseWarehouseReceiptLbl);
+            CurrPage.BETADDScanField.Caption(ChooseWarehouseReceiptLbl);
         end else begin
             ScanState_G := ScanState_G::Location;
-            CurrPage.BETADDScanField.Title(LocationLbl);
+            CurrPage.BETADDScanField.Caption(LocationLbl);
         end;
+        CurrPage.BETADDScanField.Create();
         Cancel_G := false;
     end;
 
@@ -313,7 +314,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -325,14 +326,14 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             PlaySound(Enum::"BET ADD AudioType"::Success);
             CurrPage.BETADDButton.Text(InventoryOrderLbl);
 
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title(InventoryOrderLbl);
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption(InventoryOrderLbl);
             ScanState_G := ScanState_G::"Phys.Inventory";
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure PhysInventoryScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -344,14 +345,14 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             PlaySound(Enum::"BET ADD AudioType"::Success);
             CurrPage.BETADDButton.Text(newRecordingLbl);
 
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title(RecordingLbl);
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption(RecordingLbl);
             ScanState_G := ScanState_G::Recording;
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure RecordingScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -363,15 +364,15 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             PlaySound(Enum::"BET ADD AudioType"::Success);
             CurrPage.BETADDButton.Text(newRecordingLbl);
 
-            CurrPage.BETADDScanField.Text('');
-            CurrPage.BETADDScanField.Title(ItemLbl);
+            CurrPage.BETADDScanField.Value('');
+            CurrPage.BETADDScanField.Caption(ItemLbl);
 
             ScanState_G := ScanState_G::Item;
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
-        CurrPage.BETADDScanField.Text('');
+        CurrPage.BETADDScanField.Value('');
     end;
 
     local procedure ShowScanResult(var MDEProcess_PT: Record "BET FN MDE Process")

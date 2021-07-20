@@ -335,7 +335,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         Caption_L: Label 'Scanfield';
                     begin
-                        CurrPage."BET ADD ScanField".Title(Caption_L);
+                        CurrPage."BET ADD ScanField".Caption(Caption_L);
+                        CurrPage."BET ADD ScanField".Create();
                     end;
 
                     trigger OnValidate(Value: Text)
