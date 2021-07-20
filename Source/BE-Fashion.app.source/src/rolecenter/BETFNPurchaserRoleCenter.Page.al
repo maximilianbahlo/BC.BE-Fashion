@@ -142,7 +142,8 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Advice Import Info';
                     Image = Item;
-                    RunObject = Page "BET FN Advice Import Info Fltr";
+                    // RunObject = Page "BET FN Advice Import Info Fltr";
+                    RunObject = Codeunit "BET FN Advice Import Info Mgt";
                     ToolTip = 'Specifies the Advice Import Info action.';
                 }
             }
@@ -172,14 +173,6 @@ page 5232602 "BET FN Purchaser Role Center"
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
                     ToolTip = 'Specifies the Fashion Setup action.';
-                }
-                action("Shipping Agt Serv Opts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Shipping Agent Service Options';
-                    Image = Setup;
-                    RunObject = Page "BET FN Shipping Agt Serv Opts";
-                    ToolTip = 'Specifies the Shipping Agent Service Options action.';
                 }
             }
             group(History)
@@ -464,6 +457,15 @@ page 5232602 "BET FN Purchaser Role Center"
                     Caption = 'Quality Check Ratings';
                     RunObject = Page "BET FN Quality Check Ratings";
                     ToolTip = 'Specifies the Quality Check Ratings action.';
+                }
+                
+                action("Shipping Agt Serv Opts")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Shipping Agent Service Options';
+                    Image = Setup;
+                    RunObject = Page "BET FN Shipping Agt Serv Opts";
+                    ToolTip = 'Specifies the Shipping Agent Service Options action.';
                 }
             }
             group("Control Lines")
