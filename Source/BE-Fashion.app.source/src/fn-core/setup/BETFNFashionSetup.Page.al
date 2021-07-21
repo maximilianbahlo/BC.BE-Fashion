@@ -665,16 +665,21 @@ page 5079200 "BET FN Fashion Setup"
                     Tooltip = 'Specifies the number-series for Collective Invoices.';
                 }
                 #region [scancheck]
-                field("Restacking Nos."; Rec."Restacking Nos.")
+                field("Scan Check Nos."; Rec."Scan Check Nos.")
                 {
-                    ToolTip = 'Specifies the Restacking Nos.';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the number-series for Scan Check.';
                 }
                 #endregion [scancheck]
                 #region [restacking]
+                field("Restacking Nos."; Rec."Restacking Nos.")
+                {
+                    ToolTip = 'Specifies the number-series for Restacking.';
+                    ApplicationArea = All;
+                }
                 field("Restacking Scan Nos."; Rec."Restacking Scan Nos.")
                 {
-                    ToolTip = 'Specifies the Restacking Scan Nos.';
+                    ToolTip = 'Specifies the number-series for Restacking Scan.';
                     ApplicationArea = All;
                 }
                 #endregion [restacking]

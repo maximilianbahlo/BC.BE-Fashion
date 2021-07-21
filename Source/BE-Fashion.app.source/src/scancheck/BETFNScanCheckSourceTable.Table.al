@@ -1,10 +1,6 @@
 /// <summary>
-/// [scancheck]
-/// Modules: 
-/// </summary>
-/// <summary>
 /// 
-/// Modules: [scancheck]
+/// Modules: [scancheck] [pmde]
 /// </summary>
 table 5407680 "BET FN Scan Check Source Table"
 {

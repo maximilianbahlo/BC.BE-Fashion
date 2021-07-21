@@ -1,10 +1,6 @@
 /// <summary>
-/// [scancheck]
-/// Modules: 
-/// </summary>
-/// <summary>
 /// 
-/// Modules: [scancheck]
+/// Modules: [scancheck] [pmde]
 /// </summary>
 page 5407682 "BET FN Scan Check"
 {
@@ -69,7 +65,7 @@ page 5407682 "BET FN Scan Check"
                             CurrPage.Update(false);
                             //CurrPage.SubPage.Page.UpdateSubPage;
 
-                            // CurrPage.PingPong.Ping(0);
+                            CurrPage.BETADDFocusHandler.Focus('Scan');
                         end;
                     }
                     field(Cancel_G; Cancel_G)
@@ -92,25 +88,10 @@ page 5407682 "BET FN Scan Check"
                         end;
                     }
                 }
-                // usercontrol(FocusHandler; "Beterna.NavAddins.FocusHandler")
-                // {
-
-                //     trigger AddinReady(sender: Variant; e: DotNet EventArgs)
-                //     begin
-                //     end;
-                // }
-                // usercontrol(PingPong; "Microsoft.Dynamics.Nav.Client.PingPong")
-                // {
-
-                //     trigger AddInReady()
-                //     begin
-                //     end;
-
-                //     trigger Pong()
-                //     begin
-                //         CurrPage.FocusHandler.SelectControl(Page::"Scan Check", 5079217);
-                //     end;
-                // }
+                usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
+                {
+                    ApplicationArea = All;
+                }
             }
             group(Allgemein)
             {

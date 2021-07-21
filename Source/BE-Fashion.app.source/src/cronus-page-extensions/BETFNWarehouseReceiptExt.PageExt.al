@@ -348,6 +348,24 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     Message(IdentNumbersCreatedMsg);
                 end;
             }
+            action("BET FN Scan Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Scan Document';
+                ToolTip = 'Specifies the Scan Document.';
+                Image = Check;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+
+                trigger OnAction()
+                var
+                    ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
+                begin
+                    ScanCheckMgt_LC.CreateScanDocument(Rec, true);
+                end;
+            }
         }
         addlast(navigation)
         {

@@ -1,8 +1,4 @@
 /// <summary>
-/// [scancheck]
-/// Modules: 
-/// </summary>
-/// <summary>
 /// 
 /// Modules: [scancheck] [pmde]
 /// </summary>
@@ -93,95 +89,106 @@ page 5407685 "BET FN Scan Check Brick"
             group(Allgemein)
             {
                 Editable = false;
-                group(Control50034)
+
+                usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
+                {
+                    ApplicationArea = All;
+                }
+
+                group(Info)
                 {
                     ShowCaption = false;
-                    field(ScanCheckHeaderDocumentNo; ScanCheckHeader_GT."Document No.")
+                    group(Control50034)
                     {
-                        Tooltip = 'Specifies the the scan check header document no.';
-                        ApplicationArea = All;
-                        Caption = 'Scan-Dokumentnr.';
-                        Visible = false;
+                        ShowCaption = false;
+                        field(ScanCheckHeaderDocumentNo; ScanCheckHeader_GT."Document No.")
+                        {
+                            Tooltip = 'Specifies the the scan check header document no.';
+                            ApplicationArea = All;
+                            Caption = 'Scan-Dokumentnr.';
+                            Visible = false;
+                        }
+                        field(SourceTable_G; SourceTable_G)
+                        {
+                            Tooltip = 'Specifies the value of the source table field.';
+                            ApplicationArea = All;
+                            Caption = 'Source Document';
+                            Importance = Promoted;
+                        }
+                        field(ScanCheckHeaderSourceNo; ScanCheckHeader_GT."Source No.")
+                        {
+                            Tooltip = 'Specifies the the scan check header source no.';
+                            ApplicationArea = All;
+                            Caption = 'Belegnr.';
+                            Importance = Promoted;
+                        }
+                        field(InfoField1; InfoField_G[1])
+                        {
+                            Tooltip = 'Specifies the value of the information field.';
+                            ApplicationArea = All;
+                            CaptionClass = InfoCaption_G[1];
+                            Importance = Promoted;
+                            Visible = InfoField1Vis_G;
+                        }
+                        field(InfoField2; InfoField_G[2])
+                        {
+                            Tooltip = 'Specifies the value of the information field.';
+                            ApplicationArea = All;
+                            CaptionClass = InfoCaption_G[2];
+                            Importance = Promoted;
+                            Visible = InfoField2Vis_G;
+                        }
+                        field(InfoField3; InfoField_G[3])
+                        {
+                            Tooltip = 'Specifies the value of the information field.';
+                            ApplicationArea = All;
+                            CaptionClass = InfoCaption_G[3];
+                            Importance = Promoted;
+                            Visible = InfoField3Vis_G;
+                        }
+                        field(InfoField4; InfoField_G[4])
+                        {
+                            Tooltip = 'Specifies the value of the information field.';
+                            ApplicationArea = All;
+                            CaptionClass = InfoCaption_G[4];
+                            Importance = Promoted;
+                            Visible = InfoField4Vis_G;
+                        }
                     }
-                    field(SourceTable_G; SourceTable_G)
+                    group(Status)
                     {
-                        Tooltip = 'Specifies the value of the source table field.';
-                        ApplicationArea = All;
-                        Caption = 'Source Document';
-                        Importance = Promoted;
-                    }
-                    field(ScanCheckHeaderSourceNo; ScanCheckHeader_GT."Source No.")
-                    {
-                        Tooltip = 'Specifies the the scan check header source no.';
-                        ApplicationArea = All;
-                        Caption = 'Belegnr.';
-                        Importance = Promoted;
-                    }
-                    field(InfoField1; InfoField_G[1])
-                    {
-                        Tooltip = 'Specifies the value of the information field.';
-                        ApplicationArea = All;
-                        CaptionClass = InfoCaption_G[1];
-                        Importance = Promoted;
-                        Visible = InfoField1Vis_G;
-                    }
-                    field(InfoField2; InfoField_G[2])
-                    {
-                        Tooltip = 'Specifies the value of the information field.';
-                        ApplicationArea = All;
-                        CaptionClass = InfoCaption_G[2];
-                        Importance = Promoted;
-                        Visible = InfoField2Vis_G;
-                    }
-                    field(InfoField3; InfoField_G[3])
-                    {
-                        Tooltip = 'Specifies the value of the information field.';
-                        ApplicationArea = All;
-                        CaptionClass = InfoCaption_G[3];
-                        Importance = Promoted;
-                        Visible = InfoField3Vis_G;
-                    }
-                    field(InfoField4; InfoField_G[4])
-                    {
-                        Tooltip = 'Specifies the value of the information field.';
-                        ApplicationArea = All;
-                        CaptionClass = InfoCaption_G[4];
-                        Importance = Promoted;
-                        Visible = InfoField4Vis_G;
+                        Caption = 'Status';
+                        field(ScanFinished; ScanCheckHeader_GT."Scan Finished")
+                        {
+                            Tooltip = 'Specifies the value of the Scan Finished field.';
+                            ApplicationArea = All;
+                            Caption = 'Scan Finished';
+                            Editable = false;
+                        }
+                        field(ApprovalNeeded; ScanCheckHeader_GT."Approval needed")
+                        {
+                            Tooltip = 'Specifies the value of the Approval needed field.';
+                            ApplicationArea = All;
+                            Caption = 'Approval needed';
+                            Editable = false;
+                        }
+                        field(DocumentApproved; ScanCheckHeader_GT."Document is approved")
+                        {
+                            Tooltip = 'Specifies the value of the Document is approved field.';
+                            ApplicationArea = All;
+                            Caption = 'Document is approved';
+                            Editable = false;
+                        }
+                        field(DocumentPosted; ScanCheckHeader_GT."Document Posted")
+                        {
+                            Tooltip = 'Specifies the value of the Document Posted field.';
+                            ApplicationArea = All;
+                            Caption = 'Document Posted';
+                            Editable = false;
+                        }
                     }
                 }
-                group(Status)
-                {
-                    Caption = 'Status';
-                    field(ScanFinished; ScanCheckHeader_GT."Scan Finished")
-                    {
-                        Tooltip = 'Specifies the value of the Scan Finished field.';
-                        ApplicationArea = All;
-                        Caption = 'Scan Finished';
-                        Editable = false;
-                    }
-                    field(ApprovalNeeded; ScanCheckHeader_GT."Approval needed")
-                    {
-                        Tooltip = 'Specifies the value of the Approval needed field.';
-                        ApplicationArea = All;
-                        Caption = 'Approval needed';
-                        Editable = false;
-                    }
-                    field(DocumentApproved; ScanCheckHeader_GT."Document is approved")
-                    {
-                        Tooltip = 'Specifies the value of the Document is approved field.';
-                        ApplicationArea = All;
-                        Caption = 'Document is approved';
-                        Editable = false;
-                    }
-                    field(DocumentPosted; ScanCheckHeader_GT."Document Posted")
-                    {
-                        Tooltip = 'Specifies the value of the Document Posted field.';
-                        ApplicationArea = All;
-                        Caption = 'Document Posted';
-                        Editable = false;
-                    }
-                }
+
                 group(Control50023)
                 {
                     ShowCaption = false;
@@ -220,10 +227,6 @@ page 5407685 "BET FN Scan Check Brick"
                         ApplicationArea = All;
                         BlankZero = true;
                         Caption = 'Differenzmenge';
-                    }
-                    usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
-                    {
-                        ApplicationArea = All;
                     }
                 }
             }
