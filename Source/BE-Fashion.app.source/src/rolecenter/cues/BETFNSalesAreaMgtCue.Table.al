@@ -15,12 +15,38 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
+        field(11; "Location Filter"; Code[10])
+        {
+            Caption = 'Location Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(20; "Date Filter"; Date)
         {
-
             Caption = 'Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
+        }
+        field(53; "Transfer Orders All"; Integer)
+        {
+            CalcFormula = Count("Transfer Header");
+            Caption = 'Transfer Orders - All';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(59; "Item Restacking"; Integer)
+        {
+            CalcFormula = Count("BET FN Item Restg Header");
+            Caption = 'Item Restacking';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(62; "Purchase Orders All"; Integer)
+        {
+            CalcFormula = Count("Purchase Header" WHERE("Document Type" = CONST(Order)));
+            Caption = 'Purchase Orders - All';
+            Editable = false;
+            FieldClass = FlowField;
         }
         field(100; "Label Print Jobs - All"; Integer)
         {
@@ -30,17 +56,16 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(101; "Label Print Jobs - To Print"; Integer)
+        field(101; "Label Print Jobs Released"; Integer)
         {
             CalcFormula = Count("BET FN Label Print Job Header" WHERE(Status = CONST(Released)));
-            Caption = 'Label Print Jobs - To Print';
+            Caption = 'Label Print Jobs - Released';
             Description = 'beterna THK 17.04.20';
             Editable = false;
             FieldClass = FlowField;
         }
         field(102; "Distribution - All"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count("BET FN Distribution Hdr Purch");
             Caption = 'Distribution - All';
@@ -49,34 +74,30 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(103; "Distribution - Open"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count("BET FN Distribution Hdr Purch" WHERE(Stored = CONST(false)));
             Caption = 'Distribution - Open';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(104; "Replenishment - From Location"; Integer)
+        field(104; "NOS from Location Inventory"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count("BET FN Replenishment Header" WHERE("Type of Replenishment" = CONST("From Location")));
-            Caption = 'Replenishment - From Location';
+            Caption = 'NOS from Location Inventory';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(105; "Replenishment - Reorder"; Integer)
+        field(105; "NOS from Order"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count("BET FN Replenishment Header" WHERE("Type of Replenishment" = FILTER(<> "From Location")));
-            Caption = 'Replenishment - Reorder';
+            Caption = 'NOS from Order';
             Editable = false;
             FieldClass = FlowField;
         }
         field(106; "Price Management - Open"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count("BET FN Price Mgt Header" WHERE(Status = CONST(Open)));
             Caption = 'Price Management - Open';
@@ -85,7 +106,6 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(107; "Price Management - Released"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count("BET FN Price Mgt Header" WHERE(Status = CONST(Released)));
             Caption = 'Price Management - Released';
@@ -94,7 +114,6 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(108; "Price Management - Posted"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count("BET FN Posted Price Mgt Header");
             Caption = 'Price Management - Posted';
@@ -103,28 +122,25 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(111; "NOS Items"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count(Item WHERE("BET FN NOS" = CONST(true)));
             Caption = 'NOS Items';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(112; "NOS-Item-Colours"; Integer)
+        field(112; "NOS Item Colours"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count("BET FN Colours Assigned" WHERE(NOS = CONST(true)));
-            Caption = 'NOS-Item-Colours';
+            Caption = 'NOS Item Colours';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(113; "NOS-Locations"; Integer)
+        field(113; "NOS Locations"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count(Location WHERE("BET FN Replenishment From Loc" = FILTER(<> '')));
-            Caption = 'NOS-Locations';
+            Caption = 'NOS Locations';
             Editable = false;
             FieldClass = FlowField;
         }

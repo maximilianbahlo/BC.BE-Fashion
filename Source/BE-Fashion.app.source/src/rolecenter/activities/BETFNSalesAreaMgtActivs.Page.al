@@ -30,18 +30,18 @@ page 5232729 "BET FN Sales Area Mgt Activs"
                     DrillDownPageID = "BET FN Item Distribution List";
                 }
             }
-            cuegroup(Replenishment)
+            cuegroup("NOS Management")
             {
-                Caption = 'Replenishment';
-                field("Replenishment - From Location"; Rec."Replenishment - From Location")
+                Caption = 'NOS Management';
+                field("NOS from Location Inventory"; Rec."NOS from Location Inventory")
                 {
-                    Tooltip = 'Specifies the value of the Replenishment - From Location field.';
+                    Tooltip = 'Specifies the value of the NOS from Location Inventory field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Replenishment List";
                 }
-                field("Replenishment - Reorder"; Rec."Replenishment - Reorder")
+                field("NOS from Order"; Rec."NOS from Order")
                 {
-                    Tooltip = 'Specifies the value of the Replenishment - Reorder field.';
+                    Tooltip = 'Specifies the value of the NOS from Order field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Replenishment List";
                 }
@@ -51,15 +51,15 @@ page 5232729 "BET FN Sales Area Mgt Activs"
                     ApplicationArea = All;
                     DrillDownPageID = "Item List";
                 }
-                field("NOS-Item-Colours"; Rec."NOS-Item-Colours")
+                field("NOS Item Colours"; Rec."NOS Item Colours")
                 {
-                    Tooltip = 'Specifies the value of the NOS-Item-Colours field.';
+                    Tooltip = 'Specifies the value of the NOS Item Colours field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Assigned Colours";
                 }
-                field("NOS-Locations"; Rec."NOS-Locations")
+                field("NOS Locations"; Rec."NOS Locations")
                 {
-                    Tooltip = 'Specifies the value of the NOS-Locations field.';
+                    Tooltip = 'Specifies the value of the NOS Locations field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Location List";
                 }
@@ -86,6 +86,32 @@ page 5232729 "BET FN Sales Area Mgt Activs"
                     DrillDownPageID = "BET FN Posted Price Mgt Lt";
                 }
             }
+            cuegroup(Restacking)
+            {
+                Caption = 'Restacking';
+                field("Item Restacking"; Rec."Item Restacking")
+                {
+                    Tooltip = 'Specifies the value of the Item Restacking field.';
+                    ApplicationArea = All;
+                    DrillDownPageID = "BET FN Item Restg List";
+                }
+            }
+            cuegroup("Transfers and Orders")
+            {
+                Caption = 'Transfers and Orders';
+                field("Transfer Orders All"; Rec."Transfer Orders All")
+                {
+                    Tooltip = 'Specifies the value of the Transfer Orders - All field.';
+                    ApplicationArea = All;
+                    DrillDownPageID = "Transfer Orders";
+                }
+                field("Purchase Orders All"; Rec."Purchase Orders All")
+                {
+                    Tooltip = 'Specifies the value of the Purchase Orders - All field.';
+                    ApplicationArea = All;
+                    DrillDownPageID = "Purchase Order List";
+                }
+            }
             cuegroup("Label Print Jobs")
             {
                 Caption = 'Label Print Jobs';
@@ -96,9 +122,9 @@ page 5232729 "BET FN Sales Area Mgt Activs"
                     Caption = 'All';
                     DrillDownPageID = "BET FN Label Print Jobs";
                 }
-                field("Label Print Jobs - To Print"; Rec."Label Print Jobs - To Print")
+                field("Label Print Jobs Released"; Rec."Label Print Jobs Released")
                 {
-                    Tooltip = 'Specifies the value of the Label Print Jobs - To Print field.';
+                    Tooltip = 'Specifies the value of the Label Print Jobs - Released field.';
                     ApplicationArea = All;
                     Caption = 'Released to print';
                     DrillDownPageID = "BET FN Label Print Jobs";
@@ -115,8 +141,8 @@ page 5232729 "BET FN Sales Area Mgt Activs"
             {
                 ApplicationArea = All;
                 Caption = 'Set Up Cues';
-                Tooltip = 'Set Up Cues';
                 Image = Setup;
+                ToolTip = 'Specifies the Set Up Cues action.';
 
                 trigger OnAction()
                 var
@@ -130,28 +156,28 @@ page 5232729 "BET FN Sales Area Mgt Activs"
             {
                 ApplicationArea = All;
                 Caption = 'New Item Distribution';
-                Tooltip = 'New Item Distribution';
                 Image = NewItem;
                 RunObject = Page "BET FN Item Distribution";
                 RunPageMode = Create;
+                ToolTip = 'Specifies the New Item Distribution action.';
             }
             action("New Replenishment Document")
             {
                 ApplicationArea = All;
                 Caption = 'New Replenishment Document';
-                Tooltip = 'New Replenishment Document';
                 Image = CalculateBinReplenishment;
                 RunObject = Page "BET FN Replenishment";
                 RunPageMode = Create;
+                ToolTip = 'Specifies the New Replenishment Document action.';
             }
             action("New Price Managment Document")
             {
                 ApplicationArea = All;
                 Caption = 'New Price Managment Document';
-                Tooltip = 'New Price Managment Document';
                 Image = Price;
                 RunObject = Page "BET FN Price Mgt";
                 RunPageMode = Create;
+                ToolTip = 'Specifies the New Price Managment Document action.';
             }
         }
     }

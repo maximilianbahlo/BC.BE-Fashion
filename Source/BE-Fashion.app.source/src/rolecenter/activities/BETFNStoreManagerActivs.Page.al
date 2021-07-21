@@ -20,7 +20,7 @@ page 5232607 "BET FN Store Manager Activs"
             cuegroup(Receipts)
             {
                 Caption = 'Receipts';
-                field("Sales Orders";Rec."Purchase Orders")
+                field("Purchase Orders";Rec."Purchase Orders")
                 {
                     Tooltip = 'Specifies the value of the Purchase Orders field.';
                     ApplicationArea = All;
@@ -84,7 +84,7 @@ page 5232607 "BET FN Store Manager Activs"
                 }
                 field("Item Restacking"; Rec."Item Restacking")
                 {
-                    Tooltip = 'Specifies the value of the Price Management - Posted field.';
+                    Tooltip = 'Specifies the value of the Item Restacking field.';
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Item Restg To Loc Sub";
                 }
