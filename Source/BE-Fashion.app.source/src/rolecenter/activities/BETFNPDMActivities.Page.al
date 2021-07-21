@@ -16,59 +16,104 @@ page 5232619 "BET FN PDM Activities"
     {
         area(content)
         {
-            cuegroup("Master Datas")
+            cuegroup("Master Data")
             {
-                Caption = 'Master Datas';
+                Caption = 'Master Data';
                 field("Models - All"; Rec."Models - All")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Model List";
+                    DrillDownPageID = "BET FN Model Card";
                     LookupPageID = "BET FN Model List";
-                    ToolTip = 'Specifies the value of the All Models field';
+                    ToolTip = 'Specifies the value of the Models -All field.';
+                }
+                field("Models - Sale"; Rec."Models - Sale")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "BET FN Model Card";
+                    LookupPageID = "BET FN Model List";
+                    ToolTip = 'Specifies the value of the Models - Sale field.';
+                }
+                field("Models - Preparation"; Rec."Models - Preparation")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "BET FN Model Card";
+                    LookupPageID = "BET FN Model List";
+                    ToolTip = 'Specifies the value of the Models - Preparation field.';
+                }
+                field("Models - Production"; Rec."Models - Production")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "BET FN Model Card";
+                    LookupPageID = "BET FN Model List";
+                    ToolTip = 'Specifies the value of the Models - Production field.';
                 }
                 field("Ingredients - All"; Rec."Ingredients - All")
                 {
                     ApplicationArea = All;
                     LookupPageId = "BET FN Ingredient List";
                     DrillDownPageId = "BET FN Ingredient List";
-                    ToolTip = 'Specifies the value of the All Ingredients field';
+                    ToolTip = 'Specifies the value of the Ingredients - All field.';
                 }
                 field("Production BOM - All"; Rec."Production BOM - All")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the All Production BOM field';
+                    ToolTip = 'Specifies the value of the Production BOM - All field.';
                 }
                 field("Calculations - All"; Rec."Calculations - All")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Calculations - All field';
+                    ToolTip = 'Specifies the value of the Calculations - All field.';
                 }
             }
             cuegroup(Tasks)
             {
                 Caption = 'Tasks';
-                field("Modell Procedure Tasks open"; Rec."Modell Procedure Tasks open")
+                field("Model Procedure Tasks open"; Rec."Model Procedure Tasks open")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Modellvorgangsaufgaben offen field';
+                    ToolTip = 'Specifies the value of the Model Procedure Tasks - Open field.';
                 }
             }
-            cuegroup(Documents)
+            cuegroup("Orders and Whse. Receipts")
             {
-                Caption = 'Documents';
+                Caption = 'Orders and Whse. Receipts';
                 field("Sample Orders"; Rec."Sample Orders")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                     LookupPageID = "Purchase Order List";
-                    ToolTip = 'Specifies the value of the Sample Orders field';
+                    ToolTip = 'Specifies the value of the Sample Orders field.';
                 }
-                field("QS Documents"; Rec."QS Documents")
+                field("Warehouse Receipts"; Rec."Warehouse Receipts")
+                {
+                    Tooltip = 'Specifies the value of the Warehouse Receipts field.';
+                    ApplicationArea = All;
+                    DrillDownPageID = "Warehouse Receipts";
+                }
+            }
+            cuegroup("Quality Checks")
+            {
+                Caption = 'Quality Checks';
+                field("QC Documents All"; Rec."QC Documents All")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Quality Checksum";
                     LookupPageID = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the QS Documents field';
+                    ToolTip = 'Specifies the value of the QC Documents -All field.';
+                }
+                field("Not Relased QC Documents"; Rec."Not Relased QC Documents")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "BET FN Quality Checksum";
+                    LookupPageID = "BET FN Quality Checksum";
+                    ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
+                }
+                field("Not Finished QC Documents"; Rec."Not Finished QC Documents")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "BET FN Quality Checksum";
+                    LookupPageID = "BET FN Quality Checksum";
+                    ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
                 }
             }
         }
@@ -83,7 +128,7 @@ page 5232619 "BET FN PDM Activities"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Executes the Set Up Cues action';
+                ToolTip = 'Specifies the Set Up Cues action.';
 
                 trigger OnAction()
                 var
@@ -98,46 +143,46 @@ page 5232619 "BET FN PDM Activities"
             {
                 ApplicationArea = All;
                 Caption = 'New Modell';
-                Tooltip = 'New Modell';
                 Image = New;
                 RunObject = Page "BET FN Model Card";
                 RunPageMode = Create;
+                ToolTip = 'Specifies the New Modell action.';
             }
             action("New Ingredient")
             {
                 ApplicationArea = All;
                 Caption = 'New Ingredient';
-                Tooltip = 'New Ingredient';
                 Image = New;
                 RunObject = Page "BET FN Ingredient Card";
                 RunPageMode = Create;
+                ToolTip = 'Specifies the New Ingredient action.';
             }
             action("New BOM")
             {
                 ApplicationArea = All;
                 Caption = 'New BOM';
-                Tooltip = 'New BOM';
                 Image = BOM;
                 RunObject = Page "Production BOM";
                 RunPageMode = Create;
+                ToolTip = 'Specifies the New BOM action.';
             }
             action("New Calculation")
             {
                 ApplicationArea = All;
                 Caption = 'New Calculation';
-                Tooltip = 'New Calculation';
                 Image = Calculate;
                 RunObject = Page "BET FN Calculation";
                 RunPageMode = Create;
+                ToolTip = 'Specifies the New Calculation action.';
             }
             action("New Order")
             {
                 ApplicationArea = All;
                 Caption = 'New Order';
-                Tooltip = 'New Order';
                 Image = NewOrder;
                 RunObject = Page "Purchase Order";
                 RunPageMode = Create;
+                ToolTip = 'Specifies the New Order action.';
             }
         }
     }
