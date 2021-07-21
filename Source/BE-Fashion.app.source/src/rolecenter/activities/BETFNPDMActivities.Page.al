@@ -99,7 +99,7 @@ page 5232619 "BET FN PDM Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Quality Checksum";
                     LookupPageID = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the QC Documents -All field.';
+                    ToolTip = 'Specifies the value of the QC Documents - All field.';
                 }
                 field("Not Relased QC Documents"; Rec."Not Relased QC Documents")
                 {

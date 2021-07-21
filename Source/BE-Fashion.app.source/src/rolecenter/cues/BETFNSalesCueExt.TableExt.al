@@ -106,7 +106,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
 
             CalcFormula = Count("Sales Cr.Memo Header" WHERE("BET FN To Print" = CONST(true),
                                                               "BET FN Printed" = CONST(false)));
-            Caption = 'Posted Invoices to Print';
+            Caption = 'Posted Credit Memos to Print';
             Description = 'FN BEDAV SF 24.03.16';
             Editable = false;
             FieldClass = FlowField;

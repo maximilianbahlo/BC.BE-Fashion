@@ -167,13 +167,13 @@ page 5232603 "BET FN Logistician Role Center"
             group(Administration)
             {
                 Caption = 'Administration';
-                action("Purchases & Payables Setup")
+                action("Warehouse Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchases & Payables Setup';
+                    Caption = 'Warehouse Setup';
                     Image = WarehouseSetup;
                     RunObject = Page "Warehouse Setup";
-                    ToolTip = 'Specifies the Purchases & Payables Setup action.';
+                    ToolTip = 'Specifies the Warehouse Setup action.';
                 }
                 action("Fashion Setup")
                 {

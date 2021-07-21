@@ -20,31 +20,31 @@ page 5232607 "BET FN Store Manager Activs"
             cuegroup(Receipts)
             {
                 Caption = 'Receipts';
-                field("Purchase Orders";Rec."Purchase Orders")
+                field("Purchase Orders"; Rec."Purchase Orders")
                 {
                     Tooltip = 'Specifies the value of the Purchase Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
-                field("Warehouse Receipts";Rec."Warehouse Receipts")
+                field("Warehouse Receipts"; Rec."Warehouse Receipts")
                 {
                     Tooltip = 'Specifies the value of the Warehouse Receipts field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Receipts";
                 }
-                field("Sales Return Orders";Rec."Sales Return Orders")
+                field("Sales Return Orders"; Rec."Sales Return Orders")
                 {
                     Tooltip = 'Specifies the value of the Sales Return Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Return Order List";
                 }
-                field("Transfer Orders to Location";Rec."Transfer Orders to Location")
+                field("Transfer Orders to Location"; Rec."Transfer Orders to Location")
                 {
-                    Tooltip = 'Specifies the value of the Transfer Orders to Location field.';
+                    Tooltip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
-                field(Packages;Rec.Packages)
+                field(Packages; Rec.Packages)
                 {
                     Tooltip = 'Specifies the value of the Packages field.';
                     ApplicationArea = All;
@@ -54,21 +54,21 @@ page 5232607 "BET FN Store Manager Activs"
             cuegroup(Shipments)
             {
                 Caption = 'Shipments';
-                field("Warehouse Shipments";Rec."Warehouse Shipments")
+                field("Warehouse Shipments"; Rec."Warehouse Shipments")
                 {
                     Tooltip = 'Specifies the value of the Warehouse Shipments field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                 }
-                field("Purchase Return Orders";Rec."Purchase Return Orders")
+                field("Purchase Return Orders"; Rec."Purchase Return Orders")
                 {
                     Tooltip = 'Specifies the value of the Purchase Return Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Return Order List";
                 }
-                field("Transfer Orders from Location";Rec."Transfer Orders from Location")
+                field("Transfer Orders from Location"; Rec."Transfer Orders from Location")
                 {
-                    Tooltip = 'Specifies the value of the Transfer Orders from Location field.';
+                    Tooltip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
@@ -105,66 +105,49 @@ page 5232607 "BET FN Store Manager Activs"
                     DrillDownPageID = "BET FN Label Print Jobs";
                 }
             }
-            // cuegroup("Tasks")
-            // {
-            //     Caption = 'Tasks';
-            //     actions
-            //     {
-
-            //         action("Sales per Location an Period")
-            //         {
-            //             ApplicationArea = All;
-            //             Caption = 'Sales per Location an Period';
-            //             Tooltip = 'Sales per Location an Period';
-            //             Image = Sales;
-            //             // Image = TileNew;
-            //             RunObject = Page "BET FN Sales Per Loc And Prd";
-            //         }
-            //     }
-            // }
         }
     }
 
-    // actions
-    // {
-    //     area(processing)
-    //     {
-    //         action("Set Up Cues")
-    //         {
-    //             ApplicationArea = Basic, Suite;
-    //             Caption = 'Set Up Cues';
-    //             Image = Setup;
-    //             ToolTip = 'Set up the cues (status tiles) related to the role.';
+    actions
+    {
+        area(processing)
+        {
+            action("Set Up Cues")
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Set Up Cues';
+                Image = Setup;
+                ToolTip = 'Specifies the Set Up Cues action.';
 
-    //             trigger OnAction()
-    //             var
-    //                 CuesAndKPIs_LC: Codeunit "Cues And KPIs";
-    //                 CueRecordRef_L: RecordRef;
-    //             begin
-    //                 CueRecordRef_L.GetTable(Rec);
-    //                 CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
-    //             end;
-    //         }
-    //         action("New Campaign")
-    //         {
-    //             ApplicationArea = All;
-    //             Caption = 'New Campaign';
-    //             Tooltip = 'New Campaign';
-    //             Image = Campaign;
-    //             RunObject = Page "Campaign Card";
-    //             RunPageMode = Create;
-    //         }
-    //         action("New Salesperson")
-    //         {
-    //             ApplicationArea = All;
-    //             Caption = 'New Salesperson';
-    //             Tooltip = 'New Salesperson';
-    //             Image = SalesPerson;
-    //             RunObject = Page "Salesperson/Purchaser Card";
-    //             RunPageMode = Create;
-    //         }
-    //     }
-    // }
+                trigger OnAction()
+                var
+                    CuesAndKPIs_LC: Codeunit "Cues And KPIs";
+                    CueRecordRef_L: RecordRef;
+                begin
+                    CueRecordRef_L.GetTable(Rec);
+                    CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
+                end;
+            }
+            action("New Campaign")
+            {
+                ApplicationArea = All;
+                Caption = 'New Campaign';
+                Image = Campaign;
+                RunObject = Page "Campaign Card";
+                RunPageMode = Create;
+                ToolTip = 'Specifies the New Campaign action.';
+            }
+            action("New Salesperson")
+            {
+                ApplicationArea = All;
+                Caption = 'New Salesperson';
+                Image = SalesPerson;
+                RunObject = Page "Salesperson/Purchaser Card";
+                RunPageMode = Create;
+                ToolTip = 'Specifies the New Salesperson action.';
+            }
+        }
+    }
 
     trigger OnOpenPage()
     begin

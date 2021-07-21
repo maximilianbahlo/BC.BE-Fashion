@@ -85,7 +85,7 @@ table 5232581 "BET FN Logistician Cue"
         {
             CalcFormula = Count("Transfer Header" WHERE("Transfer-to Code" = FIELD("Location Filter"),
                                                          Status = const(Released)));
-            Caption = 'Transfer Orders to Location';
+            Caption = 'Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -108,7 +108,7 @@ table 5232581 "BET FN Logistician Cue"
         {
             CalcFormula = Count("Transfer Header" WHERE("Transfer-from Code" = FIELD("Location Filter"),
                                                          Status = const(Released)));
-            Caption = 'Transfer Orders from Location';
+            Caption = 'Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
         }

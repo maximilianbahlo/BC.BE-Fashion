@@ -129,7 +129,7 @@ page 5232608 "BET FN Sales Agent Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Credit Memos";
                     LookupPageID = "Posted Sales Credit Memos";
-                    ToolTip = 'Specifies the value of the Posted Cr.Memos to Print field.';
+                    ToolTip = 'Specifies the value of the Posted Credit Memos to Print field.';
                 }
             }
             cuegroup("Quality Checks")
@@ -153,73 +153,73 @@ page 5232608 "BET FN Sales Agent Activities"
         }
     }
 
-    // actions
-    // {
-    //     area(processing)
-    //     {
-    //         action("Set Up Cues")
-    //         {
-    //             ApplicationArea = Basic, Suite;
-    //             Caption = 'Set Up Cues';
-    //             Image = Setup;
-    //             ToolTip = 'Executes the Set Up Cues action.';
+    actions
+    {
+        area(processing)
+        {
+            action("Set Up Cues")
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Set Up Cues';
+                Image = Setup;
+                ToolTip = 'Specifies the Set Up Cues action.';
 
-    //             trigger OnAction()
-    //             var
-    //                 CuesAndKPIs_LC: Codeunit "Cues And KPIs";
-    //                 CueRecordRef_L: RecordRef;
-    //             begin
-    //                 CueRecordRef_L.GetTable(Rec);
-    //                 CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
-    //             end;
-    //         }
-    //         action("New Sales Order")
-    //         {
-    //             ApplicationArea = All;
-    //             Caption = 'New Sales Order';
-    //             Image = NewOrder;
-    //             RunObject = Page "Sales Order";
-    //             RunPageMode = Create;
-    //             ToolTip = 'Executes the New Sales Order action.';
-    //         }
-    //         action("New Customer")
-    //         {
-    //             ApplicationArea = All;
-    //             Caption = 'New Customer';
-    //             Image = NewCustomer;
-    //             RunObject = Page "Customer Card";
-    //             RunPageMode = Create;
-    //             ToolTip = 'Executes the New Customer action.';
-    //         }
-    //         action("New Sales Invoices")
-    //         {
-    //             ApplicationArea = All;
-    //             Caption = 'New Sales Invoices';
-    //             Image = NewSalesInvoice;
-    //             RunObject = Page "Sales Invoice";
-    //             RunPageMode = Create;
-    //             ToolTip = 'Executes the New Sales Invoices action.';
-    //         }
-    //         action("New Return Order")
-    //         {
-    //             ApplicationArea = All;
-    //             Caption = 'New Return Order';
-    //             Image = ReturnOrder;
-    //             RunObject = Page "Sales Return Order";
-    //             RunPageMode = Create;
-    //             ToolTip = 'Executes the New Return Order action.';
-    //         }
-    //         action("New Sales Credit Memo")
-    //         {
-    //             ApplicationArea = All;
-    //             Caption = 'New Sales Credit Memo';
-    //             Image = SalesCreditMemo;
-    //             RunObject = Page "Sales Credit Memo";
-    //             RunPageMode = Create;
-    //             ToolTip = 'Executes the New Sales Credit Memo action.';
-    //         }
-    //     }
-    // }
+                trigger OnAction()
+                var
+                    CuesAndKPIs_LC: Codeunit "Cues And KPIs";
+                    CueRecordRef_L: RecordRef;
+                begin
+                    CueRecordRef_L.GetTable(Rec);
+                    CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
+                end;
+            }
+            action("New Sales Order")
+            {
+                ApplicationArea = All;
+                Caption = 'New Sales Order';
+                Image = NewOrder;
+                RunObject = Page "Sales Order";
+                RunPageMode = Create;
+                ToolTip = 'Specifies the New Sales Order action.';
+            }
+            action("New Customer")
+            {
+                ApplicationArea = All;
+                Caption = 'New Customer';
+                Image = NewCustomer;
+                RunObject = Page "Customer Card";
+                RunPageMode = Create;
+                ToolTip = 'Specifies the New Customer action.';
+            }
+            action("New Sales Invoices")
+            {
+                ApplicationArea = All;
+                Caption = 'New Sales Invoices';
+                Image = NewSalesInvoice;
+                RunObject = Page "Sales Invoice";
+                RunPageMode = Create;
+                ToolTip = 'Specifies the New Sales Invoices action.';
+            }
+            action("New Return Order")
+            {
+                ApplicationArea = All;
+                Caption = 'New Return Order';
+                Image = ReturnOrder;
+                RunObject = Page "Sales Return Order";
+                RunPageMode = Create;
+                ToolTip = 'Specifies the New Return Order action.';
+            }
+            action("New Sales Credit Memo")
+            {
+                ApplicationArea = All;
+                Caption = 'New Sales Credit Memo';
+                Image = SalesCreditMemo;
+                RunObject = Page "Sales Credit Memo";
+                RunPageMode = Create;
+                ToolTip = 'Specifies the New Sales Credit Memo action.';
+            }
+        }
+    }
 
     trigger OnOpenPage()
     begin

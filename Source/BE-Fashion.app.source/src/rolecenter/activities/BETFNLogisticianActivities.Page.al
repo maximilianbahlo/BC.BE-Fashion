@@ -46,7 +46,7 @@ page 5232610 "BET FN Logistician Activities"
                 }
                 field("Transfer Orders to Location"; Rec."Transfer Orders to Location")
                 {
-                    Tooltip = 'Specifies the value of the Transfer Orders to Location field.';
+                    Tooltip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
@@ -54,7 +54,7 @@ page 5232610 "BET FN Logistician Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Return Order List";
-                    ToolTip = 'Specifies the value of the BET FN Sales Return Order All field.';
+                    ToolTip = 'Specifies the value of the Sales Return Orders - All field.';
                 }
             }
             cuegroup(Outbound)
@@ -113,7 +113,7 @@ page 5232610 "BET FN Logistician Activities"
                 }
                 field("Transfer Orders from Location"; Rec."Transfer Orders from Location")
                 {
-                    Tooltip = 'Specifies the value of the Transfer Orders from Location field.';
+                    Tooltip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
