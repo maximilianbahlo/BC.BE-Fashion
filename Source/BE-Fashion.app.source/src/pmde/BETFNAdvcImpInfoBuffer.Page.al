@@ -14,319 +14,365 @@ page 5407735 "BET FN Advc Imp Info Buffer"
 
     layout
     {
-        // area(content)
-        // {
-        //     repeater(Group)
-        //     {
-        //         Editable = false;
-        //         FreezeColumn = Quantity;
-        //         IndentationColumn = Identation;
-        //         ShowAsTree = true;
-        //         field(Identation; Identation)
-        //         {
-        //             Visible = false;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Source Type"; "Source Type")
-        //         {
-        //             Style = Strong;
-        //             StyleExpr = TRUE;
-        //             Visible = false;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Source Type Description Int."; "Source Type Description Int.")
-        //         {
-        //             Style = Strong;
-        //             StyleExpr = TRUE;
-        //             Visible = false;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Source Type Description"; "Source Type Description")
-        //         {
-        //             Style = Strong;
-        //             StyleExpr = TRUE;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Source No."; "Source No.")
-        //         {
-        //             Style = Strong;
-        //             StyleExpr = TRUE;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Order No. (First)"; "Order No. (First)")
-        //         {
-        //             Style = Strong;
-        //             StyleExpr = TRUE;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Buy-from Vendor No."; "Buy-from Vendor No.")
-        //         {
-        //             Style = Strong;
-        //             StyleExpr = TRUE;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Buy-from Vendor Name"; "Buy-from Vendor Name")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Est. Time of Departure ETD"; "Est. Time of Departure ETD")
-        //         {
-        //             StyleExpr = DateStyleExpr_G;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Estimated Time of Arrival ETA"; "Estimated Time of Arrival ETA")
-        //         {
-        //             StyleExpr = DateStyleExpr_G;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Expected Receipt Date"; "Expected Receipt Date")
-        //         {
-        //             StyleExpr = DateStyleExpr_G;
-        //             ApplicationArea = All;
-        //         }
-        //         field(Quantity; Quantity)
-        //         {
-        //             StyleExpr = DateStyleExpr_G;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Location Code"; "Location Code")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Location Name"; "Location Name")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Target Location Code"; "Target Location Code")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Target Location Name"; "Target Location Name")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Item No."; "Item No.")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Item No. 2"; "Item No. 2")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Item Description"; "Item Description")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Item Category Code"; "Item Category Code")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Item Category Description"; "Item Category Description")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Main Waregroup"; "Main Waregroup")
-        //         {
-        //             Visible = false;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Main Waregroup Description"; "Main Waregroup Description")
-        //         {
-        //             Visible = false;
-        //             ApplicationArea = All;
-        //         }
-        //         field(Division; Division)
-        //         {
-        //             Visible = false;
-        //             ApplicationArea = All;
-        //         }
-        //         field("Division Description"; "Division Description")
-        //         {
-        //             Visible = false;
-        //             ApplicationArea = All;
-        //         }
-        //         field(Colour; Colour)
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Colour Description"; "Colour Description")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Transport Method"; "Transport Method")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Transport Method Desc."; "Transport Method Desc.")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Shipping Agent Code"; "Shipping Agent Code")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Shipping Agent Description"; "Shipping Agent Description")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Buy-from Country/Region Code"; "Buy-from Country/Region Code")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Purchaser Code"; "Purchaser Code")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Purchaser Name"; "Purchaser Name")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Order Type (variable)"; "Order Type (variable)")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Transport Reference"; "Transport Reference")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Port of Departure"; "Port of Departure")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Port of Arrival"; "Port of Arrival")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Bill of Lading No."; "Bill of Lading No.")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Container No."; "Container No.")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("No. of Boxes"; "No. of Boxes")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Type of shipment"; "Type of shipment")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Unit Volume"; "Unit Volume")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field(Weight; Weight)
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Customs Registration No."; "Customs Registration No.")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //         field("Container Type"; "Container Type")
-        //         {
-        //             ApplicationArea = All;
-        //         }
-        //     }
-        // }
+        area(content)
+        {
+            repeater(Group)
+            {
+                Editable = false;
+                FreezeColumn = Quantity;
+                IndentationColumn = Rec.Identation;
+                ShowAsTree = true;
+                field(Identation; Rec.Identation)
+                {
+                    Visible = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Identation field.';
+                }
+                field("Source Type"; Rec."Source Type")
+                {
+                    Style = Strong;
+                    StyleExpr = TRUE;
+                    Visible = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Source Type field.';
+                }
+                field("Source Type Description Int."; Rec."Source Type Description Int.")
+                {
+                    Style = Strong;
+                    StyleExpr = TRUE;
+                    Visible = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Source Type Description field.';
+                }
+                field("Source Type Description"; Rec."Source Type Description")
+                {
+                    Style = Strong;
+                    StyleExpr = TRUE;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Source Type Description field.';
+                }
+                field("Source No."; Rec."Source No.")
+                {
+                    Style = Strong;
+                    StyleExpr = TRUE;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Source No. field.';
+                }
+                field("Order No. (First)"; Rec."Order No. (First)")
+                {
+                    Style = Strong;
+                    StyleExpr = TRUE;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Order No. (First) field.';
+                }
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
+                {
+                    Style = Strong;
+                    StyleExpr = TRUE;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Buy-from Vendor No. field.';
+                }
+                field("Buy-from Vendor Name"; Rec."Buy-from Vendor Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Buy-from Vendor Name field.';
+                }
+                field("Est. Time of Departure ETD"; Rec."Est. Time of Departure ETD")
+                {
+                    StyleExpr = DateStyleExpr_G;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Est. Time of Departure ETD field.';
+                }
+                field("Estimated Time of Arrival ETA"; Rec."Estimated Time of Arrival ETA")
+                {
+                    StyleExpr = DateStyleExpr_G;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Estimated Time of Arrival ETA field.';
+                }
+                field("Expected Receipt Date"; Rec."Expected Receipt Date")
+                {
+                    StyleExpr = DateStyleExpr_G;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Expected Receipt Date field.';
+                }
+                field(Quantity; Rec.Quantity)
+                {
+                    StyleExpr = DateStyleExpr_G;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Quantity field.';
+                }
+                field("Location Code"; Rec."Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Location Code field.';
+                }
+                field("Location Name"; Rec."Location Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Location Name field.';
+                }
+                field("Target Location Code"; Rec."Target Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Receiving Location Code field.';
+                }
+                field("Target Location Name"; Rec."Target Location Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Target Location Name field.';
+                }
+                field("Item No."; Rec."Item No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item No. field.';
+                }
+                field("Item No. 2"; Rec."Item No. 2")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item No. 2 field.';
+                }
+                field("Item Description"; Rec."Item Description")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Artikel Beschreibung field.';
+                }
+                field("Item Category Code"; Rec."Item Category Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item Category Code field.';
+                }
+                field("Item Category Description"; Rec."Item Category Description")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item Category Description field.';
+                }
+                field("Main Waregroup"; Rec."Main Waregroup")
+                {
+                    Visible = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Main Waregroup Code field.';
+                }
+                field("Main Waregroup Description"; Rec."Main Waregroup Description")
+                {
+                    Visible = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Main Waregroup Description field.';
+                }
+                field(Division; Rec.Division)
+                {
+                    Visible = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Divison Code field.';
+                }
+                field("Division Description"; Rec."Division Description")
+                {
+                    Visible = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Division Description field.';
+                }
+                field(Colour; Rec.Colour)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Colour field.';
+                }
+                field("Colour Description"; Rec."Colour Description")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Farbe Beschreibung field.';
+                }
+                field("Transport Method"; Rec."Transport Method")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Transport Method field.';
+                }
+                field("Transport Method Desc."; Rec."Transport Method Desc.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Transport Method Description field.';
+                }
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Shipping Agent Code field.';
+                }
+                field("Shipping Agent Description"; Rec."Shipping Agent Description")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Shipping Agent Code field.';
+                }
+                field("Buy-from Country/Region Code"; Rec."Buy-from Country/Region Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Buy-from Country/Region Code field.';
+                }
+                field("Purchaser Code"; Rec."Purchaser Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Purchaser Code field.';
+                }
+                field("Purchaser Name"; Rec."Purchaser Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Purchaser Name field.';
+                }
+                field("Order Type (variable)"; Rec."Order Type (variable)")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Order Type (variable) field.';
+                }
+                field("Transport Reference"; Rec."Transport Reference")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Transport Reference field.';
+                }
+                field("Port of Departure"; Rec."Port of Departure")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Port of Departure field.';
+                }
+                field("Port of Arrival"; Rec."Port of Arrival")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Port of Arrival field.';
+                }
+                field("Bill of Lading No."; Rec."Bill of Lading No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Bill of Lading No. field.';
+                }
+                field("Container No."; Rec."Container No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Information Container No. field.';
+                }
+                field("No. of Boxes"; Rec."No. of Boxes")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the No. of Boxes field.';
+                }
+                field("Type of shipment"; Rec."Type of shipment")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Type of shipment field.';
+                }
+                field("Unit Volume"; Rec."Unit Volume")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Unit Volume (m³) field.';
+                }
+                field(Weight; Rec.Weight)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Weight (kg) field.';
+                }
+                field("Customs Registration No."; Rec."Customs Registration No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Customs Registration No. field.';
+                }
+                field("Container Type"; Rec."Container Type")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Container Type field.';
+                }
+            }
+        }
     }
 
-    // actions
-    // {
-    //     area(processing)
-    //     {
-    //         group("F&unctions")
-    //         {
-    //             Caption = 'F&unctions';
-    //             action("Create Whs. Receipt")
-    //             {
-    //                 Caption = 'Create Whs. Receipt';
-    //                 Image = CreateWhseLoc;
-    //                 Promoted = true;
-    //                 PromotedCategory = Process;
+    actions
+    {
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                action("Create Whs. Receipt")
+                {
+                    Caption = 'Create Whse. Receipt';
+                    Image = CreateWhseLoc;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    ToolTip = 'Specifies the Create Whse. Receipt action.';
 
-    //                 trigger OnAction()
-    //                 var
-    //                     PurchaseHeader_LT: Record "Purchase Header";
-    //                     AdviceHeader_LT: Record "BET FN Advice Header";
-    //                     FNPurchaseMgt_LC: Codeunit "BET FN Fashion Purchase Mgt";
-    //                 begin
+                    trigger OnAction()
+                    var
+                        PurchaseHeader_LT: Record "Purchase Header";
+                        AdviceHeader_LT: Record "BET FN Advice Header";
+                        FNPurchaseMgt_LC: Codeunit "BET FN Fashion Purchase Mgt";
+                    begin
 
-    //                     case "Source Type" of
-    //                         DATABASE::"Purchase Header":
-    //                             begin
-    //                                 PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, "Source No.");
-    //                                 Clear(FNPurchaseMgt_LC);
-    //                                 FNPurchaseMgt_LC.CreateWhsReceiptFromPurchOrder(PurchaseHeader_LT, true);
+                        case Rec."Source Type" of
+                            DATABASE::"Purchase Header":
+                                begin
+                                    PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, Rec."Source No.");
+                                    Clear(FNPurchaseMgt_LC);
+                                    FNPurchaseMgt_LC.CreateWhsReceiptFromPurchOrder(PurchaseHeader_LT, true);
+                                end;
 
-    //                             end;
+                            DATABASE::"BET FN Advice Header":
+                                begin
+                                    AdviceHeader_LT.Get(Rec."Source No.");
+                                    Clear(FNPurchaseMgt_LC);
+                                    FNPurchaseMgt_LC.CreateWhsReceiptFromAdviceOrder(AdviceHeader_LT, true);
+                                end;
+                        end;
+                    end;
+                }
+                // action("Physical Whse. Receipt")
+                // {
+                //     Caption = 'Physical Whse. Receipt';
+                //     Image = Calculate;
+                //     ToolTip = 'Specifies the Physical Whse. Receipt action.';
+                //     Promoted = true;
+                //     PromotedCategory = Process;
 
-    //                         DATABASE::"BET FN Advice Header":
-    //                             begin
-    //                                 AdviceHeader_LT.Get("Source No.");
-    //                                 Clear(FNPurchaseMgt_LC);
-    //                                 FNPurchaseMgt_LC.CreateWhsReceiptFromAdviceOrder(AdviceHeader_LT, true);
-    //                             end;
+                //     trigger OnAction()
+                //     var
+                //         TempAdviceInformationBufferMDE_LTT: Record "BET FN Advc Info Buffer MDE" temporary;
+                //     begin
+                //         TempAdviceInformationBufferMDE_LTT.CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(Rec,TRUE);
+                //     end;
+                // }
+            }
+        }
+        area(navigation)
+        {
+            action("Open Document")
+            {
+                Caption = 'Open Document';
+                Image = View;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ToolTip = 'Specifies the Open Document action.';
 
-    //                     end;
-    //                 end;
-    //             }
-    //             action("Physical Whse. Receipt")
-    //             {
-    //                 Caption = 'Physical Whse. Receipt';
-    //                 Image = Calculate;
-    //                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-    //                 //PromotedCategory = Process;
+                trigger OnAction()
+                begin
+                    Rec.OpenDocument();
+                end;
+            }
+        }
+    }
 
-    //                 trigger OnAction()
-    //                 var
-    //                     AdviceInformationBufferMDE_LTT: Record "BET FN Advc Info Buffer MDE" temporary;
-    //                 begin
-    //                     //CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(Rec,TRUE);
-    //                 end;
-    //             }
-    //         }
-    //     }
-    //     area(navigation)
-    //     {
-    //         action("Open Document")
-    //         {
-    //             Caption = 'Open Document';
-    //             Image = View;
-    //             Promoted = true;
-    //             PromotedCategory = Process;
-    //             PromotedIsBig = true;
+    trigger OnAfterGetRecord()
+    begin
+        if Rec."Expected Receipt Date" < CalcDate(CalcDate_Lbl, WorkDate()) then
+            DateStyleExpr_G := 'Attention'
+        else
+            DateStyleExpr_G := 'Favorable'
+    end;
 
-    //             trigger OnAction()
-    //             begin
-    //                 OpenDocument;
-    //             end;
-    //         }
-    //     }
-    // }
+    var
+        DateStyleExpr_G: Text;
+        CalcDate_Lbl: Label '<-5d>';
 
-    // trigger OnAfterGetRecord()
-    // begin
-    //     if "Expected Receipt Date" < CalcDate(Text001_G, WorkDate) then
-    //         DateStyleExpr_G := 'Attention'
-    //     else
-    //         DateStyleExpr_G := 'Favorable'
-    // end;
-
-    // var
-    //     DateStyleExpr_G: Text;
-    //     Text001_G: Label '-5d';
-
-    // procedure SetRecords(var AdviceInformationBuffer_PTT: Record "BET FN Advc Info Buffer MDE" temporary)
-    // begin
-    //     if AdviceInformationBuffer_PTT.FindSet then begin
-    //         repeat
-    //             Rec := AdviceInformationBuffer_PTT;
-    //             Insert;
-    //         until AdviceInformationBuffer_PTT.Next = 0;
-    //     end;
-    // end;
+    procedure SetRecords(var AdviceInformationBuffer_PTT: Record "BET FN Advc Info Buffer MDE" temporary)
+    begin
+        if AdviceInformationBuffer_PTT.FindSet() then
+            repeat
+                Rec := AdviceInformationBuffer_PTT;
+                Rec.Insert();
+            until AdviceInformationBuffer_PTT.Next() = 0;
+    end;
 }
 
