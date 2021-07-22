@@ -59,7 +59,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Image = NewCustomer;
                     RunObject = Page "Customer Card";
                     RunPageMode = Create;
-                    ToolTip = 'Specifies the Customer action.';
+                    ToolTip = 'Customer';
                 }
                 action("Sales Order")
                 {
@@ -68,7 +68,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Image = NewOrder;
                     RunObject = Page "Sales Order";
                     RunPageMode = Create;
-                    ToolTip = 'Specifies the Sales Order action.';
+                    ToolTip = 'Sales Order';
                 }
                 action("New Sales Invoices")
                 {
@@ -77,7 +77,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Image = NewSalesInvoice;
                     RunObject = Page "Sales Invoice";
                     RunPageMode = Create;
-                    ToolTip = 'Specifies the Sales Invoices action.';
+                    ToolTip = 'Sales Invoices';
                 }
                 action("Sales Return Order")
                 {
@@ -86,7 +86,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Image = ReturnOrder;
                     RunObject = Page "Sales Return Order";
                     RunPageMode = Create;
-                    ToolTip = 'Specifies the Sales Return Order action.';
+                    ToolTip = 'Sales Return Order';
                 }
                 action("Sales Credit Memo")
                 {
@@ -95,7 +95,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Image = NewDocument;
                     RunObject = Page "Sales Credit Memo";
                     RunPageMode = Create;
-                    ToolTip = 'Specifies the Sales Credit Memo action.';
+                    ToolTip = 'Sales Credit Memo';
                 }
             }
             group(Tasks)
@@ -107,7 +107,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Items b&y colours and sizes';
                     Image = ItemTrackingLines;
                     RunObject = Page "BET FN Inventory Matrix";
-                    ToolTip = 'Specifies the Items b&y colours and sizes action.';
+                    ToolTip = 'Items b&y colours and sizes';
                 }
                 action("Advanced Inventory Information")
                 {
@@ -115,7 +115,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Advanced Inventory Information';
                     Image = ItemTracing;
                     RunObject = Page "BET FN Advanced Inventory Info";
-                    ToolTip = 'Specifies the Advanced Inventory Information action.';
+                    ToolTip = 'Advanced Inventory Information';
                 }
                 action("Item Availibilitymatrix")
                 {
@@ -123,7 +123,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Item Availibilitymatrix';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Item Availability Mtx";
-                    ToolTip = 'Specifies the Item Availibilitymatrix action.';
+                    ToolTip = 'Item Availibilitymatrix';
                 }
                 action("Sales Order Statistic")
                 {
@@ -131,7 +131,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Sales Order Statistic';
                     Image = Statistics;
                     RunObject = Page "BET FN Sales Order Stats Fltr";
-                    ToolTip = 'Specifies the Sales Order Statistic action.';
+                    ToolTip = 'Sales Order Statistic';
                 }
                 action("Wholesale Availibility")
                 {
@@ -139,7 +139,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Wholesale Availibility';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Whole Sale Availability";
-                    ToolTip = 'Specifies the Wholesale Availibility action.';
+                    ToolTip = 'Wholesale Availibility';
                 }
                 action("Sales Orders to Ship")
                 {
@@ -147,7 +147,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Sales Orders to Ship';
                     Image = Statistics;
                     RunObject = Page "BET FN Sales Ords Shp Stats";
-                    ToolTip = 'Specifies the Sales Orders to Ship action.';
+                    ToolTip = 'Sales Orders to Ship';
                 }
                 action(Availability)
                 {
@@ -155,7 +155,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Availability';
                     Image = "Report";
                     RunObject = Page "BET FN Availability List";
-                    ToolTip = 'Specifies the Availability action.';
+                    ToolTip = 'Availability';
                 }
                 action("Customer Structure List")
                 {
@@ -163,7 +163,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Customer Structure List';
                     Image = Hierarchy;
                     RunObject = Page "BET FN Customer Structure List";
-                    ToolTip = 'Specifies the Customer Structure List action.';
+                    ToolTip = 'Customer Structure List';
                 }
                 action("Item Search")
                 {
@@ -171,7 +171,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Item Search';
                     Image = Item;
                     RunObject = Page "BET FN Item Search";
-                    ToolTip = 'Specifies the Item Search action.';
+                    ToolTip = 'Item Search';
                 }
                 action("Customer Search")
                 {
@@ -179,7 +179,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Customer Search';
                     Image = Customer;
                     RunObject = Page "BET FN Customer Search";
-                    ToolTip = 'Specifies the Customer Search action.';
+                    ToolTip = 'Customer Search';
                 }
                 action("Document Search")
                 {
@@ -187,7 +187,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Document Search';
                     Image = Find;
                     RunObject = Page "BET FN Document Search Fashion";
-                    ToolTip = 'Specifies the Document Search action.';
+                    ToolTip = 'Document Search';
                 }
             }
             group(Administration)
@@ -199,7 +199,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Sales & Receivables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Sales & Receivables Setup";
-                    ToolTip = 'Specifies the Sales & Receivables Setup action.';
+                    ToolTip = 'Sales & Receivables Setup';
                 }
                 action("Fashion Setup")
                 {
@@ -207,7 +207,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
-                    ToolTip = 'Specifies the Fashion Setup action.';
+                    ToolTip = 'Fashion Setup';
                 }
             }
             group(History)
@@ -219,7 +219,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Navigate';
                     Image = Navigate;
                     RunObject = Page Navigate;
-                    ToolTip = 'Specifies the Navigate action.';
+                    ToolTip = 'Navigate';
                 }
             }
         }
@@ -233,119 +233,119 @@ page 5232601 "BET FN Sales Agent Role Center"
                 ApplicationArea = All;
                 Caption = 'Control Lines WWS';
                 RunObject = Page "BET FN Control Lines WWS";
-                ToolTip = 'Specifies the Control Lines WWS action.';
+                ToolTip = 'Control Lines WWS';
             }
             action(Action1119402003)
             {
                 ApplicationArea = All;
                 Caption = 'Customer';
                 RunObject = Page "Customer List";
-                ToolTip = 'Specifies the Customer action.';
+                ToolTip = 'Customer';
             }
             action("Sales Quotes")
             {
                 ApplicationArea = All;
                 Caption = 'Sales Quotes';
                 RunObject = Page "Sales Quotes";
-                ToolTip = 'Specifies the Sales Quotes action.';
+                ToolTip = 'Sales Quotes';
             }
             action("Blanket Sales Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Blanket Sales Orders';
                 RunObject = Page "Blanket Sales Orders";
-                ToolTip = 'Specifies the Blanket Sales Orders action.';
+                ToolTip = 'Blanket Sales Orders';
             }
             action("Sales Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Sales Orders';
                 RunObject = Page "Sales Order List";
-                ToolTip = 'Specifies the Sales Orders action.';
+                ToolTip = 'Sales Orders';
             }
             action("Sales Invoices")
             {
                 ApplicationArea = All;
                 Caption = 'Sales Invoices';
                 RunObject = Page "Sales Invoice List";
-                ToolTip = 'Specifies the Sales Invoices action.';
+                ToolTip = 'Sales Invoices';
             }
             action("Sales Return Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Sales Return Orders';
                 RunObject = Page "Sales Return Order List";
-                ToolTip = 'Specifies the Sales Return Orders action.';
+                ToolTip = 'Sales Return Orders';
             }
             action("Sales Credit Memos")
             {
                 ApplicationArea = All;
                 Caption = 'Sales Credit Memos';
                 RunObject = Page "Sales Credit Memos";
-                ToolTip = 'Specifies the Sales Credit Memos action.';
+                ToolTip = 'Sales Credit Memos';
             }
             action("Commission Calculation List")
             {
                 ApplicationArea = All;
                 Caption = 'Commission Calculations';
                 RunObject = Page "BET FN Commission Calcu Lt";
-                ToolTip = 'Specifies the Commission Calculations action.';
+                ToolTip = 'Commission Calculations';
             }
             action("Correction Document List")
             {
                 ApplicationArea = All;
                 Caption = 'Correction Documents';
                 RunObject = Page "BET FN Order Correction List";
-                ToolTip = 'Specifies the Correction Documents action.';
+                ToolTip = 'Correction Documents';
             }
             action("Label Print Jobs")
             {
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = Page "BET FN Label Print Jobs";
-                ToolTip = 'Specifies the Label Print Jobs action.';
+                ToolTip = 'Label Print Jobs';
             }
             action("Picking Proposals")
             {
                 ApplicationArea = All;
                 Caption = 'Picking Proposals';
                 RunObject = Page "BET FN Picking Proposal List";
-                ToolTip = 'Specifies the Picking Proposals action.';
+                ToolTip = 'Picking Proposals';
             }
             action("Warehouse Shipment List")
             {
                 ApplicationArea = All;
                 Caption = 'Warehouse Shipments';
                 RunObject = Page "Warehouse Shipment List";
-                ToolTip = 'Specifies the Warehouse Shipments action.';
+                ToolTip = 'Warehouse Shipments';
             }
             action("Quality Checks")
             {
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
                 RunObject = Page "BET FN Quality Checksum";
-                ToolTip = 'Specifies the Quality Checks action.';
+                ToolTip = 'Quality Checks';
             }
             action("Collective Invoice Lists")
             {
                 ApplicationArea = All;
                 Caption = 'Collective Invoice Lists';
                 RunObject = Page "BET FN Collective Inv Lt Lt";
-                ToolTip = 'Specifies the Collective Invoice Lists action.';
+                ToolTip = 'Collective Invoice Lists';
             }
             action("Models")
             {
                 ApplicationArea = All;
                 Caption = 'Models';
                 RunObject = Page "BET FN Model List";
-                ToolTip = 'Specifies the Models action.';
+                ToolTip = 'Models';
             }
             action("Packages")
             {
                 ApplicationArea = All;
                 Caption = 'Packages';
                 RunObject = Page "BET FN Package List";
-                ToolTip = 'Specifies the Packages action.';
+                ToolTip = 'Packages';
             }
         }
         area(sections)
@@ -359,49 +359,49 @@ page 5232601 "BET FN Sales Agent Role Center"
                     ApplicationArea = All;
                     Caption = 'Posted Sales Shipments';
                     RunObject = Page "Posted Sales Shipments";
-                    ToolTip = 'Specifies the Posted Sales Shipments action.';
+                    ToolTip = 'Posted Sales Shipments';
                 }
                 action("Posted Whse. Shipments")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Whse. Shipments';
                     RunObject = Page "Posted Whse. Shipment List";
-                    ToolTip = 'Specifies the Posted Whse. Shipments action.';
+                    ToolTip = 'Posted Whse. Shipments';
                 }
                 action("Posted Sales Invoices")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Invoices';
                     RunObject = Page "Posted Sales Invoices";
-                    ToolTip = 'Specifies the Posted Sales Invoices action.';
+                    ToolTip = 'Posted Sales Invoices';
                 }
                 action("Posted Return Receipts")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Return Receipts';
                     RunObject = Page "Posted Return Receipts";
-                    ToolTip = 'Specifies the Posted Return Receipts action.';
+                    ToolTip = 'Posted Return Receipts';
                 }
                 action("Posted Sales Credit Memos")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Credit Memos';
                     RunObject = Page "Posted Sales Credit Memos";
-                    ToolTip = 'Specifies the Posted Sales Credit Memos action.';
+                    ToolTip = 'Posted Sales Credit Memos';
                 }
                 action("Package Archive")
                 {
                     ApplicationArea = All;
                     Caption = 'Package Archive';
                     RunObject = Page "BET FN Package Archive List";
-                    ToolTip = 'Specifies the Package Archive action.';
+                    ToolTip = 'Package Archive';
                 }
                 action("Posted Assembly Orders")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Assembly Orders';
                     RunObject = Page "Posted Assembly Orders";
-                    ToolTip = 'Specifies the Posted Assembly Orders action.';
+                    ToolTip = 'Posted Assembly Orders';
                 }
             }
             group(Setup)
@@ -414,119 +414,119 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Salespeople/Purchasers';
                     RunObject = Page "Salespersons/Purchasers";
                     Visible = false;
-                    ToolTip = 'Specifies the Salespeople/Purchasers action.';
+                    ToolTip = 'Salespeople/Purchasers';
                 }
                 action(Commission)
                 {
                     ApplicationArea = All;
                     Caption = 'Commission';
                     RunObject = Page "BET FN Commission List";
-                    ToolTip = 'Specifies the Commission action.';
+                    ToolTip = 'Commission';
                 }
                 action(Agent)
                 {
                     ApplicationArea = All;
                     Caption = 'Agent';
                     RunObject = Page "BET FN Agent List";
-                    ToolTip = 'Specifies the Agent action.';
+                    ToolTip = 'Agent';
                 }
                 action("Customer Groups")
                 {
                     ApplicationArea = All;
                     Caption = 'Customer Groups';
                     RunObject = Page "BET FN Customer Group List";
-                    ToolTip = 'Specifies the Customer Groups action.';
+                    ToolTip = 'Customer Groups';
                 }
                 action("Cancel Reasons")
                 {
                     ApplicationArea = All;
                     Caption = 'Cancel Reasons';
                     RunObject = Page "BET FN Cancel Reason";
-                    ToolTip = 'Specifies the Cancel Reasons action.';
+                    ToolTip = 'Cancel Reasons';
                 }
                 action("Order Types")
                 {
                     ApplicationArea = All;
                     Caption = 'Order Types';
                     RunObject = Page "BET FN Order Types";
-                    ToolTip = 'Specifies the Order Types action.';
+                    ToolTip = 'Order Types';
                 }
                 action("Payment Terms")
                 {
                     ApplicationArea = All;
                     Caption = 'Payment Terms';
                     RunObject = Page "Payment Terms";
-                    ToolTip = 'Specifies the Payment Terms action.';
+                    ToolTip = 'Payment Terms';
                 }
                 action("Payment Methods")
                 {
                     ApplicationArea = All;
                     Caption = 'Payment Methods';
                     RunObject = Page "Payment Methods";
-                    ToolTip = 'Specifies the Payment Methods action.';
+                    ToolTip = 'Payment Methods';
                 }
                 action("Shipping Agent")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipping Agent';
                     RunObject = Page "Shipping Agents";
-                    ToolTip = 'Specifies the Shipping Agent action.';
+                    ToolTip = 'Shipping Agent';
                 }
                 action("Shipment Methods")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipment Methods';
                     RunObject = Page "Shipment Methods";
-                    ToolTip = 'Specifies the Shipment Methods action.';
+                    ToolTip = 'Shipment Methods';
                 }
                 action("Shipping Units")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipping Units';
                     RunObject = Page "BET FN Shipping Units";
-                    ToolTip = 'Specifies the Shipping Units action.';
+                    ToolTip = 'Shipping Units';
                 }
                 action("Shipping Costs")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipping Costs';
                     RunObject = Page "BET FN Shipping Costs";
-                    ToolTip = 'Specifies the Shipping Costs action.';
+                    ToolTip = 'Shipping Costs';
                 }
                 action("Type of Send Invoices")
                 {
                     ApplicationArea = All;
                     Caption = 'Type of Send Invoices';
                     RunObject = Page "BET FN Type Of Send Documents";
-                    ToolTip = 'Specifies the Type of Send Invoices action.';
+                    ToolTip = 'Type of Send Invoices';
                 }
                 action("Quality Check Types")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Check Types';
                     RunObject = Page "BET FN Quality Check Types";
-                    ToolTip = 'Specifies the Quality Check Types action.';
+                    ToolTip = 'Quality Check Types';
                 }
                 action("Quality Check Criterias")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Check Criterias';
                     RunObject = Page "BET FN Quality Check Criterias";
-                    ToolTip = 'Specifies the Quality Check Criterias action.';
+                    ToolTip = 'Quality Check Criterias';
                 }
                 action("Quality Check Ratings")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Check Ratings';
                     RunObject = Page "BET FN Quality Check Ratings";
-                    ToolTip = 'Specifies the Quality Check Ratings action.';
+                    ToolTip = 'Quality Check Ratings';
                 }
                 action("Picking Proposal Batch Setup List")
                 {
                     ApplicationArea = All;
                     Caption = 'Picking Proposal Batch Setup List';
                     RunObject = Page "BET FN PickgPrpsl Bat Setup Lt";
-                    ToolTip = 'Specifies the Picking Proposal Batch Setup List action.';
+                    ToolTip = 'Picking Proposal Batch Setup List';
                 }
             }
             group("Control Lines")
@@ -537,35 +537,35 @@ page 5232601 "BET FN Sales Agent Role Center"
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     RunObject = Page "BET FN Control Lines WWS";
-                    ToolTip = 'Specifies the Control Lines WWS action.';
+                    ToolTip = 'Control Lines WWS';
                 }
                 action("Control Lines EDI")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     RunObject = Page "BET FN Control Lines EDI";
-                    ToolTip = 'Specifies the Control Lines EDI action.';
+                    ToolTip = 'Control Lines EDI';
                 }
                 action("Control Lines IC")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     RunObject = Page "BET FN Control Lines IC";
-                    ToolTip = 'Specifies the Control Lines IC action.';
+                    ToolTip = 'Control Lines IC';
                 }
                 action("Control Lines NAS")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     RunObject = Page "BET FN Control Lines Job Queue";
-                    ToolTip = 'Specifies the Control Lines NAS action.';
+                    ToolTip = 'Control Lines NAS';
                 }
                 action("Control Lines FICO")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     RunObject = Page "BET FN Control Lines Fico";
-                    ToolTip = 'Specifies the Control Lines FICO action.';
+                    ToolTip = 'Control Lines FICO';
                 }
                 action("<Page Control Line Company Setup>")
                 {
@@ -573,7 +573,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Controll Line Company Setup';
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
-                    ToolTip = 'Specifies the Controll Line Company Setup action.';
+                    ToolTip = 'Controll Line Company Setup';
                 }
             }
         }

@@ -142,7 +142,7 @@ page 5232729 "BET FN Sales Area Mgt Activs"
                 ApplicationArea = All;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Specifies the Set Up Cues action.';
+                ToolTip = 'Set Up Cues';
 
                 trigger OnAction()
                 var
@@ -159,7 +159,7 @@ page 5232729 "BET FN Sales Area Mgt Activs"
                 Image = NewItem;
                 RunObject = Page "BET FN Item Distribution";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Item Distribution action.';
+                ToolTip = 'New Item Distribution';
             }
             action("New Replenishment Document")
             {
@@ -168,7 +168,7 @@ page 5232729 "BET FN Sales Area Mgt Activs"
                 Image = CalculateBinReplenishment;
                 RunObject = Page "BET FN Replenishment";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Replenishment Document action.';
+                ToolTip = 'New Replenishment Document';
             }
             action("New Price Managment Document")
             {
@@ -177,7 +177,7 @@ page 5232729 "BET FN Sales Area Mgt Activs"
                 Image = Price;
                 RunObject = Page "BET FN Price Mgt";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Price Managment Document action.';
+                ToolTip = 'New Price Managment Document';
             }
         }
     }

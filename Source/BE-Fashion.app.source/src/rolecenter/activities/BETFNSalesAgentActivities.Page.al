@@ -162,7 +162,7 @@ page 5232608 "BET FN Sales Agent Activities"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Specifies the Set Up Cues action.';
+                ToolTip = 'Set Up Cues';
 
                 trigger OnAction()
                 var
@@ -180,7 +180,7 @@ page 5232608 "BET FN Sales Agent Activities"
                 Image = NewOrder;
                 RunObject = Page "Sales Order";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Sales Order action.';
+                ToolTip = 'New Sales Order';
             }
             action("New Customer")
             {
@@ -189,7 +189,7 @@ page 5232608 "BET FN Sales Agent Activities"
                 Image = NewCustomer;
                 RunObject = Page "Customer Card";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Customer action.';
+                ToolTip = 'New Customer';
             }
             action("New Sales Invoices")
             {
@@ -198,7 +198,7 @@ page 5232608 "BET FN Sales Agent Activities"
                 Image = NewSalesInvoice;
                 RunObject = Page "Sales Invoice";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Sales Invoices action.';
+                ToolTip = 'New Sales Invoices';
             }
             action("New Return Order")
             {
@@ -207,7 +207,7 @@ page 5232608 "BET FN Sales Agent Activities"
                 Image = ReturnOrder;
                 RunObject = Page "Sales Return Order";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Return Order action.';
+                ToolTip = 'New Return Order';
             }
             action("New Sales Credit Memo")
             {
@@ -216,7 +216,7 @@ page 5232608 "BET FN Sales Agent Activities"
                 Image = SalesCreditMemo;
                 RunObject = Page "Sales Credit Memo";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Sales Credit Memo action.';
+                ToolTip = 'New Sales Credit Memo';
             }
         }
     }

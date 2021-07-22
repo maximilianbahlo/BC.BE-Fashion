@@ -128,7 +128,7 @@ page 5232619 "BET FN PDM Activities"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Specifies the Set Up Cues action.';
+                ToolTip = 'Set Up Cues';
 
                 trigger OnAction()
                 var
@@ -146,7 +146,7 @@ page 5232619 "BET FN PDM Activities"
                 Image = New;
                 RunObject = Page "BET FN Model Card";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Modell action.';
+                ToolTip = 'New Modell';
             }
             action("New Ingredient")
             {
@@ -155,7 +155,7 @@ page 5232619 "BET FN PDM Activities"
                 Image = New;
                 RunObject = Page "BET FN Ingredient Card";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Ingredient action.';
+                ToolTip = 'New Ingredient';
             }
             action("New BOM")
             {
@@ -164,7 +164,7 @@ page 5232619 "BET FN PDM Activities"
                 Image = BOM;
                 RunObject = Page "Production BOM";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New BOM action.';
+                ToolTip = 'New BOM';
             }
             action("New Calculation")
             {
@@ -173,7 +173,7 @@ page 5232619 "BET FN PDM Activities"
                 Image = Calculate;
                 RunObject = Page "BET FN Calculation";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Calculation action.';
+                ToolTip = 'New Calculation';
             }
             action("New Order")
             {
@@ -182,7 +182,7 @@ page 5232619 "BET FN PDM Activities"
                 Image = NewOrder;
                 RunObject = Page "Purchase Order";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Order action.';
+                ToolTip = 'New Order';
             }
         }
     }

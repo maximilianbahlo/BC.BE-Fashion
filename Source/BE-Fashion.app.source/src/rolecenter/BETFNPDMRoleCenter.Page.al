@@ -59,7 +59,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Sales per Location and Period';
                     Image = Sales;
                     RunObject = Page "BET FN Sales Per Loc And Prd";
-                    ToolTip = 'Specifies the Sales per Location and Period action.';
+                    ToolTip = 'Sales per Location and Period';
                 }
                 action("Items b&y colours and sizes")
                 {
@@ -67,7 +67,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Items b&y Colours and Sizes';
                     Image = ItemTrackingLines;
                     RunObject = Page "BET FN Inventory Matrix";
-                    ToolTip = 'Specifies the Items b&y Colours and Sizes action.';
+                    ToolTip = 'Items b&y Colours and Sizes';
                 }
                 action("Advanced Inventory Information")
                 {
@@ -75,7 +75,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Advanced Inventory Information';
                     Image = ItemTracing;
                     RunObject = Page "BET FN Advanced Inventory Info";
-                    ToolTip = 'Specifies the Advanced Inventory Information action.';
+                    ToolTip = 'Advanced Inventory Information';
                 }
                 action("Item Availability Matrix")
                 {
@@ -83,7 +83,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Item Availability Matrix';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Item Availability Mtx";
-                    ToolTip = 'Specifies the Item Availability Matrix action.';
+                    ToolTip = 'Item Availability Matrix';
                 }
                 action("Wholesale Availability")
                 {
@@ -91,7 +91,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Wholesale Availability';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Whole Sale Availability";
-                    ToolTip = 'Specifies the Wholesale Availability action.';
+                    ToolTip = 'Wholesale Availability';
                 }
                 action("Purchase Order Statistic")
                 {
@@ -99,7 +99,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Purchase Order Statistic';
                     Image = Statistics;
                     RunObject = Page "BET FN Purchase Ord Stats Fltr";
-                    ToolTip = 'Specifies the Purchase Order Statistic action.';
+                    ToolTip = 'Purchase Order Statistic';
                 }
                 action("Item Search")
                 {
@@ -107,7 +107,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Item Search';
                     Image = Item;
                     RunObject = Page "BET FN Item Search";
-                    ToolTip = 'Specifies the Item Search action.';
+                    ToolTip = 'Item Search';
                 }
                 action("Document Search")
                 {
@@ -115,7 +115,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Document Search';
                     Image = Find;
                     RunObject = Page "BET FN Document Search Fashion";
-                    ToolTip = 'Specifies the Document Search action.';
+                    ToolTip = 'Document Search';
                 }
             }
             group(Administration)
@@ -127,7 +127,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Purchases & Payables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Purchases & Payables Setup";
-                    ToolTip = 'Specifies the Purchases & Payables Setup action.';
+                    ToolTip = 'Purchases & Payables Setup';
                 }
                 action("Fashion Setup")
                 {
@@ -135,7 +135,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
-                    ToolTip = 'Specifies the Fashion Setup action.';
+                    ToolTip = 'Fashion Setup';
                 }
             }
             group(History)
@@ -147,7 +147,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Navigate';
                     Image = Navigate;
                     RunObject = Page Navigate;
-                    ToolTip = 'Specifies the Navigate action.';
+                    ToolTip = 'Navigate';
                 }
             }
         }
@@ -158,14 +158,14 @@ page 5232618 "BET FN PDM Role Center"
                 ApplicationArea = All;
                 Caption = 'Models';
                 RunObject = Page "BET FN Model List";
-                ToolTip = 'Specifies the Models action.';
+                ToolTip = 'Models';
             }
             action("Ingredient List")
             {
                 ApplicationArea = All;
                 Caption = 'Ingredients';
                 RunObject = Page "BET FN Ingredient List";
-                ToolTip = 'Specifies the Ingredients action.';
+                ToolTip = 'Ingredients';
             }
             action("Sales Quotes")
             {
@@ -173,21 +173,21 @@ page 5232618 "BET FN PDM Role Center"
                 Caption = 'Sales Quotes';
                 Image = Quote;
                 RunObject = Page "Sales Quotes";
-                ToolTip = 'Specifies the Sales Quotes action.';
+                ToolTip = 'Sales Quotes';
             }
             action("Sales Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Sales Orders';
                 RunObject = Page "Sales Order List";
-                ToolTip = 'Specifies the Sales Orders action.';
+                ToolTip = 'Sales Orders';
             }
             action(Customers)
             {
                 ApplicationArea = All;
                 Caption = 'Customers';
                 RunObject = Page "Customer List";
-                ToolTip = 'Specifies the Customers action.';
+                ToolTip = 'Customers';
             }
             action(Balance)
             {
@@ -196,42 +196,42 @@ page 5232618 "BET FN PDM Role Center"
                 Image = Balance;
                 RunObject = Page "Customer List";
                 RunPageView = WHERE("Balance (LCY)" = FILTER(<> 0));
-                ToolTip = 'Specifies the Balance action.';
+                ToolTip = 'Balance';
             }
             action("Purchase Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Orders';
                 RunObject = Page "Purchase Order List";
-                ToolTip = 'Specifies the Purchase Orders action.';
+                ToolTip = 'Purchase Orders';
             }
             action("Purchase Invoices")
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Invoices';
                 RunObject = Page "Purchase Invoices";
-                ToolTip = 'Specifies the Purchase Invoices action.';
+                ToolTip = 'Purchase Invoices';
             }
             action("Warehouse Receipts")
             {
                 ApplicationArea = All;
                 Caption = 'Warehouse Receipts';
                 RunObject = Page "Warehouse Receipts";
-                ToolTip = 'Specifies the Warehouse Receipts action.';
+                ToolTip = 'Warehouse Receipts';
             }
             action(Vendors)
             {
                 ApplicationArea = All;
                 Caption = 'Vendors';
                 RunObject = Page "Vendor List";
-                ToolTip = 'Specifies the Vendors action.';
+                ToolTip = 'Vendors';
             }
             action("QC Documents")
             {
                 ApplicationArea = All;
                 Caption = 'QC Documents';
                 RunObject = Page "BET FN Quality Checksum";
-                ToolTip = 'Specifies the QC Documents action.';
+                ToolTip = 'QC Documents';
             }
         }
         area(sections)
@@ -245,49 +245,49 @@ page 5232618 "BET FN PDM Role Center"
                     ApplicationArea = All;
                     Caption = 'Models';
                     RunObject = Page "BET FN Model List";
-                    ToolTip = 'Specifies the Models action.';
+                    ToolTip = 'Models';
                 }
                 action(Items)
                 {
                     ApplicationArea = All;
                     Caption = 'Items';
                     RunObject = Page "Item List";
-                    ToolTip = 'Specifies the Items action.';
+                    ToolTip = 'Items';
                 }
                 action(Ingredients)
                 {
                     ApplicationArea = All;
                     Caption = 'Ingredients';
                     RunObject = Page "BET FN Ingredient List";
-                    ToolTip = 'Specifies the Ingredients action.';
+                    ToolTip = 'Ingredients';
                 }
                 action("EAN List")
                 {
                     ApplicationArea = All;
                     Caption = 'EANs';
                     RunObject = Page "BET FN EAN List";
-                    ToolTip = 'Specifies the EANs action.';
+                    ToolTip = 'EANs';
                 }
                 action(Bundles)
                 {
                     ApplicationArea = All;
                     Caption = 'Bundles';
                     RunObject = Page "BET FN Bundle List";
-                    ToolTip = 'Specifies the Bundles action.';
+                    ToolTip = 'Bundles';
                 }
                 action("Sales Bonus Item")
                 {
                     ApplicationArea = All;
                     Caption = 'Sales Bonus Item';
                     RunObject = Page "BET FN Sales Bonus Item";
-                    ToolTip = 'Specifies the Sales Bonus Item action.';
+                    ToolTip = 'Sales Bonus Item';
                 }
                 action("Stockkeeping Unit List")
                 {
                     ApplicationArea = All;
                     Caption = 'Stockkeeping Units';
                     RunObject = Page "Stockkeeping Unit List";
-                    ToolTip = 'Specifies the Stockkeeping Units action.';
+                    ToolTip = 'Stockkeeping Units';
                 }
             }
             group("Master Data Goods")
@@ -299,91 +299,91 @@ page 5232618 "BET FN PDM Role Center"
                     ApplicationArea = All;
                     Caption = 'Divisions';
                     RunObject = Page "BET FN Division";
-                    ToolTip = 'Specifies the Divisions action.';
+                    ToolTip = 'Divisions';
                 }
                 action("Main Waregroup")
                 {
                     ApplicationArea = All;
                     Caption = 'Main Waregroups';
                     RunObject = Page "BET FN Main Waregroup";
-                    ToolTip = 'Specifies the Main Waregroups action.';
+                    ToolTip = 'Main Waregroups';
                 }
                 action("Item Categories")
                 {
                     ApplicationArea = All;
                     Caption = 'Item Categories';
                     RunObject = Page "Item Categories";
-                    ToolTip = 'Specifies the Item Categories action.';
+                    ToolTip = 'Item Categories';
                 }
                 action("Brands List")
                 {
                     ApplicationArea = All;
                     Caption = 'Brands';
                     RunObject = Page "BET FN Brands List";
-                    ToolTip = 'Specifies the Brands action.';
+                    ToolTip = 'Brands';
                 }
                 action("Size Runs List")
                 {
                     ApplicationArea = All;
                     Caption = 'Size Runs';
                     RunObject = Page "BET FN Size Run List";
-                    ToolTip = 'Specifies the Size Runs action.';
+                    ToolTip = 'Size Runs';
                 }
                 action("Country Size Translation")
                 {
                     ApplicationArea = All;
                     Caption = 'Country Size Translation';
                     RunObject = Page "BET FN Country Size Tranln";
-                    ToolTip = 'Specifies the Country Size Translation action.';
+                    ToolTip = 'Country Size Translation';
                 }
                 action(Colours)
                 {
                     ApplicationArea = All;
                     Caption = 'Colours';
                     RunObject = Page "BET FN Colours";
-                    ToolTip = 'Specifies the Colours action.';
+                    ToolTip = 'Colours';
                 }
                 action("Price Class")
                 {
                     ApplicationArea = All;
                     Caption = 'Price Class';
                     RunObject = Page "BET FN Price Classification";
-                    ToolTip = 'Specifies the Price Class action.';
+                    ToolTip = 'Price Class';
                 }
                 action("Rounded Prices List")
                 {
                     ApplicationArea = All;
                     Caption = 'Rounded Prices List';
                     RunObject = Page "BET FN Rounded Prices List";
-                    ToolTip = 'Specifies the Rounded Prices List action.';
+                    ToolTip = 'Rounded Prices List';
                 }
                 action("Sales Bonus Codes")
                 {
                     ApplicationArea = All;
                     Caption = 'Sales Bonus Codes';
                     RunObject = Page "BET FN Sales Bonus";
-                    ToolTip = 'Specifies the Sales Bonus Codes action.';
+                    ToolTip = 'Sales Bonus Codes';
                 }
                 action("Label Types")
                 {
                     ApplicationArea = All;
                     Caption = 'Label Types';
                     RunObject = Page "BET FN Label Type";
-                    ToolTip = 'Specifies the Label Types action.';
+                    ToolTip = 'Label Types';
                 }
                 action("Units of Measure")
                 {
                     ApplicationArea = All;
                     Caption = 'Units of Measure';
                     RunObject = Page "Units of Measure";
-                    ToolTip = 'Specifies the Units of Measure action.';
+                    ToolTip = 'Units of Measure';
                 }
                 action("Fashion Dimensions")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimensions';
                     RunObject = Page "BET FN Fashion Dimensions";
-                    ToolTip = 'Specifies the Fashion Dimensions action.';
+                    ToolTip = 'Fashion Dimensions';
                 }
             }
             group("Master Data Other")
@@ -395,28 +395,28 @@ page 5232618 "BET FN PDM Role Center"
                     ApplicationArea = All;
                     Caption = 'Seasons';
                     RunObject = Page "BET FN Season";
-                    ToolTip = 'Specifies the Seasons action.';
+                    ToolTip = 'Seasons';
                 }
                 action("Location List")
                 {
                     ApplicationArea = All;
                     Caption = 'Location List';
                     RunObject = Page "Location List";
-                    ToolTip = 'Specifies the Location List action.';
+                    ToolTip = 'Location List';
                 }
                 action("Standard Text Codes")
                 {
                     ApplicationArea = All;
                     Caption = 'Standard Text Codes';
                     RunObject = Page "Standard Text Codes";
-                    ToolTip = 'Specifies the Standard Text Codes action.';
+                    ToolTip = 'Standard Text Codes';
                 }
                 action("Base Calendar")
                 {
                     ApplicationArea = All;
                     Caption = 'Base Calendar';
                     RunObject = Page "Base Calendar List";
-                    ToolTip = 'Specifies the Base Calendar action.';
+                    ToolTip = 'Base Calendar';
                 }
             }
             group("PDM Product Development")
@@ -428,49 +428,49 @@ page 5232618 "BET FN PDM Role Center"
                     ApplicationArea = All;
                     Caption = 'Collections';
                     RunObject = Page "BET FN Collections List";
-                    ToolTip = 'Specifies the Collections action.';
+                    ToolTip = 'Collections';
                 }
                 action("Model List")
                 {
                     ApplicationArea = All;
                     Caption = 'Models List';
                     RunObject = Page "BET FN Model List";
-                    ToolTip = 'Specifies the Models List action.';
+                    ToolTip = 'Models List';
                 }
                 action("Calculations List")
                 {
                     ApplicationArea = All;
                     Caption = 'Calculations List';
                     RunObject = Page "BET FN Calculation List";
-                    ToolTip = 'Specifies the Calculations List action.';
+                    ToolTip = 'Calculations List';
                 }
                 action("Ingredients List")
                 {
                     ApplicationArea = All;
                     Caption = 'Ingredients';
                     RunObject = Page "BET FN Ingredient List";
-                    ToolTip = 'Specifies the Ingredients action.';
+                    ToolTip = 'Ingredients';
                 }
                 action("Production BOM List (Base)")
                 {
                     ApplicationArea = All;
                     Caption = 'Production BOM List (Base)';
                     RunObject = Page "Production BOM List";
-                    ToolTip = 'Specifies the Production BOM List (Base) action.';
+                    ToolTip = 'Production BOM List (Base)';
                 }
                 action("Routing List")
                 {
                     ApplicationArea = All;
                     Caption = 'Routing List';
                     RunObject = Page "Routing List";
-                    ToolTip = 'Specifies the Routing List action.';
+                    ToolTip = 'Routing List';
                 }
                 action(Employees)
                 {
                     ApplicationArea = All;
                     Caption = 'Employees';
                     RunObject = Page "Salespersons/Purchasers";
-                    ToolTip = 'Specifies the Employees action.';
+                    ToolTip = 'Employees';
                 }
             }
             group("PDM Setup")
@@ -482,161 +482,161 @@ page 5232618 "BET FN PDM Role Center"
                     ApplicationArea = All;
                     Caption = 'Washing Labels';
                     RunObject = Page "BET FN Washing Labels";
-                    ToolTip = 'Specifies the Washing Labels action.';
+                    ToolTip = 'Washing Labels';
                 }
                 action("Sample Types")
                 {
                     ApplicationArea = All;
                     Caption = 'Sample Types';
                     RunObject = Page "BET FN Sample Type";
-                    ToolTip = 'Specifies the Sample Types action.';
+                    ToolTip = 'Sample Types';
                 }
                 action("Model Procedure Tasks")
                 {
                     ApplicationArea = All;
                     Caption = 'Model Procedure Tasks';
                     RunObject = Page "BET FN Model Procedure Tasks";
-                    ToolTip = 'Specifies the Model Procedure Tasks action.';
+                    ToolTip = 'Model Procedure Tasks';
                 }
                 action("Model Procedure Template")
                 {
                     ApplicationArea = All;
                     Caption = 'Model Procedure Template';
                     RunObject = Page "BET FN Model Procedure Tmplt";
-                    ToolTip = 'Specifies the Model Procedure Template action.';
+                    ToolTip = 'Model Procedure Template';
                 }
                 action("Admeasurement Scale Templates")
                 {
                     ApplicationArea = All;
                     Caption = 'Admeasurement Scale Templates';
                     RunObject = Page "BET FN Admeasurement Tmplt Lt";
-                    ToolTip = 'Specifies the Admeasurement Scale Templates action.';
+                    ToolTip = 'Admeasurement Scale Templates';
                 }
                 action("Admeas. Column Template")
                 {
                     ApplicationArea = All;
                     Caption = 'Admeas. Column Template';
                     RunObject = Page "BET FN Admeasurement Col Tmplt";
-                    ToolTip = 'Specifies the Admeas. Column Template action.';
+                    ToolTip = 'Admeas. Column Template';
                 }
                 action("Property Groups")
                 {
                     ApplicationArea = All;
                     Caption = 'Property Groups';
                     RunObject = Page "BET FN Property Groups";
-                    ToolTip = 'Specifies the Property Groups action.';
+                    ToolTip = 'Property Groups';
                 }
                 action(Properties)
                 {
                     ApplicationArea = All;
                     Caption = 'Properties';
                     RunObject = Page "BET FN Property Definition";
-                    ToolTip = 'Specifies the Properties action.';
+                    ToolTip = 'Properties';
                 }
                 action("Property Template")
                 {
                     ApplicationArea = All;
                     Caption = 'Property Template';
                     RunObject = Page "BET FN Property Template";
-                    ToolTip = 'Specifies the Property Template action.';
+                    ToolTip = 'Property Template';
                 }
                 action("Material Class")
                 {
                     ApplicationArea = All;
                     Caption = 'Material Class';
                     RunObject = Page "BET FN Material Classification";
-                    ToolTip = 'Specifies the Material Class action.';
+                    ToolTip = 'Material Class';
                 }
                 action("Ingredient Content")
                 {
                     ApplicationArea = All;
                     Caption = 'Ingredient Content';
                     RunObject = Page "BET FN Ingredient Content";
-                    ToolTip = 'Specifies the Ingredient Content action.';
+                    ToolTip = 'Ingredient Content';
                 }
                 action(Material)
                 {
                     ApplicationArea = All;
                     Caption = 'Materials';
                     RunObject = Page "BET FN Material List";
-                    ToolTip = 'Specifies the Materials action.';
+                    ToolTip = 'Materials';
                 }
                 action("Accessory Classes")
                 {
                     ApplicationArea = All;
                     Caption = 'Accessory Classes';
                     RunObject = Page "BET FN Accessory Class";
-                    ToolTip = 'Specifies the Accessory Classes action.';
+                    ToolTip = 'Accessory Classes';
                 }
                 action(Accessories)
                 {
                     ApplicationArea = All;
                     Caption = 'Accessories';
                     RunObject = Page "BET FN Accessory";
-                    ToolTip = 'Specifies the Accessories action.';
+                    ToolTip = 'Accessories';
                 }
                 action("Property Text Classes")
                 {
                     ApplicationArea = All;
                     Caption = 'Property Text Classes';
                     RunObject = Page "BET FN Property Text Class";
-                    ToolTip = 'Specifies the Property Text Classes action.';
+                    ToolTip = 'Property Text Classes';
                 }
                 action("Property Text")
                 {
                     ApplicationArea = All;
                     Caption = 'Property Text';
                     RunObject = Page "BET FN Property Text Header";
-                    ToolTip = 'Specifies the Property Text action.';
+                    ToolTip = 'Property Text';
                 }
                 action("Collection Themes")
                 {
                     ApplicationArea = All;
                     Caption = 'Collection Themes';
                     RunObject = Page "BET FN Collection Themes";
-                    ToolTip = 'Specifies the Collection Themes action.';
+                    ToolTip = 'Collection Themes';
                 }
                 action("Program")
                 {
                     ApplicationArea = All;
                     Caption = 'Program';
                     RunObject = Page "BET FN Program";
-                    ToolTip = 'Specifies the Program action.';
+                    ToolTip = 'Program';
                 }
                 action("Target Groups")
                 {
                     ApplicationArea = All;
                     Caption = 'Target Groups';
                     RunObject = Page "BET FN Target Group";
-                    ToolTip = 'Specifies the Target Groups action.';
+                    ToolTip = 'Target Groups';
                 }
                 action("Price Level")
                 {
                     ApplicationArea = All;
                     Caption = 'Price Level';
                     RunObject = Page "BET FN Price Level";
-                    ToolTip = 'Specifies the Price Level action.';
+                    ToolTip = 'Price Level';
                 }
                 action("Calculation Templates")
                 {
                     ApplicationArea = All;
                     Caption = 'Calculation Templates';
                     RunObject = Page "BET FN Calculation Templates";
-                    ToolTip = 'Specifies the Calculation Templates action.';
+                    ToolTip = 'Calculation Templates';
                 }
                 action("Label Type")
                 {
                     ApplicationArea = All;
                     Caption = 'Label Type';
                     RunObject = Page "BET FN Label Type";
-                    ToolTip = 'Specifies the Label Type action.';
+                    ToolTip = 'Label Type';
                 }
                 action("Status Colours")
                 {
                     ApplicationArea = All;
                     Caption = 'Status Colours';
                     RunObject = Page "BET FN Status Colours";
-                    ToolTip = 'Specifies the Status Colours action.';
+                    ToolTip = 'Status Colours';
                 }
             }
             group("Control Lines")
@@ -647,35 +647,35 @@ page 5232618 "BET FN PDM Role Center"
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     RunObject = Page "BET FN Control Lines WWS";
-                    ToolTip = 'Specifies the Control Lines WWS action.';
+                    ToolTip = 'Control Lines WWS';
                 }
                 action("Control Lines EDI")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     RunObject = Page "BET FN Control Lines EDI";
-                    ToolTip = 'Specifies the Control Lines EDI action.';
+                    ToolTip = 'Control Lines EDI';
                 }
                 action("Control Lines IC")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     RunObject = Page "BET FN Control Lines IC";
-                    ToolTip = 'Specifies the Control Lines IC action.';
+                    ToolTip = 'Control Lines IC';
                 }
                 action("Control Lines NAS")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     RunObject = Page "BET FN Control Lines Job Queue";
-                    ToolTip = 'Specifies the Control Lines NAS action.';
+                    ToolTip = 'Control Lines NAS';
                 }
                 action("Control Lines FICO")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     RunObject = Page "BET FN Control Lines Fico";
-                    ToolTip = 'Specifies the Control Lines FICO action.';
+                    ToolTip = 'Control Lines FICO';
                 }
                 action("<Page Control Line Company Setup>")
                 {
@@ -683,7 +683,7 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Controll Line Company Setup';
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
-                    ToolTip = 'Specifies the Controll Line Company Setup action.';
+                    ToolTip = 'Controll Line Company Setup';
                 }
             }
         }

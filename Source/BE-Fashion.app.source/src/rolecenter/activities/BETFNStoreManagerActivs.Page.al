@@ -117,7 +117,7 @@ page 5232607 "BET FN Store Manager Activs"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Specifies the Set Up Cues action.';
+                ToolTip = 'Set Up Cues';
 
                 trigger OnAction()
                 var
@@ -135,7 +135,7 @@ page 5232607 "BET FN Store Manager Activs"
                 Image = Campaign;
                 RunObject = Page "Campaign Card";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Campaign action.';
+                ToolTip = 'New Campaign';
             }
             action("New Salesperson")
             {
@@ -144,7 +144,7 @@ page 5232607 "BET FN Store Manager Activs"
                 Image = SalesPerson;
                 RunObject = Page "Salesperson/Purchaser Card";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Salesperson action.';
+                ToolTip = 'New Salesperson';
             }
         }
     }
