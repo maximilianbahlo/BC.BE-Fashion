@@ -96,37 +96,34 @@ codeunit 92030 "BET FN Item Journal Line"
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
+        Location: Record Location;
     begin
         // beterna SKe 12.07.2021
         // [FEATURE] [price-calculation]
-        // [SCENARIO] Check GetUnitAmount_FN(). Create item jnl line with positive adjustment and check if sales price is applied 
+        // [SCENARIO] Check GetUnitAmount_FN(). Create item jnl line with positive adjustment and check if purchase price is used as average unit cost.
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
 
-        // [GIVEN] Create item with variant with sales price 10
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+
+        // [GIVEN] Create item with variant
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-        Item."Unit Price" := 10;
-        Item.Modify();
 
         // [WHEN] Create item journal line
         ItemJournalLine."Entry Type" := ItemJournalLine."Entry Type"::"Positive Adjmt.";
         ItemJournalLine."Item No." := Item."No.";
         ItemJournalLine."Variant Code" := ItemVariant."Code";
         ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
-        ItemJournalLine."Location Code" := '01';
+        ItemJournalLine."Location Code" := Location.Code;
         ItemJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
         ItemJournalLine."Posting Date" := WorkDate();
         ItemJournalLine.Quantity := 1;
         ItemJournalLine.GetUnitAmount(0);
 
-        // [THEN] Unit price must be set as unit amount in item jnl line
-        Assert.AreEqual(ItemJournalLine."Unit Amount", Item."Unit Price", 'sales price differs');
-
-        // hier weiter:
-        // Fehler: ApplyPrice überschreibt den Unit Amount. Das ist falsch! muss in ApplyPrice umgebaut werden
-        // War früher in FindItemJnlLinePrice() ausgeklammert -> muss wieder so sein und die Testfälle müssen das abprüfen
+        // [THEN] direct unit cost must be set as unit amount in item jnl line
+        Assert.AreEqual(ItemJournalLine."Unit Amount", Item."Last Direct Cost", 'sales price differs');
 
         // teardown
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
