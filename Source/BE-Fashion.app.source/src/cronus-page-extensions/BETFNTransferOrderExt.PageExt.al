@@ -70,27 +70,33 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             group("BET FN Item")
             {
                 Caption = 'Item';
-                field("BET FN ScanField"; Barcode_G)
+                usercontrol(BETADDScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
-                    Caption = 'Scan';
 
-                    trigger OnValidate()
+                    trigger OnReady()
+                    begin
+                        CurrPage.BETADDScanField.Caption('Scan');
+                        CurrPage.BETADDScanField.Create();
+                    end;
+
+                    trigger OnValidate(Value: Text)
                     var
                         TransferLine_LT: Record "Transfer Line";
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
                         Barcode_L: Code[20];
                     begin
-                        if Barcode_G = '' then
+                        if Value = '' then
                             exit;
                         Clear(TransferLine_LT);
 
                         Rec.Modify(true);
-                        Barcode_L := Barcode_G;
+                        Barcode_L := Value;
 
-                        BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_G, Rec, Cancel_G);
+                        BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_L, Rec, Cancel_G);
+
+                        Barcode_L := Value;
 
                         TransferHeaderFunctions_LC.GetLastScannInformation_FN(Rec, Barcode_L,
                                                    LastScanItemNo_G,
@@ -102,10 +108,10 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                                                    QtyScannedLastSKU_G,
                                                    QtyTotalScanned_G);
 
-                        Clear(Barcode_G);
                         Cancel_G := false;
                         CurrPage.Update(false);
                         CurrPage.TransferLines.Page.BETFNFindLastRecord();
+                        CurrPage.BETADDScanField.Focus();
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)
@@ -254,7 +260,6 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     end;
 
     var
-        Barcode_G: Code[20];
         Cancel_G: Boolean;
         LastScanItemNo_G: Code[20];
         LastScanItemDescription_G: Text[50];

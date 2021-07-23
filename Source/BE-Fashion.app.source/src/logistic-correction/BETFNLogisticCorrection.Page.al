@@ -94,15 +94,48 @@ page 5407658 "BET FN Logistic Correction"
             group(Item)
             {
                 Caption = 'Item';
-                field(ScanField; Barcode_G)
+                usercontrol(BETADDScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
-                    Caption = 'Scannen';
 
-                    trigger OnValidate()
+                    trigger OnReady()
                     begin
-                        CallEANScan();
+                        CurrPage.BETADDScanField.Caption('Scannen');
+                        CurrPage.BETADDScanField.Create();
+                    end;
+
+                    trigger OnValidate(Value: Text)
+                    var
+                        LogisticCorrectionMgt_LC: Codeunit "BET FN Logistic Correction Mgt";
+                        Barcode_L: Code[20];
+                    begin
+                        Clear(LastScanItemNo_G);
+                        Clear(LastScanItemDescription_G);
+                        Clear(LastScanSize_G);
+                        Clear(LastScanColour_G);
+                        Clear(LastScanColourText_G);
+                        Clear(LastEAN_G);
+
+                        if Value = '' then
+                            exit;
+
+                        Rec.Modify(true);
+                        Barcode_L := Value;
+
+                        Clear(LogisticCorrectionMgt_LC);
+                        LogisticCorrectionMgt_LC.InsertEANFromBarcodeToLogisticCorrDocumentline(Barcode_L, Cancel_G, Rec);
+                        Barcode_L := Value;
+                        LogisticCorrectionMgt_LC.GetLastScanInformation(Rec, Barcode_L,
+                                                                        LastScanItemNo_G,
+                                                                        LastScanItemDescription_G,
+                                                                        LastScanSize_G,
+                                                                        LastScanColour_G,
+                                                                        LastScanColourText_G,
+                                                                        LastEAN_G,
+                                                                        QtyScannedLastSKU_G,
+                                                                        QtyTotalScanned_G);
+                        Cancel_G := false;
+                        CurrPage.BETADDScanField.Focus();
                     end;
                 }
                 field(Cancel; Cancel_G)
@@ -110,18 +143,6 @@ page 5407658 "BET FN Logistic Correction"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the item should be canceled.';
                     Caption = 'Cancel';
-                }
-                usercontrol(PingPong; "Microsoft.Dynamics.Nav.Client.PingPong")
-                {
-                    ApplicationArea = All;
-
-                    trigger AddInReady()
-                    begin
-                    end;
-
-                    trigger Pong()
-                    begin
-                    end;
                 }
                 group(Information)
                 {
@@ -318,7 +339,6 @@ page 5407658 "BET FN Logistic Correction"
     }
 
     var
-        Barcode_G: Code[20];
         Cancel_G: Boolean;
         LastScanItemNo_G: Code[20];
         LastScanItemDescription_G: Text[50];
@@ -329,38 +349,5 @@ page 5407658 "BET FN Logistic Correction"
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
 
-    local procedure CallEANScan()
-    var
-        LogisticCorrectionMgt_LC: Codeunit "BET FN Logistic Correction Mgt";
-        Barcode_L: Code[20];
-    begin
-        Clear(LastScanItemNo_G);
-        Clear(LastScanItemDescription_G);
-        Clear(LastScanSize_G);
-        Clear(LastScanColour_G);
-        Clear(LastScanColourText_G);
-        Clear(LastEAN_G);
-
-        if Barcode_G = '' then
-            exit;
-
-        Rec.Modify(true);
-        Barcode_L := Barcode_G;
-
-        Clear(LogisticCorrectionMgt_LC);
-        LogisticCorrectionMgt_LC.InsertEANFromBarcodeToLogisticCorrDocumentline(Barcode_G, Cancel_G, Rec);
-        LogisticCorrectionMgt_LC.GetLastScanInformation(Rec, Barcode_L,
-                                                        LastScanItemNo_G,
-                                                        LastScanItemDescription_G,
-                                                        LastScanSize_G,
-                                                        LastScanColour_G,
-                                                        LastScanColourText_G,
-                                                        LastEAN_G,
-                                                        QtyScannedLastSKU_G,
-                                                        QtyTotalScanned_G);
-        Clear(Barcode_G);
-        Cancel_G := false;
-        CurrPage.PingPong.Ping(0);
-    end;
 }
 

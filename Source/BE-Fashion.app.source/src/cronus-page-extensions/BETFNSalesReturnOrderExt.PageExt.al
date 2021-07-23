@@ -61,13 +61,17 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             group("BET FN Item")
             {
                 Caption = 'Item';
-                field("BET FN ScanField"; Barcode_G)
+                usercontrol(BETADDScanField; "BET ADD Scanfield")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
-                    Caption = 'Scannfeld';
 
-                    trigger OnValidate()
+                    trigger OnReady()
+                    begin
+                        CurrPage.BETADDScanField.Caption('Scannfeld');
+                        CurrPage.BETADDScanField.Create();
+                    end;
+
+                    trigger OnValidate(Value: Text)
                     var
                         SalesLine_LT: Record "Sales Line";
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
@@ -77,9 +81,11 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         Clear(SalesLine_LT);
 
                         Rec.Modify(true);
-                        Barcode_L := Barcode_G;
+                        Barcode_L := Value;
 
-                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_G, Rec, Cancel_G, ReturnReason_G);
+                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, ReturnReason_G);
+
+                        Barcode_L := Value;
 
                         SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec, Barcode_L,
                                                                           LastScanItemNo_G,
@@ -91,11 +97,11 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                                                                           QtyScannedLastSKU_G,
                                                                           QtyTotalScanned_G);
 
-                        Clear(Barcode_G);
                         Cancel_G := false;
 
                         CurrPage.Update(false);
                         CurrPage.SalesLines.Page.BETFNFindLastRecord();
+                        CurrPage.BETADDScanField.Focus();
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)
@@ -327,7 +333,6 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
     end;
 
     var
-        Barcode_G: Code[20];
         ReturnReason_G: Code[10];
         LastScanItemNo_G: Code[20];
         LastScanItemDescription_G: Text[50];
