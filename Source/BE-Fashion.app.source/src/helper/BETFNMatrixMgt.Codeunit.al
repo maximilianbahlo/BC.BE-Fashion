@@ -2973,7 +2973,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                             Clear(TempSalesLine_LTT);
                             SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
                             SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
-                                                                  MatrixBuffer_PT."Item No.", ItemVariant_LT,
+                                                                  MatrixBuffer_PT."Item No.", ItemVariant_LT, '',
                                                                   SalesHeader_LT."Currency Code", SalesHeader_LT."BET FN Order Season",
                                                                   SalesHeader_LT."Customer Price Group", SalesHeader_LT."Order Date");
                             Price_L := TempSalesLine_LTT."Unit Price";
@@ -3122,7 +3122,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 Clear(TempSalesLine_LTT);
                                 SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
                                 SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
-                                                                        MatrixBuffer_PT."Item No.", ItemVariant_LT,
+                                                                        MatrixBuffer_PT."Item No.", ItemVariant_LT, '',
                                                                         SalesHeader_LT."Currency Code", SalesHeader_LT."BET FN Order Season",
                                                                         SalesHeader_LT."Customer Price Group", SalesHeader_LT."Order Date");
                                 Price_L := TempSalesLine_LTT."Unit Price";

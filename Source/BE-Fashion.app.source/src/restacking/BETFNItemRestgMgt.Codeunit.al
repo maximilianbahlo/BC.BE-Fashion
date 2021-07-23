@@ -416,6 +416,7 @@ codeunit 5581070 "BET FN Item Restg Mgt"
                                               '',
                                               Item_LT."No.",
                                               ItemVariant_LT,
+                                               '',
                                               '',
                                               '',
                                               BETFNItemRestgOutboundQty_PT."Cust. Price Group",
@@ -638,6 +639,7 @@ codeunit 5581070 "BET FN Item Restg Mgt"
                                               '',
                                               Item_LT."No.",
                                               ItemVariant_LT,
+                                               '',
                                               '',
                                               '',
                                               BETFNItemRestgColourToLoc_LT."Cust. Price Group",
@@ -1115,10 +1117,10 @@ codeunit 5581070 "BET FN Item Restg Mgt"
     //     WITH BETFNRestgHeader_PT DO BEGIN
     //       IF Status = Status::Open THEN
     //         EXIT;
-        
+
     //       IF NOT CONFIRM(ResetStatus_Qst) THEN
     //         EXIT;
-        
+
     //       CASE Status OF
     //         Status::Prepared :
     //           BEGIN
@@ -1126,11 +1128,11 @@ codeunit 5581070 "BET FN Item Restg Mgt"
     //             BETFNRestgItemColour_LT.RESET;
     //             BETFNRestgItemColour_LT.SETRANGE("Document No.","No.");
     //             BETFNRestgItemColour_LT.DELETEALL(TRUE);
-        
+
     //             BETFNRestgItemColourFromLocation_LT.RESET;
     //             BETFNRestgItemColourFromLocation_LT.SETRANGE("Document No.","No.");
     //             BETFNRestgItemColourFromLocation_LT.DELETEALL(TRUE);
-        
+
     //             BETFNRestgItemColourToLocation_LT.RESET;
     //             BETFNRestgItemColourToLocation_LT.SETRANGE("Document No.","No.");
     //             BETFNRestgItemColourToLocation_LT.DELETEALL(TRUE);
@@ -1143,11 +1145,11 @@ codeunit 5581070 "BET FN Item Restg Mgt"
     //             BETFNRestgItemColourColourFromLocation_LT.RESET;
     //             BETFNRestgItemColourColourFromLocation_LT.SETRANGE("Document No.","No.");
     //             BETFNRestgItemColourColourFromLocation_LT.DELETEALL(TRUE);
-        
+
     //             "Update outbound Qty. Date" := 0D;
     //             "Update outbound Qty. Time" := 0T;
     //             "Update outbound by user"   := '';
-        
+
     //             VALIDATE(Status,Status::Prepared);
     //             MODIFY;
     //           END;
@@ -1155,15 +1157,15 @@ codeunit 5581070 "BET FN Item Restg Mgt"
     //           BEGIN
     //             IF NOT CONFIRM(TransferProposalsExist_Qst) THEN
     //               ERROR(CanceledByUser_Err);
-        
+
     //             BETFNRestgItemColourTransferQty_LT.RESET;
     //             BETFNRestgItemColourTransferQty_LT.SETRANGE("Document No.","No.");
     //             BETFNRestgItemColourTransferQty_LT.DELETEALL(TRUE);
-        
+
     //             "Update inbound Qty. Date" := 0D;
     //             "Update inbound Qty. Time" := 0T;
     //             "Update inbound by user"   := '';
-        
+
     //             VALIDATE(Status,Status::"Outbound Qty. calc.");
     //             MODIFY;
     //           END;
@@ -1171,20 +1173,20 @@ codeunit 5581070 "BET FN Item Restg Mgt"
     //           BEGIN
     //             IF NOT CONFIRM(ScanRequestExists_Qst) THEN
     //               ERROR(CanceledByUser_Err);
-        
+
     //             BETFNRestgItemColourScanRequest_LT.RESET;
     //             BETFNRestgItemColourScanRequest_LT.SETRANGE("Document No.","No.");
     //             BETFNRestgItemColourScanRequest_LT.SETRANGE("Requestlist Printed",TRUE);
     //             IF NOT BETFNRestgItemColourScanRequest_LT.ISEMPTY THEN
     //               ERROR(Text006_G);
-        
+
     //             BETFNRestgItemColourScanRequest_LT.SETRANGE("Requestlist Printed");
     //             BETFNRestgItemColourScanRequest_LT.DELETEALL(TRUE);
-        
+
     //             "Released Date"    := 0D;
     //             "Released Time"    := 0T;
     //             "Released by user" := '';
-        
+
     //             VALIDATE(Status,Status::"Inbound Qty. calc.");
     //             MODIFY;
     //           END;
@@ -1193,11 +1195,11 @@ codeunit 5581070 "BET FN Item Restg Mgt"
     //             BETFNRestgItemColourScanRequest_LT.RESET;
     //             BETFNRestgItemColourScanRequest_LT.SETRANGE("Document No.","No.");
     //             BETFNRestgItemColourScanRequest_LT.MODIFYALL("Document finished",FALSE);
-        
+
     //             "Finished Date"    := 0D;
     //             "Finished Time"    := 0T;
     //             "Finished by user" := '';
-        
+
     //             VALIDATE(Status,Status::Released);
     //             MODIFY;
     //           END;

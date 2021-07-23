@@ -2609,7 +2609,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                                     ItemVariant_LT.FindFirst();
 
                                                     SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLineBuffer_LT, '', AvailMatrixLine_LT."Item No.",
-                                                      ItemVariant_LT, '', FashionSetup_LT."Current Sales Season", '', WorkDate());
+                                                      ItemVariant_LT, '', '', FashionSetup_LT."Current Sales Season", '', WorkDate());
 
                                                     AvailMatrixLine_LT."Unit Price" := SalesLineBuffer_LT."Unit Price";
                                                     AvailMatrixLine_LT."Suggested retail price" := SalesLineBuffer_LT."BET FN Suggested Retail Price";

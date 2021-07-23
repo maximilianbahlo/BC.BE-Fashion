@@ -90,7 +90,7 @@ pageextension 5079259 "BET FN Price List Lines Ext" extends "Price List Lines"
 
                 trigger OnAction()
                 var
-                    BETFNPriceListMgt: Codeunit "BET FN Price List Mgt";
+                    BETFNPriceListMgt: Codeunit "BET FN Price Calculation Mgt";
                 begin
                     BETFNPriceListMgt.LookupBETFNPriceListSourceType(Rec."BET FN Source Type", Rec."BET FN Source ID");
                 end;

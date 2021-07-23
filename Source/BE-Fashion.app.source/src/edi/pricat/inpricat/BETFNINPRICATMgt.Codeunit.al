@@ -1494,6 +1494,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                       '',
                                                       INPRICATLine_PT."Item No. (internal)",
                                                       ItemVariant_LT,
+                                                    '',
                                                       '',
                                                       '',
                                                       FashionSetup_LT."Retail Price Group",

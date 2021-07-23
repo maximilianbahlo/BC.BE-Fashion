@@ -837,6 +837,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                                           INSLSRPTLine_PT."Bill-to Customer No.",
                                                           INSLSRPTLine_PT."Item No. (internal)",
                                                           ItemVariant_LT,
+                                                          '',
                                                           Currency_LT.Code,
                                                           '',
                                                           Customer_PT."Customer Price Group",
@@ -862,6 +863,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                                       INSLSRPTLine_PT."Bill-to Customer No.",
                                                       INSLSRPTLine_PT."Item No. (internal)",
                                                       ItemVariant_LT,
+                                                       '',
                                                       Currency_LT.Code,
                                                       '',
                                                       Customer_PT."Customer Price Group",
@@ -986,11 +988,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     ProcessSLSRPTwithItemJournal(INSLSRPTHeader_PT);
                 end;
             else begin
-                if GuiAllowed() then
-                    INSLSRPTHeader_PT.FieldError("SLSRPT Proccesing Type")
-                else
-                    exit;
-            end;
+                    if GuiAllowed() then
+                        INSLSRPTHeader_PT.FieldError("SLSRPT Proccesing Type")
+                    else
+                        exit;
+                end;
         end;
 
         exit(true);

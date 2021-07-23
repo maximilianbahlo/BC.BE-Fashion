@@ -214,7 +214,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
 
         FashionSetup_LT.Get();
 
-        SalesPriceCalcFunctions_GC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemVariant_PT."Item No.", ItemVariant_PT, '', '',
+        SalesPriceCalcFunctions_GC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemVariant_PT."Item No.", ItemVariant_PT, '', '', '',
                                               FashionSetup_LT."Retail Price Group",
                                               WorkDate());
         UnitPrice_G := TempSalesLine_LTT."Unit Price";

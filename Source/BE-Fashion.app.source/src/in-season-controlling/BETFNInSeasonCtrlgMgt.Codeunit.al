@@ -2311,7 +2311,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 ItemVariant_LT.SetRange("Item No.", ItemNo_P);
                 ItemVariant_LT.SetRange("BET FN Colour", ColoursAssigned_LT."Colour Code");
                 if ItemVariant_LT.FindFirst() then begin
-                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LT, '', ItemNo_P, ItemVariant_LT, '', '', PriceGroup_G, WorkDate());
+                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LT, '', ItemNo_P, ItemVariant_LT, '', '', '', PriceGroup_G, WorkDate());
                     AverageGrSalesPrice_L := AverageGrSalesPrice_L + SalesLine_LT."Unit Price";
                 end;
             until ColoursAssigned_LT.Next() = 0;
@@ -2366,6 +2366,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                                                   '',
                                                   Item_PT."No.",
                                                   ItemVariant_LT,
+                                                   '',
                                                   '',
                                                   '',
                                                   PriceGroup_G,

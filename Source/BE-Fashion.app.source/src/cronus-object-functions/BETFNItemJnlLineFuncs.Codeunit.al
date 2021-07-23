@@ -371,7 +371,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
         if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then
             ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."New Location Code", ItemJournalLine_PT."Posting Date"));
-
     end;
 
     procedure CreateNewDim_FN(var ItemJournalLine_PT: Record "Item Journal Line"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20])
@@ -650,128 +649,84 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    /// <summary>
-    /// Replacement of table 83 "Item Journal Line" GetUnitAmount()
-    /// </summary>
-    /// <param name="ItemJournalLine"></param>
-    /// <param name="CalledByFieldNo"></param>
-    /// <param name="IsHandled"></param>
-    procedure GetUnitAmount_FN(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
-    var
-        GLSetup: Record "General Ledger Setup";
-        Item: Record Item;
-        KeyDataCalcMgt_LC: Codeunit "BET FN Key Data Calculate Mgt";
-        UOMMgt: Codeunit "Unit of Measure Management";
-        UnitCostValue: Decimal;
-        UnitCost: Decimal;
-        PriceType: Enum "Price Type";
+    procedure SetUnitCostforSerialNoAndLotNo(var ItemJournalLine: Record "Item Journal Line"; var UnitCost: Decimal; var IsHandled: Boolean)
     begin
-        // beterna SKe 07.07.2021
-        IsHandled := true;
-        Item.Get(ItemJournalLine."Item No.");
+        if (ItemJournalLine."Serial No." <> '') or (ItemJournalLine."Lot No." <> '') then begin
+            UnitCost := ItemJournalLine."Unit Cost";
+            IsHandled := true;
+        end;
+    end;
 
-        // BE-Fashion ...
-        // statt: RetrieveCosts();
-        RetrieveCosts(ItemJournalLine, UnitCost, Item);
-        // ... BE-Fashion
-        if (ItemJournalLine."Value Entry Type" <> ItemJournalLine."Value Entry Type"::"Direct Cost") or
-           (ItemJournalLine."Item Charge No." <> '')
-        then
-            exit;
-
-        UnitCostValue := UnitCost;
-        if (CalledByFieldNo = ItemJournalLine.FieldNo(ItemJournalLine.Quantity)) and
-           (Item."No." <> '') and (Item."Costing Method" <> Item."Costing Method"::Standard)
-        then
-            UnitCostValue := ItemJournalLine."Unit Cost" / UOMMgt.GetQtyPerUnitOfMeasure(Item, ItemJournalLine."Unit of Measure Code");
-
-        case ItemJournalLine."Entry Type" of
-            ItemJournalLine."Entry Type"::Purchase:
-                begin
-                    ItemJournalLine.ApplyPrice(PriceType::Purchase, CalledByFieldNo);
-                    ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
-                end;
-            ItemJournalLine."Entry Type"::Sale:
-                ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
-            ItemJournalLine."Entry Type"::"Positive Adjmt.":
-                begin
-                    // BE-Fashion ...
-                    KeyDataCalcMgt_LC.GetAverageUnitCostForItemJnlLine(ItemJournalLine, CalledByFieldNo, UnitCost);
-                    UnitCostValue := UnitCost;
-                    // ... BE-Fashion
-
-                    ItemJournalLine."Unit Amount" :=
-                      Round(
-                      ((UnitCostValue - ItemJournalLine."Overhead Rate") * ItemJournalLine."Qty. per Unit of Measure") / (1 + ItemJournalLine."Indirect Cost %" / 100),
-                        GLSetup."Unit-Amount Rounding Precision");
-
-                    // BE-Fashion ...
-                    ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
-                    // ... BE-Fashion
-                end;
-            ItemJournalLine."Entry Type"::"Negative Adjmt.":
-                begin
-                    ItemJournalLine."Unit Amount" := UnitCostValue * ItemJournalLine."Qty. per Unit of Measure";
-                    // BE-Fashion ...
-                    ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
-                    // ... BE-Fashion
-                end;
-            ItemJournalLine."Entry Type"::Transfer:
-                begin
-                    ItemJournalLine."Unit Amount" := 0;
-                    // BE-Fashion ...
-                    ItemJournalLine.ApplyPrice(PriceType::Sale, CalledByFieldNo);
-                    // ... BE-Fashion
-                end;
+    procedure SkipGetUnitAmountForSerialNoAndLotNo(var ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+        if (ItemJournalLine."Serial No." <> '') or (ItemJournalLine."Lot No." <> '') then begin
+            IsHandled := true;
         end;
     end;
 
     /// <summary>
-    /// Clone of table 83 "Item Journal Line" RetrieveCosts()
+    /// Replace case for positive adjustment in Table 83 Item Journal Line GetUnitAmount().
     /// </summary>
-    local procedure RetrieveCosts(var ItemJournalLine: Record "Item Journal Line"; var UnitCost: Decimal; Item: Record Item)
+    /// <param name="ItemJournalLine"></param>
+    /// <param name="CalledByFieldNo"></param>
+    /// <param name="IsHandled"></param>
+    procedure CalcUnitAmountForPositiveAdjustment(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     var
-        GeneralLedgerSetup: Record "General Ledger Setup";
-        InventorySetup: Record "Inventory Setup";
-        SKU: Record "Stockkeeping Unit";
-        IsHandled: Boolean;
+        GLSetup: Record "General Ledger Setup";
+        Item: Record Item;
+        BETFNKeyDataCalculateMgt: Codeunit "BET FN Key Data Calculate Mgt";
+        UOMMgt: Codeunit "Unit of Measure Management";
+        UnitCost: Decimal;
+        UnitCostValue: Decimal;
+        PriceType: Enum "Price Type";
     begin
-        // IsHandled := false;
-        // OnBeforeRetrieveCosts(Rec, UnitCost, IsHandled);
-        // if IsHandled then
-        //     exit;
-
-        if (ItemJournalLine."Value Entry Type" <> ItemJournalLine."Value Entry Type"::"Direct Cost") or
-           (ItemJournalLine."Item Charge No." <> '')
-        then
+        // exit if unit amount calculation already handled by SkipGetUnitAmountForSerialNoAndLotNo();
+        // #todo event erweiterung beantragen für Item, GLSetup
+        if IsHandled then
             exit;
 
-        //statt: ItemJournalLine.ReadGLSetup;
-        GeneralLedgerSetup.Get();
+        if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::"Positive Adjmt." then begin
+            IsHandled := true;
 
-        //statt: ItemJournalLine.GetItem;
-        // Item kommt über param
+            // temp bis event da ist ..
+            Item.Get(ItemJournalLine."Item No.");
+            GLSetup.Get();
+            // .. temp
 
-        //statt: UnitCost := ItemJournalLine.FindUnitCost();
-        InventorySetup.Get();
-        if InventorySetup."Average Cost Calc. Type" = InventorySetup."Average Cost Calc. Type"::Item then
-            UnitCost := Item."Unit Cost"
-        else
-            if SKU.Get(ItemJournalLine."Location Code", ItemJournalLine."Item No.", ItemJournalLine."Variant Code") then
-                UnitCost := SKU."Unit Cost"
-            else
-                UnitCost := Item."Unit Cost";
+            // BE-Fashion ..
+            BETFNKeyDataCalculateMgt.GetAverageUnitCostForItemJnlLine(ItemJournalLine, CalledByFieldNo, UnitCost);
+            UnitCostValue := UnitCost;
+            // .. BE-Fashion
 
-        // OnRetrieveCostsOnAfterSetUnitCost(Rec, UnitCost, Item);
-
-        if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Transfer then
-            UnitCost := 0
-        else
-            if Item."Costing Method" <> Item."Costing Method"::Standard then
-                UnitCost := Round(UnitCost, GeneralLedgerSetup."Unit-Amount Rounding Precision");
+            // Cronus
+            ItemJournalLine."Unit Amount" :=
+              Round(
+              ((UnitCostValue - ItemJournalLine."Overhead Rate") * ItemJournalLine."Qty. per Unit of Measure") / (1 + ItemJournalLine."Indirect Cost %" / 100),
+                GLSetup."Unit-Amount Rounding Precision");
+        end;
     end;
 
-
+    /// <summary>
+    /// Calculate Calc Gross Sales Price (LCY), Realized Gross Sales Price (L. using the retail customer price group
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    procedure FillGrossSalesPriceWithRetailCustPriceGroup(var ItemJournalLine: Record "Item Journal Line")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        CurrentRetailSalesPrice: Decimal;
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Retail Price Group" <> '' then begin
+            CurrentRetailSalesPrice := BETFNSalesPriceCalcFuncs.GetSalesPriceV16('', ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code", '', '', BETFNFashionSetup."Retail Price Group", ItemJournalLine."Posting Date");
+            if CurrentRetailSalesPrice > 0 then begin
+                // #todo konzeptionelles todo: bei validierung der item jnl felder wird zusätzlich noch GetGrossSalesPriceForLocation_FN ausgeführt, welches auch den "BET FN Gross Sales Price LCY" validiert.
+                ItemJournalLine.Validate(ItemJournalLine."BET FN Gross Sales Price LCY", CurrentRetailSalesPrice);
+                ItemJournalLine.Validate(ItemJournalLine."BET FN Real Gs Sales Pr LCY", CurrentRetailSalesPrice);
+            end;
+        end;
+    end;
 
 }
 

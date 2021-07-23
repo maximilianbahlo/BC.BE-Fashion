@@ -9,10 +9,12 @@ codeunit 92030 "BET FN Item Journal Line"
     var
         Assert: Codeunit Assert;
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
+        LibraryInventory: Codeunit "Library - Inventory";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
         isInitialized: Boolean;
 
 
@@ -122,44 +124,9 @@ codeunit 92030 "BET FN Item Journal Line"
         // [THEN] Unit price must be set as unit amount in item jnl line
         Assert.AreEqual(ItemJournalLine."Unit Amount", Item."Unit Price", 'sales price differs');
 
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
-    end;
-
-    [Test]
-    procedure CheckNegativeAdjmtSalesPrice()
-    var
-        Item: Record Item;
-        ItemJournalLine: Record "Item Journal Line";
-        ItemVariant: Record "Item Variant";
-    begin
-        // beterna SKe 14.07.2021
-        // [FEATURE] [price-calculation]
-        // [SCENARIO] Check GetUnitAmount_FN(). Create item jnl line with negative adjustment and check if sales price is applied 
-
-        Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
-
-        // [GIVEN] Create item with variant with sales price 10
-        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-        Item."Unit Price" := 10;
-        Item.Modify();
-
-        // [WHEN] Create item journal line
-        ItemJournalLine."Entry Type" := ItemJournalLine."Entry Type"::"Negative Adjmt.";
-        ItemJournalLine."Item No." := Item."No.";
-        ItemJournalLine."Variant Code" := ItemVariant."Code";
-        ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
-        ItemJournalLine."Location Code" := '01';
-        ItemJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
-        ItemJournalLine."Posting Date" := WorkDate();
-        ItemJournalLine.Quantity := 1;
-        ItemJournalLine.GetUnitAmount(0);
-
-        // [THEN] Unit price must be set as unit amount in item jnl line
-        Assert.AreEqual(ItemJournalLine."Unit Amount", Item."Unit Price", 'sales price differs');
+        // hier weiter:
+        // Fehler: ApplyPrice überschreibt den Unit Amount. Das ist falsch! muss in ApplyPrice umgebaut werden
+        // War früher in FindItemJnlLinePrice() ausgeklammert -> muss wieder so sein und die Testfälle müssen das abprüfen
 
         // teardown
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
@@ -167,43 +134,75 @@ codeunit 92030 "BET FN Item Journal Line"
     end;
 
     [Test]
-    procedure CheckTransferAdjmtSalesPrice()
+    procedure CheckGrossSalesPrice()
     var
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        Location: Record Location;
     begin
-        // beterna SKe 14.07.2021
+        // beterna SKe 21.07.2021
         // [FEATURE] [price-calculation]
-        // [SCENARIO] Check GetUnitAmount_FN(). Create item jnl line with transfer and check if sales price is applied 
+        // [SCENARIO] Check if Gross Sales Price LCY fields on item journal line are filled when unit price includes VAT.
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
 
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+
         // [GIVEN] Create item with variant with sales price 10
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-        Item."Unit Price" := 10;
-        Item.Modify();
 
-        // [WHEN] Create item journal line
-        ItemJournalLine."Entry Type" := ItemJournalLine."Entry Type"::Transfer;
-        ItemJournalLine."Item No." := Item."No.";
-        ItemJournalLine."Variant Code" := ItemVariant."Code";
-        ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
-        ItemJournalLine."Location Code" := '01';
-        ItemJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
-        ItemJournalLine."Posting Date" := WorkDate();
-        ItemJournalLine.Quantity := 1;
-        ItemJournalLine.GetUnitAmount(0);
+        // [WHEN] Post negative adjustment
+        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", Location.Code, '', 1);
+        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Negative Adjmt.");
+        ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
+        ItemJournalLine.Modify();
+        CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+
+        FindFirstActiveSalesPriceForItem(PriceListLine, '', PriceListLine."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", '');
 
         // [THEN] Unit price must be set as unit amount in item jnl line
-        Assert.AreEqual(ItemJournalLine."Unit Amount", Item."Unit Price", 'sales price differs');
+        // #todo
+        // Assert.AreEqual(ItemJournalLine."BET FN Gross Sales Price LCY", PriceListLine."BET FN Origin Price Incl VAT", 'sales price differs');
+        // Assert.AreEqual(ItemJournalLine."BET FN Real Gs Sales Pr LCY", PriceListLine."BET FN Origin Price Incl VAT", 'sales price differs');
 
         // teardown
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
+
+    #region helper
+
+    /// <summary>
+    /// Find the first active sale price list line for the given parameters.
+    /// </summary>
+    local procedure FindFirstActiveSalesPriceForItem(var PriceListLine: Record "Price List Line"; CurrencyCode: Code[10]; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; VariantCode: Code[20]);
+    begin
+        FindFirstPriceLine(PriceListLine, CurrencyCode, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, VariantCode, PriceListLine.Status::Active);
+    end;
+
+    /// <summary>
+    /// Find the first price list line for the given parameters.
+    /// </summary>
+    local procedure FindFirstPriceLine(var PriceListLine: Record "Price List Line"; CurrencyCode: Code[10]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[20]; PriceStatus: Enum "Price Status")
+    begin
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceType);
+        PriceListLine.SetRange(Status, PriceStatus);
+        PriceListLine.setrange("Asset Type", PriceAssetType);
+        PriceListLine.SetRange("Asset No.", AssetNo);
+        if VariantCode <> '' then
+            PriceListLine.SetRange("Source Type", SourceType);
+        PriceListLine.SetRange("Source No.", SourceNo);
+        if CurrencyCode <> '' then
+            PriceListLine.SetRange("Currency Code", CurrencyCode);
+        PriceListLine.FindFirst();
+    end;
+
+    #endregion helper
 
     local procedure Initialize()
     var

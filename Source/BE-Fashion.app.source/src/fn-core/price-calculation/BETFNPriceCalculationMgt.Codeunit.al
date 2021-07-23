@@ -1,8 +1,8 @@
 /// <summary>
-/// This Codeunit contains various helper functions for calculating prices.
+/// This Codeunit contains various helper functions for price lists.
 /// [fn-core] [price-calculation]
 /// </summary>
-codeunit 5079244 "BET FN Price List Mgt"
+codeunit 5079244 "BET FN Price Calculation Mgt"
 {
 
     #region called from eh

@@ -15,7 +15,7 @@ tableextension 5079210 "BET FN Price List Header Ext" extends "Price List Header
 
             trigger OnLookup()
             var
-                BETFNPriceListMgt: Codeunit "BET FN Price List Mgt";
+                BETFNPriceListMgt: Codeunit "BET FN Price Calculation Mgt";
             begin
                 BETFNPriceListMgt.LookupBETFNPriceListSourceType("BET FN Source Type", "Source ID");
             end;

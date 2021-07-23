@@ -619,7 +619,7 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
 
         // VK-Werte berechnen....
         SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '',
-                                              ItemVariant_LT."Item No.", ItemVariant_LT, '', '',
+                                              ItemVariant_LT."Item No.", ItemVariant_LT, '', '', '',
                                               Location_LT."BET FN Location Price Group", WorkDate());
 
         // VK-Werte zuweisen....

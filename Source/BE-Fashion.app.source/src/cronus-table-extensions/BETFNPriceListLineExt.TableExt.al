@@ -42,12 +42,6 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
         }
         #endregion shared
         #region sales
-        field(5079350; "BET FN Origin Price Incl VAT"; Decimal)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Origin Price incl. VAT';
-            Editable = false;
-        }
         field(5079351; "BET FN Price List Code"; Code[10])
         {
             DataClassification = CustomerContent;

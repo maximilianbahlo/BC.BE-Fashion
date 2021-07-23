@@ -37,12 +37,22 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
         AmountType: Enum "Price Amount Type";
         FoundPrice: Boolean;
+        // BE-Fashion ..
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+    // .. BE-Fashion 
     begin
         if not HasAccess(CurrLineWithPrice.GetPriceType(), AmountType::Discount) then
             exit;
         if not CurrLineWithPrice.IsDiscountAllowed() then
             exit;
         CurrLineWithPrice.Verify();
+
+        // BE-Fashion ..
+        // Set "whole discount" from header as line discount.
+        if BETFNSalesPriceCalcFuncs.SetWholeDiscountOnSalesLineV16(TempPriceListLine, CurrLineWithPrice) then
+            exit;
+        // .. BE-Fashion 
+
         if not CurrLineWithPrice.CopyToBuffer(PriceCalculationBufferMgt) then
             exit;
         if FindLines(AmountType::Discount, TempPriceListLine, PriceCalculationBufferMgt, false) then

@@ -554,6 +554,7 @@ codeunit 5407545 "BET FN WS Release Mgt"
                                                           '',//Customer
                                                           WebshopItemSelectionVariant_PT."Item No.",
                                                           ItemVariant_LT,
+                                                          '',
                                                           CustomerPriceGroup_LT."BET FN Currency Code",//Currency
                                                           '',//Season
                                                           CustomerPriceGroup_LT.Code,
