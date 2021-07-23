@@ -33,38 +33,36 @@ page 5407685 "BET FN Scan Check Brick"
                         // END;
                     end;
                 }
-                field(Scan_G; Scan_G)
+                usercontrol(BETADDScanField; "BET ADD ScanField")
                 {
-                    Tooltip = 'Specifies the value of the scan field.';
                     ApplicationArea = All;
-                    CaptionClass = BarcodeScanCapLbl;
 
-                    trigger OnValidate()
+                    trigger OnReady()
+                    begin
+                        CurrPage.BETADDScanField.Caption(BarcodeScanCapLbl);
+                        CurrPage.BETADDScanField.Focus();
+                        CurrPage.BETADDScanField.Create();
+                    end;
+
+                    trigger OnValidate(Value: Text)
                     var
                         ScanCheckLine_LT: Record "BET FN Scan Check Line";
                         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                         Barcode_L: Code[20];
                         Line_L: Integer;
                     begin
-                        Barcode_L := Scan_G;
+                        Barcode_L := Value;
 
                         Clear(ScanCheckMgt_LC);
                         Line_L := ScanCheckMgt_LC.ControlScan(Barcode_L, Cancel_G, Qty_G, ScanCheckHeader_GT);
                         if LineView_G = LineView_G::SKU then begin
                             if ScanCheckLine_LT.Get(Rec."Document No.", Line_L) then
                                 Rec := ScanCheckLine_LT;
-                            /*
-                            SETRANGE("Line No.",Line_L);
-                            IF FindLast() THEN;
-                            SETRANGE("Line No.");
-                            */
                         end;
 
-                        Clear(Scan_G);
                         Cancel_G := false;
                         CurrPage.Update(false);
-                        CurrPage.BETADDFocusHandler.Focus(BarcodeScanCapLbl);
-
+                        CurrPage.BETADDScanField.Focus();
                     end;
                 }
                 field(Cancel_G; Cancel_G)
@@ -90,10 +88,6 @@ page 5407685 "BET FN Scan Check Brick"
             {
                 Editable = false;
 
-                usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
-                {
-                    ApplicationArea = All;
-                }
 
                 group(Info)
                 {
@@ -696,7 +690,6 @@ page 5407685 "BET FN Scan Check Brick"
     begin
         Qty_G := 1;
         SetGlobals(ScanCheckHeader_GT);
-        CurrPage.BETADDFocusHandler.Focus(BarcodeScanCapLbl);
     end;
 
     var
@@ -713,7 +706,6 @@ page 5407685 "BET FN Scan Check Brick"
         ShowDifferenceFct_G: Boolean;
         ShowAllFct_G: Boolean;
         Scan_G: Code[35];
-        Barcode_G: Code[20];
         Cancel_G: Boolean;
         Qty_G: Decimal;
         xNo_G: Code[20];
