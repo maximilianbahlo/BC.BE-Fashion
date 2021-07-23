@@ -27,6 +27,31 @@ tableextension 5079208 "BET FN Copy Item Buffer Ext" extends "Copy Item Buffer"
             Caption = 'Selected variants filter';
             DataClassification = CustomerContent;
         }
+        field(5079204; "BET FN Copy Washing Labels"; Boolean)
+        {
+            Caption = 'Washing Labels';
+            DataClassification = CustomerContent;
+        }
+        field(5079205; "BET FN Copy Model Property"; Boolean)
+        {
+            Caption = 'Model Property';
+            DataClassification = CustomerContent;
+        }
+        field(5079206; "BET FN Copy Process Chain"; Boolean)
+        {
+            Caption = 'Process Chain';
+            DataClassification = CustomerContent;
+        }
+        field(5079207; "BET FN Copy Colour Matrix"; Boolean)
+        {
+            Caption = 'Colour Matrix';
+            DataClassification = CustomerContent;
+        }
+        field(5079208; "BET FN Copy Colour Position"; Boolean)
+        {
+            Caption = 'Colour Position';
+            DataClassification = CustomerContent;
+        }
     }
     #endregion [copy-item]
 }

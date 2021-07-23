@@ -309,4 +309,164 @@ codeunit 5079222 "BET FN Copy Item Mgt"
             until BETFNSizeRunsAssigned.Next() = 0;
     end;
 
+    /// <summary>
+    /// Copy Washing Labels from source item to target item.
+    /// </summary>
+    /// <param name="CopyItemBuffer_PT">Buffer table from page copy item.</param>
+    /// <param name="SourceItem_PT">Source item</param>
+    /// <param name="TargetItem_PT">Target item</param>
+    procedure CopyWashingLabels(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
+    var
+        BETFNWashingLabelsAssignedSource: Record "BET FN Washing Labels Assigned";
+        BETFNWashingLabelsAssignedTarget: Record "BET FN Washing Labels Assigned";
+    begin
+        if not CopyItemBuffer."BET FN Copy Washing Labels" then
+            exit;
+
+        BETFNWashingLabelsAssignedSource.Reset();
+        BETFNWashingLabelsAssignedSource.SetRange("Item No.", SourceItem."No.");
+        if BETFNWashingLabelsAssignedSource.FindSet(true, false) then begin
+            repeat
+                BETFNWashingLabelsAssignedTarget.Init();
+                BETFNWashingLabelsAssignedTarget := BETFNWashingLabelsAssignedSource;
+                BETFNWashingLabelsAssignedTarget."Item No." := TargetItem."No.";
+                BETFNWashingLabelsAssignedTarget.Insert(true);
+            until BETFNWashingLabelsAssignedSource.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Copy Model Properties from source item to target item.
+    /// </summary>
+    /// <param name="CopyItemBuffer">Buffer table from page copy item.</param>
+    /// <param name="SourceItem">Source item</param>
+    /// <param name="TargetItem">Target item</param>
+    procedure CopyModelProperty(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
+    var
+        BETFNModelPropertySource: Record "BET FN Model Property";
+        BETFNModelPropertyTarget: Record "BET FN Model Property";
+    begin
+        if not CopyItemBuffer."BET FN Copy Model Property" then
+            exit;
+
+        BETFNModelPropertySource.Reset();
+        BETFNModelPropertySource.SetRange("Item No.", SourceItem."No.");
+        if BETFNModelPropertySource.FindSet(true, false) then begin
+            repeat
+                BETFNModelPropertyTarget.Init();
+                BETFNModelPropertyTarget := BETFNModelPropertySource;
+                BETFNModelPropertyTarget."Item No." := TargetItem."No.";
+                BETFNModelPropertyTarget.Insert(true);
+            until BETFNModelPropertySource.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Copy Process Chain Header and Lines from source item to target item.
+    /// </summary>
+    /// <param name="CopyItemBuffer">Buffer table form page copy item.</param>
+    /// <param name="SourceItem">Source item</param>
+    /// <param name="TargetItem">Target item</param>
+    procedure CopyProcessChain(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; TargetItem: Record Item)
+    var
+        BETFNProcessChainHeaderSource: Record "BET FN Process Chain Header";
+        BETFNProcessChainHeaderTarget: Record "BET FN Process Chain Header";
+    begin
+        if not CopyItemBuffer."BET FN Copy Process Chain" then
+            exit;
+
+        BETFNProcessChainHeaderSource.Reset();
+        BETFNProcessChainHeaderSource.SetRange("Item No.", SourceItem."No.");
+        if BETFNProcessChainHeaderSource.FindSet(true, false) then begin
+            repeat
+                BETFNProcessChainHeaderTarget.Init();
+                ;
+                BETFNProcessChainHeaderTarget := BETFNProcessChainHeaderSource;
+                BETFNProcessChainHeaderTarget."No." := '';
+                BETFNProcessChainHeaderTarget."Item No." := TargetItem."No.";
+                BETFNProcessChainHeaderTarget.Insert(true);
+                CopyModelProcedureLines(BETFNProcessChainHeaderSource, BETFNProcessChainHeaderTarget);
+            until BETFNProcessChainHeaderSource.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Copy Model Procedure Lines from source item to target item.
+    /// </summary>
+    /// <param name="SourceBETFNProcessChainHeader">Source Process Chain Header</param>
+    /// <param name="TargetBETFNProcessChainHeader">Target Process Chain Header</param>
+    local procedure CopyModelProcedureLines(SourceBETFNProcessChainHeader: Record "BET FN Process Chain Header"; TargetBETFNProcessChainHeader: Record "BET FN Process Chain Header")
+    var
+        BETFNModelProcedureLineSource: Record "BET FN Model Procedure Line";
+        BETFNModelProcedureLineTarget: Record "BET FN Model Procedure Line";
+    begin
+        BETFNModelProcedureLineSource.Reset();
+        BETFNModelProcedureLineSource.SetRange("Process Chain No.", SourceBETFNProcessChainHeader."No.");
+        BETFNModelProcedureLineSource.SetRange("Item No.", SourceBETFNProcessChainHeader."Item No.");
+        if BETFNModelProcedureLineSource.FindSet(true, false) then begin
+            repeat
+                BETFNModelProcedureLineTarget.Init();
+                BETFNModelProcedureLineTarget := BETFNModelProcedureLineSource;
+                BETFNModelProcedureLineTarget."Process Chain No." := TargetBETFNProcessChainHeader."No.";
+                BETFNModelProcedureLineTarget."Item No." := TargetBETFNProcessChainHeader."Item No.";
+                BETFNModelProcedureLineTarget."Confirmed Date" := 0D;
+                BETFNModelProcedureLineTarget."Due Date" := 0D;
+                BETFNModelProcedureLineTarget."Start Date" := 0D;
+                BETFNModelProcedureLineTarget.Status := BETFNModelProcedureLineTarget.Status::Open;
+                BETFNModelProcedureLineTarget.Insert(true);
+            until BETFNModelProcedureLineSource.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Copy Colour Matrix from source to target.
+    /// </summary>
+    /// <param name="CopyItemBuffer">Buffer table from page copy item.</param>
+    /// <param name="SourceItem">Source item</param>
+    /// <param name="TargetItem">Target item</param>
+    procedure CopyColourMatrix(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; TargetItem: Record Item)
+    var
+        BETFNColourPositionMatrixSource: Record "BET FN Colour Position Matrix";
+        BETFNColourPositionMatrixTarget: Record "BET FN Colour Position Matrix";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+    begin
+        if not CopyItemBuffer."BET FN Copy Colour Matrix" then
+            exit;
+
+        BETFNColourPositionMatrixSource.Reset();
+        BETFNColourPositionMatrixSource.SetRange("Item No.", SourceItem."No.");
+        if BETFNColourPositionMatrixSource.FindSet(true, false) then begin
+            repeat
+                if BETFNColoursAssigned.Get(TargetItem."No.", BETFNColourPositionMatrixSource.Colour) then begin
+                    BETFNColourPositionMatrixTarget.Init();
+                    BETFNColourPositionMatrixTarget := BETFNColourPositionMatrixSource;
+                    BETFNColourPositionMatrixTarget.Validate("Item No.", TargetItem."No.");
+                    BETFNColourPositionMatrixTarget.Insert(true);
+                end;
+            until BETFNColourPositionMatrixSource.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Copy Colour Position from source to target item.
+    /// </summary>
+    /// <param name="CopyItemBuffer">Buffer table from page copy item.</param>
+    /// <param name="SourceItem">Source item</param>
+    /// <param name="TargetItem">Target item</param>
+    procedure CopyColourPosition(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; TargetItem: Record Item)
+    var
+        BETFNColourPositionSource: Record "BET FN Colour Position";
+        BETFNColourPositionTarget: Record "BET FN Colour Position";
+    begin
+        BETFNColourPositionSource.Reset();
+        BETFNColourPositionSource.SetRange("Item No.", SourceItem."No.");
+        if BETFNColourPositionSource.FindSet(true, false) then begin
+            repeat
+                BETFNColourPositionTarget.Init();
+                BETFNColourPositionTarget := BETFNColourPositionSource;
+                BETFNColourPositionTarget."Item No." := TargetItem."No.";
+                BETFNColourPositionTarget.Insert(true);
+            until BETFNColourPositionSource.Next() = 0;
+        end;
+    end;
 }
