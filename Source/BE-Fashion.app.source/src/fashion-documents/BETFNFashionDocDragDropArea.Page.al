@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// 
@@ -52,4 +51,3 @@ page 5079270 "BET FN FNDoc DragDrop Area"
         RecRef := RecRef2;
     end;
 }
-#endif

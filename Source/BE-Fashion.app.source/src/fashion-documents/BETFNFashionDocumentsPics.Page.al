@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -224,4 +223,3 @@ page 5079201 "BET FN Fashion Documents Pics"
         ShowColour_G := ShowColour_P
     end;
 }
-#endif

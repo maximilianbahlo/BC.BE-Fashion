@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -208,4 +207,3 @@ page 5232583 "BET FN Item Picture Part"
     begin
     end;
 }
-#endif

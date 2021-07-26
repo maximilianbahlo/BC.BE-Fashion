@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -37,4 +36,3 @@ table 5138719 "BET FN Attachment Type"
     {
     }
 }
-#endif

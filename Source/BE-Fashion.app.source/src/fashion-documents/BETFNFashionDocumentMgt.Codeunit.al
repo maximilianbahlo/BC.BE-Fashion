@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -523,8 +522,10 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                 Client_L.DefaultRequestHeaders().Add('Authorization', StrSubstNo(Format2Lbl, Base64Convert.ToBase64(InStream)));
             end;
 
+#if ONPREM
         if FashionDocTypesAssigned_LT."Default Windows Auth" then
             Client_L.UseDefaultNetworkWindowsAuthentication();
+#endif
 
         if FashionDocTypesAssigned_LT.Timeout > 0 then
             Client_L.Timeout(FashionDocTypesAssigned_LT.Timeout);
@@ -648,6 +649,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     end;
 
+#if ONPREM
     /// <summary>
     /// Import a new embedded file and create source array for it.
     /// </summary>
@@ -679,6 +681,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         if not ImportNewFile(FashionDocument_LT) then
             Error(CreatingNewDocumentErr);
     end;
+#endif
 
     /// <summary>
     /// Check if file is a picture.
@@ -907,6 +910,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         end;
     end;
 
+#if ONPREM
     /// <summary>
     /// Import a new embedded file.
     /// </summary>
@@ -940,6 +944,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         if FileManagement.DeleteServerFile(FileName) then;
         exit(true);
     end;
+#endif
 
     /// <summary>
     /// Delete all Tenant Media for a MediaSet.
@@ -1021,4 +1026,3 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     begin
     end;
 }
-#endif

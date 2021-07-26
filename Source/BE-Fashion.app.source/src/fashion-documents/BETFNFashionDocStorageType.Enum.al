@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// </summary>
@@ -16,4 +15,3 @@ enum 5079208 "BET FN Fashion Doc. Storage Type"
     }
 
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -29,4 +28,3 @@ page 5079339 "BET FN Photo Confirmation"
         PathText_G := PathPar_P;
     end;
 }
-#endif
