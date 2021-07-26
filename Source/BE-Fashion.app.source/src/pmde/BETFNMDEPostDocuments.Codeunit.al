@@ -985,9 +985,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
         WarehouseJournalLine_PT.Init();
         WarehouseJournalLine_PT.Validate("Journal Template Name", BEWarehouseSetup_LT."MDE Whse. J. Template");
         WarehouseJournalLine_PT.Validate("Journal Batch Name", BEWarehouseSetup_LT."MDE Whse. J. Batch Name");
+        WarehouseJournalLine_PT.Validate("Location Code", Location_LT.Code);
         WarehouseJournalLine_PT.Validate("Item No.", MDEProcess_PTT."Item No.");
         WarehouseJournalLine_PT.Validate("Variant Code", MDEProcess_PTT."Variant Code");
-        WarehouseJournalLine_PT.Validate("Location Code", Location_LT.Code);
+
 
         if FromBin_LT.Code <> '' then begin
             WarehouseJournalLine_PT.Validate("From Zone Code", FromBin_LT."Zone Code");
