@@ -1098,7 +1098,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
         MDEProcess_PTT."Last Bin Scanned" := MDEProcess_PTT."Bin Code";
         MDEProcess_PTT."Las Container No. For Pick" := MDEProcess_PTT."Container No.";
 
-        Bin_LT.Get(MDEProcess_PTT."Location Code", MDEProcess_PTT."Last Bin Scanned");
+        Location_LT.get(MDEProcess_PTT."Location Code");
+        if Location_LT."Directed Put-away and Pick" then
+            Bin_LT.Get(MDEProcess_PTT."Location Code", MDEProcess_PTT."Last Bin Scanned");
 
         MDEProcess_PTT."Last Bin Scanned Descr." := Bin_LT.Description;
 
