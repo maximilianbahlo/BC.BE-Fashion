@@ -528,6 +528,13 @@ page 5232601 "BET FN Sales Agent Role Center"
                     RunObject = Page "BET FN PickgPrpsl Bat Setup Lt";
                     ToolTip = 'Picking Proposal Batch Setup List';
                 }
+                action("BET FN Customer Group List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Customer Group List';
+                    RunObject = Page "BET FN Customer Group List";
+                    ToolTip = 'Customer Group List';
+                }
             }
             group("Control Lines")
             {

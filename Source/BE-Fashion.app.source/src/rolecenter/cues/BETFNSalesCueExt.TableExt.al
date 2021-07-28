@@ -168,5 +168,15 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(5079269; "BET FN Sales Orders Open"; Integer)
+        {
+
+            CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER(Order),
+                                                      Status = const(Open)));
+            Caption = 'Orders - Open';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
     }
 }

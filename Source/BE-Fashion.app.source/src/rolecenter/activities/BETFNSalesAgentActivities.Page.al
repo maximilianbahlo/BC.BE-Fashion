@@ -20,11 +20,11 @@ page 5232608 "BET FN Sales Agent Activities"
             cuegroup("Sales Orders")
             {
                 Caption = 'Sales Orders';
-                field("Sales Orders - All"; Rec."BET FN Sales Orders All")
+                field("Sales Orders - All"; Rec."BET FN Sales Orders Open")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
-                    ToolTip = 'Specifies the value of the Sales Orders - All field.';
+                    ToolTip = 'Specifies the value of the Orders - Open field.';
                 }
                 field("Sales Orders - Overdue"; Rec."BET FN Sales Orders Overdue")
                 {

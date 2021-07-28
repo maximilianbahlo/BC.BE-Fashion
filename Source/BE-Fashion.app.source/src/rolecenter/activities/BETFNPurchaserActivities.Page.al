@@ -40,7 +40,7 @@ page 5232609 "BET FN Purchaser Activities"
                     DrillDownPageID = "Purchase Order List";
                     ToolTip = 'Specifies the value of the Purchase Orders - Pending Approval field.';
                 }
-                field("Component Providing"; Rec."BET FN Purch Ord Pend Approval")
+                field("Component Providing"; Rec."BET FN Component Providing")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Component Providing Lt";
@@ -71,7 +71,7 @@ page 5232609 "BET FN Purchaser Activities"
             }
             cuegroup("Order Proposals")
             {
-                Caption = 'Warehouse Receipts';
+                Caption = 'Order Proposals';
                 field("Order Proposals - Open"; Rec."BET FN Order Proposal Open")
                 {
                     ApplicationArea = All;

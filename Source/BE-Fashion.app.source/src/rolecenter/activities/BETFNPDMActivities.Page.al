@@ -26,13 +26,6 @@ page 5232619 "BET FN PDM Activities"
                     LookupPageID = "BET FN Model List";
                     ToolTip = 'Specifies the value of the Models -All field.';
                 }
-                field("Models - Sale"; Rec."Models - Sale")
-                {
-                    ApplicationArea = All;
-                    DrillDownPageID = "BET FN Model Card";
-                    LookupPageID = "BET FN Model List";
-                    ToolTip = 'Specifies the value of the Models - Sale field.';
-                }
                 field("Models - Preparation"; Rec."Models - Preparation")
                 {
                     ApplicationArea = All;
@@ -46,6 +39,13 @@ page 5232619 "BET FN PDM Activities"
                     DrillDownPageID = "BET FN Model Card";
                     LookupPageID = "BET FN Model List";
                     ToolTip = 'Specifies the value of the Models - Production field.';
+                }
+                field("Models - Sale"; Rec."Models - Sale")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "BET FN Model Card";
+                    LookupPageID = "BET FN Model List";
+                    ToolTip = 'Specifies the value of the Models - Sale field.';
                 }
                 field("Ingredients - All"; Rec."Ingredients - All")
                 {
