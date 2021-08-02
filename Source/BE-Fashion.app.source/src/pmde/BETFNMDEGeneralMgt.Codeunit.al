@@ -701,7 +701,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         UserSetup_LT.Get(UserId);
         WarehouseEmployee_LT.SetRange("User ID", UserSetup_LT."User ID");
         WarehouseEmployee_LT.SetRange(Default, true);
-        WarehouseEmployee_LT.FindFirst;
+        WarehouseEmployee_LT.FindFirst();
         Location_LT.Get(WarehouseEmployee_LT."Location Code");
         Location_LT.TestField("Bin Mandatory", true);
         exit(WarehouseEmployee_LT."Location Code");

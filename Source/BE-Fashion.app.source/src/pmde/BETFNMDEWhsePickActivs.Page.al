@@ -5,7 +5,6 @@
 page 5407689 "BET FN MDE Whse Pick Activs"
 {
     Caption = 'Warehouse Pick';
-    DataCaptionExpression = WhsePickLbl;
     Editable = false;
     SourceTable = "BET FN MDE Cue";
     UsageCategory = None;
@@ -75,7 +74,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     field("Whse.OneItemPicks (unsigned)"; Rec."Whse.OneItemPicks (unsigned)")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Picking Documents for One Ite Orders, which are unsigned.';
+                        ToolTip = 'Specifies the Picking Documents for One Item Orders, which are unsigned.';
 
                         trigger OnDrillDown()
                         begin
@@ -86,7 +85,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     field("Whse.OneItem Picks (assigned)"; Rec."Whse.OneItem Picks (assigned)")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Picking Documents for One Ite Orders, which are signed.';
+                        ToolTip = 'Specifies the Picking Documents for One Item Orders, which are signed.';
 
                         trigger OnDrillDown()
                         begin
@@ -169,7 +168,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
     var
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
-        WhsePickLbl: Label 'Warehouse Pick';
         LocationCode_G: Code[10];
 }
 
