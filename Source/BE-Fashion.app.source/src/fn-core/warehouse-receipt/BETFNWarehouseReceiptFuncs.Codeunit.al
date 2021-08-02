@@ -107,6 +107,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
                 GetSourceDocuments_LR.UseRequestPage(false);
                 GetSourceDocuments_LR.SetTableView(WarehouseRequest_LT);
                 GetSourceDocuments_LR.RunModal();
+                WarehouseReceiptHeader_PT."BET FN Source Type" := 39;
                 PurchOrder_P := '';
             end;
         end else
