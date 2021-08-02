@@ -32,10 +32,10 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN Size Runs Total";
         }
         field(5079207; "BET FN Size"; Code[10])
@@ -54,10 +54,10 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN Colour";
         }
         field(5079217; "BET FN Lot Code"; Code[10])
@@ -83,10 +83,10 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
         }

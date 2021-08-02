@@ -8,7 +8,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
     // FN TB 11.06.14 Layout an offiziellen Styleguide angepasst
     // FN TB 13.06.14 an Änderungen von Betragsfeldern in Matrix Container angepasst
     // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen "Order Confirmation" = TRUE
+    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen "Order Confirmation" = true
     // FN SF 28.03.15 Artikelnr. 2 anhand von Einrichtung
     // FN CLI 09.10.15 Ticket 547: RDLC-layout -> Absender einzeilig über Kundenadresse hinzugefügt
     // BEDAV SF 18.02.16 Adressfelder (Geeignete Größe-->Abschneiten von Buchstaben wie g etc. vermeiden)
@@ -2092,11 +2092,11 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                 FormatDocumentFields("Sales Header");
 
                 //...beterna LS 15.06.2018 statt:
-                // IF RespCenter.Get("Responsibility Center") then begin
+                // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
-                // END ELSE
+                // end else
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Sales Header"."Dimension Set ID");
@@ -2106,11 +2106,11 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                 // Clear(SalesPurchPerson);
                 // SalesPersonText := '';
                 //
-                // IF ("Salesperson Code" <> '') AND SalesPurchPerson.Get("Salesperson Code") THEN
+                // if ("Salesperson Code" <> '') and SalesPurchPerson.Get("Salesperson Code") then
                 //  SalesPersonText := Text000;
                 //...beterna LS 11.06.2018 statt:
 
-                // IF "Salesperson Code" = '' then begin
+                // if "Salesperson Code" = '' then begin
                 //  Clear(SalesPurchPerson);
                 //  SalesPersonText := '';
                 // end else begin
@@ -2118,24 +2118,24 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                 //  SalesPersonText := Text000;
                 // end;
 
-                // IF "Your Reference" = '' THEN
+                // if "Your Reference" = '' then
                 //  ReferenceText := ''
-                // ELSE
+                // else
                 //  //FN CLI 15.03.18 ...
                 //  //statt:  ReferenceText := FIELDCAPTION("Your Reference");
                 //  ReferenceText := YourReferenceLbl;
                 //  //... FN CLI 15.03.18
 
                 //beterna LS 15.06.2018
-                // IF "VAT Registration No." = '' THEN
+                // if "VAT Registration No." = '' then
                 //  VATNoText := ''
-                // ELSE
+                // else
                 //  //FN CLI 15.03.18 ...
                 //  //statt:  VATNoText := FIELDCAPTION("VAT Registration No.");
                 //  VATNoText := VatRegistrationNoLbl;
                 //  //... FN CLI 15.03.18
                 //
-                // IF "Currency Code" = '' then begin
+                // if "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
                 //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
@@ -2150,32 +2150,32 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                 //
                 // FormatAddr.SalesHeaderBillTo(CustAddr,"Sales Header");
                 //
-                // IF "Payment Terms Code" = '' THEN
+                // if "Payment Terms Code" = '' then
                 //  PaymentTerms.Init()
-                // ELSE BEGIN
+                // else begin
                 //  PaymentTerms.Get("Payment Terms Code");
                 //  PaymentTerms.TranslateDescription(PaymentTerms,"Language Code");
                 // end;
                 //
-                // IF "Prepmt. Payment Terms Code" = '' THEN
+                // if "Prepmt. Payment Terms Code" = '' then
                 //  PrepmtPaymentTerms.Init()
-                // ELSE BEGIN
+                // else begin
                 //  PrepmtPaymentTerms.Get("Prepmt. Payment Terms Code");
                 //  PrepmtPaymentTerms.TranslateDescription(PrepmtPaymentTerms,"Language Code");
                 // end;
                 //
                 //beterna LS 11.06.2018...
-                //  IF "Shipment Method Code" = '' THEN
+                //  if "Shipment Method Code" = '' then
                 //   ShipmentMethod.Init()
-                //  ELSE IF ShipmentMethod.Get("Shipment Method Code") THEN
+                //  else if ShipmentMethod.Get("Shipment Method Code") then
                 //   ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code")
-                //  ELSE
+                //  else
                 //   ShipmentMethod.Init();
                 //...beterna LS 11.06.2018 statt:
 
-                // IF "Shipment Method Code" = '' THEN
+                // if "Shipment Method Code" = '' then
                 //  ShipmentMethod.Init()
-                // ELSE BEGIN
+                // else begin
                 //  ShipmentMethod.Get("Shipment Method Code");
                 //  ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code");
                 // end;
@@ -2183,8 +2183,8 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                 // FormatAddr.SalesHeaderShipTo(ShipToAddr,CustAddr,"Sales Header"); //BEDAV HW 12.09.16 +CustAddr
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
                 // FOR i := 1 TO ARRAYLEN(ShipToAddr) DO
-                //  IF ShipToAddr[i] <> CustAddr[i] THEN
-                //    ShowShippingAddr := TRUE;
+                //  if ShipToAddr[i] <> CustAddr[i] then
+                //    ShowShippingAddr := true;
 
                 if Print then begin
                     if ArchiveDocument then
@@ -2206,9 +2206,9 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
 
                 //beterna LS 15.06.2018
                 // FN TB 20.05.14 ...
-                // IF "External Document No." <> '' THEN
+                // if "External Document No." <> '' then
                 //  ExternalDocumentNoCaption_G := ExtDocNoLbl
-                // ELSE
+                // else
                 //  Clear(ExternalDocumentNoCaption_G);
 
                 // aus CopyLoop OnAfterGetRecord verschoben ...
@@ -2481,8 +2481,8 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                                                 CompanyInfo3, CompanyInfo1, CompanyInfo2);
         //...beterna LS 15.06.2018 statt:
         // FN TB 20.05.14 ... aus OnInitReport verschoben
-        // IF PrintCompanyLogo_G THEN
-        //  CASE SalesSetup."Logo Position on Documents" OF
+        // if PrintCompanyLogo_G then
+        //  case SalesSetup."Logo Position on Documents" of
         //    SalesSetup."Logo Position on Documents"::"No Logo":;
         //    SalesSetup."Logo Position on Documents"::Left:
         //      BEGIN
@@ -2490,12 +2490,12 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         //      end;
         //    SalesSetup."Logo Position on Documents"::Center:
         //      BEGIN
-        //        CompanyInfo1.GET;
+        //        CompanyInfo1.Get();
         //        CompanyInfo1.CALCFIELDS(Picture);
         //      end;
         //    SalesSetup."Logo Position on Documents"::Right:
         //      BEGIN
-        //        CompanyInfo2.GET;
+        //        CompanyInfo2.Get();
         //        CompanyInfo2.CALCFIELDS(Picture);
         //      end;
         //  end;

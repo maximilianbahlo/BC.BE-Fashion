@@ -37,10 +37,10 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN Size Runs Total";
 
             trigger OnValidate()
@@ -76,10 +76,10 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN Colour";
 
             trigger OnValidate()

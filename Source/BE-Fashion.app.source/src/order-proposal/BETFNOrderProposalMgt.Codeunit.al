@@ -244,7 +244,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                     // beterna MTH 10.09.18...
                     if OrderProposalLine_LT.Balance > 0 then begin
                         OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_LT.Balance;
-                        // IF OrderProposalLine_LT."Balance (Base)" > 0 then begin
+                        // if OrderProposalLine_LT."Balance (Base)" > 0 then begin
                         //   OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_LT."Balance (Base)";
                         // ...beterna MTH 10.09.18
                         if OrderProposalLine_LT."Vendor No." <> '' then

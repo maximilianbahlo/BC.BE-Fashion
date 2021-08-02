@@ -50,17 +50,17 @@ table 5407557 "BET FN WS Properties Assigned"
         {
             DataClassification = CustomerContent;
             Caption = 'Dest. Code 1';
-            TableRelation = IF ("Destination Type" = CONST(6)) "Customer Price Group".Code
-            ELSE
-            IF ("Destination Type" = CONST(5138719)) "BET FN Attachment Type".Code
-            ELSE
-            IF ("Destination Type" = CONST(8)) Language.Code where("BET FN WS Description Language" = const(true))
-            ELSE
-            IF ("Destination Type" = CONST(9)) "Country/Region".Code
-            ELSE
-            IF ("Destination Type" = CONST(250)) "Gen. Business Posting Group".Code
-            ELSE
-            IF ("Destination Type" = CONST(5407559)) "BET FN WS Line Type".Code;
+            TableRelation = if ("Destination Type" = CONST(6)) "Customer Price Group".Code
+            else
+            if ("Destination Type" = CONST(5138719)) "BET FN Attachment Type".Code
+            else
+            if ("Destination Type" = CONST(8)) Language.Code where("BET FN WS Description Language" = const(true))
+            else
+            if ("Destination Type" = CONST(9)) "Country/Region".Code
+            else
+            if ("Destination Type" = CONST(250)) "Gen. Business Posting Group".Code
+            else
+            if ("Destination Type" = CONST(5407559)) "BET FN WS Line Type".Code;
         }
         field(7; "Destination Code 2"; Code[20])
         {
@@ -105,9 +105,9 @@ table 5407557 "BET FN WS Properties Assigned"
         {
             DataClassification = CustomerContent;
             Caption = 'Freight Charge No.';
-            TableRelation = IF ("Freight Charge Type" = CONST("G/L Account")) "G/L Account"
-            ELSE
-            IF ("Freight Charge Type" = CONST(Resource)) Resource;
+            TableRelation = if ("Freight Charge Type" = CONST("G/L Account")) "G/L Account"
+            else
+            if ("Freight Charge Type" = CONST(Resource)) Resource;
         }
         field(11; "Voucher Type"; Option)
         {
@@ -126,9 +126,9 @@ table 5407557 "BET FN WS Properties Assigned"
         {
             DataClassification = CustomerContent;
             Caption = 'Voucher No.';
-            TableRelation = IF ("Voucher Type" = CONST("G/L Account")) "G/L Account"
-            ELSE
-            IF ("Voucher Type" = CONST(Resource)) Resource;
+            TableRelation = if ("Voucher Type" = CONST("G/L Account")) "G/L Account"
+            else
+            if ("Voucher Type" = CONST(Resource)) Resource;
         }
         field(13; "Discount Type"; Option)
         {
@@ -147,9 +147,9 @@ table 5407557 "BET FN WS Properties Assigned"
         {
             DataClassification = CustomerContent;
             Caption = 'Discount No.';
-            TableRelation = IF ("Discount Type" = CONST("G/L Account")) "G/L Account"
-            ELSE
-            IF ("Discount Type" = CONST(Resource)) Resource;
+            TableRelation = if ("Discount Type" = CONST("G/L Account")) "G/L Account"
+            else
+            if ("Discount Type" = CONST(Resource)) Resource;
         }
         field(15; "Customer Posting Group"; Code[20])
         {

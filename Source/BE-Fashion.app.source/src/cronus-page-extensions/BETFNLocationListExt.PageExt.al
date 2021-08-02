@@ -132,7 +132,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             {
                 ApplicationArea = All;
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
                 ToolTip = 'Specifies if a check of the Unit Cost is not necessary, e.g. if you want to post a positive adjustment without unit costs.';
             }
             field("BET FN Posting Not Allowed"; Rec."BET FN Posting Not Allowed")

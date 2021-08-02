@@ -9,7 +9,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     // BEDAV SF 22.02.16 bei Austausch Preis/Rabatt erhalten lassen
     // beterna USC 03.07.17 in Fkt. GetNewLineNo
     //                       - FindFirst() anstatt FindSet() (#948)
-    //                       - CASE Purchase Line ergänzt (#948)...
+    //                       - case Purchase Line ergänzt (#948)...
     // beterna MTH 06.08.18 Finden der zugehörigen Variante beim Ersatzartikel
 
 
@@ -102,7 +102,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 ItemVariant2_LT.SetRange("Size Run",TempOrderCorrectionLine_LT."Substitute Size Run");
                 ItemVariant2_LT.SetRange(Size,ItemVariant_LT.Size);
                 ItemVariant2_LT.SetRange(Colour,TempOrderCorrectionLine_LT.Colour);  // BEDAV USC 06.07.15 korrigiert
-                IF ItemVariant2_LT.FindFirst() THEN
+                if ItemVariant2_LT.FindFirst() then
                   OrderCorrectionLine_LT.Validate("Substitute Size",ItemVariant2_LT.Size);
                 */
                 //...beterna MTH 06.08.18
@@ -410,9 +410,9 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     begin
         if AskQuestion_P then begin
             /*
-            IF Print_P THEN
+            if Print_P then
               QuestionText_L := Text003_L
-            ELSE
+            else
             */
             QuestionText_L := StrSubstNo(PostCorrectionDocumentQst, OrderCorrectionHeader_PT."No.");
             if not Confirm(QuestionText_L, false) then
@@ -491,9 +491,9 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         OrderCorrectionHeader_PT.Delete(true);
 
         /*
-        IF Print_P then begin
-          PostOrderCorrectionHeader_LT.SETRECFILTER;
-          PrintCorrectionDocument(PostOrderCorrectionHeader_LT,false,TRUE);
+        if Print_P then begin
+          PostOrderCorrectionHeader_LT.SetRecFilter();
+          PrintCorrectionDocument(PostOrderCorrectionHeader_LT,false,true);
         end;
         */
 

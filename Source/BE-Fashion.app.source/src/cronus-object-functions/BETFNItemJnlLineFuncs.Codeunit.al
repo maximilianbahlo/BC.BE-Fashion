@@ -292,7 +292,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                     // BEDAV SF 03.02.17 ...
                     if (JournalLine_PT."Entry Type" = JournalLine_PT."Entry Type"::Purchase)
                     //STATT:
-                    //IF (JournalLine_PT."Entry Type" = JournalLine_PT."Entry Type"::Purchase) OR
+                    //if (JournalLine_PT."Entry Type" = JournalLine_PT."Entry Type"::Purchase) OR
                     //   (JournalLine_PT."Entry Type" = JournalLine_PT."Entry Type"::"Positive Adjmt.")
                     // ... BEDAV SF 03.02.17
                     then
@@ -599,7 +599,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             if not ItemJournalLine_PT."Phys. Inventory" then
                 // BEDAV SF 03.02.17 ...
                 if ItemJournalLine_PT."Entry Type" in [ItemJournalLine_PT."Entry Type"::Purchase] then
-                    //STATT: IF "Entry Type" IN ["Entry Type"::Purchase, "Entry Type"::"Positive Adjmt."]  then begin
+                    //STATT: if "Entry Type" IN ["Entry Type"::Purchase, "Entry Type"::"Positive Adjmt."]  then begin
                     // ... BEDAV SF 03.02.17
                     ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
         end;

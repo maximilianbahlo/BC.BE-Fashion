@@ -600,7 +600,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         end;
 
         /*
-        IF TempSalHeader_GTT."To Email" <> '' then begin
+        if TempSalHeader_GTT."To Email" <> '' then begin
           StartNode(Buffer_PTT,'personalDeliveryNotification');
           ValueNode(Buffer_PTT,'channel' ,'1');
           ValueNode(Buffer_PTT,'value'   ,TempSalHeader_GTT."To Email");

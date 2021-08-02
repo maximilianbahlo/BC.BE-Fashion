@@ -66,7 +66,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         CustLedgerEntry_LT.SetFilter("Document Type", '%1 | %2', CustLedgerEntry_LT."Document Type"::Invoice, CustLedgerEntry_LT."Document Type"::"Credit Memo");
 
         // beterna CLI 02.10.19...
-        // IF InvoiceListHeader_PT."Association No." <> '' then begin
+        // if InvoiceListHeader_PT."Association No." <> '' then begin
         //  CustLedgerEntry_LT.SetCurrentKey("OPP Association No.",Open,"Document Date");
         //  CustLedgerEntry_LT.SetRange("OPP Association No.",InvoiceListHeader_PT."Association No.");
         // end else begin

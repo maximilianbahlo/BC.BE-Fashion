@@ -102,7 +102,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
             else
                 PlanDocLevel_LT.SetFilter("Activate Date Level", '=%1', true);
 
-            //IF PlanDocLevel_LT.FindFirst() then begin
+            //if PlanDocLevel_LT.FindFirst() then begin
             PlanDocLevel_LT.FindFirst();
 
             repeat
@@ -175,9 +175,9 @@ codeunit 5138637 "BET FN Reference Value Mgt"
                 /*
                     //### Saison
                     FieldRef_L := RecRef_L.Field(11);
-                    IF PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::Planungsbeleg THEN
+                    if PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::Planungsbeleg then
                       Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + PlanDoc_RT."Comparing Season" + '),'
-                    ELSE
+                    else
                       Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + PlanDoc_RT."Planning Season" + '),';
                 */
 
@@ -319,19 +319,19 @@ codeunit 5138637 "BET FN Reference Value Mgt"
                 //### Zugänge mit zu WE rechnen:
                     FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Adjmt. Quantity"));     // Menge WE - A Quantity
                     FieldRef_L.CALCFIELD;
-                    if not EVALUATE(DecVar_L, Format(FieldRef_L.Value())) then
+                    if not Evaluate(DecVar_L, Format(FieldRef_L.Value())) then
                       DecVar_L := 0;
                     RefCube_LT."Vgl. Menge WE (Limit)" -= DecVar_L;
 
                     FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Adjmt. Value (Cost)"));     // EK WE - A Cost Amount
                     FieldRef_L.CALCFIELD;
-                    if not EVALUATE(DecVar_L, Format(FieldRef_L.Value())) then
+                    if not Evaluate(DecVar_L, Format(FieldRef_L.Value())) then
                       DecVar_L := 0;
                     RefCube_LT."Vgl. EK WE (Limit)" -= DecVar_L;
 
                     FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Adjmt. Value"));       // VK WE - A Inventory Value Sales
                     FieldRef_L.CALCFIELD;
-                    if not EVALUATE(DecVar_L, Format(FieldRef_L.Value())) then
+                    if not Evaluate(DecVar_L, Format(FieldRef_L.Value())) then
                       DecVar_L := 0;
                     RefCube_LT."Vgl. VK WE (Limit)" -= DecVar_L;
                 //###
@@ -440,8 +440,8 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanDate_L: Date;
     begin
         //### bei fehlenden Vorjahreswerten: Vorvorjahr nehmen
-        //IF CALCDATE('<-CM>', WORKDATE) <= Date_RT."Period Start" then begin
-        //  IF Date_LT.Get(Date_RT."Period Type", CALCDATE('<-1Y -CM>', Date_RT."Period Start")) THEN
+        //if CALCDATE('<-CM>', WORKDATE) <= Date_RT."Period Start" then begin
+        //  if Date_LT.Get(Date_RT."Period Type", CALCDATE('<-1Y -CM>', Date_RT."Period Start")) then
         //    Date_RT := Date_LT;
         //end;
 
@@ -697,15 +697,15 @@ codeunit 5138637 "BET FN Reference Value Mgt"
             PlanView_RT."Plan P.Price Closing Inv." := PlanView_RT."Ref. P.Price Closing Inv.";
 
 
-        //IF Round("Plan Sp% Umsatz", 0.01) = 0 THEN
+        //if Round("Plan Sp% Umsatz", 0.01) = 0 then
         PlanView_RT."Plan Calc. Sales %" := PlanView_RT."Ref. Calc. Sales %";
-        //IF Round("Plan Sp% Umsatz mit PÄ", 0.01) = 0 THEN
+        //if Round("Plan Sp% Umsatz mit PÄ", 0.01) = 0 then
         PlanView_RT."Plan Calc. Sales incl. Disc. %" := PlanView_RT."Ref. Calc. Sales incl. Disc. %";
-        //IF Round("Plan Sp% WE (Limit)", 0.01) = 0 THEN
+        //if Round("Plan Sp% WE (Limit)", 0.01) = 0 then
         PlanView_RT."Plan Calc. Purchase %" := PlanView_RT."Ref. Calc. Purchase %";
-        //IF Round("Plan Sp% Anfangsbestand", 0.01) = 0 THEN
+        //if Round("Plan Sp% Anfangsbestand", 0.01) = 0 then
         PlanView_RT."Plan Calc. Init. Inv. %" := PlanView_RT."Ref. Calc. Init. Inv. %";
-        //IF Round("Plan Sp% Endbestand", 0.01) = 0 THEN
+        //if Round("Plan Sp% Endbestand", 0.01) = 0 then
         PlanView_RT."Plan Calc. Closing Inv. %" := PlanView_RT."Ref. Calc. Closing Inv. %";
     end;
 
@@ -1364,9 +1364,9 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         SumArray_G[2][4][2] := PlanView_LT."Plan VK WE (Limit)"; //Wareneingang VK Plan
         SumArray_G[4][4][2] := PlanView_LT."Plan VK Rabatt"; //PÄ VK Plan
         SumArray_G[4][2][2] := PlanView_LT."Plan VK Abschrift";
-        IF PlanView_LT.FindLast() then begin
+        if PlanView_LT.FindLast() then begin
           PlanView_LT.SetRange(Date, PlanView_LT.Date);
-          PlanView_LT.CALCSUMS("Plan EK Endbestand",
+          PlanView_LT.CalcSums("Plan EK Endbestand",
                                "Plan Menge Endbestand",
                                "Plan VK Endbestand");
           SumArray_G[3][1][2] := PlanView_LT."Plan Menge Endbestand"; //Bestand Stück Plan
@@ -1378,16 +1378,16 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         
         PlanView_LT.SetCurrentKey("Planning Document Level vert.", "Planning Document No.",
                                   Version, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
-        IF DateFilterActivated_G then begin
-          IF DateFilter_G <> '' THEN
+        if DateFilterActivated_G then begin
+          if DateFilter_G <> '' then
             PlanView_LT.SetFilter(Date, DateFilter_G)
-          ELSE BEGIN
+          else begin
             PlanView_LT.SetFilter(Date,'<>%1',0D)
           end;
-        END ELSE
+        end else
           PlanView_LT.SetRange(Date,0D);
         
-        PlanView_LT.CALCSUMS("Vgl. EK Umsatz"
+        PlanView_LT.CalcSums("Vgl. EK Umsatz"
                             ,"Vgl. VK Umsatz"
                             ,"Vgl. Menge Umsatz"
                             ,"Vgl. VK Rabatt"
@@ -1411,10 +1411,10 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         SumArray_G[4][2][1] := PlanView_LT."Vgl. VK Abschrift";
         
         //### Endbestand:
-        IF PlanView_LT.FindLast() then begin
+        if PlanView_LT.FindLast() then begin
           PlanView_LT.SetRange(Date, PlanView_LT.Date);
         
-          PlanView_LT.CALCSUMS("Vgl. EK Endbestand",
+          PlanView_LT.CalcSums("Vgl. EK Endbestand",
                                "Vgl. Menge Endbestand",
                                "Vgl. VK Endbestand");
           SumArray_G[3][1][1] := PlanView_LT."Vgl. Menge Endbestand"; //Bestand Stück VJ
@@ -1431,13 +1431,13 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[3][3][1], SumArray_G[3][4][1], SumArray_G[3][2][1]);
         CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[3][3][2], SumArray_G[3][4][2], SumArray_G[3][2][2]);
         
-        //IF Round(Summary[1][2][2], 0.01) <> 0 THEN
+        //if Round(Summary[1][2][2], 0.01) <> 0 then
         //  Summary[4][3][2] := Summary[4][4][2] / Summary[1][2][2] * 100;
-        IF Round((SumArray_G[4][4][2] + SumArray_G[1][2][2]), 0.01) <> 0 THEN
+        if Round((SumArray_G[4][4][2] + SumArray_G[1][2][2]), 0.01) <> 0 then
           SumArray_G[4][3][2] := SumArray_G[4][4][2] / (SumArray_G[4][4][2] + SumArray_G[1][2][2]) * 100;
         
         //PÄ % VJ
-        IF Round(SumArray_G[1][2][1], 0.01) <> 0 THEN
+        if Round(SumArray_G[1][2][1], 0.01) <> 0 then
           SumArray_G[4][3][1] := SumArray_G[4][4][1] / SumArray_G[1][2][1] * 100;
         
         PlanView_LT.FilterGroup(0);
@@ -1449,9 +1449,9 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanStat_LT.Reset();
         PlanStat_LT.SetRange("Planning Document No.", GetFilter("Planning Document No."));
         
-        IF Date <> 0D THEN
+        if Date <> 0D then
           PlanStat_LT.SetFilter(DateFilter, GetFilter(Date))
-        ELSE
+        else
           PlanStat_LT.SetRange(DateFilter);
         
         PlanStat_LT.SetFilter("Index 1", GetFilter("Index 1"));
@@ -1477,38 +1477,38 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         
         CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[3], PlanStat_LT."Plan VK Umsatz", PlanStat_LT."Plan EK Umsatz");
         
-        IF Round((PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz"), 0.01) <> 0 THEN
+        if Round((PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz"), 0.01) <> 0 then
           CubeSumArray_G[4] := PlanStat_LT."Plan VK Rabatt" /
                                (PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz") * 100
-        ELSE
+        else
           CubeSumArray_G[4] := 0;
         
         CubeSumArray_G[5] := PlanStat_LT."Plan VK Abschrift";           // ### BPA
         CubeSumArray_G[6] := PlanStat_LT."Plan Menge WE (Limit)"; // ### Menge Limit
         CubeSumArray_G[7] := PlanStat_LT."Plan EK WE (Limit)";    // ### EK Limit
         
-        IF Round(PlanStat_LT."Plan EK WE (Limit)", 0.01) <> 0 THEN
+        if Round(PlanStat_LT."Plan EK WE (Limit)", 0.01) <> 0 then
           CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[8], PlanStat_LT."Plan VK WE (Limit)",
                                                  PlanStat_LT."Plan EK WE (Limit)")
-        ELSE
+        else
           CubeSumArray_G[8] := 0;
         
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", "Planning Document No.");
         PlanDocLevel_LT.SetRange("Planning Document Level vert.", "Planning Document Level vert.");
-        if not PlanDocLevel_LT.FindFirst() THEN
+        if not PlanDocLevel_LT.FindFirst() then
           Error(Text002_G);
         
-        IF (PlanDocLevel_LT."Activate Date Level") AND
+        if (PlanDocLevel_LT."Activate Date Level") AND
            PlanDoc_LT.Get("Planning Document No.")  then begin
           PlanDocDateRef_LT.Reset();
           PlanDocDateRef_LT.SetRange("Planning Document No.", "Planning Document No.");
-          IF Date <> 0D THEN
+          if Date <> 0D then
             PlanDocDateRef_LT.SetFilter(Date, GetFilter(Date))
-          ELSE
+          else
             PlanDocDateRef_LT.SetRange(Date);
           DateFilter_L := Format(PlanDoc_LT."Start Date");
-          IF PlanDocDateRef_LT.FindLast() THEN
+          if PlanDocDateRef_LT.FindLast() then
             DateFilter_L := DateFilter_L + '..' + Format(PlanDocDateRef_LT.Date);
           PlanStat_LT.SetFilter(DateFilter, DateFilter_L);
         end;

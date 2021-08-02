@@ -592,7 +592,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         until WarehouseShipmentHeader_PTT.Next() = 0;
 
         WarehouseShipmentHeader_LT.MarkedOnly(true);
-        // ERROR('Anzahl WAs: '+FORMAT(WarehouseShipmentHeader_LT.COUNT));
+        // Error('Anzahl WAs: '+FORMAT(WarehouseShipmentHeader_LT.COUNT));
         Clear(WhseShipmentsCreatePick_LR);
         WhseShipmentsCreatePick_LR.SetTableView(WarehouseShipmentHeader_LT);
         WhseShipmentsCreatePick_LR.UseRequestPage(false);

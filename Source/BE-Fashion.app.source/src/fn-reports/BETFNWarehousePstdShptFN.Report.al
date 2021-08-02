@@ -875,14 +875,14 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                 //...beterna LS 21.06.2018 statt:
                 // FormatAddress_GC.PostedWhseShipmentAddr_FN(ShipToAddr_G,"Posted Whse. Shipment Header");
                 //
-                // IF ShipmentMethod_GT.Get("Shipment Method Code") THEN
+                // if ShipmentMethod_GT.Get("Shipment Method Code") then
                 //  ShipmentMethodCaption_G := ShipmentMethodLbl
-                // ELSE BEGIN
+                // else begin
                 //  Clear(ShipmentMethod_GT);
                 //  Clear(ShipmentMethodCaption_G);
                 // end;
                 //
-                // IF PrintPrices_G then begin
+                // if PrintPrices_G then begin
                 //  UnitPriceCaption_G := PriceLbl;
                 //  SuggestedUnitPriceCaption_G := SuggRetPriceLbl;
                 //  TotalAmountCaption_G := TotalValueLbl;

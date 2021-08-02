@@ -60,7 +60,7 @@ codeunit 5407544 "BET FN WS Text Mgt"
         RecRef_LRR.GetTable(TempTableTranslation_LTT);
         if (not BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR, TempTableTranslation_LTT.FieldNo("Formatted Text"), false, false, UseInternalEditor_L, Caption_L, ConfirmExtTypeConversion_L))
         and not BLOBTextEditMgt_LC.IsEmptyBLOBText() then
-            //IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),false,false,UseInternalEditor_L,Caption_L)) AND NOT BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
+            //if (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),false,false,UseInternalEditor_L,Caption_L)) and NOT BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
             exit(false); // keine Änderung
 
         RecRef_LRR.SetTable(TempTableTranslation_LTT);
@@ -83,26 +83,26 @@ codeunit 5407544 "BET FN WS Text Mgt"
         exit(true);
 
         /*
-        IF UseInternalEditor_L then begin
+        if UseInternalEditor_L then begin
           // nicht formatierter Langtext ...
-          BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),FALSE);
+          BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),false);
           CurrentBigText_L := BigText_L;//Ursprungstextmerken!
           if not DotNetDialogFunctions_LC.BigTextDialog(false,80,BigText_L) then begin
             exit(false);
           end;
         
-          BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),BigText_L,false,FALSE);
-          RecRef_LRR.SETTABLE(TempTableTranslation_LTT);
+          BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),BigText_L,false,false);
+          RecRef_LRR.SetTable(TempTableTranslation_LTT);
         
           // nun nur noch hier für intnernen Editor
-          IF BigText_L.Length() = 0 then begin
+          if BigText_L.Length() = 0 then begin
             TableTranslation_LT.Delete(true);
             //Update auf Item auslösen, da Text geändert!
             //wird bereits in Tabletranslation ausgelöst!WebshopMgt_LC.SetUpdateItem(TableTranslation_LT."Code 2",WebshopChannel_P);
         
           end else begin
             if not BLOBTextEditMgt_LC.CompareBigText(BigText_L,CurrentBigText_L) then begin
-              IF TextExists_L then begin
+              if TextExists_L then begin
                 TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
                 TableTranslation_LT.Modify(true);
               end else begin
@@ -120,19 +120,19 @@ codeunit 5407544 "BET FN WS Text Mgt"
         end else begin
         
           // test HTML Editor
-          IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),false,false,FALSE)) AND
+          if (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),false,false,false)) AND
              (NOT BLOBTextEditMgt_LC.IsEmptyBLOBText) then begin
             exit(false); // keine Änderung
           end;
-          RecRef_LRR.SETTABLE(TempTableTranslation_LTT);
-          IF BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
+          RecRef_LRR.SetTable(TempTableTranslation_LTT);
+          if BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
         
             // bei leerem Text kann der Datensatz gelöscht werden
-            IF TextExists_L then begin
+            if TextExists_L then begin
               TableTranslation_LT.Delete(true);
             end;
           end else begin
-            IF TextExists_L then begin
+            if TextExists_L then begin
               TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
               TableTranslation_LT.Modify(true);
             end else begin
@@ -156,7 +156,7 @@ codeunit 5407544 "BET FN WS Text Mgt"
           Clear(TempBlob_LTT);
           TempBlob_LTT.Blob.CREATEOUTSTREAM(ImgOutStream);
         
-          IF DotNetDialogFunctions_LC.RichTextDialogPage(false,InStream,OutStream,ImgOutStream) then begin
+          if DotNetDialogFunctions_LC.RichTextDialogPage(false,InStream,OutStream,ImgOutStream) then begin
         
             TempBlob2_LTT.Blob.CREATEINSTREAM(InStream);
             if not InStream.EOS then begin
@@ -164,9 +164,9 @@ codeunit 5407544 "BET FN WS Text Mgt"
               TempTableTranslation_LTT."Formatted Text".CREATEOUTSTREAM(OutStream);
               COPYSTREAM(OutStream,InStream);
         
-              BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),FALSE);
-              //BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),BigText_L,false,FALSE);
-              //RecRef_LRR.SETTABLE(TempTableTranslation_LTT);
+              BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),false);
+              //BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),BigText_L,false,false);
+              //RecRef_LRR.SetTable(TempTableTranslation_LTT);
         
             end;
           end;

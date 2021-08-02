@@ -137,13 +137,13 @@ page 5407520 "BET FN Item Search"
                             //BEDAV CLI 17.12.15 ...
                             /*
                             Item_LT.Reset();
-                            IF Page.RunModal(0,Item_LT) = Action::LookupOK then begin
-                              IF (StrPos(ItemSearch_GT."Vendor Item No. Filter",'..') <> 0) OR
+                            if Page.RunModal(0,Item_LT) = Action::LookupOK then begin
+                              if (StrPos(ItemSearch_GT."Vendor Item No. Filter",'..') <> 0) OR
                                  (StrPos(ItemSearch_GT."Vendor Item No. Filter",'|') <> 0) OR
                                  (StrPos(ItemSearch_GT."Vendor Item No. Filter",'&') <> 0)
-                              THEN
+                              then
                                 ItemSearch_GT."Vendor Item No. Filter" := ItemSearch_GT."Vendor Item No. Filter" + Item_LT."Vendor Item No."
-                              ELSE
+                              else
                                 ItemSearch_GT."Vendor Item No. Filter" := Item_LT."Vendor Item No.";
                             end;
                             */

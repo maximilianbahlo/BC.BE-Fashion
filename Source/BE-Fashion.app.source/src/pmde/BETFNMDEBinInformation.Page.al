@@ -51,7 +51,7 @@ page 5407721 "BET FN MDE Bin Information"
                 ApplicationArea = All;
                 Caption = 'Bin';
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
                 ToolTip = 'Specifies the Bin.';
             }
             field(LocationCode; Bin_GT."Location Code")

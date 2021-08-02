@@ -362,18 +362,18 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
         {
             DataClassification = CustomerContent;
             Caption = 'Agency City';
-            TableRelation = IF ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code".City
-            ELSE
-            IF ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
+            TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code".City
+            else
+            if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
             ValidateTableRelation = false;
         }
         field(5407716; "BET FN Agency Posting Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Post Code';
-            TableRelation = IF ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code"
-            ELSE
-            IF ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
+            TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code"
+            else
+            if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
             ValidateTableRelation = false;
         }
         field(5407717; "BET FN Agency County"; Text[30])

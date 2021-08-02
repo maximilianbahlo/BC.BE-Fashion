@@ -115,19 +115,19 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 //Prüfe Identnummern - nicht in Schritt 1
                 /*
-                IF TransferReceiptLine_LT."Ident Numbers Type" IN [TransferReceiptLine_LT."Ident Numbers Type"::"Single Ident",TransferReceiptLine_LT."Ident Numbers Type"::"Group Ident"] THEN BEGIN
+                if TransferReceiptLine_LT."Ident Numbers Type" IN [TransferReceiptLine_LT."Ident Numbers Type"::"Single Ident",TransferReceiptLine_LT."Ident Numbers Type"::"Group Ident"] then begin
                   RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT,Database::"Transfer Receipt Line",0,TransferReceiptLine_LT."Document No.",'',0,TransferReceiptLine_LT."Line No.");
-                  IF ItemLedgerEntry_LTT.FindSet() THEN BEGIN
+                  if ItemLedgerEntry_LTT.FindSet() then begin
                     REPEAT
-                      IF CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,TransferReceiptLine_LT."Item No.",TransferReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
-                                    ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,TransferReceiptLine_LT."Line No.",LineNo_L) THEN BEGIN
+                      if CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,TransferReceiptLine_LT."Item No.",TransferReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
+                                    ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,TransferReceiptLine_LT."Line No.",LineNo_L) then begin
                         AddFieldsFromItemLedgerEntry(ScanCheckLine_LT,ItemLedgerEntry_LTT,1);
                         AddSumLineFields(ScanCheckLine_LT,ScanCheckLineItem_LT."Line No.",ScanCheckLineColour_LT."Line No.",ScanCheckLineVariant_LT."Line No.");
-                        ScanCheckLine_LT.MODIFY;
-                      END;
-                    UNTIL ItemLedgerEntry_LTT.NEXT = 0;
-                  END;
-                END ELSE BEGIN
+                        ScanCheckLine_LT.Modify();
+                      end;
+                    until ItemLedgerEntry_LTT.Next() = 0;
+                  end;
+                end else begin
                 */
                 if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", '',
                               '', TransferLine_LT.Quantity, TransferLine_LT."Line No.", LineNo_L) then begin
@@ -135,7 +135,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
                     ScanCheckLine_LT.Modify();
                 end;
-            //END;
+            //end;
             until TransferLine_LT.Next() = 0;
         end;
         exit(ScanCheckHeader_LT."Document No.");
@@ -251,15 +251,15 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
                     Error('Identnummern für Wareneingang nicht implementiert');
                     /*
-                    IF ItemLedgerEntry_LTT.FindSet() THEN BEGIN
+                    if ItemLedgerEntry_LTT.FindSet() then begin
                       REPEAT
-                        IF CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,WarehouseReceiptLine_LT."Item No.",WarehouseReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
-                                      ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,WarehouseReceiptLine_LT."Line No.",LineNo_L) THEN BEGIN
+                        if CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,WarehouseReceiptLine_LT."Item No.",WarehouseReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
+                                      ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,WarehouseReceiptLine_LT."Line No.",LineNo_L) then begin
                           AddFieldsFromItemLedgerEntry(ScanCheckLine_LT,ItemLedgerEntry_LTT,1);
-                          ScanCheckLine_LT.MODIFY;
-                        END;
-                      UNTIL ItemLedgerEntry_LTT.NEXT = 0;
-                    END;
+                          ScanCheckLine_LT.Modify();
+                        end;
+                      until ItemLedgerEntry_LTT.Next() = 0;
+                    end;
                     */
                 end else begin
                     if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Variant Code", '',
@@ -339,26 +339,26 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 //Prüfe Identnummern - nicht in Schritt 1
                 /*
-                IF TransferReceiptLine_LT."Ident Numbers Type" IN [TransferReceiptLine_LT."Ident Numbers Type"::"Single Ident",TransferReceiptLine_LT."Ident Numbers Type"::"Group Ident"] THEN BEGIN
+                if TransferReceiptLine_LT."Ident Numbers Type" IN [TransferReceiptLine_LT."Ident Numbers Type"::"Single Ident",TransferReceiptLine_LT."Ident Numbers Type"::"Group Ident"] then begin
                   RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT,Database::"Transfer Receipt Line",0,TransferReceiptLine_LT."Document No.",'',0,TransferReceiptLine_LT."Line No.");
-                  IF ItemLedgerEntry_LTT.FindSet() THEN BEGIN
+                  if ItemLedgerEntry_LTT.FindSet() then begin
                     REPEAT
-                      IF CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,TransferReceiptLine_LT."Item No.",TransferReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
-                                    ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,TransferReceiptLine_LT."Line No.",LineNo_L) THEN BEGIN
+                      if CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,TransferReceiptLine_LT."Item No.",TransferReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
+                                    ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,TransferReceiptLine_LT."Line No.",LineNo_L) then begin
                         AddFieldsFromItemLedgerEntry(ScanCheckLine_LT,ItemLedgerEntry_LTT,1);
                         AddSumLineFields(ScanCheckLine_LT,ScanCheckLineItem_LT."Line No.",ScanCheckLineColour_LT."Line No.",ScanCheckLineVariant_LT."Line No.");
-                        ScanCheckLine_LT.MODIFY;
-                      END;
-                    UNTIL ItemLedgerEntry_LTT.NEXT = 0;
-                  END;
-                END ELSE BEGIN
+                        ScanCheckLine_LT.Modify();
+                      end;
+                    until ItemLedgerEntry_LTT.Next() = 0;
+                  end;
+                end else begin
                 */
                 if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, PhysInvtRecordingLine_LT."Item No.", PhysInvtRecordingLine_LT."Variant Code", '',
                               '', PhysInvtRecordingLine_LT.Quantity, PhysInvtRecordingLine_LT."Line No.", LineNo_L) then begin
                     AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
                     ScanCheckLine_LT.Modify();
                 end;
-            //END;
+            //end;
             until PhysInvtRecordingLine_LT.Next() = 0;
         end;
         exit(ScanCheckHeader_LT."Document No.");
@@ -769,7 +769,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 CheckApprovalTransferReceipt(ScanCheckHeader_PT);
             Database::"Warehouse Receipt Header":
                 CheckApprovalWarehouseReceipt(ScanCheckHeader_PT);
-            //Database::"POS Omnichannel Header": ERROR('Noch zu programmieren');
+            //Database::"POS Omnichannel Header": Error('Noch zu programmieren');
             Database::"BET FN Label Print Job Header":
                 CheckApprovalPrintjob(ScanCheckHeader_PT);
             Database::"Phys. Invt. Record Header":
@@ -927,7 +927,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 PostScanDocTransferReceipt(ScanCheckHeader_PT);
             Database::"Warehouse Receipt Header":
                 PostScanDocWarehouseReceipt(ScanCheckHeader_PT);
-            //Database::"POS Omnichannel Header": ERROR('Noch zu programmieren');
+            //Database::"POS Omnichannel Header": Error('Noch zu programmieren');
             Database::"BET FN Label Print Job Header":
                 PostScanDocPrintjob(ScanCheckHeader_PT);
             Database::"Phys. Invt. Record Header":
@@ -993,7 +993,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 ItemJournalLine_LT.Validate("Posting Date", WorkDate);
                 ItemJournalLine_LT.Validate("Document No.", ScanCheckHeader_PT."Document No.");
                 ItemJournalLine_LT."BET FN Source Document No" := ScanCheckHeader_PT."Source No.";
-                //ItemJournalLine_LT.VALIDATE("Gen. Bus. Posting Group",FashionSetup_LT."Gen. Bus. Posting Group Tr. Di");
+                //ItemJournalLine_LT.Validate("Gen. Bus. Posting Group",FashionSetup_LT."Gen. Bus. Posting Group Tr. Di");
                 ItemJournalLine_LT."BET FN EAN Code" := ScanCheckLine_LT."EAN-Code";
                 ItemJournalLine_LT.Modify();
 
@@ -1111,22 +1111,22 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         //wird gerade umgestellt
         // Printjob_LT.Get(ScanCheckHeader_PT."Source ID");
-        // ScanCheckLine_LT.RESET;
-        // ScanCheckLine_LT.SETRANGE("Document No.",ScanCheckHeader_PT."Document No.");
-        // ScanCheckLine_LT.SETRANGE("Line Type",ScanCheckLine_LT."Line Type"::SKU);
+        // ScanCheckLine_LT.Reset();
+        // ScanCheckLine_LT.SetRange("Document No.",ScanCheckHeader_PT."Document No.");
+        // ScanCheckLine_LT.SetRange("Line Type",ScanCheckLine_LT."Line Type"::SKU);
         // ScanCheckLine_LT.SetFilter("Qty. Recorded",'<>%1',0);
-        // ScanCheckLine_LT.SETRANGE("Line processed",FALSE);
-        // IF ScanCheckLine_LT.FindSet(TRUE,FALSE) THEN BEGIN
+        // ScanCheckLine_LT.SetRange("Line processed",false);
+        // if ScanCheckLine_LT.FindSet(TRUE,false) then begin
         //  CLEAR(DialogMgt_LC);
         //  DialogMgt_LC.OpenDialog(ScanCheckLine_LT.COUNT,Text002_L);
         //  REPEAT
         //    CreatePrintjob_LC.InsertItemToPrintjob(Printjob_LT,ScanCheckLine_LT."Item No.",ScanCheckHeader_PT."Store Location Code",ScanCheckLine_LT.Colour,ScanCheckLine_LT."Size Run",
         //                                           ScanCheckLine_LT.Size,1,ScanCheckLine_LT."Qty. Recorded");
         //    DialogMgt_LC.UpdateDialog(0);
-        //  UNTIL ScanCheckLine_LT.NEXT = 0;
+        //  until ScanCheckLine_LT.Next() = 0;
         //  Printjob_LT.Status := Printjob_LT.Status::Prepared;
-        //  Printjob_LT.MODIFY;
-        // END;
+        //  Printjob_LT.Modify();
+        // end;
         // DialogMgt_LC.CloseDialog;
     end;
 
@@ -1170,7 +1170,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     Barcode_L := GetBarcodeFromScanCheckLine(ScanCheckLine_LT);
                     if Barcode_L = '' then
                         Error(BarcodeNotFoundErr, ScanCheckLine_LT."Line No.");
-                    //TODO ??BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_L,PhysInvtRecordingHeader_LT,FALSE,'',QtyToAssign_L);
+                    //TODO ??BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_L,PhysInvtRecordingHeader_LT,false,'',QtyToAssign_L);
                     QtyToAssign_L := 0;
                 end;
 
@@ -1181,7 +1181,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 DialogMgt_LC.UpdateDialog(0);
 
             until ScanCheckLine_LT.Next() = 0;
-            //TODO ??PhysInvtRecFinish_LC.RUN(PhysInvtRecordingHeader_LT);
+            //TODO ??PhysInvtRecFinish_LC.Run(PhysInvtRecordingHeader_LT);
         end;
 
         DialogMgt_LC.CloseDialog();

@@ -174,7 +174,7 @@ page 5407710 "BET FN Receipt Difference"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
-                    Editable = FALSE;
+                    Editable = false;
                 }
                 field("Qty. Overshipment"; Rec."Qty. Overshipment")
                 {

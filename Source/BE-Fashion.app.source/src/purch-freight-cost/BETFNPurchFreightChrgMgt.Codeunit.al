@@ -183,7 +183,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
 
         // Skip for BE-Fashion:
         // ItemChargeAssgnts.Initialize(Rec,ItemChargeAssgntLineAmt);
-        // ItemChargeAssgnts.RUNMODAL;
+        // ItemChargeAssgnts.RunModal();
         // CALCFIELDS("Qty. to Assign");
     end;
 

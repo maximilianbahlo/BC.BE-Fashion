@@ -127,7 +127,7 @@ page 5232563 "BET FN Advice Lines"
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Not orderd"; Rec."Not orderd")
                 {

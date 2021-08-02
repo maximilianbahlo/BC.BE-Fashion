@@ -6,7 +6,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
 {
     // FN TB 01.07.14 Bericht 207 kopiert und für Matrixdruck angepasst
     // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen "Credit Memo" = TRUE
+    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen "Credit Memo" = true
     // FN SF 28.03.15 Artikelnr. 2 anhand von Einrichtung
     // FN CLI 09.10.15 Ticket 547: RDLC-layout -> Absender einzeilig über Kundenadresse hinzugefügt
     // BEDAV SF 18.02.16 Adressfelder (Geeignete Größe-->Abschneiten von Buchstaben wie g etc. vermeiden)
@@ -1695,47 +1695,47 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 FormatAddressFields("Sales Cr.Memo Header");
                 FormatDocumentFields("Sales Cr.Memo Header");
                 //...beterna LS 20.06.2018 statt:
-                //CompanyInfo.GET;
+                //CompanyInfo.Get();
                 //
-                // IF RespCenter.Get("Responsibility Center") then begin
+                // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
-                // END ELSE
+                // end else
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
                 //beterna LS 20.06.2018
-                // IF "Return Order No." = '' THEN
+                // if "Return Order No." = '' then
                 //  ReturnOrderNoText := ''
-                // ELSE
+                // else
                 //    //FN CLI 15.03.18 ...
                 //  //statt:  ReturnOrderNoText := FIELDCAPTION("Return Order No.");
                 //  ReturnOrderNoText := Text5079223_G;
                 //  //... FN CLI 15.03.18
-                // IF "Salesperson Code" = '' then begin
+                // if "Salesperson Code" = '' then begin
                 //  SalesPurchPerson.Init();
                 //  SalesPersonText := '';
                 // end else begin
                 //  SalesPurchPerson.Get("Salesperson Code");
                 //  SalesPersonText := Text000;
                 // end;
-                // IF "Your Reference" = '' THEN
+                // if "Your Reference" = '' then
                 //  ReferenceText := ''
-                // ELSE
+                // else
                 //  //FN CLI 15.03.18 ...
                 //  //statt:  ReferenceText := FIELDCAPTION("Your Reference");
                 //  ReferenceText := Text5079211_G;
                 //  //... FN CLI 15.03.18
-                // IF "VAT Registration No." = '' THEN
+                // if "VAT Registration No." = '' then
                 //  VATNoText := ''
-                // ELSE
+                // else
                 //  //FN CLI 15.03.18 ...
                 //  //statt:  VATNoText := FIELDCAPTION("VAT Registration No.");
                 //  VATNoText := Text5079215_G;
                 //  //... FN CLI 15.03.18
-                // IF "Currency Code" = '' then begin
+                // if "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
                 //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
@@ -1748,9 +1748,9 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 //  CurrencyCode_G := "Currency Code"; // FN TB 01.07.14
                 // end;
                 // FormatAddr.SalesCrMemoBillTo(CustAddr,"Sales Cr.Memo Header");
-                // IF "Applies-to Doc. No." = '' THEN
+                // if "Applies-to Doc. No." = '' then
                 //  AppliedToText := ''
-                // ELSE
+                // else
                 //  AppliedToText := StrSubstNo(Text003,"Applies-to Doc. Type","Applies-to Doc. No.");
 
 
@@ -1776,8 +1776,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 // FormatAddr.SalesCrMemoShipTo(ShipToAddr,CustAddr,"Sales Cr.Memo Header"); //BEDAV HW 12.09.16
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
                 // FOR i := 1 TO ARRAYLEN(ShipToAddr) DO
-                //  IF ShipToAddr[i] <> CustAddr[i] THEN
-                //    ShowShippingAddr := TRUE;
+                //  if ShipToAddr[i] <> CustAddr[i] then
+                //    ShowShippingAddr := true;
 
                 if LogInteraction then
                     if not CurrReport.Preview() then
@@ -1945,22 +1945,22 @@ report 5079403 "BET FN Sales Credit Memo FN"
                                                 CompanyInfo3, CompanyInfo1, CompanyInfo2);
         //...beterna LS 20.06.2018 statt:
         // FN TB 01.07.14 ...
-        // IF PrintLogo_G THEN
-        //  CASE SalesSetup."Logo Position on Documents" OF
+        // if PrintLogo_G then
+        //  case SalesSetup."Logo Position on Documents" of
         //    SalesSetup."Logo Position on Documents"::"No Logo":;
         //    SalesSetup."Logo Position on Documents"::Left:
         //      BEGIN
-        //        CompanyInfo3.GET;
+        //        CompanyInfo3.Get();
         //        CompanyInfo3.CALCFIELDS(Picture);
         //      end;
         //    SalesSetup."Logo Position on Documents"::Center:
         //      BEGIN
-        //        CompanyInfo1.GET;
+        //        CompanyInfo1.Get();
         //        CompanyInfo1.CALCFIELDS(Picture);
         //      end;
         //    SalesSetup."Logo Position on Documents"::Right:
         //      BEGIN
-        //        CompanyInfo2.GET;
+        //        CompanyInfo2.Get();
         //        CompanyInfo2.CALCFIELDS(Picture);
         //      end;
         //  end;

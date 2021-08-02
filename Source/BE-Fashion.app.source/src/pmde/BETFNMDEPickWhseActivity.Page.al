@@ -404,7 +404,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     end;
                 end;
 
-                //    IF NOT HasError_P THEN
+                //    if not HasError_P then
                 //      UpdatePutBoxID();
 
                 if not HasError_L then begin
@@ -639,8 +639,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         DecimalBuffer_L: Decimal;
     begin
         exit;//;Aktuell nicht vorgesehen!
-        // IF NOT EVALUATE(DecimalBuffer_L,Value_P) THEN
-        //  ERROR(Text002_G);
+        // if not Evaluate(DecimalBuffer_L,Value_P) then
+        //  Error(Text002_G);
         // MDEProcess_GTT.Quantity := DecimalBuffer_L;
         // CurrPage.BETADDScanField.Focus();
     end;

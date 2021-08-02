@@ -676,12 +676,12 @@ page 5232691 "BET FN Advanced Inventory Info"
             exit('');
 
 
-        // IF ItemSizeRatio_LT.Get(ItemNo_P,VariantCode_P) then begin
-        //  IF SizeRunsTotal_LT.Get(ItemSizeRatio_LT."Size Run") THEN
+        // if ItemSizeRatio_LT.Get(ItemNo_P,VariantCode_P) then begin
+        //  if SizeRunsTotal_LT.Get(ItemSizeRatio_LT."Size Run") then
         //    exit(ItemSizeRatio_LT.Size + SizeRunsTotal_LT.Cup)
-        //  ELSE
+        //  else
         //    exit(ItemSizeRatio_LT.Size);
-        // END ELSE
+        // end else
         //  exit('');
         //### ...BEDAV SCH ASH 150930
     end;

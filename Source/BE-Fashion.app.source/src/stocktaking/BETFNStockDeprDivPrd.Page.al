@@ -51,7 +51,7 @@ page 5079354 "BET FN Stock Depr Div Prd"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Depreciation %.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field(Quantity; Rec.Quantity)
                 {

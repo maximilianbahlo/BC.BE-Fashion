@@ -49,9 +49,9 @@ table 5407700 "BET FN EDI Partner"
         {
             DataClassification = CustomerContent;
             Caption = 'Message Sender';
-            TableRelation = IF ("Message Sender Type" = CONST(Customer)) Customer
-            ELSE
-            IF ("Message Sender Type" = CONST(Vendor)) Vendor;
+            TableRelation = if ("Message Sender Type" = CONST(Customer)) Customer
+            else
+            if ("Message Sender Type" = CONST(Vendor)) Vendor;
         }
         field(5; "No. of Vendors Assigned"; Integer)
         {
@@ -64,9 +64,9 @@ table 5407700 "BET FN EDI Partner"
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Message Receiver Code';
-            TableRelation = IF ("Message Receiver Type" = CONST(Customer)) Customer
-            ELSE
-            IF ("Message Receiver Type" = CONST(Vendor)) Vendor;
+            TableRelation = if ("Message Receiver Type" = CONST(Customer)) Customer
+            else
+            if ("Message Receiver Type" = CONST(Vendor)) Vendor;
         }
         field(7; "Message Receiver Type"; Option)
         {
@@ -406,9 +406,9 @@ table 5407700 "BET FN EDI Partner"
             DataClassification = CustomerContent;
             Caption = 'EDI Message Receiver Code';
             Description = 'BEDAV BL 05.04.2016 (HB ASH 140624)';
-            TableRelation = IF ("Message Receiver Type INVOIC" = CONST(Customer)) Customer
-            ELSE
-            IF ("Message Receiver Type INVOIC" = CONST(Vendor)) Vendor;
+            TableRelation = if ("Message Receiver Type INVOIC" = CONST(Customer)) Customer
+            else
+            if ("Message Receiver Type INVOIC" = CONST(Vendor)) Vendor;
         }
         field(1302; "Message Receiver Type INVOIC"; Option)
         {

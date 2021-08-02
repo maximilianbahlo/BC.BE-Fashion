@@ -33,9 +33,9 @@ table 5232718 "BET FN Picking Proposal Presel"
         {
             DataClassification = CustomerContent;
             Caption = 'No.';
-            TableRelation = IF ("Line Type" = CONST(Customer)) Customer."No."
-            ELSE
-            IF ("Line Type" = CONST("Sales Order")) "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = if ("Line Type" = CONST(Customer)) Customer."No."
+            else
+            if ("Line Type" = CONST("Sales Order")) "Sales Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(11; Description; Text[200])
         {
@@ -133,7 +133,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = IF ("Line Type" = CONST("Sales Order")) "Ship-to Address".Code WHERE("Customer No." = FIELD("Sell-to Customer No."),
+            TableRelation = if ("Line Type" = CONST("Sales Order")) "Ship-to Address".Code WHERE("Customer No." = FIELD("Sell-to Customer No."),
                                                                                                 Code = FIELD("Ship-to Code"));
         }
         field(25; "Shipping Agent"; Code[10])

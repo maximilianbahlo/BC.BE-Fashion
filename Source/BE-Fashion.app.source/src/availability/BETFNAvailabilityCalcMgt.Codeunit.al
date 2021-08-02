@@ -762,7 +762,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     //statt
                     // ...Fashion WHS
 
-                    //ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+                    //ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
                     // Fashion WHS...
 
 
@@ -814,7 +814,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     PurchLine_LT.CalcSums("Outstanding Qty. (Base)");
 
                     // BEDAV CLI 05.04.16 ...
-                    //statt:  AdviceLine_LT.CALCSUMS("Outstanding Quantity");
+                    //statt:  AdviceLine_LT.CalcSums("Outstanding Quantity");
                     AdviceLine_LT.CalcSums("Outstanding Quantity (Base)");
                     // ... BEDAV CLI 05.04.16
 
@@ -1722,7 +1722,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             SalesLine_LT.SetFilter("Location Code", LocationFilter_P);
 
             //BEDAV CLI 06.04.16 ...
-            //statt:  SalesLine_LT.CALCSUMS("Outstanding Quantity");
+            //statt:  SalesLine_LT.CalcSums("Outstanding Quantity");
             SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
             //... BEDAV CLI 06.04.16
 
@@ -2747,27 +2747,27 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         /*statt:
         ItemJnlLinePosTrans_LT.Reset();
         
-        IF CompanyName_P <> '' THEN
-          ItemJnlLinePosTrans_LT.CHANGECOMPANY(CompanyName_P);
+        if CompanyName_P <> '' then
+          ItemJnlLinePosTrans_LT.ChangeCompany(CompanyName_P);
         
         ItemJnlLinePosTrans_LT.SetCurrentKey("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
         ItemJnlLinePosTrans_LT.SetRange("Entry Type",ItemJnlLinePosTrans_LT."Entry Type"::Transfer);
         ItemJnlLinePosTrans_LT.SetRange("Item No.",ItemNo_P);
         ItemJnlLinePosTrans_LT.SetRange("Variant Code",VariantCode_P);
         ItemJnlLinePosTrans_LT.SetFilter("New Location Code",LocationFilter_P);
-        ItemJnlLinePosTrans_LT.CALCSUMS("Quantity (Base)");
+        ItemJnlLinePosTrans_LT.CalcSums("Quantity (Base)");
         
         ItemJnlLineNegTrans_LT.Reset();
         
-        IF CompanyName_P <> '' THEN
-          ItemJnlLineNegTrans_LT.CHANGECOMPANY(CompanyName_P);
+        if CompanyName_P <> '' then
+          ItemJnlLineNegTrans_LT.ChangeCompany(CompanyName_P);
         
         ItemJnlLineNegTrans_LT.SetCurrentKey("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
         ItemJnlLineNegTrans_LT.SetRange("Entry Type",ItemJnlLineNegTrans_LT."Entry Type"::Transfer);
         ItemJnlLineNegTrans_LT.SetRange("Item No.",ItemNo_P);
         ItemJnlLineNegTrans_LT.SetRange("Variant Code",VariantCode_P);
         ItemJnlLineNegTrans_LT.SetFilter("Location Code",LocationFilter_P);
-        ItemJnlLineNegTrans_LT.CALCSUMS("Quantity (Base)");
+        ItemJnlLineNegTrans_LT.CalcSums("Quantity (Base)");
         
         exit(ItemJnlLinePosTrans_LT."Quantity (Base)" - ItemJnlLineNegTrans_LT."Quantity (Base)");
         */

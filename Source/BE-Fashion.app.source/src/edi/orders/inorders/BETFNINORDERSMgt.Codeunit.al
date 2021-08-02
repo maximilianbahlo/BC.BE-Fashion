@@ -18,7 +18,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     // BEDAV BL 13.07.2016 : SetHideValidationDialog in CreateSalesHeader ergänzt
     // BEDAV BL 22.07.2016 : Testfield auf Stornogrund bei Auftragserstellung
     // BEDAV BL 04.08.2016 : Verfügbarkeitsprüfung nur, wenn kein Fehler aufgetreten ist in den vorhergehenden Prüfungen
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
+    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
     // BEDAV BL 02.01.2017 : Import über TempFileName statt FileName (#792)
     //                       Korrekte Tabellen-ID in Fehlertabelle nutzen (#796)
     // BEDAV BL 31.01.2017 : Prüfung der Warenempfänger-Felder,wenn GLN Warenempfänger leer (#831)
@@ -487,7 +487,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         //Wenn Umlagerungsdebitor dann muss auf Customer der Lagerort hinterlegt sein
         // beterna BL 10.05.2017 ...
-        //statt: IF INORDERSHeader_PT."Transfer Customer" AND (NOT Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.")) OR (Customer_LT."Transfer Cust. Location Code" = '') then begin
+        //statt: if INORDERSHeader_PT."Transfer Customer" and (NOT Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.")) OR (Customer_LT."Transfer Cust. Location Code" = '') then begin
         if INORDERSHeader_PT."Transfer Customer" then begin
             if not Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.") or (Customer_LT."BET FN Transfer Cust Loc Code" = '') then begin
                 // ... beterna BL 10.05.2017

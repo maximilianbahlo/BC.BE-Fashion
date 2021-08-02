@@ -30,7 +30,7 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Quality Check Criteria Description.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Check o.k."; Rec."Check o.k.")
                 {

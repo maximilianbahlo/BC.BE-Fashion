@@ -680,7 +680,7 @@ table 5138710 "BET FN Required Components"
         if ItemCat_G <> '' then
             LT_Item.SetFilter("Item Category Code", ItemCat_G);
         // beterna CLI 09.12.2018...
-        // IF ProductGroup_G <> '' THEN
+        // if ProductGroup_G <> '' then
         //  LT_Item.SetFilter("Product Group Code",ProductGroup_G);
         // ..beterna CLI 09.12.2018
 

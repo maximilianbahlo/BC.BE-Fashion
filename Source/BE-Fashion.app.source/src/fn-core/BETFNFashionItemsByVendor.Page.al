@@ -108,7 +108,7 @@ page 5079420 "BET FN Fashion Items By Vendor"
                     Tooltip = 'Specifies the Unit Price.';
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Sales (Qty.)"; Rec."Sales (Qty.)")
                 {

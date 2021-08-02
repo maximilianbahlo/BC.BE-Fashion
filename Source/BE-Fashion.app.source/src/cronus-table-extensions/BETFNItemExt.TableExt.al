@@ -513,9 +513,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             Caption = 'Sizes Filter';
             FieldClass = FlowFilter;
-            TableRelation = IF ("BET FN Size Run Filter" = FILTER(= '')) "BET FN Sizes Assigned".Size
-            ELSE
-            IF ("BET FN Size Run Filter" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run Filter"));
+            TableRelation = if ("BET FN Size Run Filter" = FILTER(= '')) "BET FN Sizes Assigned".Size
+            else
+            if ("BET FN Size Run Filter" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run Filter"));
         }
         field(5079393; "BET FN Entry Type Filter"; Option)
         {
@@ -854,8 +854,8 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Providing Unit of Measure';
-            TableRelation = IF ("No." = FILTER(<> '')) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."))
-            ELSE
+            TableRelation = if ("No." = FILTER(<> '')) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."))
+            else
             "Unit of Measure";
         }
         #endregion FN KBS

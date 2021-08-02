@@ -195,7 +195,7 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
             PriceCalculationBufferMgt.GetAssets(PriceAssetList);
             GetPriceLine.SetDataCaptionExpr(PriceAssetList);
             GetPriceLine.SetForLookup(CurrLineWithPrice, AmountType, TempPriceListLine);
-            if GetPriceLine.RunModal() = ACTION::LookupOK then begin
+            if GetPriceLine.RunModal() = Action::LookupOK then begin
                 GetPriceLine.GetRecord(TempPriceListLine);
                 if not PriceCalculationBufferMgt.IsInMinQty(TempPriceListLine) then
                     Error(PickedWrongMinQtyErr);

@@ -17,11 +17,11 @@ codeunit 5407702 "BET FN EDI Import Start Mgt"
         EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN EDI File Browser", '', 0, true, true);
 
         // 1. Stapelverarbeitung für bereits importierte und stehen gebliebene Nachrichten
-        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."PRICAT Message Name",TRUE,TRUE);
-        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."ORDRSP Message name",TRUE,TRUE);
-        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."DESADV Message name",TRUE,TRUE);
-        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."INVOIC Message name",TRUE,TRUE);
-        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."ORDERS Message name",TRUE,TRUE);
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."PRICAT Message Name",true,true);
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."ORDRSP Message name",true,true);
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."DESADV Message name",true,true);
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."INVOIC Message name",true,true);
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."ORDERS Message name",true,true);
     end;
 }
 #endif

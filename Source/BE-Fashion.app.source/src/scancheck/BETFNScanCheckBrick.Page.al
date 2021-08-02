@@ -27,10 +27,10 @@ page 5407685 "BET FN Scan Check Brick"
 
                     trigger OnValidate()
                     begin
-                        // IF NewItemInput_G <> '' THEN BEGIN
+                        // if NewItemInput_G <> '' then begin
                         //  ScanCheckMgt_GC.AddNewItem(ScanCheckHeader_GT,NewItemInput_G);
                         //  NewItemInput_G := '';
-                        // END;
+                        // end;
                     end;
                 }
                 usercontrol(BETADDScanField; "BET ADD ScanField")
@@ -529,11 +529,11 @@ page 5407685 "BET FN Scan Check Brick"
                 begin
                     // Colour_L := Colour;
                     // BEStoreManagement_GC.GetItemColour("Item No.",Colour_L);
-                    // IF Colour_L <> Colour THEN BEGIN
-                    //  VALIDATE(Colour,Colour_L);
-                    //  MODIFY;
-                    //  //CurrPage.UPDATE;
-                    // END;
+                    // if Colour_L <> Colour then begin
+                    //  Validate(Colour,Colour_L);
+                    //  Modify();
+                    //  //CurrPage.Update();
+                    // end;
                 end;
             }
             action(ChooseSize)
@@ -555,11 +555,11 @@ page 5407685 "BET FN Scan Check Brick"
                 begin
                     Variant_L := Rec."Variant Code";
                     // BEStoreManagement_GC.GetItemSize("Item No.",Colour,Variant_L);
-                    // IF Variant_L <> "Variant Code" THEN BEGIN
-                    //  VALIDATE("Variant Code",Variant_L);
-                    //  MODIFY;
-                    //  //CurrPage.UPDATE;
-                    // END;
+                    // if Variant_L <> "Variant Code" then begin
+                    //  Validate("Variant Code",Variant_L);
+                    //  Modify();
+                    //  //CurrPage.Update();
+                    // end;
                 end;
             }
             action(ChooseQty)
@@ -579,10 +579,10 @@ page 5407685 "BET FN Scan Check Brick"
                 var
                     Qty_L: Decimal;
                 begin
-                    // IF BEStoreManagement_GC.GetQtyNumPad(0,Qty_L) THEN BEGIN
-                    //  VALIDATE("Qty. Recorded",Qty_L);
-                    //  MODIFY;
-                    // END;
+                    // if BEStoreManagement_GC.GetQtyNumPad(0,Qty_L) then begin
+                    //  Validate("Qty. Recorded",Qty_L);
+                    //  Modify();
+                    // end;
                 end;
             }
             action(CompleteConfirm)
@@ -683,7 +683,7 @@ page 5407685 "BET FN Scan Check Brick"
 
     trigger OnClosePage()
     begin
-        //ScanCheckHeader_GT.MODIFY;
+        //ScanCheckHeader_GT.Modify();
     end;
 
     trigger OnOpenPage()

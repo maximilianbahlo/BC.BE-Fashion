@@ -395,7 +395,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         if ShowFilterPage_P then begin
             Clear(AdviceImpInformationsFilter_LP);
             AdviceImpInformationsFilter_LP.LookupMode(true);
-            if not (AdviceImpInformationsFilter_LP.RunModal() = ACTION::LookupOK) then
+            if not (AdviceImpInformationsFilter_LP.RunModal() = Action::LookupOK) then
                 exit;
 
             AdviceImpInformationsFilter_LP.GetFiltersFormPage(LocationFilter_L, ExpectedReceiptDateFilter_L, BuyFromVendorNoFilter_L)
@@ -405,7 +405,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         CreateBufferForPurchaseOrdersAndAdvices(TempAdviceInformationBufferMDE_LTT, true, true, BuyFromVendorNoFilter_L, LocationFilter_L, ExpectedReceiptDateFilter_L, true);
 
         // DS in einem Worksheet als Tree anzeigen...
-        PAGE.Run(PAGE::"BET FN Advc Imp Info Buffer", TempAdviceInformationBufferMDE_LTT);
+        Page.Run(Page::"BET FN Advc Imp Info Buffer", TempAdviceInformationBufferMDE_LTT);
     end;
 
     procedure CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE" temporary; ShowFilterPage_P: Boolean)
@@ -426,7 +426,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         if ShowFilterPage_P then begin
             Clear(AdviceImpInformationsFilter_LP);
             AdviceImpInformationsFilter_LP.LookupMode(true);
-            if not (AdviceImpInformationsFilter_LP.RunModal() = ACTION::LookupOK) then
+            if not (AdviceImpInformationsFilter_LP.RunModal() = Action::LookupOK) then
                 exit;
 
             AdviceImpInformationsFilter_LP.GetFiltersFormPage(LocationFilter_L, ExpectedReceiptDateFilter_L, BuyFromVendorNoFilter_L)
@@ -434,9 +434,9 @@ table 5407681 "BET FN Advc Info Buffer MDE"
 
         // DS berechnen...
         CreateBufferForPurchaseOrdersAndAdvices(AdviceInformationBufferMDE_PT, true, true, BuyFromVendorNoFilter_L, LocationFilter_L, ExpectedReceiptDateFilter_L, true);
-        
+
         // Page öffnen um die Filter anzuzeigen...
-        PAGE.Run(PAGE::"BET FN Advc Imp Info Buffer", AdviceInformationBufferMDE_PT);
+        Page.Run(Page::"BET FN Advc Imp Info Buffer", AdviceInformationBufferMDE_PT);
     end;
 
     procedure CreateBufferForPurchaseOrdersAndAdvices(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE"; TakePurchHeaders_P: Boolean; TakeAdviceHeaders_P: Boolean; BuyFromVendorNoFilter_P: Text; LocationFilter_P: Text; ExpectedReceiptDateFilter_P: Text; AskQuestion_P: Boolean)
@@ -473,7 +473,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
                 DialogMgt_LC.UpdateQueryDialogAsDonut(100);
                 // Buffer für 1. Ebene der EK-Zeilen schreiben...
                 CreateBufferLine(AdviceInformationBufferMDE_PT, NextCounter_L,
-                                 DATABASE::"Purchase Header",
+                                 Database::"Purchase Header",
                                  PurchHeaderwithOutstQty_LQ.Document_No,
                                  PurchHeaderwithOutstQty_LQ.Location_Code,
                                  '',
@@ -500,7 +500,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
                 while PurchLinewithOutstQty_LQ.Read() do
 
                     CreateBufferLine(AdviceInformationBufferMDE_PT, NextCounter_L,
-                                     DATABASE::"Purchase Line",
+                                     Database::"Purchase Line",
                                      PurchLinewithOutstQty_LQ.Document_No,
                                      PurchLinewithOutstQty_LQ.Location_Code,
                                      '',
@@ -532,7 +532,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
                 DialogMgt_LC.UpdateQueryDialogAsDonut(100);
                 // Buffer für 1. Ebene der Avis-Zeilen schreiben...
                 CreateBufferLine(AdviceInformationBufferMDE_PT, NextCounter_L,
-                                 DATABASE::"BET FN Advice Header",
+                                 Database::"BET FN Advice Header",
                                  AdviceHeaderwithOutstQty_LQ.Document_No,
                                  AdviceHeaderwithOutstQty_LQ.Location_Code,
                                  AdviceHeaderwithOutstQty_LQ.Target_Location_Code,
@@ -572,7 +572,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
                 while AdviceLinewithOutstQty_LQ.Read() do begin
                     // Buffer für 2. Ebene der Avis-Zeilen schreiben...
                     CreateBufferLine(AdviceInformationBufferMDE_PT, NextCounter_L,
-                                     DATABASE::"BET FN Advice Line",
+                                     Database::"BET FN Advice Line",
                                      AdviceLinewithOutstQty_LQ.Document_No,
                                      AdviceLinewithOutstQty_LQ.Location_Code,
                                      AdviceLinewithOutstQty_LQ.Target_Location_Code,
@@ -617,15 +617,15 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         AdviceHeader_LT: Record "BET FN Advice Header";
     begin
         case "Source Type" of
-            DATABASE::"Purchase Header":
+            Database::"Purchase Header":
                 begin
                     PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, "Source No.");
-                    PAGE.RunModal(PAGE::"Purchase Order", PurchaseHeader_LT);
+                    Page.RunModal(Page::"Purchase Order", PurchaseHeader_LT);
                 end;
-            DATABASE::"BET FN Advice Header":
+            Database::"BET FN Advice Header":
                 begin
                     AdviceHeader_LT.Get("Source No.");
-                    PAGE.RunModal(PAGE::"BET FN Advice", AdviceHeader_LT);
+                    Page.RunModal(Page::"BET FN Advice", AdviceHeader_LT);
                 end;
         end;
     end;

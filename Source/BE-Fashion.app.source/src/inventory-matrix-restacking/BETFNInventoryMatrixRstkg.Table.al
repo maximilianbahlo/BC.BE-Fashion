@@ -1346,7 +1346,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
           Count1_L := InvRestackingLines_LT.COUNT;
           Window.OPEN(Text50006);
         
-          PDFSetup_LT.GET;
+          PDFSetup_LT.Get();
         
           if not PrinterSelection_LT.Get(USERID,65500) then begin
             PrinterSelection_LT.Reset();
@@ -1363,7 +1363,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
           InvRestackingLines_LT.Reset();
           InvRestackingLines_LT.SetCurrentKey("From Location","To Location");
           InvRestackingLines_LT.SetRange("User ID",USERID);
-          IF InvRestackingLines_LT.Find('-') then begin
+          if InvRestackingLines_LT.Find('-') then begin
             REPEAT
               i := i + 1;
               Window.Update(2,i);
@@ -1371,14 +1371,14 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
               InvRestackingLines2_LT.Get(InvRestackingLines_LT."Item No.", InvRestackingLines_LT."Orig. Line No.",
                                          InvRestackingLines_LT.Field_No, InvRestackingLines_LT."Line No.");
         
-              IF InvRestackingLines2_LT."From Location" <> LastFromLocationCode_L then begin
+              if InvRestackingLines2_LT."From Location" <> LastFromLocationCode_L then begin
                 Window.Update(1, InvRestackingLines2_LT."From Location");
         
                 InvRestackingLines2_LT.SetFilter("From Location", InvRestackingLines_LT."From Location");
         
                 Clear(PrintItemInfomatrix_LR);
                 PrintItemInfomatrix_LR.SetPDF(TRUE, InvRestackingLines2_LT."From Location");
-                PrintItemInfomatrix_LR.SETTABLEVIEW(InvRestackingLines2_LT);
+                PrintItemInfomatrix_LR.SetTableView(InvRestackingLines2_LT);
                 PrintItemInfomatrix_LR.USEREQUESTFORM(false);
                 PrintItemInfomatrix_LR.RunModal();
                 Sleep(2000);
@@ -1391,9 +1391,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
             until InvRestackingLines_LT.Next() = 0;
           end;
         
-          IF OldPrinter_L = '' THEN
+          if OldPrinter_L = '' then
             PrinterSelection_LT.Delete()
-          ELSE BEGIN
+          else begin
             PrinterSelection_LT."Printer Name" := OldPrinter_L;
             PrinterSelection_LT.Modify();
           end;

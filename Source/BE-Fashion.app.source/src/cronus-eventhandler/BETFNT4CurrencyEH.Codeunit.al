@@ -10,7 +10,7 @@ codeunit 5407632 "BET FN T4CurrencyEH"
         CurrencyFunctions_LC: Codeunit "BET FN Currency Functions";
     begin
         // [cronus-object-functions] Check if currency is company currency.
-        IF RunTrigger THEN
+        if RunTrigger then
             CurrencyFunctions_LC.CheckCurrency_FN(Rec);
     end;
 
@@ -20,7 +20,7 @@ codeunit 5407632 "BET FN T4CurrencyEH"
         CurrencyFunctions_LC: Codeunit "BET FN Currency Functions";
     begin
         // [cronus-object-functions] Check if currency is company currency.
-        IF RunTrigger THEN
+        if RunTrigger then
             CurrencyFunctions_LC.CheckCurrency_FN(Rec);
     end;
 

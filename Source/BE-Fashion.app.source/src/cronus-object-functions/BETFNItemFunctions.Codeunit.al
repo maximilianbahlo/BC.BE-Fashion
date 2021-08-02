@@ -275,7 +275,7 @@ codeunit 5079410 "BET FN Item Functions"
                 else
                     //beterna ROP 25.10.18...
                     if (MaxStrLen(SizesText_L) >= StrLen(SizesText_L) + StrLen('  ') + StrLen(TempSizeTemp_LT.Code)) then
-                        //statt:IF (MaxStrLen(SizesText_L) <= StrLen(SizesText_L) + StrLen('  ')  + StrLen(TempSizeTemp_LT.Code)) then begin //FN ROP 14.06.18
+                        //statt:if (MaxStrLen(SizesText_L) <= StrLen(SizesText_L) + StrLen('  ')  + StrLen(TempSizeTemp_LT.Code)) then begin //FN ROP 14.06.18
                         //...beterna ROP 25.10.18
                         SizesText_L := SizesText_L + '  ' + TempSizeTemp_LT.Code;
             until TempSizeTemp_LT.Next() = 0;

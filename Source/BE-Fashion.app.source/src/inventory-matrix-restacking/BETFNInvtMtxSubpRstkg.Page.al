@@ -2338,18 +2338,18 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
         //...RM 20.02.2009
         /*noch nicht zu verwenden, bei Bedarf umbauen -> nicht pro Artikel
-        IF CreateTransferOrder_P then begin
+        if CreateTransferOrder_P then begin
           TransferLine_LT.Reset();
           TransferLine_LT.SetCurrentKey("Item No.","Variant Code");
           TransferLine_LT.SetRange("Item No.",ItemNo_P);
-          TransferLine_LT.SetRange("Created from Restacking",TRUE);
-          IF TransferLine_LT.FindFirst() THEN
+          TransferLine_LT.SetRange("Created from Restacking",true);
+          if TransferLine_LT.FindFirst() then
             Error(Text001_L,TransferLine_LT.TABLECAPTION,TransferLine_LT.FIELDCAPTION("Item No."),ItemNo_P,
               TransferHeader_LT.TABLECAPTION,TransferLine_LT."Document No.");
         
           InvRestackingLines_LT.Reset();
           InvRestackingLines_LT.SetRange("Item No.",ItemNo_P);
-          IF InvRestackingLines_LT.Find('-') then begin
+          if InvRestackingLines_LT.Find('-') then begin
             REPEAT
         
               InvRestackingLines_LT.TestField("User ID",USERID);
@@ -2375,7 +2375,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
               TransferLine_LT.SetRange("Document No.",TransferHeaderTemp_LTT."No.");
               TransferLine_LT.SetRange("Item No.",InvRestackingLines_LT."Item No.");
               TransferLine_LT.SetRange("Variant Code",InvRestackingLines_LT."Variant Code");
-              IF TransferLine_LT.FindFirst() then begin
+              if TransferLine_LT.FindFirst() then begin
                 TransferLine_LT.Validate(Quantity,TransferLine_LT.Quantity + InvRestackingLines_LT.Quantity);
                 TransferLine_LT.Modify();
               end else begin
@@ -2385,7 +2385,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 TransferLine_LT.Validate("Item No.",InvRestackingLines_LT."Item No.");
                 TransferLine_LT.Validate("Variant Code",InvRestackingLines_LT."Variant Code");
                 TransferLine_LT.Validate(Quantity,TransferLine_LT.Quantity + InvRestackingLines_LT.Quantity);
-                TransferLine_LT."Created from Restacking" := TRUE;
+                TransferLine_LT."Created from Restacking" := true;
                 TransferLine_LT.Modify();
               end;
             until InvRestackingLines_LT.Next() = 0;

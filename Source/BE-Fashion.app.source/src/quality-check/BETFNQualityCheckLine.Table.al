@@ -139,7 +139,7 @@ table 5407591 "BET FN Quality Check Line"
                 else
                     Validate("Post Neg. Adjustment", false);
                 //...BEDAV SF 26.07.16
-                //STATT:TESTFIELD("Post Neg. Adjustment");
+                //STATT:TestField("Post Neg. Adjustment");
 
                 if "Qty. Neg. Adjustment" <> xRec."Qty. Neg. Adjustment" then
                     Quantity := Quantity + (xRec."Qty. Neg. Adjustment" - "Qty. Neg. Adjustment");

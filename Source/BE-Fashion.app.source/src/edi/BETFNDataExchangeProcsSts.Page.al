@@ -216,7 +216,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI IN PRICAT with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI IN ORDERS Error"; Rec."EDI IN ORDERS Error")
                         {
@@ -224,7 +224,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI IN ORDERS with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI IN ORDRSP Error"; Rec."EDI IN ORDRSP Error")
                         {
@@ -232,7 +232,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI IN ORDRSP with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI IN DESADV Error"; Rec."EDI IN DESADV Error")
                         {
@@ -240,7 +240,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI IN DESADV with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI IN INVOIC Error"; Rec."EDI IN INVOIC Error")
                         {
@@ -248,7 +248,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI IN INVOIC with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI IN SLSRPT Error"; Rec."EDI IN SLSRPT Error")
                         {
@@ -256,7 +256,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI IN SLSRPT with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI IN INVRPT Error"; Rec."EDI IN INVRPT Error")
                         {
@@ -264,7 +264,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI IN INVRPT with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                     }
                 }
@@ -422,7 +422,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI OUT PRICAT with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI OUT ORDERS Error"; Rec."EDI OUT ORDERS Error")
                         {
@@ -430,7 +430,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI OUT ORDERS with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI OUT ORDRSP Error"; Rec."EDI OUT ORDRSP Error")
                         {
@@ -438,7 +438,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI OUT ORDRSP with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI OUT DESADV Error"; Rec."EDI OUT DESADV Error")
                         {
@@ -446,7 +446,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI OUT DESADV with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI OUT INVOICE Error"; Rec."EDI OUT INVOICE Error")
                         {
@@ -454,7 +454,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI OUT INVOICE with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI OUT SLSRPT Error"; Rec."EDI OUT SLSRPT Error")
                         {
@@ -462,7 +462,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI OUT SLSRPT with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field("EDI OUT INVRPT Error"; Rec."EDI OUT INVRPT Error")
                         {
@@ -470,7 +470,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                             Tooltip = 'Specifies the number of EDI OUT INVRPT with Error.';
                             BlankZero = true;
                             Style = Attention;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                     }
                 }

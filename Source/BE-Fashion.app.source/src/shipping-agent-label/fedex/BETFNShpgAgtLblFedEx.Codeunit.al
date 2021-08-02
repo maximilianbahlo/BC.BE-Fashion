@@ -950,10 +950,10 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         if SalSetup_PT."FedEx Test Mode" then begin
             SalSetup_PT.TestField("FedEx Test Account Number");
             SalSetup_PT.TestField("FedEx Test Meter Number");
-            //SalSetup_PT.TESTFIELD("FedEx Test Office Int. ID"); // beterna BS BA 21.10.20
+            //SalSetup_PT.TestField("FedEx Test Office Int. ID"); // beterna BS BA 21.10.20
             SalSetup_PT.TestField("FedEx Test Password");
-            //  SalSetup_PT.TESTFIELD("FedEx Test Product ID");   // beterna BS BA 21.10.20
-            //  SalSetup_PT.TESTFIELD("FedEx Test Product Version"); // beterna BS BA 21.10.20
+            //  SalSetup_PT.TestField("FedEx Test Product ID");   // beterna BS BA 21.10.20
+            //  SalSetup_PT.TestField("FedEx Test Product Version"); // beterna BS BA 21.10.20
             SalSetup_PT.TestField("FedEx Developer Test Key");
             SalSetup_PT.TestField("FedEx Test URL");
 
@@ -971,10 +971,10 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         SalSetup_PT.TestField("FedEx Archive Response");
         SalSetup_PT.TestField("FedEx Account Number");
         SalSetup_PT.TestField("FedEx Meter Number");
-        //SalSetup_PT.TESTFIELD("FedEx Office Integrator ID"); // beterna BS BA 21.10.20
+        //SalSetup_PT.TestField("FedEx Office Integrator ID"); // beterna BS BA 21.10.20
         SalSetup_PT.TestField("FedEx Password");
-        // SalSetup_PT.TESTFIELD("FedEx Product ID"); // beterna BS BA 21.10.20
-        // SalSetup_PT.TESTFIELD("FedEx Product Version"); // beterna BS BA 21.10.20
+        // SalSetup_PT.TestField("FedEx Product ID"); // beterna BS BA 21.10.20
+        // SalSetup_PT.TestField("FedEx Product Version"); // beterna BS BA 21.10.20
         SalSetup_PT.TestField("FedEx Key");
         SalSetup_PT.TestField("FedEx URL");
 

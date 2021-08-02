@@ -78,9 +78,9 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
 
             Caption = 'Model Size Filter';
             FieldClass = FlowFilter;
-            TableRelation = IF ("BET FN Model Size Run Filter" = CONST('')) "BET FN Sizes Total".Code
-            ELSE
-            IF ("BET FN Model Size Run Filter" = CONST('')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Model Size Run Filter"));
+            TableRelation = if ("BET FN Model Size Run Filter" = CONST('')) "BET FN Sizes Total".Code
+            else
+            if ("BET FN Model Size Run Filter" = CONST('')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Model Size Run Filter"));
         }
         field(5138668; "BET FN Model Colour Filter"; Code[35])
         {

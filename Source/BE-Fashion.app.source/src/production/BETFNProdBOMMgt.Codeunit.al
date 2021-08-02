@@ -68,7 +68,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                         SizeRunsAssIngr_LT.SetRange("Item No.", ProdBOMLine_LT."No.");
 
                         // BEDAV USC 15.07.15...
-                        //if not SizeRunsAssIngr_LT.Find('-') AND (SizeRunsAssIngr_LT.Next() = 0) THEN
+                        //if not SizeRunsAssIngr_LT.Find('-') and (SizeRunsAssIngr_LT.Next() = 0) then
                         //  Error(Text001);
 
                         if not SizeRunsAssIngr_LT.Find('-') then

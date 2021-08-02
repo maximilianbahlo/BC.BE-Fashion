@@ -86,14 +86,14 @@ page 5079295 "BET FN Distribution Shipment D"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Item Allocation Type"; Rec."Item Allocation Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Allocation Type.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field(Description; Rec.Description)
                 {
@@ -140,7 +140,7 @@ page 5079295 "BET FN Distribution Shipment D"
                     // BEDAV DAN #790 12.12.16..
                     if Rec."Shipment Date" = 0D then
                         Error(EnterFirstErr, Rec.FieldCaption("Shipment Date"));
-                    //TESTFIELD("Shipment Date");
+                    //TestField("Shipment Date");
                     // ..BEDAV DAN #790 12.12.16
                     case Rec."Item Allocation Type" of
                         Rec."Item Allocation Type"::Size, Rec."Item Allocation Type"::Lot:
@@ -175,11 +175,11 @@ page 5079295 "BET FN Distribution Shipment D"
                     //         SalesLine_LT.SetRange(Colour,Colour);
                     //         SalesLine_LT.SetRange("Size Run","Size Run");
                     //         DistributionBranch_LP.GetDistributionHeader(Rec);
-                    //         DistributionBranch_LP.SETTABLEVIEW(SalesLine_LT);
+                    //         DistributionBranch_LP.SetTableView(SalesLine_LT);
 
                     //         DistributionLine_LT.Reset();
                     //         DistributionLine_LT.SetRange("Distribution No.","No.");
-                    //         IF DistributionLine_LT.IsEmpty() THEN
+                    //         if DistributionLine_LT.IsEmpty() then
                     //           CreateDistributionTypeSize(Rec);
 
                     //         DistributionBranch_LP.Run();

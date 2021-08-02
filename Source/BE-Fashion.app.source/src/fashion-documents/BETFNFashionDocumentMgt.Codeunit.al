@@ -171,7 +171,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
         FashionDocument_LT."Storage Type" := FashionDocument_LT."Storage Type"::External;
         if URL_P <> '' then
-            FashionDocument_LT.validate("Storage Pointer", URL_P);
+            FashionDocument_LT.Validate("Storage Pointer", URL_P);
         FashionDocument_LT.Insert(true);
     end;
 

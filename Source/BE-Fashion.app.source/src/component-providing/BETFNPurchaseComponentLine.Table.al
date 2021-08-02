@@ -620,7 +620,7 @@ table 5407831 "BET FN Purchase Component Line"
     begin
         // beterna CLI 16.04.2019...
         // statt:
-        // IF "Quantity Provided" > "Consumed Quantity" then begin
+        // if "Quantity Provided" > "Consumed Quantity" then begin
         //  "Outstanding Quantity" := Quantity - "Quantity Provided" - "Canceled Qty. to Provide";
         // end else begin
         //  "Outstanding Quantity" := Quantity - "Consumed Quantity" - "Canceled Qty. to Provide";

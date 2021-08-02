@@ -152,7 +152,7 @@ table 5232651 "BET FN BE Warehouse Cue"
     //aktuell nicht verwendet
     /*
     RespCenterCode := UserSetupMgt.GetPurchasesFilter;
-    IF RespCenterCode <> '' then begin
+    if RespCenterCode <> '' then begin
       FILTERGROUP(2);
       SETRANGE("Responsibility Center Filter",RespCenterCode);
       FILTERGROUP(0);

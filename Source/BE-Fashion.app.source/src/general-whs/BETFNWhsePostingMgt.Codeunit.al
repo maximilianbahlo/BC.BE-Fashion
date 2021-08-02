@@ -187,7 +187,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         TransferLine_LT.SetRange("Document No.",TransferHeader_PT."No.");
         TransferLine_LT.SetRange("Derived From Line No.",0);
         TransferLine_LT.SetFilter(Quantity,'<>0');
-        IF TransferLine_LT.FindSet(true,false) THEN
+        if TransferLine_LT.FindSet(true,false) then
           REPEAT
             TransferLine_LT.Validate("Qty. to Ship",0);
             TransferLine_LT.Modify();
@@ -220,7 +220,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         TransferLine_LT.SetRange("Document No.",TransferHeader_PT."No.");
         TransferLine_LT.SetRange("Derived From Line No.",0);
         TransferLine_LT.SetFilter(Quantity,'<>0');
-        IF TransferLine_LT.FindSet(true,false) THEN
+        if TransferLine_LT.FindSet(true,false) then
           REPEAT
             TransferLine_LT.Validate("Qty. to Receive",0);
             TransferLine_LT.Modify();
@@ -253,7 +253,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         TransferLine_LT.SetRange("Document No.",TransferHeader_PT."No.");
         TransferLine_LT.SetRange("Derived From Line No.",0);
         TransferLine_LT.SetFilter(Quantity,'<>0');
-        IF TransferLine_LT.FindSet(true,false) THEN
+        if TransferLine_LT.FindSet(true,false) then
           REPEAT
             TransferLine_LT.Validate("Qty. to Ship",0);
             TransferLine_LT.Validate("Qty. to Receive",0);
@@ -286,7 +286,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         //zunächst in allen Zeilen die Menge auf Null setzen
         AdviceLine_LT.Reset();
         AdviceLine_LT.SetRange("Document No.",AdviceHeader_PT."No.");
-        IF AdviceLine_LT.FindSet(true,false) THEN
+        if AdviceLine_LT.FindSet(true,false) then
           REPEAT
             AdviceLine_LT.Validate("Qty. to Ship Part 2. Quality",0);
             AdviceLine_LT.Validate("Qty. to Ship Total",0);

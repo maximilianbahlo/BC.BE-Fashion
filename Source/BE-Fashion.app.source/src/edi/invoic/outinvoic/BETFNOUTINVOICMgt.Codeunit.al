@@ -1833,7 +1833,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     */
                     //...BEDAV BL 03.01.2017
                     /*BEDAV BL 03.01.2017 auskomm.
-                    ELSE BEGIN
+                    else begin
                       ShipmentNo_P := SalesInvoiceLine_LT."Shipment No.";
                       ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesInvoiceLine_LT."Posting Date");
                     end;

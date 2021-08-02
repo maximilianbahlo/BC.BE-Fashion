@@ -20,7 +20,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
 
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
-        //WarehouseEmployee_LT.SETRANGE(Default,TRUE);
+        //WarehouseEmployee_LT.SetRange(Default,true);
         if WarehouseEmployee_LT.Count = 1 then begin
             if WarehouseEmployee_LT.FindFirst() then
                 MDEProcess_PT."Location Code" := WarehouseEmployee_LT."Location Code";
@@ -172,8 +172,8 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
             EntryType_L := 0;
         end;
 
-        // IF NOT CONFIRM(Text002_L,FALSE,MDEProcess2_PT.Quantity,EntryTypeText_L) THEN
-        //  EXIT(FALSE);
+        // if not CONFIRM(Text002_L,false,MDEProcess2_PT.Quantity,EntryTypeText_L) then
+        //  Exit(FALSE);
 
         MDEProcess_PT.TestField("Location Code");
         MDEProcess_PT.TestField("Item No.");

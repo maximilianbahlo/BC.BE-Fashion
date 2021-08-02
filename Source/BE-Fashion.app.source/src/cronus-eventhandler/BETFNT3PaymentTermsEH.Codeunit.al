@@ -10,7 +10,7 @@ codeunit 5407631 "BET FN T3PaymentTermsEH"
         PaymentTermsFunctions_LC: Codeunit "BET FN Payment Terms Functions";
     begin
         // [cronus-object-functions] check if deletion is allowed
-        IF RunTrigger then
+        if RunTrigger then
             PaymentTermsFunctions_LC.CheckDelete(Rec);
     end;
 }

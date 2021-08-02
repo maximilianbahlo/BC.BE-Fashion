@@ -30,14 +30,14 @@ page 5232709 "BET FN Control Lines IC"
                     ApplicationArea = All;
                     Tooltip = 'Specifies No. of IC Errors.';
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("IC Queue"; Rec."IC Queue")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies No. of IC Queues.';
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("IC Handled Transactions"; Rec."IC Handled Transactions")
                 {

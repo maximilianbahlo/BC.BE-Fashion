@@ -773,8 +773,8 @@ report 5079409 "BET FN Picking Document FN"
 
     trigger OnPreReport()
     begin
-        //BEDAV HW 12.09.16 IF PrintItemPicture_G THEN
-        //BEDAV HW 12.09.16   Item_GT.SETAUTOCALCFIELDS(Picture);
+        //BEDAV HW 12.09.16 if PrintItemPicture_G then
+        //BEDAV HW 12.09.16   Item_GT.SetAutoCalcFields(Picture);
     end;
 
     var

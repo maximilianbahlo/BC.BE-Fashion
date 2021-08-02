@@ -199,7 +199,7 @@ report 5581072 "BET FN Item Restg Scan Request"
             begin
                 Location_LT.ChangeCompany(CompanyToUse_G);
                 Location_LT.Get("From Location Code");
-                //IF Location_LT."Language Code" <> '' THEN
+                //if Location_LT."Language Code" <> '' then
                 //  CurrReport.LANGUAGE := Language_LT.GetLanguageID(Location_LT."Language Code");
 
                 BETFNItemRestgHeader_GT.ChangeCompany(CompanyToUse_G);
@@ -317,16 +317,16 @@ report 5581072 "BET FN Item Restg Scan Request"
     local procedure GetQty(BETFNItemRestgInboundQty_PT: Record "BET FN Item Restg Inbound Qty"): Text
     begin
         /*
-        IF NOT PrintQty_G THEN BEGIN
+        if not PrintQty_G then begin
           RestackingInboundQuantity_PT.CALCFIELDS("Split Qty. for No. of Location");
-          IF RestackingInboundQuantity_PT."Split Qty. for No. of Location" = 1 THEN
-            EXIT(Text029)
-          ELSE
-            EXIT(Text030);
-        END ELSE
-          EXIT(FORMAT(RestackingInboundQuantity_PT."Quantity to Receive"));
+          if RestackingInboundQuantity_PT."Split Qty. for No. of Location" = 1 then
+            Exit(Text029)
+          else
+            Exit(Text030);
+        end else
+          Exit(FORMAT(RestackingInboundQuantity_PT."Quantity to Receive"));
         */
-        //IF PrintQty_G THEN
+        //if PrintQty_G then
         if BETFNItemRestgInboundQty_PT."Quantity to Receive (calc.)" <> BETFNItemRestgInboundQty_PT."Quantity to Receive" then
             exit(Format(BETFNItemRestgInboundQty_PT."Quantity to Receive"))
         else

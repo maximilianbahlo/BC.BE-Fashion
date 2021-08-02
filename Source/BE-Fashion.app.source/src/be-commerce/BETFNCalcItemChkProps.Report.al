@@ -32,7 +32,7 @@ report 5407541 "BET FN Calc Item Chk Props"
 
                 trigger OnPreDataItem()
                 begin
-                    //DialogMgt_GC.UpdateCountArray(2,COUNT,FALSE);
+                    //DialogMgt_GC.UpdateCountArray(2,COUNT,false);
                 end;
             }
 
@@ -56,7 +56,7 @@ report 5407541 "BET FN Calc Item Chk Props"
                 //DialogArray_L[2] := Item.TABLECAPTION;
 
                 //DialogMgt_GC.OpenDialogMultiLine(2,DialogArray_L,Text001_L);
-                //DialogMgt_GC.UpdateCountArray(1,COUNT,FALSE);
+                //DialogMgt_GC.UpdateCountArray(1,COUNT,false);
             end;
         }
     }

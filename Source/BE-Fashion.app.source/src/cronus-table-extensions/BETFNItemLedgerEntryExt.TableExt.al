@@ -285,9 +285,9 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = IF ("Entry Type" = CONST(Purchase)) "BET FN Order Type".Code WHERE(Type = CONST(Purchase))
-            ELSE
-            IF ("Entry Type" = CONST(Sale)) "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = if ("Entry Type" = CONST(Purchase)) "BET FN Order Type".Code WHERE(Type = CONST(Purchase))
+            else
+            if ("Entry Type" = CONST(Sale)) "BET FN Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(5079371; "BET FN Salesperson Purchr Code"; Code[20])
         {

@@ -1355,7 +1355,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 // ... FN TB 22.07.14
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
 
-                //CompanyInfo.GET; FN TB: wird schon im OnInitReport gemacht
+                //CompanyInfo.Get(); FN TB: wird schon im OnInitReport gemacht
 
                 if RespCenter.Get("Responsibility Center") then begin
                     FormatAddr.RespCenter(CompanyAddr, RespCenter);

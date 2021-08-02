@@ -614,8 +614,8 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
 
     trigger OnPreReport()
     begin
-        //IF PrintItemPicture_G THEN
-        //  Item_GT.SETAUTOCALCFIELDS(Picture);
+        //if PrintItemPicture_G then
+        //  Item_GT.SetAutoCalcFields(Picture);
     end;
 
     var

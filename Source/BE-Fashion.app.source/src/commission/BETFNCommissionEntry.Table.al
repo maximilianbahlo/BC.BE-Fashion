@@ -33,9 +33,9 @@ table 5079324 "BET FN Commission Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = IF ("Document Type" = CONST("Sales Invoice")) "Sales Invoice Header"
-            ELSE
-            IF ("Document Type" = CONST("Sales Credit Memo")) "Sales Cr.Memo Header";
+            TableRelation = if ("Document Type" = CONST("Sales Invoice")) "Sales Invoice Header"
+            else
+            if ("Document Type" = CONST("Sales Credit Memo")) "Sales Cr.Memo Header";
         }
         field(4; "Document Line No."; Integer)
         {

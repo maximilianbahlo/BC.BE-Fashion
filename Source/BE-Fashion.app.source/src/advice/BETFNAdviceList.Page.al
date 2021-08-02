@@ -47,7 +47,7 @@ page 5232559 "BET FN Advice List"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Target Location Code"; Rec."Target Location Code")
                 {

@@ -705,7 +705,7 @@ page 5079314 "BET FN Availability Info"
 
                             //FN ROP 11.06.18...
                             for Index_L := Rec.FieldNo("Field 1") to Rec.FieldNo("Field 40")
-                            //FOR Index_L := FIELDNO("Field 1") TO FIELDNO("Field 20")
+                            //FOR Index_L := FieldNo("Field 1") TO FieldNo("Field 20")
                             // ...FN ROP 11.06.18
                             do begin
                                 if not Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then

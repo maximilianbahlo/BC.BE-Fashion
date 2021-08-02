@@ -681,7 +681,7 @@ page 5079294 "BET FN Distribution Order Subp"
         Value_L := Format(DistributionLine_GRR.Field(FieldNo_P));
 
         // beterna DAN 09.05.17..
-        // IF Value_L = '' then begin
+        // if Value_L = '' then begin
         //  exit(false);
         if Value_L = '' then begin
             if Rec."Line Type" = Rec."Line Type"::Distribute then

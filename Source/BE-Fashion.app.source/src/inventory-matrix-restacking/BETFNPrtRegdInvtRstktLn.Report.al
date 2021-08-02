@@ -211,8 +211,8 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
     // SingelFileNameArch_L: Text[1024];
     begin
         /*
-        IF SendAsMail_G then begin
-          PDFSetup_LT.GET;
+        if SendAsMail_G then begin
+          PDFSetup_LT.Get();
           PDFSetup_LT.TestField("PDF String Print Reg. Restack");
           PDFSetup_LT.TestField("PDF String Create Reg. Restack");
           PDFSetup_LT.TestField("PDF Archive Path");
@@ -232,12 +232,12 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
           Time1_L := TIME;
           Time2_L := TIME;
         
-          WHILE NOT EXISTS(File_Name_L) AND (((Time2_L - Time1_L) / 1000) <= MaxTrials_L) do begin
+          WHILE NOT EXISTS(File_Name_L) and (((Time2_L - Time1_L) / 1000) <= MaxTrials_L) do begin
             Sleep(100);
             Time2_L := TIME;
           end;
         
-          IF EXISTS(File_Name_L) then begin
+          if EXISTS(File_Name_L) then begin
         
             LF := 10;
             CR := 13;
@@ -252,7 +252,7 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
             //Mail_LC.AddBodyline(Text70102D);
             Mail_LC.AddBodyline(FORMAT(CR));
             Mail_LC.AddBodyline(FORMAT(CR));
-            CompanyInfoLoc.GET;
+            CompanyInfoLoc.Get();
             Mail_LC.AddBodyline('       ' + FromLocation_GT.Name +'       (' + FromLocation_GT.Code+')');
             Mail_LC.AddBodyline(FORMAT(CR));
             Mail_LC.AddBodyline(FORMAT(CR));
@@ -274,12 +274,12 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
             Mail_LC.AddBodyline(Text70106D + '   ' + USERID);
             Mail_LC.AddBodyline(FORMAT(CR));
         
-            IF Mail_LC.NewMessage(FromLocation_GT."E-Mail",
+            if Mail_LC.NewMessage(FromLocation_GT."E-Mail",
                                   '',
                                   Text003,
                                   '',
                                   File_Name_L,
-                                  FALSE) THEN        //true
+                                  FALSE) then        //true
         
               if not File.Rename(File_Name_L,PDFSetup_LT."PDF Archive Path" + SingelFileNameArch_L) then begin    //jh keine Überlappung bei
                                                                                                                   // Archivierung
@@ -287,7 +287,7 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
               end;
           end;
           {
-          END ELSE
+          end else
             if not File.Rename(File_Name_L,PDFSetup_LT."PDF Archive Path" + SingelFileName_L) then begin
               File.Erase(File_Name_L);
             end;

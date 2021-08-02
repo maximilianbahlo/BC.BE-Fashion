@@ -305,14 +305,14 @@ codeunit 5079305 "BET FN Create Vrnts And More"
           String_L := COPYSTR(OldString_P,i_L,1);
           // neuen String bilden
           StringLengthNew_L := StrLen(NewString);
-          IF EVALUATE(CheckSum_L,String_L) THEN
+          if Evaluate(CheckSum_L,String_L) then
             // zu lesende Zeichen ist eine Number_L
             NewString := INSSTR(NewString,String_L,StringLengthNew_L+1)
-          ELSE BEGIN
+          else begin
             // zu lesende Zeichen ist ein Buchstabe--> + muss davor wenn nicht erstes Zeichen
-            IF i_L = 1 THEN
+            if i_L = 1 then
               NewString := INSSTR(NewString,String_L,StringLengthNew_L+1)
-            ELSE BEGIN
+            else begin
               AddPlus_L := '+';
               AddPlus_L := INSSTR(AddPlus_L,String_L,2);
               NewString := INSSTR(NewString,AddPlus_L,StringLengthNew_L+1);

@@ -24,10 +24,10 @@ codeunit 5232579 "BET FN Job Queue Functions"
         end else begin
 
             // beterna CLI 30.03.2020 #1348...
-            // statt:  IF JobQueueEntry."No. of Minutes between Runs" > 0 THEN
+            // statt:  if JobQueueEntry."No. of Minutes between Runs" > 0 then
             //           NewRunDateTime := TypeHelper.AddMinutesToDateTime(StartingDateTime,JobQueueEntry."No. of Minutes between Runs")
-            //         ELSE BEGIN
-            IF (JobQueueEntry."No. of Minutes between Runs" > 0) OR (JobQueueEntry."BET FN No of Sec betw Runs" > 0) then begin
+            //         else begin
+            if (JobQueueEntry."No. of Minutes between Runs" > 0) OR (JobQueueEntry."BET FN No of Sec betw Runs" > 0) then begin
                 NewRunDateTime := JobQueueDispatcher.AddMinutesToDateTime(StartingDateTime, JobQueueEntry."No. of Minutes between Runs");
                 NewRunDateTime += (JobQueueEntry."BET FN No of Sec betw Runs" * 1000);
             end else begin

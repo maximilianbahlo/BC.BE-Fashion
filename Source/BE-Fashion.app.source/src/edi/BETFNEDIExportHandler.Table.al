@@ -46,10 +46,10 @@ table 5407710 "BET FN EDI Export Handler"
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            TableRelation = IF ("Source Type" = CONST(38)) "Purchase Header"."No." WHERE("Document Type" = FIELD("Source Subtype"),
+            TableRelation = if ("Source Type" = CONST(38)) "Purchase Header"."No." WHERE("Document Type" = FIELD("Source Subtype"),
                                                                                         "No." = FIELD("Source No."))
-            ELSE
-            IF ("Source Type" = CONST(36)) "Sales Header"."No." WHERE("Document Type" = FIELD("EDI Source Subtype"));
+            else
+            if ("Source Type" = CONST(36)) "Sales Header"."No." WHERE("Document Type" = FIELD("EDI Source Subtype"));
         }
         field(7; "EDI Source Type"; Integer)
         {
@@ -117,7 +117,7 @@ table 5407710 "BET FN EDI Export Handler"
 
         // if "EDI Document Type" in ["EDI Document Type"::"OUT SLSRPT", "EDI Document Type"::"OUT INVRPT"] then begin
         //  EDIExportHeader_LT.Get("Source No.");
-        //  EDIExportHeader_LT."EDI Export Entry Created" := FALSE;
+        //  EDIExportHeader_LT."EDI Export Entry Created" := false;
         //  EDIExportHeader_LT."EDI Export Entry No." := 0;
         //  EDIExportHeader_LT.Modify();
         // end;

@@ -114,11 +114,11 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
 
         /*
-        CASE InactiveFilter_G OF
+        case InactiveFilter_G of
           InactiveFilter_G::Active:
-            Customer_PT.SetRange(Inactive,FALSE);
+            Customer_PT.SetRange(Inactive,false);
           InactiveFilter_G::Inactive:
-            Customer_PT.SetRange(Inactive,TRUE);
+            Customer_PT.SetRange(Inactive,true);
           InactiveFilter_G::All:
             Customer_PT.SetRange(Inactive);
         end;
@@ -135,11 +135,11 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
     begin
         // filtert Customer_PT mit Aktivitätsfilter ab.
         /*
-        CASE InactiveFilter_G OF
+        case InactiveFilter_G of
           InactiveFilter_G::Active:
-            Customer_PT.SetRange(Inactive,FALSE);
+            Customer_PT.SetRange(Inactive,false);
           InactiveFilter_G::Inactive:
-            Customer_PT.SetRange(Inactive,TRUE);
+            Customer_PT.SetRange(Inactive,true);
           InactiveFilter_G::All:
             Customer_PT.SetRange(Inactive);
         end;
@@ -201,7 +201,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
     begin
         Customer_PT.Reset();
         Customer_PT.SetCurrentKey("BET FN Head Establishment No", "BET FN Organization Unit No");
-        //Customer_PT.SetRange("MDM Show",TRUE); wird in IsOrganizationUnitInFilter abgefiltert.
+        //Customer_PT.SetRange("MDM Show",true); wird in IsOrganizationUnitInFilter abgefiltert.
         Customer_PT.SetRange("BET FN Is Organization Unit", true);
         Customer_PT.SetRange("BET FN Head Establishment No", CustomerNo_P);
     end;
@@ -256,7 +256,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         InsertShipToAdressBufferLines(CustStructBuffer_PTT, EntryNo_P, 1, Customer_PT."No.");
 
         // Bei Fall 0 keine weiteren Zeilen - bis auf weiteres auskommentiert
-        //IF ShowCase0InSingleLine_G AND Customer_PT."Is Head Establishment" AND Customer_PT."Is Organization Unit" AND Customer_PT."Is Customer" then begin
+        //if ShowCase0InSingleLine_G and Customer_PT."Is Head Establishment" and Customer_PT."Is Organization Unit" and Customer_PT."Is Customer" then begin
         //  exit;
         //end;
         //

@@ -106,9 +106,9 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = IF ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
-            ELSE
-            IF ("Item No." = FILTER('')) "BET FN Size Runs Total";
+            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            else
+            if ("Item No." = FILTER('')) "BET FN Size Runs Total";
 
             trigger OnValidate()
             begin
@@ -168,10 +168,10 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'EAN-Code';
-            TableRelation = IF ("Item No." = FILTER(<> ''),
+            TableRelation = if ("Item No." = FILTER(<> ''),
                                 "Variant Code" = FILTER(= '')) "BET FN EAN" WHERE("Item No." = FIELD("Item No."))
-            ELSE
-            IF ("Item No." = FILTER(<> ''),
+            else
+            if ("Item No." = FILTER(<> ''),
                                          "Variant Code" = FILTER(<> '')) "BET FN EAN" WHERE("Item No." = FIELD("Item No."),
                                                                                  "Variant Code" = FIELD("Variant Code"));
 
@@ -327,10 +327,10 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Bin Code';
             DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.2020';
-            TableRelation = IF ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
+            TableRelation = if ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
                                                                           "Zone Code" = FIELD("Zone Code"))
-            ELSE
-            IF ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+            else
+            if ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"));
 
             trigger OnValidate()
             var

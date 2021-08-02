@@ -2578,7 +2578,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         Error('Altfunktion zur Archivierung');
 
         /*
-        DistributionHeader_PT.TestField(Stored,FALSE);
+        DistributionHeader_PT.TestField(Stored,false);
         DistribLinePurch_LT.SetRange("Allocation Type",DistributionHeader_PT."Allocation Type");
         DistribLinePurch_LT.SetRange("Distribution No.",DistributionHeader_PT."No.");
         DistribLinePurch_LT.DeleteAll();
@@ -2589,7 +2589,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         OrderLine2_LT.SetRange("Document No.",DistributionHeader_PT."Source Document No.");
         OrderLine2_LT.SetRange(Type,OrderLine_LT.Type::Item);
         OrderLine2_LT.SetRange("No.",DistributionHeader_PT."Item No.");
-        IF OrderLine2_LT.Find('-') THEN REPEAT
+        if OrderLine2_LT.Find('-') then REPEAT
           if not SizeRunsAssi_LT.Get(OrderLine2_LT."Size Run",OrderLine2_LT."No.") then begin
             SizeRunsAssi_LT."Size Run" := OrderLine2_LT."Size Run";
             SizeRunsAssi_LT."Item No." := OrderLine2_LT."No.";
@@ -2601,16 +2601,16 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
          Field_GT.Reset();
         Field_GT.SetRange(TableNo,Database::"Distribution Line Purchase");
         OrderLine2_LT.Reset();
-        IF (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) AND
+        if (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) AND
           (DistributionHeader_PT."Item No." <> '')
         then begin
           Item_LT.Get(DistributionHeader_PT."Item No.");
           SizeRunsAssi_LT.SetRange("Item No.",DistributionHeader_PT."Item No.");
-          IF DistributionHeader_PT."Size Run" <> '' THEN
+          if DistributionHeader_PT."Size Run" <> '' then
             SizeRunsAssi_LT.SetRange("Size Run",DistributionHeader_PT."Size Run")
-          ELSE
+          else
             SizeRunsAssi_LT.SetFilter("Size Run",'<>%1','');
-          IF SizeRunsAssi_LT.Find('-') THEN REPEAT   // Größengangschleife
+          if SizeRunsAssi_LT.Find('-') then REPEAT   // Größengangschleife
             BelongsTo_L += 1;
             LineNo_L += 100;
             OrderLine2_LT.SetCurrentKey("Document Type","Document No.",Type,"No.");
@@ -2621,14 +2621,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             OrderLine2_LT.SetRange("Location Code",DistributionHeader_PT."Distribute from Location Code");
             OrderLine2_LT.SetRange(Colour,DistributionHeader_PT.Colour);
             OrderLine2_LT.SetRange("Size Run",SizeRunsAssi_LT."Size Run");
-            IF OrderLine2_LT.Find('-') THEN REPEAT
-              IF SizesAssi_LT.Get(OrderLine2_LT."Size Run",OrderLine2_LT.Size) THEN
+            if OrderLine2_LT.Find('-') then REPEAT
+              if SizesAssi_LT.Get(OrderLine2_LT."Size Run",OrderLine2_LT.Size) then
                 SizesAssi_LT.MARK(true);
             until OrderLine2_LT.Next() = 0;
             SizesAssi_LT.MarkedOnly(true);
             SizesAssi_LT.SetCurrentKey("Size Run",Sequence);
             SizesAssi_LT.SetRange("Size Run",SizeRunsAssi_LT."Size Run");
-            IF SizesAssi_LT.Find('-') then begin  // Größenschleife
+            if SizesAssi_LT.Find('-') then begin  // Größenschleife
               LineNo_L += 100;
               DistribLinePurch_LT.Init();
               DistribLinePurch_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -2648,7 +2648,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               Field_GT.Find('-');
               REPEAT
                 FR1_G := RR1_GTR.Field(Field_GT."No.");
-                FR1_G.VALUE(SizesAssi_LT.Size);
+                FR1_G.Value(SizesAssi_LT.Size);
               until (SizesAssi_LT.Next() = 0) OR
                     (Field_GT.Next() = 0);
               RR1_GTR.Modify();
@@ -2680,15 +2680,15 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               OrderLine_LT.SetRange(Colour,DistributionHeader_PT.Colour);
               OrderLine_LT.SetRange("Size Run",SizeRunsAssi_LT."Size Run");
               RR2_GTR.GetTable(DistribLinePurch2_LT);
-              IF Field_GT.Find('-') THEN REPEAT
+              if Field_GT.Find('-') then REPEAT
                 FR1_G := RR1_GTR.Field(Field_GT."No.");
-                Temp1_G := FR1_G.VALUE;
+                Temp1_G := FR1_G.Value();
                 OrderLine_LT.SetRange(Size,Temp1_L);
-                IF OrderLine_LT.Find('-') then begin
+                if OrderLine_LT.Find('-') then begin
                   FR2_G := RR2_GTR.Field(Field_GT."No.");
-                  OrderLine_LT.CALCSUMS(Quantity);
-                  IF OrderLine_LT.Quantity <> 0 THEN
-                    FR2_G.VALUE(FORMAT(OrderLine_LT.Quantity));
+                  OrderLine_LT.CalcSums(Quantity);
+                  if OrderLine_LT.Quantity <> 0 then
+                    FR2_G.Value(FORMAT(OrderLine_LT.Quantity));
                 end;
               until Field_GT.Next() = 0;
               RR2_GTR.Modify();
@@ -2708,7 +2708,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               DistribLinePurch_LT.Insert();
         
               // Lotzeile
-              IF DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::"Packing Unit" then begin
+              if DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::"Packing Unit" then begin
                 LineNo_L += 100;
                 DistribLinePurch_LT.Init();
                 DistribLinePurch_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -2752,9 +2752,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               DistribLinePurch_LT.Insert();
         
               // Mengenvorschlag
-              IF (DistributionHeader_PT."Qty. of Proposal Lines" > 0) AND
+              if (DistributionHeader_PT."Qty. of Proposal Lines" > 0) AND
                 (DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::Proposal)
-              THEN
+              then
                 FOR k_L := 1 TO DistributionHeader_PT."Qty. of Proposal Lines" do begin
                   LineNo_L+=100;
                   DistribLinePurch_LT.Init();
@@ -2772,17 +2772,17 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 end;
         
               // Filiale
-              IF DistributionHeader_PT."Purchasers Distribution Ranki." then begin
+              if DistributionHeader_PT."Purchasers Distribution Ranki." then begin
                 BranchRankLine_LT.Reset();
                 BranchRankLine_LT.SetCurrentKey(Sequence);
                 BranchRankLine_LT.ASCENDING(false);
                 BranchRankLine_LT.SetRange(Code,DistributionHeader_PT."Distribution Key");
-                IF BranchRankLine_LT.Find('-') THEN REPEAT
+                if BranchRankLine_LT.Find('-') then REPEAT
                   Location_GT.Reset();
-                  Location_GT.SetRange(Location_GT.Active,TRUE);
-                  if not Location_GT.Get(BranchRankLine_LT."Location Code") THEN
+                  Location_GT.SetRange(Location_GT.Active,true);
+                  if not Location_GT.Get(BranchRankLine_LT."Location Code") then
                     Error(Text5079206_G,BranchRankLine_LT.Code,BranchRankLine_LT."Location Code")
-                  ELSE BEGIN
+                  else begin
                     LineNo_L += 100;
                     DistribLinePurch_LT.Init();
                     DistribLinePurch_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -2805,11 +2805,11 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               end else begin
                 LocatioN_LT.Reset();
                 LocatioN_LT.SetCurrentKey(Ranking,"Sequence for distribution");
-                LocatioN_LT.SetRange(LocatioN_LT.Active,TRUE);
+                LocatioN_LT.SetRange(LocatioN_LT.Active,true);
                 LocatioN_LT.ASCENDING(false);
                 LocatioN_LT.SetFilter("Sequence for distribution",'>%1',0);
                 LocatioN_LT.SetRange(LocatioN_LT.Type,LocatioN_LT.Type::Retail);
-                IF LocatioN_LT.Find('-') THEN REPEAT
+                if LocatioN_LT.Find('-') then REPEAT
                   LineNo_L += 100;
                   DistribLinePurch_LT.Init();
                   DistribLinePurch_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -2861,23 +2861,23 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionLine_LT.DeleteAll();
         Clear(BelongsTo_L);
         Clear(LineNo_L);
-        IF (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Inventory)
-          AND (DistributionHeader_PT."Item No." <> '')
+        if (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Inventory)
+          and (DistributionHeader_PT."Item No." <> '')
         then begin
           Item2_LT.Get(DistributionHeader_PT."Item No.");
         
           SizeRunsAssi_LT.SetRange("Item No.",DistributionHeader_PT."Item No.");
-          IF DistributionHeader_PT."Size Run" <> '' THEN
+          if DistributionHeader_PT."Size Run" <> '' then
             SizeRunsAssi_LT.SetRange("Size Run",DistributionHeader_PT."Size Run")
-          ELSE
+          else
             SizeRunsAssi_LT.SetFilter("Size Run",' <> %1','');
-          IF SizeRunsAssi_LT.Find('-') then begin
+          if SizeRunsAssi_LT.Find('-') then begin
             REPEAT  // Size Run Loop
               BelongsTo_L += 1;
               LineNo_L += 100;
               SizesAssi_LT.SetCurrentKey("Size Run",Sequence);
               SizesAssi_LT.SetRange("Size Run",SizeRunsAssi_LT."Size Run");
-              IF SizesAssi_LT.Find('-') then begin   // Size Loop
+              if SizesAssi_LT.Find('-') then begin   // Size Loop
                 LineNo_L += 100;
                 DistributionLine_LT.Init();
                 DistributionLine_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -2888,63 +2888,63 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 DistributionLine_LT."Attached to" := BelongsTo_L;
                 DistributionLine_LT."Size Run" := SizeRunsAssi_LT."Size Run";
                 DistributionLine_LT."Field 1" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 2" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 3" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 4" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 5" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 6" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 7" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 8" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 9" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 10" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 11" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 12" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 13" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 14" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 15" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 16" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 17" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 18" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 19" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 20" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 21" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 22" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 23" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 24" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 25" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 26" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 27" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 28" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 29" := SizesAssi_LT.Size;
-                IF SizesAssi_LT.Next() <> 0 THEN
+                if SizesAssi_LT.Next() <> 0 then
                   DistributionLine_LT."Field 30" := SizesAssi_LT.Size;
         
                 DistributionLine_LT.Colour := DistributionHeader_PT.Colour;
@@ -2973,149 +2973,149 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               Item2_LT.SetRange("Location Filter",DistributionHeader_PT."Distribute from Location Code");
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 1");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 1" := Format(Item2_LT.Inventory);
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 2");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 2" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 3");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 3" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 4");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 4" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 5");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 5" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 6");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 6" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 7");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 7" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 8");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 8" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 9");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 9" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 10");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 10" := Format(Item2_LT.Inventory);
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 11");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 11" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 12");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 12" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 13");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 13" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 14");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 14" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 15");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 15" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 16");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 16" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 17");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 17" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 18");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 18" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 19");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 19" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 20");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 20" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 21");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 21" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 22");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 22" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 23");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 23" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 24");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 24" := Format(Item2_LT.Inventory);
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 25");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 25" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 26");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 26" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 27");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 27" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 28");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 28" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 29");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 29" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 30");
               Item2_LT.CALCFIELDS(Inventory);
-              IF Item2_LT.Inventory <> 0 THEN
+              if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 30" := Format(Item2_LT.Inventory);
               DistributionLine_LT.Colour := DistributionHeader_PT.Colour;
               DistributionLine_LT.Sorting := DistributionLine_LT."Line No." * (-1);
@@ -3132,7 +3132,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               DistributionLine_LT.Sorting := DistributionLine_LT."Line No." * (-1);
               DistributionLine_LT.Insert();
         
-              IF DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::"Packing Unit" then begin
+              if DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::"Packing Unit" then begin
                 LineNo_L += 100;
                 DistributionLine_LT.Init();
                 DistributionLine_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -3169,7 +3169,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               DistributionLine_LT.Sorting := DistributionLine_LT."Line No." * (-1);
               DistributionLine_LT.Insert();
         
-              IF (DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::Proposal) AND
+              if (DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::Proposal) AND
                  (DistributionHeader_PT."Qty. of Proposal Lines" > 0)
               then begin
                 FOR i_L := 1 TO DistributionHeader_PT."Qty. of Proposal Lines" do begin
@@ -3189,17 +3189,17 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               end;
         
               // Filiale
-              IF DistributionHeader_PT."Purchasers Distribution Ranki." then begin
+              if DistributionHeader_PT."Purchasers Distribution Ranki." then begin
                 BranchRankLine_LT.Reset();
                 BranchRankLine_LT.SetCurrentKey(Sequence);
                 BranchRankLine_LT.SetRange(Code,DistributionHeader_PT."Distribution Key");
                 BranchRankLine_LT.ASCENDING(false);
-                IF BranchRankLine_LT.Find('-') THEN REPEAT
+                if BranchRankLine_LT.Find('-') then REPEAT
                   Location_GT.Reset();
-                  Location_GT.SetRange(Active,TRUE);
-                  if not Location_GT.Get(BranchRankLine_LT."Location Code") THEN
+                  Location_GT.SetRange(Active,true);
+                  if not Location_GT.Get(BranchRankLine_LT."Location Code") then
                     Error(Text5079206_G,BranchRankLine_LT.Code,BranchRankLine_LT."Location Code")
-                  ELSE BEGIN
+                  else begin
                     LineNo_L += 100;;
                     DistributionLine_LT.Init();
                     DistributionLine_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -3222,12 +3222,12 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               end else begin
                 Location_GT.Reset();
                 Location_GT.SetCurrentKey(Ranking,Sequence);
-                Location_GT.SetRange(Location_GT.Active,TRUE);
+                Location_GT.SetRange(Location_GT.Active,true);
                 Location_GT.ASCENDING(false);
                 Location_GT.SetFilter(Ranking,'>%1',0);
-                IF DistributionHeader_PT."Inventory Filter" <> '' THEN
+                if DistributionHeader_PT."Inventory Filter" <> '' then
                   Location_GT.SetFilter(Code,DistributionHeader_PT."Inventory Filter");
-                IF Location_GT.Find('-') then begin
+                if Location_GT.Find('-') then begin
         
                   LineNo_L += 100;   // Blank Line
                   DistributionLine_LT.Init();
@@ -3294,459 +3294,459 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         RestLine_LT.SetRange("Distribution No.",NewLine_PT."Distribution No.");
         RestLine_LT.SetRange("Line Type",RestLine_LT."Line Type"::Rest);
         RestLine_LT.SetRange("Attached to",NewLine_PT."Attached to");
-        IF RestLine_LT.Find('-') then begin
+        if RestLine_LT.Find('-') then begin
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 1") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 1") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 1") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 1") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 1") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 1") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 1" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 2") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 2") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 2") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 2") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 2") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 2") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 2" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 3") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 3") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 3") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 3") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 3") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 3") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 3" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 4") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 4") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 4") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 4") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 4") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 4") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 4" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 5") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 5") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 5") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 5") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 5") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 5") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 5" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 6") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 6") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 6") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 6") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 6") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 6") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 6" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 7") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 7") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 7") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 7") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 7") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 7") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 7" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 8") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 8") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 8") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 8") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 8") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 8") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 8" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 9") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 9") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 9") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 9") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 9") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 9") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 9" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 10") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 10") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 10") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 10") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 10") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 10") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 10" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 11") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 11") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 11") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 11") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 11") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 11") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 11" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 12") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 12") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 12") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 12") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 12") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 12") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 12" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 13") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 13") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 13") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 13") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 13") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 13") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 13" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 14") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 14") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 14") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 14") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 14") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 14") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 14" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 15") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 15") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 15") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 15") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 15") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 15") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 15" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 16") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 16") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 16") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 16") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 16") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 16") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 16" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 17") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 17") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 17") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 17") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 17") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 17") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 17" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 18") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 18") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 18") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 18") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 18") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 18") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 18" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 19") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 19") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 19") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 19") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 19") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 19") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 19" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 20") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 20") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 20") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 20") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 20") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 20") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 20" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 21") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 21") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 21") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 21") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 21") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 21") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 21" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 22") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 22") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 22") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 22") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 22") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 22") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 22" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 23") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 23") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 23") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 23") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 23") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 23") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 23" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 24") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 24") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 24") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 24") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 24") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 24") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 24" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 25") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 25") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 25") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 25") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 25") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 25") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 25" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 26") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 26") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 26") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 26") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 26") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 26") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 26" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 27") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 27") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 27") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 27") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 27") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 27") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 27" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 28") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 28") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 28") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 28") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 28") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 28") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 28" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 29") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 29") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 29") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 29") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 29") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 29") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 29" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
-          if not EVALUATE(NewQuantity_L,NewLine_PT."Field 30") THEN
+          if not Evaluate(NewQuantity_L,NewLine_PT."Field 30") then
             NewQuantity_L := 0;
-          if not EVALUATE(OldQuantity_L,OldLine_PT."Field 30") THEN
+          if not Evaluate(OldQuantity_L,OldLine_PT."Field 30") then
             OldQuantity_L := 0;
-          if not EVALUATE(RestQuantity_L,RestLine_LT."Field 30") THEN
+          if not Evaluate(RestQuantity_L,RestLine_LT."Field 30") then
             RestQuantity_L := 0;
-          IF RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 THEN
-            IF DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory THEN
+          if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
+            if DistribHead_LT."Allocation Type" = DistribHead_LT."Allocation Type"::Inventory then
               Error(Text5079203_L)
-            ELSE
-              RestLine_LT."Minus Qty." := TRUE;
+            else
+              RestLine_LT."Minus Qty." := true;
           RestLine_LT."Field 30" := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L);
         
         end;
         
-        IF RestLine_LT."Field 1" = '0' THEN
+        if RestLine_LT."Field 1" = '0' then
           Clear(RestLine_LT."Field 1");
-        IF RestLine_LT."Field 2" = '0' THEN
+        if RestLine_LT."Field 2" = '0' then
           Clear(RestLine_LT."Field 2");
-        IF RestLine_LT."Field 3" = '0' THEN
+        if RestLine_LT."Field 3" = '0' then
           Clear(RestLine_LT."Field 3");
-        IF RestLine_LT."Field 4" = '0' THEN
+        if RestLine_LT."Field 4" = '0' then
           Clear(RestLine_LT."Field 4");
-        IF RestLine_LT."Field 5" = '0' THEN
+        if RestLine_LT."Field 5" = '0' then
           Clear(RestLine_LT."Field 5");
-        IF RestLine_LT."Field 6" = '0' THEN
+        if RestLine_LT."Field 6" = '0' then
           Clear(RestLine_LT."Field 6");
-        IF RestLine_LT."Field 7" = '0' THEN
+        if RestLine_LT."Field 7" = '0' then
           Clear(RestLine_LT."Field 7");
-        IF RestLine_LT."Field 8" = '0' THEN
+        if RestLine_LT."Field 8" = '0' then
           Clear(RestLine_LT."Field 8");
-        IF RestLine_LT."Field 9" = '0' THEN
+        if RestLine_LT."Field 9" = '0' then
           Clear(RestLine_LT."Field 9");
-        IF RestLine_LT."Field 10" = '0' THEN
+        if RestLine_LT."Field 10" = '0' then
           Clear(RestLine_LT."Field 10");
-        IF RestLine_LT."Field 11" = '0' THEN
+        if RestLine_LT."Field 11" = '0' then
           Clear(RestLine_LT."Field 11");
-        IF RestLine_LT."Field 12" = '0' THEN
+        if RestLine_LT."Field 12" = '0' then
           Clear(RestLine_LT."Field 12");
-        IF RestLine_LT."Field 13" = '0' THEN
+        if RestLine_LT."Field 13" = '0' then
           Clear(RestLine_LT."Field 13");
-        IF RestLine_LT."Field 14" = '0' THEN
+        if RestLine_LT."Field 14" = '0' then
           Clear(RestLine_LT."Field 14");
-        IF RestLine_LT."Field 15" = '0' THEN
+        if RestLine_LT."Field 15" = '0' then
           Clear(RestLine_LT."Field 15");
-        IF RestLine_LT."Field 16" = '0' THEN
+        if RestLine_LT."Field 16" = '0' then
           Clear(RestLine_LT."Field 16");
-        IF RestLine_LT."Field 17" = '0' THEN
+        if RestLine_LT."Field 17" = '0' then
           Clear(RestLine_LT."Field 17");
-        IF RestLine_LT."Field 18" = '0' THEN
+        if RestLine_LT."Field 18" = '0' then
           Clear(RestLine_LT."Field 18");
-        IF RestLine_LT."Field 19" = '0' THEN
+        if RestLine_LT."Field 19" = '0' then
           Clear(RestLine_LT."Field 19");
-        IF RestLine_LT."Field 20" = '0' THEN
+        if RestLine_LT."Field 20" = '0' then
           Clear(RestLine_LT."Field 20");
-        IF RestLine_LT."Field 21" = '0' THEN
+        if RestLine_LT."Field 21" = '0' then
           Clear(RestLine_LT."Field 21");
-        IF RestLine_LT."Field 22" = '0' THEN
+        if RestLine_LT."Field 22" = '0' then
           Clear(RestLine_LT."Field 22");
-        IF RestLine_LT."Field 23" = '0' THEN
+        if RestLine_LT."Field 23" = '0' then
           Clear(RestLine_LT."Field 23");
-        IF RestLine_LT."Field 24" = '0' THEN
+        if RestLine_LT."Field 24" = '0' then
           Clear(RestLine_LT."Field 24");
-        IF RestLine_LT."Field 25" = '0' THEN
+        if RestLine_LT."Field 25" = '0' then
           Clear(RestLine_LT."Field 25");
-        IF RestLine_LT."Field 26" = '0' THEN
+        if RestLine_LT."Field 26" = '0' then
           Clear(RestLine_LT."Field 26");
-        IF RestLine_LT."Field 27" = '0' THEN
+        if RestLine_LT."Field 27" = '0' then
           Clear(RestLine_LT."Field 27");
-        IF RestLine_LT."Field 28" = '0' THEN
+        if RestLine_LT."Field 28" = '0' then
           Clear(RestLine_LT."Field 28");
-        IF RestLine_LT."Field 29" = '0' THEN
+        if RestLine_LT."Field 29" = '0' then
           Clear(RestLine_LT."Field 29");
-        IF RestLine_LT."Field 30" = '0' THEN
+        if RestLine_LT."Field 30" = '0' then
           Clear(RestLine_LT."Field 30");
         
         RestLine_LT."Packing Units" := RestLine_LT."Packing Units" + OldLine_PT."Packing Units" - NewLine_PT."Packing Units";
@@ -3770,190 +3770,190 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         LotLine_LT.SetRange("Distribution No.",BranchLine_PT."Distribution No.");
         LotLine_LT.SetRange("Line Type",LotLine_LT."Line Type"::Lot);
         LotLine_LT.SetRange("Attached to",BranchLine_PT."Attached to");
-        IF LotLine_LT.Find('-') then begin
-          IF EVALUATE(LM_L,LotLine_LT."Field 1") then begin
+        if LotLine_LT.Find('-') then begin
+          if Evaluate(LM_L,LotLine_LT."Field 1") then begin
             BranchLine_PT."Field 1" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 1" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 2") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 2") then begin
             BranchLine_PT."Field 2" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 2" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 3") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 3") then begin
             BranchLine_PT."Field 3" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 3" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 4") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 4") then begin
             BranchLine_PT."Field 4" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 4" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 5") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 5") then begin
             BranchLine_PT."Field 5" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 5" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 6") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 6") then begin
             BranchLine_PT."Field 6" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 6" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 7") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 7") then begin
             BranchLine_PT."Field 7" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 7" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 8") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 8") then begin
             BranchLine_PT."Field 8" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 8" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 9") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 9") then begin
             BranchLine_PT."Field 9" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 9" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 10") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 10") then begin
             BranchLine_PT."Field 10" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 10" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 11") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 11") then begin
             BranchLine_PT."Field 11" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 11" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 12") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 12") then begin
             BranchLine_PT."Field 12" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 12" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 13") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 13") then begin
             BranchLine_PT."Field 13" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 13" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 14") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 14") then begin
             BranchLine_PT."Field 14" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 14" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 15") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 15") then begin
             BranchLine_PT."Field 15" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 15" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 16") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 16") then begin
             BranchLine_PT."Field 16" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 16" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 17") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 17") then begin
             BranchLine_PT."Field 17" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 17" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 18") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 18") then begin
             BranchLine_PT."Field 18" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 18" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 19") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 19") then begin
             BranchLine_PT."Field 19" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 19" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 20") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 20") then begin
             BranchLine_PT."Field 20" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 20" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 21") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 21") then begin
             BranchLine_PT."Field 21" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 21" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 22") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 22") then begin
             BranchLine_PT."Field 22" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 22" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 23") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 23") then begin
             BranchLine_PT."Field 23" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 23" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 24") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 24") then begin
             BranchLine_PT."Field 24" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 24" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 25") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 25") then begin
             BranchLine_PT."Field 25" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 25" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 26") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 26") then begin
             BranchLine_PT."Field 26" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 26" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 27") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 27") then begin
             BranchLine_PT."Field 27" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 27" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 28") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 28") then begin
             BranchLine_PT."Field 28" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 28" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 29") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 29") then begin
             BranchLine_PT."Field 29" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 29" := '';
-          IF EVALUATE(LM_L,LotLine_LT."Field 30") then begin
+          if Evaluate(LM_L,LotLine_LT."Field 30") then begin
             BranchLine_PT."Field 30" := Format(LM_L * BranchLine_PT."Packing Units");
-          END ELSE
+          end else
             BranchLine_PT."Field 30" := '';
         
-          IF BranchLine_PT."Field 1" = '0' THEN
+          if BranchLine_PT."Field 1" = '0' then
             BranchLine_PT."Field 1" := '';
-          IF BranchLine_PT."Field 2" = '0' THEN
+          if BranchLine_PT."Field 2" = '0' then
             BranchLine_PT."Field 2" := '';
-          IF BranchLine_PT."Field 3" = '0' THEN
+          if BranchLine_PT."Field 3" = '0' then
             BranchLine_PT."Field 3" := '';
-          IF BranchLine_PT."Field 4" = '0' THEN
+          if BranchLine_PT."Field 4" = '0' then
             BranchLine_PT."Field 4" := '';
-          IF BranchLine_PT."Field 5" = '0' THEN
+          if BranchLine_PT."Field 5" = '0' then
             BranchLine_PT."Field 5" := '';
-          IF BranchLine_PT."Field 6" = '0' THEN
+          if BranchLine_PT."Field 6" = '0' then
             BranchLine_PT."Field 6" := '';
-          IF BranchLine_PT."Field 7" = '0' THEN
+          if BranchLine_PT."Field 7" = '0' then
             BranchLine_PT."Field 7" := '';
-          IF BranchLine_PT."Field 8" = '0' THEN
+          if BranchLine_PT."Field 8" = '0' then
             BranchLine_PT."Field 8" := '';
-          IF BranchLine_PT."Field 9" = '0' THEN
+          if BranchLine_PT."Field 9" = '0' then
             BranchLine_PT."Field 9" := '';
-          IF BranchLine_PT."Field 10" = '0' THEN
+          if BranchLine_PT."Field 10" = '0' then
             BranchLine_PT."Field 10" := '';
-          IF BranchLine_PT."Field 11" = '0' THEN
+          if BranchLine_PT."Field 11" = '0' then
             BranchLine_PT."Field 11" := '';
-          IF BranchLine_PT."Field 12" = '0' THEN
+          if BranchLine_PT."Field 12" = '0' then
             BranchLine_PT."Field 12" := '';
-          IF BranchLine_PT."Field 13" = '0' THEN
+          if BranchLine_PT."Field 13" = '0' then
             BranchLine_PT."Field 13" := '';
-          IF BranchLine_PT."Field 14" = '0' THEN
+          if BranchLine_PT."Field 14" = '0' then
             BranchLine_PT."Field 14" := '';
-          IF BranchLine_PT."Field 15" = '0' THEN
+          if BranchLine_PT."Field 15" = '0' then
             BranchLine_PT."Field 15" := '';
-          IF BranchLine_PT."Field 16" = '0' THEN
+          if BranchLine_PT."Field 16" = '0' then
             BranchLine_PT."Field 16" := '';
-          IF BranchLine_PT."Field 17" = '0' THEN
+          if BranchLine_PT."Field 17" = '0' then
             BranchLine_PT."Field 17" := '';
-          IF BranchLine_PT."Field 18" = '0' THEN
+          if BranchLine_PT."Field 18" = '0' then
             BranchLine_PT."Field 18" := '';
-          IF BranchLine_PT."Field 19" = '0' THEN
+          if BranchLine_PT."Field 19" = '0' then
             BranchLine_PT."Field 19" := '';
-          IF BranchLine_PT."Field 20" = '0' THEN
+          if BranchLine_PT."Field 20" = '0' then
             BranchLine_PT."Field 20" := '';
-          IF BranchLine_PT."Field 21" = '0' THEN
+          if BranchLine_PT."Field 21" = '0' then
             BranchLine_PT."Field 21" := '';
-          IF BranchLine_PT."Field 22" = '0' THEN
+          if BranchLine_PT."Field 22" = '0' then
             BranchLine_PT."Field 22" := '';
-          IF BranchLine_PT."Field 23" = '0' THEN
+          if BranchLine_PT."Field 23" = '0' then
             BranchLine_PT."Field 23" := '';
-          IF BranchLine_PT."Field 24" = '0' THEN
+          if BranchLine_PT."Field 24" = '0' then
             BranchLine_PT."Field 24" := '';
-          IF BranchLine_PT."Field 25" = '0' THEN
+          if BranchLine_PT."Field 25" = '0' then
             BranchLine_PT."Field 25" := '';
-          IF BranchLine_PT."Field 26" = '0' THEN
+          if BranchLine_PT."Field 26" = '0' then
             BranchLine_PT."Field 26" := '';
-          IF BranchLine_PT."Field 27" = '0' THEN
+          if BranchLine_PT."Field 27" = '0' then
             BranchLine_PT."Field 27" := '';
-          IF BranchLine_PT."Field 28" = '0' THEN
+          if BranchLine_PT."Field 28" = '0' then
             BranchLine_PT."Field 28" := '';
-          IF BranchLine_PT."Field 29" = '0' THEN
+          if BranchLine_PT."Field 29" = '0' then
             BranchLine_PT."Field 29" := '';
-          IF BranchLine_PT."Field 30" = '0' THEN
+          if BranchLine_PT."Field 30" = '0' then
             BranchLine_PT."Field 30" := '';
         
-          IF ToChange_P THEN
+          if ToChange_P then
             BranchLine_PT.Modify();
         end;
         
@@ -4537,7 +4537,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         Error('Altfunktion zur Archivierung');
 
         /*
-        IF DistributionLine_PT."Numbers Of Qty. Proposal" < 0 THEN
+        if DistributionLine_PT."Numbers Of Qty. Proposal" < 0 then
           Error(Text5079204_L);
         
         xLine_LT := DistributionLine_PT;
@@ -4549,9 +4549,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         SizeLine_LT.SetRange("Attached to",DistributionLine_PT."Attached to");
         SizeLine_LT.Find('-');
         
-        IF DistributionLine_PT."Qty. Proposal" = 0 THEN
+        if DistributionLine_PT."Qty. Proposal" = 0 then
           QtyPurposeLine_LT.Init()
-        ELSE BEGIN
+        else begin
           QtyPurposeLine_LT.Reset();
           QtyPurposeLine_LT.SetRange("Allocation Type",DistributionLine_PT."Allocation Type");
           QtyPurposeLine_LT.SetRange("Distribution No.",DistributionLine_PT."Distribution No.");
@@ -4561,215 +4561,215 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
           QtyPurposeLine_LT.Find('-');
         end;
         
-        IF (SizeLine_LT."Field 1" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 1")) then begin
-          EVALUATE(DistributionLine_PT."Field 1",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 1" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 1")) then begin
+          Evaluate(DistributionLine_PT."Field 1",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 1");
         
-        IF (SizeLine_LT."Field 2" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 2")) then begin
-          EVALUATE(DistributionLine_PT."Field 2",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 2" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 2")) then begin
+          Evaluate(DistributionLine_PT."Field 2",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 2");
         
-        IF (SizeLine_LT."Field 3" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 3")) then begin
-          EVALUATE(DistributionLine_PT."Field 3",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 3" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 3")) then begin
+          Evaluate(DistributionLine_PT."Field 3",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 3");
         
-        IF (SizeLine_LT."Field 4" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 4")) then begin
-          EVALUATE(DistributionLine_PT."Field 4",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 4" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 4")) then begin
+          Evaluate(DistributionLine_PT."Field 4",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 4");
         
-        IF (SizeLine_LT."Field 5" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 5")) then begin
-          EVALUATE(DistributionLine_PT."Field 5",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 5" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 5")) then begin
+          Evaluate(DistributionLine_PT."Field 5",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 5");
         
-        IF (SizeLine_LT."Field 6" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 6")) then begin
-          EVALUATE(DistributionLine_PT."Field 6",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 6" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 6")) then begin
+          Evaluate(DistributionLine_PT."Field 6",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 6");
         
-        IF (SizeLine_LT."Field 7" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 7")) then begin
-          EVALUATE(DistributionLine_PT."Field 7",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 7" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 7")) then begin
+          Evaluate(DistributionLine_PT."Field 7",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 7");
         
-        IF (SizeLine_LT."Field 8" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 8")) then begin
-          EVALUATE(DistributionLine_PT."Field 8",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 8" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 8")) then begin
+          Evaluate(DistributionLine_PT."Field 8",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 8");
         
-        IF (SizeLine_LT."Field 9" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 9")) then begin
-          EVALUATE(DistributionLine_PT."Field 9",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 9" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 9")) then begin
+          Evaluate(DistributionLine_PT."Field 9",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 9");
         
-        IF (SizeLine_LT."Field 10" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 10")) then begin
-          EVALUATE(DistributionLine_PT."Field 10",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 10" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 10")) then begin
+          Evaluate(DistributionLine_PT."Field 10",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 10");
         
-        IF (SizeLine_LT."Field 11" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 11")) then begin
-          EVALUATE(DistributionLine_PT."Field 11",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 11" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 11")) then begin
+          Evaluate(DistributionLine_PT."Field 11",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 11");
         
-        IF (SizeLine_LT."Field 12" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 12")) then begin
-          EVALUATE(DistributionLine_PT."Field 12",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 12" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 12")) then begin
+          Evaluate(DistributionLine_PT."Field 12",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 12");
         
-        IF (SizeLine_LT."Field 13" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 13")) then begin
-          EVALUATE(DistributionLine_PT."Field 13",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 13" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 13")) then begin
+          Evaluate(DistributionLine_PT."Field 13",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 13");
         
-        IF (SizeLine_LT."Field 14" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 14")) then begin
-          EVALUATE(DistributionLine_PT."Field 14",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 14" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 14")) then begin
+          Evaluate(DistributionLine_PT."Field 14",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 14");
         
-        IF (SizeLine_LT."Field 15" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 15")) then begin
-          EVALUATE(DistributionLine_PT."Field 15",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 15" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 15")) then begin
+          Evaluate(DistributionLine_PT."Field 15",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 15");
         
-        IF (SizeLine_LT."Field 16" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 16")) then begin
-          EVALUATE(DistributionLine_PT."Field 16",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 16" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 16")) then begin
+          Evaluate(DistributionLine_PT."Field 16",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 16");
         
-        IF (SizeLine_LT."Field 17" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 17")) then begin
-          EVALUATE(DistributionLine_PT."Field 17",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 17" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 17")) then begin
+          Evaluate(DistributionLine_PT."Field 17",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 17");
         
-        IF (SizeLine_LT."Field 18" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 18")) then begin
-          EVALUATE(DistributionLine_PT."Field 18",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 18" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 18")) then begin
+          Evaluate(DistributionLine_PT."Field 18",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 18");
         
-        IF (SizeLine_LT."Field 19" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 19")) then begin
-          EVALUATE(DistributionLine_PT."Field 19",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 19" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 19")) then begin
+          Evaluate(DistributionLine_PT."Field 19",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 19");
         
-        IF (SizeLine_LT."Field 20" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 20")) then begin
-          EVALUATE(DistributionLine_PT."Field 20",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 20" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 20")) then begin
+          Evaluate(DistributionLine_PT."Field 20",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 20");
         
-        IF (SizeLine_LT."Field 21" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 21")) then begin
-          EVALUATE(DistributionLine_PT."Field 21",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 21" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 21")) then begin
+          Evaluate(DistributionLine_PT."Field 21",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 21");
         
-        IF (SizeLine_LT."Field 22" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 22")) then begin
-          EVALUATE(DistributionLine_PT."Field 22",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 22" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 22")) then begin
+          Evaluate(DistributionLine_PT."Field 22",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 22");
         
-        IF (SizeLine_LT."Field 23" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 23")) then begin
-          EVALUATE(DistributionLine_PT."Field 23",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 23" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 23")) then begin
+          Evaluate(DistributionLine_PT."Field 23",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 23");
         
-        IF (SizeLine_LT."Field 24" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 24")) then begin
-          EVALUATE(DistributionLine_PT."Field 24",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 24" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 24")) then begin
+          Evaluate(DistributionLine_PT."Field 24",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 24");
         
-        IF (SizeLine_LT."Field 25" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 25")) then begin
-          EVALUATE(DistributionLine_PT."Field 25",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 25" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 25")) then begin
+          Evaluate(DistributionLine_PT."Field 25",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 25");
         
-        IF (SizeLine_LT."Field 26" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 26")) then begin
-          EVALUATE(DistributionLine_PT."Field 26",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 26" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 26")) then begin
+          Evaluate(DistributionLine_PT."Field 26",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 26");
         
-        IF (SizeLine_LT."Field 27" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 27")) then begin
-          EVALUATE(DistributionLine_PT."Field 27",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 27" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 27")) then begin
+          Evaluate(DistributionLine_PT."Field 27",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 27");
         
-        IF (SizeLine_LT."Field 28" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 28")) then begin
-          EVALUATE(DistributionLine_PT."Field 28",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 28" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 28")) then begin
+          Evaluate(DistributionLine_PT."Field 28",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 28");
         
-        IF (SizeLine_LT."Field 29" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 29")) then begin
-          EVALUATE(DistributionLine_PT."Field 29",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 29" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 29")) then begin
+          Evaluate(DistributionLine_PT."Field 29",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 29");
         
-        IF (SizeLine_LT."Field 30" <> '') AND (EVALUATE(MV_L,QtyPurposeLine_LT."Field 30")) then begin
-          EVALUATE(DistributionLine_PT."Field 30",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
-        END ELSE
+        if (SizeLine_LT."Field 30" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 30")) then begin
+          Evaluate(DistributionLine_PT."Field 30",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+        end else
           Clear(DistributionLine_PT."Field 30");
         
-        IF DistributionLine_PT."Field 1" = '0' THEN
+        if DistributionLine_PT."Field 1" = '0' then
           DistributionLine_PT."Field 1" := '';
-        IF DistributionLine_PT."Field 2" = '0' THEN
+        if DistributionLine_PT."Field 2" = '0' then
           DistributionLine_PT."Field 2" := '';
-        IF DistributionLine_PT."Field 3" = '0' THEN
+        if DistributionLine_PT."Field 3" = '0' then
           DistributionLine_PT."Field 3" := '';
-        IF DistributionLine_PT."Field 4" = '0' THEN
+        if DistributionLine_PT."Field 4" = '0' then
           DistributionLine_PT."Field 4" := '';
-        IF DistributionLine_PT."Field 5" = '0' THEN
+        if DistributionLine_PT."Field 5" = '0' then
           DistributionLine_PT."Field 5" := '';
-        IF DistributionLine_PT."Field 6" = '0' THEN
+        if DistributionLine_PT."Field 6" = '0' then
           DistributionLine_PT."Field 6" := '';
-        IF DistributionLine_PT."Field 7" = '0' THEN
+        if DistributionLine_PT."Field 7" = '0' then
           DistributionLine_PT."Field 7" := '';
-        IF DistributionLine_PT."Field 8" = '0' THEN
+        if DistributionLine_PT."Field 8" = '0' then
           DistributionLine_PT."Field 8" := '';
-        IF DistributionLine_PT."Field 9" = '0' THEN
+        if DistributionLine_PT."Field 9" = '0' then
           DistributionLine_PT."Field 9" := '';
-        IF DistributionLine_PT."Field 10" = '0' THEN
+        if DistributionLine_PT."Field 10" = '0' then
           DistributionLine_PT."Field 10" := '';
-        IF DistributionLine_PT."Field 11" = '0' THEN
+        if DistributionLine_PT."Field 11" = '0' then
           DistributionLine_PT."Field 11" := '';
-        IF DistributionLine_PT."Field 12" = '0' THEN
+        if DistributionLine_PT."Field 12" = '0' then
           DistributionLine_PT."Field 12" := '';
-        IF DistributionLine_PT."Field 13" = '0' THEN
+        if DistributionLine_PT."Field 13" = '0' then
           DistributionLine_PT."Field 13" := '';
-        IF DistributionLine_PT."Field 14" = '0' THEN
+        if DistributionLine_PT."Field 14" = '0' then
           DistributionLine_PT."Field 14" := '';
-        IF DistributionLine_PT."Field 15" = '0' THEN
+        if DistributionLine_PT."Field 15" = '0' then
           DistributionLine_PT."Field 15" := '';
-        IF DistributionLine_PT."Field 16" = '0' THEN
+        if DistributionLine_PT."Field 16" = '0' then
           DistributionLine_PT."Field 16" := '';
-        IF DistributionLine_PT."Field 17" = '0' THEN
+        if DistributionLine_PT."Field 17" = '0' then
           DistributionLine_PT."Field 17" := '';
-        IF DistributionLine_PT."Field 18" = '0' THEN
+        if DistributionLine_PT."Field 18" = '0' then
           DistributionLine_PT."Field 18" := '';
-        IF DistributionLine_PT."Field 19" = '0' THEN
+        if DistributionLine_PT."Field 19" = '0' then
           DistributionLine_PT."Field 19" := '';
-        IF DistributionLine_PT."Field 20" = '0' THEN
+        if DistributionLine_PT."Field 20" = '0' then
           DistributionLine_PT."Field 20" := '';
-        IF DistributionLine_PT."Field 21" = '0' THEN
+        if DistributionLine_PT."Field 21" = '0' then
           DistributionLine_PT."Field 21" := '';
-        IF DistributionLine_PT."Field 22" = '0' THEN
+        if DistributionLine_PT."Field 22" = '0' then
           DistributionLine_PT."Field 22" := '';
-        IF DistributionLine_PT."Field 23" = '0' THEN
+        if DistributionLine_PT."Field 23" = '0' then
           DistributionLine_PT."Field 23" := '';
-        IF DistributionLine_PT."Field 24" = '0' THEN
+        if DistributionLine_PT."Field 24" = '0' then
           DistributionLine_PT."Field 24" := '';
-        IF DistributionLine_PT."Field 25" = '0' THEN
+        if DistributionLine_PT."Field 25" = '0' then
           DistributionLine_PT."Field 25" := '';
-        IF DistributionLine_PT."Field 26" = '0' THEN
+        if DistributionLine_PT."Field 26" = '0' then
           DistributionLine_PT."Field 26" := '';
-        IF DistributionLine_PT."Field 27" = '0' THEN
+        if DistributionLine_PT."Field 27" = '0' then
           DistributionLine_PT."Field 27" := '';
-        IF DistributionLine_PT."Field 28" = '0' THEN
+        if DistributionLine_PT."Field 28" = '0' then
           DistributionLine_PT."Field 28" := '';
-        IF DistributionLine_PT."Field 29" = '0' THEN
+        if DistributionLine_PT."Field 29" = '0' then
           DistributionLine_PT."Field 29" := '';
-        IF DistributionLine_PT."Field 30" = '0' THEN
+        if DistributionLine_PT."Field 30" = '0' then
           DistributionLine_PT."Field 30" := '';
         DistributionLine_PT.Modify();
         
@@ -5071,7 +5071,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         RestLine_LT.SetRange("Allocation Type",DistributionHeader_PT."Allocation Type");
         RestLine_LT.SetRange("Distribution No.",DistributionHeader_PT."No.");
         RestLine_LT.SetRange("Line Type",RestLine_LT."Line Type"::Rest);
-        IF RestLine_LT.Find('-') then begin
+        if RestLine_LT.Find('-') then begin
           REPEAT
             Clear(Summary_L);
             Clear(Qty_L);
@@ -5090,7 +5090,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             LotLine_LT.SetRange("Distribution No.",DistributionHeader_PT."No.");
             LotLine_LT.SetRange("Line Type",InventorLine_LT."Line Type"::Lot);
             LotLine_LT.SetRange("Attached to",RestLine_LT."Attached to");
-            IF LotLine_LT.Find('-') then begin
+            if LotLine_LT.Find('-') then begin
               ToDistributeLine_LT.SetRange("Allocation Type",DistributionHeader_PT."Allocation Type");
               ToDistributeLine_LT.SetRange("Distribution No.",DistributionHeader_PT."No.");
               ToDistributeLine_LT.SetRange("Line Type",DistributedLine_LT."Line Type"::Distribute);
@@ -5104,399 +5104,399 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             BranchLine_LT.SetRange("Distribution No.",DistributionHeader_PT."No.");
             BranchLine_LT.SetRange("Line Type",BranchLine_LT."Line Type"::Branch);
             BranchLine_LT.SetRange("Attached to",RestLine_LT."Attached to");
-            IF BranchLine_LT.Find('-') then begin
+            if BranchLine_LT.Find('-') then begin
               REPEAT
                 RestLine_LT."Packing Units" := RestLine_LT."Packing Units" - BranchLine_LT."Packing Units";
-                IF EVALUATE(Qty_L[1],BranchLine_LT."Field 1") THEN
+                if Evaluate(Qty_L[1],BranchLine_LT."Field 1") then
                   Summary_L[1] += Qty_L[1];
-                IF EVALUATE(Qty_L[2],BranchLine_LT."Field 2") THEN
+                if Evaluate(Qty_L[2],BranchLine_LT."Field 2") then
                   Summary_L[2] += Qty_L[2];
-                IF EVALUATE(Qty_L[3],BranchLine_LT."Field 3") THEN
+                if Evaluate(Qty_L[3],BranchLine_LT."Field 3") then
                   Summary_L[3] += Qty_L[3];
-                IF EVALUATE(Qty_L[4],BranchLine_LT."Field 4") THEN
+                if Evaluate(Qty_L[4],BranchLine_LT."Field 4") then
                   Summary_L[4] += Qty_L[4];
-                IF EVALUATE(Qty_L[5],BranchLine_LT."Field 5") THEN
+                if Evaluate(Qty_L[5],BranchLine_LT."Field 5") then
                   Summary_L[5] += Qty_L[5];
-                IF EVALUATE(Qty_L[6],BranchLine_LT."Field 6") THEN
+                if Evaluate(Qty_L[6],BranchLine_LT."Field 6") then
                   Summary_L[6] += Qty_L[6];
-                IF EVALUATE(Qty_L[7],BranchLine_LT."Field 7") THEN
+                if Evaluate(Qty_L[7],BranchLine_LT."Field 7") then
                   Summary_L[7] += Qty_L[7];
-                IF EVALUATE(Qty_L[8],BranchLine_LT."Field 8") THEN
+                if Evaluate(Qty_L[8],BranchLine_LT."Field 8") then
                   Summary_L[8] += Qty_L[8];
-                IF EVALUATE(Qty_L[9],BranchLine_LT."Field 9") THEN
+                if Evaluate(Qty_L[9],BranchLine_LT."Field 9") then
                   Summary_L[9] += Qty_L[9];
-                IF EVALUATE(Qty_L[10],BranchLine_LT."Field 10") THEN
+                if Evaluate(Qty_L[10],BranchLine_LT."Field 10") then
                   Summary_L[10] += Qty_L[10];
-                IF EVALUATE(Qty_L[11],BranchLine_LT."Field 11") THEN
+                if Evaluate(Qty_L[11],BranchLine_LT."Field 11") then
                   Summary_L[11] += Qty_L[11];
-                IF EVALUATE(Qty_L[12],BranchLine_LT."Field 12") THEN
+                if Evaluate(Qty_L[12],BranchLine_LT."Field 12") then
                   Summary_L[12] += Qty_L[12];
-                IF EVALUATE(Qty_L[13],BranchLine_LT."Field 13") THEN
+                if Evaluate(Qty_L[13],BranchLine_LT."Field 13") then
                   Summary_L[13] += Qty_L[13];
-                IF EVALUATE(Qty_L[14],BranchLine_LT."Field 14") THEN
+                if Evaluate(Qty_L[14],BranchLine_LT."Field 14") then
                   Summary_L[14] += Qty_L[14];
-                IF EVALUATE(Qty_L[15],BranchLine_LT."Field 15") THEN
+                if Evaluate(Qty_L[15],BranchLine_LT."Field 15") then
                   Summary_L[15] += Qty_L[15];
-                IF EVALUATE(Qty_L[16],BranchLine_LT."Field 16") THEN
+                if Evaluate(Qty_L[16],BranchLine_LT."Field 16") then
                   Summary_L[16] += Qty_L[16];
-                IF EVALUATE(Qty_L[17],BranchLine_LT."Field 17") THEN
+                if Evaluate(Qty_L[17],BranchLine_LT."Field 17") then
                   Summary_L[17] += Qty_L[17];
-                IF EVALUATE(Qty_L[18],BranchLine_LT."Field 18") THEN
+                if Evaluate(Qty_L[18],BranchLine_LT."Field 18") then
                   Summary_L[18] += Qty_L[18];
-                IF EVALUATE(Qty_L[19],BranchLine_LT."Field 19") THEN
+                if Evaluate(Qty_L[19],BranchLine_LT."Field 19") then
                   Summary_L[19] += Qty_L[19];
-                IF EVALUATE(Qty_L[20],BranchLine_LT."Field 20") THEN
+                if Evaluate(Qty_L[20],BranchLine_LT."Field 20") then
                   Summary_L[20] += Qty_L[20];
-                IF EVALUATE(Qty_L[21],BranchLine_LT."Field 21") THEN
+                if Evaluate(Qty_L[21],BranchLine_LT."Field 21") then
                   Summary_L[21] += Qty_L[21];
-                IF EVALUATE(Qty_L[22],BranchLine_LT."Field 22") THEN
+                if Evaluate(Qty_L[22],BranchLine_LT."Field 22") then
                   Summary_L[22] += Qty_L[22];
-                IF EVALUATE(Qty_L[23],BranchLine_LT."Field 23") THEN
+                if Evaluate(Qty_L[23],BranchLine_LT."Field 23") then
                   Summary_L[23] += Qty_L[23];
-                IF EVALUATE(Qty_L[24],BranchLine_LT."Field 24") THEN
+                if Evaluate(Qty_L[24],BranchLine_LT."Field 24") then
                   Summary_L[24] += Qty_L[24];
-                IF EVALUATE(Qty_L[25],BranchLine_LT."Field 25") THEN
+                if Evaluate(Qty_L[25],BranchLine_LT."Field 25") then
                   Summary_L[25] += Qty_L[25];
-                IF EVALUATE(Qty_L[26],BranchLine_LT."Field 26") THEN
+                if Evaluate(Qty_L[26],BranchLine_LT."Field 26") then
                   Summary_L[26] += Qty_L[26];
-                IF EVALUATE(Qty_L[27],BranchLine_LT."Field 27") THEN
+                if Evaluate(Qty_L[27],BranchLine_LT."Field 27") then
                   Summary_L[27] += Qty_L[27];
-                IF EVALUATE(Qty_L[28],BranchLine_LT."Field 28") THEN
+                if Evaluate(Qty_L[28],BranchLine_LT."Field 28") then
                   Summary_L[28] += Qty_L[28];
-                IF EVALUATE(Qty_L[29],BranchLine_LT."Field 29") THEN
+                if Evaluate(Qty_L[29],BranchLine_LT."Field 29") then
                   Summary_L[29] += Qty_L[29];
-                IF EVALUATE(Qty_L[30],BranchLine_LT."Field 30") THEN
+                if Evaluate(Qty_L[30],BranchLine_LT."Field 30") then
                   Summary_L[30] += Qty_L[30];
               until BranchLine_LT.Next() = 0;
         
-              IF EVALUATE(QtyInventory_L,InventorLine_LT."Field 1") then begin
-                if not EVALUATE(ZM_L,DistributedLine_LT."Field 1") THEN
+              if Evaluate(QtyInventory_L,InventorLine_LT."Field 1") then begin
+                if not Evaluate(ZM_L,DistributedLine_LT."Field 1") then
                   ZM_L := 0;
-                IF QtyInventory_L - ZM_L - Summary_L[1] >= 0 THEN
+                if QtyInventory_L - ZM_L - Summary_L[1] >= 0 then
                   RestLine_LT."Field 1" := Format(QtyInventory_L - ZM_L - Summary_L[1])
-                ELSE
-                  IF QtyInventory_L >= 0 THEN
+                else
+                  if QtyInventory_L >= 0 then
                     Error(Text5079200_G);
-              END ELSE
+              end else
                 Clear(RestLine_LT."Field 1");
         
-              IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 2") then begin
-                if not EVALUATE(ZM_L,DistributedLine_LT."Field 2") THEN
+              if  Evaluate(QtyInventory_L,InventorLine_LT."Field 2") then begin
+                if not Evaluate(ZM_L,DistributedLine_LT."Field 2") then
                   ZM_L := 0;
-                IF QtyInventory_L - ZM_L - Summary_L[2] >= 0 THEN
+                if QtyInventory_L - ZM_L - Summary_L[2] >= 0 then
                   RestLine_LT."Field 2" := Format(QtyInventory_L - ZM_L - Summary_L[2])
-                ELSE
-                  IF QtyInventory_L >= 0 THEN
+                else
+                  if QtyInventory_L >= 0 then
                     Error(Text5079200_G);
-              END ELSE
+              end else
                  Clear(RestLine_LT."Field 2");
         
-              IF EVALUATE(QtyInventory_L,InventorLine_LT."Field 3") then begin
-                if not EVALUATE(ZM_L,DistributedLine_LT."Field 3") THEN
+              if Evaluate(QtyInventory_L,InventorLine_LT."Field 3") then begin
+                if not Evaluate(ZM_L,DistributedLine_LT."Field 3") then
                   ZM_L := 0;
-                IF QtyInventory_L - ZM_L - Summary_L[3] >= 0 THEN
+                if QtyInventory_L - ZM_L - Summary_L[3] >= 0 then
                   RestLine_LT."Field 3" := Format(QtyInventory_L - ZM_L - Summary_L[3])
-                ELSE
-                  IF QtyInventory_L >= 0 THEN
+                else
+                  if QtyInventory_L >= 0 then
                     Error(Text5079200_G);
-              END ELSE
+              end else
                 Clear(RestLine_LT."Field 3");
         
-              IF EVALUATE(QtyInventory_L,InventorLine_LT."Field 4") then begin
-                if not EVALUATE(ZM_L,DistributedLine_LT."Field 4") THEN
+              if Evaluate(QtyInventory_L,InventorLine_LT."Field 4") then begin
+                if not Evaluate(ZM_L,DistributedLine_LT."Field 4") then
                   ZM_L := 0;
-                IF QtyInventory_L - ZM_L - Summary_L[4] >= 0 THEN
+                if QtyInventory_L - ZM_L - Summary_L[4] >= 0 then
                   RestLine_LT."Field 4" := Format(QtyInventory_L - ZM_L - Summary_L[4])
-                ELSE
-                  IF QtyInventory_L >= 0 THEN
+                else
+                  if QtyInventory_L >= 0 then
                     Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 4");
         
-               IF EVALUATE(QtyInventory_L,InventorLine_LT."Field 5") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 5") THEN
+               if Evaluate(QtyInventory_L,InventorLine_LT."Field 5") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 5") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[5] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[5] >= 0 then
                    RestLine_LT."Field 5" := Format(QtyInventory_L - ZM_L - Summary_L[5])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 5");
         
-               IF EVALUATE(QtyInventory_L,InventorLine_LT."Field 6") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 6") THEN
+               if Evaluate(QtyInventory_L,InventorLine_LT."Field 6") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 6") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[6] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[6] >= 0 then
                    RestLine_LT."Field 6" := Format(QtyInventory_L - ZM_L - Summary_L[6])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 6");
         
-               IF EVALUATE(QtyInventory_L,InventorLine_LT."Field 7") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 7") THEN
+               if Evaluate(QtyInventory_L,InventorLine_LT."Field 7") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 7") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[7] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[7] >= 0 then
                    RestLine_LT."Field 7" := Format(QtyInventory_L - ZM_L - Summary_L[7])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 7");
         
-               IF EVALUATE(QtyInventory_L,InventorLine_LT."Field 8") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 8") THEN
+               if Evaluate(QtyInventory_L,InventorLine_LT."Field 8") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 8") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[8] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[8] >= 0 then
                    RestLine_LT."Field 8" := Format(QtyInventory_L - ZM_L - Summary_L[8])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 8");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 9") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 9") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 9") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 9") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[9] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[9] >= 0 then
                    RestLine_LT."Field 9" := Format(QtyInventory_L - ZM_L - Summary_L[9])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 9");
         
-               IF EVALUATE(QtyInventory_L,InventorLine_LT."Field 10") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 10") THEN
+               if Evaluate(QtyInventory_L,InventorLine_LT."Field 10") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 10") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[10] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[10] >= 0 then
                    RestLine_LT."Field 10" := Format(QtyInventory_L - ZM_L - Summary_L[10])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 10");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 11") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 11") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 11") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 11") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[11] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[11] >= 0 then
                    RestLine_LT."Field 11" := Format(QtyInventory_L - ZM_L - Summary_L[11])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 11");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 12") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 12") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 12") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 12") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[12] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[12] >= 0 then
                    RestLine_LT."Field 12" := Format(QtyInventory_L - ZM_L - Summary_L[12])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 12");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 13") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 13") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 13") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 13") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[13] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[13] >= 0 then
                    RestLine_LT."Field 13" := Format(QtyInventory_L - ZM_L - Summary_L[13])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 13");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 14") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 14") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 14") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 14") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[14] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[14] >= 0 then
                    RestLine_LT."Field 14" := Format(QtyInventory_L - ZM_L - Summary_L[14])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 14");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 15") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 15") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 15") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 15") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[15] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[15] >= 0 then
                    RestLine_LT."Field 15" := Format(QtyInventory_L - ZM_L - Summary_L[15])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 16");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 16") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 16") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 16") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 16") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[16] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[16] >= 0 then
                    RestLine_LT."Field 16" := Format(QtyInventory_L - ZM_L - Summary_L[16])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 16");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 17") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 17") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 17") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 17") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[17] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[17] >= 0 then
                    RestLine_LT."Field 17" := Format(QtyInventory_L - ZM_L - Summary_L[17])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 17");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 18") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 18") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 18") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 18") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[18] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[18] >= 0 then
                    RestLine_LT."Field 18" := Format(QtyInventory_L - ZM_L - Summary_L[18])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 18");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 19") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 19") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 19") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 19") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[19] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[19] >= 0 then
                    RestLine_LT."Field 19" := Format(QtyInventory_L - ZM_L - Summary_L[19])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 19");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 20") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 20") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 20") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 20") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[20] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[20] >= 0 then
                    RestLine_LT."Field 20" :=  Format(QtyInventory_L - ZM_L - Summary_L[20])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 20");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 21") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 21") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 21") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 21") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[21] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[21] >= 0 then
                    RestLine_LT."Field 21" := Format(QtyInventory_L - ZM_L - Summary_L[21])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 21");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 22") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 22") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 22") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 22") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[22] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[22] >= 0 then
                    RestLine_LT."Field 22" := Format(QtyInventory_L - ZM_L - Summary_L[22])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 22");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 23") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 23") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 23") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 23") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[23] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[23] >= 0 then
                    RestLine_LT."Field 23" := Format(QtyInventory_L - ZM_L - Summary_L[23])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 23");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 24") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 24") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 24") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 24") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[24] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[24] >= 0 then
                    RestLine_LT."Field 24" := Format(QtyInventory_L - ZM_L - Summary_L[24])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 24");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 25") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 25") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 25") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 25") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[25] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[25] >= 0 then
                    RestLine_LT."Field 25" := Format(QtyInventory_L - ZM_L - Summary_L[25])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 25");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 26") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 26") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 26") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 26") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[26] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[26] >= 0 then
                    RestLine_LT."Field 26" := Format(QtyInventory_L - ZM_L - Summary_L[26])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 26");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 27") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 27") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 27") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 27") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[27] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[27] >= 0 then
                    RestLine_LT."Field 27" := Format(QtyInventory_L - ZM_L - Summary_L[27])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 27");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 28") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 28") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 28") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 28") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[28] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[28] >= 0 then
                    RestLine_LT."Field 28" := Format(QtyInventory_L - ZM_L - Summary_L[28])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 28");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 29") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 29") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 29") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 29") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[29] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[29] >= 0 then
                    RestLine_LT."Field 29" := Format(QtyInventory_L - ZM_L - Summary_L[29])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 29");
         
-               IF  EVALUATE(QtyInventory_L,InventorLine_LT."Field 30") then begin
-                 if not EVALUATE(ZM_L,DistributedLine_LT."Field 30") THEN
+               if  Evaluate(QtyInventory_L,InventorLine_LT."Field 30") then begin
+                 if not Evaluate(ZM_L,DistributedLine_LT."Field 30") then
                    ZM_L := 0;
-                 IF QtyInventory_L - ZM_L - Summary_L[30] >= 0 THEN
+                 if QtyInventory_L - ZM_L - Summary_L[30] >= 0 then
                    RestLine_LT."Field 30" := Format(QtyInventory_L - ZM_L - Summary_L[30])
-                 ELSE
-                   IF QtyInventory_L >= 0 THEN
+                 else
+                   if QtyInventory_L >= 0 then
                      Error(Text5079200_G);
-               END ELSE
+               end else
                  Clear(RestLine_LT."Field 30");
                RestLine_LT.Modify();
              end;
@@ -5799,7 +5799,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionLine1_GT.Reset();
         DistributionLine1_GT.SetRange("Distribution No.","No.");
         DistributionLine1_GT.SetRange("Line Type",DistributionLine1_GT."Line Type"::Rest);
-        IF DistributionLine1_GT.Find('-') THEN
+        if DistributionLine1_GT.Find('-') then
           REPEAT
             RR1_GTR.OPEN(Database::"Distribution Line Purchase");
             RR1_GTR.GetTable(DistributionLine1_GT);
@@ -5836,7 +5836,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             PurchLine_GT.SetRange("Size Run",DistributionLine_GT."Size Run");
             PurchLine_GT.SetRange(Colour,Colour);
             PurchLine_GT.SetRange("Location Code","Distribute from Location Code");
-            IF Field_GT.Find('-') THEN
+            if Field_GT.Find('-') then
               REPEAT
                 Clear(temp1_G);
                 Clear(temp2_G);
@@ -5846,40 +5846,40 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 Clear(temp6_G);
                 Clear(temp7_G);
                 FR1_G := RR1_GTR.Field(Field_GT."No.");
-                temp1_G := FR1_G.VALUE;
+                temp1_G := FR1_G.Value();
                 FR2_G := RR2_GTR.Field(Field_GT."No.");
-                temp2_G := FR2_G.VALUE;
+                temp2_G := FR2_G.Value();
                 FR3_G := RR3_GTR.Field(Field_GT."No.");
-                temp3_G := FR3_G.VALUE;
+                temp3_G := FR3_G.Value();
                 FR4_G := RR4_GTR.Field(Field_GT."No.");
-                temp4_G := FR4_G.VALUE;
-                IF temp2_G <> '' then begin
+                temp4_G := FR4_G.Value();
+                if temp2_G <> '' then begin
                   PurchLine_GT.SetRange(Size,temp2_G);
-                  if not PurchLine_GT.Find('-') THEN
+                  if not PurchLine_GT.Find('-') then
                     Error(Text5079207_G);
-                  IF PurchLine_GT.Count() > 1 THEN
+                  if PurchLine_GT.Count() > 1 then
                     Message(Text5079208_G);
-                  IF temp1_G <> '' THEN
-                    IF EVALUATE(temp5_G,temp1_G) then begin
+                  if temp1_G <> '' then
+                    if Evaluate(temp5_G,temp1_G) then begin
                       PurchLine_GT.Validate(Quantity,PurchLine_GT.Quantity - temp5_G);
                       PurchLine_GT.Modify();
-                      IF PurchLine_GT.Quantity = 0 THEN
+                      if PurchLine_GT.Quantity = 0 then
                         PurchLine_GT.Delete(true);
-                      FR1_G.VALUE('');
-                      IF temp3_G <> '' THEN
-                        if not EVALUATE(temp6_G,temp3_G) THEN
+                      FR1_G.Value('');
+                      if temp3_G <> '' then
+                        if not Evaluate(temp6_G,temp3_G) then
                           Error(Text5079209_G,temp3_G);
-                      FR3_G.VALUE(FORMAT(temp6_G - temp5_G));
-                      IF temp4_G <> '' THEN
-                        if not EVALUATE(temp7_G,temp4_G) THEN
+                      FR3_G.Value(FORMAT(temp6_G - temp5_G));
+                      if temp4_G <> '' then
+                        if not Evaluate(temp7_G,temp4_G) then
                           Error(Text5079210_G,temp4_G);
-                      FR4_G.VALUE(FORMAT(temp7_G - temp5_G));
-                    END ELSE
+                      FR4_G.Value(FORMAT(temp7_G - temp5_G));
+                    end else
                       Error(Text5079211_G,temp1_G);
                 end;
               until Field_GT.Next() = 0;
             FR1_G := RR1_GTR.Field(23);
-            FR1_G.VALUE(false);
+            FR1_G.Value(false);
             RR1_GTR.Modify();
             RR3_GTR.Modify();
             RR4_GTR.Modify();
@@ -5913,10 +5913,10 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistribLinePurch_LT.SetRange("Allocation Type",DistribHeadPurch_PT."Allocation Type");
         DistribLinePurch_LT.SetRange("Distribution No.",DistribHeadPurch_PT."No.");
         DistribLinePurch_LT.SetRange("Line Type",DistribLinePurch_LT."Line Type"::Branch);
-        DistribLinePurch_LT.SetRange("Direct Shipment",TRUE);
-        DistribLinePurch_LT.SetRange("Order Created",FALSE);
-        IF DistribLinePurch_LT.Find('-') THEN REPEAT   // DistribLinePurch Schleife
-          OrderCreated_G := FALSE;
+        DistribLinePurch_LT.SetRange("Direct Shipment",true);
+        DistribLinePurch_LT.SetRange("Order Created",false);
+        if DistribLinePurch_LT.Find('-') then REPEAT   // DistribLinePurch Schleife
+          OrderCreated_G := false;
           Location_LT.Get(DistribLinePurch_LT."Location Code");
           SourcePurchHead_LT.Get(SourcePurchHead_LT."Document Type"::Order,DistribHeadPurch_PT."Source Document No.");
           // Größenzeile Finden
@@ -5930,15 +5930,15 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
           RR1_GTR.GetTable(DistribLinePurch_LT);
           RR2_GTR.GetTable(DistribLineSize_LT);
           Field_GT.SetRange("No.",200,299);
-          IF Field_GT.Find('-') THEN REPEAT
+          if Field_GT.Find('-') then REPEAT
             FR1_G := RR1_GTR.Field(Field_GT."No.");
-            Temp1_G := FR1_G.VALUE;
+            Temp1_G := FR1_G.Value();
             FR2_G := RR2_GTR.Field(Field_GT."No.");
-            Temp2_G := FR2_G.VALUE;
-            IF EVALUATE(QtyToDistribute_L,Temp1_G) AND
+            Temp2_G := FR2_G.Value();
+            if Evaluate(QtyToDistribute_L,Temp1_G) AND
               (QtyToDistribute_L > 0) AND
               (Temp2_G <> '')
-            THEN
+            then
               CreateOrder(Temp2_G,Temp1_G,DistribLineSize_LT,SourcePurchHead_LT,DistribLinePurch_LT,DistribHeadPurch_PT);
           until Field_GT.Next() = 0;
           SourcePurchHead_LT."Attached to Order" := SourcePurchHead_LT."No.";
@@ -5947,13 +5947,13 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
           SourceOrderLine_LT.SetCurrentKey("Document Type","Document No.",Type);
           SourceOrderLine_LT.SetRange("Document Type",SourcePurchHead_LT."Document Type");
           SourceOrderLine_LT.SetRange("Document No.",SourcePurchHead_LT."No.");
-          IF SourceOrderLine_LT.Find('-') THEN
+          if SourceOrderLine_LT.Find('-') then
             SourceOrderLine_LT.ModifyAll("Attached to Order No.",SourcePurchHead_LT."No.");
-          IF OrderCreated_G then begin
-            DistribLinePurch_LT."Order Created" := TRUE;
+          if OrderCreated_G then begin
+            DistribLinePurch_LT."Order Created" := true;
             DistribLinePurch_LT."Source Document No." := NewPurchHead_GT."No.";
           end;
-          DistribLinePurch_LT.Stored := TRUE;
+          DistribLinePurch_LT.Stored := true;
           DistribLinePurch_LT.Modify();
         until DistribLinePurch_LT.Next() = 0;
         
@@ -5961,7 +5961,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistribLinePurch_LT.SetRange("Allocation Type",DistribHeadPurch_PT."Allocation Type");
         DistribLinePurch_LT.SetRange("Distribution No.",DistribHeadPurch_PT."No.");
         DistribLinePurch_LT.SetRange("Line Type",DistribLinePurch_LT."Line Type"::Branch);
-        IF DistribLinePurch_LT.Find('-') THEN REPEAT
+        if DistribLinePurch_LT.Find('-') then REPEAT
           Location_LT.Get(DistribLinePurch_LT."Location Code");
           SourcePurchHead_LT.Get(SourcePurchHead_LT."Document Type"::Order,DistribHeadPurch_PT."Source Document No.");
           // Größenzeile Finden
@@ -5975,13 +5975,13 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
           RR1_GTR.GetTable(DistribLinePurch_LT);
           RR2_GTR.GetTable(DistribLineSize_LT);
           Field_GT.SetRange("No.",200,299);
-          IF (Field_GT.Find('-')) AND
+          if (Field_GT.Find('-')) AND
             (NOT DistribLinePurch_LT."Direct Shipment")
-          THEN REPEAT
+          then REPEAT
             FR1_G := RR1_GTR.Field(Field_GT."No.");
-            Temp1_G := FR1_G.VALUE;
+            Temp1_G := FR1_G.Value();
             FR2_G := RR2_GTR.Field(Field_GT."No.");
-            Temp2_G := FR2_G.VALUE;
+            Temp2_G := FR2_G.Value();
           until Field_GT.Next() = 0;
         until DistribLinePurch_LT.Next()=0;
         RR1_GTR.Close();
@@ -5991,9 +5991,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistribLinePurch_LT.Reset();
         DistribLinePurch_LT.SetRange("Allocation Type",DistribHeadPurch_PT."Allocation Type");
         DistribLinePurch_LT.SetRange("Distribution No.",DistribHeadPurch_PT."No.");
-        DistribLinePurch_LT.ModifyAll(Stored,TRUE);
+        DistribLinePurch_LT.ModifyAll(Stored,true);
         
-        DistribHeadPurch2_LT.Stored := TRUE;
+        DistribHeadPurch2_LT.Stored := true;
         DistribHeadPurch2_LT.Modify();
         */
 

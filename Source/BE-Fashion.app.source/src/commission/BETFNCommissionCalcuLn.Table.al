@@ -187,9 +187,9 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document No.';
-            TableRelation = IF ("Source Document Type" = CONST("Sales Invoice")) "Sales Invoice Header"
-            ELSE
-            IF ("Source Document Type" = CONST("Sales Credit Memo")) "Sales Cr.Memo Header";
+            TableRelation = if ("Source Document Type" = CONST("Sales Invoice")) "Sales Invoice Header"
+            else
+            if ("Source Document Type" = CONST("Sales Credit Memo")) "Sales Cr.Memo Header";
         }
         field(24; "Source Document Line No."; Integer)
         {
@@ -316,11 +316,11 @@ table 5079328 "BET FN Commission Calcu Ln"
 
                 // statt:
                 // // beterna MTH 02.05.18...
-                // IF "Currency Code (Document)" <> '' then begin
+                // if "Currency Code (Document)" <> '' then begin
                 //  Currency_LT.Get("Currency Code (Document)");
                 //  Currency_LT.TestField("Amount Rounding Precision");
                 //
-                // END ELSE
+                // end else
                 //  Currency_LT.InitRoundingPrecision();
                 //
                 // "Base Amount" := Round("Base Amount",Currency_LT."Amount Rounding Precision");
@@ -443,7 +443,7 @@ table 5079328 "BET FN Commission Calcu Ln"
                 //Änderungen auf alle Zeilen zum gleichen Herkunftsbeleg durchführen
                 TestCommissionHeader("Document No.");
 
-                //TESTFIELD(Indentation);   //nur auf Unterzeilen zu setzen -> sonst unschöne mögliche Effekte bei der Aktualisierung der Beträge der Summenzeile
+                //TestField(Indentation);   //nur auf Unterzeilen zu setzen -> sonst unschöne mögliche Effekte bei der Aktualisierung der Beträge der Summenzeile
                 if Indentation = 0 then begin
                     CommissionLine_LT.Reset();
                     CommissionLine_LT.SetRange("Document No.", "Document No.");

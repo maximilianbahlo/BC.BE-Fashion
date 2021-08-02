@@ -21,7 +21,7 @@ page 5407687 "BET FN MDE Bin Contents"
                 {
                     ApplicationArea = All;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     ToolTip = 'Specifies the Bin Description where the item located.';
                 }
                 field("Zone Code"; Rec."Zone Code")
@@ -35,7 +35,7 @@ page 5407687 "BET FN MDE Bin Contents"
                     Caption = 'physically Inventory';
                     ShowCaption = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     ToolTip = 'Specifies the current Inventory where the item located.';
                 }
                 field("Colour Description"; Rec."BET FN Colour Description")

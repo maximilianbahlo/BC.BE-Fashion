@@ -977,7 +977,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         end;
 
 
-        //IF ISSERVICETIER THEN
+        //if ISSERVICETIER then
         SetFieldsEditable();
         FieldsFormat();
     end;

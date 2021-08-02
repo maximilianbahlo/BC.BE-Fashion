@@ -238,7 +238,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         EAN_LT.SetCurrentKey("Item No.","Variant Code");
         EAN_LT.SetRange("Item No.",PostedWhseReceiptLine_PT."Item No.");
         EAN_LT.SetRange("Variant Code",PostedWhseReceiptLine_PT."Variant Code");
-        IF EAN_LT.FindFirst() THEN
+        if EAN_LT.FindFirst() then
           AdviceLine_PT."EAN-Code" := EAN_LT.Code;
         */
 
@@ -438,10 +438,10 @@ codeunit 5079203 "BET FN Advice Mgt"
                 //statt:
                 //AdviceLine_LT."Quantity Received Total" := AdviceLine_LT."Quantity Received Total" + AdviceLine_LT."Qty. to Receive Total";
                 //AdviceLine_LT."Outstanding Quantity" := AdviceLine_LT."Outstanding Quantity" - AdviceLine_LT."Qty. to Receive Total";
-                //IF AdviceLine_LT."Outstanding Quantity" < 0 THEN
+                //if AdviceLine_LT."Outstanding Quantity" < 0 then
                 //  AdviceLine_LT."Outstanding Quantity" := 0;
                 //
-                //if not FinishAdviceAfterTransfer_L THEN  //BEDAV DAN 22.11.16 Nur zurücksetzen wenn Avis nicht abgeschlossen wird, sonst sind im geb. Avis keine Liefermengen
+                //if not FinishAdviceAfterTransfer_L then  //BEDAV DAN 22.11.16 Nur zurücksetzen wenn Avis nicht abgeschlossen wird, sonst sind im geb. Avis keine Liefermengen
                 //  AdviceLine_LT."Qty. to Receive Total" := 0;
                 //...BEDAV FD 01.02.17
                 AdviceLine_LT.Modify();
@@ -612,7 +612,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         //BEDAV DAN 22.11.16 wenn Finish-Haken gesetzt ist, muss keine Prüfung auf Qty. to Receive Total erfolgen
         //Feld wird wg. passender Werte im gebuchten Beleg bei Abschluss nicht zurückgesetzt
         if not AdviceLine_LT.IsEmpty() and not SkipCheckQtyToReceive_P then
-            //if not AdviceLine_LT.IsEmpty() THEN
+            //if not AdviceLine_LT.IsEmpty() then
             Error(QtyToShipNotZeroErr);
 
         AdviceLine_LT.SetRange("Qty. to Receive Total");
@@ -1301,7 +1301,7 @@ codeunit 5079203 "BET FN Advice Mgt"
     procedure SetCreateAdviceFlagOnValidate(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var xWarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
         if (WarehouseReceiptHeader."Location Code" <> xWarehouseReceiptHeader."Location Code")
-            AND (WarehouseReceiptHeader."Location Code" <> '') then
+            and (WarehouseReceiptHeader."Location Code" <> '') then
             SetCreateAdviceFlag(WarehouseReceiptHeader);
     end;
 

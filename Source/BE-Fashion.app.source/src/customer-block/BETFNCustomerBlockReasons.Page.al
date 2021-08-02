@@ -31,7 +31,7 @@ page 5407776 "BET FN Customer Block Reasons"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Customers.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field(Disabled; Rec.Disabled)
                 {

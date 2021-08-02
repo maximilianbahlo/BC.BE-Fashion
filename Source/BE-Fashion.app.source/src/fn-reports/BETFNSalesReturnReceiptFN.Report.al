@@ -1138,8 +1138,8 @@ report 5079231 "BET FN Sales Return Receipt FN"
             end;
 
         // BEDAV USC 14.09.16
-        // IF PrintItemPicture_G THEN
-        //  Item_GT.SETAUTOCALCFIELDS(Picture);
+        // if PrintItemPicture_G then
+        //  Item_GT.SetAutoCalcFields(Picture);
     end;
 
     var

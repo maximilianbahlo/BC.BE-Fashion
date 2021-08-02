@@ -346,9 +346,9 @@ table 5079231 "BET FN Job Queue Statistic"
     begin
         //BEDAV CLI 29.08.16 TODO
         /*
-        IF JobQueueStatistic_PTT."Company Name" <> '' THEN
-          JobQueue_LT.CHANGECOMPANY(JobQueueStatistic_PTT."Company Name");
-        IF JobQueue_LT.FindSet() then begin
+        if JobQueueStatistic_PTT."Company Name" <> '' then
+          JobQueue_LT.ChangeCompany(JobQueueStatistic_PTT."Company Name");
+        if JobQueue_LT.FindSet() then begin
           RecRef_L.GetTable(JobQueueStatistic_PTT);
           REPEAT
             if not JobQueueStatisticFieldNo_PTT.Get(JobQueue_LT.Code) then begin
@@ -357,23 +357,23 @@ table 5079231 "BET FN Job Queue Statistic"
               JobQueueStatisticFieldNo_PTT."Queue Code" := JobQueue_LT.Code;
               JobQueueStatisticFieldNo_PTT."Field No." := ThisFieldNo_L;
               JobQueueStatisticFieldNo_PTT.Insert();
-            END ELSE
+            end else
               ThisFieldNo_L := JobQueueStatisticFieldNo_PTT."Field No.";
         
-            JobQueueEntry_LT.CHANGECOMPANY(JobQueueStatistic_PTT."Company Name");
-            IF JobQueue_LT."Job Queue Category Filter" <> '' THEN
+            JobQueueEntry_LT.ChangeCompany(JobQueueStatistic_PTT."Company Name");
+            if JobQueue_LT."Job Queue Category Filter" <> '' then
               JobQueueEntry_LT.SetFilter("Job Queue Category Code",JobQueue_LT."Job Queue Category Filter");
         
             JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Ready);
             FieldRef_L := RecRef_L.Field(100 + ThisFieldNo_L);  // Entry Count
-            FieldRef_L.VALUE(JobQueueEntry_LT.COUNT);
+            FieldRef_L.Value(JobQueueEntry_LT.COUNT);
         
             JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Error);
             FieldRef_L := RecRef_L.Field(200 + ThisFieldNo_L);  // Error Count
-            FieldRef_L.VALUE(JobQueueEntry_LT.COUNT);
+            FieldRef_L.Value(JobQueueEntry_LT.COUNT);
         
             FieldRef_L := RecRef_L.Field(300 + ThisFieldNo_L);  // Started
-            FieldRef_L.VALUE(JobQueue_LT.Started);
+            FieldRef_L.Value(JobQueue_LT.Started);
         
           until JobQueue_LT.Next()=0;
           RecRef_L.Modify();

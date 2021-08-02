@@ -50,7 +50,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     Caption = 'Size Run';
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field(Price; Rec.Price)
                 {
@@ -859,7 +859,7 @@ page 5232625 "BET FN Price Mgt Matrix"
             until SizesAssigned_LT.Next() = 0;
 
             // beterna CLI 19.05.20 #1405...
-            // statt: for FieldNo_L := (FIELDNO("Field 1") + Counter_L) to (FIELDNO("Field 20") + 1) do begin
+            // statt: for FieldNo_L := (FieldNo("Field 1") + Counter_L) to (FieldNo("Field 20") + 1) do begin
             for FieldNo_L := (Rec.FieldNo("Field 1") + Counter_L) to (Rec.FieldNo("Field 40") + 1) do begin
                 // ...beterna CLI 19.05.20
                 SizeCaption_G[Counter_L] := '11,' + '' + ',' + '1' + ',' + ' ';

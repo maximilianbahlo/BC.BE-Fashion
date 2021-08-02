@@ -252,7 +252,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         // with WhseShptLine do
         case WhseShptLine."Source Type" of
-            DATABASE::"Sales Line":
+            Database::"Sales Line":
                 begin
                     IsHandled := false;
                     OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(SalesHeader, WhseShptLine, ValidatePostingDate, IsHandled);
@@ -319,7 +319,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                         // ... BE-Fashion
                     end;
                 end;
-            DATABASE::"Purchase Line": // Return Order
+            Database::"Purchase Line": // Return Order
                 begin
                     if (PurchHeader."Posting Date" = 0D) or
                         (PurchHeader."Posting Date" <> WhseShptHeader."Posting Date")
@@ -352,7 +352,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     if ModifyHeader then
                         PurchHeader.Modify();
                 end;
-            DATABASE::"Transfer Line":
+            Database::"Transfer Line":
                 begin
                     if (TransHeader."Posting Date" = 0D) or
                         (TransHeader."Posting Date" <> WhseShptHeader."Posting Date")
@@ -396,7 +396,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     if ModifyHeader then
                         TransHeader.Modify();
                 end;
-            DATABASE::"Service Line":
+            Database::"Service Line":
                 begin
                     if (ServiceHeader."Posting Date" = 0D) or (ServiceHeader."Posting Date" <> WhseShptHeader."Posting Date") then begin
                         ReleaseServiceDocument.Reopen(ServiceHeader);
@@ -754,7 +754,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     QtyPickedBase := 0;
                     WhseItemTrkgLine.SetCurrentKey("Serial No.", "Lot No.");
                     WhseItemTrkgLine.SetTrackingFilterFromReservEntry(ReservationEntry);
-                    WhseItemTrkgLine.SetSourceFilter(DATABASE::"Warehouse Shipment Line", -1, WhseShptLine."No.", WhseShptLine."Line No.", false);
+                    WhseItemTrkgLine.SetSourceFilter(Database::"Warehouse Shipment Line", -1, WhseShptLine."No.", WhseShptLine."Line No.", false);
                     if WhseItemTrkgLine.Find('-') then
                         repeat
                             QtyPickedBase := QtyPickedBase + WhseItemTrkgLine."Qty. Registered (Base)";

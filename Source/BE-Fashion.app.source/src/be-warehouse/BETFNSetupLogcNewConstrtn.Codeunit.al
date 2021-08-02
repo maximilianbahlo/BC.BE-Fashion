@@ -13,12 +13,12 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
 
     trigger OnRun()
     begin
-        //!!CreateDummyInventoryForZone('03','RS','4711',TRUE);
-        //!!SetMinMaxValuesForBinContents('03','KM','',TRUE,TRUE,TRUE);
+        //!!CreateDummyInventoryForZone('03','RS','4711',true);
+        //!!SetMinMaxValuesForBinContents('03','KM','',true,true,true);
 
 
         /*
-        if not Confirm('Start Verarbeitung zur Initialisierung! Fortfahren?',FALSE) THEN
+        if not Confirm('Start Verarbeitung zur Initialisierung! Fortfahren?',false) then
           exit;
         
         "00-ScanLogistiktSetupEinricht";
@@ -100,40 +100,40 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
     //     NoSeries_LT: Record "No. Series";
     begin
         /*
-        ScanlogisticSetup_LT.GET;
+        ScanlogisticSetup_LT.Get();
         
         //Behälter
         Clear(NoSeries_LT);
-        CreateNoSeriesCode(NoSeries_LT,'Behälter','Behälter',TRUE,FALSE);
+        CreateNoSeriesCode(NoSeries_LT,'Behälter','Behälter',true,false);
         CreateNoSeriensLine(NoSeries_LT,'B000001');                                        //7 Stellen laut Basiskonzept
         ScanlogisticSetup_LT."Loading Box Nos." := NoSeries_LT.Code;
         
         //Paletten
         Clear(NoSeries_LT);
-        CreateNoSeriesCode(NoSeries_LT,'Palette','Palette',TRUE,FALSE);
+        CreateNoSeriesCode(NoSeries_LT,'Palette','Palette',true,false);
         CreateNoSeriensLine(NoSeries_LT,'P00001');                                        //6 Stellen laut Basiskonzept
         ScanlogisticSetup_LT."Palette Nos." := NoSeries_LT.Code;
         
         //Kommissioniergruppen
-        FashionSetup_LT.GET;
+        FashionSetup_LT.Get();
         Clear(NoSeries_LT);
-        CreateNoSeriesCode(NoSeries_LT,'KOM-GRP','Kommiss. Gruppe',TRUE,FALSE);
+        CreateNoSeriesCode(NoSeries_LT,'KOM-GRP','Kommiss. Gruppe',true,false);
         CreateNoSeriensLine(NoSeries_LT,'KG000001');
         FashionSetup_LT."Picking Group Nos." := NoSeries_LT.Code;
         
         //Umkartons
-        CreateNoSeriesCode(NoSeries_LT,'UMKARTON','Umkartons',TRUE,FALSE);
+        CreateNoSeriesCode(NoSeries_LT,'UMKARTON','Umkartons',true,false);
         CreateNoSeriensLine(NoSeries_LT,'UK00000001');
         ScanlogisticSetup_LT."Covering Box Nos." := NoSeries_LT.Code;
         
         //Pakete (Kundenkartons)
-        CreateNoSeriesCode(NoSeries_LT,'KARTON','Karton Versand',TRUE,FALSE);
+        CreateNoSeriesCode(NoSeries_LT,'KARTON','Karton Versand',true,false);
         CreateNoSeriensLine(NoSeries_LT,'K00000001');
         ScanlogisticSetup_LT."Packages Nos." := NoSeries_LT.Code;
         
         
         //Multiorder Nr. Serie
-        CreateNoSeriesCode(NoSeries_LT,'MULTIORDER','Multi Order',TRUE,FALSE);
+        CreateNoSeriesCode(NoSeries_LT,'MULTIORDER','Multi Order',true,false);
         CreateNoSeriensLine(NoSeries_LT,'MO0000001');
         ScanlogisticSetup_LT."Multiorder Nos" := NoSeries_LT.Code;
         
@@ -169,9 +169,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
     //     UserSetup_LT: Record "User Setup";
     begin
         // if UserSetup_LT.Get('TOP99') then begin
-        //!!UserSetup_LT."Super User Whse. Logistic" := TRUE;
-        //!!UserSetup_LT."Whse. Pos. & Neg. Adj. allowed" := TRUE;
-        //!!UserSetup_LT."Whse. Inventory allowed" := TRUE;
+        //!!UserSetup_LT."Super User Whse. Logistic" := true;
+        //!!UserSetup_LT."Whse. Pos. & Neg. Adj. allowed" := true;
+        //!!UserSetup_LT."Whse. Inventory allowed" := true;
         //!!UserSetup_LT.Modify();
         // end;
     end;
@@ -289,7 +289,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         end;
 
         //Fashion Felder
-        //!!Location_LT.Activ := TRUE;
+        //!!Location_LT.Activ := true;
         Location_LT."BET FN Main Warehouse" := true;
         Location_LT."BET FN Advice Def Target Loc" := '03A';
 
@@ -483,7 +483,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Zonenanlegen(Location_LT.Code, 'WA', 'Warenausgangszone', 'WA', '001', 0, false, false, false, false, false, 0);
 
         //Übergabezone Spezialkunden
-        //!!Zonenanlegen(Location_LT.Code,'SK','Übergabezone Spezialkunden','MAN','001',0,false,false,TRUE,0);
+        //!!Zonenanlegen(Location_LT.Code,'SK','Übergabezone Spezialkunden','MAN','001',0,false,false,true,0);
 
         //Kommissionierzone Spezialkunden
         Zonenanlegen(Location_LT.Code, 'KS', 'Kommissionierzone Spezialkdn.', 'KOM', '001', 40, false, false, true, false, false, 0);
@@ -671,7 +671,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Location_LT.Validate("Receipt Bin Code", 'WE000001');
         Location_LT.Validate("Shipment Bin Code", 'WA000001');
         Location_LT.Validate("Adjustment Bin Code", 'AG000001');
-        //!!Location_LT.validate("Cross-Dock Bin Code");
+        //!!Location_LT.Validate("Cross-Dock Bin Code");
         Location_LT.Validate("BET FN Purchase Ret Bin Code", 'WE000002');
         Location_LT.Validate("BET FN Sales Return Bin Code", 'WA000002');
 
@@ -729,7 +729,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Location_LT.Validate("Receipt Bin Code", 'ME000001');
         Location_LT.Validate("Shipment Bin Code", 'MW000001');
         Location_LT.Validate("Adjustment Bin Code", 'MA000001');
-        //!!Location_LT.validate("Cross-Dock Bin Code");
+        //!!Location_LT.Validate("Cross-Dock Bin Code");
         Location_LT.Modify();
 
         Message('Errichte Stellplätze fertig.');

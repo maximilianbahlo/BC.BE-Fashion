@@ -35,7 +35,7 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
         // Buchung CU 80 ohne COMMIT.
         SalesSetup_LT.Get();
         if SalesSetup_LT."Post with Job Queue" then
-            //SalesSetup_LT.TestField("Post with Job Queue",FALSE); // SalesPostViaJobQueue_LC bucht ohne Commit - daher vorerst keine Unterstützung
+            //SalesSetup_LT.TestField("Post with Job Queue",false); // SalesPostViaJobQueue_LC bucht ohne Commit - daher vorerst keine Unterstützung
             Error(FunctionalityNotSupportedErr)
         // SalesPostViaJobQueue_LC.EnqueueSalesDoc(SalesHeader_PT)
         else

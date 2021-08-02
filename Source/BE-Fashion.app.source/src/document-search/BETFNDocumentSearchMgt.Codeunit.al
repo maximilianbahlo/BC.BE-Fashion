@@ -2234,7 +2234,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
           //Receipt
           PurchRcptHeader_LT.Reset();
           PurchRcptHeader_LT.SetRange("Order No.",PurchHeader_PT."No.");
-          IF PurchRcptHeader_LT.Find('-') then begin
+          if PurchRcptHeader_LT.Find('-') then begin
             REPEAT
               NextEntryNo_L += 1;
               DocumentSearch_PT.Init();
@@ -2261,7 +2261,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
           //Invoice
           PurchInvoiceHeader_LT.Reset();
           PurchInvoiceHeader_LT.SetRange("Order No.",PurchHeader_PT."No.");
-          IF PurchInvoiceHeader_LT.Find('-') then begin
+          if PurchInvoiceHeader_LT.Find('-') then begin
             REPEAT
               NextEntryNo_L += 1;
               DocumentSearch_PT.Init();
@@ -4135,7 +4135,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             PostedAdviceHeader_LT.SetFilter("Vendor Invoice No.", GetFilterString(DocumentSearch_PT.GetFilter("Vendor Invoice No. Filter")));
 
         /* ML THK 13.04.12
-        IF SearchTable_PT.GetFilter("Season Filter") <> '' then begin
+        if SearchTable_PT.GetFilter("Season Filter") <> '' then begin
           PostedAdviceHeader_LT.SetFilter("Order Season",GetFilterString(SearchTable_PT.GetFilter("Season Filter")));
         end;
         */

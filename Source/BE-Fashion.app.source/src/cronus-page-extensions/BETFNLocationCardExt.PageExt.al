@@ -27,7 +27,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 ApplicationArea = All;
                 Tooltip = 'Specifies if a check of the Unit Cost is not necessary, e.g. if you want to post a positive adjustment without unit costs.';
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
             }
             field("BET FN Loc Gr Fltr Ut Cst Calc"; Rec."BET FN Loc Gr Fltr Ut Cst Calc")
             {
@@ -39,7 +39,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 ApplicationArea = All;
                 Tooltip = 'Specifies if Posting is not allowed.';
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
             }
         }
 

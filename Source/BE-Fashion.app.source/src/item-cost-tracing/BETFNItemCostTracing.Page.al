@@ -337,12 +337,12 @@ page 5407749 "BET FN Item Cost Tracing"
         ItemLedgEntry.CalcFields("Cost Amount (Actual)", "Cost Amount (Expected)");
         TempAvgCostCalcOverview."Cost Amount (Actual)" := ItemLedgEntry."Cost Amount (Actual)";
         TempAvgCostCalcOverview."Cost Amount (Expected)" := ItemLedgEntry."Cost Amount (Expected)";
-        //IF (Quantity <> "Traced Quantity") AND CollectItemLedgEntryInChain(ItemLedgEntry,TempPrevItemLedgEntry) then begin
+        //if (Quantity <> "Traced Quantity") and CollectItemLedgEntryInChain(ItemLedgEntry,TempPrevItemLedgEntry) then begin
         //  TotalCostAmountActual := 0;
         //  TotalCostAmountExpected := 0;
         //  TotalQuantity := 0;
         //
-        //  IF TempPrevItemLedgEntry.FindSet() THEN
+        //  if TempPrevItemLedgEntry.FindSet() then
         //    REPEAT
         //      GetCostAmount(TempPrevItemLedgEntry,CostAmountActual,CostAmountExpected,IndirCostAmountActual,IndirCostAmountExpected);
         //      TotalQuantity := TotalQuantity + TempPrevItemLedgEntry.Quantity;

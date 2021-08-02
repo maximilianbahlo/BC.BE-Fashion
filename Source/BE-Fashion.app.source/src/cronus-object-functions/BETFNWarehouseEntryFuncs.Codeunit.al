@@ -33,7 +33,7 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         WarehouseEntry_PT."BET FN Colour" := WarehouseJournalLine_PT."BET FN Colour";
         WarehouseEntry_PT."BET FN Item Category Code" := WarehouseJournalLine_PT."BET FN Item Category Code";
         // beterna MTH 13.03.18 ...
-        //statt: WarehouseEntry_PT.Open := TRUE;
+        //statt: WarehouseEntry_PT.Open := true;
         WarehouseEntry_PT."BET FN Open" := (WarehouseEntry_PT.Quantity <> 0);
         // ... beterna MTH 13.03.18
         WarehouseEntry_PT."BET FN Positive" := (WarehouseEntry_PT.Quantity > 0);

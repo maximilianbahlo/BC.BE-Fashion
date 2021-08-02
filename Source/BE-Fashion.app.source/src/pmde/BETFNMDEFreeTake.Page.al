@@ -335,7 +335,7 @@ page 5407677 "BET FN MDE Free Take"
                 ErrorOption_G := ErrorOption_G::"Fehler in CU";
             end;
 
-            if not TempMDEProcess_GTT."Is Cancel" then begin  // IF (NOT HasError_L) AND (ScannedValueIs_G = ScannedValueIs_G::EAN) THEN BEGIN
+            if not TempMDEProcess_GTT."Is Cancel" then begin  // if (NOT HasError_L) and (ScannedValueIs_G = ScannedValueIs_G::EAN) then begin
                 CurrPage.BETADDToggleSwitch.Text('Storno');
                 CurrPage.BETADDToggleSwitch.Enable();
                 CurrPage.BETADDToggleSwitch.State(false);

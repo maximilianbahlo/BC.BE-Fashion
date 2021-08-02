@@ -74,7 +74,7 @@ page 5232688 "BET FN In Season Subpage"
                     Tooltip = 'Specifies the Reference Price.';
                     Caption = 'Reference Price';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
             }
             group(Statistics)

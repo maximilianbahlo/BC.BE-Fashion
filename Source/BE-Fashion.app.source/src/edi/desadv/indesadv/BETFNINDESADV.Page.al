@@ -327,7 +327,7 @@ page 5079493 "BET FN IN DESADV"
                         WarehouseReceipts_LP: Page "Warehouse Receipts";
                     begin
                         WarehouseReceiptHeader_LT.Reset();
-                        WarehouseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header"); //Statt: SETRANGE("Created from IN DESADV",TRUE); // BEDAV BL 27.05.2016
+                        WarehouseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header"); //Statt: SETRANGE("Created from IN DESADV",true); // BEDAV BL 27.05.2016
                         WarehouseReceiptHeader_LT.SetRange("BET FN Source No", Rec."No."); // statt: SETRANGE("IN DESADV No.","No."); //BEDAV BL 27.05.2016
 
                         Clear(WarehouseReceipts_LP);

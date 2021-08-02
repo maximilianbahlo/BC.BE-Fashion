@@ -128,7 +128,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
-        //WarehouseEmployee_LT.SETRANGE(Default,TRUE);
+        //WarehouseEmployee_LT.SetRange(Default,true);
         if WarehouseEmployee_LT.FindFirst() then begin
             if WarehouseEmployee_LT.Count = 1 then begin
                 if Location_LT.Get(WarehouseEmployee_LT."Location Code") then

@@ -30,11 +30,11 @@ table 5138709 "BET FN Collection Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Code';
-            TableRelation = IF ("Source Typ" = CONST(Abteilung)) "BET FN Division"
-            ELSE
-            IF ("Source Typ" = CONST(Haupwarengruppe)) "BET FN Main Waregroup"
-            ELSE
-            IF ("Source Typ" = CONST(Warengruppe)) "Item Category";
+            TableRelation = if ("Source Typ" = CONST(Abteilung)) "BET FN Division"
+            else
+            if ("Source Typ" = CONST(Haupwarengruppe)) "BET FN Main Waregroup"
+            else
+            if ("Source Typ" = CONST(Warengruppe)) "Item Category";
 
             trigger OnValidate()
             var
@@ -574,7 +574,7 @@ table 5138709 "BET FN Collection Line"
         // BEDAV USC 29.08.13...
         // statt:
         // CollLine_PT.CALCFIELDS(CollLine_PT."Nos. of Items");
-        // IF (CollLine_PT."Nos. Styles" > 0 ) AND (CollLine_PT."Nos. Styles" > CollLine_PT."Nos. of Items") THEN
+        // if (CollLine_PT."Nos. Styles" > 0 ) and (CollLine_PT."Nos. Styles" > CollLine_PT."Nos. of Items") then
         // i := CollLine_PT."Nos. Items planned" - CollLine_PT."Nos. of Items";
         NosItemsCreated_L := 0;
         NosItemsReleased_L := 0;

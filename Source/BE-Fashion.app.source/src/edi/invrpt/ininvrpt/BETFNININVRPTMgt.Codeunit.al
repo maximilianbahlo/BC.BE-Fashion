@@ -10,7 +10,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     //                   UTF-8 Files ergänzt
     //                   ArchiveFile
     //                   Commit nach Dateitransaktion
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
+    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
     // BEDAV BL 17.01.2017 : Fkt. ProcessININVRPT & CheckININVRPTLine bearbeitet (#815)
     //                       Fehlermeldung ergänzt (sonst "Standardfehlercode" als Fehlermeldung) (#819)
 

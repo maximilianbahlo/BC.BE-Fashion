@@ -324,7 +324,7 @@ page 5232687 "BET FN Item View Matrix"
                     Caption = 'Open Reduction Amount';
                     Editable = false;
                     Style = AttentionAccent;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
             }
             group(Settings)
@@ -596,7 +596,7 @@ page 5232687 "BET FN Item View Matrix"
                     BlankZero = true;
                     Editable = NOT NewGrSalesPriceEdit_G;
                     Style = Attention;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnValidate()
                     var
@@ -637,7 +637,7 @@ page 5232687 "BET FN Item View Matrix"
                     BlankZero = true;
                     Editable = false;
                     Style = AttentionAccent;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnValidate()
                     begin
@@ -856,26 +856,26 @@ page 5232687 "BET FN Item View Matrix"
                 //     begin
                 //         /*ToDo Umschichtung
                 //         Clear(ControllingMatrixMgt_GC);
-                //         IF ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
+                //         if ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
                 //                            "Gr. Sales Price Red Doc. No.","Gr. Sales Price Red Line No.",ProposeGrossSalesPrice_L) then begin  //ML CZ 13.12.12
                 //           Message(Text001_L,"Item No.");
                 //           exit;
                 //          end;
                 //          //...ML CZ 30.08.12
                 //          Clear(ControllingMatrixMgt_GC);
-                //          ControllingMatrix_LTT.COPY(Rec,TRUE);
+                //          ControllingMatrix_LTT.COPY(Rec,true);
                 //          ControllingMatrix_LTT.Get("Entry No.");
                 //          ControllingMatrixMgt_GC.CallCreateRestacking(Rec,InSeasonControllingMatrix_GT."Compression Type");
 
                 //          //ML CZ 11.09.12 ...
-                //          IF Confirm(Text002_L,TRUE) then begin
+                //          if Confirm(Text002_L,true) then begin
                 //           ItemRestackSelLine_LT.Reset();
                 //           ItemRestackSelLine_LT.SetRange("Item No.","Item No.");
                 //           ItemRestackSelLine_LT.SetRange("Colour Code","Colour Code");
-                //           IF ItemRestackSelLine_LT.FindLast() then begin
+                //           if ItemRestackSelLine_LT.FindLast() then begin
                 //             ItemRestackSelection_LT.Reset();
                 //             ItemRestackSelection_LT.SetRange("No.",ItemRestackSelLine_LT."Item Transfer Sel. No.");
-                //             IF ItemRestackSelection_LT.FindLast() THEN
+                //             if ItemRestackSelection_LT.FindLast() then
                 //               Page.Run(Page::"Item Restack Selection",ItemRestackSelection_LT);
                 //           end;
                 //         end;
@@ -1207,13 +1207,13 @@ page 5232687 "BET FN Item View Matrix"
                 CallMatrixCreation();
                 //STATT:
                 /*
-                IF Created_G THEN
+                if Created_G then
                   SaveRecords;
 
                 Created_G := ControllingMatrixMgt_GC.CreateMatrix(Rec);
 
-                EntriesModified_G := FALSE;
-                RESET;
+                EntriesModified_G := false;
+                Reset();
                 UpdateReductionAmount;
 
                 CurrPage.Update(false);

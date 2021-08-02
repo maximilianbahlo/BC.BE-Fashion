@@ -113,14 +113,14 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
-            TableRelation = IF ("BET FN Source Type" = CONST(Item)) Item
-            ELSE
-            IF ("BET FN Source Type" = CONST(Family)) Family
-            ELSE
-            IF (Status = CONST(Simulated),
+            TableRelation = if ("BET FN Source Type" = CONST(Item)) Item
+            else
+            if ("BET FN Source Type" = CONST(Family)) Family
+            else
+            if (Status = CONST(Simulated),
                                      "BET FN Source Type" = CONST("Sales Header")) "Sales Header"."No." WHERE("Document Type" = CONST(Quote))
-            ELSE
-            IF (Status = FILTER(Planned ..),
+            else
+            if (Status = FILTER(Planned ..),
                                               "BET FN Source Type" = CONST("Sales Header")) "Sales Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(5138663; "BET FN Source Reference No"; Integer)

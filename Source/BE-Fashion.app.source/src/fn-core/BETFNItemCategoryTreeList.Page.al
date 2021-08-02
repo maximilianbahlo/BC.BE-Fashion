@@ -67,7 +67,7 @@ page 5079242 "BET FN Item Category Tree List"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Retail Consignment Default Gen. Prod. Posting Group.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = false;
                 }
                 field("Retail Con. Def. Inv. Post. G."; Rec."BET FN Rtl Con Def Inv Prod PG")
@@ -75,7 +75,7 @@ page 5079242 "BET FN Item Category Tree List"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Retail Consignment Def. Inventory Posting Group.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = false;
                 }
             }

@@ -99,9 +99,9 @@ table 5232711 "BET FN Order Proposal Line"
             DataClassification = CustomerContent;
             Caption = 'Size';
             Editable = false;
-            TableRelation = IF ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
-            ELSE
-            IF ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
+            TableRelation = if ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
+            else
+            if ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
         }
         field(17; Colour; Code[35])
         {
@@ -325,7 +325,7 @@ table 5232711 "BET FN Order Proposal Line"
                 repeat
                     OrderProposalLine2_LT := OrderProposalLine_LT;
                     OrderProposalLine2_LT.TestField("Replenishment Created", false);   // beterna MTH 17.08.18
-                    OrderProposalLine2_LT.Delete(false);    // beterna MTH 17.08.18 statt TRUE
+                    OrderProposalLine2_LT.Delete(false);    // beterna MTH 17.08.18 statt true
                 until OrderProposalLine_LT.Next() = 0;
         end else
             UpdateSumLine(0);   // beterna MTH 17.08.18

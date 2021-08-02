@@ -42,9 +42,9 @@ table 5079390 "BET FN Receipt Book"
             DataClassification = CustomerContent;
             Caption = 'Vendor/Customer No.';
             Description = 'FD 17.12.15 Feldname wg. Customer';
-            TableRelation = IF ("Vendor/Customer" = CONST(Vendor)) Vendor
-            ELSE
-            IF ("Vendor/Customer" = CONST(Customer)) Customer;
+            TableRelation = if ("Vendor/Customer" = CONST(Vendor)) Vendor
+            else
+            if ("Vendor/Customer" = CONST(Customer)) Customer;
 
             trigger OnValidate()
             begin
@@ -183,14 +183,14 @@ table 5079390 "BET FN Receipt Book"
             DataClassification = CustomerContent;
             Caption = 'Source Document No.';
             Description = 'FD 17.12.15 SM';
-            TableRelation = IF ("Source Document" = CONST("Purchase Order"),
+            TableRelation = if ("Source Document" = CONST("Purchase Order"),
                                 "Vendor/Customer" = CONST(Vendor)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order),
                                                                                                 "Buy-from Vendor No." = FIELD("Vendor/Customer No."))
-            ELSE
-            IF ("Source Document" = CONST(Advice),
+            else
+            if ("Source Document" = CONST(Advice),
                                                                                                          "Vendor/Customer" = CONST(Vendor)) "BET FN Advice Header"."No." WHERE("Buy-from Vendor No." = FIELD("Vendor/Customer No."))
-            ELSE
-            IF ("Source Document" = CONST("Sales Return Order"),
+            else
+            if ("Source Document" = CONST("Sales Return Order"),
                                                                                                                   "Vendor/Customer" = CONST(Customer)) "Sales Header"."No." WHERE("Document Type" = CONST("Return Order"),
                                                                                                                                                                                  "Sell-to Customer No." = FIELD("Vendor/Customer No."));
 

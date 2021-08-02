@@ -193,7 +193,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         {
             DataClassification = CustomerContent;
             Caption = 'Distribution Key';
-            TableRelation = IF ("Purchasers Distribution Ranki." = CONST(true)) "BET FN Branch Ranking";
+            TableRelation = if ("Purchasers Distribution Ranki." = CONST(true)) "BET FN Branch Ranking";
         }
         field(21; "Qty. of Proposal Lines"; Integer)
         {

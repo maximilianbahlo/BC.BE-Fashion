@@ -59,7 +59,7 @@ page 5232592 "BET FN BigText Dialog"
 
         CR_L := 13;
         LF_L := 10;
-        // IF MaxLineLength_G = 0 THEN
+        // if MaxLineLength_G = 0 then
         //  MaxLineLength_G := MaxStrLen(CommentLine_PTT.Comment);
 
         BigText_L := BigTextField_G;
@@ -72,7 +72,7 @@ page 5232592 "BET FN BigText Dialog"
             if NextLineStartPos_L = 0 then
                 NextLineStartPos_L := BigText_L.TextPos(Format(LF_L));
 
-            //  IF NextLineStartPos_L > (MaxLineLength_G+1) THEN
+            //  if NextLineStartPos_L > (MaxLineLength_G+1) then
             //    NextLineStartPos_L := MaxLineLength_G + 1 ;
 
             if NextLineStartPos_L = 0 then

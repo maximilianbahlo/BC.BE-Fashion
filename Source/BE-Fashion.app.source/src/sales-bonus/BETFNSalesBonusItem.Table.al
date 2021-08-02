@@ -21,13 +21,13 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             DataClassification = CustomerContent;
             Caption = 'Code';
-            TableRelation = IF (Type = CONST(Item)) Item
-            ELSE
-            IF (Type = CONST(Brand)) "BET FN Brand"
-            ELSE
-            IF (Type = CONST(Vendor)) Vendor
-            ELSE
-            IF (Type = CONST("Sales Person")) "Salesperson/Purchaser";
+            TableRelation = if (Type = CONST(Item)) Item
+            else
+            if (Type = CONST(Brand)) "BET FN Brand"
+            else
+            if (Type = CONST(Vendor)) Vendor
+            else
+            if (Type = CONST("Sales Person")) "Salesperson/Purchaser";
 
             trigger OnValidate()
             begin
@@ -111,11 +111,11 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             DataClassification = CustomerContent;
             Caption = 'Sub Code';
-            TableRelation = IF (Subtype = CONST(Division)) "BET FN Division"
-            ELSE
-            IF (Subtype = CONST("Main Waregroup")) "BET FN Main Waregroup"
-            ELSE
-            IF (Subtype = CONST("Item Category")) "Item Category";
+            TableRelation = if (Subtype = CONST(Division)) "BET FN Division"
+            else
+            if (Subtype = CONST("Main Waregroup")) "BET FN Main Waregroup"
+            else
+            if (Subtype = CONST("Item Category")) "Item Category";
         }
         field(10; "Location Code"; Code[10])
         {

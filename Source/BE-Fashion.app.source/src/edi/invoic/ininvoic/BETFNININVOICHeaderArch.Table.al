@@ -116,9 +116,9 @@ table 5079477 "BET FN IN INVOIC Header Arch"
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Document No.';
-            TableRelation = IF ("Document Type" = CONST(Invoice)) "Purch. Inv. Header"."No."
-            ELSE
-            IF ("Document Type" = CONST("Credit Memo")) "Purch. Cr. Memo Hdr."."No.";
+            TableRelation = if ("Document Type" = CONST(Invoice)) "Purch. Inv. Header"."No."
+            else
+            if ("Document Type" = CONST("Credit Memo")) "Purch. Cr. Memo Hdr."."No.";
         }
         field(101; "Invoice Date (internal)"; Date)
         {

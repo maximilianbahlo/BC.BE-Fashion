@@ -58,19 +58,19 @@ table 5407558 "BET FN WS Daily Sales Price"
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Code';
-            TableRelation = IF ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
-            ELSE
-            IF ("Sales Type" = CONST(Customer)) Customer
-            ELSE
-            IF ("Sales Type" = CONST(Campaign)) Campaign;
+            TableRelation = if ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
+            else
+            if ("Sales Type" = CONST(Customer)) Customer
+            else
+            if ("Sales Type" = CONST(Campaign)) Campaign;
         }
         field(6; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = IF ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
-            ELSE
-            IF ("Item No." = FILTER('')) "BET FN Size Runs Total";
+            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            else
+            if ("Item No." = FILTER('')) "BET FN Size Runs Total";
         }
         field(7; Size; Code[10])
         {

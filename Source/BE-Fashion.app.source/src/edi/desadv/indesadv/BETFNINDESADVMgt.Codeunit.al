@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5079467 "BET FN IN DESADV Mgt"
 {
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
+    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
     // beterna BL 10.05.2017 : Fkt. UpdateEAN,SetIgnoreLine (#820)
     // beterna BL 30.07.2018 :Ignore Line beachten
     // beterna CLI 09.08.19 Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. CreateWhseReceiptLines)

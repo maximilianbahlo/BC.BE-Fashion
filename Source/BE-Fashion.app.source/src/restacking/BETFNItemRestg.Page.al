@@ -259,7 +259,7 @@ page 5581071 "BET FN Item Restg"
                     begin
                         Clear(BETFNItemRestgMgt_LC);
                         BETFNItemRestgMgt_LC.CalculateColourFromLocation(Rec);
-                        CurrPage.BETFNItemRestgOutbndQtySub.PAGE.SetOnlyRelevant();
+                        CurrPage.BETFNItemRestgOutbndQtySub.Page.SetOnlyRelevant();
                     end;
                 }
                 action(GetReceivingLocations)

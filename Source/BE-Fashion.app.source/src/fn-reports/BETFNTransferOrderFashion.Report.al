@@ -314,9 +314,9 @@ report 5079397 "BET FN Transfer Order Fashion"
                         //...BEDAV SF 20.05.16
                         //STATT:
                         /*
-                        IF "EAN-Code" <> '' THEN
+                        if "EAN-Code" <> '' then
                           EANAsBarcode_G := CreateVariantsandmore_LC.CodeEAN("EAN-Code")
-                        ELSE
+                        else
                           EANAsBarcode_G := '';
                         */
                         case PrintQuantityType_G of

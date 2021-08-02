@@ -74,7 +74,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             Print_L := Selection_L in [2];
         end;
 
-        //if not Confirm(Text001_L,false,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") THEN
+        //if not Confirm(Text001_L,false,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") then
         //  exit;
 
         if SalesHeader_LT.Status <> SalesHeader_LT.Status::Open then begin
@@ -167,7 +167,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         // BEDAV DP 07.06.16..
         if ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) then begin
             //statt
-            //IF ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
+            //if ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
             // ..BEDAV DP 07.06.16
             SalesHeader_LT."BET FN Prepmt For Whse Shpt" := WarehouseShipmentHeader_PT."No.";
             SalesHeader_LT.Modify();
@@ -221,7 +221,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             Print_L := Selection_L in [2];
         end;
 
-        //if not Confirm(Text001_L,false,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") THEN
+        //if not Confirm(Text001_L,false,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") then
         //  exit;
 
         Window_L.Open(CreatingDocumentTxt);
@@ -233,7 +233,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         // BEDAV DP 07.06.16..
         if ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) then begin
             //statt
-            //IF ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
+            //if ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
             // ..BEDAV DP 07.06.16
             SalesHeader_LT."BET FN Prepmt For Whse Shpt" := WarehouseShipmentHeader_PT."No.";
             SalesPostPrepayments_LC.SetSuppressCommit(true);

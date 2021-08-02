@@ -39,7 +39,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of incoming PRICAT -documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowError_G;
                 }
                 field("IN ORDRSP Without Error"; Rec."IN ORDRSP Without Error")
@@ -55,7 +55,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of incoming ORDRSP -documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowError_G;
                 }
                 field("IN DESADV Without Error"; Rec."IN DESADV Without Error")
@@ -71,7 +71,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of incoming DESADV-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowError_G;
                 }
                 field("IN SLSRPT Without Error"; Rec."IN SLSRPT Without Error")
@@ -87,7 +87,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of incoming SLSRPT-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowError_G;
                 }
                 field("IN INVRPT Without Error"; Rec."IN INVRPT Without Error")
@@ -103,7 +103,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of incoming INVRPT-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowError_G;
                 }
                 field("IN INVOIC Without Error"; Rec."IN INVOIC Without Error")
@@ -119,7 +119,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of incoming INVOIC-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowError_G;
                 }
                 field("OUT ORDERS To Create"; Rec."OUT ORDERS To Create")
@@ -128,7 +128,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of outgoing ORDER-documents To Create.';
                     BlankZero = true;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowToCreate_G;
                 }
                 field("OUT ORDERS To Create Error"; Rec."OUT ORDERS To Create Error")
@@ -137,7 +137,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of outgoing ORDER-documents To Create with error.';
                     BlankZero = true;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowError_G;
                 }
                 field("OUT ORDERS To Export"; Rec."OUT ORDERS To Export")
@@ -146,7 +146,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of outgoing ORDER-documents To Export.';
                     BlankZero = true;
                     Style = Favorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowToExport_G;
                 }
                 field("OUT ORDERS To Export Error"; Rec."OUT ORDERS To Export Error")
@@ -155,7 +155,7 @@ page 5232707 "BET FN Control Lines EDI"
                     Tooltip = 'Specifies the number of outgoing ORDER-documents To Export with error.';
                     BlankZero = true;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = ShowError_G;
                 }
             }

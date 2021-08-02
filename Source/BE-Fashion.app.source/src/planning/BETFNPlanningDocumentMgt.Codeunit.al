@@ -657,7 +657,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                                     until Date_LT.Next() = 0;
                                             end;
                                             //### Wenn Pfadende erreicht, dann Cube-Tabelle aufbauen
-                                            //IF (PlanDocLevel_LT."Path End") OR ((NOT PlanDocLevel_LT."Path End") AND PlanDocLevel_LT."Activate Date Level") THEN
+                                            //if (PlanDocLevel_LT."Path End") OR ((NOT PlanDocLevel_LT."Path End") and PlanDocLevel_LT."Activate Date Level") then
                                             if (PlanDocLevel_LT."Path End") then
                                                 if PlanDocLevel_LT."Activate Date Level" then begin
                                                     Date_LT.Reset();
@@ -1175,16 +1175,16 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         //### Vergleich mit Planwert-Cube
         PlanView1_LT.SetRange("To Update (Plan)", false);
         PlanView1_LT.SetFilter("Timestamp Planning Values", '<%1', PlanDoc_LT."Timestamp Planning Values");
-        //PlanView1_LT.SetRange(Fixed, FALSE);
+        //PlanView1_LT.SetRange(Fixed, false);
 
         if not PlanView1_LT.IsEmpty() then begin   //### veraltete Viewdaten gefunden (Gesamtbeleg)
             PlanView1_LT.FindFirst();
 
             //### BEDASV ASH 141111 : deaktiviert
             //### bei Einkaufsplanung die Ist-Zeilen auf Datumsebene nicht aktualisieren!!
-            //IF (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document") AND
+            //if (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document") AND
             //   PlanFunctions_LC.CheckActualLine(PlanDoc_LT, PlanView1_LT.Date) AND
-            //   (PlanView1_LT.Date <> 0D) THEN
+            //   (PlanView1_LT.Date <> 0D) then
             //  exit;
 
             PlanDocLevel_LT.Reset();
@@ -1229,7 +1229,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                 mcounter1_L := 0;
                                 mcounter2_L := 0;
                                 repeat
-                                    //IF i_L MOD (10 * counter_L) = 0 THEN   // bei jeweils 10%
+                                    //if i_L MOD (10 * counter_L) = 0 then   // bei jeweils 10%
                                     //  Window_L.Update(1, i_L DIV counter_L * 100);
 
                                     Window_L.Update(1, Round(i_L / counter_L * 9999, 1));
@@ -1259,7 +1259,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
                                     //### alle Datensätze des Views mit denen des Cubes vergleichen...
                                     //### wenn Daten gleich, dann aktualisiere View-Timestamp mit Beleg-Timestamp,
-                                    //### sonst kennzeichne View als unaktuell (To Update = TRUE)
+                                    //### sonst kennzeichne View als unaktuell (To Update = true)
                                     PlanView2_LT.LockTable(); //BEDAV TK 141206 hole Satz zum schreiben
                                     PlanView2_LT.Get(PlanView1_LT."View Entry No.");
 

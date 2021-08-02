@@ -15,29 +15,29 @@ tableextension 5407684 "BET FN Comment Line Ext" extends "Comment Line"
     {
         modify("No.")
         {
-            TableRelation = IF ("Table Name" = CONST("G/L Account")) "G/L Account"
-            ELSE
-            IF ("Table Name" = CONST(Customer)) Customer
-            ELSE
-            IF ("Table Name" = CONST(Vendor)) Vendor
-            ELSE
-            IF ("Table Name" = CONST(Item)) Item
-            ELSE
-            IF ("Table Name" = CONST(Resource)) Resource
-            ELSE
-            IF ("Table Name" = CONST(Job)) Job
-            ELSE
-            IF ("Table Name" = CONST("Resource Group")) "Resource Group"
-            ELSE
-            IF ("Table Name" = CONST("Bank Account")) "Bank Account"
-            ELSE
-            IF ("Table Name" = CONST(Campaign)) Campaign
-            ELSE
-            IF ("Table Name" = CONST("Fixed Asset")) "Fixed Asset"
-            ELSE
-            IF ("Table Name" = CONST(Insurance)) Insurance
-            ELSE
-            IF ("Table Name" = CONST("IC Partner")) "IC Partner";
+            TableRelation = if ("Table Name" = CONST("G/L Account")) "G/L Account"
+            else
+            if ("Table Name" = CONST(Customer)) Customer
+            else
+            if ("Table Name" = CONST(Vendor)) Vendor
+            else
+            if ("Table Name" = CONST(Item)) Item
+            else
+            if ("Table Name" = CONST(Resource)) Resource
+            else
+            if ("Table Name" = CONST(Job)) Job
+            else
+            if ("Table Name" = CONST("Resource Group")) "Resource Group"
+            else
+            if ("Table Name" = CONST("Bank Account")) "Bank Account"
+            else
+            if ("Table Name" = CONST(Campaign)) Campaign
+            else
+            if ("Table Name" = CONST("Fixed Asset")) "Fixed Asset"
+            else
+            if ("Table Name" = CONST(Insurance)) Insurance
+            else
+            if ("Table Name" = CONST("IC Partner")) "IC Partner";
         }
         field(5079200; "BET FN Picking Document"; Boolean)
         {

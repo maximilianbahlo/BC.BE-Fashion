@@ -136,7 +136,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
                             if not (Status in [Status::open, Status::closed]) then
                                 Error(CommissionCannotBeEditedErr);
                         end;
-                //ELSE
+                //else
                 //  Error(Text005_L);
                 end;
             end;

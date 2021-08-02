@@ -68,22 +68,22 @@ table 5138680 "BET FN Model Property"
         {
             DataClassification = CustomerContent;
             Caption = 'Value';
-            TableRelation = IF (Type = CONST(Material),
+            TableRelation = if (Type = CONST(Material),
                                 "Property Class" = FILTER(<> '')) "BET FN Material" WHERE("Class of Material" = FIELD("Property Class"))
-            ELSE
-            IF (Type = CONST(Material),
+            else
+            if (Type = CONST(Material),
                                          "Property Class" = FILTER(= '')) "BET FN Material"
-            ELSE
-            IF (Type = CONST(Accessoire),
+            else
+            if (Type = CONST(Accessoire),
                                                   "Property Class" = FILTER(<> '')) "BET FN Accessory" WHERE(Class = FIELD("Property Class"))
-            ELSE
-            IF (Type = CONST(Accessoire),
+            else
+            if (Type = CONST(Accessoire),
                                                            "Property Class" = FILTER(= '')) "BET FN Accessory"
-            ELSE
-            IF (Type = CONST(Text),
+            else
+            if (Type = CONST(Text),
                                                                     "Property Class" = FILTER(<> '')) "BET FN Property Text Header" WHERE(Textclass = FIELD("Property Class"))
-            ELSE
-            IF (Type = CONST(Text),
+            else
+            if (Type = CONST(Text),
                                                                              "Property Class" = FILTER(= '')) "BET FN Property Text Header";
 
             trigger OnValidate()
@@ -123,7 +123,7 @@ table 5138680 "BET FN Model Property"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Position';
-            TableRelation = IF (Type = CONST(Material)) "BET FN Colour Position"."Colour Position" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = if (Type = CONST(Material)) "BET FN Colour Position"."Colour Position" WHERE("Item No." = FIELD("Item No."));
         }
         field(10; "Description Property"; Text[30])
         {
@@ -175,11 +175,11 @@ table 5138680 "BET FN Model Property"
         {
             DataClassification = CustomerContent;
             Caption = 'Property Class';
-            TableRelation = IF (Type = CONST(Material)) "BET FN Material Classification"
-            ELSE
-            IF (Type = CONST(Accessoire)) "BET FN Accessory Class"
-            ELSE
-            IF (Type = CONST(Text)) "BET FN Property Text Class";
+            TableRelation = if (Type = CONST(Material)) "BET FN Material Classification"
+            else
+            if (Type = CONST(Accessoire)) "BET FN Accessory Class"
+            else
+            if (Type = CONST(Text)) "BET FN Property Text Class";
 
             trigger OnValidate()
             begin

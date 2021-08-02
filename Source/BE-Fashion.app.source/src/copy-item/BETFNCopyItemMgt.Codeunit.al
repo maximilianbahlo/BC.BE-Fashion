@@ -221,7 +221,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     /// <param name="TargetItem">target item</param>
     procedure SetFNFieldsOnNewItem(var TargetItem: Record Item)
     begin
-        TargetItem."BET FN To Correct" := FALSE;
+        TargetItem."BET FN To Correct" := false;
         TargetItem."No. 2" := '';
         TargetItem.Modify();
     end;
@@ -266,7 +266,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         BETFNColoursAssigned2.TransferFields(BETFNColoursAssigned);
         BETFNColoursAssigned2."Item No." := ToItemNo;
         if BETFNColoursAssigned2."RGB Value" <> 0 then
-            BETFNColoursAssigned2.validate("RGB Value");
+            BETFNColoursAssigned2.Validate("RGB Value");
         BETFNColoursAssigned2.Insert();
     end;
 

@@ -132,15 +132,15 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 1';
-            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
-            ELSE
-            IF ("Compare Type" = CONST(Country)) "Country/Region"
-            ELSE
-            IF ("Compare Type" = CONST(Colour)) "BET FN Colour"
-            ELSE
-            IF ("Compare Type" = CONST(Material)) "BET FN Material"
-            ELSE
-            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            else
+            if ("Compare Type" = CONST(Country)) "Country/Region"
+            else
+            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            else
+            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            else
+            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var
@@ -196,15 +196,15 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 2';
-            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
-            ELSE
-            IF ("Compare Type" = CONST(Country)) "Country/Region"
-            ELSE
-            IF ("Compare Type" = CONST(Colour)) "BET FN Colour"
-            ELSE
-            IF ("Compare Type" = CONST(Material)) "BET FN Material"
-            ELSE
-            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            else
+            if ("Compare Type" = CONST(Country)) "Country/Region"
+            else
+            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            else
+            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            else
+            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var
@@ -260,15 +260,15 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 3';
-            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
-            ELSE
-            IF ("Compare Type" = CONST(Country)) "Country/Region"
-            ELSE
-            IF ("Compare Type" = CONST(Colour)) "BET FN Colour"
-            ELSE
-            IF ("Compare Type" = CONST(Material)) "BET FN Material"
-            ELSE
-            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            else
+            if ("Compare Type" = CONST(Country)) "Country/Region"
+            else
+            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            else
+            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            else
+            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var
@@ -324,15 +324,15 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 4';
-            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
-            ELSE
-            IF ("Compare Type" = CONST(Country)) "Country/Region"
-            ELSE
-            IF ("Compare Type" = CONST(Colour)) "BET FN Colour"
-            ELSE
-            IF ("Compare Type" = CONST(Material)) "BET FN Material"
-            ELSE
-            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            else
+            if ("Compare Type" = CONST(Country)) "Country/Region"
+            else
+            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            else
+            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            else
+            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var
@@ -388,15 +388,15 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 5';
-            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
-            ELSE
-            IF ("Compare Type" = CONST(Country)) "Country/Region"
-            ELSE
-            IF ("Compare Type" = CONST(Colour)) "BET FN Colour"
-            ELSE
-            IF ("Compare Type" = CONST(Material)) "BET FN Material"
-            ELSE
-            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            else
+            if ("Compare Type" = CONST(Country)) "Country/Region"
+            else
+            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            else
+            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            else
+            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var

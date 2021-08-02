@@ -79,7 +79,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     Caption = 'Error Msg.';
                     Editable = false;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field(Hint; Hint_G)
                 {
@@ -146,7 +146,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                         Style = Unfavorable;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     field(TotalQuantity; GetTextQtyRemOfTotal())
                     {
@@ -305,7 +305,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         Caption = 'Actual No. / Total';
                         Editable = false;
                         Style = Unfavorable;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                 }
             }
@@ -959,13 +959,13 @@ page 5407509 "BET FN Scanpage Control Scng"
         ErrorMsg_G := ErrorMsg_P;
 
         /*
-        CASE XXX."Whse. Shipm. Scan Error Sound" OF
+        case XXX."Whse. Shipm. Scan Error Sound" of
           XXX."Whse. Shipm. Scan Error Sound"::"1"    : SystemSounds_L.Asterisk.Play();
           XXX."Whse. Shipm. Scan Error Sound"::"2"        : SystemSounds_L.Beep.Play();
           XXX."Whse. Shipm. Scan Error Sound"::"3" : SystemSounds_L.Exclamation.Play;
           XXX."Whse. Shipm. Scan Error Sound"::"4"        : SystemSounds_L.Hand.Play();
           XXX."Whse. Shipm. Scan Error Sound"::"5"    : SystemSounds_L.Question.Play();
-        ELSE
+        else
         */
 
         while not Confirm(ErrorMsg_G, false) do;

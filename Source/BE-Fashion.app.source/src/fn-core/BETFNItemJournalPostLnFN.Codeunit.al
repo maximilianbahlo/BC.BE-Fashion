@@ -21,7 +21,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
         // Umlagerung innerhalb eines Lagerorts
         if (not PostItemJnlLine_L) and not (IsNotInternalWhseMovementBETFN(Rec)) then begin
-            ERROR('Internal whse posting via item jnl line is depreciated.');
+            Error('Internal whse posting via item jnl line is depreciated.');
             PostOnlyInternalWarehouse_FN(Rec, 0);
             PostOnlyInternalWarehouse_FN(Rec, 1);
         end;
@@ -84,7 +84,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         end;
 
         if Location_LT."Bin Mandatory" then begin
-            // AND (NOT ItemJnlLine_PT."Phys. Inventory")
+            // and (NOT ItemJnlLine_PT."Phys. Inventory")
             Clear(WhseJournalLine_LT);
             WhseJournalLine_LT.Init();
 
@@ -123,7 +123,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
                         WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Receipt;
                         WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Positive Adjmt.";
                         if ItemJnlLine_PT."New Bin Code" = '' then begin
-                            //!!              IF Location_LT."Quality Proved" then begin
+                            //!!              if Location_LT."Quality Proved" then begin
                             Location_LT.TestField("Receipt Bin Code");
                             WhseJournalLine_LT.Validate("To Bin Code", Location_LT."Receipt Bin Code");
                             //!!              end else begin
@@ -222,7 +222,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
         if not (Location_LT."Bin Mandatory") then
             exit;
-        //  IF ItemJnlLine_PT."Phys. Inventory" THEN
+        //  if ItemJnlLine_PT."Phys. Inventory" then
         //    exit;
         BEWarehouseSetup_LT.Get();
         BEWarehouseSetup_LT.TestField("MDE Whse. J. Template");
@@ -330,7 +330,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
                     WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Positive Adjmt.";
                     Location2_LT.Get(ItemJnlLine_PT."New Location Code");
                     if ItemJnlLine_PT."New Bin Code" = '' then begin
-                        //!!          IF Location2_LT."Quality Proved" then begin
+                        //!!          if Location2_LT."Quality Proved" then begin
                         Location2_LT.TestField("Receipt Bin Code");
                         WhseJournalLine_LT.Validate("To Bin Code", Location2_LT."Receipt Bin Code");
                         //!!          end else begin

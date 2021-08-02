@@ -22,11 +22,11 @@ table 5079246 "BET FN Gratification"
         {
             DataClassification = CustomerContent;
             Caption = 'No.';
-            TableRelation = IF (Type = CONST(Customer)) Customer."No."
-            ELSE
-            IF (Type = CONST(Vendor)) Vendor."No."
-            ELSE
-            IF (Type = CONST(Contact)) Contact."No.";
+            TableRelation = if (Type = CONST(Customer)) Customer."No."
+            else
+            if (Type = CONST(Vendor)) Vendor."No."
+            else
+            if (Type = CONST(Contact)) Contact."No.";
         }
         field(4; "Code"; Code[10])
         {

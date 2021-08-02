@@ -322,7 +322,7 @@ page 5079461 "BET FN OUT ORDER"
                     begin
                         if Confirm(ExportOutOrdersToFileQst, false, Rec."No.") then begin
                             OUTORDERSMgt_LC.AddORDERSToGlobalTempRec(Rec);
-                            OUTORDERSMgt_LC.ExportGlobalTempRecToFile(true); //BEDAV BL 27.05.2016 TRUE
+                            OUTORDERSMgt_LC.ExportGlobalTempRecToFile(true); //BEDAV BL 27.05.2016 true
                         end;
                     end;
                 }

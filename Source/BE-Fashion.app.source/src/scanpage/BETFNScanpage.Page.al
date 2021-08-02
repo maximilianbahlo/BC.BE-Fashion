@@ -29,7 +29,7 @@ page 5407507 "BET FN Scanpage"
                         Editable = false;
                         Enabled = false;
                         Style = Strong;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     label("- Control scanning in packages of goods issue")
                     {
@@ -51,7 +51,7 @@ page 5407507 "BET FN Scanpage"
                         ApplicationArea = All;
                         Caption = '- Create package for goods issue';
                         Enabled = false;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     label("- Unpack from package")
                     {

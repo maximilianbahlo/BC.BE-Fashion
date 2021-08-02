@@ -84,7 +84,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
                 ApplicationArea = All;
                 Tooltip = 'Specifies the quantity for a manually created package.';
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
             }
             field("BET FN Quantity In Package"; Rec."BET FN Quantity In Package")
             {

@@ -6,7 +6,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
 {
     // BEDAV USC + TK
     // BEDAV TK 25.01.2013 Ausgleichslagerort für BI
-    // BEDAV USC 03.06.13 ItemApplicationEntry_LT.SetRange("Cost Application",TRUE); auskommentiert, da sonst Artikel mit Lagerabgangsmethode Durchschnitt nicht funktionieren
+    // BEDAV USC 03.06.13 ItemApplicationEntry_LT.SetRange("Cost Application",true); auskommentiert, da sonst Artikel mit Lagerabgangsmethode Durchschnitt nicht funktionieren
     //              Document No. mit eingebaut
     // BEDAV USC 19.06.13 Ber³cksichtigung, ob bewertete Menge > Ausgleichsmenge ist bei Berechnung der geplanten und realisierten Abschrift
     // BEDAV TK 21.06.13 "Reduction Quantity"
@@ -203,7 +203,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             ItemApplicationEntry_LT.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.", "Cost Application");
             ItemApplicationEntry_LT.SetRange("Inbound Item Entry No.", ItemLedgerEntry_PT."Entry No.");
             ItemApplicationEntry_LT.SetFilter("Outbound Item Entry No.", '<>%1', 0);
-            // BEDAV USC 03.06.13: ItemApplicationEntry_LT.SetRange("Cost Application",TRUE);
+            // BEDAV USC 03.06.13: ItemApplicationEntry_LT.SetRange("Cost Application",true);
             if ItemLedgerEntry_PT."Entry Type" = ItemLedgerEntry_PT."Entry Type"::Transfer then
                 // BEDAV USC 09.10.14...
                 // statt: ItemApplicationEntry_LT.SetFilter("Transferred-from Entry No.",'<>%1',0);
@@ -267,7 +267,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             ItemApplicationEntry_LT.SetCurrentKey("Outbound Item Entry No.", "Item Ledger Entry No.", "Cost Application");
             ItemApplicationEntry_LT.SetRange("Outbound Item Entry No.", ItemLedgerEntry_PT."Entry No.");
             ItemApplicationEntry_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntry_PT."Entry No.");
-            // BEDAV USC 03.06.13: ItemApplicationEntry_LT.SetRange("Cost Application",TRUE);
+            // BEDAV USC 03.06.13: ItemApplicationEntry_LT.SetRange("Cost Application",true);
             if ItemApplicationEntry_LT.FindSet() then
                 repeat
                     CalcValues(ItemApplicationEntry_LT."Inbound Item Entry No.",
@@ -368,7 +368,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             ItemApplicationEntry_LT.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.", "Cost Application");
             ItemApplicationEntry_LT.SetRange("Inbound Item Entry No.", ItemLedgerEntry_PT."Entry No.");
             ItemApplicationEntry_LT.SetFilter("Outbound Item Entry No.", '<>%1', 0);
-            // BEDAV USC 03.06.13: ItemApplicationEntry_LT.SetRange("Cost Application",TRUE);
+            // BEDAV USC 03.06.13: ItemApplicationEntry_LT.SetRange("Cost Application",true);
             if ItemLedgerEntry_PT."Entry Type" = ItemLedgerEntry_PT."Entry Type"::Transfer then begin
                 ItemApplicationEntry_LT.SetRange("Transferred-from Entry No.", 0);
                 ItemApplicationEntry_LT.SetRange("BET FN Fashion Old Entry No", 0);

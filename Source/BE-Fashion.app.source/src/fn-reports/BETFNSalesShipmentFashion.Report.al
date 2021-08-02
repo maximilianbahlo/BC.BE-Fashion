@@ -6,7 +6,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
 {
     // FN TB 17.07.14 Bericht 208 kopiert und angepasst
     // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen "Delivery Note" = TRUE
+    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen "Delivery Note" = true
     // FN SF 28.03.15 Artikelnr. 2 anhand von Einrichtung
     // FN CLI 09.10.15 Ticket 547: RDLC-layout -> Absender einzeilig über Kundenadresse hinzugefügt
     // BEDAV SF 18.02.16 Adressfelder (Geeignete Größe-->Abschneiten von Buchstaben wie g etc. vermeiden)
@@ -1327,26 +1327,26 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 FormatAddressFields("Sales Shipment Header");
                 FormatDocumentFields("Sales Shipment Header");
                 //...beterna LS 21.06.2018 statt:
-                // IF RespCenter.Get("Responsibility Center") then begin
+                // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
-                // END ELSE
+                // end else
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
                 //beterna LS 21.06.2018
-                // IF "Salesperson Code" = '' then begin
+                // if "Salesperson Code" = '' then begin
                 //  SalesPurchPerson.Init();
                 //  SalesPersonText := '';
                 // end else begin
                 //  SalesPurchPerson.Get("Salesperson Code");
                 //  SalesPersonText := Text000;
                 // end;
-                // IF "Your Reference" = '' THEN
+                // if "Your Reference" = '' then
                 //  ReferenceText := ''
-                // ELSE
+                // else
                 //  //FN CLI 15.03.18 ...
                 //  //statt:  ReferenceText := FIELDCAPTION("Your Reference");
                 //  ReferenceText := YourReferenceLbl;
@@ -1356,8 +1356,8 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 // FormatAddr.SalesShptBillTo(CustAddr,ShipToAddr,"Sales Shipment Header"); //BEDAV HW 09.09.16 +ShipToAddr
                 // ShowCustAddr := "Bill-to Customer No." <> "Sell-to Customer No.";
                 // FOR i := 1 TO ARRAYLEN(CustAddr) DO
-                //  IF CustAddr[i] <> ShipToAddr[i] THEN
-                //    ShowCustAddr := TRUE;
+                //  if CustAddr[i] <> ShipToAddr[i] then
+                //    ShowCustAddr := true;
 
                 if LogInteraction then
                     if not CurrReport.Preview() then
@@ -1561,24 +1561,24 @@ report 5079402 "BET FN Sales Shipment Fashion"
                                                 CompanyInfo3, CompanyInfo1, CompanyInfo2);
         //...beterna LS 21.06.2018 statt:
         // FN TB 17.07.14 ...
-        // IF PrintLogo_G THEN
+        // if PrintLogo_G then
         //  // aus OnInitReport verschoben
-        //  CASE SalesSetup."Logo Position on Documents" OF
+        //  case SalesSetup."Logo Position on Documents" of
         //    SalesSetup."Logo Position on Documents"::"No Logo":
         //      ;
         //    SalesSetup."Logo Position on Documents"::Left:
         //      BEGIN
-        //        CompanyInfo3.GET;
+        //        CompanyInfo3.Get();
         //        CompanyInfo3.CALCFIELDS(Picture);
         //      end;
         //    SalesSetup."Logo Position on Documents"::Center:
         //      BEGIN
-        //        CompanyInfo1.GET;
+        //        CompanyInfo1.Get();
         //        CompanyInfo1.CALCFIELDS(Picture);
         //      end;
         //    SalesSetup."Logo Position on Documents"::Right:
         //      BEGIN
-        //        CompanyInfo2.GET;
+        //        CompanyInfo2.Get();
         //        CompanyInfo2.CALCFIELDS(Picture);
         //      end;
         // end;

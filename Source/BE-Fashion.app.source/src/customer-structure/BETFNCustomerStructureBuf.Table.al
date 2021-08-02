@@ -202,9 +202,9 @@ table 5407529 "BET FN Customer Structure Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Post Code';
-            TableRelation = IF ("Country/Region Code" = CONST('')) "Post Code"
-            ELSE
-            IF ("Country/Region Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("Country/Region Code"));
+            TableRelation = if ("Country/Region Code" = CONST('')) "Post Code"
+            else
+            if ("Country/Region Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("Country/Region Code"));
             ValidateTableRelation = false;
         }
         field(59; "Payment Terms Code"; Code[10])

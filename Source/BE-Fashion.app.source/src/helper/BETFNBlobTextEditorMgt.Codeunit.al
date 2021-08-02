@@ -199,7 +199,7 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         pos_L: Integer;
         Text2_L: Text[1024];
     begin
-        // Vergleich zweier BigTexts TRUE = identisch, FALSE = verschieden
+        // Vergleich zweier BigTexts true = identisch, FALSE = verschieden
         pos_L := 1;
         while pos_L <= Text_P.Length() do begin
             Text_P.GetSubText(Text_L, pos_L, 1024);
@@ -298,7 +298,7 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         CREATE(MLEdit_L);
         
         // vorhandenen Text einlesen
-        IF TempBlob_PTT.Blob.HASVALUE then begin
+        if TempBlob_PTT.Blob.HASVALUE then begin
           TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
         
           // nach ANSI umwandeln
@@ -326,8 +326,8 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         
         // kompletten Text gelöscht
         // Nullbyte kommt immer mit, daher ignorieren
-        IF Text_L.Length() < 2 then begin
-          IsEmptyBLOBText_G := TRUE;
+        if Text_L.Length() < 2 then begin
+          IsEmptyBLOBText_G := true;
           exit(false);
         end;
         

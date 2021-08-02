@@ -735,14 +735,14 @@ codeunit 5407671 "BET FN MDE Post Documents"
             MDEProcess_PTT.Type::Removal:
                 begin
                     Error('Noch nicht umgesetzt!');
-                    //      Location_LT.TESTFIELD("Removal Bin Code");
-                    //      IF MDEProcess_PTT."Is Cancel" THEN BEGIN
+                    //      Location_LT.TestField("Removal Bin Code");
+                    //      if MDEProcess_PTT."Is Cancel" then begin
                     //        FromBin_LT.Get(Location_LT.Code,Location_LT."Removal Bin Code");
                     //        ToBin_LT.Get(Location_LT.Code,MDEProcess_PTT."Bin Code");
-                    //      END ELSE BEGIN
+                    //      end else begin
                     //        FromBin_LT.Get(Location_LT.Code,MDEProcess_PTT."Bin Code");
                     //        ToBin_LT.Get(Location_LT.Code,Location_LT."Removal Bin Code");
-                    //      END;
+                    //      end;
                 end;
             else
                 Error(InternalErr);
@@ -784,10 +784,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
         WarehouseActivityLine_LT.SetRange("Variant Code", MDEProcess_PTT."Variant Code");
 
         //Es benötigt immer die Take und Place Zeile die nicht mit einander verbunden sind / wird vorher im Prepare abgehandelt
-        // IF MDEProcess_PTT."Next Source Document Line No." <> 0 THEN BEGIN
-        //  MDEProcess_PTT.TESTFIELD(Type,MDEProcess_PTT.Type::"Multi Picking");
-        //  WarehouseActivityLine_LT.SETRANGE("Line No.",MDEProcess_PTT."Next Source Document Line No.");
-        // END;
+        // if MDEProcess_PTT."Next Source Document Line No." <> 0 then begin
+        //  MDEProcess_PTT.TestField(Type,MDEProcess_PTT.Type::"Multi Picking");
+        //  WarehouseActivityLine_LT.SetRange("Line No.",MDEProcess_PTT."Next Source Document Line No.");
+        // end;
 
         WarehouseActivityLine_LT.FindSet(true, false);
         WarehouseActivityLine_LT.FilterGroup(3);
@@ -875,8 +875,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
         // MDEGeneralMgt_LC.CheckMDEProcessForCancel(MDEProcess_PTT);
         //
         // WarehouseActivityHeader_LT.Get(MDEProcess_PTT."Source Document Type",MDEProcess_PTT."Source Document No.");
-        // IF WarehouseActivityHeader_LT."Location Code" <> MDEProcess_PTT."Location Code" THEN
-        //  ERROR(Text01_L,WarehouseActivityHeader_LT."No.",WarehouseActivityHeader_LT."Location Code");
+        // if WarehouseActivityHeader_LT."Location Code" <> MDEProcess_PTT."Location Code" then
+        //  Error(Text01_L,WarehouseActivityHeader_LT."No.",WarehouseActivityHeader_LT."Location Code");
         //
         // //Stellplatzbuchung
         // RegisterBinMovementForCancelScan(MDEProcess_PTT);
@@ -891,7 +891,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         //
         // ClearNextForPickFieldsOnMDEProcessContainer(MDEProcess_PTT);
         // WriteNextItemToPickOnMDEProcessContainer(MDEProcess_PTT);
-        // MDEProcess_PTT."Is Cancel" := FALSE;
+        // MDEProcess_PTT."Is Cancel" := false;
     end;
 
     local procedure RegisterBinMovementForCancelScan(var MDEProcess_PTT: Record "BET FN MDE Process" temporary)
@@ -904,13 +904,13 @@ codeunit 5407671 "BET FN MDE Post Documents"
         //Stellplatzumlagerung bei Storno Scan
         Error('Aktuell nicht Entwickelt');
         // Location_LT.Get(MDEProcess_PTT."Location Code");
-        // Location_LT.TESTFIELD("Shipment Bin Code");
+        // Location_LT.TestField("Shipment Bin Code");
         // TargetBinForPicking_LT.Get(Location_LT.Code,Location_LT."Shipment Bin Code");
         //
         // WarehouseJournalLine_LT.Init();
         // MDELogisticMgt_LC.FillWarehouseJournalLineFromMDEProcess(WarehouseJournalLine_LT,MDEProcess_PTT,TargetBinForPicking_LT.Code,MDEProcess_PTT."Bin Code");
-        // WarehouseJournalLine_LT.VALIDATE("Entry Type",WarehouseJournalLine_LT."Entry Type"::Movement);
-        // WhseJnlRegisterLine_LC.RUN(WarehouseJournalLine_LT);
+        // WarehouseJournalLine_LT.Validate("Entry Type",WarehouseJournalLine_LT."Entry Type"::Movement);
+        // WhseJnlRegisterLine_LC.Run(WarehouseJournalLine_LT);
     end;
 
     local procedure GetShipmentLineForStornoScan(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
@@ -924,38 +924,38 @@ codeunit 5407671 "BET FN MDE Post Documents"
     begin
         //Warenausgangszeile aus reg. Beleg für Storno ermitteln #PIII
         Error('Aktuell nicht Entwickelt');
-        // SkipLoop_L := FALSE;
-        // MDEProcess_PTT.TESTFIELD("Source Table", Database::"Warehouse Activity Header");
+        // SkipLoop_L := false;
+        // MDEProcess_PTT.TestField("Source Table", Database::"Warehouse Activity Header");
         //
         // MDELogisticMgt_LC.GetItemVariantFromBarcode(MDEProcess_PTT.Barcode,ItemVariant_LT); //beterna DS MG 12.04.18  #HFMG120418_1
         // //statt:EAN_LT.Get(MDEProcess_PTT.Barcode);
         //
         // RegisteredWhseActivityHdr_LT.Reset();
-        // RegisteredWhseActivityHdr_LT.SETCURRENTKEY("Whse. Activity No.");
-        // RegisteredWhseActivityHdr_LT.SETRANGE("Whse. Activity No.",MDEProcess_PTT."Source Document No.");
+        // RegisteredWhseActivityHdr_LT.SetCurrentKey("Whse. Activity No.");
+        // RegisteredWhseActivityHdr_LT.SetRange("Whse. Activity No.",MDEProcess_PTT."Source Document No.");
         // RegisteredWhseActivityHdr_LT.FindLast();
         //
         // RegisteredWhseActivityLine_LT.Reset();
-        // RegisteredWhseActivityLine_LT.SETCURRENTKEY("Whse. Document Type","Item No.","Variant Code","Bin Code");
-        // RegisteredWhseActivityLine_LT.SETRANGE("Whse. Document Type",RegisteredWhseActivityLine_LT."Whse. Document Type"::Shipment);
-        // RegisteredWhseActivityLine_LT.SETRANGE("Item No.",ItemVariant_LT."Item No.");
-        // RegisteredWhseActivityLine_LT.SETRANGE("Variant Code",ItemVariant_LT.Code);
-        // RegisteredWhseActivityLine_LT.SETRANGE("Bin Code",MDEProcess_PTT."Bin Code");
+        // RegisteredWhseActivityLine_LT.SetCurrentKey("Whse. Document Type","Item No.","Variant Code","Bin Code");
+        // RegisteredWhseActivityLine_LT.SetRange("Whse. Document Type",RegisteredWhseActivityLine_LT."Whse. Document Type"::Shipment);
+        // RegisteredWhseActivityLine_LT.SetRange("Item No.",ItemVariant_LT."Item No.");
+        // RegisteredWhseActivityLine_LT.SetRange("Variant Code",ItemVariant_LT.Code);
+        // RegisteredWhseActivityLine_LT.SetRange("Bin Code",MDEProcess_PTT."Bin Code");
         // RegisteredWhseActivityLine_LT.SetFilter(Quantity,'>=%1',MDEProcess_PTT.Quantity);
-        // RegisteredWhseActivityLine_LT.FindSet(TRUE,FALSE);
+        // RegisteredWhseActivityLine_LT.FindSet(TRUE,false);
         //
         // REPEAT
-        //  IF (RegisteredWhseActivityLine_LT.Quantity - RegisteredWhseActivityLine_LT."Canceled Quantity") >= MDEProcess_PTT.Quantity THEN BEGIN
+        //  if (RegisteredWhseActivityLine_LT.Quantity - RegisteredWhseActivityLine_LT."Canceled Quantity") >= MDEProcess_PTT.Quantity then begin
         //    WarehouseShipmentLine_PT.Get(RegisteredWhseActivityLine_LT."Whse. Document No.",RegisteredWhseActivityLine_LT."Whse. Document Line No.");
         //    RegisteredWhseActivityLine_LT."Canceled Quantity" += MDEProcess_PTT.Quantity;
-        //    RegisteredWhseActivityLine_LT.Canceled := TRUE;
+        //    RegisteredWhseActivityLine_LT.Canceled := true;
         //    RegisteredWhseActivityLine_LT.Modify();
-        //    SkipLoop_L := TRUE;
-        //  END;
-        // UNTIL (RegisteredWhseActivityLine_LT.NEXT = 0) OR (SkipLoop_L);
+        //    SkipLoop_L := true;
+        //  end;
+        // until (RegisteredWhseActivityLine_LT.Next() = 0) OR (SkipLoop_L);
         //
-        // IF NOT SkipLoop_L THEN
-        //  ERROR(Text01_L);
+        // if not SkipLoop_L then
+        //  Error(Text01_L);
     end;
 
     #endregion Cancel Register Picking (Nicht umgesetzt)
@@ -1285,11 +1285,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
         exit(1);
         //Durch Einrichtung Steuerbar?
         /*
-        IF NOT KeyDataMgtDS_LC.IsBeternaUser THEN BEGIN
-          EXIT(0);
-        END ELSE BEGIN
-          EXIT(1);
-        END;
+        if not KeyDataMgtDS_LC.IsBeternaUser then begin
+          Exit(0);
+        end else begin
+          Exit(1);
+        end;
         */
 
     end;

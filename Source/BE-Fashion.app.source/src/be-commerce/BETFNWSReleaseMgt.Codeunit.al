@@ -216,7 +216,7 @@ codeunit 5407545 "BET FN WS Release Mgt"
                 WebshopItemSelectionColour_LT.Released := TempColoursAssigned_LTT.NOS;
                 WebshopItemSelectionColour_LT.Modify();
 
-                // BEDAV [be-commerce] 08.01.15  IF (WebshopItemSelectionItem_PT."First Released Date" = 0D) OR (TempColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") THEN
+                // BEDAV [be-commerce] 08.01.15  if (WebshopItemSelectionItem_PT."First Released Date" = 0D) OR (TempColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") then
                 if (WebshopItemSelectionItem_PT."First Released Date" = 0D) or ((TempColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") and (TempColoursAssigned_LTT."NOS Starting Date" <> 0D)) then
                     // BEDAV [be-commerce] 08.01.
                     WebshopItemSelectionItem_PT."First Released Date" := TempColoursAssigned_LTT."NOS Starting Date";

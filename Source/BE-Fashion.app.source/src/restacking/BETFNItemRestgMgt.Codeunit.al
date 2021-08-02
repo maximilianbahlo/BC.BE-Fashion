@@ -188,8 +188,8 @@ codeunit 5581070 "BET FN Item Restg Mgt"
 
         BETFNItemRestgItemColour_LT.Reset();
         BETFNItemRestgItemColour_LT.SetRange("Document No.", BETFNItemRestgHeader_PT."No.");
-        //RestackingFromLocation_LT.RESET;
-        //RestackingFromLocation_LT.SETRANGE("Document No.",RestackingHeader_PT."No.");
+        //RestackingFromLocation_LT.Reset();
+        //RestackingFromLocation_LT.SetRange("Document No.",RestackingHeader_PT."No.");
         //DialogMgt_LC.OpenDialog(RestackingItemColour_LT.COUNT * RestackingFromLocation_LT.COUNT,Text004_L);
 
         Location_LT.Reset();
@@ -216,9 +216,9 @@ codeunit 5581070 "BET FN Item Restg Mgt"
                         BETFNItemRestgOutboundQty_LT."Cust. Price Group" := Location_LT."BET FN Location Price Group";
                         BETFNItemRestgOutboundQty_LT."To Ignore" := not UpdateColourFromLocation(BETFNItemRestgHeader_PT, BETFNItemRestgOutboundQty_LT);
 
-                        //IF (RestackingOutboundQuantity_LT."Sales Rate Colour" < RestackingHeader_PT."Sales Rate lower then") or
-                        //   (RestackingHeader_PT."Sales Rate lower then" = 0) THEN BEGIN
-                        //IF NOT RestackingOutboundQuantity_LT."To Ignore" THEN BEGIN
+                        //if (RestackingOutboundQuantity_LT."Sales Rate Colour" < RestackingHeader_PT."Sales Rate lower then") or
+                        //   (RestackingHeader_PT."Sales Rate lower then" = 0) then begin
+                        //if not RestackingOutboundQuantity_LT."To Ignore" then begin
                         if BETFNItemRestgOutboundQty_LT."Quantity to Give Away (calc.)" <> 0 then begin
                             if not BETFNItemRestgFromLoc_LT.Get(BETFNItemRestgOutboundQty_LT."Document No.", BETFNItemRestgOutboundQty_LT."Location Code") then begin
                                 BETFNItemRestgFromLoc_LT.Init();
@@ -237,14 +237,14 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         end;
 
         /*
-        RestackingGiveAwayLocation_LQ.SETRANGE(Document_No_Filter,RestackingHeader_PT."No.");
+        RestackingGiveAwayLocation_LQ.SetRange(Document_No_Filter,RestackingHeader_PT."No.");
         RestackingGiveAwayLocation_LQ.OPEN;
-        WHILE RestackingGiveAwayLocation_LQ.READ DO BEGIN
+        WHILE RestackingGiveAwayLocation_LQ.READ do begin
           DialogMgt_LC.UpdateDialog(200);
         
           NextLineNo_L := NextLineNo_L + 100;
         
-          RestackingOutboundQuantity_LT.INIT;
+          RestackingOutboundQuantity_LT.Init();
           RestackingOutboundQuantity_LT."Document No."       := RestackingHeader_PT."No.";
           RestackingOutboundQuantity_LT."Line No."           := NextLineNo_L;
           RestackingOutboundQuantity_LT."Item No."           := RestackingGiveAwayLocation_LQ.Item_No;
@@ -253,9 +253,9 @@ codeunit 5581070 "BET FN Item Restg Mgt"
           RestackingOutboundQuantity_LT."Source Company"     := RestackingGiveAwayLocation_LQ.Source_Company;
           RestackingOutboundQuantity_LT."Cust. Price Group"  := RestackingGiveAwayLocation_LQ.Customer_Price_Group;
           RestackingOutboundQuantity_LT."To Ignore"          := NOT UpdateColourFromLocation(RestackingHeader_PT,RestackingOutboundQuantity_LT);
-          RestackingOutboundQuantity_LT.INSERT;
-        END;
-        DialogMgt_LC.CloseDialog;
+          RestackingOutboundQuantity_LT.Insert();
+        end;
+        DialogMgt_LC.CloseDialog();
         */
 
         BETFNItemRestgOutboundQty_LT.Reset();
@@ -334,7 +334,7 @@ codeunit 5581070 "BET FN Item Restg Mgt"
         if BETFNItemRestgOutboundQty_PT."Quantity to Give Away (calc.)" <= 0 then
             //Wenn die abzugebende Menge bereits 0 ist, kann die Finktion an dieser Stelle verlassen werden
             exit(false);
-        //statt: Return := FALSE;
+        //statt: Return := false;
 
         //min. und max. Absortiermenge prüfen
         case true of
@@ -1114,99 +1114,99 @@ codeunit 5581070 "BET FN Item Restg Mgt"
     //     TransferProposalsExist_Qst: Label 'Transfer Proposals exists. Would you like to delete the existing values?';
     //     Status_Err: Label 'Status %1 can not be reset.', Comment = '%1 = Status';
     // begin
-    //     WITH BETFNRestgHeader_PT DO BEGIN
-    //       IF Status = Status::Open THEN
+    //     WITH BETFNRestgHeader_PT do begin
+    //       if Status = Status::Open then
     //         EXIT;
 
-    //       IF NOT CONFIRM(ResetStatus_Qst) THEN
+    //       if not CONFIRM(ResetStatus_Qst) then
     //         EXIT;
 
-    //       CASE Status OF
+    //       case Status of
     //         Status::Prepared :
     //           BEGIN
     //             {
-    //             BETFNRestgItemColour_LT.RESET;
-    //             BETFNRestgItemColour_LT.SETRANGE("Document No.","No.");
-    //             BETFNRestgItemColour_LT.DELETEALL(TRUE);
+    //             BETFNRestgItemColour_LT.Reset();
+    //             BETFNRestgItemColour_LT.SetRange("Document No.","No.");
+    //             BETFNRestgItemColour_LT.DeleteAll(TRUE);
 
-    //             BETFNRestgItemColourFromLocation_LT.RESET;
-    //             BETFNRestgItemColourFromLocation_LT.SETRANGE("Document No.","No.");
-    //             BETFNRestgItemColourFromLocation_LT.DELETEALL(TRUE);
+    //             BETFNRestgItemColourFromLocation_LT.Reset();
+    //             BETFNRestgItemColourFromLocation_LT.SetRange("Document No.","No.");
+    //             BETFNRestgItemColourFromLocation_LT.DeleteAll(TRUE);
 
-    //             BETFNRestgItemColourToLocation_LT.RESET;
-    //             BETFNRestgItemColourToLocation_LT.SETRANGE("Document No.","No.");
-    //             BETFNRestgItemColourToLocation_LT.DELETEALL(TRUE);
+    //             BETFNRestgItemColourToLocation_LT.Reset();
+    //             BETFNRestgItemColourToLocation_LT.SetRange("Document No.","No.");
+    //             BETFNRestgItemColourToLocation_LT.DeleteAll(TRUE);
     //             }
-    //             IF SetStatus(BETFNRestgHeader_PT) THEN
-    //               MODIFY;
-    //           END;
+    //             if SetStatus(BETFNRestgHeader_PT) then
+    //               Modify();
+    //           end;
     //         Status::"Outbound Qty. calc." :
     //           BEGIN
-    //             BETFNRestgItemColourColourFromLocation_LT.RESET;
-    //             BETFNRestgItemColourColourFromLocation_LT.SETRANGE("Document No.","No.");
-    //             BETFNRestgItemColourColourFromLocation_LT.DELETEALL(TRUE);
+    //             BETFNRestgItemColourColourFromLocation_LT.Reset();
+    //             BETFNRestgItemColourColourFromLocation_LT.SetRange("Document No.","No.");
+    //             BETFNRestgItemColourColourFromLocation_LT.DeleteAll(TRUE);
 
     //             "Update outbound Qty. Date" := 0D;
     //             "Update outbound Qty. Time" := 0T;
     //             "Update outbound by user"   := '';
 
-    //             VALIDATE(Status,Status::Prepared);
-    //             MODIFY;
-    //           END;
+    //             Validate(Status,Status::Prepared);
+    //             Modify();
+    //           end;
     //         Status::"Inbound Qty. calc." :
     //           BEGIN
-    //             IF NOT CONFIRM(TransferProposalsExist_Qst) THEN
-    //               ERROR(CanceledByUser_Err);
+    //             if not CONFIRM(TransferProposalsExist_Qst) then
+    //               Error(CanceledByUser_Err);
 
-    //             BETFNRestgItemColourTransferQty_LT.RESET;
-    //             BETFNRestgItemColourTransferQty_LT.SETRANGE("Document No.","No.");
-    //             BETFNRestgItemColourTransferQty_LT.DELETEALL(TRUE);
+    //             BETFNRestgItemColourTransferQty_LT.Reset();
+    //             BETFNRestgItemColourTransferQty_LT.SetRange("Document No.","No.");
+    //             BETFNRestgItemColourTransferQty_LT.DeleteAll(TRUE);
 
     //             "Update inbound Qty. Date" := 0D;
     //             "Update inbound Qty. Time" := 0T;
     //             "Update inbound by user"   := '';
 
-    //             VALIDATE(Status,Status::"Outbound Qty. calc.");
-    //             MODIFY;
-    //           END;
+    //             Validate(Status,Status::"Outbound Qty. calc.");
+    //             Modify();
+    //           end;
     //         Status::Released :
     //           BEGIN
-    //             IF NOT CONFIRM(ScanRequestExists_Qst) THEN
-    //               ERROR(CanceledByUser_Err);
+    //             if not CONFIRM(ScanRequestExists_Qst) then
+    //               Error(CanceledByUser_Err);
 
-    //             BETFNRestgItemColourScanRequest_LT.RESET;
-    //             BETFNRestgItemColourScanRequest_LT.SETRANGE("Document No.","No.");
-    //             BETFNRestgItemColourScanRequest_LT.SETRANGE("Requestlist Printed",TRUE);
-    //             IF NOT BETFNRestgItemColourScanRequest_LT.ISEMPTY THEN
-    //               ERROR(Text006_G);
+    //             BETFNRestgItemColourScanRequest_LT.Reset();
+    //             BETFNRestgItemColourScanRequest_LT.SetRange("Document No.","No.");
+    //             BETFNRestgItemColourScanRequest_LT.SetRange("Requestlist Printed",true);
+    //             if not BETFNRestgItemColourScanRequest_LT.IsEmpty() then
+    //               Error(Text006_G);
 
-    //             BETFNRestgItemColourScanRequest_LT.SETRANGE("Requestlist Printed");
-    //             BETFNRestgItemColourScanRequest_LT.DELETEALL(TRUE);
+    //             BETFNRestgItemColourScanRequest_LT.SetRange("Requestlist Printed");
+    //             BETFNRestgItemColourScanRequest_LT.DeleteAll(TRUE);
 
     //             "Released Date"    := 0D;
     //             "Released Time"    := 0T;
     //             "Released by user" := '';
 
-    //             VALIDATE(Status,Status::"Inbound Qty. calc.");
-    //             MODIFY;
-    //           END;
+    //             Validate(Status,Status::"Inbound Qty. calc.");
+    //             Modify();
+    //           end;
     //         Status::Finished :
     //           BEGIN
-    //             BETFNRestgItemColourScanRequest_LT.RESET;
-    //             BETFNRestgItemColourScanRequest_LT.SETRANGE("Document No.","No.");
-    //             BETFNRestgItemColourScanRequest_LT.MODIFYALL("Document finished",FALSE);
+    //             BETFNRestgItemColourScanRequest_LT.Reset();
+    //             BETFNRestgItemColourScanRequest_LT.SetRange("Document No.","No.");
+    //             BETFNRestgItemColourScanRequest_LT.ModifyAll("Document finished",false);
 
     //             "Finished Date"    := 0D;
     //             "Finished Time"    := 0T;
     //             "Finished by user" := '';
 
-    //             VALIDATE(Status,Status::Released);
-    //             MODIFY;
-    //           END;
-    //       ELSE
-    //         ERROR(Status_Err,Status);
-    //       END;
-    //     END;
+    //             Validate(Status,Status::Released);
+    //             Modify();
+    //           end;
+    //       else
+    //         Error(Status_Err,Status);
+    //       end;
+    //     end;
     // end;
 }
 

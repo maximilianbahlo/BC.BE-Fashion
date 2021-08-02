@@ -5,8 +5,8 @@
 /// </summary>
 codeunit 5079466 "BET FN IN ORDRSP Mgt"
 {
-    // BEDAV BL 20.07.2016 : EDIPartner.GET in Checkfunktionen in IF umgelagert -> Fehler nur in Fehlerprotokoll nicht als Fehlermeldung bei Prüfung
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
+    // BEDAV BL 20.07.2016 : EDIPartner.GET in Checkfunktionen in if umgelagert -> Fehler nur in Fehlerprotokoll nicht als Fehlermeldung bei Prüfung
+    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
     // beterna BL 10.05.2017 : Fkt. UpdateEAN,SetIgnoreLine (#820)
     // beterna BL 30.07.2018 : Ignore Line aus abbprüfen
     // beterna CLI22.10.2018 - #943 Fkt. CompressInORDRSPLine
@@ -445,7 +445,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             // ggf. auskommentieren !!
             Item_LT.Get(EAN_LT."Item No.");
         // if Item_LT."Model Status" <> Item_LT."Model Status"::Preparation then begin
-        // !! INORDRSPLine_PT."Has Error" := TRUE;
+        // !! INORDRSPLine_PT."Has Error" := true;
         // !! EDIMgt_LC.CreateAssignedErrorCode(Database::"IN ORDRSP Line",INORDRSPLine_PT."Document No.",INORDRSPLine_PT."Line No.",
         // !!                                    EDIErrorCodesSetup_LT."Model Status",'',Item_LT.FIELDCAPTION("Model Status"));
         // end;

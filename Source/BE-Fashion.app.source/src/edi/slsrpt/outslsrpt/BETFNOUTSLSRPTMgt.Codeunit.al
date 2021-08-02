@@ -612,8 +612,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             repeat
                 /*
                 // EAN Prüfen, ob gefüllt !!
-                IF EDIExportLine_LT.EAN = '' then begin
-                  EDIExportHandler_PT."Has Error" := TRUE;
+                if EDIExportLine_LT.EAN = '' then begin
+                  EDIExportHandler_PT."Has Error" := true;
                   ErrorText_L := StrSubstNo(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION(EAN));
                   EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
                                                       EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION(EAN));
@@ -622,8 +622,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
                 // EAN darf nicht mit 2* beginnen
                 /*
-                IF COPYSTR(EDIExportLine_LT.EAN,1,1) = '2' then begin
-                  EDIExportHandler_PT."Has Error" := TRUE;
+                if COPYSTR(EDIExportLine_LT.EAN,1,1) = '2' then begin
+                  EDIExportHandler_PT."Has Error" := true;
                   ErrorText_L := Text004_L;
                   EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
                                                       EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION(EAN));
@@ -640,8 +640,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
             // erz. VK prüfen !!
             /*
-            IF EDIExportLine_LT."Realized Gross Sales Price" = 0 then begin
-              EDIExportHandler_PT."Has Error" := TRUE;
+            if EDIExportLine_LT."Realized Gross Sales Price" = 0 then begin
+              EDIExportHandler_PT."Has Error" := true;
               ErrorText_L := StrSubstNo(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
               EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));

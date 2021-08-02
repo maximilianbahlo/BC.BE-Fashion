@@ -34,9 +34,9 @@ table 5407838 "BET FN Collective Inv Lt Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document No.';
-            TableRelation = IF ("Source Document Type" = CONST(Invoice)) "Sales Invoice Header"
-            ELSE
-            IF ("Source Document Type" = CONST("Credit Memo")) "Sales Cr.Memo Header";
+            TableRelation = if ("Source Document Type" = CONST(Invoice)) "Sales Invoice Header"
+            else
+            if ("Source Document Type" = CONST("Credit Memo")) "Sales Cr.Memo Header";
         }
         field(5; Amount; Decimal)
         {

@@ -92,7 +92,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
             if (SalesLine_LT."No." <> '') and OpenMatrix_G then begin
                 Commit();
-                IF SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) THEN
+                if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
                     SlsLineMatrix_LP.RunModal();
             end;
         end else begin
@@ -130,7 +130,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
             if OpenMatrix_G then begin
                 Commit();
-                IF SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
+                if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
                     SlsLineMatrix_LP.RunModal();
             end;
         end;
@@ -371,7 +371,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     procedure InsertPurchLineFromScanfield(var Barcode_P: Code[20]; PurchHeader_PT: Record "Purchase Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     begin
         // beterna DAN 29.09.17 Beschränkung auf Belege aufgehoben..
-        //if not (PurchHeader_PT."Document Type" IN [PurchHeader_PT."Document Type"::"Return Order",PurchHeader_PT."Document Type"::"Credit Memo"]) THEN
+        //if not (PurchHeader_PT."Document Type" IN [PurchHeader_PT."Document Type"::"Return Order",PurchHeader_PT."Document Type"::"Credit Memo"]) then
         //  exit;
         if Barcode_P = '' then
             exit;
@@ -588,7 +588,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         if Factor_P <> 1 then begin
             UserSetup_LT.Get(UserId());
-            //TODOUserSetup_LT.TestField("Inv. Change Scan Qty. allowed",TRUE);
+            //TODOUserSetup_LT.TestField("Inv. Change Scan Qty. allowed",true);
         end;
 
         //Prüfung das nicht mehr stoniert als gescannt wird!

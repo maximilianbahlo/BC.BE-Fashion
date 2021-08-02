@@ -148,10 +148,10 @@ table 5407531 "BET FN Physical Inventory Mgt"
             begin
                 TestField("Phys. Inventory Posted", false);
                 /*
-                IF "Phys. Inventory Date Confirmed" AND
+                if "Phys. Inventory Date Confirmed" AND
                    ("Phys. Inventory Type" = "Phys. Inventory Type"::"Inventory Adjustment")
                 then begin
-                  TESTFIELD("Brand Filter");
+                  TestField("Brand Filter");
                 end;
                 */
 
@@ -259,7 +259,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
                 if "Phys. Inventory Checked" then begin
                     TestField("Journal Created", true);
                     if not "POS Data imported" then
-                        //TESTFIELD("POS Data imported",TRUE);
+                        //TestField("POS Data imported",true);
                         if not Confirm('Achtung Kassendaten wurden noch nicht importiert. Trotzdem fortsetzen?', false) then
                             Error('Abbruch durch Benutzer');
                 end;
@@ -428,7 +428,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
                 PostBySchedulerQst: Label 'Wollen Sie wirklich %1 %2 vom %3 mit dem Scheduler buchen lassen?', Comment = '%1, %2, %3';
             begin
                 UserSetup_LT.Get(UserId());
-                //!!!UserSetup_GT.TestField("Allow Sched. To Post Phys. Inv",TRUE);
+                //!!!UserSetup_GT.TestField("Allow Sched. To Post Phys. Inv",true);
 
                 if "To Post by Scheduler" and
                   ("To Post by Scheduler" <> xRec."To Post by Scheduler")

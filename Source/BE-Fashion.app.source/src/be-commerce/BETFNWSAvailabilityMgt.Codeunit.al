@@ -132,7 +132,7 @@ codeunit 5407549 "BET FN WS Availability Mgt"
                             // negative verfügbarkeiten an Shop melden, wenn nicht gewünscht, dann wieder einkommentieren
                             /*
                             // wenn 2 Läger vorhanden und 1. Lager + 10 und 2. Lager - 5 würde aktuell 10 Teile Verfügbar anzeigen!
-                            IF Quantity_L < 0 THEN
+                            if Quantity_L < 0 then
                               Quantity_L := 0;    ^
                             */
 

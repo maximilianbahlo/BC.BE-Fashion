@@ -45,13 +45,13 @@ table 5079389 "BET FN Sales Area"
         {
             DataClassification = CustomerContent;
             Caption = 'Code';
-            TableRelation = IF (Type = CONST(Division)) "BET FN Division"
-            ELSE
-            IF (Type = CONST("Main Waregroup")) "BET FN Main Waregroup"
-            ELSE
-            IF (Type = CONST("Item Category")) "Item Category"
-            ELSE
-            IF (Type = CONST("Sales Zone")) "BET FN Sales Zone";
+            TableRelation = if (Type = CONST(Division)) "BET FN Division"
+            else
+            if (Type = CONST("Main Waregroup")) "BET FN Main Waregroup"
+            else
+            if (Type = CONST("Item Category")) "Item Category"
+            else
+            if (Type = CONST("Sales Zone")) "BET FN Sales Zone";
 
             trigger OnValidate()
             begin

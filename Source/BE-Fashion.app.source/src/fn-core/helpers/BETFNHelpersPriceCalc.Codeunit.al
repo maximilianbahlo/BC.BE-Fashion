@@ -229,7 +229,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         if EndingDate <> 0D then
             PriceListLine.Validate("Ending Date", EndingDate);
 
-        PriceListLine.validate(Status, PriceStatus);
+        PriceListLine.Validate(Status, PriceStatus);
 
         if CurrencyCode <> '' then
             PriceListLine.Validate("Currency Code", CurrencyCode);

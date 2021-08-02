@@ -145,13 +145,13 @@ report 5138643 "BET FN BOM Selctor"
         // ProductionBOMHeader_P."Model Size Run Filter" := ProductionBOMHeader_GT."Model Size Run Filter";
         // ProductionBOMHeader_P."Model Size Filter" := ProductionBOMHeader_GT."Model Size Filter";
         // ProductionBOMHeader_P."Model Colour Filter" := ProductionBOMHeader_GT."Model Colour Filter";
-        IF SizeRunFilterText_G <> '' THEN
+        if SizeRunFilterText_G <> '' then
             ProductionBOMHeader_P.SetFilter("BET FN Model Size Run Filter", SizeRunFilterText_G);
 
-        IF SizeFilterText_G <> '' THEN
+        if SizeFilterText_G <> '' then
             ProductionBOMHeader_P.SetFilter("BET FN Model Size Filter", SizeFilterText_G);
 
-        IF ColourFilterText_G <> '' THEN
+        if ColourFilterText_G <> '' then
             ProductionBOMHeader_P.SetFilter("BET FN Model Colour Filter", ColourFilterText_G);
         // ...beterna CLI 21.02.19
         // statt: ProductionBOMHeader_P.COPYFILTERS(ProductionBOMHeader_GT);

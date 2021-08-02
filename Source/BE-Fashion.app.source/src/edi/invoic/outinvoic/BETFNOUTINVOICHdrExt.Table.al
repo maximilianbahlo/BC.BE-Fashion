@@ -33,9 +33,9 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
-            TableRelation = IF ("Source Type" = CONST("Sales Invoice")) "Sales Invoice Header"."No."
-            ELSE
-            IF ("Source Type" = CONST("Sales Credit Memo")) "Sales Cr.Memo Header"."No.";
+            TableRelation = if ("Source Type" = CONST("Sales Invoice")) "Sales Invoice Header"."No."
+            else
+            if ("Source Type" = CONST("Sales Credit Memo")) "Sales Cr.Memo Header"."No.";
         }
         field(8; "Source Subtype"; Integer)
         {

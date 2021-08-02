@@ -33,7 +33,7 @@ page 5079403 "BET FN BE-Code Picture Preview"
                 Enabled = DeleteExportEnabled;
                 Image = Export;
                 ToolTip = 'Export the data to a file.';
-                Visible = HideActions = FALSE;
+                Visible = HideActions = false;
 
                 trigger OnAction()
                 var
@@ -67,7 +67,7 @@ page 5079403 "BET FN BE-Code Picture Preview"
                 Enabled = DeleteExportEnabled;
                 Image = Delete;
                 ToolTip = 'Delete the record.';
-                Visible = HideActions = FALSE;
+                Visible = HideActions = false;
 
                 trigger OnAction()
                 begin

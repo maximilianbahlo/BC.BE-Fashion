@@ -353,9 +353,9 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Agency City';
-            TableRelation = IF ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code".City
-            ELSE
-            IF ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
+            TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code".City
+            else
+            if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -364,9 +364,9 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Post Code';
-            TableRelation = IF ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code"
-            ELSE
-            IF ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
+            TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code"
+            else
+            if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

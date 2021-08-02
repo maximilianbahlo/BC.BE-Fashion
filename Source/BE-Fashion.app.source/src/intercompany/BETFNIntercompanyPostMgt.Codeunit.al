@@ -507,7 +507,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 0: // delete
                     begin
                         // BEDAV USC 06.07.15...
-                        // statt: IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN
+                        // statt: if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
                         if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
                             (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0)
                         then
@@ -516,7 +516,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     end;
                 else begin
                         // BEDAV USC 06.07.15...
-                        // statt: IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN
+                        // statt: if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
                         if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
                             (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0)
                         then begin
@@ -1461,9 +1461,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                         if (TempSalesCrMemoLine_LTT."IC Partner Ref. Type" = TempSalesCrMemoLine_LTT."IC Partner Ref. Type"::"G/L Account") and
                             (TempSalesCrMemoLine_LTT."IC Partner Reference" <> '')
                         then
-                            PurchLine_LT.validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesCrMemoLine_LTT."IC Partner Reference"))
+                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesCrMemoLine_LTT."IC Partner Reference"))
                         else
-                            PurchLine_LT.validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesCrMemoLine_LTT."No."));
+                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesCrMemoLine_LTT."No."));
                     // ...beterna CLI 10.07.2019
                     PurchLine_LT.Type::Item,
                   PurchLine_LT.Type::"Charge (Item)": // BEDAV THK 28.02.17
@@ -1544,7 +1544,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
 
         // statt:
-        // IF AtLeastOneLineCreated_L then begin
+        // if AtLeastOneLineCreated_L then begin
         //  PurchPost_LC.Run(PurchHeader_LT);
         // ...BEDAV THK 28.02.17
     end;
@@ -2380,14 +2380,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 0:// delete
                     begin
                         // beterna IC TB 04.09.17 ...
-                        //IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN
+                        //if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
                         if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0) then
                             // ... beterna IC TB 04.09.17
                             Error(YouCannotDeleteAlreadyAllocatedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
                     end;
                 else begin
                         // beterna IC TB 04.09.17 ...
-                        //IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then begin
+                        //if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then begin
                         if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0) then begin
                             // ... beterna IC TB 04.09.17
                             Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);

@@ -31,7 +31,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 field("Source Type"; Rec."Source Type")
                 {
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = false;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Source Type field.';
@@ -39,7 +39,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 field("Source Type Description Int."; Rec."Source Type Description Int.")
                 {
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = false;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Source Type Description field.';
@@ -47,28 +47,28 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 field("Source Type Description"; Rec."Source Type Description")
                 {
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Source Type Description field.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Source No. field.';
                 }
                 field("Order No. (First)"; Rec."Order No. (First)")
                 {
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Order No. (First) field.';
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Buy-from Vendor No. field.';
                 }
@@ -302,14 +302,14 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                     begin
 
                         case Rec."Source Type" of
-                            DATABASE::"Purchase Header":
+                            Database::"Purchase Header":
                                 begin
                                     PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, Rec."Source No.");
                                     Clear(FNPurchaseMgt_LC);
                                     FNPurchaseMgt_LC.CreateWhsReceiptFromPurchOrder(PurchaseHeader_LT, true);
                                 end;
 
-                            DATABASE::"BET FN Advice Header":
+                            Database::"BET FN Advice Header":
                                 begin
                                     AdviceHeader_LT.Get(Rec."Source No.");
                                     Clear(FNPurchaseMgt_LC);
@@ -330,7 +330,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 //     var
                 //         TempAdviceInformationBufferMDE_LTT: Record "BET FN Advc Info Buffer MDE" temporary;
                 //     begin
-                //         TempAdviceInformationBufferMDE_LTT.CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(Rec,TRUE);
+                //         TempAdviceInformationBufferMDE_LTT.CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(Rec,true);
                 //     end;
                 // }
             }

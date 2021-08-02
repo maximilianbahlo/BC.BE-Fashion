@@ -109,7 +109,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     Caption = 'Limit Rest\Purchase';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Limit Plan Quantity"; Rec."Limit Plan Quantity")
                 {
@@ -143,7 +143,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     Caption = 'Limit Rest\Quantity';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = false;
                 }
                 field("Limit Plan Sale"; Rec."Limit Plan Sale")
@@ -179,7 +179,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                     Caption = 'Limit Rest\Sale Value';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = false;
                 }
                 field("Limit Plan Calc."; Rec."Limit Plan Calc.")
@@ -253,10 +253,10 @@ page 5138635 "BET FN OTB Statistic Subpage"
     trigger OnOpenPage()
     begin
         /*
-        LevelControl1Visible_G := FALSE;
-        LevelControl2Visible_G := FALSE;
-        LevelControl3Visible_G := FALSE;
-        LevelControl4Visible_G := FALSE;
+        LevelControl1Visible_G := false;
+        LevelControl2Visible_G := false;
+        LevelControl3Visible_G := false;
+        LevelControl4Visible_G := false;
         */
 
     end;

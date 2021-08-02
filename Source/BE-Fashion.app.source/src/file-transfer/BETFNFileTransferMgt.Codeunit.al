@@ -342,7 +342,7 @@ codeunit 5407720 "BET FN File Transfer Mgt"
             Evaluate(FileName_L, ArrayList_L.Get(I_L));
             NameValueBuffer_PTT.Name := FileName_L; // COPYSTR(FileName_L,1,StrLen(DirectoryPath_P) + 1);
                                                     // NameValueBuffer_PTT.Value := COPYSTR(FileManagement_LC.GetFileNameWithoutExtension(NameValueBuffer.Name),1,250);
-            NameValueBuffer_PTT.Value := DirectoryPath_P + '/' + FileName_L; // COPYSTR(FileTransfer_PDNET.GetMD5Checksum(DirectoryPath_P + '/' + NameValueBuffer_PTT.Name,TRUE),1,MaxStrLen(NameValueBuffer_PTT.Value()));
+            NameValueBuffer_PTT.Value := DirectoryPath_P + '/' + FileName_L; // COPYSTR(FileTransfer_PDNET.GetMD5Checksum(DirectoryPath_P + '/' + NameValueBuffer_PTT.Name,true),1,MaxStrLen(NameValueBuffer_PTT.Value()));
             NameValueBuffer_PTT.Insert();
         end;
     end;

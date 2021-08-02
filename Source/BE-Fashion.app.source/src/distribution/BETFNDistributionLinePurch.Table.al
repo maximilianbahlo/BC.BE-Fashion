@@ -143,9 +143,9 @@ table 5079310 "BET FN Distribution Line Purch"
             DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
-            TableRelation = IF ("Purchase Order Created" = CONST(true)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order))
-            ELSE
-            IF ("Transfer Order Created" = CONST(true)) "Transfer Header"."No.";
+            TableRelation = if ("Purchase Order Created" = CONST(true)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order))
+            else
+            if ("Transfer Order Created" = CONST(true)) "Transfer Header"."No.";
         }
         field(17; Colour; Code[35])
         {
@@ -215,9 +215,9 @@ table 5079310 "BET FN Distribution Line Purch"
         {
             DataClassification = CustomerContent;
             Caption = 'Filialklassencode';
-            TableRelation = IF ("Line Type" = CONST(Branch)) "BET FN Shop Class Assgd"."Shop Class Code" WHERE("Location Code" = FIELD("Location Code"))
-            ELSE
-            IF ("Line Type" = CONST("Shop Class Proposal")) "BET FN Shop Classification".Code;
+            TableRelation = if ("Line Type" = CONST(Branch)) "BET FN Shop Class Assgd"."Shop Class Code" WHERE("Location Code" = FIELD("Location Code"))
+            else
+            if ("Line Type" = CONST("Shop Class Proposal")) "BET FN Shop Classification".Code;
         }
         field(25; "Transfer Order Created"; Boolean)
         {

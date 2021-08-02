@@ -26,8 +26,8 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         end;
 
         // Lagerortpflicht - es gibt keine generelle Lagerortpflicht in FN mehr
-        // InventorySetup_LT.GET;
-        // InventorySetup_LT.TestField("Location Mandatory",TRUE);
+        // InventorySetup_LT.Get();
+        // InventorySetup_LT.TestField("Location Mandatory",true);
     end;
 
     procedure CheckExistsNotExplodeCombiItems_FN(var SalesHeader_PT: Record "Sales Header")

@@ -181,7 +181,7 @@ page 5232712 "BET FN Order Proposal Subpage"
                     Tooltip = 'Specifies the Replenishment Quantity.';
                     Editable = not Rec.Sum;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Create Replenishment"; Rec."Create Replenishment")
                 {

@@ -122,13 +122,13 @@ table 5138652 "BET FN Planning Statistic"
 
             Caption = 'Source No. Filter';
             FieldClass = FlowFilter;
-            TableRelation = IF (SrcTypeFilter = CONST(Customer)) Customer."No."
-            ELSE
-            IF (SrcTypeFilter = CONST(Contact)) Contact."No."
-            ELSE
-            IF (SrcTypeFilter = CONST(Vendor)) Vendor."No."
-            ELSE
-            IF (SrcTypeFilter = CONST(Item)) Item."No.";
+            TableRelation = if (SrcTypeFilter = CONST(Customer)) Customer."No."
+            else
+            if (SrcTypeFilter = CONST(Contact)) Contact."No."
+            else
+            if (SrcTypeFilter = CONST(Vendor)) Vendor."No."
+            else
+            if (SrcTypeFilter = CONST(Item)) Item."No.";
 
             trigger OnLookup()
             var

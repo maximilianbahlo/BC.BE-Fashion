@@ -10,7 +10,7 @@ report 5079320 "BET FN Purchase Order Fashion"
     // FN SF 17.04.15 Artikelnr2. schaltbar
     // FN CLI 22.09.15 Druck Lieferantenfarbe
     // BEDAV HW 12.09.16 Picture auskommentiert
-    // beterna USC 12.07.17 #954 IF .. then begin .. END ergänzt, sonst kommt es aufgrund fehlender Daten zu Abbruch
+    // beterna USC 12.07.17 #954 if .. then begin .. END ergänzt, sonst kommt es aufgrund fehlender Daten zu Abbruch
     // FN CLI 13.11.17 Druck Lieferantenartikelnr. wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist
     // beterna USC 29.12.2017 #1069 CommentLine3 hatte auf Sales Comment Line referenziert anstatt Purch. Comment Line
     // beterna LS  22.06.2018 : Code-Kapselung, Footer, Layoutanpassungen
@@ -564,9 +564,9 @@ report 5079320 "BET FN Purchase Order Fashion"
                         ItemReferenceNoCaption_G := FormatDocument.SetText("Purchase Line"."Item Reference No." <> '', ItemReferenceNoLbl);
                         //...beterna LS 22.06.2018 statt:
                         // FN TB 22.05.14 ...
-                        // IF "Purchase Line"."Cross-Reference No." = '' THEN
+                        // if "Purchase Line"."Cross-Reference No." = '' then
                         //  Clear(CrossReferenceNoCaption_G)
-                        // ELSE
+                        // else
                         //  CrossReferenceNoCaption_G := YourReferenceLbl;
 
                         if not SizesAssigned_LT.Get("Purchase Line"."BET FN Size Run", "Purchase Line"."BET FN Size") then
@@ -581,10 +581,10 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                         // FN CLI 22.09.15 ...
                         if Vendor_GT."BET FN Use Vendor Colours" then
-                            // beterna USC 12.07.17 #954 IF .. THEN BEGIn .. END
+                            // beterna USC 12.07.17 #954 if .. then BEGIn .. END
                             //FN CLI 13.11.17 ...
                             //statt:
-                            //IF VendorColoursAssigned_LT.Get(ReportItemNo_G,"Purchase Line".Colour,"Purchase Header"."Buy-from Vendor No.","Purchase Line"."Vendor Colour Code") then begin
+                            //if VendorColoursAssigned_LT.Get(ReportItemNo_G,"Purchase Line".Colour,"Purchase Header"."Buy-from Vendor No.","Purchase Line"."Vendor Colour Code") then begin
                             if VendorColoursAssigned_LT.Get("Purchase Line"."No.", "Purchase Line"."BET FN Colour", "Purchase Header"."Buy-from Vendor No.", "Purchase Line"."BET FN Vendor Colour Code") then begin
                                 //... FN CLI 13.11.17
                                 "Purchase Line"."BET FN Colour" := VendorColoursAssigned_LT."Vendor Colour Code";
@@ -1912,17 +1912,17 @@ report 5079320 "BET FN Purchase Order Fashion"
                 FormatAddressFields("Purchase Header");
                 FormatDocumentFields("Purchase Header");
                 //...beterna LS 22.06.2018 statt:
-                // IF RespCenter.Get("Responsibility Center") then begin
+                // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
-                // END ELSE
+                // end else
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
                 //beterna LS 22.06.2018
-                // IF "Purchaser Code" = '' then begin
+                // if "Purchaser Code" = '' then begin
                 //  SalesPurchPerson.Init();
                 //  PurchaserText := '';
                 // end else begin
@@ -1930,17 +1930,17 @@ report 5079320 "BET FN Purchase Order Fashion"
                 //  PurchaserText := PurchaserLbl
                 // end;
                 //
-                // IF "Your Reference" = '' THEN
+                // if "Your Reference" = '' then
                 //  ReferenceText := ''
-                // ELSE
+                // else
                 //  ReferenceText := FIELDCAPTION("Your Reference");
                 //
-                // IF "VAT Registration No." = '' THEN
+                // if "VAT Registration No." = '' then
                 //  VATNoText := ''
-                // ELSE
+                // else
                 //  VATNoText := FIELDCAPTION("VAT Registration No.");
                 //
-                // IF "Currency Code" = '' then begin
+                // if "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
                 //  TotalText := StrSubstNo(Total2Lbl,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(TotalInclVatLbl,GLSetup."LCY Code");
@@ -1954,26 +1954,26 @@ report 5079320 "BET FN Purchase Order Fashion"
                 // end;
                 //
                 // FormatAddr.PurchHeaderBuyFrom(BuyFromAddr,"Purchase Header");
-                // IF "Buy-from Vendor No." <> "Pay-to Vendor No." THEN
+                // if "Buy-from Vendor No." <> "Pay-to Vendor No." then
                 //  FormatAddr.PurchHeaderPayTo(VendAddr,"Purchase Header");
                 //
-                // IF "Payment Terms Code" = '' THEN
+                // if "Payment Terms Code" = '' then
                 //  PaymentTerms.Init()
-                // ELSE BEGIN
+                // else begin
                 //  PaymentTerms.Get("Payment Terms Code");
                 //  PaymentTerms.TranslateDescription(PaymentTerms,"Language Code");
                 // end;
                 //
-                // IF "Prepmt. Payment Terms Code" = '' THEN
+                // if "Prepmt. Payment Terms Code" = '' then
                 //  PrepmtPaymentTerms.Init()
-                // ELSE BEGIN
+                // else begin
                 //  PrepmtPaymentTerms.Get("Prepmt. Payment Terms Code");
                 //  PrepmtPaymentTerms.TranslateDescription(PrepmtPaymentTerms,"Language Code");
                 // end;
                 //
-                // IF "Shipment Method Code" = '' THEN
+                // if "Shipment Method Code" = '' then
                 //  ShipmentMethod.Init()
-                // ELSE BEGIN
+                // else begin
                 //  ShipmentMethod.Get("Shipment Method Code");
                 //  ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code");
                 // end;

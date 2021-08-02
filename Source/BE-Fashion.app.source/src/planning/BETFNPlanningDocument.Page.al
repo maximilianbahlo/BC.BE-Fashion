@@ -581,7 +581,7 @@ page 5138640 "BET FN Planning Document"
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
     begin
-        //IF "Planning Document Created" = 0DT THEN
+        //if "Planning Document Created" = 0DT then
         //  Error(Text007_G);
 
         PlanDocLevel_LT.Reset();

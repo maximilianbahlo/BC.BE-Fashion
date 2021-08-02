@@ -247,14 +247,14 @@ codeunit 5407507 "BET FN General Scan Mgt"
         SalesHeader_LT: Record "Sales Header";
     begin
         SalesHeader_LT.Get(WhsShipHeader_PT."BET FN Source Subtype", WhsShipHeader_PT."BET FN Source No");
-        //IF SalesHeader_LT."IC Sales Source No." = '' then begin
+        //if SalesHeader_LT."IC Sales Source No." = '' then begin
         CustNo_P := SalesHeader_LT."Sell-to Customer No.";
         InCompany_P := CompanyName();
         /*
         end else begin
           SalesHeader_LT.TestField("IC Source Company");
           Clear(SalesHeaderIC_LT);
-          SalesHeaderIC_LT.CHANGECOMPANY(SalesHeader_LT."IC Source Company");
+          SalesHeaderIC_LT.ChangeCompany(SalesHeader_LT."IC Source Company");
           SalesHeaderIC_LT.Get(SalesHeader_LT."IC Source Subtype",SalesHeader_LT."IC Sales Source No.");
           CustNo_P := SalesHeaderIC_LT."Sell-to Customer No.";
           InCompany_P := SalesHeader_LT."IC Source Company";

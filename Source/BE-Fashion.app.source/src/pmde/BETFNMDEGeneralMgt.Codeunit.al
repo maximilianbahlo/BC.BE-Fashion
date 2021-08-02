@@ -462,9 +462,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
             if LocationCode_P <> '' then
                 WarehouseReceiptHeader_PT.SetRange("Location Code", LocationCode_P);
             //  CLEAR(MDEWarehouseReceipts_LP);
-            //  MDEWarehouseReceipts_LP.SETTABLEVIEW(WarehouseReceiptHeader_PT);
+            //  MDEWarehouseReceipts_LP.SetTableView(WarehouseReceiptHeader_PT);
             //  MDEWarehouseReceipts_LP.EDITABLE(FALSE);
-            //  IF MDEWarehouseReceipts_LP.RUNMODAL = Action::LookupOK THEN BEGIN
+            //  if MDEWarehouseReceipts_LP.RunModal() = Action::LookupOK then begin
             if not (Page.RunModal(Page::"BET FN MDE Warehouse Receipts", WarehouseReceiptHeader_PT) = Action::LookupOK) then begin
                 Clear(WarehouseReceiptHeader_PT);
                 exit(false);
@@ -549,8 +549,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
         if not Location_LT."Bin Mandatory" then
             Error(BinsNotMandatoryErr, Location_LT.FieldCaption("Bin Mandatory"), Location_LT.Code);
-        // IF NOT Location_LT."Allow MDE Posting" THEN
-        //  ERROR(STRSUBSTNO(Text001_L,Location_LT.Code));
+        // if not Location_LT."Allow MDE Posting" then
+        //  Error(STRSUBSTNO(Text001_L,Location_LT.Code));
     end;
 
 
@@ -575,9 +575,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
     begin
         // ggf. muss / kann hier eine eigene Maske anstatt der Fkt. Error ergänzt werden...
         //GetBEWarehouseSetup(FALSE);
-        //IF BEWarehouseSetup_GT."Show Message or Error in Page" THEN
-        //  EXIT(ShowMessageOrErrorInPage(Message_P,MessageState_L::warning))
-        //ELSE
+        //if BEWarehouseSetup_GT."Show Message or Error in Page" then
+        //  Exit(ShowMessageOrErrorInPage(Message_P,MessageState_L::warning))
+        //else
         Message(Message_P);   // HIER EXTRA FÜR PHONE CLIENT DIE MESSAGE VERWENDET, DA DIE VERARBEITUNG DENNOCH AN DIESER STELLE ANHÄLT!!!
         exit(true);
     end;

@@ -230,10 +230,10 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
                             EDIExportMgt_LC.ProcessEntryForExport(EDIExportHandler_LT);
                     end;
                 /*statt:
-                IF SaleLine_LT.FindFirst() then begin
+                if SaleLine_LT.FindFirst() then begin
                   SalesHeader_LT.Get(TempSalesHeader_GT."Document Type",TempSalesHeader_GT."No.");
                   OUTPRICATMgt_LC.CreatePRICATFromSalesQuote(SalesHeader_LT,OUTPRICATHeader_LT);
-                  IF ExportToFile_G THEN
+                  if ExportToFile_G then
                     OUTPRICATMgt_LC.AddPRICATToGlobalTempRec(OUTPRICATHeader_LT);
                 end;
                 */
@@ -243,7 +243,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
         end;
 
         /*BEDAV BL 14.03.2016 - auskommentiert
-        IF ExportToFile_G THEN
+        if ExportToFile_G then
           OUTPRICATMgt_LC.ExportGlobalTempRecToFile;
         */
 
@@ -270,7 +270,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
     begin
         SalesHeader_GT.Get(SalesHeader_PT."Document Type", SalesHeader_PT."No.");
         SalesHeader_GT.TestField("Document Type", SalesHeader_GT."Document Type"::Quote);
-        //SalesHeader_GT.TestField("PRICAT Catalog",FALSE); //BEDAV BL 14.03.2016
+        //SalesHeader_GT.TestField("PRICAT Catalog",false); //BEDAV BL 14.03.2016
         NoHeaderCreation_G := true;
     end;
 

@@ -582,7 +582,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         // BEDAV USC 16.10.15
         NewItemLedgerEntry_PT."BET FN Campaign Code" := OldItemLedgerEntry_PT."BET FN Campaign Code";
         //  NewItemLedgerEntry_PT."EAN-Code" := "EAN-Code";
-        //  TESTFIELD("Inventory Posting Group");
+        //  TestField("Inventory Posting Group");
         //  NewItemLedgerEntry_PT."Inventory Posting Group" := "Inventory Posting Group";
         //  NewItemLedgerEntry_PT."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         //  NewItemLedgerEntry_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
@@ -613,7 +613,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         //  NewItemLedgerEntry_PT.FDim10 := FDim10;
         //  NewItemLedgerEntry_PT."Retail Consigment Type" := "Retail Consigment Type";  // [consignment] BEDAV CZ 12.02.16
         //  // [consignment] BEDAV CZ 26.05.16 ...
-        //  IF NewItemLedgerEntry_PT."Retail Consigment Type" IN [NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (Inventory)",NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (No Inventory)"] then begin
+        //  if NewItemLedgerEntry_PT."Retail Consigment Type" IN [NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (Inventory)",NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (No Inventory)"] then begin
         //    NewItemLedgerEntry_PT."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Gr. (Price)";
         //    NewItemLedgerEntry_PT."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
         //  end;

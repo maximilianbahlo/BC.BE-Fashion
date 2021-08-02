@@ -175,17 +175,17 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'SLSRPT Journal Name';
-            TableRelation = IF ("SLSRPT Jounal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("SLSRPT Jounal Template"))
-            ELSE
-            IF ("SLSRPT Jounal Template" = CONST('')) "Item Journal Batch".Name;
+            TableRelation = if ("SLSRPT Jounal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("SLSRPT Jounal Template"))
+            else
+            if ("SLSRPT Jounal Template" = CONST('')) "Item Journal Batch".Name;
         }
         field(103; "SLSRPT Failure Journal Name"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'SLSRPT Failure Journal Name';
-            TableRelation = IF ("SLSRPT Jounal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("SLSRPT Jounal Template"))
-            ELSE
-            IF ("SLSRPT Jounal Template" = CONST('')) "Item Journal Batch".Name;
+            TableRelation = if ("SLSRPT Jounal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("SLSRPT Jounal Template"))
+            else
+            if ("SLSRPT Jounal Template" = CONST('')) "Item Journal Batch".Name;
         }
         field(104; "PRICAT Message Name"; Text[6])
         {
@@ -341,9 +341,9 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'INVRPT Journal Name';
-            TableRelation = IF ("INVRPT Journal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("INVRPT Journal Template"))
-            ELSE
-            IF ("INVRPT Journal Template" = CONST('')) "Item Journal Batch".Name;
+            TableRelation = if ("INVRPT Journal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("INVRPT Journal Template"))
+            else
+            if ("INVRPT Journal Template" = CONST('')) "Item Journal Batch".Name;
         }
         field(132; "INVRPT Transfer Document Type"; Code[3])
         {
@@ -365,9 +365,9 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'INVRPT Trans. Journal Name';
-            TableRelation = IF ("INVRPT Trans. Journal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("INVRPT Trans. Journal Template"))
-            ELSE
-            IF ("INVRPT Trans. Journal Template" = CONST('')) "Item Journal Batch".Name;
+            TableRelation = if ("INVRPT Trans. Journal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("INVRPT Trans. Journal Template"))
+            else
+            if ("INVRPT Trans. Journal Template" = CONST('')) "Item Journal Batch".Name;
         }
         field(140; "Create Dep.-Order from DESADV"; Boolean)
         {

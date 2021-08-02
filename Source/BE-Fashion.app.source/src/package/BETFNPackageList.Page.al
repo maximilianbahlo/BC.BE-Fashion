@@ -270,7 +270,7 @@ page 5232552 "BET FN Package List"
                     var
                         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
                     begin
-                        //SalMgt_LC.GetLabel_Package(Rec,TRUE); // ... BEDAV BSF 31.03.16 ...
+                        //SalMgt_LC.GetLabel_Package(Rec,true); // ... BEDAV BSF 31.03.16 ...
                         SalMgt_LC.GetLabelFromExternalDocuments_Package(Rec);
                     end;
                 }

@@ -189,8 +189,8 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
     //     SingelFileName_L: Text[1024];
     begin
         /*
-        IF SendAsMail_G then begin
-          FashionSetup_LT.GET;
+        if SendAsMail_G then begin
+          FashionSetup_LT.Get();
           FashionSetup_LT.TestField(FashionSetup_LT."PDF String Print Restacking");
           FashionSetup_LT.TestField(FashionSetup_LT."PDF String Create Restacking");
           FashionSetup_LT.TestField(FashionSetup_LT."PDF Restacking Archive Path");
@@ -202,19 +202,19 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
           WHILE StrPos(SingelFileName_L,'\') > 0 DO
             SingelFileName_L := COPYSTR(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
         
-          IF EXISTS(File_Name_L) then begin
-            IF Mail_LC.NewMessage(FromLocation_GT."E-Mail",
+          if EXISTS(File_Name_L) then begin
+            if Mail_LC.NewMessage(FromLocation_GT."E-Mail",
                                   '',
                                   Text003,
                                   Text004,
                                   File_Name_L,
-                                  TRUE) THEN
+                                  true) then
         
               if not File.Rename(File_Name_L,FashionSetup_LT."PDF Restacking Archive Path" + SingelFileName_L) then begin
                 File.Erase(File_Name_L);
               end;
         
-          END ELSE
+          end else
             if not File.Rename(File_Name_L,FashionSetup_LT."PDF Restacking Archive Path" + SingelFileName_L) then begin
               File.Erase(File_Name_L);
             end;
