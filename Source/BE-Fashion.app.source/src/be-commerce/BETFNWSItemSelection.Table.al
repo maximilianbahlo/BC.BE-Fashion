@@ -260,7 +260,7 @@ table 5407555 "BET FN WS Item Selection"
         WebshopSetup_LT: Record "BET FN WS Setup";
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
         Modifyall_L: Boolean;
-        FieldNotDefinedErr: Label 'Field %1 not defined.', Comment = '%1';
+        FieldNotDefinedErr: Label 'Field %1 not defined.', Comment = '%1: fieldname';
     begin
         WebshopSetup_LT.Get();
         Clear(Modifyall_L);
@@ -273,7 +273,7 @@ table 5407555 "BET FN WS Item Selection"
                     WebshopItemSelection_LT.Reset();
                     WebshopItemSelection_LT.SetRange("Webshop Channel Code", WebshopItemSelection_PT."Webshop Channel Code");
                     WebshopItemSelection_LT.SetRange("Source Code 1", WebshopItemSelection_PT."Source Code 1");
-                    WebshopItemSelection_LT.SetFilter("Source Type", '%1|%2', 5079216, 5401);  // Update Farbe und Variante
+                    WebshopItemSelection_LT.SetFilter("Source Type", '%1|%2', Database::"BET FN Colours Assigned", Database::"Item Variant");  // Update Farbe und Variante
 
                     Modifyall_L := not WebshopItemSelection_LT.IsEmpty();
                 end;
@@ -285,7 +285,7 @@ table 5407555 "BET FN WS Item Selection"
                     WebshopItemSelection_LT.Reset();
                     WebshopItemSelection_LT.SetRange("Webshop Channel Code", WebshopItemSelection_PT."Webshop Channel Code");
                     WebshopItemSelection_LT.SetRange("Source Code 1", WebshopItemSelection_PT."Source Code 1");
-                    WebshopItemSelection_LT.SetFilter("Source Type", '%1', 5401);  // Update auf Variante
+                    WebshopItemSelection_LT.SetFilter("Source Type", '%1', Database::"Item Variant");  // Update auf Variante
                     WebshopItemSelection_LT.SetRange(Colour, WebshopItemSelection_PT."Source Code 2");
 
                     Modifyall_L := not WebshopItemSelection_LT.IsEmpty();
