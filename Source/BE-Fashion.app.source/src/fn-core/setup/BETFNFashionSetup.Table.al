@@ -1106,7 +1106,7 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "BET FN Rounded Prices Header".Code;
         }
         #region [scancheck]
-        field(5407861; "Scan Check Nos."; Code[10])
+        field(5407861; "Scan Check Nos."; Code[20])
         {
             Caption = 'Scan Check Nos.';
             DataClassification = CustomerContent;
@@ -1115,13 +1115,13 @@ table 5079200 "BET FN Fashion Setup"
         }
         #endregion [scancheck]
         #region [restacking]
-        field(5581070; "Restacking Nos."; code[10])
+        field(5581070; "Restacking Nos."; code[20])
         {
             Caption = 'Restacking Nos.';
             DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
-        field(5581071; "Restacking Scan Nos."; code[10])
+        field(5581071; "Restacking Scan Nos."; code[20])
         {
             Caption = 'Restacking Scan Nos.';
             DataClassification = CustomerContent;

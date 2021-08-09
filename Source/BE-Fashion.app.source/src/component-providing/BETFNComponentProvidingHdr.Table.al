@@ -90,7 +90,7 @@ table 5407832 "BET FN Component Providing Hdr"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(100; "No. Series"; Code[10])
+        field(100; "No. Series"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'No. Series';
