@@ -231,6 +231,7 @@ table 5407691 "BET FN Receipt Difference Buf"
             Caption = 'Item No. 2';
             TableRelation = Item;
         }
+
     }
 
     keys
@@ -493,7 +494,7 @@ table 5407691 "BET FN Receipt Difference Buf"
         ShowFinished_G := Set_P;
     end;
 
-    procedure CreateCreditMemoFromRcptDiff(var RcptDiffBuffer_PT: Record "BET FN Receipt Difference Buf")
+    procedure CreateCreditMemoFromRcptDiff(var RcptDiffBuffer_PT: Record "BET FN Receipt Difference Buf"; PostingDate_P: Date)
     var
         Vendor_LT: Record Vendor;
         Item_LT: Record Item;
@@ -555,16 +556,15 @@ table 5407691 "BET FN Receipt Difference Buf"
                 end;
             until TempRcptDiffBuffer_LTT.Next() = 0;
 
-        AssignedDocString_L := InputDialog(EnterCreditMemoPostingDateTxt);
+        if PostingDate_P = 0D then
+            CredMemoPostingDate_L := WorkDate()
+        else
+            CredMemoPostingDate_L := PostingDate_P;
 
         // beterna CLI 07.12.18...
         Clear(FilterTokens_LC);
         FilterTokens_LC.MakeDateFilter(AssignedDocString_L);
         // ...beterna CLI 07.12.18
-        if not Evaluate(CredMemoPostingDate_L, AssignedDocString_L) or
-           (CredMemoPostingDate_L = 0D)
-        then
-            Error(PostingDateInvalidErr, AssignedDocString_L);
 
         RcptDiffBuffer_PT.Reset();
         RcptDiffBuffer_PT.SetCurrentKey("Buy-From Vendor No.", "Pay-To Vendor No.", "Currency Code", "Currency Factor");
@@ -716,19 +716,6 @@ table 5407691 "BET FN Receipt Difference Buf"
         if RcptDiffBuffer_PT.Find('-') then;
     end;
 
-    local procedure InputDialog(LabelCaption: Text) RetVal: Text
-    var
-        InputConstTxt: Label '#1########', Comment = '#1';
-        InputDia: Dialog;
-    // InputDefaultText: Text[250];
-    begin
-        RetVal := '';
-        InputDia.Open(LabelCaption + InputConstTxt, RetVal);
-        // Input() method deprecated since NAV2013!
-        // if InputDia.Input(1) = 0 then //ESC bzw. Abbrechen
-        //     RetVal := '';
-        InputDia.Close();
-        exit;
-    end;
+
 }
 
