@@ -1355,7 +1355,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 //
                 // FormatAddr.SalesShptBillTo(CustAddr,ShipToAddr,"Sales Shipment Header"); //BEDAV HW 09.09.16 +ShipToAddr
                 // ShowCustAddr := "Bill-to Customer No." <> "Sell-to Customer No.";
-                // FOR i := 1 TO ARRAYLEN(CustAddr) DO
+                // for i := 1 to ArrayLen(CustAddr) do
                 //  if CustAddr[i] <> ShipToAddr[i] then
                 //    ShowCustAddr := true;
 

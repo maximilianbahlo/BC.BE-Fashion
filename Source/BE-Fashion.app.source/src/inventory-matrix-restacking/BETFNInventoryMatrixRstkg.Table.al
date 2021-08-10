@@ -1364,7 +1364,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
           InvRestackingLines_LT.SetCurrentKey("From Location","To Location");
           InvRestackingLines_LT.SetRange("User ID",USERID);
           if InvRestackingLines_LT.Find('-') then begin
-            REPEAT
+            repeat
               i := i + 1;
               Window.Update(2,i);
         

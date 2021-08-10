@@ -150,19 +150,19 @@ codeunit 5407544 "BET FN WS Text Mgt"
           // formatierter RTF-Text - kann von Webshop jedoch wahrscheinlichen interpretiert werden ...
         
           //Rückgabewert in NAV ist dann nicht mehr interpretierbar!!!
-          TempTableTranslation_LTT."Formatted Text".CREATEINSTREAM(InStream);
+          TempTableTranslation_LTT."Formatted Text".CreateInStream(InStream);
           Clear(TempBlob2_LTT);
-          TempBlob2_LTT.Blob.CREATEOUTSTREAM(OutStream);
+          TempBlob2_LTT.Blob.CreateOutStream(OutStream);
           Clear(TempBlob_LTT);
-          TempBlob_LTT.Blob.CREATEOUTSTREAM(ImgOutStream);
+          TempBlob_LTT.Blob.CreateOutStream(ImgOutStream);
         
           if DotNetDialogFunctions_LC.RichTextDialogPage(false,InStream,OutStream,ImgOutStream) then begin
         
-            TempBlob2_LTT.Blob.CREATEINSTREAM(InStream);
+            TempBlob2_LTT.Blob.CreateInStream(InStream);
             if not InStream.EOS then begin
               // hier sind evtl. direkte Zuweisungen der Blobs möglich    ExtendedTextLine_LTT."Formatted Text" := TempBlob2_LTT.Blob
-              TempTableTranslation_LTT."Formatted Text".CREATEOUTSTREAM(OutStream);
-              COPYSTREAM(OutStream,InStream);
+              TempTableTranslation_LTT."Formatted Text".CreateOutStream(OutStream);
+              CopyStream(OutStream,InStream);
         
               BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),false);
               //BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),BigText_L,false,false);

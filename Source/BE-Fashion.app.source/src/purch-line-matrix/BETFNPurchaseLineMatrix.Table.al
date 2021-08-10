@@ -1040,7 +1040,7 @@ table 5079330 "BET FN Purchase Line Matrix"
                 SumMatrixLineRef_LTR.GetTable(SumMatrixLine_LT);
                 //FN ROP 11.06.18...
                 for FieldNo_L := FieldNo("Field 1") to FieldNo("Field 40") do begin
-                    //statt:FOR FieldNo_L := 401 TO 420 do begin
+                    //statt:for FieldNo_L := 401 to 420 do begin
                     // ...FN ROP 11.06.18
                     SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.Field(FieldNo_L);
                     SumMatrixLineFieldRef_L.Value('');
@@ -1083,7 +1083,7 @@ table 5079330 "BET FN Purchase Line Matrix"
 
                 //FN ROP 11.06.18...
                 for FieldNo_L := FieldNo("Field 1") to FieldNo("Field 40") do begin
-                    //statt:FOR FieldNo_L := 401 TO 420 do begin
+                    //statt:for FieldNo_L := 401 to 420 do begin
                     // ...FN ROP 11.06.18
                     SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.Field(FieldNo_L);
                     MatrixLineFieldRef_G := MatrixLineRef_GTR.Field(FieldNo_L);
@@ -1623,7 +1623,7 @@ table 5079330 "BET FN Purchase Line Matrix"
 
             //FN ROP 11.06.18...
             for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 40") do begin
-                //statt:FOR FieldNo_L := 401 TO 420 do begin
+                //statt:for FieldNo_L := 401 to 420 do begin
                 // ...FN ROP 11.06.18
                 MatrixLineFieldRefSize_G := MatrixLineRef_GTR.Field(FieldNo_L);
                 Clear(Quantity_L);
@@ -1754,7 +1754,7 @@ table 5079330 "BET FN Purchase Line Matrix"
 
         //FN ROP 11.06.18...
         for FieldNo_L := MatrixLine_LT.FieldNo("Field 1") to MatrixLine_LT.FieldNo("Field 40") do begin
-            //statt:FOR FieldNo_L := 401 TO 420 do begin
+            //statt:for FieldNo_L := 401 to 420 do begin
             // ...FN ROP 11.06.18
             MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
             if Format(MatrixLineFieldRefSize_G.Value()) <> '' then begin
@@ -1896,7 +1896,7 @@ table 5079330 "BET FN Purchase Line Matrix"
 
         //FN ROP 11.06.18...
         for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 40") do begin
-            //statt:FOR FieldNo_L := MatrixLine_PT.FieldNo("Field 1") TO MatrixLine_PT.FieldNo("Field 20") do begin
+            //statt:for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 20") do begin
             // ...FN ROP 11.06.18
             SizeCode_L := '';
             MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
@@ -2177,7 +2177,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             LotSizeLineRef_LTR.GetTable(LotSizeLine_LT);
             //FN ROP 11.06.18...
             for i_L := LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 1") to LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 40") do begin
-                //statt:FOR i_L := LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 1") TO  LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 20") do begin
+                //statt:for i_L := LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 1") to  LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 20") do begin
                 // ...FN ROP 11.06.18
                 SizeCode_L := '';
                 SizeQty_L := 0;
@@ -2235,7 +2235,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             FieldVal_L := MatrixLine_LFR.Value();
             //FN ROP 11.06.18...
             for k := FieldNr_P to FieldNo("Field 40") do begin
-                //statt:FOR k := FieldNr_P TO FieldNo("Field 20") do begin
+                //statt:for k := FieldNr_P to FieldNo("Field 20") do begin
                 // ...FN ROP 11.06.18
 
                 Size_L := '';
@@ -2278,7 +2278,7 @@ table 5079330 "BET FN Purchase Line Matrix"
 
         //FN ROP 11.06.18...
         for Index_L := PurchMatrixSizeLine_LT.FieldNo("Field 1") to PurchMatrixSizeLine_LT.FieldNo("Field 40") do begin
-            //statt:FOR Index_L := PurchMatrixSizeLine_LT.FieldNo("Field 1") TO PurchMatrixSizeLine_LT.FieldNo("Field 20") do begin
+            //statt:for Index_L := PurchMatrixSizeLine_LT.FieldNo("Field 1") to PurchMatrixSizeLine_LT.FieldNo("Field 20") do begin
             // ...FN ROP 11.06.18
             Clear(Size_L);
             FieldRefSizeLine_LFR := RecRefSizeLine_LRR.Field(Index_L);

@@ -1775,7 +1775,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 //beterna LS 20.06.2018
                 // FormatAddr.SalesCrMemoShipTo(ShipToAddr,CustAddr,"Sales Cr.Memo Header"); //BEDAV HW 12.09.16
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
-                // FOR i := 1 TO ARRAYLEN(ShipToAddr) DO
+                // for i := 1 to ArrayLen(ShipToAddr) do
                 //  if ShipToAddr[i] <> CustAddr[i] then
                 //    ShowShippingAddr := true;
 

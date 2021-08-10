@@ -944,7 +944,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         // RegisteredWhseActivityLine_LT.SetFilter(Quantity,'>=%1',MDEProcess_PTT.Quantity);
         // RegisteredWhseActivityLine_LT.FindSet(TRUE,false);
         //
-        // REPEAT
+        // repeat
         //  if (RegisteredWhseActivityLine_LT.Quantity - RegisteredWhseActivityLine_LT."Canceled Quantity") >= MDEProcess_PTT.Quantity then begin
         //    WarehouseShipmentLine_PT.Get(RegisteredWhseActivityLine_LT."Whse. Document No.",RegisteredWhseActivityLine_LT."Whse. Document Line No.");
         //    RegisteredWhseActivityLine_LT."Canceled Quantity" += MDEProcess_PTT.Quantity;

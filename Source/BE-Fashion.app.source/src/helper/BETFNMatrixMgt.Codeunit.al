@@ -366,7 +366,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
         //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-            //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
 
@@ -439,7 +439,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
                 //FN ROP 12.06.18...
                 for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-                    //FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+                    //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
                     // ...FN ROP 12.06.18
 
                     if RecRefQuantity_LTR.FieldExist(Index_L) then begin
@@ -525,7 +525,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-            //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if RecRef_LTR.FieldExist(Index_L) then begin
                 if not Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then
@@ -563,7 +563,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-            //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if RecRef_LTR.FieldExist(Index_L) then begin
                 FieldRef_LFR := RecRef_LTR.Field(Index_L);
@@ -837,7 +837,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
         //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-            //FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
@@ -935,7 +935,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
         //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-            //FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
@@ -1034,7 +1034,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
                     //FN ROP 12.06.18...
                     for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-                        //FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+                        //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
                         // ...FN ROP 12.06.18
 
                         if RecRefQuantity_LTR.FieldExist(Index_L) then begin
@@ -2225,7 +2225,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
         //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-            //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
@@ -2297,7 +2297,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
                 //FN ROP 12.06.18...
                 for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-                    //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+                    //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
                     // ...FN ROP 12.06.18
                     if RecRefQuantity_LTR.FieldExist(Index_L) then begin
                         if not Evaluate(DecimalBuffer_L, Format(RecRefQuantity_LTR.Field(Index_L))) then
@@ -2596,7 +2596,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     RecRefTo_LTR.GetTable(MatrixBuffer_PT);
                     //FN ROP 12.06.18...
                     for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do begin
-                        //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+                        //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
                         // ...FN ROP 12.06.18
                         MatrixBuffer_LT := MatrixBuffer_PT;
                         if CheckIfVariantExists(MatrixBuffer_PT, MatrixBuffer_PT, Index_L) then begin
@@ -2649,7 +2649,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 RecRef_LTR.GetTable(MatrixBuffer_PT);
                 //FN ROP 12.06.18...
                 for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-                    //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+                    //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
                     // ...FN ROP 12.06.18
                     if Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then begin
                         FieldRef_LFR := RecRef_LTR.Field(Index_L);
@@ -2708,7 +2708,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     RecRefTo_LTR.GetTable(MatrixBuffer_PT);
                     //FN ROP 12.06.18...
                     for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do begin
-                        //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+                        //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
                         // ...FN ROp 12.06.18
                         MatrixBuffer_LT := MatrixBuffer_PT;
                         if CheckIfVariantExists(MatrixBuffer_PT, MatrixBuffer_PT, Index_L) then begin
@@ -2753,7 +2753,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 RecRef_LTR.GetTable(MatrixBuffer_PT);
                 //FN ROP 12.06.18...
                 for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-                    //FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+                    //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
                     // ...FN ROP 12.06.18
                     if Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then begin
                         FieldRef_LFR := RecRef_LTR.Field(Index_L);
@@ -3093,7 +3093,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do begin
-            //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             Clear(Size_L);
             Clear(DecimalBuffer_L);
@@ -3622,7 +3622,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         i := MatrixBufferTemp_PT.FieldNo("Field 1");
                         //FN ROP 12.06.18...
                         for i := MatrixBufferTemp_PT.FieldNo("Field 1") to MatrixBufferTemp_PT.FieldNo("Field 40") do begin
-                            //statt:FOR i := MatrixBufferTemp_PT.FieldNo("Field 1") TO MatrixBufferTemp_PT.FieldNo("Field 20") do begin
+                            //statt:for i := MatrixBufferTemp_PT.FieldNo("Field 1") to MatrixBufferTemp_PT.FieldNo("Field 20") do begin
                             // ...FN ROP 12.06.18
                             MatrixQtyRecRef_LRR.GetTable(MatrixBufferTemp_PT);
                             if not Evaluate(Size_L, Format(MatrixSizeRecRef_LRR.Field(i))) then
@@ -4360,7 +4360,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         // BEDAV THK 14.04.16... Programmierung auf Basis "Lot Line" wurde entfernt
         //FN ROP 12.06.18...
         for FieldIndex_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do begin
-            //statt:FOR FieldIndex_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //statt:for FieldIndex_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if not Evaluate(MatrixSize_L, Format(RecRefMatrixSize_LRR.Field(FieldIndex_L))) then
                 MatrixSize_L := '';
@@ -4997,7 +4997,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         FieldIndex2_L := LotLine_PT.FieldNo("Field 1");
         //FN ROP 12.06.18...
         for FieldIndex_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do begin
-            //statt:FOR FieldIndex_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //statt:for FieldIndex_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if (Format(RecRefLot_LRR.Field(FieldIndex2_L)) <> '') and
                RecRefMatrix_LRR.FieldExist(FieldIndex_L)
@@ -5060,7 +5060,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
         //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-            //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
@@ -5193,7 +5193,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
         //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
-            //statt:FOR Index_L := MatrixBuffer_PT.FieldNo("Field 1") TO MatrixBuffer_PT.FieldNo("Field 20") do begin
+            //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
             // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if not CheckIfVariantExists(MatrixBuffer_PT, MatrixBuffer_PT, Index_L) then begin

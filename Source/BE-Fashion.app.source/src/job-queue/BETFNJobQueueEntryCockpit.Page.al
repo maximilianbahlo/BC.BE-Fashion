@@ -262,7 +262,7 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
             //         // if not JobQueueEntryCockpit_LTT.FindSet() then
             //         //  exit;
             //         //
-            //         // REPEAT
+            //         // repeat
             //         //  JobQueueEntry_LT.ChangeCompany(JobQueueEntryCockpit_LTT.Company);
             //         //  JobQueueEntry_LT.Get(JobQueueEntryCockpit_LTT.ID);
             //         //  JobQueueEntry_LT."Earliest Start Date/Time" := 0DT;

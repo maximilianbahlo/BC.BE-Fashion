@@ -375,7 +375,7 @@ page 5079460 "BET FN IN ORDERS List"
                         if Confirm(Text001_L,false,TABLECAPTION) then begin
                           CurrPage.SetSelectionFilter(INORDERSHeader_LT);
                           if INORDERSHeader_LT.FindSet(true) then begin
-                            REPEAT
+                            repeat
                               INORDERSMgt_LC.CheckINORDERS(INORDERSHeader_LT);
                             until INORDERSHeader_LT.Next() = 0;
                           end;
@@ -412,7 +412,7 @@ page 5079460 "BET FN IN ORDERS List"
                         if Confirm(Text001_L,false,TABLECAPTION) then begin
                           CurrPage.SetSelectionFilter(INORDERSHeader_LT);
                           if INORDERSHeader_LT.FindSet(true) then begin
-                            REPEAT
+                            repeat
                               INORDERSMgt_LC.CreateSalesOrderFromINORDERS(INORDERSHeader_LT);
                             until INORDERSHeader_LT.Next() = 0;
                           end;

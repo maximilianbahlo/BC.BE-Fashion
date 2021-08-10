@@ -199,8 +199,8 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
                                     {FromLocation_GT.Code,}FromLocation_GT.Code,DELCHR(FORMAT(WORKDATE),'=','.'));
         
           SingelFileName_L :=File_Name_L;
-          WHILE StrPos(SingelFileName_L,'\') > 0 DO
-            SingelFileName_L := COPYSTR(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
+          WHILE StrPos(SingelFileName_L,'\') > 0 do
+            SingelFileName_L := CopyStr(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
         
           if EXISTS(File_Name_L) then begin
             if Mail_LC.NewMessage(FromLocation_GT."E-Mail",

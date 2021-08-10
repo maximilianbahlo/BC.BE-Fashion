@@ -550,7 +550,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         if not Location_LT."Bin Mandatory" then
             Error(BinsNotMandatoryErr, Location_LT.FieldCaption("Bin Mandatory"), Location_LT.Code);
         // if not Location_LT."Allow MDE Posting" then
-        //  Error(STRSUBSTNO(Text001_L,Location_LT.Code));
+        //  Error(StrSubstNo(Text001_L,Location_LT.Code));
     end;
 
 
@@ -811,7 +811,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     //         //  BeFashionEncoder_LDNET := BeFashionEncoder_LDNET.Encoder(); //Cons.
     //         //  MemoryStream_LDNET := MemoryStream_LDNET.MemoryStream(); //Cons.
     //         //
-    //         //  TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L);
+    //         //  TempBlob_LTT.Blob.CreateInStream(InStream_L);
     //         //  Stream_LDNET := InStream_L;
     //         //  Stream_LDNET.CopyTo(MemoryStream_LDNET);
     //         //  Stream2_LDNET := BeFashionEncoder_LDNET.ConvertImageToBase64(MemoryStream_LDNET,Width_L,Height_L);

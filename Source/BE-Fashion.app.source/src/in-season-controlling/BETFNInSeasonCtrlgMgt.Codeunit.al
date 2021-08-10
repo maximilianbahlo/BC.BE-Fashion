@@ -2234,7 +2234,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
           exit(false)
         else begin
           RegInvRestackingLine_LT.FindSet();
-          REPEAT
+          repeat
             if InvMatrixRestackHeader_LT.Get(RegInvRestackingLine_LT."Inv. Restack. No.") AND
                InvMatrixRestackHeader_LT."Store Last Restacking Date" then
               exit(true);

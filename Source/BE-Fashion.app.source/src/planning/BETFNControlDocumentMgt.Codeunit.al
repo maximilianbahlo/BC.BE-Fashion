@@ -1572,7 +1572,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         //### zum Testen: Ausgabe der temp. Tabelle
         if not CONFIRM ('TempLine_GTT.count: %1', true, OTBStatLine_GTT.COUNT) then begin
           msg := '';
-          if OTBStatLine_GTT.Find('-') then REPEAT
+          if OTBStatLine_GTT.Find('-') then repeat
             msg := msg + '\' + OTBStatLine_GTT.Level1 + ' ' + OTBStatLine_GTT.Level2 + ' ';
           until OTBStatLine_GTT.Next() = 0;
           Message(msg);

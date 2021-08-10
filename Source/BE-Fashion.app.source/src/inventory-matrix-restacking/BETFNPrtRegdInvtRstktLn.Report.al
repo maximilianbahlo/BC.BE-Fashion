@@ -221,8 +221,8 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
                                     (FromLocation_GT.Code + USERID),  // + DELCHR(Format(Time()),'=',':')) Wunsch Jarsinski JH 070909
                                     DELCHR(FORMAT(WORKDATE),'=','.'));
           SingelFileName_L := File_Name_L;
-          WHILE StrPos(SingelFileName_L,'\') > 0 DO
-            SingelFileName_L := COPYSTR(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
+          WHILE StrPos(SingelFileName_L,'\') > 0 do
+            SingelFileName_L := CopyStr(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
         
           SingelFileNameArch_L := 'Umschichtung_' + FromLocation_GT.Code + USERID + '_'
                                                   + DELCHR(Format(Time()),'=',':') + '_'

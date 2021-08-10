@@ -1023,7 +1023,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         NoSeriesLine_LT."Line No." := 10000;
         NoSeriesLine_LT."Starting Date" := 20010101D;
         NoSeriesLine_LT."Starting No." := StartNo_P;
-        //NoSeriesLine_LT."Ending No." := COPYSTR(StartNo_P,1,StrLen(StartNo_P) - 6) + '999999';
+        //NoSeriesLine_LT."Ending No." := CopyStr(StartNo_P,1,StrLen(StartNo_P) - 6) + '999999';
         NoSeriesLine_LT."Increment-by No." := 1;
         NoSeriesLine_LT.Insert(true);
 
@@ -1032,7 +1032,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         NoSeriesLine_LT."Line No." := 20000;
         NoSeriesLine_LT."Starting Date" := 20120101D;
         NoSeriesLine_LT."Starting No." := StartNo_P;
-        //NoSeriesLine_LT."Ending No." := COPYSTR(StartNo_P,1,StrLen(StartNo_P) - 6) + '999999';
+        //NoSeriesLine_LT."Ending No." := CopyStr(StartNo_P,1,StrLen(StartNo_P) - 6) + '999999';
         NoSeriesLine_LT."Increment-by No." := 1;
         NoSeriesLine_LT.Insert(true);
     end;

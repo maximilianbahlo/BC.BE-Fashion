@@ -378,7 +378,7 @@ table 5079305 "BET FN Product Planning"
             //    ProdPlanning_PT.SetRange("Item Category Code",Item_PT."Item Category Code");
             //    if ProdPlanning_PT.Find('-') then begin
             //      Found := true;
-            //      REPEAT
+            //      repeat
             //        ProdPlanning_PT.MARK(true);
             //      until ProdPlanning_PT.Next() = 0;
             //    end;

@@ -61,7 +61,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryMgtLine_LT.SetRange("Phys. Inventory Date Confirmed",true);
         PhysInventoryMgtLine_LT.SetRange("Journal Created",false);
         if PhysInventoryMgtLine_LT.FindSet(true,false) then begin
-          REPEAT
+          repeat
             Clear(Created_L);
             Created_L := TestPhysInventoryCreated(PhysInventoryMgtLine_LT,BatchNamePhysInvCreated_L,PostingDatePhysInvCreated_L);
             if not Created_L then begin
@@ -401,7 +401,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         
           Window_L.OPEN(Text001_L + ' @1@@@@@@@@@@');
           Total_L := ItemJnlLine_LT.COUNT;
-          REPEAT
+          repeat
             if ItemJnlLine_LT."Transfer Order No." <> '' then begin
               if TransferHeader_LT.Get(ItemJnlLine_LT."Transfer Order No.") then
                 ItemJnlLine_LT.Validate("Qty. (Phys. Inventory)",ItemJnlLine_LT."Qty. (Calculated)")

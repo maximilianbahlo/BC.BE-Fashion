@@ -82,7 +82,7 @@ page 5079337 "BET FN Purchase Photo"
           FileTab_GT.SetFilter(Name,'%1|%2','@*.jpg','@*.jpeg');
           if FileTab_GT.Find('-') then begin
             if Confirm(DeletePhotosQst,false) then
-              REPEAT
+              repeat
                 ERASE(FileTab_GT.Path + FileTab_GT.Name);
               until FileTab_GT.Next() = 0
             else
@@ -209,7 +209,7 @@ page 5079337 "BET FN Purchase Photo"
           if FileTab_GT.Find('-') then begin
             MaxC_L := FileTab_GT.COUNT;
             CurrC_L := 0;
-            REPEAT
+            repeat
               CurrC_L += 1;
               ProgressVar_G := Round(10000 / MaxC_L * CurrC_L,1);
               SetCounter();

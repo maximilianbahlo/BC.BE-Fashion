@@ -3371,7 +3371,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 begin
                     SalBufferHeader_PTT."From Phone" := DelChr(SalBufferHeader_PTT."From Phone", '=', '-,./\|');
                     SalBufferHeader_PTT."To Phone" := DelChr(SalBufferHeader_PTT."To Phone", '=', '-,./\|');
-                    //if COPYSTR(SalBufferHeader_PTT."From Phone" , 1, 1) NOT in ['0','7']
+                    //if CopyStr(SalBufferHeader_PTT."From Phone" , 1, 1) NOT in ['0','7']
                 end;
             // beterna BS BA 28.05.20..
             SalBufferHeader_PTT."Interface Type"::FedEx:

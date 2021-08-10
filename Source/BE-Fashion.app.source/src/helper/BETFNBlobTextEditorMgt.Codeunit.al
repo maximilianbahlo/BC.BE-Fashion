@@ -299,16 +299,16 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         
         // vorhandenen Text einlesen
         if TempBlob_PTT.Blob.HASVALUE then begin
-          TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
+          TempBlob_PTT.Blob.CreateInStream(InStream_L);
         
           // nach ANSI umwandeln
           Clear(Text_L);
           Text_L.READ(InStream_L);
           Ascii2Ansi(Text_L);
-          TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
+          TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
           Text_L.WRITE(OutStream_L);
         
-          TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
+          TempBlob_PTT.Blob.CreateInStream(InStream_L);
           MLEdit_L.LoadFromStream(InStream_L);
         end;
         
@@ -317,11 +317,11 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         end;
         
         Clear(TempBlob_PTT.Blob);
-        TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
+        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
         MLEdit_L.SaveIntoStream(OutStream_L);
         
         Clear(Text_L);
-        TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
+        TempBlob_PTT.Blob.CreateInStream(InStream_L);
         Text_L.READ(InStream_L);
         
         // kompletten Text gelöscht
@@ -335,7 +335,7 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         Ansi2Ascii(Text_L);
         
         Clear(TempBlob_PTT.Blob);
-        TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
+        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
         Text_L.WRITE(OutStream_L);
         exit(true);
         */

@@ -211,7 +211,7 @@ report 5581072 "BET FN Item Restg Scan Request"
 
                 BarcodeRestackingNo_G := BETFNCreateVrntsAndMore_LC.Code39("Sub Document No.");
 
-                //SKUCalcAtDate_G := STRSUBSTNO(Text003_G,FORMAT(RestackingHeader_GT."Update outbound Qty. Date"));
+                //SKUCalcAtDate_G := StrSubstNo(Text003_G,FORMAT(RestackingHeader_GT."Update outbound Qty. Date"));
 
                 CalcFields("From Location Name", "To Location Name");
             end;

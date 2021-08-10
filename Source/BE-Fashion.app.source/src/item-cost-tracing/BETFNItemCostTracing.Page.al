@@ -343,7 +343,7 @@ page 5407749 "BET FN Item Cost Tracing"
         //  TotalQuantity := 0;
         //
         //  if TempPrevItemLedgEntry.FindSet() then
-        //    REPEAT
+        //    repeat
         //      GetCostAmount(TempPrevItemLedgEntry,CostAmountActual,CostAmountExpected,IndirCostAmountActual,IndirCostAmountExpected);
         //      TotalQuantity := TotalQuantity + TempPrevItemLedgEntry.Quantity;
         //      TotalCostAmountActual := TotalCostAmountActual + CostAmountActual;

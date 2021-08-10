@@ -2589,7 +2589,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         OrderLine2_LT.SetRange("Document No.",DistributionHeader_PT."Source Document No.");
         OrderLine2_LT.SetRange(Type,OrderLine_LT.Type::Item);
         OrderLine2_LT.SetRange("No.",DistributionHeader_PT."Item No.");
-        if OrderLine2_LT.Find('-') then REPEAT
+        if OrderLine2_LT.Find('-') then repeat
           if not SizeRunsAssi_LT.Get(OrderLine2_LT."Size Run",OrderLine2_LT."No.") then begin
             SizeRunsAssi_LT."Size Run" := OrderLine2_LT."Size Run";
             SizeRunsAssi_LT."Item No." := OrderLine2_LT."No.";
@@ -2610,7 +2610,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             SizeRunsAssi_LT.SetRange("Size Run",DistributionHeader_PT."Size Run")
           else
             SizeRunsAssi_LT.SetFilter("Size Run",'<>%1','');
-          if SizeRunsAssi_LT.Find('-') then REPEAT   // Größengangschleife
+          if SizeRunsAssi_LT.Find('-') then repeat   // Größengangschleife
             BelongsTo_L += 1;
             LineNo_L += 100;
             OrderLine2_LT.SetCurrentKey("Document Type","Document No.",Type,"No.");
@@ -2621,7 +2621,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             OrderLine2_LT.SetRange("Location Code",DistributionHeader_PT."Distribute from Location Code");
             OrderLine2_LT.SetRange(Colour,DistributionHeader_PT.Colour);
             OrderLine2_LT.SetRange("Size Run",SizeRunsAssi_LT."Size Run");
-            if OrderLine2_LT.Find('-') then REPEAT
+            if OrderLine2_LT.Find('-') then repeat
               if SizesAssi_LT.Get(OrderLine2_LT."Size Run",OrderLine2_LT.Size) then
                 SizesAssi_LT.MARK(true);
             until OrderLine2_LT.Next() = 0;
@@ -2646,7 +2646,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               RR1_GTR.GetTable(DistribLinePurch_LT);
               Field_GT.SetRange("No.",200,299);
               Field_GT.Find('-');
-              REPEAT
+              repeat
                 FR1_G := RR1_GTR.Field(Field_GT."No.");
                 FR1_G.Value(SizesAssi_LT.Size);
               until (SizesAssi_LT.Next() = 0) OR
@@ -2680,7 +2680,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               OrderLine_LT.SetRange(Colour,DistributionHeader_PT.Colour);
               OrderLine_LT.SetRange("Size Run",SizeRunsAssi_LT."Size Run");
               RR2_GTR.GetTable(DistribLinePurch2_LT);
-              if Field_GT.Find('-') then REPEAT
+              if Field_GT.Find('-') then repeat
                 FR1_G := RR1_GTR.Field(Field_GT."No.");
                 Temp1_G := FR1_G.Value();
                 OrderLine_LT.SetRange(Size,Temp1_L);
@@ -2755,7 +2755,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               if (DistributionHeader_PT."Qty. of Proposal Lines" > 0) AND
                 (DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::Proposal)
               then
-                FOR k_L := 1 TO DistributionHeader_PT."Qty. of Proposal Lines" do begin
+                for k_L := 1 to DistributionHeader_PT."Qty. of Proposal Lines" do begin
                   LineNo_L+=100;
                   DistribLinePurch_LT.Init();
                   DistribLinePurch_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -2777,7 +2777,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 BranchRankLine_LT.SetCurrentKey(Sequence);
                 BranchRankLine_LT.ASCENDING(false);
                 BranchRankLine_LT.SetRange(Code,DistributionHeader_PT."Distribution Key");
-                if BranchRankLine_LT.Find('-') then REPEAT
+                if BranchRankLine_LT.Find('-') then repeat
                   Location_GT.Reset();
                   Location_GT.SetRange(Location_GT.Active,true);
                   if not Location_GT.Get(BranchRankLine_LT."Location Code") then
@@ -2809,7 +2809,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 LocatioN_LT.ASCENDING(false);
                 LocatioN_LT.SetFilter("Sequence for distribution",'>%1',0);
                 LocatioN_LT.SetRange(LocatioN_LT.Type,LocatioN_LT.Type::Retail);
-                if LocatioN_LT.Find('-') then REPEAT
+                if LocatioN_LT.Find('-') then repeat
                   LineNo_L += 100;
                   DistribLinePurch_LT.Init();
                   DistribLinePurch_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -2872,7 +2872,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
           else
             SizeRunsAssi_LT.SetFilter("Size Run",' <> %1','');
           if SizeRunsAssi_LT.Find('-') then begin
-            REPEAT  // Size Run Loop
+            repeat  // Size Run Loop
               BelongsTo_L += 1;
               LineNo_L += 100;
               SizesAssi_LT.SetCurrentKey("Size Run",Sequence);
@@ -3172,7 +3172,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               if (DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::Proposal) AND
                  (DistributionHeader_PT."Qty. of Proposal Lines" > 0)
               then begin
-                FOR i_L := 1 TO DistributionHeader_PT."Qty. of Proposal Lines" do begin
+                for i_L := 1 to DistributionHeader_PT."Qty. of Proposal Lines" do begin
                   LineNo_L += 100;
                   DistributionLine_LT.Init();
                   DistributionLine_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -3194,7 +3194,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 BranchRankLine_LT.SetCurrentKey(Sequence);
                 BranchRankLine_LT.SetRange(Code,DistributionHeader_PT."Distribution Key");
                 BranchRankLine_LT.ASCENDING(false);
-                if BranchRankLine_LT.Find('-') then REPEAT
+                if BranchRankLine_LT.Find('-') then repeat
                   Location_GT.Reset();
                   Location_GT.SetRange(Active,true);
                   if not Location_GT.Get(BranchRankLine_LT."Location Code") then
@@ -3244,7 +3244,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                   DistributionLine_LT."Distribute from Location Code" := DistributionHeader_PT."Distribute from Location Code";
                   DistributionLine_LT.Sorting := DistributionLine_LT."Line No." * (-1);
                   DistributionLine_LT.Insert();
-                  REPEAT
+                  repeat
                     LineNo_L += 100;
                     DistributionLine_LT.Init();
                     DistributionLine_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -5072,7 +5072,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         RestLine_LT.SetRange("Distribution No.",DistributionHeader_PT."No.");
         RestLine_LT.SetRange("Line Type",RestLine_LT."Line Type"::Rest);
         if RestLine_LT.Find('-') then begin
-          REPEAT
+          repeat
             Clear(Summary_L);
             Clear(Qty_L);
             Clear(QtyInventory_L);
@@ -5105,7 +5105,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             BranchLine_LT.SetRange("Line Type",BranchLine_LT."Line Type"::Branch);
             BranchLine_LT.SetRange("Attached to",RestLine_LT."Attached to");
             if BranchLine_LT.Find('-') then begin
-              REPEAT
+              repeat
                 RestLine_LT."Packing Units" := RestLine_LT."Packing Units" - BranchLine_LT."Packing Units";
                 if Evaluate(Qty_L[1],BranchLine_LT."Field 1") then
                   Summary_L[1] += Qty_L[1];
@@ -5800,7 +5800,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionLine1_GT.SetRange("Distribution No.","No.");
         DistributionLine1_GT.SetRange("Line Type",DistributionLine1_GT."Line Type"::Rest);
         if DistributionLine1_GT.Find('-') then
-          REPEAT
+          repeat
             RR1_GTR.OPEN(Database::"Distribution Line Purchase");
             RR1_GTR.GetTable(DistributionLine1_GT);
             DistributionLine_GT.Reset();
@@ -5837,7 +5837,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             PurchLine_GT.SetRange(Colour,Colour);
             PurchLine_GT.SetRange("Location Code","Distribute from Location Code");
             if Field_GT.Find('-') then
-              REPEAT
+              repeat
                 Clear(temp1_G);
                 Clear(temp2_G);
                 Clear(temp3_G);
@@ -5915,7 +5915,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistribLinePurch_LT.SetRange("Line Type",DistribLinePurch_LT."Line Type"::Branch);
         DistribLinePurch_LT.SetRange("Direct Shipment",true);
         DistribLinePurch_LT.SetRange("Order Created",false);
-        if DistribLinePurch_LT.Find('-') then REPEAT   // DistribLinePurch Schleife
+        if DistribLinePurch_LT.Find('-') then repeat   // DistribLinePurch Schleife
           OrderCreated_G := false;
           Location_LT.Get(DistribLinePurch_LT."Location Code");
           SourcePurchHead_LT.Get(SourcePurchHead_LT."Document Type"::Order,DistribHeadPurch_PT."Source Document No.");
@@ -5930,7 +5930,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
           RR1_GTR.GetTable(DistribLinePurch_LT);
           RR2_GTR.GetTable(DistribLineSize_LT);
           Field_GT.SetRange("No.",200,299);
-          if Field_GT.Find('-') then REPEAT
+          if Field_GT.Find('-') then repeat
             FR1_G := RR1_GTR.Field(Field_GT."No.");
             Temp1_G := FR1_G.Value();
             FR2_G := RR2_GTR.Field(Field_GT."No.");
@@ -5961,7 +5961,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistribLinePurch_LT.SetRange("Allocation Type",DistribHeadPurch_PT."Allocation Type");
         DistribLinePurch_LT.SetRange("Distribution No.",DistribHeadPurch_PT."No.");
         DistribLinePurch_LT.SetRange("Line Type",DistribLinePurch_LT."Line Type"::Branch);
-        if DistribLinePurch_LT.Find('-') then REPEAT
+        if DistribLinePurch_LT.Find('-') then repeat
           Location_LT.Get(DistribLinePurch_LT."Location Code");
           SourcePurchHead_LT.Get(SourcePurchHead_LT."Document Type"::Order,DistribHeadPurch_PT."Source Document No.");
           // Größenzeile Finden
@@ -5977,7 +5977,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
           Field_GT.SetRange("No.",200,299);
           if (Field_GT.Find('-')) AND
             (NOT DistribLinePurch_LT."Direct Shipment")
-          then REPEAT
+          then repeat
             FR1_G := RR1_GTR.Field(Field_GT."No.");
             Temp1_G := FR1_G.Value();
             FR2_G := RR2_GTR.Field(Field_GT."No.");

@@ -203,7 +203,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         TempOUTRECADVHeader_GTT.Reset();
         TempOUTRECADVHeader_GTT.SetCurrentKey("ID Receiver");
         if TempOUTRECADVHeader_GTT.FindSet(true,false) then begin
-          REPEAT
+          repeat
             if not EDIParticipantTemp_LTT.Get(TempOUTRECADVHeader_GTT."ID Receiver") then begin
               if FileCreated_L then begin
                 File_L.Close();
@@ -257,7 +257,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
             RecRef_LTR.GetTable(TempOUTRECADVHeader_GTT);
             FieldRef_LFR := RecRef_LTR.FIELDINDEX(RecRef_LTR.FIELDCOUNT);
             LastFieldNo_L := FieldRef_LFR.NUMBER;
-            FOR ColIndex_L := TempOUTRECADVHeader_GTT.FieldNo("Record Key 2") TO LastFieldNo_L do begin
+            for ColIndex_L := TempOUTRECADVHeader_GTT.FieldNo("Record Key 2") to LastFieldNo_L do begin
               if RecRef_LTR.FIELDEXIST(ColIndex_L) then begin
                 FieldRef_LFR := RecRef_LTR.Field(ColIndex_L);
                 if ColIndex_L < LastFieldNo_L then
@@ -277,10 +277,10 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
             if OUTRECADVLine_LT.Find('-') then begin
               Count_L := OUTRECADVLine_LT.COUNT;
               Index_L := 0;
-              REPEAT
+              repeat
                 Line_L := '';
                 RecRef_LTR.GetTable(OUTRECADVLine_LT);
-                FOR ColIndex_L := OUTRECADVLine_LT.FieldNo("Record Key") TO LastFieldNo_L do begin
+                for ColIndex_L := OUTRECADVLine_LT.FieldNo("Record Key") to LastFieldNo_L do begin
                   if RecRef_LTR.FIELDEXIST(ColIndex_L) then begin
                     FieldRef_LFR := RecRef_LTR.Field(ColIndex_L);
                     if ColIndex_L < LastFieldNo_L then

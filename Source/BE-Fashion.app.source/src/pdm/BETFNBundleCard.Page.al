@@ -1825,7 +1825,7 @@ page 5079217 "BET FN Bundle Card"
             //    FashionPlanTab_GT.SetRange("Item Category Code",ItemCatCode);
             //    if FashionPlanTab_GT.Find('-') then begin
             //      Found := true;
-            //      REPEAT
+            //      repeat
             //        FashionPlanTab_GT.MARK(true);
             //      until FashionPlanTab_GT.Next() = 0;
             //    end;

@@ -622,7 +622,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
                 // EAN darf nicht mit 2* beginnen
                 /*
-                if COPYSTR(EDIExportLine_LT.EAN,1,1) = '2' then begin
+                if CopyStr(EDIExportLine_LT.EAN,1,1) = '2' then begin
                   EDIExportHandler_PT."Has Error" := true;
                   ErrorText_L := Text004_L;
                   EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",

@@ -350,7 +350,7 @@ table 5079231 "BET FN Job Queue Statistic"
           JobQueue_LT.ChangeCompany(JobQueueStatistic_PTT."Company Name");
         if JobQueue_LT.FindSet() then begin
           RecRef_L.GetTable(JobQueueStatistic_PTT);
-          REPEAT
+          repeat
             if not JobQueueStatisticFieldNo_PTT.Get(JobQueue_LT.Code) then begin
               ThisFieldNo_L := JobQueueStatisticFieldNo_PTT.Count() + 1;
               JobQueueStatisticFieldNo_PTT.Init();

@@ -156,7 +156,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         EDIPartnerINVRPTDocType_LT.SetRange("EDI Partner Code",EDIPartner_LT.Code);
         EDIPartnerINVRPTDocType_LT.SetRange("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVRPT);
         if EDIPartnerINVRPTDocType_LT.FindSet() then begin
-          REPEAT
+          repeat
             if not CopyEDIPartnerINVRPTDocType_LT.Get(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") then begin
               CopyEDIPartnerINVRPTDocType_LT.Init();
               CopyEDIPartnerINVRPTDocType_LT.TRANSFERFIELDS(EDIPartnerINVRPTDocType_LT);
@@ -171,7 +171,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         EDIPartnerINVRPTDocType_LT.SetRange("EDI Partner Code",EDIPartner_LT.Code);
         EDIPartnerINVRPTDocType_LT.SetRange("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVOIC);
         if EDIPartnerINVRPTDocType_LT.FindSet() then begin
-          REPEAT
+          repeat
             if not CopyEDIPartnerINVRPTDocType_LT.Get(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") then begin
               CopyEDIPartnerINVRPTDocType_LT.Init();
               CopyEDIPartnerINVRPTDocType_LT.TRANSFERFIELDS(EDIPartnerINVRPTDocType_LT);

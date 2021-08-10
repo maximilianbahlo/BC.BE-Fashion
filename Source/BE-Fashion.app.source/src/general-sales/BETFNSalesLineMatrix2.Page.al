@@ -1796,7 +1796,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         //Todo: Prüfen Funktionalität über CU311 - nur dort wird diese Funktion verwendet
         // MatrixBuffer_PT.Reset();
         // if MatrixBuffer_PT.Find('-') then begin
-        //  REPEAT
+        //  repeat
         //    MatrixBufferTemp_GTT.Init();
         //    MatrixBufferTemp_GTT.TRANSFERFIELDS(MatrixBuffer_PT);
         //    MatrixBufferTemp_GTT.Insert();

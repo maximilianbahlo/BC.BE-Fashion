@@ -2350,7 +2350,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
           InvRestackingLines_LT.Reset();
           InvRestackingLines_LT.SetRange("Item No.",ItemNo_P);
           if InvRestackingLines_LT.Find('-') then begin
-            REPEAT
+            repeat
         
               InvRestackingLines_LT.TestField("User ID",USERID);
         

@@ -2182,7 +2182,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                 //
                 // FormatAddr.SalesHeaderShipTo(ShipToAddr,CustAddr,"Sales Header"); //BEDAV HW 12.09.16 +CustAddr
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
-                // FOR i := 1 TO ARRAYLEN(ShipToAddr) DO
+                // for i := 1 to ArrayLen(ShipToAddr) do
                 //  if ShipToAddr[i] <> CustAddr[i] then
                 //    ShowShippingAddr := true;
 
