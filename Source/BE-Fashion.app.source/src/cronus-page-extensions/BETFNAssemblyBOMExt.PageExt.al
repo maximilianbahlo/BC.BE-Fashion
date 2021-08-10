@@ -1,11 +1,33 @@
 /// <summary>
-/// [cronus-page-extensions]
-/// Modules: 
+/// Extends the Cronus page "Assembly BOM".
+/// 
+/// Modules: [cronus-page-extensions]
 /// </summary>
 pageextension 5407680 "BET FN Assembly BOM Ext" extends "Assembly BOM"
 {
     layout
     {
+        addafter("Quantity per")
+        {
+            field("BET FN Component Colour"; Rec."BET FN Component Colour")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Component Colour.';
+            }
+
+            field("BET FN Component Size Run"; Rec."BET FN Component Size Run")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Component Size Run.';
+            }
+
+            field("BET FN Component Size"; Rec."BET FN Component Size")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Component Size.';
+            }
+        }
+
         addlast(Control1)
         {
             field("BET FN Parent Item No."; Rec."Parent Item No.")
