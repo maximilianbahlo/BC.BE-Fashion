@@ -348,7 +348,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure ValidateButton()
     begin
-        MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT, TempMDEProcess_GTT, '', 0); //nur Singles anzeigen, Multi separat
+        MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT, TempMDEProcess_GTT, '', Enum::"BET FN Picking Type"::"Single Order"); //nur Singles anzeigen, Multi separat
         GetWarehouseActivityLine();
         MDEPickWhseMgt_GC.InitMDEProcessFromPick(TempMDEProcess_GTT, WarehouseActivityHeader_GT, WarehouseActivityLine_GT."Whse. Document No.");
         AwaitingPackage_G := (TempMDEProcess_GTT."Curr. Package to Pick in" = '');
@@ -543,7 +543,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         FromExternal_G := FromExternal_P;
         WarehouseActivityHeader_GT.Get(WarehouseActivityHeader_GT.Type::Pick, WhseActivityNo_P);
         GetWarehouseActivityLine();
-        MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT, TempMDEProcess_GTT, WarehouseActivityHeader_GT."No.", 0);
+        MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT, TempMDEProcess_GTT, WarehouseActivityHeader_GT."No.", Enum::"BET FN Picking Type"::"Single Order");
         MDEPickWhseMgt_GC.InitMDEProcessFromPick(TempMDEProcess_GTT, WarehouseActivityHeader_GT, WarehouseActivityLine_GT."Whse. Document No.");
         //geht hier nicht UpdateInfo;
         UpdateQuantities();
@@ -647,7 +647,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure ScanWhseDocument(Value_P: Text; var HasError_P: Boolean)
     begin
-        if not MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT, TempMDEProcess_GTT, Value_P, 0) then
+        if not MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT, TempMDEProcess_GTT, Value_P, Enum::"BET FN Picking Type"::"Single Order") then
             HasError_P := true;
         if not HasError_P then
             MDEPickWhseMgt_GC.InitMDEProcessFromPick(TempMDEProcess_GTT, WarehouseActivityHeader_GT, WarehouseActivityLine_GT."Whse. Document No.");
@@ -703,7 +703,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         if WarehouseActivityHeader_GT."No." = '' then begin
             WarehouseActivityHeader_GT.Get(WarehouseActivityHeader_GT.Type::Pick, PackageHeader_LT."Warehouse Activity No.");
             GetWarehouseActivityLine();
-            MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT, TempMDEProcess_GTT, WarehouseActivityHeader_GT."No.", 0);
+            MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT, TempMDEProcess_GTT, WarehouseActivityHeader_GT."No.", Enum::"BET FN Picking Type"::"Single Order");
             MDEPickWhseMgt_GC.InitMDEProcessFromPick(TempMDEProcess_GTT, WarehouseActivityHeader_GT, WarehouseActivityLine_GT."Whse. Document No.");
             UpdatePutBoxID();
         end;

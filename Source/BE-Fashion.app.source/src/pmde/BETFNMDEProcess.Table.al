@@ -1,6 +1,6 @@
 /// <summary>
 /// 
-/// Modules:
+/// Modules: [pmde]
 /// </summary>
 table 5407677 "BET FN MDE Process"
 {
@@ -166,6 +166,11 @@ table 5407677 "BET FN MDE Process"
         field(200; "Ready to Post"; Boolean)
         {
             Caption = 'Ready to Post';
+            DataClassification = CustomerContent;
+        }
+        field(210; "Scan State"; Integer)
+        {
+            Caption = 'Scan State';
             DataClassification = CustomerContent;
         }
         field(300; "Next Item No For Pick"; Code[20])

@@ -808,14 +808,14 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     #endregion Picking Complete
 
-    procedure ShowWarehousePicks(LocationCode_P: Code[10]; UserID_P: Code[50]; Assign_P: Boolean; PickingType_P: Integer)
+    procedure ShowWarehousePicks(LocationCode_P: Code[10]; UserID_P: Code[50]; Assign_P: Boolean; BETFNPickingType: Enum "BET FN Picking Type")
     var
         TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         MDEWarehousePicks_LP: Page "BET FN MDE Warehouse Picks";
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
         Clear(MDEWarehousePicks_LP);
-        MDEGeneralMgt_LC.DrillDownActivityHeader(PickingType_P, LocationCode_P, UserID_P, TempWarehouseActivityHeader_LTT);
+        MDEGeneralMgt_LC.DrillDownActivityHeader(BETFNPickingType, LocationCode_P, UserID_P, TempWarehouseActivityHeader_LTT);
         TempWarehouseActivityHeader_LTT.SetCurrentKey("BET FN MDE Sorting Sequence");
         MDEWarehousePicks_LP.SetParameters(Assign_P);
         MDEWarehousePicks_LP.SetRecords(TempWarehouseActivityHeader_LTT);
