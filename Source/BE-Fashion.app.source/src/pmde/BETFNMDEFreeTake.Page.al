@@ -232,7 +232,8 @@ page 5407677 "BET FN MDE Free Take"
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Caption(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Create();
     end;
 
     local procedure ValidateToggleSwitch(Value: Boolean)
@@ -336,7 +337,7 @@ page 5407677 "BET FN MDE Free Take"
             end;
 
             if not TempMDEProcess_GTT."Is Cancel" then begin  // if (NOT HasError_L) and (ScannedValueIs_G = ScannedValueIs_G::EAN) then begin
-                CurrPage.BETADDToggleSwitch.Text('Storno');
+                CurrPage.BETADDToggleSwitch.Caption('Storno');
                 CurrPage.BETADDToggleSwitch.Enable();
                 CurrPage.BETADDToggleSwitch.State(false);
             end;

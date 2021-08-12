@@ -247,7 +247,8 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Caption(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Create();
     end;
 
     local procedure ValidateToggleSwitch(Value: Boolean)
@@ -359,7 +360,7 @@ page 5407678 "BET FN MDE Free Put Away"
         end;
 
         if not TempMDEProcess_GTT."Is Cancel" then begin
-            CurrPage.BETADDToggleSwitch.Text('Storno');
+            CurrPage.BETADDToggleSwitch.Caption('Storno');
             CurrPage.BETADDToggleSwitch.State(false);
             CurrPage.BETADDToggleSwitch.Enable();
         end;

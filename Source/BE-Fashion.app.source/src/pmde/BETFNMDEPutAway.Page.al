@@ -242,7 +242,8 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Caption(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Create();
     end;
 
     /// <summary>

@@ -290,7 +290,8 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     var
         CancelActiveInactiveLbl: Label 'Cancel';
     begin
-        CurrPage.BETADDToggleSwitch.Text(CancelActiveInactiveLbl);
+        CurrPage.BETADDToggleSwitch.Caption(CancelActiveInactiveLbl);
+        CurrPage.BETADDToggleSwitch.Create();
         Cancel_G := false;
     end;
 

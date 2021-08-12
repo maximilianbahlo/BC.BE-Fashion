@@ -451,7 +451,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Text('Storno');
+        CurrPage.BETADDToggleSwitch.Caption('Storno');
+        CurrPage.BETADDToggleSwitch.Create();
     end;
 
     local procedure ValidateToggleSwitch(Value: Boolean)
@@ -676,7 +677,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         end;
 
         if not TempMDEProcess_GTT."Is Cancel" then begin
-            CurrPage.BETADDToggleSwitch.Text('Storno');
+            CurrPage.BETADDToggleSwitch.Caption('Storno');
             CurrPage.BETADDToggleSwitch.State(false);
             CurrPage.BETADDToggleSwitch.Enable();
         end;
