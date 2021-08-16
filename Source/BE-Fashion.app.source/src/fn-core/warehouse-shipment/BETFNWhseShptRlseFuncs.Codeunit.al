@@ -33,7 +33,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         then begin
             WhseShptHeader_PT."BET FN Credit Limit Excdg Pctg" := 0;
             WhseShptHeader_PT."BET FN Due Balance" := false;
-            // WhseShptHeader_PT.Blocked := FALSE;
+            // WhseShptHeader_PT.Blocked := false;
             UsedCreditLimit_L := 0;
 
             // Überfälliger Saldo
@@ -84,10 +84,10 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
                 if WhseShptHeader_PT."BET FN Due Balance" then
                     WhseShptHeader_PT."BET FN Blocked" := true;
             // statt:
-            //  IF WhseShptHeader_PT."Due Balance" OR (WhseShptHeader_PT."Credit Limit Exceeding %" > 0) THEN
-            //    WhseShptHeader_PT.Blocked := TRUE
-            //  ELSE
-            //    WhseShptHeader_PT.Blocked := FALSE;
+            //  if WhseShptHeader_PT."Due Balance" OR (WhseShptHeader_PT."Credit Limit Exceeding %" > 0) then
+            //    WhseShptHeader_PT.Blocked := true
+            //  else
+            //    WhseShptHeader_PT.Blocked := false;
             // ...BEDAV USC 30.01.2017
             WhseShptHeader_PT.Modify();
         end;

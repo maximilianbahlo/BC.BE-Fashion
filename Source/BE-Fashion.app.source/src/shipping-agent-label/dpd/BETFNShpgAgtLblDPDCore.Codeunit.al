@@ -350,7 +350,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'generalShipmentData');
 
         //ValueNode(Buffer_PTT,'mpsId','');                                                               // optional - genau 25 Zeichen - The shipment number for consignment data. The shipment number is only accepted if the parcel label number is allocate
-        //ValueNode(Buffer_PTT,'cUser',COPYSTR(DELCHR(USERID,'=','\'),1,10));                               // optional - max. 10 Zeichen - User ID of the person who made the entry.
+        //ValueNode(Buffer_PTT,'cUser',CopyStr(DELCHR(USERID,'=','\'),1,10));                               // optional - max. 10 Zeichen - User ID of the person who made the entry.
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'mpsCustomerReferenceNumber1', TempSalHeader_GTT."Ship. Reference No.");
         // optional - max. 35 oder 50 Zeichen - Consignment customer reference number 1 (maximal length 35), also customer reference number for collection req
         if TempSalHeader_GTT."Ext. Doc. No." <> '' then
@@ -600,7 +600,7 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         end;
 
         /*
-        IF TempSalHeader_GTT."To Email" <> '' then begin
+        if TempSalHeader_GTT."To Email" <> '' then begin
           StartNode(Buffer_PTT,'personalDeliveryNotification');
           ValueNode(Buffer_PTT,'channel' ,'1');
           ValueNode(Buffer_PTT,'value'   ,TempSalHeader_GTT."To Email");

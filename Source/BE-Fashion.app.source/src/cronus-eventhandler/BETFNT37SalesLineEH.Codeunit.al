@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 37 "Sales Line".
-/// Modules: [cronus-object-functions] [commission] [adv-text] [intercompany] [general-sales] [lot] [freight-costs] [be-commerce] [consignment]
+/// Modules: [cronus-object-functions] [commission] [adv-text] [intercompany] [general-sales] [lot] [freight-costs] [be-commerce] [consignment] [price-calculation]
 /// </summary>
 codeunit 5407826 "BET FN T37SalesLineEH"
 {
@@ -136,13 +136,13 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Shipment Date', false, false)]
     local procedure OnAfterValidateShipmentDate_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
-        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        // [cronus-object-functions] Execute price finding in sales order using shipment date.
-        SalesLineFunctions_LC.CalcUnitPriceOnChangedShipmentDate(Rec, xRec, CurrFieldNo);
+        // [price-calculation] Execute price finding in sales order using shipment date.
+        BETFNSalesPriceCalcFuncs.CalcUnitPriceOnChangedShipmentDate(Rec, xRec, CurrFieldNo);
 
-        // [cronus-object-functions] Calc. "Gross Sale Price" using shipment date.
-        SalesLineFunctions_LC.CalcGrossSalesPriceForShipmentDate(Rec, xRec);
+        // [price-calculation] Calc. "Gross Sale Price" using shipment date.
+        BETFNSalesPriceCalcFuncs.CalcGrossSalesPriceForShipmentDate(Rec, xRec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Type', false, false)]
@@ -165,13 +165,14 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
         // [cronus-object-functions]  Get() item variant, size run, size or colour if only one of them exists for the item.
         SalesLineFunctions_LC.CallGetSingleFashionAttributesForItemNo(Rec, CurrFieldNo);
 
-        // [cronus-object-functions]  Calc. Gross Sale Price for item no.
-        SalesLineFunctions_LC.CalcGrossSalesPriceForItemNo(Rec, xRec);
+        // [price-calculation] Calc. Gross Sale Price for item no.
+        BETFNSalesPriceCalcFuncs.CalcGrossSalesPriceForItemNo(Rec, xRec);
 
         if not Rec.IsTemporary() then begin
             // [intercompany] Check if action is allowed for linked IC document.
@@ -187,9 +188,10 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        // [cronus-object-functions] Gross Sale Price.
-        SalesLineFunctions_LC.CalcGrossSalesPriceForLocationCode(Rec, xRec);
+        // [price-calculation] Gross Sale Price.
+        BETFNSalesPriceCalcFuncs.CalcGrossSalesPriceForLocationCode(Rec, xRec);
 
         if not Rec.IsTemporary() then begin
             // [intercompany] Check if action is allowed for linked IC document.
@@ -206,6 +208,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [cronus-object-functions] FN Masterdata.
         SalesLineFunctions_LC.VerifyFashionAttributes_FN(Rec, Rec.FieldNo("Variant Code"));
@@ -213,8 +216,8 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         // [cronus-object-functions]  Set EAN code for item variant.
         SalesLineFunctions_LC.SetEANCode(Rec, xRec);
 
-        // [cronus-object-functions]  Calc. Gross Sale Price.
-        SalesLineFunctions_LC.CalcGrossSalesPriceForVariantCode(Rec, xRec);
+        // [price-calculation] Calc. Gross Sale Price.
+        BETFNSalesPriceCalcFuncs.CalcGrossSalesPriceForVariantCode(Rec, xRec);
 
         if not Rec.IsTemporary() then
             // [intercompany] Check if action is allowed for linked IC document.

@@ -42,8 +42,8 @@ codeunit 5138635 "BET FN Control Document Mgt"
         NewDocNo_L := NoSeriesMgt_LC.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
 
         //### wenn nicht gespeicherte Views existieren, dann Warnmeldung!
-        //IF PlanDocMgmt_LC.ExistUnsavedLines(DocNo_P) THEN
-        //  if not Confirm(Text002_L) THEN
+        //if PlanDocMgmt_LC.ExistUnsavedLines(DocNo_P) then
+        //  if not Confirm(Text002_L) then
         //    exit;
 
         //### wenn nicht aktuelle Views existieren, dann müssen diese zuvor erst noch aktualisiert werden!
@@ -57,7 +57,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         RefValueMgmt_LC.CalcReferenceValueCube(ControlDoc_LT);
 
         //### autom. Planwerte importieren (in Planvorgabe-Felder):
-        ImportFromPlanningEntries(ControlDoc_LT, true);     //### TRUE: Befüllen der Planwerte
+        ImportFromPlanningEntries(ControlDoc_LT, true);     //### true: Befüllen der Planwerte
 
         //### kompletten Beleg noch einmal aktualisieren (Plan/Ist-Zeilen markieren, Ist-Werte, Freies Limit, etc.)
         UpdateControlDocComplete(ControlDoc_LT);
@@ -317,7 +317,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanCube_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
 
         //### nur die Monate aktualisieren, welche noch nicht um sind:
-        //PlanCube_LT.SETfilter(Date, '>%1', );
+        //PlanCube_LT.SetFilter(Date, '>%1', );
 
         if PlanCube_LT.FindSet(true, false) then begin
             i_L := 0;
@@ -1063,7 +1063,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
                         Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(TempDateRef_LTT.Date) + '..' + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')';
                     end;
 
-                    //PurchStat_LT.CALCSUMS("Net Outstanding Amount (LCY)", "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)");
+                    //PurchStat_LT.CalcSums("Net Outstanding Amount (LCY)", "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)");
                     //RefCube_LT."Purch. Order Outst. Amt. Net." := PurchStat_LT."Net Outstanding Amount (LCY)";
                     //RefCube_LT."Purch. Order Outst. Amt." := PurchStat_LT."Outst. Gross Sales Amt. (LCY)";
                     //RefCube_LT."Purch. Order Outst. Qty." := PurchStat_LT."Outstanding Quantity";
@@ -1130,7 +1130,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
                 FieldRef_L := RecRef_L.Field(2);      //### Datum
 
-                //IF RefCube_LT."First Month" then begin
+                //if RefCube_LT."First Month" then begin
                 //### AB berechnen:
                 Filtertext_L := FilterWithoutDate_L;    //### Filter zurücksetzen
                 Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + '..' + Format(CalcDate('<-CM -1D>', TempDateRef_LTT.Date)) + ')';
@@ -1570,9 +1570,9 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
         /*
         //### zum Testen: Ausgabe der temp. Tabelle
-        if not CONFIRM ('TempLine_GTT.count: %1', TRUE, OTBStatLine_GTT.COUNT) then begin
+        if not CONFIRM ('TempLine_GTT.count: %1', true, OTBStatLine_GTT.COUNT) then begin
           msg := '';
-          IF OTBStatLine_GTT.Find('-') THEN REPEAT
+          if OTBStatLine_GTT.Find('-') then repeat
             msg := msg + '\' + OTBStatLine_GTT.Level1 + ' ' + OTBStatLine_GTT.Level2 + ' ';
           until OTBStatLine_GTT.Next() = 0;
           Message(msg);

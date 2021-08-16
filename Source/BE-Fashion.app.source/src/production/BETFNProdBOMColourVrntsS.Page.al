@@ -29,7 +29,7 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                     ApplicationArea = All;
                     Caption = 'Farbe';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {

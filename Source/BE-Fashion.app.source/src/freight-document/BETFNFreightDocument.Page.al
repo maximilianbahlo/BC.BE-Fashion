@@ -106,25 +106,31 @@ page 5079332 "BET FN Freight Document"
             group(Scan)
             {
                 Caption = 'Scan';
-                field(ScanField; Barcode_G)
+                usercontrol(BETADDScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
-                    Caption = 'Scan';
 
-                    trigger OnValidate()
+                    trigger OnReady()
+                    begin
+                        CurrPage.BETADDScanField.Caption('Scan');
+                        CurrPage.BETADDScanField.Create();
+                    end;
+
+                    trigger OnValidate(Value: Text)
                     var
                         FreightDocumentMgt_LC: Codeunit "BET FN Freight Document Mgt";
+                        Barcode_L: Code[20];
                     begin
-                        if Barcode_G = '' then
+                        if Value = '' then
                             exit;
 
                         Rec.Modify(true);
-                        FreightDocumentMgt_LC.InsertFreightDocumentLineFromScanfield(Rec, Barcode_G, Cancel_G);
+                        Barcode_L := Value;
+                        FreightDocumentMgt_LC.InsertFreightDocumentLineFromScanfield(Rec, Barcode_L, Cancel_G);
 
-                        Clear(Barcode_G);
                         Cancel_G := false;
                         CurrPage.Update(false);
+                        CurrPage.BETADDScanField.Focus();
                     end;
                 }
                 field(Cancel; Cancel_G)
@@ -427,7 +433,6 @@ page 5079332 "BET FN Freight Document"
     }
 
     var
-        Barcode_G: Code[20];
         Cancel_G: Boolean;
 }
 

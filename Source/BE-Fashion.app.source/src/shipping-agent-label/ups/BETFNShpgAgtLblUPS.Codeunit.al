@@ -204,9 +204,9 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                     TempSalHeader_GTT.TestField("To Name");                         // Adressprüfung
                     TempSalHeader_GTT.TestField("To Address");
                     TempSalHeader_GTT.TestField("To City");
-                    //if not CountryRegion_LT.Get(TempSalHeader_GTT."To Country/Region Code") THEN
+                    //if not CountryRegion_LT.Get(TempSalHeader_GTT."To Country/Region Code") then
                     //  Clear(CountryRegion_LT);
-                    //if not CountryRegion_LT."UPS no check Post Code" THEN
+                    //if not CountryRegion_LT."UPS no check Post Code" then
                     TempSalHeader_GTT.TestField("To Post Code");
                     TempSalHeader_GTT.TestField("To Country/Region Code");
 
@@ -1128,7 +1128,7 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                                 TempSalTracking_GTT."Tracking Country" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 30);
 
                             //xPath_L := 'Status/Type';     // I=In Transit; D=Delivered; X=Exception; P=Pickup; M=Manifest Pickup
-                            //IF SalMgt_LC.FindNode(Node_L,xPath_L,DetailNode_L) THEN
+                            //if SalMgt_LC.FindNode(Node_L,xPath_L,DetailNode_L) then
                             //  TempSalTracking_GTT.ICE := DetailNode_L.InnerText;
 
                             xPath_L := 'Description';
@@ -1177,7 +1177,7 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                                     TempSalTracking_GTT."Tracking Country" := CopyStr(XmlNode2_L.AsXmlElement().InnerText(), 1, 30);
 
                                 //xPath_L := 'Status/Type';     // I=In Transit; D=Delivered; X=Exception; P=Pickup; M=Manifest Pickup
-                                //IF SalMgt_LC.FindNode(Node_L,xPath_L,DetailNode_L) THEN
+                                //if SalMgt_LC.FindNode(Node_L,xPath_L,DetailNode_L) then
                                 //  TempSalTracking_GTT.ICE := DetailNode_L.InnerText;
 
                                 xPath_L := 'Description';

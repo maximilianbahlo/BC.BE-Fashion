@@ -249,7 +249,7 @@ table 5407703 "BET FN EDI Error Codes"
     var
         EDIErrorCodes_LT: Record "BET FN EDI Error Codes";
     begin
-        // !! EDIErrorCodes_LT.CHANGECOMPANY('99998_Stammdatenmandant');
+        // !! EDIErrorCodes_LT.ChangeCompany('99998_Stammdatenmandant');
 
         EDIErrorCodes_LT.Init();
         EDIErrorCodes_LT."Error Code" := ErrorCode_P;

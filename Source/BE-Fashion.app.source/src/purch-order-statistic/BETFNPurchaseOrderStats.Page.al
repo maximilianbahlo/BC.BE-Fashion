@@ -474,7 +474,7 @@ page 5232539 "BET FN Purchase Order Stats"
         //     // PurchaseLine_LT.SetCurrentKey("Document Type",Type,"Expected Receipt Date","Location Code","Item Category Code",Season);
         //     PurchaseLine_LT.SetCurrentKey("Document Type", Type, "No.", "Expected Receipt Date", Colour, "Size Run", Size, "Location Code");
 
-        // // IF POStatTmp_PT.GetFilter("Order Type Filter") <> '' THEN
+        // // if POStatTmp_PT.GetFilter("Order Type Filter") <> '' then
         // //   PurchaseLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,
         // //    "Expected Receipt Date","Order Season");
 

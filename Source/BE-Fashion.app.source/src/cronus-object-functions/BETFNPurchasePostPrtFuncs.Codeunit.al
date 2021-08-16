@@ -48,7 +48,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
         // Buchung CU 90 ohne COMMIT.
         PurchSetup_LT.Get();
         if PurchSetup_LT."Post with Job Queue" then
-            //PurchSetup_LT.TestField("Post with Job Queue",FALSE); // PurchPostViaJobQueue_LC bucht ohne Commit - daher vorerst keine Unterstützung
+            //PurchSetup_LT.TestField("Post with Job Queue",false); // PurchPostViaJobQueue_LC bucht ohne Commit - daher vorerst keine Unterstützung
             Error(FunctionalityNotSupportedErr)
         // PurchPostViaJobQueue_LC.EnqueuePurchDoc(PurchaseHeader_PT)
         else

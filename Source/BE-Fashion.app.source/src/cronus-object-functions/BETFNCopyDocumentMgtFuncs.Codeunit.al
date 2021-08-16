@@ -323,7 +323,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesLine_PT."BET FN Net Outstanding Amount" := 0;
         SalesLine_PT."BET FN Net Outstanding Amt LCY" := 0;
         SalesLine_PT."BET FN Latest Shipment Date" := 0D;
-        //"Block Order" := FALSE; // beterna BL 16.05.2017
+        //"Block Order" := false; // beterna BL 16.05.2017
         SalesLine_PT."BET FN Invoice Disc Amt LCY" := 0;
 
 
@@ -435,7 +435,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         FromSalesCommentLine_LT.Reset();
         FromSalesCommentLine_LT.SetRange("Document Type", FromDocType_P);
         /*
-        CASE FromDocType_P OF
+        case FromDocType_P of
           FromDocType_P::Order:FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: Order);
           FromDocType_P::Invoice:FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: Invoice);
           FromDocType_P::"Credit Memo":FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: "Credit Memo");

@@ -112,7 +112,7 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                         Style = Unfavorable;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                 }
             }

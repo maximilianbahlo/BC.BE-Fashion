@@ -16,7 +16,7 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("Commission Code",'');
+                //ModifyAll("Commission Code",'');
                 CurrReport.Break();
             end;
         }
@@ -26,8 +26,8 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("Commission Code",'');
-                //MODIFYALL("Commission Calculated",FALSE);
+                //ModifyAll("Commission Code",'');
+                //ModifyAll("Commission Calculated",false);
                 CurrReport.Break();
             end;
         }
@@ -37,7 +37,7 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("Commission Calculated",FALSE);
+                //ModifyAll("Commission Calculated",false);
                 CurrReport.Break();
             end;
         }
@@ -47,8 +47,8 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("Commission Code",'');
-                //MODIFYALL("Commission Calculated",FALSE);
+                //ModifyAll("Commission Code",'');
+                //ModifyAll("Commission Calculated",false);
                 CurrReport.Break();
             end;
         }
@@ -58,7 +58,7 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("No. of Commission Lines",FALSE);
+                //ModifyAll("No. of Commission Lines",false);
                 CurrReport.Break();
             end;
         }
@@ -68,8 +68,8 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("Commission Code",'');
-                //MODIFYALL("Commission Calculated",FALSE);
+                //ModifyAll("Commission Code",'');
+                //ModifyAll("Commission Calculated",false);
                 CurrReport.Break();
             end;
         }
@@ -79,7 +79,7 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("Commission Calculated",FALSE);
+                //ModifyAll("Commission Calculated",false);
                 CurrReport.Break();
             end;
         }
@@ -89,8 +89,8 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("Commission Code",'');
-                //MODIFYALL("Commission Calculated",false);
+                //ModifyAll("Commission Code",'');
+                //ModifyAll("Commission Calculated",false);
                 CurrReport.Break();
             end;
         }
@@ -100,8 +100,8 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("Commission Code",'');
-                //MODIFYALL("Commission Calculated",FALSE);
+                //ModifyAll("Commission Code",'');
+                //ModifyAll("Commission Calculated",false);
                 CurrReport.Break();
             end;
         }
@@ -111,7 +111,7 @@ report 5079200 "BET FN Clear Commission Code"
 
             trigger OnPreDataItem()
             begin
-                //MODIFYALL("Commission Calculated",FALSE);
+                //ModifyAll("Commission Calculated",false);
                 CurrReport.Break();
             end;
         }

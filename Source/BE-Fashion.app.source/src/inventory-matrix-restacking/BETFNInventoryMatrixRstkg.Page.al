@@ -497,11 +497,11 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
 
         //TODO Prüfen, was das soll
         //CurrForm.SubForm.FORM.InitShapes;
-        //IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) AND CurrPage.ACTIVE then begin
+        //if (GETPOSITION <> ItemPosition_GT.GetPosition()) and CurrPage.ACTIVE then begin
         /*
-        IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) then begin
-          LinesCalculated_G := FALSE;
-          ItemPosition_GT.SETPOSITION(GETPOSITION);
+        if (GETPOSITION <> ItemPosition_GT.GetPosition()) then begin
+          LinesCalculated_G := false;
+          ItemPosition_GT.SetPosition(GETPOSITION);
         end;
         */
 

@@ -243,9 +243,9 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = IF ("Item Ledger Entry Type" = CONST(Purchase)) "BET FN Order Type".Code WHERE(Type = CONST(Purchase))
-            ELSE
-            IF ("Item Ledger Entry Type" = CONST(Sale)) "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = if ("Item Ledger Entry Type" = CONST(Purchase)) "BET FN Order Type".Code WHERE(Type = CONST(Purchase))
+            else
+            if ("Item Ledger Entry Type" = CONST(Sale)) "BET FN Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(5079368; "BET FN Discount Amount Gs LCY"; Decimal)
         {

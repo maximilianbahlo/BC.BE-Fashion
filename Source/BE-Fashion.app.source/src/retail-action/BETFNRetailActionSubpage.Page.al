@@ -66,7 +66,7 @@ page 5079258 "BET FN Retail Action Subpage"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Campaign Unit Price.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Action Profit %"; Rec."Action Profit %")
                 {
@@ -74,7 +74,7 @@ page 5079258 "BET FN Retail Action Subpage"
                     Tooltip = 'Specifies the Action Profit %.';
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Price Includes VAT"; Rec."Price Includes VAT")
                 {

@@ -113,7 +113,7 @@ xmlport 5407543 "BET FN Inventory Export"
     trigger OnPostXmlPort()
     begin
         //if not "Webshop Item Selection".IsEmpty() then begin
-        //  "Webshop Item Selection".ModifyAll("Inventory Sent to Webshop",TRUE);
+        //  "Webshop Item Selection".ModifyAll("Inventory Sent to Webshop",true);
         //end;
         WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT, false, '');
         DialogMgt_GC.CloseDialog();
@@ -149,7 +149,7 @@ xmlport 5407543 "BET FN Inventory Export"
         Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT, '', WebshopItemSelectionVariant_PT."Webshop Channel Code", AvailabilityFromContainer_G);
         //statt:
         /*
-        IF AvailabilityFromContainer_G then begin
+        if AvailabilityFromContainer_G then begin
           Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariantContainer(WebshopChannel_G,ItemVariant_LT);
         end else begin
           Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT,'',WebshopItemSelectionVariant_PT."Webshop Channel Code");

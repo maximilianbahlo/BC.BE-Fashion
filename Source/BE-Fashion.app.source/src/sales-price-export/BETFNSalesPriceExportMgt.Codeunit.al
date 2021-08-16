@@ -135,6 +135,7 @@ codeunit 5079306 "BET FN Sales Price Export Mgt"
                                                           '',
                                                           TempSalesPriceExp_LTT."Item No.",
                                                           ItemVariant_LT,
+                                                           '',
                                                           Currency1_P,
                                                           '', // Season
                                                           CustomerPriceGroup1_LT.Code,
@@ -149,6 +150,7 @@ codeunit 5079306 "BET FN Sales Price Export Mgt"
                                                           '',
                                                           TempSalesPriceExp_LTT."Item No.",
                                                           ItemVariant_LT,
+                                                          '',
                                                           Currency2_P,
                                                           '', // Season
                                                           CustomerPriceGroup2_LT.Code,

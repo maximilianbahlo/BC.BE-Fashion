@@ -32,7 +32,7 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_LT."Document No.");
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         MDEWhseRecScanStat_LP.SetTableView(ScanCheckLine_LT);
-        //Page.RUNMODAL(0,ScanCheckLine_LT);
+        //Page.RunModal(0,ScanCheckLine_LT);
         MDEWhseRecScanStat_LP.RunModal();
     end;
 
@@ -41,11 +41,11 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
         exit(1);
         //Durch Einrichtung Steuerbar?
         /*
-        IF NOT KeyDataMgtDS_LC.IsBeternaUser THEN BEGIN
-          EXIT(0);
-        END ELSE BEGIN
-          EXIT(1);
-        END;
+        if not KeyDataMgtDS_LC.IsBeternaUser then begin
+          Exit(0);
+        end else begin
+          Exit(1);
+        end;
         */
 
     end;

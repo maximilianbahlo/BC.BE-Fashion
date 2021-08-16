@@ -233,14 +233,14 @@ table 5079305 "BET FN Product Planning"
         // beterna CLI 09.12.2018...
         // // Produktgruppe
         // if not Found_L then begin
-        //  IF (ProdGroupCode_P <>'') AND (ItemCatCode_P <> '') then begin
+        //  if (ProdGroupCode_P <>'') and (ItemCatCode_P <> '') then begin
         //    ItemCat_LT.Get(ItemCatCode_P);
         //    ProdGroup_LT.Get(ItemCatCode_P,ProdGroupCode_P);
         //    Plan_LT.SetRange("Plan Type",Plan_LT."Plan Type"::"Product Group");
         //    Plan_LT.SetRange("Product Group Code",ProdGroupCode_P);
         //    Plan_LT.SetRange("Item Category Code",ItemCatCode_P);
         //    if not Plan_LT.IsEmpty() then begin
-        //      Found_L := TRUE;
+        //      Found_L := true;
         //      Plan_LT.Find('-');
         //    end else begin
         //      Plan_LT.SetRange("Product Group Code");
@@ -372,13 +372,13 @@ table 5079305 "BET FN Product Planning"
         // Product Group
         if not Found then begin
             // beterna CLI 09.12.2018...
-            //  IF (Item_PT."Product Group Code" <> '') AND (Item_PT."Item Category Code" <> '') then begin
+            //  if (Item_PT."Product Group Code" <> '') and (Item_PT."Item Category Code" <> '') then begin
             //    ProdPlanning_PT.SetRange("Plan Type",ProdPlanning_PT."Plan Type"::"Product Group");
             //    ProdPlanning_PT.SetRange("Product Group Code",Item_PT."Product Group Code");
             //    ProdPlanning_PT.SetRange("Item Category Code",Item_PT."Item Category Code");
-            //    IF ProdPlanning_PT.Find('-') then begin
-            //      Found := TRUE;
-            //      REPEAT
+            //    if ProdPlanning_PT.Find('-') then begin
+            //      Found := true;
+            //      repeat
             //        ProdPlanning_PT.MARK(true);
             //      until ProdPlanning_PT.Next() = 0;
             //    end;

@@ -157,8 +157,8 @@ page 5407770 "BET FN EDI Export"
                 begin
                     Rec.TestField("Document Type", Rec."Document Type"::"OUT SLSRPT");
                     // beterna CLI 30.04.2020 #1259...
-                    // statt: EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header","Document Type","No.",EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"BET FN EDI Export Header", Rec."Document Type", Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, TRUE, 0);
+                    // statt: EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header","Document Type","No.",EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,true,0);
+                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"BET FN EDI Export Header", Rec."Document Type", Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
                     // ...beterna CLI 30.04.2020
                 end;
             }

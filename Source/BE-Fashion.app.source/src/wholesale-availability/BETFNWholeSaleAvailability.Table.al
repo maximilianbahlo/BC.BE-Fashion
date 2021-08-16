@@ -494,11 +494,11 @@ table 5079306 "BET FN Whole Sale Availability"
         {
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
-            TableRelation = IF ("Destination Type" = CONST(Customer)) Customer."No."
-            ELSE
-            IF ("Destination Type" = CONST(Vendor)) Vendor."No."
-            ELSE
-            IF ("Destination Type" = CONST(Location)) Location.Code;
+            TableRelation = if ("Destination Type" = CONST(Customer)) Customer."No."
+            else
+            if ("Destination Type" = CONST(Vendor)) Vendor."No."
+            else
+            if ("Destination Type" = CONST(Location)) Location.Code;
         }
         field(1001; "Item No. Filter"; Code[50])
         {

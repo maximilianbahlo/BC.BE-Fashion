@@ -23,6 +23,21 @@ codeunit 5079223 "BET FN C730CopyItemEH"
 
         // [copy-item] Delete variant-specific prices V16
         CopyItemMgt_LC.DeleteItemVariantPrices2(CopyItemBuffer, SourceItem."No.", TargetItem."No.");
+
+        // [copy-item] Copy Washing Labels from source item to target item
+        CopyItemMgt_LC.CopyWashingLabels(CopyItemBuffer, SourceItem, TargetItem);
+
+        // [copy-item] Copy Model Property from source item to target item
+        CopyItemMgt_LC.CopyModelProperty(CopyItemBuffer, SourceItem, TargetItem);
+
+        // [copy-item] Copy Process Chain from source item to target item
+        CopyItemMgt_LC.CopyProcessChain(CopyItemBuffer, SourceItem, TargetItem);
+
+        // [copy-item] Copy Colour Matrix from source item to target item
+        CopyItemMgt_LC.CopyColourMatrix(CopyItemBuffer, SourceItem, TargetItem);
+
+        // [copy-item] Copy Colour Position from source item to target item
+        CopyItemMgt_LC.CopyColourPosition(CopyItemBuffer, SourceItem, TargetItem);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", 'OnBeforeCopyItemVariants', '', false, false)]

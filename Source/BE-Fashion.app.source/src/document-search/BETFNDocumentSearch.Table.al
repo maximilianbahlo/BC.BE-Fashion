@@ -67,9 +67,9 @@ table 5407524 "BET FN Document Search"
         {
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
-            TableRelation = IF ("Destination Type" = CONST(Customer)) Customer
-            ELSE
-            IF ("Destination Type" = CONST(Vendor)) Vendor;
+            TableRelation = if ("Destination Type" = CONST(Customer)) Customer
+            else
+            if ("Destination Type" = CONST(Vendor)) Vendor;
         }
         field(13; "Destination Name"; Text[100])
         {

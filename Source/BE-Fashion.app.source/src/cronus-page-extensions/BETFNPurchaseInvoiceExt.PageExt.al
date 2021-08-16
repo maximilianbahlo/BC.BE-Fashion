@@ -13,7 +13,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Freight Charge.';
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
             }
             field("BET FN Freight Charge Code"; Rec."BET FN Freight Charge Code")
             {
@@ -26,7 +26,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 Tooltip = 'Specifies the total amount of the invoice including VAT.';
                 Caption = 'Invoice Amount incl. VAT (Document)';
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
             }
             field("BET FN Invoice Amount Diff"; Rec."BET FN Invoice Amount Diff")
             {

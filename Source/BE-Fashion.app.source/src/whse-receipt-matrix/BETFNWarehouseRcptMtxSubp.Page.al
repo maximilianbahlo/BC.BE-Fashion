@@ -89,7 +89,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
@@ -733,7 +733,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
 
     local procedure FieldOnAfterValidate()
     begin
-        CurrPage.Update(true); //BEDAV FD 16.09.09 TRUE
+        CurrPage.Update(true); //BEDAV FD 16.09.09 true
     end;
 
     local procedure SetFieldsEditable()

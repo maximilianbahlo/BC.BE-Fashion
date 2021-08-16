@@ -190,8 +190,9 @@ page 5407726 "BET FN MDE Picking Stats Info"
     var
         SwitchDocTypLbl: Label 'Whse.Shipment/Picking';
     begin
-        CurrPage.BETADDToggleSwitch.Text(SwitchDocTypLbl);
+        CurrPage.BETADDToggleSwitch.Caption(SwitchDocTypLbl);
         CurrPage.BETADDToggleSwitch.State(true);
+        CurrPage.BETADDToggleSwitch.Create();
     end;
 
     local procedure ValidateToggleSwitch(Value: Boolean)

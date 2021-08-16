@@ -96,10 +96,10 @@ codeunit 5407724 "BET FN Process File Transfer"
         // TODO beterna KWE 11.07.19 - derzeit auskommentiert
         // Berechne MD5 Prüfsumme vor Transfer
         // if not FileTransferHeader_PT."Deactivate MD5 Check" then begin
-        //  IF FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send then begin
-        //    FileTransferLogEntry_PT."Locale MD5-Checksum" := COPYSTR(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename,FALSE),1,MaxStrLen(FileTransferLogEntry_PT."Locale MD5-Checksum"));
+        //  if FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send then begin
+        //    FileTransferLogEntry_PT."Locale MD5-Checksum" := CopyStr(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename,false),1,MaxStrLen(FileTransferLogEntry_PT."Locale MD5-Checksum"));
         //  end else begin
-        //    FileTransferLogEntry_PT."Remote MD5-Checksum" := COPYSTR(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename,TRUE),1,MaxStrLen(FileTransferLogEntry_PT."Remote MD5-Checksum"));
+        //    FileTransferLogEntry_PT."Remote MD5-Checksum" := CopyStr(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename,true),1,MaxStrLen(FileTransferLogEntry_PT."Remote MD5-Checksum"));
         //  end;
         // end;
 
@@ -128,29 +128,29 @@ codeunit 5407724 "BET FN Process File Transfer"
             // Berechne MD5 Prüfsumme nach Transfer
             // TODO beterna KWE 11.07.19 - derzeit auskommentiert
             //  if not FileTransferHeader_PT."Deactivate MD5 Check" then begin
-            //    IF FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send THEN
-            //      FileTransferLogEntry_PT."Remote MD5-Checksum" := COPYSTR(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename,TRUE),1,MaxStrLen(FileTransferLogEntry_PT."Remote MD5-Checksum"))
-            //    ELSE
-            //      FileTransferLogEntry_PT."Locale MD5-Checksum" := COPYSTR(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename,FALSE),1,MaxStrLen(FileTransferLogEntry_PT."Locale MD5-Checksum"));
-            //    IF FileTransferLogEntry_PT."Locale MD5-Checksum" <> FileTransferLogEntry_PT."Remote MD5-Checksum" then begin
+            //    if FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send then
+            //      FileTransferLogEntry_PT."Remote MD5-Checksum" := CopyStr(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename,true),1,MaxStrLen(FileTransferLogEntry_PT."Remote MD5-Checksum"))
+            //    else
+            //      FileTransferLogEntry_PT."Locale MD5-Checksum" := CopyStr(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename,false),1,MaxStrLen(FileTransferLogEntry_PT."Locale MD5-Checksum"));
+            //    if FileTransferLogEntry_PT."Locale MD5-Checksum" <> FileTransferLogEntry_PT."Remote MD5-Checksum" then begin
             //      ErrorText_L := StrSubstNo(Text002_L,1,MaxStrLen(ErrorText_L));
             //      WriteErrorToLogEntry(FileTransferLogEntry_PT,ErrorText_L);
             //      // Lösche Ziel bei Übertragungsfehlern? Oder Dateiverarbeitung über erfolgreiche Transfer Log. Entry
             //      {
-            //      IF FileTransferLogEntry_PT.Type::Send THEN
+            //      if FileTransferLogEntry_PT.Type::Send then
             //          FileTransfer_GDNET.DeleteFile(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename)
-            //      ELSE
+            //      else
             //        File.Erase(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename);
             //      }
             //    end else begin
-            //      IF FileTransferLogEntry_PT."File Moved" then begin
-            //        IF FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send THEN
+            //      if FileTransferLogEntry_PT."File Moved" then begin
+            //        if FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send then
             //          File.Erase(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename)
-            //        ELSE
+            //        else
             //          FileTransfer_GDNET.DeleteFile(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename);
             // //TODO          FtpManagement_LC.DeleteFile();
             //      end;
-            //      FileTransferLogEntry_PT."Successfully Transfered" := TRUE;
+            //      FileTransferLogEntry_PT."Successfully Transfered" := true;
             //    end;
             //  end;
             FileTransferLogEntry_PT.Modify();
@@ -165,10 +165,10 @@ codeunit 5407724 "BET FN Process File Transfer"
         // Berechne MD5 Prüfsumme vor Transfer
         // TODO beterna KWE 11.07.19 - derzeit auskommentiert
         // if not FileTransferHeader_PT."Deactivate MD5 Check" then begin
-        //  IF FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send then begin
-        //    FileTransferLogEntry_PT."Locale MD5-Checksum" := COPYSTR(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename,FALSE),1,MaxStrLen(FileTransferLogEntry_PT."Locale MD5-Checksum"));
+        //  if FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send then begin
+        //    FileTransferLogEntry_PT."Locale MD5-Checksum" := CopyStr(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename,false),1,MaxStrLen(FileTransferLogEntry_PT."Locale MD5-Checksum"));
         //  end else begin
-        //    FileTransferLogEntry_PT."Remote MD5-Checksum" := COPYSTR(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename,FALSE),1,MaxStrLen(FileTransferLogEntry_PT."Remote MD5-Checksum"));
+        //    FileTransferLogEntry_PT."Remote MD5-Checksum" := CopyStr(FtpManagement_LC.GetMD5Checksum(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename,false),1,MaxStrLen(FileTransferLogEntry_PT."Remote MD5-Checksum"));
         //  end;
         // end;
         // Original Dateieigenschaften
@@ -193,28 +193,28 @@ codeunit 5407724 "BET FN Process File Transfer"
           FileTransferLogEntry_PT.Get(FileTransferLogEntry_PT."Entry No.");
           // Berechne MD5 Prüfsumme nach Transfer
           if not FileTransferHeader_PT."Deactivate MD5 Check" then begin
-            IF FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send THEN
-              FileTransferLogEntry_PT."Remote MD5-Checksum" := COPYSTR(FileTransfer_GDNET.GetMD5Checksum(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename,TRUE),1,MaxStrLen(FileTransferLogEntry_PT."Remote MD5-Checksum"))
-            ELSE
-              FileTransferLogEntry_PT."Locale MD5-Checksum" := COPYSTR(FileTransfer_GDNET.GetMD5Checksum(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename,FALSE),1,MaxStrLen(FileTransferLogEntry_PT."Locale MD5-Checksum"));
-            IF FileTransferLogEntry_PT."Locale MD5-Checksum" <> FileTransferLogEntry_PT."Remote MD5-Checksum" then begin
+            if FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send then
+              FileTransferLogEntry_PT."Remote MD5-Checksum" := CopyStr(FileTransfer_GDNET.GetMD5Checksum(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename,true),1,MaxStrLen(FileTransferLogEntry_PT."Remote MD5-Checksum"))
+            else
+              FileTransferLogEntry_PT."Locale MD5-Checksum" := CopyStr(FileTransfer_GDNET.GetMD5Checksum(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename,false),1,MaxStrLen(FileTransferLogEntry_PT."Locale MD5-Checksum"));
+            if FileTransferLogEntry_PT."Locale MD5-Checksum" <> FileTransferLogEntry_PT."Remote MD5-Checksum" then begin
               ErrorText_L := StrSubstNo(Text002_L,1,MaxStrLen(ErrorText_L));
               WriteErrorToLogEntry(FileTransferLogEntry_PT,ErrorText_L);
               // Lösche Ziel bei Übertragungsfehlern? Oder Dateiverarbeitung über erfolgreiche Transfer Log. Entry
               {
-              IF FileTransferLogEntry_PT.Type::Send THEN
+              if FileTransferLogEntry_PT.Type::Send then
                   FileTransfer_GDNET.DeleteFile(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename)
-              ELSE
+              else
                 File.Erase(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename);
               }
             end else begin
-              IF FileTransferLogEntry_PT."File Moved" then begin
-                IF FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send THEN
+              if FileTransferLogEntry_PT."File Moved" then begin
+                if FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send then
                   File.Erase(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename)
-                ELSE
+                else
                   FileTransfer_GDNET.DeleteFile(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename);
               end;
-              FileTransferLogEntry_PT."Successfully Transfered" := TRUE;
+              FileTransferLogEntry_PT."Successfully Transfered" := true;
             end;
           end;
           FileTransferLogEntry_PT.Modify();

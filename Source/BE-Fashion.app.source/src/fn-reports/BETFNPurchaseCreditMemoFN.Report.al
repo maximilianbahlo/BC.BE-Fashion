@@ -1578,40 +1578,40 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 FormatAddressFields("Purch. Cr. Memo Hdr.");
                 FormatDocumentFields("Purch. Cr. Memo Hdr.");
                 //...beterna LS 22.06.2018 statt:
-                // IF RespCenter.Get("Responsibility Center") then begin
+                // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
-                // END ELSE
+                // end else
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
                 //beterna LS 22.06.2018
-                // IF "Return Order No." = '' THEN
+                // if "Return Order No." = '' then
                 //  ReturnOrderNoText := ''
-                // ELSE
+                // else
                 //  ReturnOrderNoText := FIELDCAPTION("Return Order No.");
-                // IF "Purchaser Code" = '' then begin
+                // if "Purchaser Code" = '' then begin
                 //  SalesPurchPerson.Init();
                 //  PurchaserText := '';
                 // end else begin
                 //  SalesPurchPerson.Get("Purchaser Code");
                 //  PurchaserText := Text000
                 // end;
-                // IF "Your Reference" = '' THEN
+                // if "Your Reference" = '' then
                 //  ReferenceText := ''
-                // ELSE
+                // else
                 //  ReferenceText := FIELDCAPTION("Your Reference");
-                // IF "VAT Registration No." = '' THEN
+                // if "VAT Registration No." = '' then
                 //  VATNoText := ''
-                // ELSE
+                // else
                 //  VATNoText := FIELDCAPTION("VAT Registration No.");
-                // IF "Registration No." = '' THEN
+                // if "Registration No." = '' then
                 //  RegNoText := ''
-                // ELSE
+                // else
                 //  RegNoText := FIELDCAPTION("Registration No.");
-                // IF "Currency Code" = '' then begin
+                // if "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
                 //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
@@ -1624,9 +1624,9 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 //  CurrencyCode_G := "Currency Code"; // FN TB 18.07.14
                 // end;
                 // FormatAddr.PurchCrMemoPayTo(VendAddr,"Purch. Cr. Memo Hdr.");
-                // IF "Applies-to Doc. No." = '' THEN
+                // if "Applies-to Doc. No." = '' then
                 //  AppliedToText := ''
-                // ELSE
+                // else
                 //  AppliedToText := Format(StrSubstNo(AppliesToLbl,FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No."));
                 //
                 // FormatAddr.PurchCrMemoShipTo(ShipToAddr,"Purch. Cr. Memo Hdr.");

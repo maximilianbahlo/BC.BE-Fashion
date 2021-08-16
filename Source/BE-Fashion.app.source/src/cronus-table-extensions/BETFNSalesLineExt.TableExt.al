@@ -86,7 +86,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     if ("No." <> '') then begin
                         // beterna CLI 06.12.18...
                         // GetItem();
-                        // TESTFIELD("Ident Numbers Type",Item."Ident Numbers Type");
+                        // TestField("Ident Numbers Type",Item."Ident Numbers Type");
                         GetItem(Item_LT);
                         TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
                         // ...beterna CLI 06.12.18
@@ -101,10 +101,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN Size Runs Total";
 
             trigger OnValidate()
@@ -137,10 +137,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN Colour";
 
             trigger OnValidate()
@@ -205,10 +205,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
 
@@ -454,7 +454,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     // BEDAV USC 17.11.14...
                     // statt:
                     // CALCFIELDS("Outst. Qty. in Warehouse");
-                    // VALIDATE("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity" - "Outst. Qty. in Warehouse");
+                    // Validate("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity" - "Outst. Qty. in Warehouse");
 
                     // wenn WA vorhanden, dann darf keine Stornierung möglich sein
                     WarehouseShipmentLine_LT.Reset();
@@ -462,11 +462,11 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     WarehouseShipmentLine_LT.SetRange("Source Subtype",1);
                     WarehouseShipmentLine_LT.SetRange("Source No.","Document No.");
                     WarehouseShipmentLine_LT.SetRange("Source Line No.","Line No.");
-                    IF WarehouseShipmentLine_LT.FindFirst() THEN
+                    if WarehouseShipmentLine_LT.FindFirst() then
                       Error(Text001_L,WarehouseShipmentLine_LT."No.",WarehouseShipmentLine_LT."Line No.")
-                    ELSE
+                    else
                       // wenn kein WA vorhanden, wird Restmenge storniert
-                      VALIDATE("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity");
+                      Validate("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity");
                     // ...BEDAV USC 17.11.14
                     */
 

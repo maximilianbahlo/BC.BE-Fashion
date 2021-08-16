@@ -1817,15 +1817,15 @@ page 5079217 "BET FN Bundle Card"
 
         if not Found then begin
             // beterna CLI 09.12.2018...
-            //  IF (ProdGroupCode <>'') AND (ItemCatCode<>'') then begin
+            //  if (ProdGroupCode <>'') and (ItemCatCode<>'') then begin
             //    ItemCatTab.Get(ItemCatCode);
             //    ProdGroupTab.Get(ItemCatCode,ProdGroupCode);
             //    FashionPlanTab_GT.SetRange("Plan Type",FashionPlanTab_GT."Plan Type"::"Product Group");
             //    FashionPlanTab_GT.SetRange("Product Group Code",ProdGroupCode);
             //    FashionPlanTab_GT.SetRange("Item Category Code",ItemCatCode);
-            //    IF FashionPlanTab_GT.Find('-') then begin
-            //      Found := TRUE;
-            //      REPEAT
+            //    if FashionPlanTab_GT.Find('-') then begin
+            //      Found := true;
+            //      repeat
             //        FashionPlanTab_GT.MARK(true);
             //      until FashionPlanTab_GT.Next() = 0;
             //    end;

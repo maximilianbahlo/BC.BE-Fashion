@@ -306,8 +306,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
         //komplett vorm buchen auf 0 setzen
-        //WarehouseActivityLine_LT.SETRANGE("Item No.",MDEProcess_PTT."Item No.");
-        //WarehouseActivityLine_LT.SETRANGE("Variant Code",MDEProcess_PTT."Variant Code");
+        //WarehouseActivityLine_LT.SetRange("Item No.",MDEProcess_PTT."Item No.");
+        //WarehouseActivityLine_LT.SetRange("Variant Code",MDEProcess_PTT."Variant Code");
         if WarehouseActivityLine_LT.FindSet(true, false) then begin
             repeat
                 if WarehouseActivityLine_LT."Qty. to Handle" <> 0 then begin
@@ -808,18 +808,18 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     #endregion Picking Complete
 
-    procedure ShowWarehousePicks(LocationCode_P: Code[10]; UserID_P: Code[50]; Assign_P: Boolean; PickingType_P: Integer)
+    procedure ShowWarehousePicks(LocationCode_P: Code[10]; UserID_P: Code[50]; Assign_P: Boolean; BETFNPickingType: Enum "BET FN Picking Type")
     var
         TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         MDEWarehousePicks_LP: Page "BET FN MDE Warehouse Picks";
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
         Clear(MDEWarehousePicks_LP);
-        MDEGeneralMgt_LC.DrillDownActivityHeader(PickingType_P, LocationCode_P, UserID_P, TempWarehouseActivityHeader_LTT);
+        MDEGeneralMgt_LC.DrillDownActivityHeader(BETFNPickingType, LocationCode_P, UserID_P, TempWarehouseActivityHeader_LTT);
         TempWarehouseActivityHeader_LTT.SetCurrentKey("BET FN MDE Sorting Sequence");
         MDEWarehousePicks_LP.SetParameters(Assign_P);
         MDEWarehousePicks_LP.SetRecords(TempWarehouseActivityHeader_LTT);
-        //MDEWarehousePicks_LP.SETTABLEVIEW(WarehouseActivityHeader_LTT);
+        //MDEWarehousePicks_LP.SetTableView(WarehouseActivityHeader_LTT);
         MDEWarehousePicks_LP.RunModal();
     end;
 
@@ -943,7 +943,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         Clear(MDEProcess_PTT."Container Picture");
         if PickingCarriageLine_LT.Picture.HasValue then begin
             MDEProcess_PTT."Next Container Pic. For Pick" := PickingCarriageLine_LT.Picture; //reicht das?
-                                                                                             //  IF NOT MDEProcess_GTT.Insert THEN
+                                                                                             //  if not MDEProcess_GTT.Insert then
                                                                                              //    MDEProcess_GTT.Modify();
         end;
         //MDEProcess_PTT.CALCFIELDS("Next Container Pic. For Pick");

@@ -182,9 +182,9 @@ report 5079373 "BET FN Commission List SalePn"
                     //     end;
                     // end;
                     /*
-                    IF ("Source Type" = "Source Type" :: Customer) then begin
-                      IF Customer_LT.Get("Source No.") then begin
-                        IF Customer_LT.Salesperson = TRUE THEN
+                    if ("Source Type" = "Source Type" :: Customer) then begin
+                      if Customer_LT.Get("Source No.") then begin
+                        if Customer_LT.Salesperson = true then
                           CurrReport.SKIP;
                       end;
                     end;

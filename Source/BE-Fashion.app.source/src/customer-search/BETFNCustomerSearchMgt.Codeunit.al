@@ -235,7 +235,7 @@ codeunit 5079233 "BET FN Customer Search Mgt."
                 end else begin
                     if RelatedOrders_PT."First Delivery Date" > SalesLine_LT."Shipment Date" then
                         RelatedOrders_PT."First Delivery Date" := SalesLine_LT."Shipment Date";
-                    // IF RelatedOrders_PT."Last Delivery Date" < SalesLine_LT."Shipment Date To" THEN
+                    // if RelatedOrders_PT."Last Delivery Date" < SalesLine_LT."Shipment Date To" then
                     // RelatedOrders_PT."Last Delivery Date" := SalesLine_LT."Shipment Date To";
                     RelatedOrders_PT.Modify();
                 end;

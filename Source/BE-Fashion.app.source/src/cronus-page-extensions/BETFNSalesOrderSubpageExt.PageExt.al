@@ -354,7 +354,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         //BEDAV SF 04.05.15...
         CurrPage.SetSelectionFilter(SalesLine_LT);
 
-        //IF ManualCommissionChange_LP.RunModal() <> Action::OK THEN
+        //if ManualCommissionChange_LP.RunModal() <> Action::OK then
         //  exit;
 
         if (not Evaluate(CommissionValue_L, InputDialog(StrSubstNo(EnterNewCommissionValueTxt, SalesLine_LT.Count())))) and

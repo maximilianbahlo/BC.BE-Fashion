@@ -68,7 +68,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         // Fashion WHS...
         /*
         // ...Fashion WHS
-        Location_LT.TestField("Directed Put-away and Pick",FALSE);
+        Location_LT.TestField("Directed Put-away and Pick",false);
         
         // Fashion WHS...
         */
@@ -149,7 +149,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         //Prüfung auskommentiert, da Lagerorte mit Stellplätzen und Zonen verwendet werden sollen
         // ...Fashion WHS
         
-        Location_LT.TestField("Directed Put-away and Pick",FALSE);
+        Location_LT.TestField("Directed Put-away and Pick",false);
         
         // Fashion WHS...
         */
@@ -492,7 +492,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 SalesLine_LT.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.",
                   PickingProposalLine_LT."Source Line No.");
 
-                IF Location_LT.Get(SalesLine_LT."Location Code") THEN
+                if Location_LT.Get(SalesLine_LT."Location Code") then
                     Location_LT.TestField("Require Shipment");
 
                 WhseShpmtLine_LT.Reset();
@@ -1282,9 +1282,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Outstanding Amount (LCY)");
 
         // beterna CLI 07.05.2020 #1363...
-        // IF PickingProposalHeader_PT."Allocation sequence" =
+        // if PickingProposalHeader_PT."Allocation sequence" =
         // PickingProposalHeader_PT."Allocation sequence"::"2"
-        // THEN
+        // then
         //  PickingProposalPreselection_LT.SetCurrentKey("Document No.","Max. Shipment Amount (LCY)");
         // ...beterna CLI 07.05.2020
 
@@ -1894,7 +1894,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         if TempWhseShpmtHeader_LTT.FindFirst() then begin
             if ShowWhseShipments_P then begin
                 //BEDAV LT 29.02.16 wenn ShowWhseShipments_P dann WA´s ohne Rückfrage anzeigen, da sonst Sperren entstehen wenn Confirm nicht bestätigt wird
-                //IF Confirm(StrSubstNo(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
+                //if Confirm(StrSubstNo(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
                 Clear(WhsShipHeader_LT);
                 WhsShipHeader_LT.SetRange("No.", TempWhseShpmtHeader_LTT."No.");
                 Clear(WarehouseShipment_LF);

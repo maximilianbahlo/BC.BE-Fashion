@@ -53,9 +53,9 @@ table 5407565 "BET FN WS Payment ID"
         {
             DataClassification = CustomerContent;
             Caption = 'Payment Cost No.';
-            TableRelation = IF ("Payment Cost Type" = CONST("G/L Account")) "G/L Account"
-            ELSE
-            IF ("Payment Cost Type" = CONST(Resource)) Resource;
+            TableRelation = if ("Payment Cost Type" = CONST("G/L Account")) "G/L Account"
+            else
+            if ("Payment Cost Type" = CONST(Resource)) Resource;
         }
     }
 

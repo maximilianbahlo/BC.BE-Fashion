@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 83 "Item Journal Line".
-/// Modules: [cronus-object-functions] [consignment] [sales-bonus] [be-commerce]
+/// Modules: [cronus-object-functions] [consignment] [sales-bonus] [be-commerce] [price-calculation]
 /// </summary>
 codeunit 5407850 "BET FN T83ItemJournalLineEH"
 {
@@ -52,7 +52,6 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         // [be-commerce]
         BETFNWSMgt.SetWebshopItemFlagOnItemJnlLine(ItemJournalLine, Item);
     end;
-
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnBeforeValidateEvent', 'Item No.', false, false)]
     local procedure OnBeforeValidateItemNo(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
@@ -170,15 +169,6 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC.GetNewZoneCodeForNewBin(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnBeforeGetUnitAmount', '', false, false)]
-    local procedure OnBeforeGetUnitAmount_FN(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
-    var
-        ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
-    begin
-        // [cronus-object-functions] Get Unit Amount.
-        ItemJournalLineFunctions_LC.GetUnitAmount_FN(ItemJournalLine, CalledByFieldNo, IsHandled);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCreateDimTableIDs', '', false, false)]
     local procedure OnAfterCreateDimTableIDs_FN(var ItemJournalLine: Record "Item Journal Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var
@@ -187,6 +177,40 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         // [cronus-object-functions] Create FN dimension.
         DimensionMgtFunctions_LC.CreateItemJnlLineDim(ItemJournalLine, CallingFieldNo, TableID, No);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnBeforeRetrieveCosts', '', false, false)]
+    local procedure OnBeforeRetrieveCosts_FN(var ItemJournalLine: Record "Item Journal Line"; var UnitCost: Decimal; var IsHandled: Boolean)
+    var
+        BETFNItemJnlLineFuncs: Codeunit "BET FN Item Jnl Line Funcs";
+    begin
+        // [price-calculation] Set Unit Cost for Serial No and Lot No
+        BETFNItemJnlLineFuncs.SetUnitCostForSerialNoAndLotNo(ItemJournalLine, UnitCost, IsHandled)
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnBeforeGetUnitAmount', '', false, false)]
+    local procedure OnBeforeGetUnitAmount_FN(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
+    var
+        BETFNItemJnlLineFuncs: Codeunit "BET FN Item Jnl Line Funcs";
+    begin
+        // // [cronus-object-functions] Get Unit Amount.
+        // ItemJournalLineFunctions_LC.GetUnitAmount_FN(ItemJournalLine, CalledByFieldNo, IsHandled);
+
+        // [price-calculation] Set Unit Cost for Serial No and Lot No
+        BETFNItemJnlLineFuncs.SkipGetUnitAmountForSerialNoAndLotNo(ItemJournalLine, IsHandled);
+
+        // [price-calculation] Calc unit amount for positive adjustment (replaces cronus)
+        BETFNItemJnlLineFuncs.CalcUnitAmountForPositiveAdjustment(ItemJournalLine, CalledByFieldNo, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterGetUnitAmount', '', false, false)]
+    local procedure OnAfterGetUnitAmount_FN(var ItemJournalLine: Record "Item Journal Line")
+    var
+        BETFNItemJnlLineFuncs: Codeunit "BET FN Item Jnl Line Funcs";
+    begin
+        // [price-calculation] Calc Gross Sales Price (LCY), Realized Gross Sales Price (L.
+        BETFNItemJnlLineFuncs.FillGrossSalesPriceWithRetailCustPriceGroup(ItemJournalLine);
+    end;
+
 
 }
 

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -427,4 +426,3 @@ page 5138707 "BET FN Fashion Documents"
         end;
     end;
 }
-#endif

@@ -100,7 +100,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         NewSalesHeader_PT."BET FN Order Type Variable" := FashionSetup_LT."Sales Reorder Order Type";
 
         if FashionSetup_LT."Central Warehouse Whole Sale" <> '' then
-            NewSalesHeader_PT.validate("Location Code", FashionSetup_LT."Central Warehouse Whole Sale");
+            NewSalesHeader_PT.Validate("Location Code", FashionSetup_LT."Central Warehouse Whole Sale");
 
         NewSalesHeader_PT."BET FN Substitute Order" := true;
         NewSalesHeader_PT."BET FN From Return Order No" := SalesHeader_PT."No.";

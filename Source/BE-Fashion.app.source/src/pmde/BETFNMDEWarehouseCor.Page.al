@@ -360,7 +360,8 @@ page 5407716 "BET FN MDE Warehouse Cor"
             end;
         end;
 
-        CurrPage.BETADDToggleSwitch.Text(CancelScanLbl);
+        CurrPage.BETADDToggleSwitch.Caption(CancelScanLbl);
+        CurrPage.BETADDToggleSwitch.Create();
         NegAdjustment_G := true;
         Cancel_G := false;
     end;

@@ -112,7 +112,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                     if ("No." <> '') then begin
                         // beterna CLI 07.12.18...
                         // GetItem();
-                        // TESTFIELD("Ident Numbers Type",Item."Ident Numbers Type");
+                        // TestField("Ident Numbers Type",Item."Ident Numbers Type");
                         GetItem_BETFN(Item_LT, "No.");
                         TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
                         // ...beterna CLI 07.12.18
@@ -127,10 +127,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN Size Runs Total";
 
             trigger OnValidate()
@@ -229,9 +229,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = IF ("No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF ("No." = FILTER('')) "BET FN Colour".Code;
+            TableRelation = if ("No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
+            else
+            if ("No." = FILTER('')) "BET FN Colour".Code;
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -329,10 +329,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'EAN-Code';
-            TableRelation = IF (Type = CONST(Item),
+            TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("No."))
-            ELSE
-            IF (Type = CONST(Item),
+            else
+            if (Type = CONST(Item),
                                          "No." = FILTER(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
 
@@ -358,8 +358,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                                 //statt:
                                 /*
                                 "Variant Code" := EAN_LT."Variant Code";
-                                UpdateDirectUnitCost(FIELDNO("EAN-Code"));
-                                VerifyFashionAttributes_FN(Rec,FIELDNO("EAN-Code"));
+                                UpdateDirectUnitCost(FieldNo("EAN-Code"));
+                                VerifyFashionAttributes_FN(Rec,FieldNo("EAN-Code"));
                                 "EAN-Code" := PurchaseLineBuffer_LT."EAN-Code";
                                 */
                                 //...BEDAV MTH 08.08.16
@@ -561,9 +561,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
             Editable = false;
-            TableRelation = IF ("BET FN Division" = FILTER(<> '')) "BET FN Main Waregroup" WHERE(Division = FIELD("BET FN Division"))
-            ELSE
-            IF ("BET FN Division" = FILTER(= '')) "BET FN Main Waregroup";
+            TableRelation = if ("BET FN Division" = FILTER(<> '')) "BET FN Main Waregroup" WHERE(Division = FIELD("BET FN Division"))
+            else
+            if ("BET FN Division" = FILTER(= '')) "BET FN Main Waregroup";
 
             trigger OnValidate()
             begin
@@ -926,7 +926,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Sales Order No. Order Proposal';
             Editable = false;
-            TableRelation = IF ("Drop Shipment" = CONST(true)) "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = if ("Drop Shipment" = CONST(true)) "Sales Header"."No." WHERE("Document Type" = CONST(Order));
 
             trigger OnValidate()
             var
@@ -944,7 +944,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Sales Order Line No. Order Proposal';
             Editable = false;
-            TableRelation = IF ("Drop Shipment" = CONST(true)) "Sales Line"."Line No." WHERE("Document Type" = CONST(Order),
+            TableRelation = if ("Drop Shipment" = CONST(true)) "Sales Line"."Line No." WHERE("Document Type" = CONST(Order),
                                                                                             "Document No." = FIELD("Sales Order No."));
 
             trigger OnValidate()
@@ -1037,6 +1037,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             Caption = 'BET FN Vendor Item No.';
             DataClassification = CustomerContent;
+
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -1052,65 +1053,65 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 // Fashion...
 
                 //BEDAV DAN 21.10.16 Vermeidung Rekursion
-                FNValidate_L := TRUE;
+                FNValidate_L := true;
 
-                IF ("bet fn Vendor Item No." <> '') AND ("No." <> '') and ("BET FN Vendor Item No." = "Vendor Item No.") THEN BEGIN
-                    IF Item_LT.GET("No.") AND (Item_LT."Vendor Item No." = "bet fn Vendor Item No.") THEN
-                        FNValidate_L := FALSE;
-                END;
-                IF FNValidate_L THEN BEGIN
+                if ("BET FN Vendor Item No." <> '') and ("No." <> '') and ("BET FN Vendor Item No." = "Vendor Item No.") then begin
+                    if Item_LT.Get("No.") and (Item_LT."Vendor Item No." = "BET FN Vendor Item No.") then
+                        FNValidate_L := false;
+                end;
+                if FNValidate_L then begin
                     // ..BEDAV DAN 21.10.16
 
-                    "bet fn Vendor Item No." := UPPERCASE("bet fn Vendor Item No.");
+                    "BET FN Vendor Item No." := UpperCase("BET FN Vendor Item No.");
 
 
-                    PurchHeader_LT.get("Document Type", "Document No.");
+                    PurchHeader_LT.Get("Document Type", "Document No.");
 
 
-                    TESTFIELD(Type, Type::Item);
+                    TestField(Type, Type::Item);
 
-                    IF ("BET FN Vendor Item No." <> '') AND (CurrFieldNo = FIELDNO("BET FN Vendor Item No.")) THEN BEGIN
-                        IF "No." <> '' THEN BEGIN
-                            Item_LT.GET("No.");
-                            IF "BET FN Vendor Item No." <> Item_LT."Vendor Item No." THEN
-                                ERROR(Text5079202_G, "No.", Item_LT."Vendor Item No.", "BET FN Vendor Item No.");
-                        END;
-                        Item_LT.SETCURRENTKEY("Vendor Item No.");
-                        Item_LT.SETRANGE("Vendor Item No.", "bet fn Vendor Item No.");
-                        Item_LT.SETRANGE("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
+                    if ("BET FN Vendor Item No." <> '') and (CurrFieldNo = FieldNo("BET FN Vendor Item No.")) then begin
+                        if "No." <> '' then begin
+                            Item_LT.Get("No.");
+                            if "BET FN Vendor Item No." <> Item_LT."Vendor Item No." then
+                                Error(Text5079202_G, "No.", Item_LT."Vendor Item No.", "BET FN Vendor Item No.");
+                        end;
+                        Item_LT.SetCurrentKey("Vendor Item No.");
+                        Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No.");
+                        Item_LT.SetRange("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
 
-                        FashionSetup_LT.GET;
-                        IF FashionSetup_LT."Item Creation Season Change" THEN
-                            Item_LT.SETRANGE("bet fn Season", PurchHeader_lt."bet fn Order Season");
+                        FashionSetup_LT.Get();
+                        if FashionSetup_LT."Item Creation Season Change" then
+                            Item_LT.SetRange("BET FN Season", PurchHeader_LT."BET FN Order Season");
 
 
-                        IF Item_LT.FIND('-') THEN BEGIN
-                            IF Item_LT.NEXT = 0 THEN BEGIN
-                                VALIDATE("No.", Item_LT."No.");
+                        if Item_LT.Find('-') then begin
+                            if Item_LT.Next() = 0 then begin
+                                Validate("No.", Item_LT."No.");
                                 PurchaseLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
-                                UpdateDirectUnitCost(FIELDNO("Vendor Item No."));
-                            END ELSE BEGIN
-                                COMMIT;
+                                UpdateDirectUnitCost(FieldNo("Vendor Item No."));
+                            end else begin
+                                Commit();
                                 // BEDAV TK 18.09.2015 Ticket 510
-                                // IF PAGE.RUNMODAL(PAGE :: "Fashion Items by Vendor",Item_LT) = ACTION::LookupOK THEN BEGIN
-                                IF PAGE.RUNMODAL(0, Item_LT) = ACTION::LookupOK THEN BEGIN
-                                    VALIDATE("No.", Item_LT."No.");
+                                // if Page.RunModal(Page:: "Fashion Items by Vendor",Item_LT) = Action::LookupOK then begin
+                                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
+                                    Validate("No.", Item_LT."No.");
                                     PurchaseLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
-                                    UpdateDirectUnitCost(FIELDNO("Vendor Item No."));
-                                END;
-                            END;
-                        END ELSE BEGIN
-                            IF CurrFieldNo = FIELDNO("bet fn Vendor Item No.") THEN BEGIN
-                                Item_LT.SETRANGE(Item_LT."Vendor No.");
-                                IF NOT Item_LT.ISEMPTY THEN
-                                    MESSAGE(Text5079203_G, Item_LT.COUNT);
-                            END;
-                            PurchaseLineFunctions_LC.InitRecord_FN(rec, PurchHeader_LT);
-                        END;
-                    END;
+                                    UpdateDirectUnitCost(FieldNo("Vendor Item No."));
+                                end;
+                            end;
+                        end else begin
+                            if CurrFieldNo = FieldNo("BET FN Vendor Item No.") then begin
+                                Item_LT.SetRange(Item_LT."Vendor No.");
+                                if not Item_LT.IsEmpty() then
+                                    Message(Text5079203_G, Item_LT.Count());
+                            end;
+                            PurchaseLineFunctions_LC.InitRecord_FN(Rec, PurchHeader_LT);
+                        end;
+                    end;
                     if "Vendor Item No." <> "BET FN Vendor Item No." then
-                        validate("Vendor Item No.", "BET FN Vendor Item No.");
-                END;    //BEDAV DAN 21.10.16
+                        Validate("Vendor Item No.", "BET FN Vendor Item No.");
+                end;    //BEDAV DAN 21.10.16
                         // ...Fashion
             end;
 
@@ -1123,44 +1124,44 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
             begin
                 // Fashion...
-                TESTFIELD(Type, Type::Item);
-                IF "bet fn Vendor Item No." <> '' THEN BEGIN
-                    PurchHeader_LT.get("Document Type", "Document No.");
+                TestField(Type, Type::Item);
+                if "BET FN Vendor Item No." <> '' then begin
+                    PurchHeader_LT.Get("Document Type", "Document No.");
 
-                    IF "Buy-from Vendor No." = '' THEN
+                    if "Buy-from Vendor No." = '' then
                         "Buy-from Vendor No." := PurchHeader_LT."Buy-from Vendor No.";
 
-                    Item_LT.SETCURRENTKEY("Vendor Item No.", Item_LT."Vendor No.");
-                    Item_LT.SETRANGE("Vendor Item No.", "bet fn Vendor Item No.");
-                    Item_LT.SETRANGE("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
-                    IF Item_LT.FINDFIRST THEN
+                    Item_LT.SetCurrentKey("Vendor Item No.", Item_LT."Vendor No.");
+                    Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No.");
+                    Item_LT.SetRange("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
+                    if Item_LT.FindFirst() then
                         // BEDAV TK 18.09.2015 Ticket 510
-                        // IF PAGE.RUNMODAL(PAGE::"Fashion Items by Vendor",Item_LT) = ACTION::LookupOK THEN BEGIN
-                        IF PAGE.RUNMODAL(0, Item_LT) = ACTION::LookupOK THEN BEGIN
-                            VALIDATE("No.", Item_LT."No.");
+                        // if Page.RunModal(Page::"Fashion Items by Vendor",Item_LT) = Action::LookupOK then begin
+                        if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
+                            Validate("No.", Item_LT."No.");
                             PurchaseLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
-                            UpdateDirectUnitCost(FIELDNO("Vendor Item No."));
-                        END;
-                END ELSE BEGIN
-                    PurchHeader_LT.get("Document Type", "Document No.");
-                    IF "Buy-from Vendor No." = '' THEN
+                            UpdateDirectUnitCost(FieldNo("Vendor Item No."));
+                        end;
+                end else begin
+                    PurchHeader_LT.Get("Document Type", "Document No.");
+                    if "Buy-from Vendor No." = '' then
                         "Buy-from Vendor No." := PurchHeader_lt."Buy-from Vendor No.";
-                    Item_LT.SETCURRENTKEY(Item_LT."Vendor No.");
-                    Item_LT.SETRANGE("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
-                    IF Item_LT.FINDFIRST THEN
+                    Item_LT.SetCurrentKey(Item_LT."Vendor No.");
+                    Item_LT.SetRange("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
+                    if Item_LT.FindFirst() then
                         // BEDAV TK 18.09.2015 Ticket 510
-                        // IF PAGE.RUNMODAL(PAGE::"Fashion Items by Vendor",Item_LT) = ACTION::LookupOK THEN BEGIN
-                        IF PAGE.RUNMODAL(0, Item_LT) = ACTION::LookupOK THEN BEGIN
-                            VALIDATE("No.", Item_LT."No.");
+                        // if Page.RunModal(Page::"Fashion Items by Vendor",Item_LT) = Action::LookupOK then begin
+                        if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
+                            Validate("No.", Item_LT."No.");
                             PurchaseLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
-                            UpdateDirectUnitCost(FIELDNO("Vendor Item No."));
-                        END;
-                END;
+                            UpdateDirectUnitCost(FieldNo("Vendor Item No."));
+                        end;
+                end;
                 if "Vendor Item No." <> "BET FN Vendor Item No." then
                     validate("Vendor Item No.", "BET FN Vendor Item No.");
 
-                IF ("Vendor Item No." <> '') AND ("No." <> '') THEN
-                    PurchaseLineFunctions_LC.InitRecord_FN(rec, PurchHeader_LT);
+                if ("Vendor Item No." <> '') and ("No." <> '') then
+                    PurchaseLineFunctions_LC.InitRecord_FN(Rec, PurchHeader_LT);
                 // ...Fashion
 
             end;

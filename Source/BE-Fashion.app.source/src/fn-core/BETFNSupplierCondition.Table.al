@@ -18,9 +18,9 @@ table 5079255 "BET FN Supplier Condition"
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             NotBlank = true;
-            TableRelation = IF (Type = CONST(Vendor)) Vendor
-            ELSE
-            IF (Type = CONST(Customer)) Customer;
+            TableRelation = if (Type = CONST(Vendor)) Vendor
+            else
+            if (Type = CONST(Customer)) Customer;
         }
         field(2; "Code"; Code[10])
         {

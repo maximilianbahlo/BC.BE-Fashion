@@ -214,7 +214,7 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
             //         // JobQueueEntryCockpit2_LTT: Record "Job Queue Entry Cockpit" temporary;
             //     begin
             //         // Clear(JobQueueEntryCockpitMgt_GC);
-            //         // JobQueueEntryCockpit_LTT.COPY(Rec,TRUE);
+            //         // JobQueueEntryCockpit_LTT.COPY(Rec,true);
             //         // CurrPage.SetSelectionFilter(JobQueueEntryCockpit_LTT);
             //         // JobQueueEntryCockpit2_LTT.COPYFILTERS(Rec);
             //         // JobQueueEntryCockpitMgt_GC.StartSetStatus(JobQueueEntryCockpit_LTT,JobQueueEntryCockpit2_LTT,JobQueueEntryCockpit_LTT.Status::Ready,GUIDFilter_G);
@@ -235,7 +235,7 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
             //         // JobQueueEntryCockpit2_LTT: Record "Job Queue Entry Cockpit" temporary;
             //     begin
             //         // Clear(JobQueueEntryCockpitMgt_GC);
-            //         // JobQueueEntryCockpit_LTT.COPY(Rec,TRUE);
+            //         // JobQueueEntryCockpit_LTT.COPY(Rec,true);
             //         // CurrPage.SetSelectionFilter(JobQueueEntryCockpit_LTT);
             //         // JobQueueEntryCockpit2_LTT.COPYFILTERS(Rec);
             //         // JobQueueEntryCockpitMgt_GC.StartSetStatus(JobQueueEntryCockpit_LTT,JobQueueEntryCockpit2_LTT,JobQueueEntryCockpit_LTT.Status::"On Hold",GUIDFilter_G);
@@ -255,15 +255,15 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
             //         // JobQueueEntry_LT: Record "Job Queue Entry";
             //     begin
             //         // JobQueueEntryCockpit_LTT.Reset();
-            //         // JobQueueEntryCockpit_LTT.COPY(Rec,TRUE);
+            //         // JobQueueEntryCockpit_LTT.COPY(Rec,true);
             //         // CurrPage.SetSelectionFilter(JobQueueEntryCockpit_LTT);
             //         // JobQueueEntryCockpit2_LTT.COPYFILTERS(Rec);
             //         //
-            //         // if not JobQueueEntryCockpit_LTT.FindSet() THEN
+            //         // if not JobQueueEntryCockpit_LTT.FindSet() then
             //         //  exit;
             //         //
-            //         // REPEAT
-            //         //  JobQueueEntry_LT.CHANGECOMPANY(JobQueueEntryCockpit_LTT.Company);
+            //         // repeat
+            //         //  JobQueueEntry_LT.ChangeCompany(JobQueueEntryCockpit_LTT.Company);
             //         //  JobQueueEntry_LT.Get(JobQueueEntryCockpit_LTT.ID);
             //         //  JobQueueEntry_LT."Earliest Start Date/Time" := 0DT;
             //         //  JobQueueEntry_LT.Modify();

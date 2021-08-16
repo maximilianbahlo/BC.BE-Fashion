@@ -50,9 +50,9 @@ table 5407540 "BET FN Transfer Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-from Post Code';
-            TableRelation = IF ("Trsf.-from Country/Region Code" = CONST('')) "Post Code"
-            ELSE
-            IF ("Trsf.-from Country/Region Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("Trsf.-from Country/Region Code"));
+            TableRelation = if ("Trsf.-from Country/Region Code" = CONST('')) "Post Code"
+            else
+            if ("Trsf.-from Country/Region Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("Trsf.-from Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -61,9 +61,9 @@ table 5407540 "BET FN Transfer Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-from City';
-            TableRelation = IF ("Trsf.-from Country/Region Code" = CONST('')) "Post Code".City
-            ELSE
-            IF ("Trsf.-from Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Trsf.-from Country/Region Code"));
+            TableRelation = if ("Trsf.-from Country/Region Code" = CONST('')) "Post Code".City
+            else
+            if ("Trsf.-from Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Trsf.-from Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -113,9 +113,9 @@ table 5407540 "BET FN Transfer Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-to City';
-            TableRelation = IF ("Trsf.-to Country/Region Code" = CONST('')) "Post Code".City
-            ELSE
-            IF ("Trsf.-to Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Trsf.-to Country/Region Code"));
+            TableRelation = if ("Trsf.-to Country/Region Code" = CONST('')) "Post Code".City
+            else
+            if ("Trsf.-to Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Trsf.-to Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

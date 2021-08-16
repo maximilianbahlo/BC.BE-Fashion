@@ -44,7 +44,7 @@ table 5079443 "BET FN EDI Item Category Conv"
             trigger OnValidate()
             begin
                 // beterna CLI 09.12.2018...
-                // IF "Item Category Code" <> xRec."Item Category Code" THEN
+                // if "Item Category Code" <> xRec."Item Category Code" then
                 //  "Product Group Code" := '';
                 // ...beterna CLI 09.12.2018
             end;

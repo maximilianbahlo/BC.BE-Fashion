@@ -157,9 +157,9 @@ table 5407833 "BET FN Component Providing Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            TableRelation = IF ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
-            ELSE
-            IF ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
+            TableRelation = if ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
+            else
+            if ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
 
             trigger OnValidate()
             begin

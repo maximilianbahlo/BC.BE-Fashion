@@ -50,7 +50,7 @@ page 5407720 "BET FN MDE SKU Information"
                 Caption = 'EAN';
                 Importance = Promoted;
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
                 ToolTip = 'Specifies the current scan value.';
             }
             field(ItemNo; ItemVariant_GT."Item No.")

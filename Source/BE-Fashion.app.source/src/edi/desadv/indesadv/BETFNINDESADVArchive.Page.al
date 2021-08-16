@@ -248,7 +248,7 @@ page 5079431 "BET FN IN DESADV Archive"
                 begin
                     // BEDAV OL CZ 14.11.14
                     PostedWhseReceiptHeader_LT.Reset();
-                    PostedWhseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header"); //Statt: SETRANGE("Created from IN DESADV",TRUE); BEDAV BL 27.05.2016
+                    PostedWhseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header"); //Statt: SETRANGE("Created from IN DESADV",true); BEDAV BL 27.05.2016
                     PostedWhseReceiptHeader_LT.SetRange("BET FN Source No", Rec."No."); //Statt: SETRANGE("IN DESADV No.","No."); //BEDAV BL 27.05.2016
                     if not PostedWhseReceiptHeader_LT.IsEmpty() then
                         Page.Run(0, PostedWhseReceiptHeader_LT);

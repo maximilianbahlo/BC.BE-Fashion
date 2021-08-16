@@ -137,9 +137,9 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = IF ("Item No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."))
-            ELSE
-            IF ("Item No." = FILTER(= '')) "BET FN EAN".Code;
+            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."))
+            else
+            if ("Item No." = FILTER(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
 
             trigger OnValidate()

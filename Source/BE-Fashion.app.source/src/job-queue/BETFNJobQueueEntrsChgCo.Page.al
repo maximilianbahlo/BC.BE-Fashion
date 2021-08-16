@@ -34,7 +34,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                 Editable = false;
                 Lookup = false;
                 Style = StrongAccent;
-                StyleExpr = TRUE;
+                StyleExpr = true;
             }
             repeater(Group)
             {

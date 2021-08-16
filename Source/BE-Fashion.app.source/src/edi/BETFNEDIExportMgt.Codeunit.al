@@ -102,7 +102,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         CancelExportEntriesQst: Label 'Do you really want to cancel %1 Export Entries?', Comment = '%1';
     begin
         // Fehlerhafte Einträge notfalls löschen...
-        // !! EDIExportHandler_PT.SetRange("Has Error",TRUE);
+        // !! EDIExportHandler_PT.SetRange("Has Error",true);
         if not EDIExportHandler_PT.IsEmpty() then begin
             if not Confirm(StrSubstNo(CancelExportEntriesQst, EDIExportHandler_PT.Count()), false) then
                 exit(false);
@@ -485,10 +485,10 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                     exit(false);
 
                                 /*BEDAV BL 11.01.2017 auskomm. Prüfung hier nicht notwendig
-                                if not SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order,PostedWhseShipmentHeader_LT."Source No.") THEN
+                                if not SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order,PostedWhseShipmentHeader_LT."Source No.") then
                                     exit(false);
 
-                                IF SalesHeader_LT."Source Type" IN [Database::"IN SLSRPT Header"] THEN
+                                if SalesHeader_LT."Source Type" IN [Database::"IN SLSRPT Header"] then
                                     exit(false);
                                 */
 

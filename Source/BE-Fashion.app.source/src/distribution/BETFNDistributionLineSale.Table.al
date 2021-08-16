@@ -3732,7 +3732,7 @@ table 5079292 "BET FN Distribution Line Sale"
         Recref_LTR.GetTable(DistribLineBranch_LT);
 
         // BEDAV DAN #790 Wenn nur eine Filiale vorhanden, dann würde der Block übersprungen werden..
-        //IF Recref1_LTR.Find('-') AND Recref2_LTR.Find('-') AND Recref_LTR.Find('-') then begin
+        //if Recref1_LTR.Find('-') and Recref2_LTR.Find('-') and Recref_LTR.Find('-') then begin
         if Recref1_LTR.Find('-') and Recref2_LTR.Find('-') then begin
             // ..BEDAV DAN #790
             // Abrufmenge, jedoch nur, wenn der Rec keine Abrufzeile ist, da in dieser alter Wert noch drin steht

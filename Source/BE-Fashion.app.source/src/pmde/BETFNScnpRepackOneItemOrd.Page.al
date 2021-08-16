@@ -146,7 +146,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                         Style = Unfavorable;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                         ToolTip = 'Specifies total quantity to pick.';
                     }
                 }
@@ -509,26 +509,26 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                REPORT.RunModal(5079415, false, false, PackageHeader_LT);
+                                Report.RunModal(5079415, false, false, PackageHeader_LT);
                             end;
 
                         Customer_GT."BET FN Package List"::Document:                         //Auf Papier
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                REPORT.RunModal(5079414, false, false, PackageHeader_LT);
+                                Report.RunModal(5079414, false, false, PackageHeader_LT);
                             end;
 
                         Customer_GT."BET FN Package List"::"Label and Document":
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                REPORT.RunModal(5079415, true, false, PackageHeader_LT);
+                                Report.RunModal(5079415, true, false, PackageHeader_LT);
 
                                 Clear(PackageHeader_LT);
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                REPORT.RunModal(5079414, false, false, PackageHeader_LT);
+                                Report.RunModal(5079414, false, false, PackageHeader_LT);
                             end;
                     end;
 
@@ -662,12 +662,12 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         exit;
                     end;
                     //WA wird über EAN Scan und Paket ermittelt, da N WAs drin stecken
-                    //      IF NOT CheckWhseShipment THEN
-                    //        EXIT(FALSE);
-                    //      IF NOT CheckPackageType THEN
-                    //        EXIT(FALSE);
-                    //      IF NOT CheckPackage THEN
-                    //        EXIT(FALSE);
+                    //      if not CheckWhseShipment then
+                    //        Exit(FALSE);
+                    //      if not CheckPackageType then
+                    //        Exit(FALSE);
+                    //      if not CheckPackage then
+                    //        Exit(FALSE);
                 end;
             4: // Gewicht
                 begin

@@ -354,7 +354,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
             //   if "Outstanding Amount (LCY)" <> 0 then
             //     Allocable_G := Round("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)",1);
             // end;
-            IF Rec."Outstanding Amount (LCY)" <> 0 THEN
+            if Rec."Outstanding Amount (LCY)" <> 0 then
                 Allocable_G := Round(Rec."Allocable Amount (LCY)" * 10000 / Rec."Outstanding Amount (LCY)", 1);
         // ...beterna CLI 07.05.2020
 

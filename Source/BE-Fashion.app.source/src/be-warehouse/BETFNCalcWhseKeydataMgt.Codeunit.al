@@ -421,7 +421,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         //!!WarehouseShipmentHeader_LT.setcurrentkey();
         WarehouseShipmentHeader_LT.SetRange(Status, WarehouseShipmentHeader_LT.Status::Released);
         WarehouseShipmentHeader_PT.SetFilter("Location Code", BEWarehouseSetup_GT.GetFilter("Location Filter"));
-        //!!WarehouseShipmentHeader_PT.SetRange("Scan Complete",TRUE);
+        //!!WarehouseShipmentHeader_PT.SetRange("Scan Complete",true);
         DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_LT.Count(), '');
         if WarehouseShipmentHeader_LT.FindSet(false, false) then
             repeat

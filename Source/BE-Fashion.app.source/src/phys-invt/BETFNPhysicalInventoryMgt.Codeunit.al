@@ -51,21 +51,21 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         /*
         PhysInventoryMgtLine_LT.Reset();
         PhysInventoryMgtLine_LT.COPYFILTERS(PhysInventoryMgtLine_PT);
-        IF CreateSinglePhysInventory_P then begin
+        if CreateSinglePhysInventory_P then begin
           PhysInventoryMgtLine_LT.Get(PhysInventoryMgtLine_PT."Location Code",
                                       PhysInventoryMgtLine_PT."Phys. Inventory Date",
                                       PhysInventoryMgtLine_PT."Phys. Inventory Date Precision",
                                       PhysInventoryMgtLine_PT."Phys. Inventory Type");
-          PhysInventoryMgtLine_LT.SETRECFILTER;
+          PhysInventoryMgtLine_LT.SetRecFilter();
         end;
-        PhysInventoryMgtLine_LT.SetRange("Phys. Inventory Date Confirmed",TRUE);
-        PhysInventoryMgtLine_LT.SetRange("Journal Created",FALSE);
-        IF PhysInventoryMgtLine_LT.FindSet(true,false) then begin
-          REPEAT
+        PhysInventoryMgtLine_LT.SetRange("Phys. Inventory Date Confirmed",true);
+        PhysInventoryMgtLine_LT.SetRange("Journal Created",false);
+        if PhysInventoryMgtLine_LT.FindSet(true,false) then begin
+          repeat
             Clear(Created_L);
             Created_L := TestPhysInventoryCreated(PhysInventoryMgtLine_LT,BatchNamePhysInvCreated_L,PostingDatePhysInvCreated_L);
             if not Created_L then begin
-              FashionSetup_LT.GET;
+              FashionSetup_LT.Get();
               FashionSetup_LT.TestField("Phys. Inventory Nos.");
               FashionSetup_LT.TestField("Inventory Adjustment Nos.");
               FashionSetup_LT.TestField("Phys. Inventory Doc. Nos.");
@@ -73,12 +73,12 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
               Clear(PartialPhysInventory_L);
               Clear(DocumentNo_L);
               Clear(NoSeries_L);
-              IF PhysInventoryMgtLine_LT."Document No." = '' then begin
+              if PhysInventoryMgtLine_LT."Document No." = '' then begin
                 NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Phys. Inventory Doc. Nos.",'',0D,DocumentNo_L,NoSeries_L);
-              END ELSE
+              end else
                 DocumentNo_L := PhysInventoryMgtLine_PT."Document No.";
         
-              IF (PhysInventoryMgtLine_PT."Phys. Inventory Type" =
+              if (PhysInventoryMgtLine_PT."Phys. Inventory Type" =
                   PhysInventoryMgtLine_PT."Phys. Inventory Type"::"Inventory Adjustment") AND
                  ((PhysInventoryMgtLine_LT."Brand Filter" <> '') OR
                  (PhysInventoryMgtLine_LT."Purchasing Area Filter" <> '') OR
@@ -87,10 +87,10 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                  (PhysInventoryMgtLine_LT."Dispo Group Filter" <> '') OR}
                  (PhysInventoryMgtLine_LT."Item Filter" <> ''))
               then begin
-                PartialPhysInventory_L := TRUE;
-                BatchName_L := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."Inventory Adjustment Nos.",0D,FALSE);
-              END ELSE
-                BatchName_L := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."Phys. Inventory Nos.",0D,FALSE);
+                PartialPhysInventory_L := true;
+                BatchName_L := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."Inventory Adjustment Nos.",0D,false);
+              end else
+                BatchName_L := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."Phys. Inventory Nos.",0D,false);
         
               ItemJournalTemplate_LT.Get(PhysInventoryMgtLine_LT."Journal Template Name");
               if not ItemJournalBatch_LT.Get(PhysInventoryMgtLine_LT."Journal Template Name",BatchName_L) then begin
@@ -98,17 +98,17 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                 ItemJournalBatch_LT."Journal Template Name" := PhysInventoryMgtLine_LT."Journal Template Name";
                 Clear(BatchName_L);
                 Clear(NoSeries_L);
-                IF PartialPhysInventory_L then begin
+                if PartialPhysInventory_L then begin
                   NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Inventory Adjustment Nos.",'',0D,BatchName_L,NoSeries_L);
-                END ELSE
+                end else
                   NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Phys. Inventory Nos.",'',0D,BatchName_L,NoSeries_L);
                 ItemJournalBatch_LT.Name := BatchName_L;
                 ItemJournalBatch_LT.Insert(true);
         
-                IF PartialPhysInventory_L then begin
+                if PartialPhysInventory_L then begin
                   ItemJournalBatch_LT.Description := StrSubstNo(Text003_L,PhysInventoryMgtLine_LT."Location Code",
                                                                 PhysInventoryMgtLine_LT."Phys. Inventory Date");
-                END ELSE
+                end else
                   ItemJournalBatch_LT.Description := StrSubstNo(Text002_L,PhysInventoryMgtLine_LT."Location Code",
                                                                 PhysInventoryMgtLine_LT."Phys. Inventory Date");
                 ItemJournalBatch_LT."No. Series" := '';
@@ -130,34 +130,34 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
               Clear(CalcInventory_LR);
               Clear(PhysInventoryDate_L);
               Item_LT.Reset();
-              IF PartialPhysInventory_L then begin
-                IF PhysInventoryMgtLine_LT."Brand Filter" <> '' then begin
+              if PartialPhysInventory_L then begin
+                if PhysInventoryMgtLine_LT."Brand Filter" <> '' then begin
                   Item_LT.SetCurrentKey(Brand);
                   Item_LT.SetFilter(Brand,PhysInventoryMgtLine_LT."Brand Filter");
                 end;
         
-                IF PhysInventoryMgtLine_LT."Purchasing Area Filter" <> '' THEN
+                if PhysInventoryMgtLine_LT."Purchasing Area Filter" <> '' then
                   Item_LT.SetFilter(FDim1,PhysInventoryMgtLine_LT."Purchasing Area Filter");
         
-                IF PhysInventoryMgtLine_LT."Purchasing Group Filter" <> '' THEN
+                if PhysInventoryMgtLine_LT."Purchasing Group Filter" <> '' then
                   Item_LT.SetFilter(FDim2,PhysInventoryMgtLine_LT."Purchasing Group Filter");
         
                 //!!
-                {IF PhysInventoryMgtLine_LT."Dispo Area Filter" <> '' THEN
+                {if PhysInventoryMgtLine_LT."Dispo Area Filter" <> '' then
                   Item_LT.SetFilter(FDim3,PhysInventoryMgtLine_LT."Dispo Area Filter");
         
-                IF PhysInventoryMgtLine_LT."Dispo Group Filter" <> '' THEN
+                if PhysInventoryMgtLine_LT."Dispo Group Filter" <> '' then
                   Item_LT.SetFilter(FDim4,PhysInventoryMgtLine_LT."Dispo Group Filter");
                 }
         
-                IF PhysInventoryMgtLine_LT."Item Filter" <> '' THEN
+                if PhysInventoryMgtLine_LT."Item Filter" <> '' then
                   Item_LT.SetFilter("No.",PhysInventoryMgtLine_LT."Item Filter");
               end;
               Item_LT.SetFilter("Location Filter",PhysInventoryMgtLine_LT."Location Code");
-              CASE PhysInventoryMgtLine_LT."Phys. Inventory Date Precision" OF
+              case PhysInventoryMgtLine_LT."Phys. Inventory Date Precision" of
                 PhysInventoryMgtLine_LT."Phys. Inventory Date Precision"::Morning:
                   PhysInventoryDate_L := PhysInventoryMgtLine_LT."Phys. Inventory Date" - 1;
-                ELSE
+                else
                   PhysInventoryDate_L := PhysInventoryMgtLine_LT."Phys. Inventory Date";
               end;
               Item_LT.SetFilter("Date Filter",'..%1',PhysInventoryDate_L);
@@ -165,7 +165,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
               CalcInventory_LR.InitializeRequest(PhysInventoryDate_L,
                                                  DocumentNo_L,
                                                  FALSE);
-              CalcInventory_LR.SETTABLEVIEW(Item_LT);
+              CalcInventory_LR.SetTableView(Item_LT);
               CalcInventory_LR.USEREQUESTPAGE(false);
               CalcInventory_LR.RunModal();
         
@@ -174,16 +174,16 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
               ItemJnlLine_LT.SetRange("Journal Batch Name",ItemJournalBatch_LT.Name);
               if not ItemJnlLine_LT.IsEmpty() then begin
                 PhysInventoryMgtLine_LT."Journal Batch Name" := BatchName_L;
-                PhysInventoryMgtLine_LT."Journal Created" := TRUE;
+                PhysInventoryMgtLine_LT."Journal Created" := true;
                 PhysInventoryMgtLine_LT."No. Series" := NoSeries_L;
-                IF PhysInventoryMgtLine_LT."Document No." = '' then begin
+                if PhysInventoryMgtLine_LT."Document No." = '' then begin
                   PhysInventoryMgtLine_LT."Document No." := DocumentNo_L;
                   PhysInventoryMgtLine_LT."Document No. Series" := FashionSetup_LT."Phys. Inventory Doc. Nos.";
                 end;
                 PhysInventoryMgtLine_LT.Modify();
               end;
             end else begin
-              IF CreateSinglePhysInventory_P THEN
+              if CreateSinglePhysInventory_P then
                 Message(StrSubstNo(Text004_L,PhysInventoryMgtLine_LT."Location Code",
                                              PhysInventoryMgtLine_LT.FIELDCAPTION("Journal Template Name"),
                                              PhysInventoryMgtLine_LT."Journal Template Name",
@@ -396,22 +396,22 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         ItemJnlLine_LT.SetRange("Journal Template Name",PhysInventoryMgt_PT."Journal Template Name");
         ItemJnlLine_LT.SetRange("Journal Batch Name",PhysInventoryMgt_PT."Journal Batch Name");
         ItemJnlLine_LT.SetRange("Location Code",PhysInventoryMgt_PT."Location Code");
-        IF ItemJnlLine_LT.FindSet(true,false) then begin
-          FashionSetup_LT.GET;
+        if ItemJnlLine_LT.FindSet(true,false) then begin
+          FashionSetup_LT.Get();
         
           Window_L.OPEN(Text001_L + ' @1@@@@@@@@@@');
           Total_L := ItemJnlLine_LT.COUNT;
-          REPEAT
-            IF ItemJnlLine_LT."Transfer Order No." <> '' then begin
-              IF TransferHeader_LT.Get(ItemJnlLine_LT."Transfer Order No.") THEN
+          repeat
+            if ItemJnlLine_LT."Transfer Order No." <> '' then begin
+              if TransferHeader_LT.Get(ItemJnlLine_LT."Transfer Order No.") then
                 ItemJnlLine_LT.Validate("Qty. (Phys. Inventory)",ItemJnlLine_LT."Qty. (Calculated)")
-              ELSE
+              else
                 ItemJnlLine_LT.Validate("Qty. (Phys. Inventory)",0);
               ItemJnlLine_LT.Modify();
             end;
         
             {statt:
-            IF FashionSetup_LT."Transit Inventory Exclusion" > 0 then begin
+            if FashionSetup_LT."Transit Inventory Exclusion" > 0 then begin
               Clear(ToDate_L);
               ToDate_L := ItemJnlLine_LT."Posting Date" - (FashionSetup_LT."Transit Inventory Exclusion" * 7);
               ValueEntry_LT.Reset();
@@ -422,9 +422,9 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
               ValueEntry_LT.SetRange("Location Code",ItemJnlLine_LT."Location Code");
               ValueEntry_LT.SetRange("Posting Date",ToDate_L,ItemJnlLine_LT."Posting Date");
               if not ValueEntry_LT.IsEmpty() then begin
-                IF ItemJnlLine_LT."Qty. (Calculated)" > 0 THEN
+                if ItemJnlLine_LT."Qty. (Calculated)" > 0 then
                   ItemJnlLine_LT.Validate("Qty. (Phys. Inventory)",ItemJnlLine_LT."Qty. (Calculated)")
-                ELSE
+                else
                   ItemJnlLine_LT.Validate("Qty. (Phys. Inventory)",0);
                 ItemJnlLine_LT.Modify();
               end else begin
@@ -433,9 +433,9 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                 ItemJnlLine_LT.Modify();
               end;
             end else begin
-              IF ItemJnlLine_LT."Qty. (Calculated)" > 0 THEN
+              if ItemJnlLine_LT."Qty. (Calculated)" > 0 then
                 ItemJnlLine_LT.Validate("Qty. (Phys. Inventory)",ItemJnlLine_LT."Qty. (Calculated)")
-              ELSE
+              else
                 ItemJnlLine_LT.Validate("Qty. (Phys. Inventory)",0);
               ItemJnlLine_LT.Modify();
             end;
@@ -446,7 +446,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
           until ItemJnlLine_LT.Next() = 0;
         
           PhysInventoryMgt_LT := PhysInventoryMgt_PT;
-          PhysInventoryMgt_LT."Qty. In-Transit Calculated" := TRUE;
+          PhysInventoryMgt_LT."Qty. In-Transit Calculated" := true;
           PhysInventoryMgt_LT.Modify();
         end;
         */
@@ -517,49 +517,49 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryMgt_LT.SetRange("Location Code",PhysInvMgt_PT."Location Code");
         PhysInventoryMgt_LT.SetFilter("Phys. Inventory Date",'<%1',PhysInvMgt_PT."Phys. Inventory Date");
         PhysInventoryMgt_LT.SetRange("Phys. Inventory Type",PhysInventoryMgt_LT."Phys. Inventory Type"::"Phys. Inventory");
-        PhysInventoryMgt_LT.SetRange("Phys. Inventory Posted",TRUE);
-        IF PhysInventoryMgt_LT.FindLast() then begin
-          IF PhysInventoryMgt_LT."Phys. Inventory Date Precision" = PhysInventoryMgt_LT."Phys. Inventory Date Precision"::Evening THEN
+        PhysInventoryMgt_LT.SetRange("Phys. Inventory Posted",true);
+        if PhysInventoryMgt_LT.FindLast() then begin
+          if PhysInventoryMgt_LT."Phys. Inventory Date Precision" = PhysInventoryMgt_LT."Phys. Inventory Date Precision"::Evening then
             StartingDate_L := PhysInventoryMgt_LT."Phys. Inventory Date" + 1  //JF FD 18.08.09
-          ELSE
+          else
             StartingDate_L := PhysInventoryMgt_LT."Phys. Inventory Date";
         end else begin
           PhysInventoryMgtArchive_LT.Reset();
           PhysInventoryMgtArchive_LT.SetRange("Location Code",PhysInvMgt_PT."Location Code");
           PhysInventoryMgtArchive_LT.SetFilter("Phys. Inventory Date",'<%1',PhysInvMgt_PT."Phys. Inventory Date");
           PhysInventoryMgtArchive_LT.SetRange("Phys. Inventory Type",PhysInventoryMgtArchive_LT."Phys. Inventory Type"::"Phys. Inventory");
-          PhysInventoryMgtArchive_LT.SetRange("Phys. Inventory Posted",TRUE);
-          IF PhysInventoryMgtArchive_LT.FindLast() then begin
-            IF PhysInventoryMgtArchive_LT."Phys. Inventory Date Precision" =
+          PhysInventoryMgtArchive_LT.SetRange("Phys. Inventory Posted",true);
+          if PhysInventoryMgtArchive_LT.FindLast() then begin
+            if PhysInventoryMgtArchive_LT."Phys. Inventory Date Precision" =
                PhysInventoryMgtArchive_LT."Phys. Inventory Date Precision"::Evening
-            THEN
+            then
               StartingDate_L := PhysInventoryMgtArchive_LT."Phys. Inventory Date" + 1
-            ELSE
+            else
               StartingDate_L := PhysInventoryMgtArchive_LT."Phys. Inventory Date";
           end else begin
             Location_LT.Reset();
             Location_LT.Get(PhysInvMgt_PT."Location Code");
-            CASE PhysInvMgt_PT."Phys. Inventory Date Precision" OF
+            case PhysInvMgt_PT."Phys. Inventory Date Precision" of
               PhysInvMgt_PT."Phys. Inventory Date Precision"::" ",
               PhysInvMgt_PT."Phys. Inventory Date Precision"::Evening:
                 BEGIN
                   {USC..
-                  IF (Location_LT."Inventory Date" <> 0D) AND
+                  if (Location_LT."Inventory Date" <> 0D) AND
                      (Location_LT."Inventory Date" < PhysInvMgt_PT."Phys. Inventory Date")
-                  THEN
+                  then
                     StartingDate_L := Location_LT."Inventory Date" + 1
-                  ELSE
+                  else
                     }
                     StartingDate_L := 0D;
                 end;
               PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning:
                 BEGIN
                   {USC...
-                  IF (Location_LT."Inventory Date" <> 0D) AND
+                  if (Location_LT."Inventory Date" <> 0D) AND
                      (Location_LT."Inventory Date" < (PhysInvMgt_PT."Phys. Inventory Date" - 1))
-                  THEN
+                  then
                     StartingDate_L := Location_LT."Inventory Date" + 1
-                  ELSE
+                  else
                     }
                     StartingDate_L := 0D;
                 end;
@@ -570,26 +570,26 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         {statt:
         AccountingPeriod_LT.Reset();
         AccountingPeriod_LT.SetFilter("Starting Date",'<=%1',PhysInvMgt_PT."Phys. Inventory Date");
-        AccountingPeriod_LT.SetRange("New Fiscal Year",TRUE);
-        IF AccountingPeriod_LT.FindLast() THEN
+        AccountingPeriod_LT.SetRange("New Fiscal Year",true);
+        if AccountingPeriod_LT.FindLast() then
           StartingDate_L := AccountingPeriod_LT."Starting Date";
         }
         
         {!!
-        FashionSetup_LT.GET;
+        FashionSetup_LT.Get();
         FashionSetup_LT.TestField("Historical Data Use Until Date");
         
-        IF StartingDate_L <= FashionSetup_LT."Historical Data Use Until Date" then begin
+        if StartingDate_L <= FashionSetup_LT."Historical Data Use Until Date" then begin
           HistoricalData_LT.Reset();
           HistoricalData_LT.SetCurrentKey("Location Code","Item Ledger Entry Type","Posting Date",Inventory);
           HistoricalData_LT.SetRange("Location Code",PhysInvMgt_PT."Location Code");
-          HistoricalData_LT.SetRange(Inventory,TRUE);
-          IF PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning THEN
+          HistoricalData_LT.SetRange(Inventory,true);
+          if PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning then
             HistoricalData_LT.SetRange("Posting Date",StartingDate_L,PhysInvMgt_PT."Phys. Inventory Date" - 1)
-          ELSE
+          else
             HistoricalData_LT.SetRange("Posting Date",StartingDate_L,PhysInvMgt_PT."Phys. Inventory Date");
           if not HistoricalData_LT.IsEmpty() then begin
-            HistoricalData_LT.CALCSUMS("Inventory Value Sales (LCY)","Cost Amount (Actual)");
+            HistoricalData_LT.CalcSums("Inventory Value Sales (LCY)","Cost Amount (Actual)");
             HistDevianceSalesValue_L := HistoricalData_LT."Inventory Value Sales (LCY)";
             HistDeviancePurchValue_L := HistoricalData_LT."Cost Amount (Actual)";
           end;
@@ -598,13 +598,13 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
           HistoricalData_LT.SetCurrentKey("Location Code","Item Ledger Entry Type","Posting Date",Inventory);
           HistoricalData_LT.SetRange("Location Code",PhysInvMgt_PT."Location Code");
           HistoricalData_LT.SetRange("Item Ledger Entry Type",HistoricalData_LT."Item Ledger Entry Type"::"1");
-          HistoricalData_LT.SetRange(Inventory,FALSE);
-          IF PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning THEN
+          HistoricalData_LT.SetRange(Inventory,false);
+          if PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning then
             HistoricalData_LT.SetRange("Posting Date",StartingDate_L,PhysInvMgt_PT."Phys. Inventory Date" - 1)
-          ELSE
+          else
             HistoricalData_LT.SetRange("Posting Date",StartingDate_L,PhysInvMgt_PT."Phys. Inventory Date");
           if not HistoricalData_LT.IsEmpty() then begin
-            HistoricalData_LT.CALCSUMS("Gross Sales Amount (LCY)","Cost Amount (Actual)");
+            HistoricalData_LT.CalcSums("Gross Sales Amount (LCY)","Cost Amount (Actual)");
             HistTurnover_L := - HistoricalData_LT."Gross Sales Amount (LCY)";
             HistPurchTurnover_L := - HistoricalData_LT."Cost Amount (Actual)";
           end;
@@ -615,13 +615,13 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         //ValueEntry_LT.SetCurrentKey("Item No.","Location Code","Posting Date","Item Ledger Entry Type","Phys. Inventory");
         ValueEntry_LT.SetCurrentKey("Location Code","Posting Date","Item Ledger Entry Type","Phys. Inventory"); //JF FD 09.03.10
         ValueEntry_LT.SetRange("Location Code",PhysInvMgt_PT."Location Code");
-        ValueEntry_LT.SetRange("Phys. Inventory",TRUE);
-        IF PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning THEN
+        ValueEntry_LT.SetRange("Phys. Inventory",true);
+        if PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning then
           ValueEntry_LT.SetRange("Posting Date",StartingDate_L,PhysInvMgt_PT."Phys. Inventory Date" - 1)
-        ELSE
+        else
           ValueEntry_LT.SetRange("Posting Date",StartingDate_L,PhysInvMgt_PT."Phys. Inventory Date");
         if not ValueEntry_LT.IsEmpty() then begin
-          ValueEntry_LT.CALCSUMS("Inventory Value Sales (LCY)","Cost Amount (LCY)");
+          ValueEntry_LT.CalcSums("Inventory Value Sales (LCY)","Cost Amount (LCY)");
           DevianceSalesValue_L := ValueEntry_LT."Inventory Value Sales (LCY)";
           DeviancePurchValue_L := ValueEntry_LT."Cost Amount (LCY)";
         end;
@@ -631,13 +631,13 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         ValueEntry_LT.SetCurrentKey("Location Code","Posting Date","Item Ledger Entry Type","Phys. Inventory"); //JF FD 09.03.10
         ValueEntry_LT.SetRange("Location Code",PhysInvMgt_PT."Location Code");
         ValueEntry_LT.SetRange("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Sale);
-        ValueEntry_LT.SetRange("Phys. Inventory",FALSE);
-        IF PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning THEN
+        ValueEntry_LT.SetRange("Phys. Inventory",false);
+        if PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning then
           ValueEntry_LT.SetRange("Posting Date",StartingDate_L,PhysInvMgt_PT."Phys. Inventory Date" - 1)
-        ELSE
+        else
           ValueEntry_LT.SetRange("Posting Date",StartingDate_L,PhysInvMgt_PT."Phys. Inventory Date");
         if not ValueEntry_LT.IsEmpty() then begin
-          ValueEntry_LT.CALCSUMS("Realized Gross Sales Amount","Cost Amount (LCY)");
+          ValueEntry_LT.CalcSums("Realized Gross Sales Amount","Cost Amount (LCY)");
           Turnover_L := - ValueEntry_LT."Realized Gross Sales Amount";
           PurchTurnover_L := - ValueEntry_LT."Cost Amount (LCY)";
         end;
@@ -647,7 +647,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         TotalPurchTurnover_L := PurchTurnover_L + HistPurchTurnover_L;
         TotalDeviancePurchValue_L := DeviancePurchValue_L + HistDeviancePurchValue_L;
         
-        IF TotalTurnover_L <> 0 THEN
+        if TotalTurnover_L <> 0 then
           Calculation_L := (TotalTurnover_L - TotalPurchTurnover_L) / TotalTurnover_L * 100;
         PhysInvLoss_L := TotalDeviancePurchValue_L / (100 - Calculation_L) * 100;
         PhysInvLossSales_L := TotalDevianceSalesValue_L / (100 - Calculation_L) * 100;
@@ -659,13 +659,13 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInvMgt_PT."Deviance Amount (Cost Amount)" := TotalDeviancePurchValue_L;
         PhysInvMgt_PT."Deviance Amount (Gross Sales)" := TotalDevianceSalesValue_L;
         PhysInvMgt_PT."Valuation Starting Date" := StartingDate_L;
-        IF PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning THEN
+        if PhysInvMgt_PT."Phys. Inventory Date Precision" = PhysInvMgt_PT."Phys. Inventory Date Precision"::Morning then
           PhysInvMgt_PT."Valuation Ending Date" := PhysInvMgt_PT."Phys. Inventory Date" - 1
-        ELSE
+        else
           PhysInvMgt_PT."Valuation Ending Date" := PhysInvMgt_PT."Phys. Inventory Date";
         
         PhysInvMgt_PT."Phys. Inventory Loss (Sales)" := PhysInvLossSales_L;
-        IF TotalTurnover_L <> 0 THEN
+        if TotalTurnover_L <> 0 then
           PhysInvMgt_PT."Phys. Inventory Rate (Purch.)" := PhysInvLoss_L / TotalTurnover_L * 100;
         PhysInvMgt_PT.Modify();
         
@@ -1337,7 +1337,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         /*
         if not First_L then begin
           DateTime1_L := CURRENTDATETIME;
-          First_L := TRUE;
+          First_L := true;
         end;
         DateTime2_L := CURRENTDATETIME;
         xTime := (DateTime2_L - DateTime1_L)/1000;

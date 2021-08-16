@@ -37,7 +37,7 @@ pageextension 5079265 "BET FN Purchase Price List Ext" extends "Purchase Price L
 
                 trigger OnAction()
                 var
-                    BETFNPriceListMgt: Codeunit "BET FN Price List Mgt";
+                    BETFNPriceListMgt: Codeunit "BET FN Price Calculation Mgt";
                 begin
                     BETFNPriceListMgt.LookupBETFNPriceListSourceType(Rec."BET FN Source Type", Rec."BET FN Source ID");
                 end;

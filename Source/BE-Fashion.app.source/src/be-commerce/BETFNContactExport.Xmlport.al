@@ -128,7 +128,7 @@ xmlport 5407551 "BET FN Contact Export"
                     // todo
                     /*
                     Contact_LT.Get(Contact."No.");
-                    Contact_LT."Sent to Webshop" := TRUE;
+                    Contact_LT."Sent to Webshop" := true;
                     Contact_LT.Modify();
                     */
 

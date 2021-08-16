@@ -28,7 +28,7 @@ table 5232721 "BET FN Shipping Agt Own Authn"
         {
             DataClassification = CustomerContent;
             Caption = 'Own Auth. Code';
-            TableRelation = IF ("Own Auth. Type" = CONST(Location)) Location.Code;
+            TableRelation = if ("Own Auth. Type" = CONST(Location)) Location.Code;
         }
         field(210; "UPS Access License No."; Text[30])
         {

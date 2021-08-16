@@ -264,7 +264,7 @@ page 5138644 "BET FN Planning Document Lvls"
         PlanDocLevel_LT.Reset();
 
         // ### Gesamtebene: Datumszeilen berechnen
-        //IF PlanDocLevel_LT.Get(PlanDoc_GT."No.", 0) THEN
+        //if PlanDocLevel_LT.Get(PlanDoc_GT."No.", 0) then
         //  UpdateNoOfRecords(PlanDocLevel_LT);
 
         PlanView_LT.Reset();
@@ -349,7 +349,7 @@ page 5138644 "BET FN Planning Document Lvls"
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
         if PlanDoc_LT.Get(Rec."Planning Document No.") and (PlanDoc_LT."Planning Document Created" = 0DT) then
-            PlanDocMgmt_LC.CopyLevelsFromPlanningDocument(PlanDoc_LT, true)   // TRUE: Confirm + händische Belegauswahl
+            PlanDocMgmt_LC.CopyLevelsFromPlanningDocument(PlanDoc_LT, true)   // true: Confirm + händische Belegauswahl
         else
             Error(ChangingLevelsNotAllowedErr);
     end;

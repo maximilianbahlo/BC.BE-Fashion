@@ -47,7 +47,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(1, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis1_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -80,7 +80,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(2, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis2_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -113,7 +113,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(3, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis3_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -146,7 +146,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(4, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis4_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -179,7 +179,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(5, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis5_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -212,7 +212,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(6, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis6_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -245,7 +245,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(7, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis7_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -278,7 +278,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(8, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis8_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -311,7 +311,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(9, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis9_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -344,7 +344,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(10, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis10_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -377,7 +377,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(111, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis11_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -410,7 +410,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(12, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis12_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -443,7 +443,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(13, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis13_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -476,7 +476,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(14, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis14_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -509,7 +509,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(15, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis15_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -542,7 +542,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(16, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis16_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -575,7 +575,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(17, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis17_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -608,7 +608,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(18, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis18_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -641,7 +641,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(19, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis19_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -674,7 +674,7 @@ page 5407553 "BET FN Job Queue Statistic"
                     Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(20, 2);
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Visible = Vis20_G;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -843,16 +843,16 @@ page 5407553 "BET FN Job Queue Statistic"
         JobQueueStatisticFieldNo_GTT.Reset();
         JobQueueStatisticFieldNo_GTT.SetCurrentKey("Field No.");
         JobQueueStatisticFieldNo_GTT.SetRange("Field No.",FieldNo_P);
-        IF JobQueueStatisticFieldNo_GTT.IsEmpty() THEN
+        if JobQueueStatisticFieldNo_GTT.IsEmpty() then
           exit;
         JobQueueStatisticFieldNo_GTT.FindFirst();
-        JobQueue_LT.CHANGECOMPANY("Company Name");
-        if not JobQueue_LT.Get(JobQueueStatisticFieldNo_GTT."Queue Code") THEN
+        JobQueue_LT.ChangeCompany("Company Name");
+        if not JobQueue_LT.Get(JobQueueStatisticFieldNo_GTT."Queue Code") then
           exit;
-        JobQueueEntry_LT.CHANGECOMPANY("Company Name");
-        IF JobQueue_LT."Job Queue Category Filter" <> '' THEN
+        JobQueueEntry_LT.ChangeCompany("Company Name");
+        if JobQueue_LT."Job Queue Category Filter" <> '' then
           JobQueueEntry_LT.SetFilter("Job Queue Category Code",JobQueue_LT."Job Queue Category Filter");
-        CASE Dimension_P OF
+        case Dimension_P of
           1 : JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Ready);
           2 : JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Error);
         end;

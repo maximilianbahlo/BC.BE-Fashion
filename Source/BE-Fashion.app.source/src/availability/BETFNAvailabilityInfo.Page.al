@@ -590,7 +590,7 @@ page 5079314 "BET FN Availability Info"
                 RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
                 //FN ROP 11.06.18...
                 for Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 1") to AvailabilityMatrixLine_PT.FieldNo("Field 40") do begin
-                    //statt:FOR Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 1") TO AvailabilityMatrixLine_PT.FieldNo("Field 20") do begin
+                    //statt:for Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 1") to AvailabilityMatrixLine_PT.FieldNo("Field 20") do begin
                     // ...FN ROP 11.06.18
                     FieldRef_LFR := RecRef_LTR.Field(Index_L);
                     if Format(FieldRef_LFR.Value()) = SizeCode_P then begin
@@ -705,7 +705,7 @@ page 5079314 "BET FN Availability Info"
 
                             //FN ROP 11.06.18...
                             for Index_L := Rec.FieldNo("Field 1") to Rec.FieldNo("Field 40")
-                            //FOR Index_L := FIELDNO("Field 1") TO FIELDNO("Field 20")
+                            //for Index_L := FieldNo("Field 1") to FieldNo("Field 20")
                             // ...FN ROP 11.06.18
                             do begin
                                 if not Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then

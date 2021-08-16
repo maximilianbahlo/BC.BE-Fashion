@@ -19,7 +19,7 @@ page 5079337 "BET FN Purchase Photo"
                 Editable = false;
                 ShowCaption = false;
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
             }
             label(Control1117300003)
             {
@@ -76,16 +76,16 @@ page 5079337 "BET FN Purchase Photo"
         FileTab_GT.Find('-');
 
         /* USC...
-        IF PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") then begin
+        if PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") then begin
           FileTab_GT.SetRange(Path,PDMSetup_GT."Temp Photo Path");
-          FileTab_GT.SetRange("Is a file",TRUE);
+          FileTab_GT.SetRange("Is a file",true);
           FileTab_GT.SetFilter(Name,'%1|%2','@*.jpg','@*.jpeg');
-          IF FileTab_GT.Find('-') then begin
-            IF Confirm(DeletePhotosQst,FALSE) THEN
-              REPEAT
+          if FileTab_GT.Find('-') then begin
+            if Confirm(DeletePhotosQst,false) then
+              repeat
                 ERASE(FileTab_GT.Path + FileTab_GT.Name);
               until FileTab_GT.Next() = 0
-            ELSE
+            else
               Error(DeletePhotoInTempFolderErr);
           end;
         end;
@@ -201,23 +201,23 @@ page 5079337 "BET FN Purchase Photo"
         FileTab_GT.SetRange(Path, 'c:\');
         FileTab_GT.Find('-');
         /* USC...
-        IF PictureManagement_GC.CheckDir(UserSetup_GT."Photo Camera Path") then begin
+        if PictureManagement_GC.CheckDir(UserSetup_GT."Photo Camera Path") then begin
           StatusComments_G := CamAvailableLbl;
           FileTab_GT.SetRange(Path,UserSetup_GT."Photo Camera Path");
-          FileTab_GT.SetRange("Is a file",TRUE);
+          FileTab_GT.SetRange("Is a file",true);
           FileTab_GT.SetFilter(Name,'%1|%2','@*.jpg','@*.jpeg');
-          IF FileTab_GT.Find('-') then begin
+          if FileTab_GT.Find('-') then begin
             MaxC_L := FileTab_GT.COUNT;
             CurrC_L := 0;
-            REPEAT
+            repeat
               CurrC_L += 1;
               ProgressVar_G := Round(10000 / MaxC_L * CurrC_L,1);
               SetCounter();
               Cnt_G += 1;
         
-              IF PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") then begin
+              if PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") then begin
                 RENAME(FileTab_GT.Path + FileTab_GT.Name,PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name);
-                CASE PictureManagement_GC.ConfirmPicture(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name) OF
+                case PictureManagement_GC.ConfirmPicture(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name) of
                   1:
                     RENAME(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name,PDMSetup_GT."Photo Path" + ItemNo_G + '_' +
         VendItemNo_G + '_' +
@@ -232,7 +232,7 @@ page 5079337 "BET FN Purchase Photo"
                     end;
                 end;
               end else begin
-                CASE PictureManagement_GC.ConfirmPicture(FileTab_GT.Path + FileTab_GT.Name) OF
+                case PictureManagement_GC.ConfirmPicture(FileTab_GT.Path + FileTab_GT.Name) of
                   1:
                     RENAME(FileTab_GT.Path + FileTab_GT.Name,PDMSetup_GT."Photo Path" + ItemNo_G + '_' + VendItemNo_G + '_' +
                            OrderNo_G + '_' + Format(Cnt_G,2,'<Integer,2><Filler Character,0>') + '.jpg');
@@ -251,12 +251,12 @@ page 5079337 "BET FN Purchase Photo"
           end else begin
             FileTab_GT.SetRange("Is a file");
             FileTab_GT.SetRange(Name);
-            if not FileTab_GT.Find('-') THEN
+            if not FileTab_GT.Find('-') then
               StatusComments_G := CamCurrNotAvailLbl
-            ELSE
+            else
               StatusComments_G := CamAvailableLbl;
           end;
-        END ELSE
+        end else
           StatusComments_G := CamCurrNotAvailLbl;
         */
 

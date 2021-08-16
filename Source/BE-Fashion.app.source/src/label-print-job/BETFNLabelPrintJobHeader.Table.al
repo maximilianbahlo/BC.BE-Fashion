@@ -89,11 +89,11 @@ table 5079320 "BET FN Label Print Job Header"
         {
             Caption = 'Sales Code';
             DataClassification = CustomerContent;
-            TableRelation = IF ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
-            ELSE
-            IF ("Sales Type" = CONST(Customer)) Customer
-            ELSE
-            IF ("Sales Type" = CONST(Campaign)) Campaign;
+            TableRelation = if ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
+            else
+            if ("Sales Type" = CONST(Customer)) Customer
+            else
+            if ("Sales Type" = CONST(Campaign)) Campaign;
 
             trigger OnValidate()
             var

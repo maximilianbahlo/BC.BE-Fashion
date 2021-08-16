@@ -2024,7 +2024,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         FashionDocument_LT.Description := StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_PT."Interface Type"));
                     //      FashionDocumentMgt_LC.ImportNewFile(FashionDocument_LT,
                     //                                          SalBufferLine_PT."Label Path",
-                    //                                          TRUE,
+                    //                                          true,
                     //                                          '',
                     //                                          '',
                     //                                          FALSE);
@@ -2073,7 +2073,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                     FashionDocument_LT.Description := StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_PT."Interface Type"));
                     //      FashionDocumentMgt_LC.ImportNewFile(FashionDocument_LT,
                     //                                          SalBufferLine_PT."Exp. Doc. Path",
-                    //                                          TRUE,
+                    //                                          true,
                     //                                          '',
                     //                                          '',
                     //                                          FALSE);
@@ -3371,7 +3371,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 begin
                     SalBufferHeader_PTT."From Phone" := DelChr(SalBufferHeader_PTT."From Phone", '=', '-,./\|');
                     SalBufferHeader_PTT."To Phone" := DelChr(SalBufferHeader_PTT."To Phone", '=', '-,./\|');
-                    //IF COPYSTR(SalBufferHeader_PTT."From Phone" , 1, 1) NOT in ['0','7']
+                    //if CopyStr(SalBufferHeader_PTT."From Phone" , 1, 1) NOT in ['0','7']
                 end;
             // beterna BS BA 28.05.20..
             SalBufferHeader_PTT."Interface Type"::FedEx:

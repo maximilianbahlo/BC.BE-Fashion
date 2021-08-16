@@ -221,9 +221,9 @@ table 5407709 "BET FN EDI Export Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'OUT SLSRPT No.';
-            TableRelation = IF ("EDI Export Entry Type" = CONST("OUT SLSRPT")) "BET FN OUT SLSRPT Header"
-            ELSE
-            IF ("EDI Export Entry Type" = CONST("OUT INVRPT")) "BET FN OUT INVRPT Header";
+            TableRelation = if ("EDI Export Entry Type" = CONST("OUT SLSRPT")) "BET FN OUT SLSRPT Header"
+            else
+            if ("EDI Export Entry Type" = CONST("OUT INVRPT")) "BET FN OUT INVRPT Header";
         }
         field(513; "OUT Document Creation Date"; Date)
         {

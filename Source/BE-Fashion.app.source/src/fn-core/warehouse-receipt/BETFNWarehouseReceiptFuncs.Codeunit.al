@@ -107,6 +107,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
                 GetSourceDocuments_LR.UseRequestPage(false);
                 GetSourceDocuments_LR.SetTableView(WarehouseRequest_LT);
                 GetSourceDocuments_LR.RunModal();
+                WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Purchase Line";
                 PurchOrder_P := '';
             end;
         end else
@@ -139,7 +140,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         // beterna KWE 25.07.2019
         // Übernommen aus PAG5769
         //BEDAV CLI 27.01.16 ..
-        //if not ("Source Type" IN [39,5079407]) THEN
+        //if not ("Source Type" IN [39,5079407]) then
         //  Error(Text5079000_G);
         //.. BEDAV CLI 27.01.16
         WarehouseReceiptLine_PT.TestField("Location Code");

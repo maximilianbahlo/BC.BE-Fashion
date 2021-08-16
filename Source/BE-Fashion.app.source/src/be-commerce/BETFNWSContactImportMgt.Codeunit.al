@@ -25,7 +25,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         WebshopContact_LT.SetCurrentKey("Has Error", "Contact Created", Skip);
         WebshopContact_LT.SetRange("Has Error", false);
         WebshopContact_LT.SetRange("Contact Created", false);
-        //WebshopContact_LT.SetRange(Skip,FALSE);
+        //WebshopContact_LT.SetRange(Skip,false);
         if WebshopContact_LT.FindSet(true, false) then
             repeat
                 WebshopContactMod_LT.Get(WebshopContact_LT."No.");//Fashion beterna SFI 06.07.18 darauffolgende Variablen WebshopContactMod_LT statt WebshopContact_LT
@@ -341,7 +341,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             exit(false);
 
         // bei Bedarf auf Sperrland prüfen
-        //IF CheckBlocked_P AND CountryRegion_LT.Blocked then begin
+        //if CheckBlocked_P and CountryRegion_LT.Blocked then begin
         //  exit(false);
         //end;
 
@@ -403,7 +403,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         WebshopContactArchivedMsg: Label 'webshop Contact was archived.';
     begin
         WebshopContact_PT.TestField("Has Error", true);
-        //WebshopDocumentHeader_LT.TestField(Skip,TRUE);
+        //WebshopDocumentHeader_LT.TestField(Skip,true);
         if not Confirm(ArchiveWebshopContactQst, false) then
             Error(CancelledByUserErr);
 

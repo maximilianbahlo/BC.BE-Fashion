@@ -1626,7 +1626,7 @@ table 5079403 "BET FN Print Matrix Container"
         Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field((PrintMatrixContainer_PT.FieldNo("Quantity 1") - 1) + SizeNo_L)));
         FieldRef_LFR := RecRef_LTR.Field((PrintMatrixContainer_PT.FieldNo("Quantity 1") - 1) + SizeNo_L);
         //statt:
-        //EVALUATE(DecimalBuffer_L,FORMAT(RecRef_LTR.Field(100 + SizeNo_L)));
+        //Evaluate(DecimalBuffer_L,FORMAT(RecRef_LTR.Field(100 + SizeNo_L)));
         //FieldRef_LFR := RecRef_LTR.Field(100 + SizeNo_L);
         // ...FN ROP 14.06.18
 

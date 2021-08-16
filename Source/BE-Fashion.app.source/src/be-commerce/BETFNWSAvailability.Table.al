@@ -54,9 +54,9 @@ table 5407573 "BET FN WS Availability"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = IF ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
-            ELSE
-            IF ("Item No." = FILTER('')) "BET FN Size Runs Total";
+            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            else
+            if ("Item No." = FILTER('')) "BET FN Size Runs Total";
         }
         field(8; Size; Code[10])
         {

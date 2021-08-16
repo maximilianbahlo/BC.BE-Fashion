@@ -152,17 +152,17 @@ table 5079220 "BET FN EAN"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = IF ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
-            ELSE
-            IF ("Item No." = FILTER(= '')) "BET FN Size Runs Total";
+            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            else
+            if ("Item No." = FILTER(= '')) "BET FN Size Runs Total";
         }
         field(13; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            TableRelation = IF ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
-            ELSE
-            IF ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
+            TableRelation = if ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
+            else
+            if ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
         }
         field(15; Season; Code[10])
         {

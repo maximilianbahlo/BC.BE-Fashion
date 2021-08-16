@@ -1225,11 +1225,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if ItemVariant_LT.Get(ItemNo_P, VariantCode_P) then;
         case SalesType_P of
             SalesType_P::"All Customers":
-                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, LabelPrintJobHeader_PT."Currency Code", '', '', SalesPriceDate_P);
+                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, '', LabelPrintJobHeader_PT."Currency Code", '', '', SalesPriceDate_P);
             SalesType_P::Customer:
-                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesCode_P, ItemNo_P, ItemVariant_LT, LabelPrintJobHeader_PT."Currency Code", '', '', SalesPriceDate_P);
+                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesCode_P, ItemNo_P, ItemVariant_LT, '', LabelPrintJobHeader_PT."Currency Code", '', '', SalesPriceDate_P);
             SalesType_P::"Customer Price Group":
-                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, LabelPrintJobHeader_PT."Currency Code", '', SalesCode_P, SalesPriceDate_P);
+                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, '', LabelPrintJobHeader_PT."Currency Code", '', SalesCode_P, SalesPriceDate_P);
         end;
 
         UnitPrice_P := TempSalesLine_LTT."Unit Price";

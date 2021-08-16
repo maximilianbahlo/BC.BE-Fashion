@@ -539,9 +539,9 @@ codeunit 5407541 "BET FN WS Mgt"
         // Verfügbakrkeit aus vorberechnetem Container
         // TODO CW
         /*
-        IF WebshopAvailability_LT.Get(WebshopChannel_P,ItemVariant_PT."Item No.",ItemVariant_PT.Code) THEN
+        if WebshopAvailability_LT.Get(WebshopChannel_P,ItemVariant_PT."Item No.",ItemVariant_PT.Code) then
           exit(WebshopAvailability_LT."Location Group")
-        ELSE
+        else
           exit(0);
         */
 
@@ -2457,9 +2457,9 @@ codeunit 5407541 "BET FN WS Mgt"
 
 
         /*
-        MasterDataSetup_LT.GET;
-        IF (MasterDataSetup_LT."Installed On Company" <> COMPANYNAME) AND (MasterDataSetup_LT."Installed On Company" <> '') THEN
-          NotificationUseSetup_LT.CHANGECOMPANY(MasterDataSetup_LT."Installed On Company");
+        MasterDataSetup_LT.Get();
+        if (MasterDataSetup_LT."Installed On Company" <> COMPANYNAME) and (MasterDataSetup_LT."Installed On Company" <> '') then
+          NotificationUseSetup_LT.ChangeCompany(MasterDataSetup_LT."Installed On Company");
         */
 
         if not NotificationUseSetup_LT.Get(Code20_L) then begin
@@ -2480,8 +2480,8 @@ codeunit 5407541 "BET FN WS Mgt"
 
         if NotificationUseSetup_LT."Notification Template Code" = '' then begin
             /*
-            IF (MasterDataSetup_LT."Installed On Company" <> COMPANYNAME) AND (MasterDataSetup_LT."Installed On Company" <> '')  THEN
-              NotificationTemplateHeader_LT.CHANGECOMPANY(MasterDataSetup_LT."Installed On Company");
+            if (MasterDataSetup_LT."Installed On Company" <> COMPANYNAME) and (MasterDataSetup_LT."Installed On Company" <> '')  then
+              NotificationTemplateHeader_LT.ChangeCompany(MasterDataSetup_LT."Installed On Company");
             */
             if not NotificationTemplateHeader_LT.Get(Code10_L) then begin
                 //Clear(NotificationTemplateHeader_LT);

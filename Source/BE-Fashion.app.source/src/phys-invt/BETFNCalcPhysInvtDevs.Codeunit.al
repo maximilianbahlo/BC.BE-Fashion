@@ -619,7 +619,7 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
 
         // VK-Werte berechnen....
         SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '',
-                                              ItemVariant_LT."Item No.", ItemVariant_LT, '', '',
+                                              ItemVariant_LT."Item No.", ItemVariant_LT, '', '', '',
                                               Location_LT."BET FN Location Price Group", WorkDate());
 
         // VK-Werte zuweisen....
@@ -636,23 +636,23 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         /*
         Clear(xItemNo_L);
         Clear(ItemCostManagement_LC);
-        IF TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Phys. Invt. Order" then begin
+        if TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Phys. Invt. Order" then begin
           PhysInventoryOrderLine_LT.Reset();
           PhysInventoryOrderLine_LT.SetRange("Document No.",TempPhysInventoryDeviances_PTT."Source Doc. No");
-          IF TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter") <> '' THEN
+          if TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter") <> '' then
             PhysInventoryOrderLine_LT.SetFilter("Item No.",TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter"));
-          IF TempPhysInventoryDeviances_PTT."Variant Code" <> '' THEN
+          if TempPhysInventoryDeviances_PTT."Variant Code" <> '' then
             PhysInventoryOrderLine_LT.SetRange("Variant Code",TempPhysInventoryDeviances_PTT."Variant Code");
-          IF PhysInventoryOrderLine_LT.FindSet() then begin
+          if PhysInventoryOrderLine_LT.FindSet() then begin
             Item_LT.Get(PhysInventoryOrderLine_LT."Item No.");
-            FashionSetup_LT.GET;
+            FashionSetup_LT.Get();
             ItemVariant_LT.Get(PhysInventoryOrderLine_LT."Item No.",PhysInventoryOrderLine_LT."Variant Code");
             SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LTT,'',PhysInventoryOrderLine_LT."Item No.",ItemVariant_LT,'','',Location_LT."Price Group POS" {FashionSetup_LT."Retail Price Group"},WORKDATE);
         
             TempPhysInventoryDeviances_PTT."Sales Amount" := (PhysInventoryOrderLine_LT."Qty. Recorded (Base)" - PhysInventoryOrderLine_LT."Qty. Expected (Base)")
                                                               * SalesLine_LTT."Unit Price";
         
-            IF ItemCostManagement_LC.CalculateAverageCost(Item_LT,UnitCost_L,UnitCost2_L) then begin
+            if ItemCostManagement_LC.CalculateAverageCost(Item_LT,UnitCost_L,UnitCost2_L) then begin
               TempPhysInventoryDeviances_PTT."Purchase Amount" := (PhysInventoryOrderLine_LT."Qty. Recorded (Base)" - PhysInventoryOrderLine_LT."Qty. Expected (Base)")
                                                                    * UnitCost_L;
             end else begin
@@ -660,22 +660,22 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                                                                    * Item_LT."Unit Cost";
             end;
           end;
-        END ELSE IF TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Post. Phys. Invt. Order" then begin
+        end else if TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Post. Phys. Invt. Order" then begin
           PhysInventoryLedgerEntry_LT.Reset();
           PhysInventoryLedgerEntry_LT.SetRange("Document No.",TempPhysInventoryDeviances_PTT."Source Doc. No");
-          IF TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter") <> '' THEN
+          if TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter") <> '' then
             PhysInventoryLedgerEntry_LT.SetFilter("Item No.",TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter"));
-          IF TempPhysInventoryDeviances_PTT."Variant Code" <> '' THEN
+          if TempPhysInventoryDeviances_PTT."Variant Code" <> '' then
             PhysInventoryLedgerEntry_LT.SetRange("Variant Code",TempPhysInventoryDeviances_PTT."Variant Code");
-          IF PhysInventoryLedgerEntry_LT.FindSet() then begin
+          if PhysInventoryLedgerEntry_LT.FindSet() then begin
             Item_LT.Get(PhysInventoryLedgerEntry_LT."Item No.");
-            FashionSetup_LT.GET;
+            FashionSetup_LT.Get();
             ItemVariant_LT.Get(PhysInventoryLedgerEntry_LT."Item No.",PhysInventoryLedgerEntry_LT."Variant Code");
             SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LTT,'',PhysInventoryLedgerEntry_LT."Item No.",ItemVariant_LT,'','',FashionSetup_LT."Retail Price Group",PhysInventoryLedgerEntry_LT."Posting Date");
             TempPhysInventoryDeviances_PTT."Sales Amount" := (PhysInventoryLedgerEntry_LT."Qty. (Phys. Inventory)" - PhysInventoryLedgerEntry_LT."Qty. (Calculated)")
                                                               * SalesLine_LTT."Unit Price";
         
-            IF ItemCostManagement_LC.CalculateAverageCost(Item_LT,UnitCost_L,UnitCost2_L) then begin
+            if ItemCostManagement_LC.CalculateAverageCost(Item_LT,UnitCost_L,UnitCost2_L) then begin
               TempPhysInventoryDeviances_PTT."Purchase Amount" := (PhysInventoryLedgerEntry_LT."Qty. (Phys. Inventory)" - PhysInventoryLedgerEntry_LT."Qty. (Calculated)")
                                                                    * UnitCost_L;
             end else begin

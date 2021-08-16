@@ -98,7 +98,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Using 2"; Rec."Using 2")
                 {
@@ -126,7 +126,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                     Tooltip = 'Specifies the Amount (LCY) 2.';
                     BlankZero = true;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Using 3"; Rec."Using 3")
                 {
@@ -154,7 +154,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
                     Tooltip = 'Specifies the Amount (LCY) 3.';
                     BlankZero = true;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
             }
         }

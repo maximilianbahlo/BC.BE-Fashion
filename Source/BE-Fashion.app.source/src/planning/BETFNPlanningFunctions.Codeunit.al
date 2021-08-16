@@ -356,7 +356,7 @@ codeunit 5138647 "BET FN Planning Functions"
             until PlanDocDateRef_LT.Next() = 0;
 
         //### SumEB ist Summe der Endbestände für die n Plan-Monate, daher nochmal: / n * 12
-        //IF (TotalClosingInv_L / PlanDocDateRef_LT.COUNT) <> 0 THEN
+        //if (TotalClosingInv_L / PlanDocDateRef_LT.COUNT) <> 0 then
         //  PlanView_PT."Plan Inv. Turnover" := (TotalSales_L / PlanDocDateRef_LT.Count() * 12)  / (TotalClosingInv_L / PlanDocDateRef_LT.COUNT);
 
         //### AB + 12 mal EB für Berechnung des Durchschnittsbestandes:
@@ -480,7 +480,7 @@ codeunit 5138647 "BET FN Planning Functions"
 
         //### SumEB ist Summe der Endbestände für die n Plan-Monate, daher nochmal: / n * 12
 
-        //IF (TotalClosingInv_L / PlanDocDateRef_LT.COUNT) <> 0 THEN
+        //if (TotalClosingInv_L / PlanDocDateRef_LT.COUNT) <> 0 then
         //  PlanView_PT."Ref. Inv. Turnover" := (TotalSales_L / PlanDocDateRef_LT.Count() * 12)  / (TotalClosingInv_L / PlanDocDateRef_LT.COUNT);
 
         //### AB + 12 mal EB für Berechnung des Durchschnittsbestandes:

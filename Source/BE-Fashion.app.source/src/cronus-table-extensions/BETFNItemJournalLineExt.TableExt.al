@@ -300,7 +300,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     Item_LT.Get("Item No.");
                     Item_LT.TestField(Blocked, false);
 
-                    // IF Item_LT."Price Includes VAT" then begin  // BEDAV TK 06.07.2015
+                    // if Item_LT."Price Includes VAT" then begin  // BEDAV TK 06.07.2015
                     TestField("BET FN VAT Prod Posting Group");
                     TestField("BET FN VAT Bus Posting Gr Pr");  // BEDAV TK 06.07.2015
                     VATPostingSetup_LT.Get("BET FN VAT Bus Posting Gr Pr", "BET FN VAT Prod Posting Group");
@@ -353,7 +353,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                         Item_LT.TestField("Price Includes VAT", true);
                     Item_LT.TestField(Blocked, false);
 
-                    // IF Item_LT."Price Includes VAT" then begin  // BEDAV TK 06.07.2015
+                    // if Item_LT."Price Includes VAT" then begin  // BEDAV TK 06.07.2015
                     TestField("BET FN VAT Prod Posting Group");
                     TestField("BET FN VAT Bus Posting Gr Pr");  // BEDAV TK 06.07.2015
                     VATPostingSetup_LT.Get("BET FN VAT Bus Posting Gr Pr", "BET FN VAT Prod Posting Group");
@@ -378,7 +378,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
                     // BEDAV AxS 12.05.14..
                     // statt:
-                    // IF ("Realized Gross Sales Price (L." <> 0) AND
+                    // if ("Realized Gross Sales Price (L." <> 0) AND
                     //("Realized Gross Sales Price (L." <> "Gross Sales Price (LCY)")
                     // then begin
                     if ("BET FN Real Gs Sales Pr LCY" <> "BET FN Gross Sales Price LCY") then begin
@@ -389,9 +389,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                         //GrossDiscount_L := (Quantity * "Gross Sales Price (LCY)") -
                         //                   (Quantity * "Realized Gross Sales Price (L.");
                         // BEDAV AxS 12.05.14..
-                        // IF ("Discount Amount Gross (LCY)" > GrossDiscount_L) OR
+                        // if ("Discount Amount Gross (LCY)" > GrossDiscount_L) OR
                         // ("Discount Amount Gross (LCY)" = 0)
-                        // THEN
+                        // then
                         // ..BEDAV AxS 12.05.14
                         "BET FN Discount Amount Gs LCY" := Quantity * ("BET FN Gross Sales Price LCY" - "BET FN Real Gs Sales Pr LCY");
                         "Discount Amount" := Round("BET FN Discount Amount Gs LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
@@ -530,9 +530,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = IF ("Entry Type" = CONST(Purchase)) "BET FN Order Type".Code WHERE(Type = CONST(Purchase))
-            ELSE
-            IF ("Entry Type" = CONST(Sale)) "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = if ("Entry Type" = CONST(Purchase)) "BET FN Order Type".Code WHERE(Type = CONST(Purchase))
+            else
+            if ("Entry Type" = CONST(Sale)) "BET FN Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(5079368; "BET FN Discount Amount Gs LCY"; Decimal)
         {

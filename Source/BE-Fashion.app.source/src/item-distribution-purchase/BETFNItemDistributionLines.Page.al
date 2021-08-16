@@ -152,7 +152,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a direct shipment is used.';
-                    Editable = FieldEditable_G AND DirectShipVisible_G;
+                    Editable = FieldEditable_G and DirectShipVisible_G;
                     Visible = DirectShipVisible_G;
                 }
                 field(Stored; Rec.Stored)

@@ -601,8 +601,8 @@ table 5079391 "BET FN Calculation Regulation"
     begin
         /*
         CostOfMatMW := 0;
-        IF ItemTab_LT.Get(ItemNo_P) then begin
-          IF ModelCalculationHead.Get(ItemTab_LT."No.") then begin
+        if ItemTab_LT.Get(ItemNo_P) then begin
+          if ModelCalculationHead.Get(ItemTab_LT."No.") then begin
             ModelCalculationHead.CALCFIELDS(ModelCalculationHead."Total BOM Amount (LCY) 1");
             CostOfMatMW := ModelCalculationHead."Total BOM Amount (LCY) 1";
           end;

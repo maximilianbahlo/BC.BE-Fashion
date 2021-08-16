@@ -60,9 +60,9 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = IF ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
-            ELSE
-            IF ("Item No." = FILTER('')) "BET FN Size Runs Total";
+            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            else
+            if ("Item No." = FILTER('')) "BET FN Size Runs Total";
         }
         field(10; Size; Code[10])
         {
@@ -198,10 +198,10 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
             Caption = 'Bin Code';
             DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.2020';
-            TableRelation = IF ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
+            TableRelation = if ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
                                                                           "Zone Code" = FIELD("Zone Code"))
-            ELSE
-            IF ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+            else
+            if ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"));
 
             trigger OnValidate()
             var
@@ -294,7 +294,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         ItemJnlLine.Validate("Variant Code", "Variant Code");
         ItemJnlLine.Validate("Location Code", "Location Code");
 
-        //TODO VALIDATE("Unit Amount",ItemJnlLine."Unit Amount");
+        //TODO Validate("Unit Amount",ItemJnlLine."Unit Amount");
         Validate("Unit Cost (LCY)", ItemJnlLine."Unit Cost");
     end;
 }

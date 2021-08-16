@@ -124,14 +124,14 @@ page 5407739 "BET FN Regd WhseMvmt Rqst Pick"
                     Tooltip = 'Specifies the Quantity.';
                     Editable = Rec."Manuell created";
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Qty. Outstanding"; Rec."Qty. Outstanding")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the outstanding quantity.';
                     Style = Favorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Canceled Quantity"; Rec."Canceled Quantity")
                 {

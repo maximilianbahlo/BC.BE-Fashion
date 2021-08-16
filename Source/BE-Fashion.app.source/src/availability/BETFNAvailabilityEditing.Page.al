@@ -932,7 +932,7 @@ page 5079457 "BET FN Availability Editing"
     local procedure ModifyTempRecord()
     begin
         // AvailMatrixLineShowTemp_GTT := Rec;
-        // AvailMatrixLineShowTemp_GTT."Line Modified" := TRUE;
+        // AvailMatrixLineShowTemp_GTT."Line Modified" := true;
         // AvailMatrixLineShowTemp_GTT.Modify();
         Rec."Line Modified" := true;
         Rec.Modify();

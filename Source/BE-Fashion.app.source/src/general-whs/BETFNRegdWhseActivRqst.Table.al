@@ -227,9 +227,9 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
             DataClassification = CustomerContent;
             AccessByPermission = TableData "Warehouse Source Filter" = R;
             Caption = 'Bin Code';
-            TableRelation = IF ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"))
-            ELSE
-            IF ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
+            TableRelation = if ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"))
+            else
+            if ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
                                                                                "Zone Code" = FIELD("Zone Code"));
         }
         field(7301; "Zone Code"; Code[10])

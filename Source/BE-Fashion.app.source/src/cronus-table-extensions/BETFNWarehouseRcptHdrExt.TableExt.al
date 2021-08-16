@@ -189,11 +189,11 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         {
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
-            TableRelation = IF ("BET FN Destination Type" = CONST(Customer)) Customer."No."
-            ELSE
-            IF ("BET FN Destination Type" = CONST(Vendor)) Vendor."No."
-            ELSE
-            IF ("BET FN Destination Type" = CONST(Location)) Location.Code;
+            TableRelation = if ("BET FN Destination Type" = CONST(Customer)) Customer."No."
+            else
+            if ("BET FN Destination Type" = CONST(Vendor)) Vendor."No."
+            else
+            if ("BET FN Destination Type" = CONST(Location)) Location.Code;
 
             trigger OnValidate()
             var

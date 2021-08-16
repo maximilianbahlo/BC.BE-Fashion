@@ -127,7 +127,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             // if not WebshopDocumentHeader_PT."Test Order" then begin
             //     /*
             //     //Wenn gewünscht, kann bei direkter Rechnung, diese sofort gebucht werden
-            //     IF SalesHeader_LT."Document Type"  = SalesHeader_LT."Document Type" :: Invoice then begin
+            //     if SalesHeader_LT."Document Type"  = SalesHeader_LT."Document Type" :: Invoice then begin
             //       Clear(SalesPost_LC);
             //       SalesPost_LC.Run(SalesHeader_LT);
             //     end;
@@ -168,7 +168,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
             // Auftrag freigeben
             /* Kein Release möglich, da Reklamationsgrund noch leer!
-            if not WebshopDocumentHeader_PT."Test Order"  THEN
+            if not WebshopDocumentHeader_PT."Test Order"  then
               ReleaseSalesDocument_LC.Run(SalesHeader_LT);
             */
 
@@ -207,7 +207,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             TransferHeader_LT.FindSet(true, false);  // muss mindestens einer sein
             repeat
             // Umlagerungen Freigeben
-            // if not WebshopDocumentHeader_PT."Test Order"  THEN
+            // if not WebshopDocumentHeader_PT."Test Order"  then
             //  Clear(WhseTransferRelease_LC);
             //  WhseTransferRelease_LC.Release(TransferHeader_LT);
 
@@ -748,7 +748,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         WebshopDocumentHeader_PT."Only Ressource/Accounts" := CheckOnlyRessourcesAccounts(WebshopDocumentHeader_PT);
         // Möglichkeit direkt eine Rechnung zu erzeugen: Wenn ja, CheckOrderNo Prüfung auf geb. Rechnung anpassen
         /*
-        IF WebshopDocumentHeader_PT."Only Ressource/Accounts" THEN
+        if WebshopDocumentHeader_PT."Only Ressource/Accounts" then
           WebshopDocumentHeader_PT."Document Type" := WebshopDocumentHeader_PT."Document Type" :: Invoice;
         */
 
@@ -954,51 +954,51 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                                                           '',
                                                           '')
                   then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,StrSubstNo(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,FALSE);
+                    WriteErrorLine(WebshopDocumentHeader_PT,StrSubstNo(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Sachkonto / Resource muss in der Einrichtung angegeben sein
-                  IF WebshopPropertiesAssigned_LT."Voucher Type" = WebshopPropertiesAssigned_LT."Voucher Type"::" " then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher Type"),WebshopDocumentLine_LT,FALSE);
+                  if WebshopPropertiesAssigned_LT."Voucher Type" = WebshopPropertiesAssigned_LT."Voucher Type"::" " then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher Type"),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
-                  IF WebshopPropertiesAssigned_LT."Voucher No." = '' then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher No."),WebshopDocumentLine_LT,FALSE);
+                  if WebshopPropertiesAssigned_LT."Voucher No." = '' then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher No."),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Artikelnummer darf bei Gutscheinkauf nicht gefüllt sein
-                  IF WebshopDocumentLine_LT.itemNumber <> '' then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(itemNumber),WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT.itemNumber <> '' then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(itemNumber),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Varinate darf bei Gutscheinkauf nicht gefüllt sein
-                  IF WebshopDocumentLine_LT.variant <> '' then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(variant),WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT.variant <> '' then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(variant),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Gutscheinnummer mus bei Gutscheinkauf gefüllt sein
-                  IF WebshopDocumentLine_LT.voucherCode = '' then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT.voucherCode = '' then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Menge muss bei Gutscheinkauf = 1 sein
-                  IF WebshopDocumentLine_LT.Quantity <> 1 then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(Quantity),WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT.Quantity <> 1 then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(Quantity),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Preis darf bei Gutscheinkauf nicht negativ sein
-                  IF WebshopDocumentLine_LT."Unit Price" <= 0 then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(WebshopDocumentLine_LT.singlePrice),WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT."Unit Price" <= 0 then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(WebshopDocumentLine_LT.singlePrice),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // verkaufter Gutschein muss im NAV bekannt sein
                   if not Voucher_LT.Get(WebshopDocumentLine_LT.voucherCode) then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,FALSE);
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Gutschein im NAV muss frei, nicht storniert und nicht eingelöst sein
-                  IF (Voucher_LT.State <> Voucher_LT.State::frei) OR Voucher_LT.Canceled OR Voucher_LT."Voucher Redeemed" then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,FALSE);
+                  if (Voucher_LT.State <> Voucher_LT.State::frei) OR Voucher_LT.Canceled OR Voucher_LT."Voucher Redeemed" then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                 end;  // ... Gutscheinkauf
@@ -1089,52 +1089,52 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                                                           '',
                                                           '')
                   then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,StrSubstNo(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,FALSE);
+                    WriteErrorLine(WebshopDocumentHeader_PT,StrSubstNo(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Sachkonto / Resource muss in der Einrichtung angegeben sein
-                  IF WebshopPropertiesAssigned_LT."Voucher Type" = WebshopPropertiesAssigned_LT."Voucher Type"::" " then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher Type"),WebshopDocumentLine_LT,FALSE);
+                  if WebshopPropertiesAssigned_LT."Voucher Type" = WebshopPropertiesAssigned_LT."Voucher Type"::" " then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher Type"),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
-                  IF WebshopPropertiesAssigned_LT."Voucher No." = '' then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher No."),WebshopDocumentLine_LT,FALSE);
+                  if WebshopPropertiesAssigned_LT."Voucher No." = '' then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher No."),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Artikelnummer darf bei Gutscheineinlösung nicht gefüllt sein
-                  IF WebshopDocumentLine_LT.itemNumber <> '' then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(itemNumber),WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT.itemNumber <> '' then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(itemNumber),WebshopDocumentLine_LT,false);
                   end;
                   // Variante darf bei Gutscheineinlösung nicht gefüllt sein
-                  IF WebshopDocumentLine_LT.variant <> '' then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(variant),WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT.variant <> '' then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(variant),WebshopDocumentLine_LT,false);
                   end;
                   // Gutschein muss gefüllt sein
-                  IF WebshopDocumentLine_LT.voucherCode = '' then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode)+Text003_L,WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT.voucherCode = '' then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode)+Text003_L,WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Menge muss bei Gutscheineinlösung = 1 sein
-                  IF WebshopDocumentLine_LT.Quantity <> 1 then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(Quantity),WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT.Quantity <> 1 then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(Quantity),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Gutschein als Nummer vorhanden?
                   if not Voucher_LT.Get(WebshopDocumentLine_LT.voucherCode) then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode)+ Text004_L,WebshopDocumentLine_LT,FALSE);
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode)+ Text004_L,WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                   // Wertprüfung
-                  IF (Voucher_LT.State <> Voucher_LT.State::verkauft) OR Voucher_LT.Canceled OR Voucher_LT."Voucher Redeemed" then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,FALSE);
+                  if (Voucher_LT.State <> Voucher_LT.State::verkauft) OR Voucher_LT.Canceled OR Voucher_LT."Voucher Redeemed" then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
-                  IF WebshopDocumentLine_LT."Unit Price" >= 0 then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(WebshopDocumentLine_LT.singlePrice),WebshopDocumentLine_LT,FALSE);
+                  if WebshopDocumentLine_LT."Unit Price" >= 0 then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(WebshopDocumentLine_LT.singlePrice),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
-                  IF Voucher_LT."Amount left" < ABS(WebshopDocumentLine_LT."Unit Price") then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode)+ ' '+Voucher_LT.FIELDCAPTION("Amount left"),WebshopDocumentLine_LT,FALSE);
+                  if Voucher_LT."Amount left" < ABS(WebshopDocumentLine_LT."Unit Price") then begin
+                    WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode)+ ' '+Voucher_LT.FIELDCAPTION("Amount left"),WebshopDocumentLine_LT,false);
                     exit(false);
                   end;
                 end;    // ... Gutscheineinlösung
@@ -2102,7 +2102,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 Customer_LT.Validate("VAT Bus. Posting Group", WebshopPropertiesAssigned_LT."VAT Bus. Posting Group");
 
             Customer_LT."Prices Including VAT" := true;
-            // TODO Customer_LT."Created from Webshop" := TRUE;
+            // TODO Customer_LT."Created from Webshop" := true;
             // TODO WebshopDocumentHeader_PT."Guest Order" --> Auf Debitor + Kontakt für die Verwendung im Marketing
             Customer_LT.Insert(true);
         end;
@@ -2724,7 +2724,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         SalesHeader_PT."BET FN Freight Cost From Shop" := WebshopChannel_LT."Freight Cost From Shop"; //BEDAV SF 01.03.16
         //BEDAV SF 02.09.15 ...
         //nach oben verschoben, da sonst durch Bill To Validierung Payment methode unter anderem verloren gehen
-        //IF WebshopDocumentHeader_PT."Bill to Customer No." <> '' THEN
+        //if WebshopDocumentHeader_PT."Bill to Customer No." <> '' then
         //  SalesHeader_PT.Validate("Bill-to Customer No.",WebshopDocumentHeader_PT."Bill to Customer No.");
         //...BEDAV SF 02.09.15
 
@@ -3449,7 +3449,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             exit(false);
 
         // bei Bedarf auf Sperrland prüfen
-        //IF CheckBlocked_P AND CountryRegion_LT.Blocked then begin
+        //if CheckBlocked_P and CountryRegion_LT.Blocked then begin
         //  exit(false);
         //end;
 
@@ -3536,14 +3536,14 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
 
         /*TODO
         // Bei Kreditkartenzahlung muss eine TransactionID übergeben werden, ansonsten darf sie nicht gefüllt sein
-        // IF PaymentMethod_LT."Electronic payment type" AND (TransactionId_P = '') then begin
-        IF PaymentMethod_LT."PAYONE payment type" AND (TransactionId_P = '') THEN
+        // if PaymentMethod_LT."Electronic payment type" and (TransactionId_P = '') then begin
+        if PaymentMethod_LT."PAYONE payment type" and (TransactionId_P = '') then
           exit(false);
-        // END ELSE if not PaymentMethod_LT."Electronic payment type" AND (TransactionId_P <> '') then begin
-        END ELSE
-          if not PaymentMethod_LT."PAYONE payment type" AND (TransactionId_P <> '') THEN
+        // end else if not PaymentMethod_LT."Electronic payment type" and (TransactionId_P <> '') then begin
+        end else
+          if not PaymentMethod_LT."PAYONE payment type" and (TransactionId_P <> '') then
             exit(false);
-          ELSE
+          else
             exit(true);
         */
         exit(true);
@@ -3670,7 +3670,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         if not WebshopSetup_LT."Extended Webshop Order Check" then
             exit;
 
-        // TODO IF SalesHeader_PT.TXID = '' THEN
+        // TODO if SalesHeader_PT.TXID = '' then
         // TODO   exit;
 
         PaymentMethod_LT.Get(SalesHeader_PT."Payment Method Code");
@@ -3700,7 +3700,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
                 if (SalesLine_LT.Type = SalesLine_LT.Type::Item)
                 //TODO
                 /*
-                AND (PaymentMethod_LT."Payone Item List required")
+                and (PaymentMethod_LT."Payone Item List required")
                 */
                 //TODO
                 then
@@ -3720,7 +3720,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
     begin
         //BEDAV SF 17.04.15
         WebshopDocumentHeader_LT.TestField("Has Error", true);
-        //WebshopDocumentHeader_LT.TestField(Skip,TRUE);
+        //WebshopDocumentHeader_LT.TestField(Skip,true);
         if not Confirm(ArchiveWebshopDocumentWithoutProcessQst, false) then
             Error(CancelledByUserErr);
 

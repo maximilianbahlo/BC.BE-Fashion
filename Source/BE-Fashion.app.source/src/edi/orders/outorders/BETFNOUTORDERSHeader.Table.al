@@ -47,7 +47,7 @@ table 5079458 "BET FN OUT ORDERS Header"
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
-            TableRelation = IF ("Source Type" = CONST(38)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = if ("Source Type" = CONST(38)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(10; "Creation Date"; Date)
         {

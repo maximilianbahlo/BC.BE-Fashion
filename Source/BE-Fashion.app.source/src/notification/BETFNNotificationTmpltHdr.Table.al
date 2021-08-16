@@ -153,7 +153,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
                 CommentLine_LT.SetRange("No.", NotificationUseSetup_PT."Notification Template Code");
                 //CommentLine_LT.SetRange("Language Code",UserSetup_LT."Language Code");
-                //IF CommentLine_LT.IsEmpty() THEN
+                //if CommentLine_LT.IsEmpty() then
                 //  CommentLine_LT.SetRange("Language Code");
                 if CommentLine_LT.FindSet(false, false) then
                     repeat

@@ -283,7 +283,7 @@ page 5138692 "BET FN Admeasurement Scale Ln"
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         // BEDAV USC 13.02.13..
-        // statt: IF SizeCaption[FieldNo_P] = '' THEN
+        // statt: if SizeCaption[FieldNo_P] = '' then
         if (SizeCaption[FieldNo_P] = Format(FieldNo_P)) or (SizeCaption[FieldNo_P] = '') then
             exit(' ');
         exit(SizeCaption[FieldNo_P]);

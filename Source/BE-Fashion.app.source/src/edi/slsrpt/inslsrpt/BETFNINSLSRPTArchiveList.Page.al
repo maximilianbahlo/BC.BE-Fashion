@@ -265,7 +265,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                     SalesInvoiceHeader_LT.SetRange("BET FN Source Subtype", 0);
 
                     //Statt:
-                    // SalesInvoiceHeader_LT.SetRange("Created from IN SLSRPT",TRUE);
+                    // SalesInvoiceHeader_LT.SetRange("Created from IN SLSRPT",true);
                     // SalesInvoiceHeader_LT.SetRange("IN SLSRPT No.","No.");
                     // ... BEDAV BL 27.05.2016
 
@@ -299,7 +299,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                     SalesCrMemoHeader_LT.SetRange("BET FN Source Subtype", 0);
 
                     //statt:
-                    // SalesCrMemoHeader_LT.SetRange("Created from IN SLSRPT",TRUE);
+                    // SalesCrMemoHeader_LT.SetRange("Created from IN SLSRPT",true);
                     // SalesCrMemoHeader_LT.SetRange("IN SLSRPT No.","No.");
                     // ... BEDAV BL 27.05.2016
 

@@ -9,12 +9,12 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
     end;
 
-    procedure GetSalesPrice_FN(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroup: Code[10]; PriceDate: Date)
+    procedure GetSalesPrice_FN(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroup: Code[10]; PriceDate: Date)
     var
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
         if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
-            GetSalesPriceV16(SalesLine, CustomerCode, ItemNo, ItemVariant, CurrencyCode, SeasonCode, CustomerPriceGroup, PriceDate)
+            GetSalesPriceV16(SalesLine, CustomerCode, ItemNo, ItemVariant, UOM, CurrencyCode, SeasonCode, CustomerPriceGroup, PriceDate)
         else
             GetSalesPriceV15(SalesLine, CustomerCode, ItemNo, ItemVariant, CurrencyCode, SeasonCode, CustomerPriceGroup, PriceDate);
     end;
@@ -94,7 +94,47 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <param name="SeasonCode"></param>
     /// <param name="CustomerPriceGroupCode"></param>
     /// <param name="PriceDate"></param>
-    procedure GetSalesPriceV16(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date)
+    procedure GetSalesPriceV16(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date)
+    var
+        ItemVariant: Record "Item Variant";
+    begin
+        if ItemVariantCode <> '' then
+            if not ItemVariant.Get(ItemNo, ItemVariantCode) then
+                exit;
+
+        GetSalesPriceV16(SalesLine, CustomerCode, ItemNo, ItemVariant, UOM, CurrencyCode, SeasonCode, CustomerPriceGroupCode, PriceDate);
+    end;
+
+    /// <summary>
+    /// Ermittlung des aktuellen Verkaufspreises für übergebene Parameter.
+    /// </summary>
+    /// <param name="CustomerCode"></param>
+    /// <param name="ItemNo_P"></param>
+    /// <param name="ItemVariant"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="SeasonCode"></param>
+    /// <param name="CustomerPriceGroupCode"></param>
+    /// <param name="PriceDate"></param>
+    procedure GetSalesPriceV16(CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date): Decimal
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        GetSalesPriceV16(SalesLine, CustomerCode, ItemNo, ItemVariantCode, UOM, CurrencyCode, SeasonCode, CustomerPriceGroupCode, PriceDate);
+        exit(SalesLine."Unit Price");
+    end;
+
+    /// <summary>
+    /// Ermittlung des aktuellen Verkaufspreises für übergebene Parameter.
+    /// </summary>
+    /// <param name="SalesLine"></param>
+    /// <param name="CustomerCode"></param>
+    /// <param name="ItemNo_P"></param>
+    /// <param name="ItemVariant"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="SeasonCode"></param>
+    /// <param name="CustomerPriceGroupCode"></param>
+    /// <param name="PriceDate"></param>
+    local procedure GetSalesPriceV16(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date)
     var
         SalesHeader: Record "Sales Header";
         IsHandled: Boolean;
@@ -104,56 +144,14 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         if IsHandled then
             exit;
 
-        FillSalesLine(SalesLine, CustomerCode, ItemNo, ItemVariant.Code, ItemVariant."BET FN Size Run", ItemVariant."BET FN Size", ItemVariant."BET FN Colour", CurrencyCode, SeasonCode, CustomerPriceGroupCode, PriceDate);
+        FillSalesLine(SalesLine, CustomerCode, ItemNo, ItemVariant.Code, UOM, ItemVariant."BET FN Size Run", ItemVariant."BET FN Size", ItemVariant."BET FN Colour", CurrencyCode, SeasonCode, CustomerPriceGroupCode, PriceDate);
         UpdateUnitPrice(SalesLine);
-    end;
-
-    /// <summary>
-    /// Ermittlung des aktuellen Verkaufspreises für übergebene Parameter.
-    /// </summary>
-    /// <param name="SalesLine"></param>
-    /// <param name="CustomerCode"></param>
-    /// <param name="ItemNo_P"></param>
-    /// <param name="ItemVariant"></param>
-    /// <param name="CurrencyCode"></param>
-    /// <param name="SeasonCode"></param>
-    /// <param name="CustomerPriceGroupCode"></param>
-    /// <param name="PriceDate"></param>
-    procedure GetSalesPriceForItemVariantV16(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date)
-    var
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        ItemVariant: Record "Item Variant";
-    begin
-        if not ItemVariant.Get(ItemNo, ItemVariantCode) then
-            exit;
-
-        FillSalesLine(SalesLine, CustomerCode, ItemNo, ItemVariant.Code, ItemVariant."BET FN Size Run", ItemVariant."BET FN Size", ItemVariant."BET FN Colour", CurrencyCode, SeasonCode, CustomerPriceGroupCode, PriceDate);
-        UpdateUnitPrice(SalesLine);
-    end;
-
-    /// <summary>
-    /// Ermittlung des aktuellen Verkaufspreises für übergebene Parameter.
-    /// </summary>
-    /// <param name="SalesLine"></param>
-    /// <param name="CustomerCode"></param>
-    /// <param name="ItemNo_P"></param>
-    /// <param name="ItemVariant"></param>
-    /// <param name="CurrencyCode"></param>
-    /// <param name="SeasonCode"></param>
-    /// <param name="CustomerPriceGroupCode"></param>
-    /// <param name="PriceDate"></param>
-    procedure GetCurrentSalesPrice(CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date): Decimal
-    var
-        SalesLine: Record "Sales Line";
-    begin
-        GetSalesPriceForItemVariantV16(SalesLine, CustomerCode, ItemNo, ItemVariantCode, CurrencyCode, SeasonCode, CustomerPriceGroupCode, PriceDate);
-        exit(SalesLine."Unit Price");
     end;
 
     /// <summary>
     /// Assigns all parameters to the corresponding sales line fields
     /// </summary>
-    local procedure FillSalesLine(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; SizeRunCode: Code[20]; SizeCode: Code[10]; ColourCode: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date)
+    local procedure FillSalesLine(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; UOM: Code[10]; SizeRunCode: Code[20]; SizeCode: Code[10]; ColourCode: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date)
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         Item: Record Item;
@@ -175,6 +173,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         SalesLine."Shipment Date" := PriceDate;
         SalesLine."BET FN Order Date" := PriceDate;
         SalesLine."Currency Code" := CurrencyCode;
+        SalesLine."Unit of Measure Code" := UOM;
 
         Item.Get(ItemNo);
         SalesLine."VAT Prod. Posting Group" := Item."VAT Prod. Posting Group";
@@ -194,30 +193,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
         SalesLine.GetPriceCalculationHandler(Enum::"Price Type"::Sale, SalesHeader, PriceCalculation);
         SalesLine.ApplyPrice(0, PriceCalculation);
-    end;
-
-    /// <summary>
-    /// Add additional values from sales line to price calc buffer.
-    /// </summary>
-    /// <param name="PriceCalculationBuffer">target price calculation buffer</param>
-    /// <param name="SalesLine">source sales line</param>
-    procedure CopyValuesFromSalesLineToBuffer(var PriceCalculationBuffer: Record "Price Calculation Buffer"; SalesLine: Record "Sales Line")
-    var
-        Customer: Record Customer;
-        CustomerPriceGroup: Record "Customer Price Group";
-    begin
-        if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then begin
-            PriceCalculationBuffer."Prices Including Tax" := Customer."Prices Including VAT";
-            // BC14: SalesLine."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
-            PriceCalculationBuffer."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
-        end else
-            if SalesLine."Customer Price Group" <> '' then begin
-                CustomerPriceGroup.Get(SalesLine."Customer Price Group");
-                // BC14: SalesLine."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
-                PriceCalculationBuffer."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
-                PriceCalculationBuffer."Prices Including Tax" := CustomerPriceGroup."Price Includes VAT";
-
-            end;
     end;
 
     /// <summary>
@@ -273,7 +248,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                     CustomerPriceGroup.TestField("BET FN Currency Code", '');
 
                     Clear(SalesLine);
-                    BETFNSalesPriceCalcFuncs.GetSalesPrice_FN(SalesLine, '', SourceNo, ItemVariant, CustomerPriceGroup."BET FN Currency Code", '', CustomerPriceGroup.Code, PriceDate);
+                    BETFNSalesPriceCalcFuncs.GetSalesPrice_FN(SalesLine, '', SourceNo, ItemVariant, '', CustomerPriceGroup."BET FN Currency Code", '', CustomerPriceGroup.Code, PriceDate);
                     exit(SalesLine."Unit Price");
                 end;
         end;
@@ -283,7 +258,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     #region salespricecalc_eh
 
-    procedure SetSuggestedRetailPrice(var SalesLine: Record "Sales Line"; var SalesPrice: Record "Sales Price"; CalledByFieldNo: Integer)
+    [Obsolete]
+    procedure SetSuggestedRetailPriceV15(var SalesLine: Record "Sales Line"; var SalesPrice: Record "Sales Price"; CalledByFieldNo: Integer)
     begin
         // beterna SKe 05.08.2019
         // "Suggested Retail Price" auf Sales Line füllen
@@ -293,23 +269,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                 (CalledByFieldNo = SalesLine.FieldNo(SalesLine."Variant Code")))
             then
                 SalesLine."BET FN Suggested Retail Price" := SalesPrice."BET FN Suggested Retail Price";
-    end;
-
-    procedure FindSalesPriceWithShipmentDate(var SalesLine_PT: Record "Sales Line"; var SalesHeader_PT: Record "Sales Header"; var TempSalesPrice_PT: Record "Sales Price" temporary; Currency_P: Record Currency; CurrencyFactor_P: Decimal; StartingDate_P: Date; Qty_P: Decimal; QtyPerUOM_P: Decimal; ShowAll_P: Boolean; var InHandled_P: Boolean)
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SalesPriceCalcMgt_LC: Codeunit "Sales Price Calc. Mgt.";
-    begin
-        // beterna SKe 07.08.2019
-        // Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Sales Price per Shipment Date" then begin
-            SalesPriceCalcMgt_LC.FindSalesPrice(
-                    TempSalesPrice_PT, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Bill-to Contact No.",
-                    SalesLine_PT."Customer Price Group", '', SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code",
-                    SalesHeader_PT."Currency Code", SalesLine_PT."Shipment Date", ShowAll_P);
-            InHandled_P := true;
-        end;
     end;
 
     procedure FindSalesLineDiscWithShipmentDate(var SalesLine_PT: Record "Sales Line"; var SalesHeader_PT: Record "Sales Header"; var TempSalesLineDisc_PT: Record "Sales Line Discount" temporary; StartingDate_P: Date; Qty_P: Decimal; QtyPerUOM_P: Decimal; ShowAll_P: Boolean; var IsHandled_P: Boolean)
@@ -408,7 +367,193 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     end;
 
+    procedure SetWholeDiscountOnSalesLineV15(var SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; var IsHandled_P: Boolean)
+    begin
+        // beterna SKe 19.09.2019
+        // Set "whole discount" and skip discount finding
+        IsHandled_P := false;
+        if (SalesHeader_PT."BET FN Whole Discount Pctg" <> 0) and (SalesLine_PT."BET FN Price From Sales Inv No" = '') then begin
+            SalesLine_PT."Line Discount %" := SalesHeader_PT."BET FN Whole Discount Pctg";
+            IsHandled_P := true;
+        end;
+    end;
+
+    /// <summary>
+    /// Set "whole discount" and skip discount finding.
+    /// </summary>
+    /// <param name="TempPriceListLine">current temp price list line</param>
+    /// <param name="CurrLineWithPrice">current sales line</param>
+    /// <returns>true if discount from header is used.</returns>
+    procedure SetWholeDiscountOnSalesLineV16(TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface "Line With Price"): Boolean
+    var
+        Line: Variant;
+        Header: Variant;
+        SalesLine: Record "Sales Line";
+        SalesHeader: Record "Sales Header";
+    begin
+        // beterna SKe 19.07.2021
+        if (CurrLineWithPrice.GetTableNo() = Database::"Sales Line") then begin
+            CurrLineWithPrice.GetLine(Header, Line);
+            SalesLine := Line;
+            SalesHeader := Header;
+            if (SalesHeader."BET FN Whole Discount Pctg" <> 0) and (SalesLine."BET FN Price From Sales Inv No" = '') then begin
+                SalesLine."Line Discount %" := SalesHeader."BET FN Whole Discount Pctg";
+                exit(true);
+            end;
+        end;
+        exit(false);
+    end;
+
     #endregion salespricecalc_eh
+
+    #region salesline_eh
+
+    /// <summary>
+    /// Get Gross Sales Price for Location.
+    /// </summary>
+    procedure CalcGrossSalesPriceForLocationCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    begin
+        if xSalesLine."Location Code" <> SalesLine."Location Code" then
+            SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Shipment Date"));
+    end;
+
+    /// <summary>
+    /// Get Gross Sales Price for Shipment Date.
+    /// </summary>
+    procedure CalcGrossSalesPriceForShipmentDate(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    begin
+        // beterna SKe 10.09.2019
+        if xSalesLine."Shipment Date" <> SalesLine."Shipment Date" then
+            SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Shipment Date"));
+    end;
+
+    /// <summary>
+    /// Get Gross Sales Price for Variant Code.
+    /// </summary>
+    procedure CalcGrossSalesPriceForVariantCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    begin
+        // beterna SKe 10.09.2019
+        SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Shipment Date"));
+    end;
+
+    /// <summary>
+    /// Get Gross Sales Price for standard items without variants.
+    /// </summary>
+    procedure CalcGrossSalesPriceForItemNo(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    begin
+        // beterna SKe 10.09.2019
+        SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Shipment Date"))
+    end;
+
+    /// <summary>
+    /// Execute price finding in sales order using shipment date.
+    /// </summary>
+    procedure CalcUnitPriceOnChangedShipmentDate(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        // beterna SKe 06.08.2019
+        if SalesLine."Shipment Date" = xSalesLine."Shipment Date" then
+            exit;
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Sales Price per Shipment Date" then
+            SalesLine.UpdateUnitPrice(SalesLine.FieldNo("Shipment Date"));
+    end;
+
+    #endregion salesline_eh
+
+    #region saleslineprice_eh
+
+    /// <summary>
+    /// Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums.
+    /// </summary>
+    /// <param name="DocumentDate"></param>
+    /// <param name="SalesHeader"></param>
+    /// <param name="SalesLine"></param>
+    procedure FindSalesPriceWithShipmentDateV16(var DocumentDate: Date; SalesLine: Record "Sales Line")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        // beterna SKe 16.07.2021
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if (BETFNFashionSetup."Sales Price per Shipment Date") and (SalesLine."Shipment Date" <> 0D) then
+            DocumentDate := SalesLine."Shipment Date";
+    end;
+
+    /// <summary>
+    /// Fill "Suggested Retail Price" on sales line.
+    /// </summary>
+    procedure SetSuggestedRetailPriceV16(var SalesLine: Record "Sales Line"; PriceListLine: Record "Price List Line"; AmountType: Enum "Price Amount Type")
+    begin
+        if (AmountType = AmountType::Price) then
+            SalesLine."BET FN Suggested Retail Price" := PriceListLine."BET FN Suggested Retail Price";
+    end;
+
+    procedure FindSalesPriceWithShipmentDateV15(var SalesLine_PT: Record "Sales Line"; var SalesHeader_PT: Record "Sales Header"; var TempSalesPrice_PT: Record "Sales Price" temporary; Currency_P: Record Currency; CurrencyFactor_P: Decimal; StartingDate_P: Date; Qty_P: Decimal; QtyPerUOM_P: Decimal; ShowAll_P: Boolean; var InHandled_P: Boolean)
+    var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        SalesPriceCalcMgt_LC: Codeunit "Sales Price Calc. Mgt.";
+    begin
+        // beterna SKe 07.08.2019
+        // Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
+        FashionSetup_LT.Get();
+        if FashionSetup_LT."Sales Price per Shipment Date" then begin
+            SalesPriceCalcMgt_LC.FindSalesPrice(
+                    TempSalesPrice_PT, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Bill-to Contact No.",
+                    SalesLine_PT."Customer Price Group", '', SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code",
+                    SalesHeader_PT."Currency Code", SalesLine_PT."Shipment Date", ShowAll_P);
+            InHandled_P := true;
+        end;
+    end;
+
+    /// <summary>
+    /// Add additional values from sales line to price calc buffer.
+    /// </summary>
+    /// <param name="PriceCalculationBuffer">target price calculation buffer</param>
+    /// <param name="SalesLine">source sales line</param>
+    procedure CopyValuesFromSalesLineToBuffer(var PriceCalculationBuffer: Record "Price Calculation Buffer"; SalesLine: Record "Sales Line")
+    var
+        Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
+    begin
+        if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then begin
+            PriceCalculationBuffer."Prices Including Tax" := Customer."Prices Including VAT";
+            // BC14: SalesLine."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
+            PriceCalculationBuffer."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
+        end else
+            if SalesLine."Customer Price Group" <> '' then begin
+                CustomerPriceGroup.Get(SalesLine."Customer Price Group");
+                // BC14: SalesLine."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
+                PriceCalculationBuffer."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
+                PriceCalculationBuffer."Prices Including Tax" := CustomerPriceGroup."Price Includes VAT";
+
+            end;
+    end;
+
+    #endregion saleslineprice_eh
+
+    #region itemjournallineprice_eh
+
+    procedure SetRetailCustomerPriceGroup(PriceType: Enum "Price Type"; var PriceSourceList: Codeunit "Price Source List")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        // beterna SKe 19.07.2021
+        if PriceType <> PriceType::Sale then
+            exit;
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Retail Price Group" <> '' then begin
+            PriceSourceList.Add("Price Source Type"::"All Customers");
+            PriceSourceList.Add("Price Source Type"::"Customer Price Group", BETFNFashionSetup."Retail Price Group");
+        end;
+    end;
+
+    #endregion itemjournallineprice_eh
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetSalesPriceV16(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; Season: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date; var IsHandled: Boolean)

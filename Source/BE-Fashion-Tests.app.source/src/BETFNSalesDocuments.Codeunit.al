@@ -903,7 +903,7 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    procedure CheckSalesPricePerShipmentDate()
+    procedure CheckSalesPricePerShipmentDateV15()
     var
         Customer: Record Customer;
         Item: Record Item;
@@ -1939,7 +1939,7 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    procedure CheckWholeDiscountForSalesReturnOrder()
+    procedure CheckWholeDiscountForSalesReturnOrderV15()
     var
         Location: Record Location;
         SalesHeader: Record "Sales Header";

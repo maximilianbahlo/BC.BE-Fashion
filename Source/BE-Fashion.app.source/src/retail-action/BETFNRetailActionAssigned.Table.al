@@ -309,9 +309,9 @@ table 5079257 "BET FN Retail Action Assigned"
                 RetailAction_LT.TestField("Campaign Unit Price");
                 SalesPrice_LT.Init();
                 SalesPrice_LT.Validate("Item No.", RetailAction_LT."Item No.");
-                SalesPrice_LT.validate("Sales Type", SalesPrice_LT."Sales Type"::Campaign);
-                SalesPrice_LT.validate("Sales Code", RetailAction_LT.Action);
-                SalesPrice_LT.validate("Starting Date", Campaign_PT."Starting Date");
+                SalesPrice_LT.Validate("Sales Type", SalesPrice_LT."Sales Type"::Campaign);
+                SalesPrice_LT.Validate("Sales Code", RetailAction_LT.Action);
+                SalesPrice_LT.Validate("Starting Date", Campaign_PT."Starting Date");
                 SalesPrice_LT."Currency Code" := RetailAction_LT."Currency Code";
                 //SalesPrice_LT."Unit Price" := RetailAction_LT."Unit Price";
                 SalesPrice_LT."Unit Price" := RetailAction_LT."Campaign Unit Price";  // beterna FD 05.09.18

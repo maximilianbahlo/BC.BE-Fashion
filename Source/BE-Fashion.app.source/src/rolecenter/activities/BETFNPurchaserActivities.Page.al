@@ -40,7 +40,7 @@ page 5232609 "BET FN Purchaser Activities"
                     DrillDownPageID = "Purchase Order List";
                     ToolTip = 'Specifies the value of the Purchase Orders - Pending Approval field.';
                 }
-                field("Component Providing"; Rec."BET FN Purch Ord Pend Approval")
+                field("Component Providing"; Rec."BET FN Component Providing")
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Component Providing Lt";
@@ -71,7 +71,7 @@ page 5232609 "BET FN Purchaser Activities"
             }
             cuegroup("Order Proposals")
             {
-                Caption = 'Warehouse Receipts';
+                Caption = 'Order Proposals';
                 field("Order Proposals - Open"; Rec."BET FN Order Proposal Open")
                 {
                     ApplicationArea = All;
@@ -153,7 +153,7 @@ page 5232609 "BET FN Purchaser Activities"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Specifies the Set Up Cues action.';
+                ToolTip = 'Set Up Cues';
 
                 trigger OnAction()
                 var
@@ -171,7 +171,7 @@ page 5232609 "BET FN Purchaser Activities"
                 Image = Vendor;
                 RunObject = Page "Vendor Card";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Vendor action.';
+                ToolTip = 'New Vendor';
             }
             action("New Item")
             {
@@ -180,7 +180,7 @@ page 5232609 "BET FN Purchaser Activities"
                 Image = NewItem;
                 RunObject = Page "Item Card";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Item action.';
+                ToolTip = 'New Item';
             }
             action("New Purchase Order")
             {
@@ -189,7 +189,7 @@ page 5232609 "BET FN Purchaser Activities"
                 Image = NewOrder;
                 RunObject = Page "Purchase Order";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Purchase Order action.';
+                ToolTip = 'New Purchase Order';
             }
             action("Calc Receipt Differences")
             {
@@ -197,7 +197,7 @@ page 5232609 "BET FN Purchaser Activities"
                 Caption = 'Calc Receipt Differences';
                 Image = Calculate;
                 RunObject = Page "BET FN Receipt Difference";
-                ToolTip = 'Specifies the Calc Receipt Differences action.';
+                ToolTip = 'Calc Receipt Differences';
             }
             action("New Purchase Invoice")
             {
@@ -206,7 +206,7 @@ page 5232609 "BET FN Purchaser Activities"
                 Image = NewPurchaseInvoice;
                 RunObject = Page "Purchase Invoice";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Purchase Invoice action.';
+                ToolTip = 'New Purchase Invoice';
             }
             action("New Purchase Return Order")
             {
@@ -215,7 +215,7 @@ page 5232609 "BET FN Purchaser Activities"
                 Image = ReturnOrder;
                 RunObject = Page "Purchase Return Order List";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Purchase Return Order action.';
+                ToolTip = 'New Purchase Return Order';
             }
             action("New Credit Memo")
             {
@@ -224,7 +224,7 @@ page 5232609 "BET FN Purchaser Activities"
                 Image = CreateCreditMemo;
                 RunObject = Page "Purchase Credit Memos";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Credit Memo action.';
+                ToolTip = 'New Credit Memo';
             }
         }
     }

@@ -515,9 +515,9 @@ report 5079321 "BET FN Return Order Fashion"
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
-                        IF "Purchase Line".Type = "Purchase Line".Type::Item then begin
+                        if "Purchase Line".Type = "Purchase Line".Type::Item then begin
                             Item_GT.Get("Purchase Line"."No.");
-                            IF PrintItemPicture_G then begin
+                            if PrintItemPicture_G then begin
                                 RecRef_LTR.GetTable(Item_GT);
                                 if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
                                     TempBlob_GC.CreateInStream(InStream_L);

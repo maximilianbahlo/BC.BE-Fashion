@@ -112,7 +112,7 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                         ItemCatVendor_GT.DeleteAll();
                     end;
                     // beterna CLI 09.12.2018...
-                    // IF ProdGroupDel_G then begin
+                    // if ProdGroupDel_G then begin
                     //  DialWindow_G.Update(1,Text003_G);
                     //  ProductGroup_GT.DeleteAll();
                     // end;
@@ -140,7 +140,7 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                                     ItemCatVendor_GT.Insert();
                                 end;
                             // beterna CLI 09.12.2018...
-                            //    IF ProdGroupCreate_G then begin
+                            //    if ProdGroupCreate_G then begin
                             //      if not ProductGroup_GT.Get(ItemLedgerEntry_GT."Item Category Code",ItemLedgerEntry_GT."Product Group Code") then begin
                             //        ProductGroup_GT."Item Category Code":=ItemLedgerEntry_GT."Item Category Code";
                             //        ProductGroup_GT.Code:=ItemLedgerEntry_GT."Product Group Code";

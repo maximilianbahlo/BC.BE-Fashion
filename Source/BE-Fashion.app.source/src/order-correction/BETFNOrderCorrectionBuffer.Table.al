@@ -32,9 +32,9 @@ table 5079254 "BET FN Order Correction Buffer"
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            TableRelation = IF ("Source Type" = CONST(Customer)) Customer."No."
-            ELSE
-            IF ("Source Type" = CONST(Locaton)) Location.Code;
+            TableRelation = if ("Source Type" = CONST(Customer)) Customer."No."
+            else
+            if ("Source Type" = CONST(Locaton)) Location.Code;
         }
         field(5; "Item No."; Code[20])
         {

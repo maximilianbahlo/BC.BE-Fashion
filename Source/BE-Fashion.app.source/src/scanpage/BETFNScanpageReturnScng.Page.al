@@ -63,7 +63,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'Error Msg.';
                     Editable = false;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field(Hint; Hint_G)
                 {
@@ -116,7 +116,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                         Style = Unfavorable;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     field("Total Qty."; GetTextQtyRemOfTotal())
                     {
@@ -222,7 +222,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                         Caption = 'Actual No. / Total';
                         Editable = false;
                         Style = Unfavorable;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                 }
             }

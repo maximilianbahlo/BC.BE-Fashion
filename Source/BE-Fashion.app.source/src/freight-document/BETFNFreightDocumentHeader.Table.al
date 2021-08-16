@@ -323,9 +323,9 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'City';
             DataClassification = CustomerContent;
-            TableRelation = IF ("Sender Country/Region Code" = CONST('')) "Post Code".City
-            ELSE
-            IF ("Sender Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Sender Country/Region Code"));
+            TableRelation = if ("Sender Country/Region Code" = CONST('')) "Post Code".City
+            else
+            if ("Sender Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Sender Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -368,9 +368,9 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Post Code';
             DataClassification = CustomerContent;
-            TableRelation = IF ("Sender Country/Region Code" = CONST('')) "Post Code".Code
-            ELSE
-            IF ("Sender Country/Region Code" = FILTER(<> '')) "Post Code".Code WHERE("Country/Region Code" = FIELD("Sender Country/Region Code"));
+            TableRelation = if ("Sender Country/Region Code" = CONST('')) "Post Code".Code
+            else
+            if ("Sender Country/Region Code" = FILTER(<> '')) "Post Code".Code WHERE("Country/Region Code" = FIELD("Sender Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

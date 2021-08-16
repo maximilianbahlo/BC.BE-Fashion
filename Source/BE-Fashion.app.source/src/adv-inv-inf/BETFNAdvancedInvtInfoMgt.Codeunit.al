@@ -486,13 +486,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         //
         // FashionStat_LT.Reset();
         //
-        // IF LocationFilter_P <> '' THEN
+        // if LocationFilter_P <> '' then
         //  FashionStat_LT.SetFilter(LocFT, LocationFilter_P);
         //
-        // IF ItemNo_P <> '' THEN
+        // if ItemNo_P <> '' then
         //  FashionStat_LT.SetRange(ItemFT, ItemNo_P);
         //
-        // IF ItemVariant_LT.Get(ItemNo_P, Variant_P) THEN  BEGIN
+        // if ItemVariant_LT.Get(ItemNo_P, Variant_P) then  BEGIN
         //  FashionStat_LT.SetRange(SizeRunFT, ItemVariant_LT."Size Run");
         //  FashionStat_LT.SetRange(SizeFT, ItemVariant_LT.Size);
         //  FashionStat_LT.SetRange(ColourFT, ItemVariant_LT.Colour);
@@ -2119,7 +2119,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             //         //### BEDAV SCH ASH 151126 : PA statt MA:
             //         //      AssemblyHeader_LT.Reset();
             //         //      AssemblyHeader_LT.Get(AssemblyHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
-            //         //      AssemblyHeader_LT.SETRECFILTER;
+            //         //      AssemblyHeader_LT.SetRecFilter();
             //         //      Page.Run(Page::"Assembly Order", AssemblyHeader_LT);
             //         //### ...BEDAV SCH ASH 151126
             //     end;

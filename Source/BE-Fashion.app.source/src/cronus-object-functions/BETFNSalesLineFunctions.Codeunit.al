@@ -388,20 +388,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         Clear(SalesLineMatrix_LP);
     end;
 
-    procedure CalcUnitPriceOnChangedShipmentDate(var SalesLine_PT: Record "Sales Line"; var xSalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-    begin
-        // beterna SKe 06.08.2019
-        // Execute price finding in sales order using shipment date
-        if SalesLine_PT."Shipment Date" = xSalesLine_PT."Shipment Date" then
-            exit;
-
-        if FashionSetup_LT.Get() then
-            if FashionSetup_LT."Sales Price per Shipment Date" then
-                SalesLine_PT.UpdateUnitPrice(SalesLine_PT.FieldNo("Shipment Date"));
-    end;
-
     procedure CheckAvailabilityInSalesOrderLine_FN(SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     var
         OrderType_LT: Record "BET FN Order Type";
@@ -555,7 +541,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT."BET FN Last Modn User ID" := UserId();
         SalesLine_PT."BET FN Last Modification Date" := WorkDate();
         SalesLine_PT."BET FN Last Modification Time" := Time();
-
     end;
 
     procedure CalcShipmentDate(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; var IsHandled_P: Boolean)
@@ -570,44 +555,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             IsHandled_P := true;
         end;
 
-    end;
-
-    procedure CalcGrossSalesPriceForLocationCode(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
-    var
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-    begin
-        // beterna SKe 10.09.2019
-        // Get() Gross Sales Price for Location
-        if xSalesLine_PT."Location Code" <> SalesLine_PT."Location Code" then
-            SalesLine_PT.Validate(SalesLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"));
-    end;
-
-    procedure CalcGrossSalesPriceForShipmentDate(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
-    var
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-    begin
-        // beterna SKe 10.09.2019
-        // Get() Gross Sales Price for Shipment Date
-        if xSalesLine_PT."Shipment Date" <> SalesLine_PT."Shipment Date" then
-            SalesLine_PT.Validate(SalesLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"));
-    end;
-
-    procedure CalcGrossSalesPriceForVariantCode(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
-    var
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-    begin
-        // beterna SKe 10.09.2019
-        // Get() Gross Sales Price for Variant Code
-        SalesLine_PT.Validate(SalesLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"));
-    end;
-
-    procedure CalcGrossSalesPriceForItemNo(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
-    var
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-    begin
-        // beterna SKe 10.09.2019
-        // Get() Gross Sales Price for standard items without variants
-        SalesLine_PT.Validate(SalesLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"))
     end;
 
     procedure CreateDIMOfLocation(SalesLine_PT: Record "Sales Line")
@@ -928,18 +875,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Return Order") and (SalesLine_PT."Variant Code" <> '') then
             if FindLastInvoicePrice_FN(SalesLine_PT) then
                 IsHandled_P := true;
-
-    end;
-
-    procedure SetWholeDiscountOnSalesLine(var SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; var IsHandled_P: Boolean)
-    begin
-        // beterna SKe 19.09.2019
-        // Set "whole discount" and skip discount finding
-        IsHandled_P := false;
-        if (SalesHeader_PT."BET FN Whole Discount Pctg" <> 0) and (SalesLine_PT."BET FN Price From Sales Inv No" = '') then begin
-            SalesLine_PT."Line Discount %" := SalesHeader_PT."BET FN Whole Discount Pctg";
-            IsHandled_P := true;
-        end;
 
     end;
 

@@ -240,7 +240,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Tooltip = 'Specifies the Whse. Outstanding Qty. (Base).';
                     Caption = 'Whse. Outstanding Qty. (Base)';
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
@@ -340,7 +340,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Tooltip = 'Specifies the Outstanding Quantity.';
                     BlankZero = true;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Location Code"; Rec."Location Code")
                 {

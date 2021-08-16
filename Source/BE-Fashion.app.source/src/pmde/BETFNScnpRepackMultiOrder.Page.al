@@ -135,7 +135,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                         Style = Unfavorable;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                         ToolTip = 'Specifies total quantity to pick.';
                     }
                     field(GetTextQtyRemOfTotalTxt; GetTextQtyRemOfTotal())

@@ -63,9 +63,9 @@ table 5079239 "BET FN Agent"
         {
             DataClassification = CustomerContent;
             Caption = 'Assigned No.';
-            TableRelation = IF ("Accounting Type" = CONST("Purchase Invoice")) Vendor
-            ELSE
-            IF ("Accounting Type" = CONST("Sales Credit Memo")) Customer;
+            TableRelation = if ("Accounting Type" = CONST("Purchase Invoice")) Vendor
+            else
+            if ("Accounting Type" = CONST("Sales Credit Memo")) Customer;
         }
         field(9; "No. of Sub Agents"; Integer)
         {

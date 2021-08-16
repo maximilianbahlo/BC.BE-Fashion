@@ -709,7 +709,7 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         SalesHeader: Record "Sales Header";
         Location: Record Location;
     begin
-        if PostedWhseShipmentLine."Source Type" <> DATABASE::"Sales Line" then
+        if PostedWhseShipmentLine."Source Type" <> Database::"Sales Line" then
             exit(true);
 
         SalesHeader.Get(PostedWhseShipmentLine."Source Subtype", PostedWhseShipmentLine."Source No.");

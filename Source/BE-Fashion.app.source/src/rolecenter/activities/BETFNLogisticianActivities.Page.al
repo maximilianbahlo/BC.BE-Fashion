@@ -24,7 +24,7 @@ page 5232610 "BET FN Logistician Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Advice List";
-                    ToolTip = 'Specifies the value of the Advices - Alle field.';
+                    ToolTip = 'Specifies the value of the Advices - All field.';
                 }
                 field("Advices - Overdue"; Rec."BET FN Advices Overdue")
                 {
@@ -186,7 +186,7 @@ page 5232610 "BET FN Logistician Activities"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Specifies the Set Up Cues action.';
+                ToolTip = 'Set Up Cues';
 
                 trigger OnAction()
                 var
@@ -204,7 +204,7 @@ page 5232610 "BET FN Logistician Activities"
                 Image = NewWarehouseReceipt;
                 RunObject = Page "Warehouse Receipt";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Warehouse Receipt action.';
+                ToolTip = 'New Warehouse Receipt';
             }
             action("New Picking Proposal")
             {
@@ -213,7 +213,7 @@ page 5232610 "BET FN Logistician Activities"
                 Image = PickLines;
                 RunObject = Page "BET FN Picking Proposal";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Picking Proposal action.';
+                ToolTip = 'New Picking Proposal';
             }
             action(Picking)
             {
@@ -221,7 +221,7 @@ page 5232610 "BET FN Logistician Activities"
                 Caption = 'Picking';
                 Image = InventoryPick;
                 RunObject = Page "BET FN Scanpage";
-                ToolTip = 'Specifies the Picking action.';
+                ToolTip = 'Picking';
             }
             action("New Label Print Job")
             {
@@ -230,7 +230,7 @@ page 5232610 "BET FN Logistician Activities"
                 Image = New;
                 RunObject = Page "BET FN Label Print Job";
                 RunPageMode = Create;
-                ToolTip = 'Specifies the New Label Print Job action.';
+                ToolTip = 'New Label Print Job';
             }
         }
     }

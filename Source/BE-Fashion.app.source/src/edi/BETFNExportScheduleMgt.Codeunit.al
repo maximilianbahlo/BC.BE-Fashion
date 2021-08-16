@@ -215,7 +215,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             end;
 
             /*statt:
-            IF CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
+            if CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
               TempEDIExportHeader_LTT.SetRange("Location Code",CalcEDIExportEntryList_LQ.LocationCode);
             end else begin
               TempEDIExportHeader_LTT.SetRange("Transfer from Location Code",CalcEDIExportEntryList_LQ.TransferfromCode);
@@ -261,7 +261,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                 end;
 
                 /*statt:
-                IF CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
+                if CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
                   EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
                 end else begin
                   EDIExportHeader_LT."Transfer from Location Code" := CalcEDIExportEntryList_LQ.TransferfromCode;
@@ -326,7 +326,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         end;
 
         /*statt
-        IF EDIExportHeader_PT."OUT INVRPT Type" = EDIExportHeader_PT."OUT INVRPT Type"::Inventory then begin
+        if EDIExportHeader_PT."OUT INVRPT Type" = EDIExportHeader_PT."OUT INVRPT Type"::Inventory then begin
           CalcSLSRPTEntriyList_LQ.SetRange(LocationCode_Filter,EDIExportHeader_PT."Location Code");
         end else begin
           CalcSLSRPTEntriyList_LQ.SetRange(TransferfromCode_Filter,EDIExportHeader_PT."Transfer from Location Code");

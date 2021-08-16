@@ -1012,7 +1012,7 @@ page 5079302 "BET FN Item Selection List"
                 {
                     ApplicationArea = Suite;
                     Caption = 'Send A&pproval Request';
-                    Enabled = (NOT OpenApprovalEntriesExist) AND EnabledApprovalWorkflowsExist AND CanRequestApprovalForFlow;
+                    Enabled = (NOT OpenApprovalEntriesExist) and EnabledApprovalWorkflowsExist and CanRequestApprovalForFlow;
                     Image = SendApprovalRequest;
                     Promoted = true;
                     PromotedCategory = Category7;

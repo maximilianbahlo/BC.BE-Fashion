@@ -4,8 +4,6 @@
 /// </summary>
 page 5407507 "BET FN Scanpage"
 {
-    // beterna MTH 07.03.17 Anp. Caption
-
     ApplicationArea = All;
     Caption = 'Scanpage';
     Editable = false;
@@ -31,7 +29,7 @@ page 5407507 "BET FN Scanpage"
                         Editable = false;
                         Enabled = false;
                         Style = Strong;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     label("- Control scanning in packages of goods issue")
                     {
@@ -53,7 +51,7 @@ page 5407507 "BET FN Scanpage"
                         ApplicationArea = All;
                         Caption = '- Create package for goods issue';
                         Enabled = false;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     label("- Unpack from package")
                     {
@@ -115,9 +113,10 @@ page 5407507 "BET FN Scanpage"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    BETFNScanpageControlScng: Page "BET FN Scanpage Control Scng";
                 begin
-                    Clear(ScanformControlScanning_GP);
-                    ScanformControlScanning_GP.Run();
+                    BETFNScanpageControlScng.Run();
                 end;
             }
             action(CreatePackage_N)
@@ -131,9 +130,10 @@ page 5407507 "BET FN Scanpage"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    BETFNScanpageCreatePackage: Page "BET FN Scanpage Create Package";
                 begin
-                    Clear(ScanformCreatePackage_GP);
-                    ScanformCreatePackage_GP.Run();
+                    BETFNScanpageCreatePackage.Run();
                 end;
             }
             action(RetoureScan_N)
@@ -147,9 +147,10 @@ page 5407507 "BET FN Scanpage"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    BETFNScanpageReturnScng: Page "BET FN Scanpage Return Scng";
                 begin
-                    Clear(ScanformRetoureScanning_GP);
-                    ScanformRetoureScanning_GP.Run();
+                    BETFNScanpageReturnScng.Run();
                 end;
             }
             action(PackageWeighing_N)
@@ -163,9 +164,10 @@ page 5407507 "BET FN Scanpage"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    BETFNScanpagePackageWeight: Page "BET FN Scanpage Package Weight";
                 begin
-                    Clear(ScanformPackageWeighing_GP);
-                    ScanformPackageWeighing_GP.Run();
+                    BETFNScanpagePackageWeight.Run();
                 end;
             }
             action(PackageTracking_N)
@@ -179,9 +181,10 @@ page 5407507 "BET FN Scanpage"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    BETFNScanpagePackageTrkg: Page "BET FN Scanpage Package Trkg";
                 begin
-                    Clear(ScanpagePackageTracking_GP);
-                    ScanpagePackageTracking_GP.Run();
+                    BETFNScanpagePackageTrkg.Run();
                 end;
             }
             #region [pmde]
@@ -196,9 +199,10 @@ page 5407507 "BET FN Scanpage"
                 ApplicationArea = All;
 
                 trigger OnAction()
+                var
+                    BETFNScnpRepackMultiOrder: Page "BET FN Scnp Repack Multi Order";
                 begin
-                    Clear(ScanPageRepackMultiOrder_GP);
-                    ScanPageRepackMultiOrder_GP.Run();
+                    BETFNScnpRepackMultiOrder.Run();
                 end;
             }
             action("Repack &One Item Orders")
@@ -212,9 +216,10 @@ page 5407507 "BET FN Scanpage"
                 ApplicationArea = All;
 
                 trigger OnAction()
+                var
+                    BETFNScnpRepackOneItemOrd: Page "BET FN Scnp Repack One ItemOrd";
                 begin
-                    //CLEAR(ScanPageRepackOneItemOrder_GP);
-                    //ScanPageRepackOneItemOrder_GP.RUN;
+                    BETFNScnpRepackOneItemOrd.Run();
                 end;
             }
             #endregion [pmde]
@@ -229,9 +234,10 @@ page 5407507 "BET FN Scanpage"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    BETFNScanpagePackageStats: Page "BET FN Scanpage Package Stats";
                 begin
-                    Clear(ScanformPackStatistic_GP);
-                    ScanformPackStatistic_GP.Run();
+                    BETFNScanpagePackageStats.Run();
                 end;
             }
             action(Statistic_N)
@@ -246,9 +252,10 @@ page 5407507 "BET FN Scanpage"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    BETFNScnpWhseShptStats: Page "BET FN Scnp Whse Shpt Stats";
                 begin
-                    Clear(ScanformStatistic_GP);
-                    ScanformStatistic_GP.Run();
+                    BETFNScnpWhseShptStats.Run();
                 end;
             }
             action(PostWhse_N)
@@ -262,23 +269,13 @@ page 5407507 "BET FN Scanpage"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    BETFNScanpageWhseShptPost: Page "BET FN Scanpage Whse Shpt Post";
                 begin
-                    Clear(ScanPagePostWhse_GP);
-                    ScanPagePostWhse_GP.Run();
+                    BETFNScanpageWhseShptPost.Run();
                 end;
             }
         }
     }
-
-    var
-        ScanformCreatePackage_GP: Page "BET FN Scanpage Create Package";
-        ScanformControlScanning_GP: Page "BET FN Scanpage Control Scng";
-        ScanformRetoureScanning_GP: Page "BET FN Scanpage Return Scng";
-        ScanformPackageWeighing_GP: Page "BET FN Scanpage Package Weight";
-        ScanformStatistic_GP: Page "BET FN Scnp Whse Shpt Stats";
-        ScanformPackStatistic_GP: Page "BET FN Scanpage Package Stats";
-        ScanpagePackageTracking_GP: Page "BET FN Scanpage Package Trkg";
-        ScanPagePostWhse_GP: Page "BET FN Scanpage Whse Shpt Post";
-        ScanPageRepackMultiOrder_GP: Page "BET FN Scnp Repack Multi Order";
 }
 

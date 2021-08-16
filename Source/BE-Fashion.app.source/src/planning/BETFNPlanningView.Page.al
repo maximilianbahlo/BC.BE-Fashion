@@ -1638,7 +1638,7 @@ page 5138653 "BET FN Planning View"
         I5Visible_G := PlanDocLevel_PT."Index Code 5" <> '';
         I6Visible_G := PlanDocLevel_PT."Index Code 6" <> '';
 
-        Visible001_G := false;    //"Vgl. VK Umsatz Entw. %Visible" := FALSE;
+        Visible001_G := false;    //"Vgl. VK Umsatz Entw. %Visible" := false;
         Visible002_G := false;
 
         if not PlanDoc_LT."Use Global Layout" then begin
@@ -2025,15 +2025,15 @@ page 5138653 "BET FN Planning View"
     begin
         //### Ebenen-Buttons aktualisieren
         /*
-        if not CheckLevelExist(-1) THEN     //### gibt es eine Ebene weiter unten
+        if not CheckLevelExist(-1) then     //### gibt es eine Ebene weiter unten
           LevelDownEnable_G := FALSE
-        ELSE
-          LevelDownEnable_G := TRUE;
+        else
+          LevelDownEnable_G := true;
         
-        if not CheckLevelExist(1) THEN      //### gibt es eine Ebene weiter oben
+        if not CheckLevelExist(1) then      //### gibt es eine Ebene weiter oben
           LevelUpEnable_G := FALSE
-        ELSE
-          LevelUpEnable_G := TRUE;
+        else
+          LevelUpEnable_G := true;
         */
 
         //### wenn Datumsebene angezeigt wird, dann nur Button anzeigen, wenn keine automatische Filterung an ist:
@@ -2085,7 +2085,7 @@ page 5138653 "BET FN Planning View"
         SetMarginEditable(true);
 
         Rec.FilterGroup(2);
-        //EVALUATE(DocNo_L, GetFilter("Planning Document No."));
+        //Evaluate(DocNo_L, GetFilter("Planning Document No."));
         PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
         Rec.FilterGroup(0);
         //PlanDoc_LT.Get(DocNo_L);
@@ -2164,7 +2164,7 @@ page 5138653 "BET FN Planning View"
         SetMarginEditable(true);
 
         Rec.FilterGroup(2);
-        //EVALUATE(DocNo_L, GetFilter("Planning Document No."));
+        //Evaluate(DocNo_L, GetFilter("Planning Document No."));
         PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
         Rec.FilterGroup(0);
         //PlanDoc_LT.Get(DocNo_L);

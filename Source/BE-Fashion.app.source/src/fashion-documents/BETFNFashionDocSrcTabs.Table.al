@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -64,4 +63,3 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
     {
     }
 }
-#endif

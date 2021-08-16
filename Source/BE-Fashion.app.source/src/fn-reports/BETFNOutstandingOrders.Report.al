@@ -346,7 +346,7 @@ report 5079360 "BET FN Outstanding Orders"
         if not PurchaseLine2_LT.IsEmpty() then begin
 
             //BEDAV CLI 08.04.16...
-            //statt:  PurchaseLine2_LT.CALCSUMS(Quantity,"Outstanding Quantity","Outstanding Amount","Quantity (Single)");
+            //statt:  PurchaseLine2_LT.CalcSums(Quantity,"Outstanding Quantity","Outstanding Amount","Quantity (Single)");
             PurchaseLine2_LT.CalcSums(Quantity, "Outstanding Quantity", "Outstanding Amount");
             //BEDAV CLI 08.04.16...
 

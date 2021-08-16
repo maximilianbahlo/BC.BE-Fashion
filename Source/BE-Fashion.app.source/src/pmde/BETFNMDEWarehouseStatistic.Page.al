@@ -82,7 +82,7 @@ page 5407692 "BET FN MDE Warehouse Statistic"
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     ToolTip = 'Specifies the quantity to pack.';
                 }
             }

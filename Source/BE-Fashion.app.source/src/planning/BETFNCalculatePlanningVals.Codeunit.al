@@ -87,7 +87,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                                     //### BEDAV LINK 120326
                                 end else
                                     ;
-                                //IF "Plan Cost of Sales" <> 0 THEN
+                                //if "Plan Cost of Sales" <> 0 then
                                 //  Error(Text008);
                                 //### VK PÄ aus Kalk:
                                 //### BEDAV LINK 120326:
@@ -334,7 +334,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                                     BerechneVKausEKundSP(PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales %");
                                 end else
                                     ;
-                                //IF "Plan Sales Amount" <> 0 THEN
+                                //if "Plan Sales Amount" <> 0 then
                                 //  Error(Text008);
                                 //### VK PÄ aus Kalk:
                                 //### BEDAV LINK 120326:
@@ -1522,7 +1522,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
             //"Plan Sp% Endbestand" := ("Plan VK Endbestand" - "Plan EK Endbestand") / "Plan EK Endbestand" * 100
             BerechneSPausVKundEK(PlanView_RT."Plan Calc. Closing Inv. %", PlanView_RT."Plan Sales Closing Inv.", PlanView_RT."Plan Cost Closing Inv.")
         else
-            //IF Round("Plan VK Endbestand", 0.01) <> 0 THEN
+            //if Round("Plan VK Endbestand", 0.01) <> 0 then
             PlanView_RT."Plan Calc. Closing Inv. %" := 0;
     end;
 

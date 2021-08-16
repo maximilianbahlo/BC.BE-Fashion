@@ -123,7 +123,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                         Caption = 'Document No.';
                         Editable = false;
                         Style = Strong;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     field("Cust. No."; CustNo_G)
                     {
@@ -132,7 +132,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                         Caption = 'Customer No.';
                         Editable = false;
                         Style = Strong;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
@@ -150,7 +150,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                         DecimalPlaces = 0 : 5;
                         Editable = false;
                         Style = Strong;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     field("Last Package No."; LastPackageNo_G)
                     {

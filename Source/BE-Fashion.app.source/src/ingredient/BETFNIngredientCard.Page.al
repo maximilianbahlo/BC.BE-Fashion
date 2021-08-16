@@ -36,7 +36,7 @@ page 5138672 "BET FN Ingredient Card"
                     Tooltip = 'Specifies the No.';
                     Importance = Promoted;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnAssistEdit()
                     var

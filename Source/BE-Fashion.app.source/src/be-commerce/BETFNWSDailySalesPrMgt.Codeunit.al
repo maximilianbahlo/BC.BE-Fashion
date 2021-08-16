@@ -122,6 +122,7 @@ codeunit 5407548 "BET FN WS Daily Sales Pr Mgt"
                                                           '',
                                                           ItemVariant_LT."Item No.",
                                                           ItemVariant_LT,
+                                                           '',
                                                           CustomerPriceGroup_LT."BET FN Currency Code",
                                                            '',
                                                           WebshopPropertiesAssigned_LT."Customer Price Group",   // WebshopPropertiesAssigned_LT."Destination Code 1",

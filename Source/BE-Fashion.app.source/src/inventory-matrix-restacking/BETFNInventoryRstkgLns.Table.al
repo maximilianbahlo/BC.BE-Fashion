@@ -254,7 +254,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         MailCULoc.AddBodyline(Text70102D);
         MailCULoc.AddBodyline(FORMAT(CR));
         MailCULoc.AddBodyline(FORMAT(CR));
-        CompanyInfoLoc.GET;
+        CompanyInfoLoc.Get();
         MailCULoc.AddBodyline('       ' + recPar.Name +'       (' + recPar.Code+')');
         MailCULoc.AddBodyline(FORMAT(CR));
         MailCULoc.AddBodyline(FORMAT(CR));
@@ -279,7 +279,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         //MailCULoc.AddBodyline(PurchaserLoc.Name);
         
         MailCULoc.NewMessage(recPar."E-Mail",'','Umschichtung','',PurchAndPaySetupLoc."PDF String Create Reg. Restack" +
-                             Format(recPar.Code + USERID + DELCHR(FORMAT(WORKDATE),'=','.')) + '.pdf',FALSE);
+                             Format(recPar.Code + USERID + DELCHR(FORMAT(WORKDATE),'=','.')) + '.pdf',false);
         
         
         Window_L.Close();

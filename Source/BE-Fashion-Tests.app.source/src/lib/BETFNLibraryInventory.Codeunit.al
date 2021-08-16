@@ -83,9 +83,9 @@ codeunit 92001 "BET FN Library - Inventory"
 
         // Sales Price - V16
         CustomerPriceGroup.Get('RETAIL');
-        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", RandomRetailSalesPrice);
+        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", RandomRetailSalesPrice, RandomRetailSalesPrice);
         CustomerPriceGroup.Get('WS');
-        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'WS', Item."No.", RandomWSSalesPrice);
+        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'WS', Item."No.", RandomWSSalesPrice, RandomWSSalesPrice);
     end;
 
     /// <summary>
@@ -859,7 +859,8 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <param name="AssetNo"></param>
     /// <param name="PriceStatus"></param>
     /// <param name="UnitPrice"></param>
-    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal)
+    /// <param name="SuggestedUnitPrice"></param>
+    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
     begin
         LibraryPriceCalculation.CreatePriceHeader(
     PriceListHeader, PriceType, SourceType, SourceNo);
@@ -868,6 +869,29 @@ codeunit 92001 "BET FN Library - Inventory"
             PriceAssetType, AssetNo);
         PriceListLine."Unit Price" := UnitPrice;
         PriceListLine.Status := PriceStatus;
+        PriceListLine."BET FN Suggested Retail Price" := SuggestedUnitPrice;
+        PriceListLine.Modify();
+    end;
+
+    /// <summary>
+    /// Create price list header with a single line for the given params
+    /// </summary>
+    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
+    begin
+        LibraryPriceCalculation.CreatePriceHeader(PriceListHeader, PriceType, SourceType, SourceNo);
+        PriceListHeader.Validate("Starting Date", StartingDate);
+        PriceListHeader.Validate("Ending Date", EndingDate);
+        PriceListHeader.Modify();
+
+        LibraryPriceCalculation.CreateSalesPriceLine(PriceListLine,
+                                                    PriceListHeader.Code,
+                                                    PriceListHeader."Source Type",
+                                                    PriceListHeader."Source No.",
+                                                    PriceAssetType,
+                                                    AssetNo);
+        PriceListLine."Unit Price" := UnitPrice;
+        PriceListLine.Status := PriceStatus;
+        PriceListLine."BET FN Suggested Retail Price" := SuggestedUnitPrice;
         PriceListLine.Modify();
     end;
 
@@ -880,9 +904,17 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <param name="SourceNo"></param>
     /// <param name="ItemNo"></param>
     /// <param name="UnitPrice"></param>
-    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; UnitPrice: Decimal)
+    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
     begin
-        CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice);
+        CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice, SuggestedUnitPrice);
+    end;
+
+    /// <summary>
+    /// Create an active sales price list for an item.
+    /// </summary>
+    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
+    begin
+        CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice, SuggestedUnitPrice, StartingDate, EndingDate);
     end;
 
     procedure CreateItemCategorySizeRun(var BETFNItemCategorySizeRun: Record "BET FN Item Category Size Run"; ItemCategoryCode: Code[20]; SizeRunCode: Code[10])

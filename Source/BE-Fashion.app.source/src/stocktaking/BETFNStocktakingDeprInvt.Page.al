@@ -27,7 +27,7 @@ page 5079353 "BET FN Stocktaking Depr Invt"
                     Tooltip = 'Specifies the No.';
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
@@ -47,7 +47,7 @@ page 5079353 "BET FN Stocktaking Depr Invt"
                     Tooltip = 'Specifies the Season Age Group.';
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -81,7 +81,7 @@ page 5079353 "BET FN Stocktaking Depr Invt"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Item Category Text"; Rec."Item Category Text")
                 {

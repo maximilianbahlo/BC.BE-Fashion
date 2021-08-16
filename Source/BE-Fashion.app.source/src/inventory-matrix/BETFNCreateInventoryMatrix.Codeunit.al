@@ -1060,7 +1060,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 for i_L := InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 1") to
                             //FN ROP 12.06.18...
                             InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 40") do begin
-                    //statt:InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 20") DO
+                    //statt:InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 20") do
                     // ...FN ROP 12.06.18
                     Count_L := Count_L + 1;
                     Item_LT.Get(InventoryMatrix_PT."Item No.");
@@ -1157,7 +1157,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         for i_L := InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 1") to
                     //FN ROP 12.06.18...
                     InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 40") do begin
-            //statt:InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 20") DO
+            //statt:InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 20") do
             // ...FN ROP 12.06.18
             Count_L := Count_L + 1;
             FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + Count_L - 1);
@@ -1420,17 +1420,17 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         ItemLedgerEntry_LT.Reset();
         ItemLedgerEntry_LT.SetCurrentKey("Item No.",Open);
         ItemLedgerEntry_LT.SetRange("Item No.",ItemNo_P);
-        ItemLedgerEntry_LT.SetRange(Open,TRUE);
+        ItemLedgerEntry_LT.SetRange(Open,true);
         ItemLedgerEntry_LT.SetFilter("Location Code",InventoryMatrixFilter_PT.GetFilter("Location Filter"));
         
-        IF Colour_P <> '' THEN
+        if Colour_P <> '' then
           ItemLedgerEntry_LT.SetRange(Colour,Colour_P);
-        IF SizeRun_P <> '' THEN
+        if SizeRun_P <> '' then
           ItemLedgerEntry_LT.SetRange("Size Run",SizeRun_P);
-        IF LocationCode_P <> '' THEN
+        if LocationCode_P <> '' then
           ItemLedgerEntry_LT.SetRange("Location Code",LocationCode_P);
         
-        exit(NOT ItemLedgerEntry_LT.ISEMPTY);
+        exit(NOT ItemLedgerEntry_LT.IsEmpty());
         */
         // ... BEDAV FN BSF 09.07.2015
 

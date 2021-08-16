@@ -1,32 +1,34 @@
 /// <summary>
-/// [pmde]
-/// Modules:
+/// Provides functionality for MDE general processes.
+/// 
+/// Modules: [pmde]
 /// </summary>
 codeunit 5407666 "BET FN MDE General Mgt"
 {
-    // Beterna SFI 22.06.20 BIN IS empty, Get Next Bin
-
     trigger OnRun()
     begin
     end;
 
-
-    procedure WhatIsScanned(Value_P: Code[20]): Integer
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Value"></param>
+    /// <returns></returns>
+    procedure WhatIsScanned(Value: Code[20]): Enum "BET FN MDE Scanned Value"
     var
-        Bin_LT: Record Bin;
-        EAN_LT: Record "BET FN EAN";
-        ItemCrossReference_LT: Record "Item Cross Reference";
-        ItemReference_LT: Record "Item Reference";
-        PackageHeader_LT: Record "BET FN Package Header";
-        PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header";
-        PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
-        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
-        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        DecimalBuffer_L: Decimal;
+        Bin: Record Bin;
+        BETFNEAN: Record "BET FN EAN";
+        ItemCrossReference: Record "Item Cross Reference";
+        ItemReference: Record "Item Reference";
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        WarehouseEmployee: Record "Warehouse Employee";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        BETFNPackageHeader: Record "BET FN Package Header";
+        BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header";
+        BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line";
+        DecimalBuffer: Decimal;
     begin
-
         // 0 --> kein richtiger Code
         // 1 --> Lageraktivität und WA
         // 2 --> Stellplatz
@@ -39,675 +41,869 @@ codeunit 5407666 "BET FN MDE General Mgt"
         // 9--> Behälternummer (Multi Kom)
 
         // Lageraktivität
-        if (StrLen(Value_P) <= MaxStrLen(WarehouseActivityHeader_LT."No.")) then begin
-            Clear(WarehouseActivityHeader_LT);
-            WarehouseActivityHeader_LT.SetRange("No.", Value_P);
-            if not WarehouseActivityHeader_LT.IsEmpty() then begin
-                exit(1);
-            end;
+        if (StrLen(Value) <= MaxStrLen(WarehouseActivityHeader."No.")) then begin
+            Clear(WarehouseActivityHeader);
+            WarehouseActivityHeader.SetRange("No.", Value);
+            if not WarehouseActivityHeader.IsEmpty() then
+                exit(Enum::"BET FN MDE Scanned Value"::WAH);
         end;
 
-        Clear(WarehouseActivityLine_LT);
-        WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
-        WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
-        WarehouseActivityLine_LT.SetRange("Whse. Document No.", Value_P);
-        if not WarehouseActivityLine_LT.IsEmpty() then begin
-            exit(1);
-        end;
+        Clear(WarehouseActivityLine);
+        WarehouseActivityLine.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
+        WarehouseActivityLine.SetRange("Whse. Document Type", WarehouseActivityLine."Whse. Document Type"::Shipment);
+        WarehouseActivityLine.SetRange("Whse. Document No.", Value);
+        if not WarehouseActivityLine.IsEmpty() then
+            exit(Enum::"BET FN MDE Scanned Value"::WAH);
 
         // Stellplatz
-        if (StrLen(Value_P) <= MaxStrLen(Bin_LT.Code)) then begin
-            Clear(Bin_LT);
-            Bin_LT.SetRange(Code, Value_P);
-            if not Bin_LT.IsEmpty() then begin
-                exit(2);
-            end;
+        if (StrLen(Value) <= MaxStrLen(Bin.Code)) then begin
+            Clear(Bin);
+            Bin.SetRange(Code, Value);
+            if not Bin.IsEmpty() then
+                exit(Enum::"BET FN MDE Scanned Value"::Bin);
         end;
 
         // EAN
-        if (StrLen(Value_P) <= MaxStrLen(EAN_LT.Code)) then begin
-            if EAN_LT.Get(Value_P) then begin
-                exit(3);
-            end;
-        end;
+        if (StrLen(Value) <= MaxStrLen(BETFNEAN.Code)) then
+            if BETFNEAN.Get(Value) then
+                exit(Enum::"BET FN MDE Scanned Value"::EAN);
 
         // Lagerort
-        if StrLen(Value_P) <= MaxStrLen(WarehouseEmployee_LT."Location Code") then begin
-            if WarehouseEmployee_LT.Get(UserId, Value_P) then begin
-                exit(4);
-            end;
-        end;
+        if StrLen(Value) <= MaxStrLen(WarehouseEmployee."Location Code") then
+            if WarehouseEmployee.Get(UserId(), Value) then
+                exit(Enum::"BET FN MDE Scanned Value"::Location);
 
         // 8 - Kommissionierwagen
-        if (StrLen(Value_P) <= MaxStrLen(PickingCarriageHeader_PT."No.")) then begin
-            Clear(PickingCarriageHeader_PT);
-            if PickingCarriageHeader_PT.Get(Value_P) then begin
-                exit(8);
-            end;
+        if (StrLen(Value) <= MaxStrLen(BETFNPickingCarriageHeader."No.")) then begin
+            Clear(BETFNPickingCarriageHeader);
+            if BETFNPickingCarriageHeader.Get(Value) then
+                exit(Enum::"BET FN MDE Scanned Value"::"Picking Trolley");
         end;
 
         // 9 --> Behälternummer
-        if (StrLen(Value_P) <= MaxStrLen(PickingCarriageLine_LT.Barcode)) then begin
-            Clear(PickingCarriageLine_LT);
-            PickingCarriageLine_LT.SetCurrentKey(Barcode);
-            PickingCarriageLine_LT.SetRange(Barcode, Value_P);
-            if PickingCarriageLine_LT.FindSet() then begin
-                exit(9);
-            end;
+        if (StrLen(Value) <= MaxStrLen(BETFNPickingCarriageLine.Barcode)) then begin
+            Clear(BETFNPickingCarriageLine);
+            BETFNPickingCarriageLine.SetCurrentKey(Barcode);
+            BETFNPickingCarriageLine.SetRange(Barcode, Value);
+            if BETFNPickingCarriageLine.FindSet() then
+                exit(Enum::"BET FN MDE Scanned Value"::Container);
         end;
 
 
-        ItemCrossReference_LT.Reset();
-        ItemCrossReference_LT.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
-        ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
-        ItemCrossReference_LT.SetRange("Cross-Reference No.", Value_P);
-        if ItemCrossReference_LT.Count() = 1 then
-            exit(3);  //wie EAN behandeln
+        ItemCrossReference.Reset();
+        ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
+        ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
+        ItemCrossReference.SetRange("Cross-Reference No.", Value);
+        if ItemCrossReference.Count() = 1 then
+            exit(Enum::"BET FN MDE Scanned Value"::EAN);  //wie EAN behandeln
 
-        ItemReference_LT.Reset();
-        ItemReference_LT.SetCurrentKey("Reference Type", "Reference No.");
-        ItemReference_LT.SetRange("Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
-        ItemReference_LT.SetRange("Reference No.", Value_P);
-        if ItemReference_LT.Count() = 1 then
-            exit(3);  //wie EAN behandeln
+        ItemReference.Reset();
+        ItemReference.SetCurrentKey("Reference Type", "Reference No.");
+        ItemReference.SetRange("Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
+        ItemReference.SetRange("Reference No.", Value);
+        if ItemReference.Count() = 1 then
+            exit(Enum::"BET FN MDE Scanned Value"::EAN);  //wie EAN behandeln
 
-        if Evaluate(DecimalBuffer_L, Value_P) and
-            (DecimalBuffer_L < 99999)
-        then
-            exit(5);
+        if Evaluate(DecimalBuffer, Value) and (DecimalBuffer < 99999) then
+            exit(Enum::"BET FN MDE Scanned Value"::Quantity);
 
-        if (StrLen(Value_P) <= MaxStrLen(PackageHeader_LT."No.")) then begin
-            if PackageHeader_LT.Get(Value_P) then begin
-                exit(6);
-            end;
-        end;
+        if (StrLen(Value) <= MaxStrLen(BETFNPackageHeader."No.")) then
+            if BETFNPackageHeader.Get(Value) then
+                exit(Enum::"BET FN MDE Scanned Value"::Package);
 
-        if (StrLen(Value_P) <= MaxStrLen(WarehouseReceiptHeader_LT."No.")) then begin
-            if WarehouseReceiptHeader_LT.Get(Value_P) then begin
-                exit(7);
-            end;
-        end;
+        if (StrLen(Value) <= MaxStrLen(WarehouseReceiptHeader."No.")) then
+            if WarehouseReceiptHeader.Get(Value) then
+                exit(Enum::"BET FN MDE Scanned Value"::"Whse. Receipt");
 
         // kein richtiger Code
-        exit(0);
+        exit(Enum::"BET FN MDE Scanned Value"::Error);
     end;
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Barcode"></param>
+    /// <param name="ItemVariant2"></param>
+    /// <returns></returns>
     [Obsolete('Replaced by GetItemReferenceNo().', '17.0')]
-    procedure GetItemVariantFromBarcode(Barcode_P: Code[20]; var ItemVariant_PT: Record "Item Variant"): Boolean
+    procedure GetItemVariantFromBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
-        ItemCrossReference_LT: Record "Item Cross Reference";
-        ItemVariant_LT: Record "Item Variant";
+        ItemCrossReference: Record "Item Cross Reference";
+        ItemVariant: Record "Item Variant";
+        BETFNEAN: Record "BET FN EAN";
     begin
-        if EAN_LT.Get(Barcode_P) then begin
-            ItemVariant_PT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
+        if BETFNEAN.Get(Barcode) then begin
+            ItemVariant2.Get(BETFNEAN."Item No.", BETFNEAN."Variant Code");
             exit(true);
         end;
 
-        ItemCrossReference_LT.Reset();
-        ItemCrossReference_LT.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
-        ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
-        ItemCrossReference_LT.SetRange("Cross-Reference No.", Barcode_P);
-        if ItemCrossReference_LT.Count = 1 then begin //gescannter Barcode muss eindeutig sein
-            ItemCrossReference_LT.FindFirst();
+        ItemCrossReference.Reset();
+        ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
+        ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
+        ItemCrossReference.SetRange("Cross-Reference No.", Barcode);
+        if ItemCrossReference.Count() = 1 then begin //gescannter Barcode muss eindeutig sein
+            ItemCrossReference.FindFirst();
             //beterna DS MG 06.04.18... #277
-            ItemVariant_PT.Get(ItemCrossReference_LT."Item No.", ItemCrossReference_LT."Variant Code");
+            ItemVariant2.Get(ItemCrossReference."Item No.", ItemCrossReference."Variant Code");
             exit(true);
         end;
 
-        if CopyStr(Barcode_P, 1, 1) = 'P' then begin
-            ItemCrossReference_LT.Reset();
-            ItemCrossReference_LT.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
-            ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
-            ItemCrossReference_LT.SetFilter("Cross-Reference No.", '%1', CopyStr(Barcode_P, 1, StrLen(Barcode_P) - 1) + '*');
-            if ItemCrossReference_LT.Count = 1 then begin //gescannter Barcode muss eindeutig sein
-                ItemCrossReference_LT.FindFirst();
-                ItemVariant_PT.Get(ItemCrossReference_LT."Item No.", ItemCrossReference_LT."Variant Code");
+        if CopyStr(Barcode, 1, 1) = 'P' then begin
+            ItemCrossReference.Reset();
+            ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
+            ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
+            ItemCrossReference.SetFilter("Cross-Reference No.", '%1', CopyStr(Barcode, 1, StrLen(Barcode) - 1) + '*');
+            if ItemCrossReference.Count() = 1 then begin //gescannter Barcode muss eindeutig sein
+                ItemCrossReference.FindFirst();
+                ItemVariant2.Get(ItemCrossReference."Item No.", ItemCrossReference."Variant Code");
                 exit(true);
             end;
         end;
         exit(false);
     end;
 
-    procedure GetItemVariantFromItemReferenceBarcode(Barcode_P: Code[20]; var ItemVariant_PT: Record "Item Variant"): Boolean
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Barcode"></param>
+    /// <param name="ItemVariant2"></param>
+    /// <returns></returns>
+    procedure GetItemVariantFromItemReferenceBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
-        ItemReference_LT: Record "Item Reference";
-        ItemVariant_LT: Record "Item Variant";
+        ItemReference: Record "Item Reference";
+        ItemVariant: Record "Item Variant";
+        BETFNEAN: Record "BET FN EAN";
     begin
-        if EAN_LT.Get(Barcode_P) then begin
-            ItemVariant_PT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
+        if BETFNEAN.Get(Barcode) then begin
+            ItemVariant2.Get(BETFNEAN."Item No.", BETFNEAN."Variant Code");
             exit(true);
         end;
 
-        ItemReference_LT.Reset();
-        ItemReference_LT.SetCurrentKey("Reference Type", "Reference No.");
-        ItemReference_LT.SetRange("Reference Type", ItemReference_LT."Reference Type"::"Bar Code");
-        ItemReference_LT.SetRange("Reference No.", Barcode_P);
-        if ItemReference_LT.FindFirst() and (ItemReference_LT.Next() = 0) then begin //gescannter Barcode muss eindeutig sein
-            ItemVariant_PT.Get(ItemReference_LT."Item No.", ItemReference_LT."Variant Code");
+        ItemReference.Reset();
+        ItemReference.SetCurrentKey("Reference Type", "Reference No.");
+        ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
+        ItemReference.SetRange("Reference No.", Barcode);
+        if ItemReference.FindFirst() and (ItemReference.Next() = 0) then begin //gescannter Barcode muss eindeutig sein
+            ItemVariant2.Get(ItemReference."Item No.", ItemReference."Variant Code");
             exit(true);
         end;
         exit(false);
     end;
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ItemVariant_PT"></param>
+    /// <param name="BarCode_P"></param>
+    /// <param name="BarcodeType_P"></param>
     [Obsolete('Replaced by GetBarcodeFromItemVariant2().', '17.0')]
-    procedure GetBarcodeFromItemVariant(var ItemVariant_PT: Record "Item Variant"; var BarCode_P: Code[20]; var BarcodeType_P: Option " ",EAN,"Barcode Cross Reference")
+    procedure GetBarcodeFromItemVariant(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Option " ",EAN,"Barcode Cross Reference")
     var
-        EAN_LT: Record "BET FN EAN";
-        ItemCrossReference_LT: Record "Item Cross Reference";
+        BETFNEAN: Record "BET FN EAN";
+        ItemCrossReference: Record "Item Cross Reference";
     begin
-        EAN_LT.Reset();
-        EAN_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-        EAN_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
-        EAN_LT.SetRange("Variant Code", ItemVariant_PT.Code);
-        if EAN_LT.FindLast() then begin
-            BarCode_P := EAN_LT.Code;
-            BarcodeType_P := BarcodeType_P::EAN;
+        BETFNEAN.Reset();
+        BETFNEAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
+        BETFNEAN.SetRange("Item No.", ItemVariant."Item No.");
+        BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
+        if BETFNEAN.FindLast() then begin
+            Barcode := BETFNEAN.Code;
+            BarcodeType := BarcodeType::EAN;
             exit;
         end else begin
-
-            ItemCrossReference_LT.Reset();
-            ItemCrossReference_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Cross-Reference Type", "Cross-Reference No.", "Discontinue Bar Code");
-            ItemCrossReference_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
-            ItemCrossReference_LT.SetRange("Variant Code", ItemVariant_PT.Code);
-            ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
-            if ItemCrossReference_LT.FindLast() then begin
-                BarCode_P := ItemCrossReference_LT."Cross-Reference No.";
-                BarcodeType_P := BarcodeType_P::"Barcode Cross Reference";
+            ItemCrossReference.Reset();
+            ItemCrossReference.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Cross-Reference Type", "Cross-Reference No.", "Discontinue Bar Code");
+            ItemCrossReference.SetRange("Item No.", ItemVariant."Item No.");
+            ItemCrossReference.SetRange("Variant Code", ItemVariant.Code);
+            ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
+            if ItemCrossReference.FindLast() then begin
+                Barcode := ItemCrossReference."Cross-Reference No.";
+                BarcodeType := BarcodeType::"Barcode Cross Reference";
                 exit;
             end;
         end;
 
         //wenn nichts gefunden wird dann Typ und Barcode zurücksetrzten
-        Clear(BarCode_P);
-        BarcodeType_P := BarcodeType_P::" ";
+        Clear(Barcode);
+        BarcodeType := BarcodeType::" ";
     end;
 
-    procedure GetBarcodeFromItemVariant2(var ItemVariant_PT: Record "Item Variant"; var BarCode_P: Code[20]; var BarcodeType_P: Option " ",EAN,"Barcode Item Reference")
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ItemVariant"></param>
+    /// <param name="Barcode"></param>
+    /// <param name="BarcodeType"></param>
+    procedure GetBarcodeFromItemVariant2(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Option " ",EAN,"Barcode Item Reference")
     var
-        EAN_LT: Record "BET FN EAN";
-        ItemReference_LT: Record "Item Reference";
+        ItemReference: Record "Item Reference";
+        BETFNEAN: Record "BET FN EAN";
     begin
-        EAN_LT.Reset();
-        EAN_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-        EAN_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
-        EAN_LT.SetRange("Variant Code", ItemVariant_PT.Code);
-        if EAN_LT.FindLast() then begin
-            BarCode_P := EAN_LT.Code;
-            BarcodeType_P := BarcodeType_P::EAN;
+        BETFNEAN.Reset();
+        BETFNEAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
+        BETFNEAN.SetRange("Item No.", ItemVariant."Item No.");
+        BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
+        if BETFNEAN.FindLast() then begin
+            Barcode := BETFNEAN.Code;
+            BarcodeType := BarcodeType::EAN;
             exit;
         end else begin
 
-            ItemReference_LT.Reset();
-            ItemReference_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Reference Type", "Reference No.");
-            ItemReference_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
-            ItemReference_LT.SetRange("Variant Code", ItemVariant_PT.Code);
-            ItemReference_LT.SetRange("Reference Type", ItemReference_LT."Reference Type"::"Bar Code");
-            if ItemReference_LT.FindLast() then begin
-                BarCode_P := ItemReference_LT."Reference No.";
-                BarcodeType_P := BarcodeType_P::"Barcode Item Reference";
+            ItemReference.Reset();
+            ItemReference.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Reference Type", "Reference No.");
+            ItemReference.SetRange("Item No.", ItemVariant."Item No.");
+            ItemReference.SetRange("Variant Code", ItemVariant.Code);
+            ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
+            if ItemReference.FindLast() then begin
+                Barcode := ItemReference."Reference No.";
+                BarcodeType := BarcodeType::"Barcode Item Reference";
                 exit;
             end;
         end;
 
         //wenn nichts gefunden wird dann Typ und Barcode zurücksetrzten
-        Clear(BarCode_P);
-        BarcodeType_P := BarcodeType_P::" ";
+        Clear(Barcode);
+        BarcodeType := BarcodeType::" ";
     end;
+
+    /// <summary>
+    /// Check Scan Value Format.
+    /// </summary>
+    /// <param name="Value">Scanned Value</param>
+    /// <param name="ErrorText">Error Text</param>
+    /// <returns>true if string format ok, false if string format not ok.</returns>
+    procedure CheckScanValueFormat(Value: Text; ErrorText: Text): Boolean
+    var
+        ScanValueTooLongErr: Label 'The scanned value "%1" is too long.';
+    begin
+        if Value = '' then begin
+            ErrorText := GetScanValueNotValid(Value);
+            exit(False);
+        end;
+
+        if StrLen(Value) > 20 then begin
+            ErrorText := StrSubstNo(ScanValueTooLongErr, Value);
+            exit(false);
+        end;
+
+        exit(true);
+    end;
+
+    #region GetLabelsAndMessages
+
+    /// <summary>
+    /// Returns error message text for a non valid barcode.
+    /// </summary>
+    /// <param name="Value"></param>
+    /// <returns>error message text for a non valid barcode.</returns>
+    procedure GetScanValueNotValid(Value: Text): Text
+    var
+        ScanValueNotValidErr: Label 'The scanned value "%1" is no valid barcode.', Comment = '%1: scanned value';
+    begin
+        exit(StrSubstNo(ScanValueNotValidErr, Value));
+    end;
+
+    /// <summary>
+    /// Returns scan EAN put box label for MDE.
+    /// </summary>
+    /// <returns>Scan EAN put box label for MDE</returns>
+    procedure GetScanEANLabel(): Text
+    var
+        ScanEANLbl: Label 'Scan EAN';
+    begin
+        exit(ScanEANLbl);
+    end;
+
+    /// <summary>
+    /// Returns scan bin put box label for MDE.
+    /// </summary>
+    /// <returns>Scan Bin put box label for MDE.</returns>
+    procedure GetScanBinLabel(): Text
+    var
+        ScanBinLbl: Label 'Scan Bin';
+    begin
+        exit(ScanBinLbl);
+    end;
+
+    /// <summary>
+    /// Returns error message text scan EAN first.
+    /// </summary>
+    /// <returns>Error Message Text</returns>
+    procedure GetScanEANFirstLabel(): Text
+    var
+        ScanEANFirstErr: Label 'Please scan a EAN code first';
+    begin
+        exit(ScanEANFirstErr);
+    end;
+
+    /// <summary>
+    /// Returns Error Message Text scan bin first.
+    /// </summary>
+    /// <returns>Error Message Text</returns>
+    procedure GetScanBinFirst(): Text
+    var
+        ScanBinFirstErr: Label 'Please scan a bin code first';
+    begin
+        exit(ScanBinFirstErr);
+    end;
+
+
+    /// <summary>
+    /// returns Error Message no variant found for barcode
+    /// </summary>
+    /// <param name="Value"></param>
+    /// <returns>Error Message Text</returns>
+    procedure GetNoVariantForEANError(Value: Text): Text
+    var
+        NoVariantFoundErr: Label 'No item variant found for scanned barcode "%1".', Comment = '%1: scanned barcode';
+    begin
+        exit(StrSubstNo(NoVariantFoundErr, Value));
+    end;
+
+    #endregion
 
     #region Lookup
 
-    procedure LookupWarehouseEmpoyee(var WarehouseEmployee_PT: Record "Warehouse Employee"; InputBarcode_P: Text): Boolean
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="WarehouseEmployee"></param>
+    /// <param name="InputBarcode"></param>
+    /// <returns></returns>
+    procedure LookupWarehouseEmpoyee(var WarehouseEmployee: Record "Warehouse Employee"; InputBarcode: Text): Boolean
     begin
-        if InputBarcode_P <> '' then begin
-            if not WarehouseEmployee_PT.Get(UserId, InputBarcode_P) then begin
+        if InputBarcode <> '' then begin
+            if not WarehouseEmployee.Get(UserId(), InputBarcode) then
                 exit(false);
-            end;
+
         end else begin
-            Clear(WarehouseEmployee_PT);
-            WarehouseEmployee_PT.SetRange("User ID", UserId);
-            if not (Page.RunModal(0, WarehouseEmployee_PT) = Action::LookupOK) then begin
+            Clear(WarehouseEmployee);
+            WarehouseEmployee.SetRange("User ID", UserId());
+            if not (Page.RunModal(0, WarehouseEmployee) = Action::LookupOK) then
                 exit(false);
-            end;
         end;
         exit(true);
     end;
 
-
-    procedure LookUpActivityHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; MDEProcess_PT: Record "BET FN MDE Process"; InputBarcode_P: Text; PickingType_P: Option "Single Order","Multi Order","One Item Order"): Boolean
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="WarehouseActivityHeader"></param>
+    /// <param name="BETFNMDEProcess"></param>
+    /// <param name="InputBarcode"></param>
+    /// <param name="BETFNPickingType"></param>
+    /// <returns></returns>
+    procedure LookUpActivityHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNMDEProcess: Record "BET FN MDE Process"; InputBarcode: Text; BETFNPickingType: Enum "BET FN Picking Type"): Boolean
     var
-        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
-        DiffPickDocuments_L: Integer;
-        NoOfDocumentsAllow_L: Integer;
-        DocsCounter_L: Integer;
-        EnoughDocs_L: Boolean;
-        CurrentLocMsg: Label 'Current Location is %1. Whse. Shipment %2 assigned to Location %3.', Comment = '%1 %2 %3';
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        TempWarehouseActivityHeader: Record "Warehouse Activity Header" temporary;
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        DiffPickDocuments: Integer;
+        NoOfDocumentsAllowed: Integer;
+        DocsCounter: Integer;
+        EnoughDocs: Boolean;
+        CurrentLocMsg: Label 'Current location is %1. Whse. Shipment %2 assigned to location %3.', Comment = '%1: location, %2: whse. shipment, %3: location';
     begin
-        BEWarehouseSetup_LT.Get();
-        NoOfDocumentsAllow_L := 0;
-        case PickingType_P of
-            PickingType_P::"Single Order":
-                NoOfDocumentsAllow_L := BEWarehouseSetup_LT."No.of.Whse. Activity(Single)";
-            PickingType_P::"Multi Order":
-                NoOfDocumentsAllow_L := BEWarehouseSetup_LT."No.of.Whse. Activity(Multi)";
-            PickingType_P::"One Item Order":
-                NoOfDocumentsAllow_L := BEWarehouseSetup_LT."No.of.Whse. Activity(Single)";
+        BETFNBEWarehouseSetup.Get();
+        NoOfDocumentsAllowed := 0;
+        case BETFNPickingType of
+            BETFNPickingType::"Single Order":
+                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Single)";
+            BETFNPickingType::"Multi Order":
+                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Multi)";
+            BETFNPickingType::"One Item Order":
+                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Single)";
         end;
 
-        if InputBarcode_P <> '' then begin
-            if not WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, InputBarcode_P) then begin
-                if not WarehouseShipmentHeader_LT.Get(InputBarcode_P) then begin
+        if InputBarcode <> '' then begin
+            if not WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::Pick, InputBarcode) then begin
+                if not WarehouseShipmentHeader.Get(InputBarcode) then
                     exit(false);
-                end;
-                if MDEProcess_PT."Location Code" <> '' then begin
-                    if WarehouseShipmentHeader_LT."Location Code" <> MDEProcess_PT."Location Code" then begin
-                        Message(CurrentLocMsg, WarehouseShipmentHeader_LT."No.", WarehouseShipmentHeader_LT."Location Code", MDEProcess_PT."Location Code");
+
+                if BETFNMDEProcess."Location Code" <> '' then begin
+                    if WarehouseShipmentHeader."Location Code" <> BETFNMDEProcess."Location Code" then begin
+                        Message(CurrentLocMsg, WarehouseShipmentHeader."No.", WarehouseShipmentHeader."Location Code", BETFNMDEProcess."Location Code");
                         exit(false);
                     end;
                 end;
-                Clear(WarehouseActivityLine_LT);
-                WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
-                WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
-                WarehouseActivityLine_LT.SetRange("Whse. Document No.", InputBarcode_P);
-                WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityLine_LT."Activity Type"::Pick);
-                if WarehouseActivityLine_LT.IsEmpty() then begin
+                Clear(WarehouseActivityLine);
+                WarehouseActivityLine.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
+                WarehouseActivityLine.SetRange("Whse. Document Type", WarehouseActivityLine."Whse. Document Type"::Shipment);
+                WarehouseActivityLine.SetRange("Whse. Document No.", InputBarcode);
+                WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityLine."Activity Type"::Pick);
+                if WarehouseActivityLine.IsEmpty() then
                     exit(false);
-                end;
-                WarehouseActivityLine_LT.FindSet();
+
+                WarehouseActivityLine.FindSet();
                 //prüfen, ob für einen WA vielleicht mehrer KommBelege existieren, dann auswählen!
-                DiffPickDocuments_L := 0;
+                DiffPickDocuments := 0;
                 repeat
-                    if not TempWarehouseActivityHeader_LTT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.") then begin
-                        TempWarehouseActivityHeader_LTT.Init();
-                        TempWarehouseActivityHeader_LTT.Type := WarehouseActivityLine_LT."Activity Type";
-                        TempWarehouseActivityHeader_LTT."No." := WarehouseActivityLine_LT."No.";
-                        TempWarehouseActivityHeader_LTT.Insert();
-                        WarehouseActivityHeader_PT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.");
-                        WarehouseActivityHeader_PT.Mark := true;
-                        DiffPickDocuments_L += 1;
+                    if not TempWarehouseActivityHeader.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.") then begin
+                        TempWarehouseActivityHeader.Init();
+                        TempWarehouseActivityHeader.Type := WarehouseActivityLine."Activity Type";
+                        TempWarehouseActivityHeader."No." := WarehouseActivityLine."No.";
+                        TempWarehouseActivityHeader.Insert();
+                        WarehouseActivityHeader.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.");
+                        WarehouseActivityHeader.Mark := true;
+                        DiffPickDocuments += 1;
                     end;
-                until WarehouseActivityLine_LT.Next() = 0;
+                until WarehouseActivityLine.Next() = 0;
                 //Auswählen?
-                if DiffPickDocuments_L > 1 then begin
-                    WarehouseActivityHeader_PT.MarkedOnly();
-                    WarehouseActivityHeader_PT.SetCurrentKey("Location Code", "Shipment Date");
-                    WarehouseActivityHeader_PT.SetFilter("Assigned User ID", '%1|%2', '', UserId);
-                    WarehouseActivityHeader_PT.SetRange(Type, WarehouseActivityHeader_PT.Type::Pick);
-                    case PickingType_P of
-                        PickingType_P::"Multi Order":
-                            WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Multi Order");
-                        PickingType_P::"Single Order":
-                            WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Single Order");
-                        PickingType_P::"One Item Order":
-                            WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"One Item Order");
+                if DiffPickDocuments > 1 then begin
+                    WarehouseActivityHeader.MarkedOnly();
+                    WarehouseActivityHeader.SetCurrentKey("Location Code", "Shipment Date");
+                    WarehouseActivityHeader.SetFilter("Assigned User ID", '%1|%2', '', UserId());
+                    WarehouseActivityHeader.SetRange(Type, WarehouseActivityHeader.Type::Pick);
+                    case BETFNPickingType of
+                        BETFNPickingType::"Multi Order":
+                            WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"Multi Order");
+                        BETFNPickingType::"Single Order":
+                            WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"Single Order");
+                        BETFNPickingType::"One Item Order":
+                            WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"One Item Order");
                     end;
-                    if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader_PT) = Action::LookupOK) then begin
-                        Clear(WarehouseActivityHeader_PT);
+                    if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader) = Action::LookupOK) then begin
+                        Clear(WarehouseActivityHeader);
                         exit(false);
                     end;
                 end else begin
-                    Clear(WarehouseActivityHeader_PT);
-                    WarehouseActivityHeader_PT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.");
+                    Clear(WarehouseActivityHeader);
+                    WarehouseActivityHeader.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.");
                 end;
             end;
         end else begin
-            if MDEProcess_PT."Location Code" <> '' then
-                WarehouseActivityHeader_PT.SetRange("Location Code", MDEProcess_PT."Location Code");
+            if BETFNMDEProcess."Location Code" <> '' then
+                WarehouseActivityHeader.SetRange("Location Code", BETFNMDEProcess."Location Code");
 
-            WarehouseActivityHeader_PT.SetCurrentKey("Location Code", "Shipment Date");
-            WarehouseActivityHeader_PT.SetRange(Type, WarehouseActivityHeader_PT.Type::Pick);
-            case PickingType_P of
-                PickingType_P::"Multi Order":
-                    WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Multi Order");
-                PickingType_P::"Single Order":
-                    WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Single Order");
-                PickingType_P::"One Item Order":
-                    WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"One Item Order");
+            WarehouseActivityHeader.SetCurrentKey("Location Code", "Shipment Date");
+            WarehouseActivityHeader.SetRange(Type, WarehouseActivityHeader.Type::Pick);
+            case BETFNPickingType of
+                BETFNPickingType::"Multi Order":
+                    WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"Multi Order");
+                BETFNPickingType::"Single Order":
+                    WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"Single Order");
+                BETFNPickingType::"One Item Order":
+                    WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"One Item Order");
             end;
             // beterna SFI 06.05.20...
             //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören
-            TempWarehouseActivityHeader_LTT.Reset();
-            TempWarehouseActivityHeader_LTT.DeleteAll();
-            Clear(DocsCounter_L);
-            Clear(EnoughDocs_L);
-            TempWarehouseActivityHeader_LTT.SetCurrentKey("BET FN MDE Sorting Sequence");
+            TempWarehouseActivityHeader.Reset();
+            TempWarehouseActivityHeader.DeleteAll();
+            Clear(DocsCounter);
+            Clear(EnoughDocs);
+            TempWarehouseActivityHeader.SetCurrentKey("BET FN MDE Sorting Sequence");
             //1. mir zugwiesen
-            WarehouseActivityHeader_PT.SetRange("Assigned User ID", UserId);
-            CollectWhseActivityHeaders(TempWarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
+            WarehouseActivityHeader.SetRange("Assigned User ID", UserId());
+            CollectWhseActivityHeaders(TempWarehouseActivityHeader, WarehouseActivityHeader, DocsCounter, EnoughDocs, NoOfDocumentsAllowed);
             //2. Leer
-            WarehouseActivityHeader_PT.SetRange("Assigned User ID", '');
-            CollectWhseActivityHeaders(TempWarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
+            WarehouseActivityHeader.SetRange("Assigned User ID", '');
+            CollectWhseActivityHeaders(TempWarehouseActivityHeader, WarehouseActivityHeader, DocsCounter, EnoughDocs, NoOfDocumentsAllowed);
 
-            if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", TempWarehouseActivityHeader_LTT) = Action::LookupOK) then begin
-                Clear(WarehouseActivityHeader_PT);
+            if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", TempWarehouseActivityHeader) = Action::LookupOK) then begin
+                Clear(WarehouseActivityHeader);
                 exit(false);
             end;
-            WarehouseActivityHeader_PT.Get(TempWarehouseActivityHeader_LTT.Type, TempWarehouseActivityHeader_LTT."No.");
+            WarehouseActivityHeader.Get(TempWarehouseActivityHeader.Type, TempWarehouseActivityHeader."No.");
         end;
 
-        if WarehouseActivityHeader_PT."Assigned User ID" <> UserId then begin
-            WarehouseActivityHeader_PT.Validate("Assigned User ID", UserId);
-            WarehouseActivityHeader_PT.Modify();
+        if WarehouseActivityHeader."Assigned User ID" <> UserId() then begin
+            WarehouseActivityHeader.Validate("Assigned User ID", UserId());
+            WarehouseActivityHeader.Modify();
         end;
 
         exit(true);
     end;
 
-
-    procedure DrillDownActivityHeader(PickingType_P: Option "Single Order","Multi Order","One Item Order"; Location_P: Code[10]; UserID_P: Text; var WarehouseActivityHeader_PTT: Record "Warehouse Activity Header" temporary): Boolean
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="BETFNPickingType"></param>
+    /// <param name="Location"></param>
+    /// <param name="UserId"></param>
+    /// <param name="TempWarehouseActivityHeader"></param>
+    /// <returns></returns>
+    procedure DrillDownActivityHeader(BETFNPickingType: Enum "BET FN Picking Type"; Location: Code[10]; UserId: Text; var TempWarehouseActivityHeader: Record "Warehouse Activity Header" temporary): Boolean
     var
-        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
-        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
-        DiffPickDocuments_L: Integer;
-        NoOfDocumentsAllow_L: Integer;
-        DocsCounter_L: Integer;
-        EnoughDocs_L: Boolean;
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        DiffPickDocuments: Integer;
+        NoOfDocumentsAllowed: Integer;
+        DocsCounter: Integer;
+        EnoughDocs: Boolean;
     begin
-        BEWarehouseSetup_LT.Get();
-        NoOfDocumentsAllow_L := 0;
-        case PickingType_P of
-            PickingType_P::"Single Order":
-                NoOfDocumentsAllow_L := BEWarehouseSetup_LT."No.of.Whse. Activity(Single)";
-            PickingType_P::"Multi Order":
-                NoOfDocumentsAllow_L := BEWarehouseSetup_LT."No.of.Whse. Activity(Multi)";
-            PickingType_P::"One Item Order":
-                NoOfDocumentsAllow_L := BEWarehouseSetup_LT."No.of.Whse. Activity(Single)";
+        BETFNBEWarehouseSetup.Get();
+        NoOfDocumentsAllowed := 0;
+        case BETFNPickingType of
+            BETFNPickingType::"Single Order":
+                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Single)";
+            BETFNPickingType::"Multi Order":
+                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Multi)";
+            BETFNPickingType::"One Item Order":
+                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Single)";
         end;
 
-        WarehouseActivityHeader_LT.Reset();
-        WarehouseActivityHeader_LT.SetCurrentKey("Location Code", "Shipment Date");
-        if Location_P <> '' then
-            WarehouseActivityHeader_LT.SetRange("Location Code", Location_P);
+        WarehouseActivityHeader.Reset();
+        WarehouseActivityHeader.SetCurrentKey("Location Code", "Shipment Date");
+        if Location <> '' then
+            WarehouseActivityHeader.SetRange("Location Code", Location);
 
-
-        WarehouseActivityHeader_LT.SetRange(Type, WarehouseActivityHeader_LT.Type::Pick);
-        case PickingType_P of
-            PickingType_P::"Multi Order":
-                WarehouseActivityHeader_LT.SetRange("BET FN Picking Type", WarehouseActivityHeader_LT."BET FN Picking Type"::"Multi Order");
-            PickingType_P::"Single Order":
-                WarehouseActivityHeader_LT.SetRange("BET FN Picking Type", WarehouseActivityHeader_LT."BET FN Picking Type"::"Single Order");
-            PickingType_P::"One Item Order":
-                WarehouseActivityHeader_LT.SetRange("BET FN Picking Type", WarehouseActivityHeader_LT."BET FN Picking Type"::"One Item Order");
+        WarehouseActivityHeader.SetRange(Type, WarehouseActivityHeader.Type::Pick);
+        case BETFNPickingType of
+            BETFNPickingType::"Multi Order":
+                WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"Multi Order");
+            BETFNPickingType::"Single Order":
+                WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"Single Order");
+            BETFNPickingType::"One Item Order":
+                WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"One Item Order");
         end;
         // beterna SFI 06.05.20...
         //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören
-        WarehouseActivityHeader_PTT.Reset();
-        WarehouseActivityHeader_PTT.DeleteAll();
-        Clear(DocsCounter_L);
-        Clear(EnoughDocs_L);
+        TempWarehouseActivityHeader.Reset();
+        TempWarehouseActivityHeader.DeleteAll();
+        Clear(DocsCounter);
+        Clear(EnoughDocs);
 
-        WarehouseActivityHeader_LT.SetRange("Assigned User ID", UserID_P);
-        CollectWhseActivityHeaders(WarehouseActivityHeader_PTT, WarehouseActivityHeader_LT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
+        WarehouseActivityHeader.SetRange("Assigned User ID", UserId());
+        CollectWhseActivityHeaders(TempWarehouseActivityHeader, WarehouseActivityHeader, DocsCounter, EnoughDocs, NoOfDocumentsAllowed);
 
         exit(true);
     end;
 
-
-    procedure LookUpWhseReceiptHeader(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; InputBarcode_P: Text; LocationCode_P: Code[10]): Boolean
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="WarehouseReceiptHeader"></param>
+    /// <param name="InputBarcode"></param>
+    /// <param name="LocationCode_P"></param>
+    /// <returns></returns>
+    procedure LookUpWhseReceiptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; InputBarcode: Text; LocationCode_P: Code[10]): Boolean
     var
-        MDEWarehouseReceipts_LP: Page "BET FN MDE Warehouse Receipts";
+        BETFNMDEWarehouseReceipts: Page "BET FN MDE Warehouse Receipts";
     begin
-        if InputBarcode_P <> '' then begin
-            if not WarehouseReceiptHeader_PT.Get(InputBarcode_P) then begin
+        if InputBarcode <> '' then begin
+            if not WarehouseReceiptHeader.Get(InputBarcode) then
                 exit(false);
-            end;
+
         end else begin
-            Clear(WarehouseReceiptHeader_PT);
+            Clear(WarehouseReceiptHeader);
             if LocationCode_P <> '' then
-                WarehouseReceiptHeader_PT.SetRange("Location Code", LocationCode_P);
-            //  CLEAR(MDEWarehouseReceipts_LP);
-            //  MDEWarehouseReceipts_LP.SETTABLEVIEW(WarehouseReceiptHeader_PT);
-            //  MDEWarehouseReceipts_LP.EDITABLE(FALSE);
-            //  IF MDEWarehouseReceipts_LP.RUNMODAL = Action::LookupOK THEN BEGIN
-            if not (Page.RunModal(Page::"BET FN MDE Warehouse Receipts", WarehouseReceiptHeader_PT) = Action::LookupOK) then begin
-                Clear(WarehouseReceiptHeader_PT);
+                WarehouseReceiptHeader.SetRange("Location Code", LocationCode_P);
+            //  CLEAR(BETFNMDEWarehouseReceipts);
+            //  BETFNMDEWarehouseReceipts.SetTableView(WarehouseReceiptHeader_PT);
+            //  BETFNMDEWarehouseReceipts.EDITABLE(FALSE);
+            //  if BETFNMDEWarehouseReceipts.RunModal() = Action::LookupOK then begin
+            if not (Page.RunModal(Page::"BET FN MDE Warehouse Receipts", WarehouseReceiptHeader) = Action::LookupOK) then begin
+                Clear(WarehouseReceiptHeader);
                 exit(false);
             end;
         end;
         exit(true);
     end;
 
-
-    procedure CollectWhseActivityHeaders(var WarehouseActivityHeader_PTT: Record "Warehouse Activity Header" temporary; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var DocsCounter_P: Integer; var EnoughDocs_P: Boolean; NoOfDocumentsAllow_P: Integer)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="TempWarehouseActivityHeader"></param>
+    /// <param name="WarehouseActivityHeader"></param>
+    /// <param name="DocsCounter"></param>
+    /// <param name="EnoughDocs"></param>
+    /// <param name="NoOfDocumentsAllowed"></param>
+    procedure CollectWhseActivityHeaders(var TempWarehouseActivityHeader: Record "Warehouse Activity Header" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var DocsCounter: Integer; var EnoughDocs: Boolean; NoOfDocumentsAllowed: Integer)
     begin
         // beterna SFI 06.05.20...
         //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören
-        if EnoughDocs_P then
+        if EnoughDocs then
             exit;
-        if WarehouseActivityHeader_PT.FindSet() then begin
-            repeat
-                DocsCounter_P += 1;
-                WarehouseActivityHeader_PTT.Init();
-                WarehouseActivityHeader_PTT.TransferFields(WarehouseActivityHeader_PT);
-                WarehouseActivityHeader_PTT."BET FN MDE Sorting Sequence" := DocsCounter_P;
-                WarehouseActivityHeader_PTT.Insert();
 
-                EnoughDocs_P := DocsCounter_P = NoOfDocumentsAllow_P;
-            until (WarehouseActivityHeader_PT.Next() = 0) or EnoughDocs_P;
+        if WarehouseActivityHeader.FindSet() then begin
+            repeat
+                DocsCounter += 1;
+                TempWarehouseActivityHeader.Init();
+                TempWarehouseActivityHeader.TransferFields(WarehouseActivityHeader);
+                TempWarehouseActivityHeader."BET FN MDE Sorting Sequence" := DocsCounter;
+                TempWarehouseActivityHeader.Insert();
+
+                EnoughDocs := DocsCounter = NoOfDocumentsAllowed;
+            until (WarehouseActivityHeader.Next() = 0) or EnoughDocs;
         end;
         // ... beterna SFI 06.05.20
     end;
 
-
-    procedure LookUpBin(var LocationCode_P: Code[10]; var Bin_PT: Record Bin; InputBarcode_P: Text): Boolean
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="LocationCode"></param>
+    /// <param name="Bin"></param>
+    /// <param name="InputBarcode"></param>
+    /// <returns></returns>
+    procedure LookUpBin(var LocationCode: Code[10]; var Bin: Record Bin; InputBarcode: Text): Boolean
     begin
-        if InputBarcode_P <> '' then begin
-            if LocationCode_P <> '' then begin
-                if not Bin_PT.Get(LocationCode_P, InputBarcode_P) then
+        if InputBarcode <> '' then begin
+            if LocationCode <> '' then begin
+                if not Bin.Get(LocationCode, InputBarcode) then
                     exit(false);
             end else begin
-                Bin_PT.Reset();
-                Bin_PT.SetRange(Code, InputBarcode_P);
-                if not Bin_PT.FindFirst() then
+                Bin.Reset();
+                Bin.SetRange(Code, InputBarcode);
+                if not Bin.FindFirst() then
                     exit(false);
             end;
         end else begin
-            if LocationCode_P <> '' then
-                Bin_PT.SetRange("Location Code", LocationCode_P);
+            if LocationCode <> '' then
+                Bin.SetRange("Location Code", LocationCode);
 
-            if not (Page.RunModal(0, Bin_PT) = Action::LookupOK) then begin
+            if not (Page.RunModal(0, Bin) = Action::LookupOK) then
                 exit(false);
-            end;
+
         end;
         exit(true);
     end;
 
-
-    procedure LookUpPackage(var PackageHeader_PT: Record "BET FN Package Header"; InputBarcode_P: Text): Boolean
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="BETFNPackageHeader"></param>
+    /// <param name="InputBarcode"></param>
+    /// <returns></returns>
+    procedure LookUpPackage(var BETFNPackageHeader: Record "BET FN Package Header"; InputBarcode: Text): Boolean
     begin
-        if InputBarcode_P <> '' then begin
-            if not PackageHeader_PT.Get(InputBarcode_P) then
+        if InputBarcode <> '' then begin
+            if not BETFNPackageHeader.Get(InputBarcode) then
                 exit(false);
         end else begin
-            if not (Page.RunModal(0, PackageHeader_PT) = Action::LookupOK) then begin
+            if not (Page.RunModal(0, BETFNPackageHeader) = Action::LookupOK) then
                 exit(false);
-            end;
         end;
         exit(true);
     end;
 
-    #endregion Lookup
+    #endregion
 
     #region Helper
 
-    procedure TestLocationPostingAllowed(LocationCode_P: Code[10])
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="LocationCode"></param>
+    procedure TestLocationPostingAllowed(LocationCode: Code[10])
     var
-        Location_LT: Record Location;
+        Location: Record Location;
         // Text001_L: Label 'Location %1 is not released for the Live System.';
-        BinsNotMandatoryErr: Label '%1 has activate on Location %2.', Comment = '%1 %2';
+        BinsNotMandatoryErr: Label '%1 has activate on location %2.', Comment = '%1 %2: location';
     begin
-        if LocationCode_P = '' then
+        if LocationCode = '' then
             exit;
-        if not Location_LT.Get(LocationCode_P) then
+        if not Location.Get(LocationCode) then
             exit;
 
-        if not Location_LT."Bin Mandatory" then
-            Error(BinsNotMandatoryErr, Location_LT.FieldCaption("Bin Mandatory"), Location_LT.Code);
-        // IF NOT Location_LT."Allow MDE Posting" THEN
-        //  ERROR(STRSUBSTNO(Text001_L,Location_LT.Code));
+        if not Location."Bin Mandatory" then
+            Error(BinsNotMandatoryErr, Location.FieldCaption("Bin Mandatory"), Location.Code);
+        // if not Location_LT."Allow MDE Posting" then
+        //  Error(StrSubstNo(Text001_L,Location_LT.Code));
     end;
 
-
-    procedure LookupNumpad(Value_P: Decimal): Decimal
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Value"></param>
+    /// <returns></returns>
+    procedure LookupNumpad(Value: Decimal): Decimal
     var
-        MDENumpad_LP: Page "BET FN MDE Numpad";
+        BETFNMDENumpad: Page "BET FN MDE Numpad";
     begin
-        Clear(MDENumpad_LP);
-        if Value_P <> 0 then
-            MDENumpad_LP.SetInitValue(Value_P);
-        MDENumpad_LP.LookupMode(true);
-        if MDENumpad_LP.RunModal() = Action::LookupOK then begin
-            exit(MDENumpad_LP.GetValue());
-        end else
-            exit(Value_P);
+        Clear(BETFNMDENumpad);
+        if Value <> 0 then
+            BETFNMDENumpad.SetInitValue(Value);
+        BETFNMDENumpad.LookupMode(true);
+        if BETFNMDENumpad.RunModal() = Action::LookupOK then
+            exit(BETFNMDENumpad.GetValue())
+        else
+            exit(Value);
     end;
 
-
-    procedure ShowErrorText(Message_P: Text): Boolean
-    var
-        MessageState_L: Option ,success,info,warning,danger,primary,default;
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Message"></param>
+    /// <returns></returns>
+    procedure ShowErrorText(Message: Text): Boolean
+    // var
+    //     MessageState: Option ,success,info,warning,danger,primary,default;
     begin
         // ggf. muss / kann hier eine eigene Maske anstatt der Fkt. Error ergänzt werden...
         //GetBEWarehouseSetup(FALSE);
-        //IF BEWarehouseSetup_GT."Show Message or Error in Page" THEN
-        //  EXIT(ShowMessageOrErrorInPage(Message_P,MessageState_L::warning))
-        //ELSE
-        Message(Message_P);   // HIER EXTRA FÜR PHONE CLIENT DIE MESSAGE VERWENDET, DA DIE VERARBEITUNG DENNOCH AN DIESER STELLE ANHÄLT!!!
+        //if BEWarehouseSetup_GT."Show Message or Error in Page" then
+        //  Exit(ShowMessageOrErrorInPage(Message_P,MessageState_L::warning))
+        //else
+        Message(Message);   // HIER EXTRA FÜR PHONE CLIENT DIE MESSAGE VERWENDET, DA DIE VERARBEITUNG DENNOCH AN DIESER STELLE ANHÄLT!!!
         exit(true);
     end;
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
     [TryFunction]
 
     procedure ShowSessionInformation()
     var
-        Session_LT: Record Session;
-        MDESessionInformation_LP: Page "BET FN MDE Session Information";
+        Session: Record Session;
+        BETFNMDESessionInformation: Page "BET FN MDE Session Information";
     begin
-        Clear(Session_LT);
-        Session_LT.SetRange("My Session", true);
-        Session_LT.FindSet();
-        Clear(MDESessionInformation_LP);
-        MDESessionInformation_LP.RunModal();
+        Clear(Session);
+        Session.SetRange("My Session", true);
+        Session.FindSet();
+        Clear(BETFNMDESessionInformation);
+        BETFNMDESessionInformation.RunModal();
     end;
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ItemNo_P"></param>
+    /// <param name="VariantCode_P"></param>
+    /// <returns></returns>
     [TryFunction]
 
-    procedure SKUInformationShowBinsFromItemVariant(ItemNo_P: Code[20]; VariantCode_P: Code[10])
+    procedure SKUInformationShowBinsFromItemVariant(ItemNo2: Code[20]; VariantCode: Code[10])
     var
-        MDEBinContents_LP: Page "BET FN MDE Bin Contents";
-        Barcode_L: Code[20];
-        ItemNo_L: Code[20];
-        ItemVariant_L: Code[10];
-        Colour_L: Code[10];
-        SizeRun_L: Code[10];
-        Size_L: Code[10];
-        SerialNo_L: Code[20];
+        BETFNMDEBinContents: Page "BET FN MDE Bin Contents";
+        Barcode: Code[20];
+        ItemNo: Code[20];
+        ItemVariant: Code[10];
+        Colour: Code[10];
+        SizeRun: Code[10];
+        Size: Code[10];
+        SerialNo: Code[20];
     begin
         //GeneralMDE_LC.GetBarcode(Input_P,Barcode_L,ItemNo_L,ItemVariant_L,Colour_L,SizeRun_L,Size_L,SerialNo_L);
-        Clear(MDEBinContents_LP);
-        MDEBinContents_LP.SetFilterItemVariant(ItemNo_P, VariantCode_P);
-        MDEBinContents_LP.RunModal();
+        Clear(BETFNMDEBinContents);
+        BETFNMDEBinContents.SetFilterItemVariant(ItemNo2, VariantCode);
+        BETFNMDEBinContents.RunModal();
     end;
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Location_P"></param>
+    /// <param name="Bin_P"></param>
+    /// <returns></returns>
     [TryFunction]
 
-    procedure BinInformationShowSkusFromBin(Location_P: Code[10]; Bin_P: Code[20])
+    procedure BinInformationShowSkusFromBin(Location: Code[10]; Bin: Code[20])
     var
-        MDEBinContents_LP: Page "BET FN MDE Bin Content Info";
+        BETFNMDEBinContents: Page "BET FN MDE Bin Content Info";
     begin
-        Clear(MDEBinContents_LP);
-        MDEBinContents_LP.SetFilterLocation(Location_P);
-        MDEBinContents_LP.SetFilterBin(Bin_P);
-        MDEBinContents_LP.RunModal();
+        Clear(BETFNMDEBinContents);
+        BETFNMDEBinContents.SetFilterLocation(Location);
+        BETFNMDEBinContents.SetFilterBin(Bin);
+        BETFNMDEBinContents.RunModal();
     end;
 
-
-    procedure GetAvailabilityBinContent(BinContent_PT: Record "Bin Content"): Decimal
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="BinContent"></param>
+    /// <returns></returns>
+    procedure GetAvailabilityBinContent(BinContent: Record "Bin Content"): Decimal
     begin
-        BinContent_PT.CalcFields(Quantity);
-        BinContent_PT.CalcFields("Pick Qty.");
+        BinContent.CalcFields(Quantity);
+        BinContent.CalcFields("Pick Qty.");
 
-        exit(BinContent_PT.Quantity - BinContent_PT."Pick Qty.");
+        exit(BinContent.Quantity - BinContent."Pick Qty.");
     end;
 
-
-    procedure GetVariantAvailabilityOnBin(LocationCode_P: Code[10]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; BinCode_P: Code[20]): Decimal
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="LocationCode"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="VariantCode"></param>
+    /// <param name="BinCode"></param>
+    /// <returns></returns>
+    procedure GetVariantAvailabilityOnBin(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; BinCode: Code[20]): Decimal
     var
-        BinContent_LT: Record "Bin Content";
+        BinContent: Record "Bin Content";
     begin
-        BinContent_LT.Reset();
-        BinContent_LT.SetRange("Location Code", LocationCode_P);
-        BinContent_LT.SetRange("Bin Code", BinCode_P);
-        BinContent_LT.SetRange("Item No.", ItemNo_P);
-        BinContent_LT.SetRange("Variant Code", VariantCode_P);
-        if BinContent_LT.FindLast() then
-            exit(GetAvailabilityBinContent(BinContent_LT))
+        BinContent.Reset();
+        BinContent.SetRange("Location Code", LocationCode);
+        BinContent.SetRange("Bin Code", BinCode);
+        BinContent.SetRange("Item No.", ItemNo);
+        BinContent.SetRange("Variant Code", VariantCode);
+        if BinContent.FindLast() then
+            exit(GetAvailabilityBinContent(BinContent))
         else
             exit(0);
     end;
 
-
-    procedure GetBinsWithAvailForVariant(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; var BinContent_PTT: Record "Bin Content" temporary)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ItemNo"></param>
+    /// <param name="VariantCode"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="TempBinContent"></param>
+    procedure GetBinsWithAvailForVariant(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; var TempBinContent: Record "Bin Content" temporary)
     var
-        Location_LT: Record Location;
-        BinContent_LT: Record "Bin Content";
-        ZoneGroup_LT: Record "BET FN Zone Group";
-        ZoneFilter_L: Text;
+        Location: Record Location;
+        BinContent: Record "Bin Content";
+        BETFNZoneGroup: Record "BET FN Zone Group";
+        ZoneFilter: Text;
     begin
         //alle Stellplätze mit Bestand für Variante und Lagerort in temp. Tabelle
-        Clear(BinContent_PTT);
-        BinContent_PTT.DeleteAll();
+        Clear(TempBinContent);
+        TempBinContent.DeleteAll();
 
-        Location_LT.Get(LocationCode_P);
+        Location.Get(LocationCode);
 
-        if not Location_LT."Bin Mandatory" then
+        if not Location."Bin Mandatory" then
             exit;
 
-        Location_LT.TestField("BET FN Allocation Zone Group");
-        ZoneFilter_L := ZoneGroup_LT.GetZoneFilter(Location_LT."BET FN Allocation Zone Group", '');
+        Location.TestField("BET FN Allocation Zone Group");
+        ZoneFilter := BETFNZoneGroup.GetZoneFilter(Location."BET FN Allocation Zone Group", '');
 
-        BinContent_LT.Reset();
-        BinContent_LT.SetCurrentKey("Location Code", "Item No.", "Variant Code", "Warehouse Class Code", Fixed, "Bin Ranking");
-        BinContent_LT.SetRange("Location Code", Location_LT.Code);
-        BinContent_LT.SetFilter("Zone Code", ZoneFilter_L);
-        BinContent_LT.SetRange("Item No.", ItemNo_P);
-        BinContent_LT.SetRange("Variant Code", VariantCode_P);
-        BinContent_LT.SetFilter("Block Movement", '<>%1&<>%2', BinContent_LT."Block Movement"::All, BinContent_LT."Block Movement"::Outbound);
-        BinContent_LT.SetFilter("Bin Code", '<>%1', Location_LT."Shipment Bin Code");//Beterna SFI 22.06.20 BIN IS empty, Get Next Bin
-        if BinContent_LT.FindSet(false, false) then begin
+        BinContent.Reset();
+        BinContent.SetCurrentKey("Location Code", "Item No.", "Variant Code", "Warehouse Class Code", Fixed, "Bin Ranking");
+        BinContent.SetRange("Location Code", Location.Code);
+        BinContent.SetFilter("Zone Code", ZoneFilter);
+        BinContent.SetRange("Item No.", ItemNo);
+        BinContent.SetRange("Variant Code", VariantCode);
+        BinContent.SetFilter("Block Movement", '<>%1&<>%2', BinContent."Block Movement"::All, BinContent."Block Movement"::Outbound);
+        BinContent.SetFilter("Bin Code", '<>%1', Location."Shipment Bin Code");//Beterna SFI 22.06.20 BIN IS empty, Get Next Bin
+        if BinContent.FindSet(false, false) then begin
             repeat
-                BinContent_PTT.Init();
-                BinContent_PTT.TransferFields(BinContent_LT);
-                BinContent_PTT."Min. Qty." := GetAvailabilityBinContent(BinContent_LT);
-                if BinContent_PTT."Min. Qty." > 0 then
-                    BinContent_PTT.Insert();
-            until BinContent_LT.Next() = 0;
+                TempBinContent.Init();
+                TempBinContent.TransferFields(BinContent);
+                TempBinContent."Min. Qty." := GetAvailabilityBinContent(BinContent);
+                if TempBinContent."Min. Qty." > 0 then
+                    TempBinContent.Insert();
+            until BinContent.Next() = 0;
         end;
     end;
 
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
     procedure GetUserLocation(): Code[10]
     var
-        UserSetup_LT: Record "User Setup";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        Location_LT: Record Location;
+        UserSetup: Record "User Setup";
+        WarehouseEmployee: Record "Warehouse Employee";
+        Location: Record Location;
     begin
-        UserSetup_LT.Get(UserId);
-        WarehouseEmployee_LT.SetRange("User ID", UserSetup_LT."User ID");
-        WarehouseEmployee_LT.SetRange(Default, true);
-        WarehouseEmployee_LT.FindFirst;
-        Location_LT.Get(WarehouseEmployee_LT."Location Code");
-        Location_LT.TestField("Bin Mandatory", true);
-        exit(WarehouseEmployee_LT."Location Code");
+        UserSetup.Get(UserId);
+        WarehouseEmployee.SetRange("User ID", UserSetup."User ID");
+        WarehouseEmployee.SetRange(Default, true);
+        WarehouseEmployee.FindFirst();
+        Location.Get(WarehouseEmployee."Location Code");
+        Location.TestField("Bin Mandatory", true);
+        exit(WarehouseEmployee."Location Code");
     end;
 
-    #endregion Helper
+    #endregion
 
     #region Picture
 
@@ -811,7 +1007,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     //         //  BeFashionEncoder_LDNET := BeFashionEncoder_LDNET.Encoder(); //Cons.
     //         //  MemoryStream_LDNET := MemoryStream_LDNET.MemoryStream(); //Cons.
     //         //
-    //         //  TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L);
+    //         //  TempBlob_LTT.Blob.CreateInStream(InStream_L);
     //         //  Stream_LDNET := InStream_L;
     //         //  Stream_LDNET.CopyTo(MemoryStream_LDNET);
     //         //  Stream2_LDNET := BeFashionEncoder_LDNET.ConvertImageToBase64(MemoryStream_LDNET,Width_L,Height_L);
@@ -838,11 +1034,15 @@ codeunit 5407666 "BET FN MDE General Mgt"
     //     exit(false);
     // end;
 
-    #endregion Picture
+    #endregion
 
     #region Checkl Scan
 
-    procedure CheckMDEProcessForCancel(var SourceMDEProcess_PTT: Record "BET FN MDE Process" temporary)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="BETFNMDEProcess"></param>
+    procedure CheckMDEProcessForCancel(var BETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
         InternalErr: Label 'internal error, "Is Cancel" Flag not set';
         CantCancelErr: Label 'Only the last scan can be canceled';
@@ -850,46 +1050,49 @@ codeunit 5407666 "BET FN MDE General Mgt"
         CancelNotImplementedErr: Label 'Cancel is not implemented for this process.';
     begin
         //Kennzeichen muss gesetzt sein
-        if not SourceMDEProcess_PTT."Is Cancel" then
+        if not BETFNMDEProcess."Is Cancel" then
             Error(InternalErr);
 
         //Menge für Storno darf nicht höher sein als original Menge
-        if SourceMDEProcess_PTT."Last Quantity Scanned" < SourceMDEProcess_PTT.Quantity then
+        if BETFNMDEProcess."Last Quantity Scanned" < BETFNMDEProcess.Quantity then
             Error(QtyToCancelToHighErr);
 
         //es darf nur die zuletzt gescannte EAN storniert werden
-        if SourceMDEProcess_PTT."Last Barcode Scanned" <> SourceMDEProcess_PTT.Barcode then
+        if BETFNMDEProcess."Last Barcode Scanned" <> BETFNMDEProcess.Barcode then
             Error(CantCancelErr);
 
-        if not (SourceMDEProcess_PTT.Type in [SourceMDEProcess_PTT.Type::"Free Put-away",
-                                              SourceMDEProcess_PTT.Type::"Free Take",
-                                              SourceMDEProcess_PTT.Type::"Put-away from Receipt",
-                                              SourceMDEProcess_PTT.Type::Picking,
-                                              SourceMDEProcess_PTT.Type::Removal])
+        if not (BETFNMDEProcess.Type in [BETFNMDEProcess.Type::"Free Put-away",
+                                              BETFNMDEProcess.Type::"Free Take",
+                                              BETFNMDEProcess.Type::"Put-away from Receipt",
+                                              BETFNMDEProcess.Type::Picking,
+                                              BETFNMDEProcess.Type::Removal])
         then
             Error(CancelNotImplementedErr);
 
-        SourceMDEProcess_PTT.TestField("Bin Code", SourceMDEProcess_PTT."Last Bin Scanned")
+        BETFNMDEProcess.TestField("Bin Code", BETFNMDEProcess."Last Bin Scanned")
     end;
 
-
-    procedure CheckMDEProcessContainer(var MDEProcess_PTT: Record "BET FN MDE Process" temporary)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess"></param>
+    procedure CheckMDEProcessContainer(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
-        ItemVariant_LT: Record "Item Variant";
-        Bin_LT: Record Bin;
-        Location_LT: Record Location;
+        ItemVariant: Record "Item Variant";
+        Bin: Record Bin;
+        Location: Record Location;
     begin
-        MDEProcess_PTT.TestField("Location Code");
-        MDEProcess_PTT.TestField("Bin Code");
-        MDEProcess_PTT.TestField(Quantity);
-        MDEProcess_PTT.TestField("Item No.");
-        MDEProcess_PTT.TestField("Variant Code");
+        TempBETFNMDEProcess.TestField("Location Code");
+        TempBETFNMDEProcess.TestField("Bin Code");
+        TempBETFNMDEProcess.TestField(Quantity);
+        TempBETFNMDEProcess.TestField("Item No.");
+        TempBETFNMDEProcess.TestField("Variant Code");
 
-        ItemVariant_LT.Get(MDEProcess_PTT."Item No.", MDEProcess_PTT."Variant Code");
-        Location_LT.Get(MDEProcess_PTT."Location Code");
-        Bin_LT.Get(MDEProcess_PTT."Location Code", MDEProcess_PTT."Bin Code");
+        ItemVariant.Get(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
+        Location.Get(TempBETFNMDEProcess."Location Code");
+        Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
     end;
 
-    #endregion Checkl Scan
+    #endregion
 }
 

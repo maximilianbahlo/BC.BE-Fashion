@@ -63,7 +63,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Items b&y colours and sizes';
                     Image = ItemTrackingLines;
                     RunObject = Page "BET FN Inventory Matrix";
-                    ToolTip = 'Specifies the Items b&y colours and sizes action.';
+                    ToolTip = 'Items b&y colours and sizes';
                 }
                 action("Advanced Inventory Information")
                 {
@@ -71,7 +71,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Advanced Inventory Information';
                     Image = ItemTracing;
                     RunObject = Page "BET FN Advanced Inventory Info";
-                    ToolTip = 'Specifies the Advanced Inventory Information action.';
+                    ToolTip = 'Advanced Inventory Information';
                 }
                 action("Item Availibilitymatrix")
                 {
@@ -79,7 +79,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Item Availibilitymatrix';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Item Availability Mtx";
-                    ToolTip = 'Specifies the Item Availibilitymatrix action.';
+                    ToolTip = 'Item Availibilitymatrix';
                 }
                 action(Availability)
                 {
@@ -87,7 +87,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Availability';
                     Image = "Report";
                     RunObject = Page "BET FN Availability List";
-                    ToolTip = 'Specifies the Availability action.';
+                    ToolTip = 'Availability';
                 }
                 action("Wholesale Availibility")
                 {
@@ -95,7 +95,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Wholesale Availibility';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Whole Sale Availability";
-                    ToolTip = 'Specifies the Wholesale Availibility action.';
+                    ToolTip = 'Wholesale Availibility';
                 }
                 action("Sales Order Statistic")
                 {
@@ -103,7 +103,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Sales Order Statistic';
                     Image = Statistics;
                     RunObject = Page "BET FN Sales Order Stats Fltr";
-                    ToolTip = 'Specifies the Sales Order Statistic action.';
+                    ToolTip = 'Sales Order Statistic';
                 }
                 action("Sales Orders to Ship")
                 {
@@ -111,7 +111,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Sales Orders to Ship';
                     Image = Statistics;
                     RunObject = Page "BET FN Sales Ords Shp Stats";
-                    ToolTip = 'Specifies the Sales Orders to Ship action.';
+                    ToolTip = 'Sales Orders to Ship';
                 }
                 action("Purchase Order Statistic")
                 {
@@ -119,7 +119,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Purchase Order Statistic';
                     Image = Statistics;
                     RunObject = Page "BET FN Purchase Ord Stats Fltr";
-                    ToolTip = 'Specifies the Purchase Order Statistic action.';
+                    ToolTip = 'Purchase Order Statistic';
                 }
                 action("Purchase Lines Selection")
                 {
@@ -127,7 +127,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Purchase Lines Selection';
                     Image = FilterLines;
                     RunObject = Page "BET FN Purchase Lines Selctn";
-                    ToolTip = 'Specifies the Purchase Lines Selection action.';
+                    ToolTip = 'Purchase Lines Selection';
                 }
                 #region [pmde]
                 action("Logistic Control Lines")
@@ -136,7 +136,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Logistic Control Lines';
                     Image = StatisticsDocument;
                     RunObject = Page "BET FN MDE Control Lines";
-                    ToolTip = 'Specifies the Logistic Control Lines action.';
+                    ToolTip = 'Logistic Control Lines';
                 }
                 action("Control Scanning Shipment")
                 {
@@ -144,7 +144,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Control Scanning Shipment';
                     Image = BarCode;
                     RunObject = Page "BET FN Scanpage";
-                    ToolTip = 'Specifies the Control Scanning Shipment action.';
+                    ToolTip = 'Control Scanning Shipment';
                 }
                 #endregion [pmde]
                 action("Advice Import Info")
@@ -153,7 +153,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Advice Import Info';
                     Image = Item;
                     RunObject = Codeunit "BET FN Advice Import Info Mgt";
-                    ToolTip = 'Specifies the Advice Import Info action.';
+                    ToolTip = 'Advice Import Info';
                 }
                 action("Document Search Fashion")
                 {
@@ -161,7 +161,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Document Search Fashion';
                     Image = Item;
                     RunObject = Page "BET FN Document Search Fashion";
-                    ToolTip = 'Specifies the Document Search Fashion action.';
+                    ToolTip = 'Document Search Fashion';
                 }
             }
             group(Administration)
@@ -173,7 +173,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Warehouse Setup';
                     Image = WarehouseSetup;
                     RunObject = Page "Warehouse Setup";
-                    ToolTip = 'Specifies the Warehouse Setup action.';
+                    ToolTip = 'Warehouse Setup';
                 }
                 action("Fashion Setup")
                 {
@@ -181,7 +181,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
-                    ToolTip = 'Specifies the Fashion Setup action.';
+                    ToolTip = 'Fashion Setup';
                 }
                 action("BE Warehouse Setup")
                 {
@@ -189,7 +189,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'BE Warehouse Setup';
                     Image = Setup;
                     RunObject = Page "BET FN BE Warehouse Setup";
-                    ToolTip = 'Specifies the BE Warehouse Setup action.';
+                    ToolTip = 'BE Warehouse Setup';
                 }
             }
             group(History)
@@ -201,7 +201,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Navigate';
                     Image = Navigate;
                     RunObject = Page Navigate;
-                    ToolTip = 'Specifies the Navigate action.';
+                    ToolTip = 'Navigate';
                 }
                 action("Item &Tracing")
                 {
@@ -209,7 +209,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Item &Tracing';
                     Image = ItemTracing;
                     RunObject = Page "Item Tracing";
-                    ToolTip = 'Specifies the Item &Tracing action.';
+                    ToolTip = 'Item &Tracing';
                 }
             }
         }
@@ -223,49 +223,49 @@ page 5232603 "BET FN Logistician Role Center"
                 ApplicationArea = All;
                 Caption = 'Advices';
                 RunObject = Page "BET FN Advice List";
-                ToolTip = 'Specifies the Advices action.';
+                ToolTip = 'Advices';
             }
             action("Receipt Book List")
             {
                 ApplicationArea = All;
                 Caption = 'Receipt Books';
                 RunObject = Page "BET FN Receipt Book List";
-                ToolTip = 'Specifies the Receipt Books action.';
+                ToolTip = 'Receipt Books';
             }
             action("Warehouse Receipts")
             {
                 ApplicationArea = All;
                 Caption = 'Warehouse Receipts';
                 RunObject = Page "Warehouse Receipts";
-                ToolTip = 'Specifies the Warehouse Receipts action.';
+                ToolTip = 'Warehouse Receipts';
             }
             action("Picking Proposals")
             {
                 ApplicationArea = All;
                 Caption = 'Picking Proposals';
                 RunObject = Page "BET FN Picking Proposal List";
-                ToolTip = 'Specifies the Picking Proposals action.';
+                ToolTip = 'Picking Proposals';
             }
             action("Warehouse Shipments")
             {
                 ApplicationArea = All;
                 Caption = 'Warehouse Shipments';
                 RunObject = Page "Warehouse Shipment List";
-                ToolTip = 'Specifies the Warehouse Shipments action.';
+                ToolTip = 'Warehouse Shipments';
             }
             action(Packages)
             {
                 ApplicationArea = All;
                 Caption = 'Packages';
                 RunObject = Page "BET FN Package List";
-                ToolTip = 'Specifies the Packages action.';
+                ToolTip = 'Packages';
             }
             action("Label Print Jobs")
             {
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = Page "BET FN Label Print Jobs";
-                ToolTip = 'Specifies the Label Print Jobs action.';
+                ToolTip = 'Label Print Jobs';
             }
             action("Transfer Orders")
             {
@@ -273,49 +273,49 @@ page 5232603 "BET FN Logistician Role Center"
                 Caption = 'Transfer Orders';
                 Image = Document;
                 RunObject = Page "Transfer Orders";
-                ToolTip = 'Specifies the Transfer Orders action.';
+                ToolTip = 'Transfer Orders';
             }
             action("Logistic Corrections")
             {
                 ApplicationArea = All;
                 Caption = 'Logistic Corrections';
                 RunObject = Page "BET FN Logistic Corrections";
-                ToolTip = 'Specifies the Logistic Corrections action.';
+                ToolTip = 'Logistic Corrections';
             }
             action("Quality Checks")
             {
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
                 RunObject = Page "BET FN Quality Checksum";
-                ToolTip = 'Specifies the Quality Checks action.';
+                ToolTip = 'Quality Checks';
             }
             action("Freight Documents")
             {
                 ApplicationArea = All;
                 Caption = 'Freight Documents';
                 RunObject = Page "BET FN Freight Documents";
-                ToolTip = 'Specifies the Freight Documents action.';
+                ToolTip = 'Freight Documents';
             }
             action("Models2")
             {
                 ApplicationArea = All;
                 Caption = 'Models';
                 RunObject = Page "BET FN Model List";
-                ToolTip = 'Specifies the Models action.';
+                ToolTip = 'Models';
             }
             action("Sales Return Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Sales Return Orders';
                 RunObject = Page "Sales Return Order List";
-                ToolTip = 'Specifies the Sales Return Orders action.';
+                ToolTip = 'Sales Return Orders';
             }
             action("Purchase Return Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Return Orders';
                 RunObject = Page "Purchase Return Order List";
-                ToolTip = 'Specifies the Purchase Return Orders action.';
+                ToolTip = 'Purchase Return Orders';
             }
         }
         area(sections)
@@ -329,42 +329,42 @@ page 5232603 "BET FN Logistician Role Center"
                     ApplicationArea = All;
                     Caption = 'Phys. Inventory Management';
                     RunObject = Page "BET FN Physical Inventory Mgt";
-                    ToolTip = 'Specifies the Phys. Inventory Management action.';
+                    ToolTip = 'Phys. Inventory Management';
                 }
                 action("Phys. Inventory Order List")
                 {
                     ApplicationArea = All;
                     Caption = 'Phys. Inventory Orders';
                     RunObject = Page "Physical Inventory Orders";
-                    ToolTip = 'Specifies the Phys. Inventory Orders action.';
+                    ToolTip = 'Phys. Inventory Orders';
                 }
                 action("Phys. Inventory Recording List")
                 {
                     ApplicationArea = All;
                     Caption = 'Phys. Inventory Recordings';
                     RunObject = Page "Phys. Inventory Recording List";
-                    ToolTip = 'Specifies the Phys. Inventory Recordings action.';
+                    ToolTip = 'Phys. Inventory Recordings';
                 }
                 action("Posted Phys. Inventory Management")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Phys. Inventory Management';
                     RunObject = Page "BET FN Physical Invt D Arch";
-                    ToolTip = 'Specifies the Posted Phys. Inventory Management action.';
+                    ToolTip = 'Posted Phys. Inventory Management';
                 }
                 action("Posted Phys. Invt. Order List")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Phys. Invt. Orders';
                     RunObject = Page "Posted Phys. Invt. Order List";
-                    ToolTip = 'Specifies the Posted Phys. Invt. Orders action.';
+                    ToolTip = 'Posted Phys. Invt. Orders';
                 }
                 action("Posted Phys. Inventory Recording List")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Phys. Inventory Recordings';
                     RunObject = Page "Posted Phys. Invt. Rec. List";
-                    ToolTip = 'Specifies the Posted Phys. Inventory Recordings action.';
+                    ToolTip = 'Posted Phys. Inventory Recordings';
                 }
             }
             group("Posted Documents")
@@ -376,7 +376,7 @@ page 5232603 "BET FN Logistician Role Center"
                     ApplicationArea = All;
                     Caption = 'Posted Advices';
                     RunObject = Page "BET FN Posted Advice List";
-                    ToolTip = 'Specifies the Posted Advices action.';
+                    ToolTip = 'Posted Advices';
                 }
                 action("Posted Whse. Receipts")
                 {
@@ -384,70 +384,70 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Posted Whse. Receipts';
                     Image = PostedReceipts;
                     RunObject = Page "Posted Whse. Receipt List";
-                    ToolTip = 'Specifies the Posted Whse. Receipts action.';
+                    ToolTip = 'Posted Whse. Receipts';
                 }
                 action("Posted Whse. Shipment List")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Whse. Shipments';
                     RunObject = Page "Posted Whse. Shipment List";
-                    ToolTip = 'Specifies the Posted Whse. Shipments action.';
+                    ToolTip = 'Posted Whse. Shipments';
                 }
                 action("Posted Purchase Receipts")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Purchase Receipts';
                     RunObject = Page "Posted Purchase Receipts";
-                    ToolTip = 'Specifies the Posted Purchase Receipts action.';
+                    ToolTip = 'Posted Purchase Receipts';
                 }
                 action("Posted Sales Shipments")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Shipments';
                     RunObject = Page "Posted Sales Shipments";
-                    ToolTip = 'Specifies the Posted Sales Shipments action.';
+                    ToolTip = 'Posted Sales Shipments';
                 }
                 action("Posted Transfer Receipts")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Transfer Receipts';
                     RunObject = Page "Posted Transfer Receipts";
-                    ToolTip = 'Specifies the Posted Transfer Receipts action.';
+                    ToolTip = 'Posted Transfer Receipts';
                 }
                 action("Posted Transfer Shipments")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Transfer Shipments';
                     RunObject = Page "Posted Transfer Shipments";
-                    ToolTip = 'Specifies the Posted Transfer Shipments action.';
+                    ToolTip = 'Posted Transfer Shipments';
                 }
                 action("Posted Logistic Corrections")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Logistic Corrections';
                     RunObject = Page "BET FN Posted Logistic Cors";
-                    ToolTip = 'Specifies the Posted Logistic Corrections action.';
+                    ToolTip = 'Posted Logistic Corrections';
                 }
                 action("Freight Documents Archive")
                 {
                     ApplicationArea = All;
                     Caption = 'Freight Documents Archives';
                     RunObject = Page "BET FN Freight Document Archs";
-                    ToolTip = 'Specifies the Freight Documents Archives action.';
+                    ToolTip = 'Freight Documents Archives';
                 }
                 action("Package Archives")
                 {
                     ApplicationArea = All;
                     Caption = 'Package Archives';
                     RunObject = Page "BET FN Package Archive List";
-                    ToolTip = 'Specifies the Package Archives action.';
+                    ToolTip = 'Package Archives';
                 }
                 action("Posted Assembly Orders")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Assembly Orders';
                     RunObject = Page "Posted Assembly Orders";
-                    ToolTip = 'Specifies the Posted Assembly Orders action.';
+                    ToolTip = 'Posted Assembly Orders';
                 }
             }
             group(Setup)
@@ -459,98 +459,98 @@ page 5232603 "BET FN Logistician Role Center"
                     ApplicationArea = All;
                     Caption = 'Models';
                     RunObject = Page "BET FN Model List";
-                    ToolTip = 'Specifies the Models action.';
+                    ToolTip = 'Models';
                 }
                 action(Items)
                 {
                     ApplicationArea = All;
                     Caption = 'Items';
                     RunObject = Page "Item List";
-                    ToolTip = 'Specifies the Items action.';
+                    ToolTip = 'Items';
                 }
                 action(Ingredients)
                 {
                     ApplicationArea = All;
                     Caption = 'Ingredients';
                     RunObject = Page "BET FN Ingredient List";
-                    ToolTip = 'Specifies the Ingredients action.';
+                    ToolTip = 'Ingredients';
                 }
                 action(Locations)
                 {
                     ApplicationArea = All;
                     Caption = 'Locations';
                     RunObject = Page "Location List";
-                    ToolTip = 'Specifies the Locations action.';
+                    ToolTip = 'Locations';
                 }
                 action("Shipping Agents")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipping Agents';
                     RunObject = Page "Shipping Agents";
-                    ToolTip = 'Specifies the Shipping Agents action.';
+                    ToolTip = 'Shipping Agents';
                 }
                 action("Shipment Methods")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipment Methods';
                     RunObject = Page "Shipment Methods";
-                    ToolTip = 'Specifies the Shipment Methods action.';
+                    ToolTip = 'Shipment Methods';
                 }
                 action("Shipping Units")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipping Units';
                     RunObject = Page "BET FN Shipping Units";
-                    ToolTip = 'Specifies the Shipping Units action.';
+                    ToolTip = 'Shipping Units';
                 }
                 action("Shipping Costs")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipping Costs';
                     RunObject = Page "BET FN Shipping Costs";
-                    ToolTip = 'Specifies the Shipping Costs action.';
+                    ToolTip = 'Shipping Costs';
                 }
                 action("Entry/Exit Points")
                 {
                     ApplicationArea = All;
                     Caption = 'Entry/Exit Points';
                     RunObject = Page "Entry/Exit Points";
-                    ToolTip = 'Specifies the Entry/Exit Points action.';
+                    ToolTip = 'Entry/Exit Points';
                 }
                 action("Countries/Regions")
                 {
                     ApplicationArea = All;
                     Caption = 'Countries/Regions';
                     RunObject = Page "Countries/Regions";
-                    ToolTip = 'Specifies the Countries/Regions action.';
+                    ToolTip = 'Countries/Regions';
                 }
                 action("Transport Methods")
                 {
                     ApplicationArea = All;
                     Caption = 'Transport Methods';
                     RunObject = Page "Transport Methods";
-                    ToolTip = 'Specifies the Transport Methods action.';
+                    ToolTip = 'Transport Methods';
                 }
                 action("Quality Check Types")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Check Types';
                     RunObject = Page "BET FN Quality Check Types";
-                    ToolTip = 'Specifies the Quality Check Types action.';
+                    ToolTip = 'Quality Check Types';
                 }
                 action("Quality Check Criterias")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Check Criterias';
                     RunObject = Page "BET FN Quality Check Criterias";
-                    ToolTip = 'Specifies the Quality Check Criterias action.';
+                    ToolTip = 'Quality Check Criterias';
                 }
                 action("Quality Check Ratings")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Check Ratings';
                     RunObject = Page "BET FN Quality Check Ratings";
-                    ToolTip = 'Specifies the Quality Check Ratings action.';
+                    ToolTip = 'Quality Check Ratings';
                 }
                 action("Shipping Agt Serv Opts")
                 {
@@ -558,21 +558,21 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Shipping Agent Service Options';
                     Image = Setup;
                     RunObject = Page "BET FN Shipping Agt Serv Opts";
-                    ToolTip = 'Specifies the Shipping Agent Service Options action.';
+                    ToolTip = 'Shipping Agent Service Options';
                 }
                 action("Picking Proposal Batch Setups")
                 {
                     ApplicationArea = All;
                     Caption = 'Picking Proposal Batch Setups';
                     RunObject = Page "BET FN PickgPrpsl Bat Setup Lt";
-                    ToolTip = 'Specifies the Picking Proposal Batch Setups action.';
+                    ToolTip = 'Picking Proposal Batch Setups';
                 }
                 action("Picking Carriages")
                 {
                     ApplicationArea = All;
                     Caption = 'Picking Carriages';
                     RunObject = Page "BET FN Picking Carriages";
-                    ToolTip = 'Specifies the Picking Carriages action.';
+                    ToolTip = 'Picking Carriages';
                 }
             }
             group("Control Lines")
@@ -583,35 +583,35 @@ page 5232603 "BET FN Logistician Role Center"
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     RunObject = Page "BET FN Control Lines WWS";
-                    ToolTip = 'Specifies the Control Lines WWS action.';
+                    ToolTip = 'Control Lines WWS';
                 }
                 action("Control Lines EDI")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     RunObject = Page "BET FN Control Lines EDI";
-                    ToolTip = 'Specifies the Control Lines EDI action.';
+                    ToolTip = 'Control Lines EDI';
                 }
                 action("Control Lines IC")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     RunObject = Page "BET FN Control Lines IC";
-                    ToolTip = 'Specifies the Control Lines IC action.';
+                    ToolTip = 'Control Lines IC';
                 }
                 action("Control Lines NAS")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     RunObject = Page "BET FN Control Lines Job Queue";
-                    ToolTip = 'Specifies the Control Lines NAS action.';
+                    ToolTip = 'Control Lines NAS';
                 }
                 action("Control Lines FICO")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     RunObject = Page "BET FN Control Lines Fico";
-                    ToolTip = 'Specifies the Control Lines FICO action.';
+                    ToolTip = 'Control Lines FICO';
                 }
                 action("<Page Control Line Company Setup>")
                 {
@@ -619,7 +619,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Controll Line Company Setup';
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
-                    ToolTip = 'Specifies the Controll Line Company Setup action.';
+                    ToolTip = 'Controll Line Company Setup';
                 }
                 #region [pmde]
                 action("Control Lines MDE")
@@ -628,7 +628,7 @@ page 5232603 "BET FN Logistician Role Center"
                     Caption = 'Control Lines MDE';
                     RunObject = Page "BET FN MDE Control Lines";
                     RunPageMode = Edit;
-                    ToolTip = 'Specifies the Control Lines MDE action.';
+                    ToolTip = 'Control Lines MDE';
                 }
                 #endregion [pmde]
             }

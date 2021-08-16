@@ -275,9 +275,9 @@ table 5407674 "BET FN Warehouse Activity Rqst"
             DataClassification = CustomerContent;
             AccessByPermission = TableData "Warehouse Source Filter" = R;
             Caption = 'Bin Code';
-            TableRelation = IF ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"))
-            ELSE
-            IF ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
+            TableRelation = if ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"))
+            else
+            if ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
                                                                                "Zone Code" = FIELD("Zone Code"));
 
             trigger OnValidate()

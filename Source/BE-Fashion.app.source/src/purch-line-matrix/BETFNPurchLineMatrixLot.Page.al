@@ -950,7 +950,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Tooltip = 'Specifies the Lot Code.';
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     Width = 8;
                 }
                 field("Lot Quantity"; Rec."Lot Quantity")
@@ -1268,7 +1268,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
               PurchaseLine_GT."Document No.")
         else
             //BEDAV CLI 09.03.16 ...
-            //statt:  IF PurchLinesExist() THEN
+            //statt:  if PurchLinesExist() then
             //statt:  MatrixMgt_GC.CreateMatrixFromPurchaseLine(PurchaseLine_GT,Rec,IsCompleteDocument_G,ShowAllColours_G)
             if PurchLinesExist() then begin
                 MatrixMgt_GC.CreateMatrixFromPurchaseLineSize(PurchaseLine_GT, Rec, NextExtryNo_L);

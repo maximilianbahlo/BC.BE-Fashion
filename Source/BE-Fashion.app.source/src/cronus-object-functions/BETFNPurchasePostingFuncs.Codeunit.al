@@ -571,8 +571,8 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                     // ..Fashion BEDAV DAN 17.10.16
                     Location_LT.Get(PurchaseLine_LT."Location Code");
                     // Fashion BEDAV DAN 17.10.16 Korrektur passende Felder
-                    //    IF ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) AND (NOT Location_LT."Allow Sales Inv. with ItemShip")) OR
-                    //     ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") AND (NOT Location_LT."Allow Sales CrM. with ItemShip"))
+                    //    if ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) and (NOT Location_LT."Allow Sales Inv. with ItemShip")) OR
+                    //     ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") and (NOT Location_LT."Allow Sales CrM. with ItemShip"))
                     if ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) and (not Location_LT."BET FN Allow PurchInv ItemShpt")) or
                      ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") and (not Location_LT."BET FN Allow PurchCrM ItemShpt"))
                     then

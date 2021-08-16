@@ -43,7 +43,7 @@ codeunit 5407725 "BET FN Procs FileTrans Log Ent"
     begin
         GetCredentials(FileTransferLogEntry_PT, Username_L, Password_L);
         FileManagement_LC.BLOBImportFromServerFile(TempBlob_LC, FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename);
-        TempBlob_LC.CreateInStream(InStream_L); // TempBlob_LTT.Blob.CREATEOUTSTREAM(OutStream_L);
+        TempBlob_LC.CreateInStream(InStream_L); // TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
         FtpManagement_LC.UploadFileFromStream(ResponseText_L, InStream_L, FileTransferLogEntry_PT."Remote Folder", FileTransferLogEntry_PT.Filename, Username_L, Password_L);
     end;
 

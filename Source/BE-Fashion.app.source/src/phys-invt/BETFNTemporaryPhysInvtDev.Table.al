@@ -30,9 +30,9 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
             DataClassification = CustomerContent;
             Caption = 'Source Doc. No';
             Editable = false;
-            TableRelation = IF ("Source Type" = CONST("Post. Phys. Invt. Order")) "Pstd. Phys. Invt. Order Hdr"
-            ELSE
-            IF ("Source Type" = CONST("Phys. Invt. Order")) "Phys. Invt. Order Header";
+            TableRelation = if ("Source Type" = CONST("Post. Phys. Invt. Order")) "Pstd. Phys. Invt. Order Hdr"
+            else
+            if ("Source Type" = CONST("Phys. Invt. Order")) "Phys. Invt. Order Header";
 
             trigger OnLookup()
             var

@@ -1567,11 +1567,11 @@ page 5138669 "BET FN Planning View OTB"
         //###   - aktualisiere freies Limit
 
         /*
-        IF PlanDoc_LT."Last Update Control Doc." = 0DT THEN
+        if PlanDoc_LT."Last Update Control Doc." = 0DT then
           msg_L := Text001_L
-        ELSE
+        else
           msg_L := StrSubstNo(Text002_L, Format(PlanDoc_LT."Last Update Control Doc."));
-        IF Confirm(msg_L, false, PlanDoc_LT."Last Update Control Doc.") then begin
+        if Confirm(msg_L, false, PlanDoc_LT."Last Update Control Doc.") then begin
           UpdateOTB();
         end;
         */

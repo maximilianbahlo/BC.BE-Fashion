@@ -915,9 +915,9 @@ codeunit 5407547 "BET FN WS Change Mgt"
         // todo
         // zweiten Parameter Voucher_PT wieder einbauen
         HTTPSetup_LT.Get(WebshopChannel_P);
-        IF HTTPSetup_LT."Activate Voucher Request" THEN
+        if HTTPSetup_LT."Activate Voucher Request" then
           HTTPSetup_LT.TestField("Update Voucher Command")
-        ELSE
+        else
           exit;
         
         
@@ -939,9 +939,9 @@ codeunit 5407547 "BET FN WS Change Mgt"
         // todo
         // zweiten Parameter DiscountReason_PT wieder einbauen
         HTTPSetup_LT.Get(WebshopChannel_P);
-        IF HTTPSetup_LT."Activate Disc.Reason Request" THEN
+        if HTTPSetup_LT."Activate Disc.Reason Request" then
           HTTPSetup_LT.TestField("Update Discount Reason Command")
-        ELSE
+        else
           exit;        
         
         WebshopChangeQueue_LT.Init();

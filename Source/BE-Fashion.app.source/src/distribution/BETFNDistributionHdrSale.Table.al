@@ -827,7 +827,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         BranchNoTxt: Label 'Branch No.:';
     begin
         // BEDAV DAN #790 ..
-        //IF CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.") THEN
+        //if CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.") then
         //  CustHeadquarter_LT.TestField("No.",CustHeadquarter_LT."Head Establishment");
         CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.");
         if CustHeadquarter_LT."BET FN Head Establishment No" = '' then begin

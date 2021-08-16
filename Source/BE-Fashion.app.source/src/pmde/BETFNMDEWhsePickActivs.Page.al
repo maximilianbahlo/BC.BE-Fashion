@@ -5,7 +5,6 @@
 page 5407689 "BET FN MDE Whse Pick Activs"
 {
     Caption = 'Warehouse Pick';
-    DataCaptionExpression = WhsePickLbl;
     Editable = false;
     SourceTable = "BET FN MDE Cue";
     UsageCategory = None;
@@ -27,7 +26,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
                         trigger OnDrillDown()
                         begin
-                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, 0);
+                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, Enum::"BET FN Picking Type"::"Single Order");
                             CurrPage.Update();
                         end;
                     }
@@ -38,7 +37,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
                         trigger OnDrillDown()
                         begin
-                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId, false, 0);
+                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId(), false, Enum::"BET FN Picking Type"::"Single Order");
                             CurrPage.Update();
                         end;
                     }
@@ -53,7 +52,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
                         trigger OnDrillDown()
                         begin
-                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, 1);
+                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, Enum::"BET FN Picking Type"::"Multi Order");
                             CurrPage.Update();
                         end;
                     }
@@ -64,7 +63,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
                         trigger OnDrillDown()
                         begin
-                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId, false, 1);
+                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId(), false, Enum::"BET FN Picking Type"::"Multi Order");
                             CurrPage.Update();
                         end;
                     }
@@ -75,22 +74,22 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     field("Whse.OneItemPicks (unsigned)"; Rec."Whse.OneItemPicks (unsigned)")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Picking Documents for One Ite Orders, which are unsigned.';
+                        ToolTip = 'Specifies the Picking Documents for One Item Orders, which are unsigned.';
 
                         trigger OnDrillDown()
                         begin
-                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, 2);
+                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, Enum::"BET FN Picking Type"::"One Item Order");
                             CurrPage.Update();
                         end;
                     }
                     field("Whse.OneItem Picks (assigned)"; Rec."Whse.OneItem Picks (assigned)")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Picking Documents for One Ite Orders, which are signed.';
+                        ToolTip = 'Specifies the Picking Documents for One Item Orders, which are signed.';
 
                         trigger OnDrillDown()
                         begin
-                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId, false, 2);
+                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId(), false, Enum::"BET FN Picking Type"::"One Item Order");
                             CurrPage.Update();
                         end;
                     }
@@ -164,12 +163,11 @@ page 5407689 "BET FN MDE Whse Pick Activs"
     begin
         LocationCode_G := MDEGeneralMgt_LC.GetUserLocation();
         Rec.SetFilter("Location Filter", LocationCode_G);
-        Rec.SetFilter("User Filter", UserId);
+        Rec.SetFilter("User Filter", UserId());
     end;
 
     var
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
-        WhsePickLbl: Label 'Warehouse Pick';
         LocationCode_G: Code[10];
 }
 

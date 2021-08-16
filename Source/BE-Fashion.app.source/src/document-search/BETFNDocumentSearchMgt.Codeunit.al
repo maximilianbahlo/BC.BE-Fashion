@@ -2234,8 +2234,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
           //Receipt
           PurchRcptHeader_LT.Reset();
           PurchRcptHeader_LT.SetRange("Order No.",PurchHeader_PT."No.");
-          IF PurchRcptHeader_LT.Find('-') then begin
-            REPEAT
+          if PurchRcptHeader_LT.Find('-') then begin
+            repeat
               NextEntryNo_L += 1;
               DocumentSearch_PT.Init();
               DocumentSearch_PT."Document No." := RootDocNo_P;
@@ -2245,7 +2245,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
               DocumentSearch_PT."Source Type" := Database::"Purch. Rcpt. Header";
               DocumentSearch_PT."Source Subtype" := 0;
               DocumentSearch_PT."Source No." := PurchRcptHeader_LT."No.";
-              DocumentSearch_PT.Description := COPYSTR(StrSubstNo(Text005_L,PurchRcptHeader_LT."No."),1,80);
+              DocumentSearch_PT.Description := CopyStr(StrSubstNo(Text005_L,PurchRcptHeader_LT."No."),1,80);
               DocumentSearch_PT."Order No." := PurchRcptHeader_LT."Order No.";
               DocumentSearch_PT."Destination Type" := DocumentSearch_PT."Destination Type"::Vendor;
               DocumentSearch_PT."Destination No." := PurchHeader_PT."Buy-from Vendor No.";
@@ -2261,8 +2261,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
           //Invoice
           PurchInvoiceHeader_LT.Reset();
           PurchInvoiceHeader_LT.SetRange("Order No.",PurchHeader_PT."No.");
-          IF PurchInvoiceHeader_LT.Find('-') then begin
-            REPEAT
+          if PurchInvoiceHeader_LT.Find('-') then begin
+            repeat
               NextEntryNo_L += 1;
               DocumentSearch_PT.Init();
               DocumentSearch_PT."Document No." := RootDocNo_P;
@@ -2272,7 +2272,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
               DocumentSearch_PT."Source Type" := Database::"Purch. Inv. Header";
               DocumentSearch_PT."Source Subtype" := 0;
               DocumentSearch_PT."Source No." := PurchInvoiceHeader_LT."No.";
-              DocumentSearch_PT.Description := COPYSTR(StrSubstNo(Text004_L,PurchInvoiceLine_LT."Document No."),1,80);
+              DocumentSearch_PT.Description := CopyStr(StrSubstNo(Text004_L,PurchInvoiceLine_LT."Document No."),1,80);
               DocumentSearch_PT."Order No." := PurchInvoiceHeader_LT."Order No.";
               DocumentSearch_PT."Destination Type" := DocumentSearch_PT."Destination Type"::Vendor;
               DocumentSearch_PT."Destination No." := PurchHeader_PT."Buy-from Vendor No.";
@@ -4135,7 +4135,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             PostedAdviceHeader_LT.SetFilter("Vendor Invoice No.", GetFilterString(DocumentSearch_PT.GetFilter("Vendor Invoice No. Filter")));
 
         /* ML THK 13.04.12
-        IF SearchTable_PT.GetFilter("Season Filter") <> '' then begin
+        if SearchTable_PT.GetFilter("Season Filter") <> '' then begin
           PostedAdviceHeader_LT.SetFilter("Order Season",GetFilterString(SearchTable_PT.GetFilter("Season Filter")));
         end;
         */

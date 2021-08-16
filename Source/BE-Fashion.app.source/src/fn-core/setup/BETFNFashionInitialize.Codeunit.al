@@ -5,7 +5,7 @@
 codeunit 5079200 "BET FN Fashion Initialize"
 {
     // BEDAV USC 07.06.13 Erweiterungen aus Fashion Setup eingebaut
-    // BEDAV USC 26.08.15 in OnRun FashionSetup_GT."Receipt Propose Qty." := TRUE; entfernt, da Feld nirgends verwendet wurde (Ticket 523)
+    // BEDAV USC 26.08.15 in OnRun FashionSetup_GT."Receipt Propose Qty." := true; entfernt, da Feld nirgends verwendet wurde (Ticket 523)
     // BEDAV CLI 30.09.15 in OnRun FashionSetup_GT."Default Colour" auskommentiert
 
 
@@ -147,8 +147,8 @@ codeunit 5079200 "BET FN Fashion Initialize"
         //  NoSeries_LT.Init();
         //  NoSeries_LT.Code := Text5079202_G;
         //  NoSeries_LT.Description := Text5079207_G + ' ' + Text5079208_G;
-        //  NoSeries_LT."Default Nos." :=TRUE;
-        //  NoSeries_LT."Manual Nos." := TRUE;
+        //  NoSeries_LT."Default Nos." :=true;
+        //  NoSeries_LT."Manual Nos." := true;
         //  NoSeries_LT.Insert();
         //  NoSeriesLine_LT.Init();
         //  NoSeriesLine_LT."Series Code" := Text5079202_G;

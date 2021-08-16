@@ -16,9 +16,9 @@ codeunit 5581071 "BET FN Item Restg Key Data Mgt"
         TransOrder_Txt: Label 'Transfer Order';
     begin
         case WarehouseReceiptHeader_PT."BET FN Source Type" of
-            DATABASE::"Purchase Line":
+            Database::"Purchase Line":
                 exit(PurchOrder_Txt);
-            DATABASE::"Transfer Line":
+            Database::"Transfer Line":
                 exit(TransOrder_Txt);
             else
                 exit('');

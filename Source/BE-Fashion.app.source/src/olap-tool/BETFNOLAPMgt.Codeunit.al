@@ -346,10 +346,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
         //FN CLI 27.01.16 ..
         //Abfrage BI --> Füllen der BI-Felder in Ergebnistabelle
-        //IF Confirm(Text001_L) then begin
+        //if Confirm(Text001_L) then begin
 
         //  //Setuptabelle auf Pflichtfelder prüfen
-        //  OLAPSetup_LT.GET;
+        //  OLAPSetup_LT.Get();
         //  OLAPSetup_LT.TestField("OLEDB User");
         //  OLAPSetup_LT.TestField("OLEDB PW");
         //  OLAPSetup_LT.TestField("Connection Timeout");
@@ -360,7 +360,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
         //  ConnectionString_L := CreateConnectionString;
 
         //  //SQL Aufruf starten
-        //  CREATE(ODBCConnection_L,false,TRUE);
+        //  CREATE(ODBCConnection_L,false,true);
         //  ODBCConnection_L.ConnectionTimeout := OLAPSetup_LT."Connection Timeout";
         //  ODBCConnection_L.CommandTimeout := OLAPSetup_LT."Command Timeout";
         //  ODBCConnection_L.Open(ConnectionString_L,OLAPSetup_LT."OLEDB User",OLAPSetup_LT."OLEDB PW");

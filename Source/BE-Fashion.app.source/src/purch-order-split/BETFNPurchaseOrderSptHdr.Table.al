@@ -228,7 +228,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         PurchaseOrderSplitLine_LT: Record "BET FN Purchase Order Split Ln";
         PurchaseOrderSplitEntry_LT: Record "BET FN Purchase Order Spt Ent";
     begin
-        //TESTFIELD(Finished,FALSE);  //Zum Testen raus TJ
+        //TestField(Finished,false);  //Zum Testen raus TJ
 
         PurchaseOrderSplitLine_LT.Reset();
         PurchaseOrderSplitLine_LT.SetRange("Document No.", "No.");

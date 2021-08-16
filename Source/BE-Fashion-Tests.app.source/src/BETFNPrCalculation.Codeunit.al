@@ -14,6 +14,9 @@ codeunit 92058 "BET FN Pr Calculation"
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
         isInitialized: Boolean;
 
     #region price list
@@ -102,7 +105,7 @@ codeunit 92058 "BET FN Pr Calculation"
         CurrentSalesPrice := PriceListLine."Unit Price";
 
         // use fn wrapper function GetSalesPrice_FN() to find sales price
-        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetCurrentSalesPrice('', Item."No.", ItemVariant.Code, '', '', 'WS', WorkDate());
+        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetSalesPriceV16('', Item."No.", ItemVariant.Code, '', '', '', 'WS', WorkDate());
 
         // [THEN] Sales price exists and has the same value
         Assert.AreEqual(FoundSalesPrice, CurrentSalesPrice, 'prices not equal');
@@ -143,7 +146,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         // [WHEN] Execute GetSalesPrice_FN()
         // use fn wrapper function GetSalesPrice_FN() to find sales price
-        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetCurrentSalesPrice('', Item."No.", ItemVariant.Code, '', '', 'WS', WorkDate());
+        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetSalesPriceV16('', Item."No.", ItemVariant.Code, '', '', '', 'WS', WorkDate());
 
         // [THEN] Sales price exists and has the same value (10)
         Assert.AreEqual(CurrentSalesPrice, FoundSalesPrice, 'prices not equal');
@@ -185,7 +188,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         // [GIVEN] Create new price list for item and customer price group
         CurrentSalesPrice := 10;
-        BETFNLibraryInventory.CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", CurrentSalesPrice);
+        BETFNLibraryInventory.CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", CurrentSalesPrice, CurrentSalesPrice);
 
         // [WHEN] Execute GetGrossSalesPriceForLocation_FN()
         // use fn wrapper function GetGrossSalesPriceForLocation_FN() to find sales price
@@ -589,8 +592,169 @@ codeunit 92058 "BET FN Pr Calculation"
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
+    [Test]
+    procedure CheckSuggestedRetailPriceOnSalesLine()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        SalesLine: Record "Sales Line";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        CurrentSuggestedRetailPrice: Decimal;
+    begin
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] Check if suggested retail price is transfered from price list line to sales line.
 
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
 
+        // [GIVEN] Create item
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [WHEN] Execute GetSalesPrice_FN()
+        // find default price line that has been created for the item
+        FindFirstActiveSalesPriceForItem(PriceListLine, '', PriceListLine."Source Type"::"Customer Price Group", 'WS', Item."No.", '');
+        CurrentSuggestedRetailPrice := PriceListLine."BET FN Suggested Retail Price";
+
+        // use fn wrapper function GetSalesPrice_FN() to find sales price
+        BETFNSalesPriceCalcFuncs.GetSalesPrice_FN(SalesLine, '', Item."No.", ItemVariant, '', '', '', 'WS', WorkDate());
+
+        // [THEN] Sales price exists and has the same value
+        Assert.AreEqual(SalesLine."BET FN Suggested Retail Price", CurrentSuggestedRetailPrice, 'prices not equal');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
+    procedure CheckSalesPricePerShipmentDateV16()
+    var
+        Customer: Record Customer;
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesLine2: Record "Sales Line";
+        PriceListLine2: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        CustomerPriceGroup: Record "Customer Price Group";
+        CustomerNo: Code[20];
+        FirstSalesPrice: Decimal;
+        SecondSalesPrice: Decimal;
+    begin
+        // beterna SKe 15.07.2021
+        // [FEATURE] [Sales]
+        // [SCENARIO] Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
+
+        // [GIVEN] Setup FN demonstration data.
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        BETFNHelpersSetup.EnableSalesPricePerShipmentDate();
+
+        // [GIVEN] Create item with 2 sales prices for same customer price group. 1st starts today and end today+6d, 2nd starts in today+7d.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
+
+        // create first sales price with ending date --> not valid on current work date/document date
+        FirstSalesPrice := 10;
+        BETFNLibraryInventory.CreateSalesPriceListForItem(PriceListHeader, PriceListLine2, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", FirstSalesPrice, FirstSalesPrice, 0D, CALCDATE('<+6d>', WorkDate()));
+
+        // create second sales price with starting date --> valid on shipment date
+        SecondSalesPrice := 20;
+        BETFNLibraryInventory.CreateSalesPriceListForItem(PriceListHeader, PriceListLine2, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", SecondSalesPrice, SecondSalesPrice, CALCDATE('<+7d>', WorkDate()), 0D);
+
+        // [GIVEN] Create Customer with same customer price group as sales prices
+        CustomerNo := BETFNLibrarySales.CreateCustomerNo();
+        Customer.Get(CustomerNo);
+        Customer.Validate("Customer Price Group", CustomerPriceGroup.Code);
+        Customer.Modify();
+
+        // [WHEN] Create sales order with 2 sales lines. 1st line shipment date today, 2nd shipment date today
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerNo);
+
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
+        SalesLine.Validate("Shipment Date", WorkDate()); // Workdate
+        SalesLine.Modify();
+
+        LibrarySales.CreateSalesLine(SalesLine2, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
+        SalesLine2.Validate("Shipment Date", CALCDATE('<+7d>', WorkDate())); // +7
+        SalesLine2.Modify();
+
+        // [THEN] 1st sales line must have sales line with sales price starting today
+        SalesLine.TESTFIELD("Unit Price", FirstSalesPrice);
+
+        // [THEN] 2nd sales line must have sales line with sales price starting today +7d
+        SalesLine2.TESTFIELD("Unit Price", SecondSalesPrice);
+
+        // Tear Down: Cleanup of Setup Done.
+        LibrarySales.SetStockoutWarning(TRUE);
+        BETFNHelpersSetup.DisableSalesPricePerShipmentDate();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
+    procedure CheckWholeDiscountForSalesReturnOrderV16()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Discount: Decimal;
+    begin
+        // beterna SKe 19.07.2021
+        // [FEATURE] [Return]
+        // [SCENARIO] Create sales return order, add whole discount, update unit prices and check if discount ist kept.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+
+        // [GIVEN] Create sales return order.
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+
+        // [GIVEN] Add 10% whole discount.
+        Discount := 10.0;
+        SalesHeader.Validate("BET FN Whole Discount Pctg", Discount);
+        SalesHeader.MODIFY(TRUE);
+
+        // [GIVEN] Sales lines have 10% line discount.
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
+        REPEAT
+            SalesLine.TESTFIELD("Line Discount %", Discount);
+        UNTIL SalesLine.Next() = 0;
+
+        // [WHEN] Call UpdateUnitPrice() to trigger "Line Discount %"-modification.
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
+        REPEAT
+            SalesLine.UpdateUnitPrice(0);
+            SalesLine.MODIFY(TRUE);
+        UNTIL SalesLine.Next() = 0;
+
+        // [THEN] Sales lines still have 10% line discount.
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
+        REPEAT
+            SalesLine.TESTFIELD("Line Discount %", Discount);
+        UNTIL SalesLine.Next() = 0;
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
     #endregion
 
     #region helper

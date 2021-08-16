@@ -586,13 +586,13 @@ codeunit 5407716 "BET FN Freight Document Mgt"
     begin
         case FreightDocumentLineArchive_PT.Type of
             FreightDocumentLineArchive_PT.Type::Package:
-                if PackageHeader_LT.GET(FreightDocumentLineArchive_PT."Source No.") then begin
-                    Package_LP.SETRECORD(PackageHeader_LT);
-                    Package_LP.RUNMODAL;
+                if PackageHeader_LT.Get(FreightDocumentLineArchive_PT."Source No.") then begin
+                    Package_LP.SetRecord(PackageHeader_LT);
+                    Package_LP.RunModal();
                 end else begin
-                    PackageHeaderArchive_LT.GET(FreightDocumentLineArchive_PT."Source No.");
-                    PackageArchive_LP.SETRECORD(PackageHeaderArchive_LT);
-                    PackageArchive_LP.RUNMODAL;
+                    PackageHeaderArchive_LT.Get(FreightDocumentLineArchive_PT."Source No.");
+                    PackageArchive_LP.SetRecord(PackageHeaderArchive_LT);
+                    PackageArchive_LP.RunModal();
                 end;
 
             FreightDocumentLineArchive_PT.Type::"Posted Package":
@@ -603,13 +603,13 @@ codeunit 5407716 "BET FN Freight Document Mgt"
                 end;
 
             FreightDocumentLineArchive_PT.Type::Warehouse:
-                if WarehouseShipmentHeader_LT.GET(FreightDocumentLineArchive_PT."Source No.") then begin
-                    WarehouseShipment_LP.SETRECORD(WarehouseShipmentHeader_LT);
-                    WarehouseShipment_LP.RUNMODAL;
+                if WarehouseShipmentHeader_LT.Get(FreightDocumentLineArchive_PT."Source No.") then begin
+                    WarehouseShipment_LP.SetRecord(WarehouseShipmentHeader_LT);
+                    WarehouseShipment_LP.RunModal();
                 end else begin
-                    PostedWhseShipmentHeader_LT.GET(FreightDocumentLineArchive_PT."Posted Logistic Document");
-                    PostedWhseShipment_LP.SETRECORD(PostedWhseShipmentHeader_LT);
-                    PostedWhseShipment_LP.RUNMODAL;
+                    PostedWhseShipmentHeader_LT.Get(FreightDocumentLineArchive_PT."Posted Logistic Document");
+                    PostedWhseShipment_LP.SetRecord(PostedWhseShipmentHeader_LT);
+                    PostedWhseShipment_LP.RunModal();
                 end;
 
             FreightDocumentLineArchive_PT.Type::"Posted Warehouse":
@@ -632,15 +632,15 @@ codeunit 5407716 "BET FN Freight Document Mgt"
     begin
         case FreightDocumentLineArchive_PT.Type of
             FreightDocumentLineArchive_PT.Type::Package:
-                if PackageHeader_LT.GET(FreightDocumentLineArchive_PT."Source No.") then begin
-                    WarehouseShipmentHeader_LT.GET(FreightDocumentLineArchive_PT."Logistic Document");
-                    WarehouseShipment_LP.SETRECORD(WarehouseShipmentHeader_LT);
-                    WarehouseShipment_LP.RUNMODAL;
+                if PackageHeader_LT.Get(FreightDocumentLineArchive_PT."Source No.") then begin
+                    WarehouseShipmentHeader_LT.Get(FreightDocumentLineArchive_PT."Logistic Document");
+                    WarehouseShipment_LP.SetRecord(WarehouseShipmentHeader_LT);
+                    WarehouseShipment_LP.RunModal();
                 end else begin
-                    PackageHeaderArchive_LT.GET(FreightDocumentLineArchive_PT."Source No.");
-                    PostedWhseShipmentHeader_LT.GET(FreightDocumentLineArchive_PT."Logistic Document");
-                    PostedWhseShipment_LP.SETRECORD(PostedWhseShipmentHeader_LT);
-                    PostedWhseShipment_LP.RUNMODAL;
+                    PackageHeaderArchive_LT.Get(FreightDocumentLineArchive_PT."Source No.");
+                    PostedWhseShipmentHeader_LT.Get(FreightDocumentLineArchive_PT."Logistic Document");
+                    PostedWhseShipment_LP.SetRecord(PostedWhseShipmentHeader_LT);
+                    PostedWhseShipment_LP.RunModal();
                 end;
 
             FreightDocumentLineArchive_PT.Type::"Posted Package":
@@ -652,13 +652,13 @@ codeunit 5407716 "BET FN Freight Document Mgt"
                 end;
 
             FreightDocumentLineArchive_PT.Type::Warehouse:
-                if WarehouseShipmentHeader_LT.GET(FreightDocumentLineArchive_PT."Source No.") then begin
-                    WarehouseShipment_LP.SETRECORD(WarehouseShipmentHeader_LT);
-                    WarehouseShipment_LP.RUNMODAL;
+                if WarehouseShipmentHeader_LT.Get(FreightDocumentLineArchive_PT."Source No.") then begin
+                    WarehouseShipment_LP.SetRecord(WarehouseShipmentHeader_LT);
+                    WarehouseShipment_LP.RunModal();
                 end else begin
-                    PostedWhseShipmentHeader_LT.GET(FreightDocumentLineArchive_PT."Posted Logistic Document");
-                    PostedWhseShipment_LP.SETRECORD(PostedWhseShipmentHeader_LT);
-                    PostedWhseShipment_LP.RUNMODAL;
+                    PostedWhseShipmentHeader_LT.Get(FreightDocumentLineArchive_PT."Posted Logistic Document");
+                    PostedWhseShipment_LP.SetRecord(PostedWhseShipmentHeader_LT);
+                    PostedWhseShipment_LP.RunModal();
                 end;
 
             FreightDocumentLineArchive_PT.Type::"Posted Warehouse":

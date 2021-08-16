@@ -119,6 +119,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                               '',
                                               Item_LT."No.",
                                               ItemVariant_PT,
+                                               '',
                                               '',
                                               '',
                                               PriceManagementLine_PT."Customer Price Group",
@@ -1027,7 +1028,7 @@ codeunit 5079252 "BET FN Price Mgt"
         VariantPriceExists_L := not SalesPrice_LT.IsEmpty();
 
 
-        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', PriceManagementLine_PT."Item No.", ItemVariant_LT, '', '',
+        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', PriceManagementLine_PT."Item No.", ItemVariant_LT, '', '', '',
                                               PriceManagementLine_PT."Customer Price Group", WorkDate());
         PriceManagementLine_PT."Curr. Gross Sales Price (LCY)" := Round(TempSalesLine_LTT."Unit Price");
 
@@ -1058,7 +1059,7 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceListLine.SetRange(Status, PriceListLine.Status::Active);
         VariantPriceExists := not PriceListLine.IsEmpty();
 
-        SalesPriceCalcFunctions.GetSalesPrice_FN(TempSalesLine, '', PriceManagementLine."Item No.", ItemVariant, '', '',
+        SalesPriceCalcFunctions.GetSalesPrice_FN(TempSalesLine, '', PriceManagementLine."Item No.", ItemVariant, '', '', '',
                                               PriceManagementLine."Customer Price Group", WorkDate());
         PriceManagementLine."Curr. Gross Sales Price (LCY)" := Round(TempSalesLine."Unit Price");
 

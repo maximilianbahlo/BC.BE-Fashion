@@ -207,15 +207,15 @@ page 5232648 "BET FN Process Chain Subpage"
     procedure SetStyleStartDate(): Text
     begin
         // Style von Startdatum
-        /*IF ("Start Date" < WORKDATE) AND (Status = Status::Open) then begin
-          IF "Manual Start Date" THEN
+        /*if ("Start Date" < WORKDATE) and (Status = Status::Open) then begin
+          if "Manual Start Date" then
             StyleStartDate_G := 'Unfavorable'
-          ELSE
+          else
             StyleStartDate_G := 'Attention';
         end else begin
-          IF "Manual Start Date" THEN
+          if "Manual Start Date" then
             StyleStartDate_G := 'Strong'
-          ELSE
+          else
             StyleStartDate_G := 'Standard';
         end; */
 
@@ -226,15 +226,15 @@ page 5232648 "BET FN Process Chain Subpage"
     procedure SetStyleActionDesc(): Text
     begin
         // Style Beschreibung
-        /*IF ("Manual Start Date" OR "Manual Due Date")  then begin
-          IF SuccessorExists(Rec) THEN
+        /*if ("Manual Start Date" OR "Manual Due Date")  then begin
+          if SuccessorExists(Rec) then
             StyleActionDesc_G := 'Strong'
-          ELSE
+          else
             StyleActionDesc_G := 'StrongAccent';
         end else begin
-          IF SuccessorExists(Rec) THEN
+          if SuccessorExists(Rec) then
             StyleActionDesc_G := 'Standard'
-          ELSE
+          else
             StyleActionDesc_G := 'StandardAccent';
         end;  */
 

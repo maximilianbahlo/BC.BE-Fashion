@@ -210,7 +210,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
                         begin
                             Show_G := true;
                             Clear(Identno_G);
-                            // CASE "Ident Numbers Type" OF
+                            // case "Ident Numbers Type" of
                             //  "Ident Numbers Type":: "Single Ident" :
                             //    Identno_G := TransferReceiptLine2."Serial No.";
                             //
@@ -366,7 +366,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
                             DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
 
                             Clear(Identno_G);
-                            // CASE "Ident Numbers Type" OF
+                            // case "Ident Numbers Type" of
                             //  "Ident Numbers Type":: "Single Ident" :
                             //    Identno_G := TransferReceiptLine2."Serial No.";
                             //

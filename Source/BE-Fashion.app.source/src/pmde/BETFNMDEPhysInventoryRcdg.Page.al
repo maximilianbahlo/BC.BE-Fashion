@@ -283,7 +283,8 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     var
         CancelLbl: Label 'Cancel';
     begin
-        CurrPage.BETADDToggleSwitch.Text(CancelLbl);
+        CurrPage.BETADDToggleSwitch.Caption(CancelLbl);
+        CurrPage.BETADDToggleSwitch.Create();
         Cancel_G := false;
     end;
 

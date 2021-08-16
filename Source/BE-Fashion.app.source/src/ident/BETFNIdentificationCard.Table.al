@@ -524,16 +524,16 @@ table 5079201 "BET FN Identification Card"
         end;
         //beterna DAN 26.09.17
         /*
-        IF Empty then begin
+        if Empty then begin
           SalesLine_LT.Reset();
           SalesLine_LT.SetCurrentKey(LotsDistribution_FN,ExplodeLot_FN);
-          IF "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
+          if "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
             SalesLine_LT.SetRange(ExplodeLot_FN,"No.");
             SalesLine_LT.SetRange(LotsDistribution_FN,"Main Ident No.");
-          END ELSE
+          end else
             SalesLine_LT.SetRange(LotsDistribution_FN,"No.");
-          IF SalesLine_LT.FindFirst() THEN
-            Empty := FALSE;
+          if SalesLine_LT.FindFirst() then
+            Empty := false;
         end;
         */
         if Empty then begin

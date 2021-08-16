@@ -70,7 +70,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
                         Caption = 'Documentno.';
                         Editable = false;
                         Style = Strong;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     field("Tracking ID"; PackageHeader_GT."Tracking ID")
                     {
@@ -86,7 +86,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
                         Caption = 'Customer No.';
                         Editable = false;
                         Style = Strong;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
@@ -104,7 +104,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
                         DecimalPlaces = 0 : 5;
                         Editable = false;
                         Style = Strong;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                     }
                 }
             }

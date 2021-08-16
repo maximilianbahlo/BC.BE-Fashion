@@ -35,7 +35,7 @@ page 5232705 "BET FN Control Lines Job Queue"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of ready Job Queues.';
                     Style = Favorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("JobQueue In Process"; Rec."JobQueue In Process")
                 {
@@ -47,7 +47,7 @@ page 5232705 "BET FN Control Lines Job Queue"
                     ApplicationArea = All;
                     Tooltip = 'Specifies No. of Job Queues with error.';
                     Style = Unfavorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("JobQueue On Hold"; Rec."JobQueue On Hold")
                 {
@@ -59,7 +59,7 @@ page 5232705 "BET FN Control Lines Job Queue"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Job Queues finished.';
                     Style = Favorable;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
             }
         }

@@ -8,7 +8,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
     //                    in Funktion CollectAsmInformation neuen Parameter eingefügt, Aufrufe (nur dieser Bericht) angepasst
     // FN TB 13.06.14 an Änderungen von Betragsfeldern in Matrix Container angepasst
     // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen Invoice = TRUE
+    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen Invoice = true
     // FN TB 12.01.15 Zollinformationen
     // FN SF 28.03.15 Artikelnr. 2 anhand von Einrichtung
     // FN CLI 09.10.15 Ticket 547: RDLC-layout -> Absender einzeilig über Kundenadresse hinzugefügt
@@ -892,9 +892,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         //beterna LS 18.06.2018...
                         ItemReferenceNoCaption_G := FormatDocument.SetText("Item Reference No." <> '', YourRefLbl);
                         //...beterna LS 18.06.2018 statt:
-                        // IF "Cross-Reference No." = '' THEN
+                        // if "Cross-Reference No." = '' then
                         //  Clear(CrossReferenceNoCaption_G)
-                        // ELSE
+                        // else
                         //  CrossReferenceNoCaption_G := Text5079211_G;
 
                         if not SizesAssigned_LT.Get("BET FN Size Run", "BET FN Size") then
@@ -1097,19 +1097,19 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                 PayDate1_G := CalcDate("Discount Date Calculation", "Sales Invoice Header"."Document Date");
                                 LastLine_PaymentTerms_G += 1;
                                 // beterna CLI 02.10.19...
-                                //    IF ("Payment Terms"."OPP Discount % 2" > 0) then begin
+                                //    if ("Payment Terms"."OPP Discount % 2" > 0) then begin
                                 //      PayDate2_G := CALCDATE("OPP Discount Date Calc. 2","Sales Invoice Header"."Document Date");
                                 //      LastLine_PaymentTerms_G += 1;
                                 //
-                                //      IF ("Payment Terms"."OPP Discount % 3" > 0) then begin
+                                //      if ("Payment Terms"."OPP Discount % 3" > 0) then begin
                                 //        PayDate3_G := CALCDATE("OPP Discount Date Calc. 3","Sales Invoice Header"."Document Date");
                                 //        LastLine_PaymentTerms_G += 1;
                                 //
-                                //        IF ("Payment Terms"."OPP Discount % 4" > 0) then begin
+                                //        if ("Payment Terms"."OPP Discount % 4" > 0) then begin
                                 //          PayDate4_G := CALCDATE("OPP Discount Date Calc. 4","Sales Invoice Header"."Document Date");
                                 //          LastLine_PaymentTerms_G += 1;
                                 //
-                                //          IF ("Payment Terms"."OPP Discount % 5" > 0) then begin
+                                //          if ("Payment Terms"."OPP Discount % 5" > 0) then begin
                                 //            PayDate5_G := CALCDATE("OPP Discount Date Calc. 5","Sales Invoice Header"."Document Date");
                                 //            LastLine_PaymentTerms_G += 1;
                                 //          end;
@@ -2200,25 +2200,25 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 FormatAddressFields("Sales Invoice Header");
                 FormatDocumentFields("Sales Invoice Header");
                 //...beterna LS 18.06.2018 statt:
-                // IF RespCenter.Get("Responsibility Center") then begin
+                // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
-                // END ELSE
+                // end else
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
                 //beterna LS 18.06.2018
-                // IF "Order No." = '' THEN
+                // if "Order No." = '' then
                 //  OrderNoText := ''
-                // ELSE
+                // else
                 //  //FN CLI 15.03.18 ...
                 //  //statt:  OrderNoText := FIELDCAPTION("Order No.");
                 //  OrderNoText := Text5079223_G;
                 //  //... FN CLI 15.03.18
                 //
-                // IF "Salesperson Code" = '' then begin
+                // if "Salesperson Code" = '' then begin
                 //  SalesPurchPerson.Init();
                 //  SalesPersonText := '';
                 // end else begin
@@ -2226,23 +2226,23 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 //  SalesPersonText := Text000;
                 // end;
                 //
-                // IF "Your Reference" = '' THEN
+                // if "Your Reference" = '' then
                 //  ReferenceText := ''
-                // ELSE
+                // else
                 //  //FN CLI 15.03.18 ...
                 //  //statt:  ReferenceText := FIELDCAPTION("Your Reference");
                 //  ReferenceText := Text5079211_G;
                 //  //... FN CLI 15.03.18
                 //
-                // IF "VAT Registration No." = '' THEN
+                // if "VAT Registration No." = '' then
                 //  VATNoText := ''
-                // ELSE
+                // else
                 //  //FN CLI 15.03.18 ...
                 //  //statt:  VATNoText := FIELDCAPTION("VAT Registration No.");
                 //  VATNoText := Text5079225_G;
                 //  //... FN CLI 15.03.18
                 //
-                // IF "Currency Code" = '' then begin
+                // if "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
                 //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
@@ -2257,29 +2257,29 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 //
                 // FormatAddr.SalesInvBillTo(CustAddr,"Sales Invoice Header");
                 // //beterna LS 13.06.2018...
-                // IF UseEpostLayout_G THEN
+                // if UseEpostLayout_G then
                 //  COMPRESSARRAY(CustAddr);
                 // //...beterna LS 13.06.2018
                 //
-                // IF "Payment Terms Code" = '' THEN
+                // if "Payment Terms Code" = '' then
                 //  PaymentTerms.Init()
-                // ELSE BEGIN
+                // else begin
                 //  PaymentTerms.Get("Payment Terms Code");
                 //  PaymentTerms.TranslateDescription(PaymentTerms,"Language Code");
                 // end;
                 //
-                // IF "Shipment Method Code" = '' THEN
+                // if "Shipment Method Code" = '' then
                 //  ShipmentMethod.Init()
-                // ELSE BEGIN
+                // else begin
                 //  ShipmentMethod.Get("Shipment Method Code");
                 //  ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code");
                 // end;
                 //
                 // FormatAddr.SalesInvShipTo(ShipToAddr,CustAddr,"Sales Invoice Header"); //BEDAV HW 09.09.16 +CustAddr
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
-                // FOR i := 1 TO ARRAYLEN(ShipToAddr) DO
-                //  IF ShipToAddr[i] <> CustAddr[i] THEN
-                //    ShowShippingAddr := TRUE;
+                // for i := 1 to ArrayLen(ShipToAddr) do
+                //  if ShipToAddr[i] <> CustAddr[i] then
+                //    ShowShippingAddr := true;
 
                 if LogInteraction then
                     if not CurrReport.Preview() then
@@ -2294,9 +2294,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                 //beterna LS 18.06.2018
                 // FN TB 02.06.14 ...
-                // IF "External Document No." <> '' THEN
+                // if "External Document No." <> '' then
                 //  ExternalDocumentNoCaption_G := Text5079209_G
-                // ELSE
+                // else
                 //  Clear(ExternalDocumentNoCaption_G);
 
                 //beterna LS 25.06.2018...
@@ -2325,9 +2325,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 // //beterna LS 07.06.2018...
                 // FashionLayoutMgt_GC.GetFooterFromSalesInvoice(Report::"Sales - Invoice FN","Sales Invoice Header",FooterArray_G);
                 //
-                // IF ("No. Printed" = 0) THEN
+                // if ("No. Printed" = 0) then
                 //  CopyText := ''
-                // ELSE
+                // else
                 //  CopyText := Text003;
                 //...beterna LS 07.06.2018
 
@@ -2517,21 +2517,21 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                                 CompanyInfo3, CompanyInfo1, CompanyInfo2);
         //...beterna LS 18.06.2018 statt:
         // FN TB 02.06.14 ... aus OnInitReport verschoben
-        // IF PrintCompanyLogo_G THEN
-        //  CASE SalesSetup."Logo Position on Documents" OF
+        // if PrintCompanyLogo_G then
+        //  case SalesSetup."Logo Position on Documents" of
         //    SalesSetup."Logo Position on Documents"::Left:
         //      BEGIN
-        //        CompanyInfo3.GET;
+        //        CompanyInfo3.Get();
         //        CompanyInfo3.CALCFIELDS(Picture);
         //      end;
         //    SalesSetup."Logo Position on Documents"::Center:
         //      BEGIN
-        //        CompanyInfo1.GET;
+        //        CompanyInfo1.Get();
         //        CompanyInfo1.CALCFIELDS(Picture);
         //      end;
         //    SalesSetup."Logo Position on Documents"::Right:
         //      BEGIN
-        //        CompanyInfo2.GET;
+        //        CompanyInfo2.Get();
         //        CompanyInfo2.CALCFIELDS(Picture);
         //      end;
         //  end;

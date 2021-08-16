@@ -157,7 +157,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                             Style = Strong;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field(RefQtyText_G; PrefYearQtyLbl)
                         {
@@ -167,7 +167,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                             Style = Strong;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field(PlanSalesText_G; PlanSalesLbl)
                         {
@@ -177,7 +177,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                             Style = Strong;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field(RefSalesText_G; PrevYearSalesLbl)
                         {
@@ -187,7 +187,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                             Style = Strong;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field(PlanPurchText_G; PlanPurchaseLbl)
                         {
@@ -197,7 +197,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                             Style = Strong;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field(RefPurchText_G; PrevYearPurchLbl)
                         {
@@ -207,7 +207,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                             Style = Strong;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field(PlanMarginText_G; PlanMarginLbl)
                         {
@@ -217,7 +217,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                             Style = Strong;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                         field(RefMarginText_G; PrevYearMarginLbl)
                         {
@@ -227,7 +227,7 @@ page 5138652 "BET FN Planning View Card"
                             Enabled = false;
                             ShowCaption = false;
                             Style = Strong;
-                            StyleExpr = TRUE;
+                            StyleExpr = true;
                         }
                     }
                     group("Sal. Am. incl. Discount")
@@ -1848,11 +1848,11 @@ page 5138652 "BET FN Planning View Card"
 
         //### Bestandsberechnung ein/aus
         /*
-        CASE PlanDoc_LT."Fixed Value" OF
+        case PlanDoc_LT."Fixed Value" of
           PlanDoc_LT."Fixed Value"::Umsatz, PlanDoc_LT."Fixed Value"::WE :
-            CalcWithInventory_G := TRUE;
+            CalcWithInventory_G := true;
           PlanDoc_LT."Fixed Value"::Bestand :
-            CalcWithInventory_G := FALSE;
+            CalcWithInventory_G := false;
         end;
         */
         CorrectInventory_G := PlanDoc_LT."Correct Inventory";
@@ -2131,7 +2131,7 @@ page 5138652 "BET FN Planning View Card"
         PL3_Functions_LC.CalcInvStockRotationVJ(Rec);
 
         //### nicht als 'geändert' (rot) anzeigen
-        //CurrPage.UPDATE;
+        //CurrPage.Update();
 
         Rec.Modify(false);
         CurrPage.Update(false);

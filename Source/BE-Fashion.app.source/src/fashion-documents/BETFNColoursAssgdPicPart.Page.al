@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [fashion-documents]
 /// Modules: 
@@ -210,4 +209,3 @@ page 5079260 "BET FN Colours Assgd Pic Part"
     begin
     end;
 }
-#endif

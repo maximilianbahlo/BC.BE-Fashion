@@ -128,7 +128,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnValidate()
                     begin

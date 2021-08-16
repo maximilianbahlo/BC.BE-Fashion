@@ -655,8 +655,8 @@ page 5079451 "BET FN IN PRICAT Subpage"
                         /*statt:
                         // BEDAV OL CZ 03.12.14
                         CurrPage.SetSelectionFilter(INPRICATLine_LT);
-                        if not INPRICATLine_LT.IsEmpty() THEN
-                          INPRICATLine_LT.ModifyAll("No Process",TRUE);
+                        if not INPRICATLine_LT.IsEmpty() then
+                          INPRICATLine_LT.ModifyAll("No Process",true);
                         */
                         // ... beterna BL 10.05.2017
 
@@ -682,8 +682,8 @@ page 5079451 "BET FN IN PRICAT Subpage"
                         /*statt:
                         // BEDAV OL CZ 03.12.14
                         CurrPage.SetSelectionFilter(INPRICATLine_LT);
-                        if not INPRICATLine_LT.IsEmpty() THEN
-                          INPRICATLine_LT.ModifyAll("No Process",FALSE);
+                        if not INPRICATLine_LT.IsEmpty() then
+                          INPRICATLine_LT.ModifyAll("No Process",false);
                         */
                         // ... beterna BL 10.05.2017
 

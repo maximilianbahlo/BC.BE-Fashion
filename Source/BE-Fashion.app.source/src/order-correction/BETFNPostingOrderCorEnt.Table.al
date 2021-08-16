@@ -178,9 +178,9 @@ table 5079263 "BET FN Posting Order Cor Ent"
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            TableRelation = IF ("Source Type" = CONST(Customer)) Customer."No."
-            ELSE
-            IF ("Source Type" = CONST(Location)) Location.Code;
+            TableRelation = if ("Source Type" = CONST(Customer)) Customer."No."
+            else
+            if ("Source Type" = CONST(Location)) Location.Code;
         }
         field(47; "Source Doc. Quantity Canceled"; Decimal)
         {

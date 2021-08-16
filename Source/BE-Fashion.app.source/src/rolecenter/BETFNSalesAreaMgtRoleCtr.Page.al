@@ -57,7 +57,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Sales per Location and Period';
                     Image = Sales;
                     RunObject = Page "BET FN Sales Per Loc And Prd";
-                    ToolTip = 'Specifies the Sales per Location and Period action.';
+                    ToolTip = 'Sales per Location and Period';
                 }
                 action("Items b&y Colours and Sizes")
                 {
@@ -65,7 +65,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Items b&y Colours and Sizes';
                     Image = ItemTrackingLines;
                     RunObject = Page "BET FN Inventory Matrix";
-                    ToolTip = 'Specifies the Items b&y Colours and Sizes action.';
+                    ToolTip = 'Items b&y Colours and Sizes';
                 }
                 action("Advanced Inventory Information")
                 {
@@ -73,7 +73,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Advanced Inventory Information';
                     Image = ItemTracing;
                     RunObject = Page "BET FN Advanced Inventory Info";
-                    ToolTip = 'Specifies the Advanced Inventory Information action.';
+                    ToolTip = 'Advanced Inventory Information';
                 }
                 action("Item Availability Matrix")
                 {
@@ -81,7 +81,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Item Availability Matrix';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Item Availability Mtx";
-                    ToolTip = 'Specifies the Item Availability Matrix action.';
+                    ToolTip = 'Item Availability Matrix';
                 }
                 action("Wholesale Availability")
                 {
@@ -89,7 +89,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Wholesale Availability';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Whole Sale Availability";
-                    ToolTip = 'Specifies the Wholesale Availability action.';
+                    ToolTip = 'Wholesale Availability';
                 }
                 action("Purchase Order Statistic")
                 {
@@ -97,7 +97,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Purchase Order Statistic';
                     Image = Statistics;
                     RunObject = Page "BET FN Purchase Ord Stats Fltr";
-                    ToolTip = 'Specifies the Purchase Order Statistic action.';
+                    ToolTip = 'Purchase Order Statistic';
                 }
                 action("Item Search")
                 {
@@ -105,7 +105,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Item Search';
                     Image = Item;
                     RunObject = Page "BET FN Item Search";
-                    ToolTip = 'Specifies the Item Search action.';
+                    ToolTip = 'Item Search';
                 }
                 action("Document Search")
                 {
@@ -113,7 +113,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Document Search';
                     Image = Find;
                     RunObject = Page "BET FN Document Search Fashion";
-                    ToolTip = 'Specifies the Document Search action.';
+                    ToolTip = 'Document Search';
                 }
             }
             group(Administration)
@@ -125,7 +125,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Purchases & Payables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Purchases & Payables Setup";
-                    ToolTip = 'Specifies the Purchases & Payables Setup action.';
+                    ToolTip = 'Purchases & Payables Setup';
                 }
                 action("Fashion Setup")
                 {
@@ -133,7 +133,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
-                    ToolTip = 'Specifies the Fashion Setup action.';
+                    ToolTip = 'Fashion Setup';
                 }
             }
             group(Action5079249)
@@ -145,7 +145,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Item Tracking';
                     Image = Certificate;
                     RunObject = Page "BET FN In Season Ctrlg Mtx";
-                    ToolTip = 'Specifies the Item Tracking action.';
+                    ToolTip = 'Item Tracking';
                 }
                 action("Item Monitoring")
                 {
@@ -153,7 +153,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Item Monitoring';
                     Image = AnalysisView;
                     RunObject = Page "BET FN Item View Matrix";
-                    ToolTip = 'Specifies the Item Monitoring action.';
+                    ToolTip = 'Item Monitoring';
                 }
                 action("Sales per Loc and Prd")
                 {
@@ -161,7 +161,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Sales per Location and Period';
                     Image = Aging;
                     RunObject = Page "BET FN Sales Per Loc And Prd";
-                    ToolTip = 'Specifies the Sales per Location and Period action.';
+                    ToolTip = 'Sales per Location and Period';
                 }
             }
             group(History)
@@ -173,7 +173,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Navigate';
                     Image = Navigate;
                     RunObject = Page Navigate;
-                    ToolTip = 'Specifies the Navigate action.';
+                    ToolTip = 'Navigate';
                 }
             }
             group(Admin)
@@ -188,77 +188,77 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 ApplicationArea = All;
                 Caption = 'Control Lines WWS';
                 RunObject = Page "BET FN Control Lines WWS";
-                ToolTip = 'Specifies the Control Lines WWS action.';
+                ToolTip = 'Control Lines WWS';
             }
             action("NOS Replenishment")
             {
                 ApplicationArea = All;
                 Caption = 'NOS Replenishments';
                 RunObject = Page "BET FN Replenishment List";
-                ToolTip = 'Specifies the NOS Replenishments action.';
+                ToolTip = 'NOS Replenishments';
             }
             action("Price Management")
             {
                 ApplicationArea = All;
                 Caption = 'Price Managements';
                 RunObject = Page "BET FN Price Mgt List";
-                ToolTip = 'Specifies the Price Managements action.';
+                ToolTip = 'Price Managements';
             }
             action("Item Distribution List")
             {
                 ApplicationArea = All;
                 Caption = 'Item Distributions';
                 RunObject = Page "BET FN Item Distribution List";
-                ToolTip = 'Specifies the Item Distributions action.';
+                ToolTip = 'Item Distributions';
             }
             action(Stores)
             {
                 ApplicationArea = All;
                 Caption = 'Stores';
                 RunObject = Page "Location List";
-                ToolTip = 'Specifies the Stores action.';
+                ToolTip = 'Stores';
             }
             action("Purchase Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Orders';
                 RunObject = Page "Purchase Order List";
-                ToolTip = 'Specifies the Purchase Orders action.';
+                ToolTip = 'Purchase Orders';
             }
             action(Transfers)
             {
                 ApplicationArea = All;
                 Caption = 'Transfers';
                 RunObject = Page "Transfer Orders";
-                ToolTip = 'Specifies the Transfers action.';
+                ToolTip = 'Transfers';
             }
             action("Price Management Locations")
             {
                 ApplicationArea = All;
                 Caption = 'Price Management Locations';
                 RunObject = Page "BET FN Price Mgt Locs";
-                ToolTip = 'Specifies the Price Management Locations action.';
+                ToolTip = 'Price Management Locations';
             }
             action("Label Print Jobs")
             {
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = Page "BET FN Label Print Jobs";
-                ToolTip = 'Specifies the Label Print Jobs action.';
+                ToolTip = 'Label Print Jobs';
             }
             action("Models List")
             {
                 ApplicationArea = All;
                 Caption = 'Models';
                 RunObject = Page "BET FN Model List";
-                ToolTip = 'Specifies the Models action.';
+                ToolTip = 'Models';
             }
             action("Item Journals")
             {
                 ApplicationArea = All;
                 Caption = 'Item Journals';
                 RunObject = Page "Item Journal Batches";
-                ToolTip = 'Specifies the Item Journals action.';
+                ToolTip = 'Item Journals';
             }
         }
         area(sections)
@@ -273,91 +273,91 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Salespeople';
                     Image = ExportSalesPerson;
                     RunObject = Page "Salespersons/Purchasers";
-                    ToolTip = 'Specifies the Salespeople action.';
+                    ToolTip = 'Salespeople';
                 }
                 action("Keep on Stock Quantity")
                 {
                     ApplicationArea = All;
                     Caption = 'Keep on Stock Quantity';
                     RunObject = Page "BET FN Keep In Stock Qties";
-                    ToolTip = 'Specifies the Keep on Stock Quantity action.';
+                    ToolTip = 'Keep on Stock Quantity';
                 }
                 action("NOS Correction Factor")
                 {
                     ApplicationArea = All;
                     Caption = 'NOS Correction Factor';
                     RunObject = Page "BET FN NOS Correction Factor";
-                    ToolTip = 'Specifies the NOS Correction Factor action.';
+                    ToolTip = 'NOS Correction Factor';
                 }
                 action("NOS Sales Entry to Replenish")
                 {
                     ApplicationArea = All;
                     Caption = 'NOS Sales Entry to Replenish';
                     RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
-                    ToolTip = 'Specifies the NOS Sales Entry to Replenish action.';
+                    ToolTip = 'NOS Sales Entry to Replenish';
                 }
                 action("Price Management List")
                 {
                     ApplicationArea = All;
                     Caption = 'Price Managements';
                     RunObject = Page "BET FN Price Mgt List";
-                    ToolTip = 'Specifies the Price Managements action.';
+                    ToolTip = 'Price Managements';
                 }
                 action("EAN List")
                 {
                     ApplicationArea = All;
                     Caption = 'EANs';
                     RunObject = Page "BET FN EAN List";
-                    ToolTip = 'Specifies the EANs action.';
+                    ToolTip = 'EANs';
                 }
                 action("Brands List")
                 {
                     ApplicationArea = All;
                     Caption = 'Brands';
                     RunObject = Page "BET FN Brands List";
-                    ToolTip = 'Specifies the Brands action.';
+                    ToolTip = 'Brands';
                 }
                 action("Price Class")
                 {
                     ApplicationArea = All;
                     Caption = 'Price Class';
                     RunObject = Page "BET FN Price Classification";
-                    ToolTip = 'Specifies the Price Class action.';
+                    ToolTip = 'Price Class';
                 }
                 action("Rounded Prices List")
                 {
                     ApplicationArea = All;
                     Caption = 'Rounded Prices List';
                     RunObject = Page "BET FN Rounded Prices List";
-                    ToolTip = 'Specifies the Rounded Prices List action.';
+                    ToolTip = 'Rounded Prices List';
                 }
                 action("Sales Bonus Codes")
                 {
                     ApplicationArea = All;
                     Caption = 'Sales Bonus Codes';
                     RunObject = Page "BET FN Sales Bonus";
-                    ToolTip = 'Specifies the Sales Bonus Codes action.';
+                    ToolTip = 'Sales Bonus Codes';
                 }
                 action("Label Type")
                 {
                     ApplicationArea = All;
                     Caption = 'Label Type';
                     RunObject = Page "BET FN Label Type";
-                    ToolTip = 'Specifies the Label Type action.';
+                    ToolTip = 'Label Type';
                 }
                 action("Sales Zone")
                 {
                     ApplicationArea = All;
                     Caption = 'Sales Zone';
                     RunObject = Page "BET FN Sales Zone";
-                    ToolTip = 'Specifies the Sales Zone action.';
+                    ToolTip = 'Sales Zone';
                 }
                 action("Branch Ranking")
                 {
                     ApplicationArea = All;
                     Caption = 'Branch Ranking';
                     RunObject = Page "BET FN Branch Ranking";
-                    ToolTip = 'Specifies the Branch Ranking action.';
+                    ToolTip = 'Branch Ranking';
                 }
             }
             group("Posted Documents")
@@ -370,28 +370,28 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Posted Whse. Receipts';
                     Image = PostedReceipts;
                     RunObject = Page "Posted Whse. Receipt List";
-                    ToolTip = 'Specifies the Posted Whse. Receipts action.';
+                    ToolTip = 'Posted Whse. Receipts';
                 }
                 action("Posted Transfer Shipments")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Transfer Shipments';
                     RunObject = Page "Posted Transfer Shipments";
-                    ToolTip = 'Specifies the Posted Transfer Shipments action.';
+                    ToolTip = 'Posted Transfer Shipments';
                 }
                 action("Posted Transfer Receipts")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Transfer Receipts';
                     RunObject = Page "Posted Transfer Receipts";
-                    ToolTip = 'Specifies the Posted Transfer Receipts action.';
+                    ToolTip = 'Posted Transfer Receipts';
                 }
                 action("Posted Price Management")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Price Management';
                     RunObject = Page "BET FN Posted Price Mgt Lt";
-                    ToolTip = 'Specifies the Posted Price Management action.';
+                    ToolTip = 'Posted Price Management';
                 }
             }
             group("Control Lines")
@@ -402,35 +402,35 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     RunObject = Page "BET FN Control Lines WWS";
-                    ToolTip = 'Specifies the Control Lines WWS action.';
+                    ToolTip = 'Control Lines WWS';
                 }
                 action("Control Lines EDI")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     RunObject = Page "BET FN Control Lines EDI";
-                    ToolTip = 'Specifies the Control Lines EDI action.';
+                    ToolTip = 'Control Lines EDI';
                 }
                 action("Control Lines IC")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     RunObject = Page "BET FN Control Lines IC";
-                    ToolTip = 'Specifies the Control Lines IC action.';
+                    ToolTip = 'Control Lines IC';
                 }
                 action("Control Lines NAS")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     RunObject = Page "BET FN Control Lines Job Queue";
-                    ToolTip = 'Specifies the Control Lines NAS action.';
+                    ToolTip = 'Control Lines NAS';
                 }
                 action("Control Lines FICO")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     RunObject = Page "BET FN Control Lines Fico";
-                    ToolTip = 'Specifies the Control Lines FICO action.';
+                    ToolTip = 'Control Lines FICO';
                 }
                 action("<Page Control Line Company Setup>")
                 {
@@ -438,7 +438,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Controll Line Company Setup';
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
-                    ToolTip = 'Specifies the Controll Line Company Setup action.';
+                    ToolTip = 'Controll Line Company Setup';
                 }
             }
         }

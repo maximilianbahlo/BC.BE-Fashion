@@ -102,7 +102,7 @@ page 5232582 "BET FN Purchase Order Lines"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
                     Style = Strong;
-                    StyleExpr = ShowAsBold_G = FALSE;
+                    StyleExpr = ShowAsBold_G = false;
                 }
                 field("Unit of Measure"; Rec."Unit of Measure")
                 {

@@ -301,28 +301,28 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         StringLength_L := StrLen(OldString_P);
 
         /* nur notwendig wenn Kleinbuchstaben vorkommen...
-        FOR i_L := 1 TO StringLength_L do begin
-          String_L := COPYSTR(OldString_P,i_L,1);
+        for i_L := 1 to StringLength_L do begin
+          String_L := CopyStr(OldString_P,i_L,1);
           // neuen String bilden
           StringLengthNew_L := StrLen(NewString);
-          IF EVALUATE(CheckSum_L,String_L) THEN
+          if Evaluate(CheckSum_L,String_L) then
             // zu lesende Zeichen ist eine Number_L
-            NewString := INSSTR(NewString,String_L,StringLengthNew_L+1)
-          ELSE BEGIN
+            NewString := InsStr(NewString,String_L,StringLengthNew_L+1)
+          else begin
             // zu lesende Zeichen ist ein Buchstabe--> + muss davor wenn nicht erstes Zeichen
-            IF i_L = 1 THEN
-              NewString := INSSTR(NewString,String_L,StringLengthNew_L+1)
-            ELSE BEGIN
+            if i_L = 1 then
+              NewString := InsStr(NewString,String_L,StringLengthNew_L+1)
+            else begin
               AddPlus_L := '+';
-              AddPlus_L := INSSTR(AddPlus_L,String_L,2);
-              NewString := INSSTR(NewString,AddPlus_L,StringLengthNew_L+1);
+              AddPlus_L := InsStr(AddPlus_L,String_L,2);
+              NewString := InsStr(NewString,AddPlus_L,StringLengthNew_L+1);
             end;
           end;
         end;
         // Start- und Endzeichen * einfügen
         LengthEndString_L := StrLen(NewString);
-        NewString := INSSTR(NewString,'*',LengthEndString_L+1);
-        NewString := INSSTR(NewString,'*',1);
+        NewString := InsStr(NewString,'*',LengthEndString_L+1);
+        NewString := InsStr(NewString,'*',1);
         */
 
         LengthEndString_L := StrLen(OldString_P);

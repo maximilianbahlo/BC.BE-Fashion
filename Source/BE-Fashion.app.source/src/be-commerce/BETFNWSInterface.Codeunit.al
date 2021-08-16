@@ -293,11 +293,11 @@ codeunit 5407542 "BET FN WS Interface"
         // Gutscheinexportexport - Export erfolgt automatisch beim Verlassen der Funktion
         // WebshopChannel_P ist nur wichtig um zu wissen, wer die Schnittstelle aufgerufen hat, keine Auswirkung auf die Stammdaten
         WebshopChannel_LT.Get(WebshopChannel_P);
-        IF VoucherNo_P <> '' then begin
+        if VoucherNo_P <> '' then begin
           Voucher_LT.SetRange(Voucher_LT."Voucher No.",VoucherNo_P);
         end;
         VoucherExport_PX.SetWebshopChannel(WebshopChannel_P);
-        VoucherExport_PX.SETTABLEVIEW(Voucher_LT);
+        VoucherExport_PX.SetTableView(Voucher_LT);
         */
 
     end;
@@ -322,7 +322,7 @@ codeunit 5407542 "BET FN WS Interface"
             Contact_LT.SetRange("No.", ContactNo_P);
         end else begin
             if Incremental_P then begin
-                // todo Contact_LT.SETRANGE("Sent to Webshop",FALSE);
+                // todo Contact_LT.SetRange("Sent to Webshop",false);
             end;
         end;
         ContactExport_PX.SetWebshopChannel(WebshopChannel_P);

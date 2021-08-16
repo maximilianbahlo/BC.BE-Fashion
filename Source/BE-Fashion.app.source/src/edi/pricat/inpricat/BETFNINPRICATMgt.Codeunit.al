@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5079464 "BET FN IN PRICAT Mgt"
 {
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
+    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
     // beterna BL 10.05.2017 : Fkt. UpdateEAN, IgnoreLine
     // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
 
@@ -518,8 +518,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         /*
         //Prüfen ob im EDI Setup gepflegt ist, wie Preise angelegt werden sollen...
-        IF EDISetup_LT."Create Prices" = EDISetup_LT."Create Prices"::" " then begin
-          INPRICATLine_PT."Has Error" := TRUE;
+        if EDISetup_LT."Create Prices" = EDISetup_LT."Create Prices"::" " then begin
+          INPRICATLine_PT."Has Error" := true;
           EDIMgt_LC.CreateAssignedErrorCode(Database::"IN PRICAT Line",INPRICATLine_PT."Document No.",INPRICATLine_PT."Line No.",
                                               EDIErrorCodesSetup_LT."Default Error Code",StrSubstNo(Text005_L,EDISetup_LT.FIELDCAPTION("Create Prices"),EDISetup_LT.TABLECAPTION),EDISetup_LT.FIELDCAPTION("Create Prices"));
         end else begin
@@ -747,12 +747,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
             INPRICATLine_PT."Vendor No." := '';
 
-            // ErrorText_L wird in GLN Findungsfunktion befüllt !! Siehe IF Bedingung
+            // ErrorText_L wird in GLN Findungsfunktion befüllt !! Siehe if Bedingung
             exit(ErrorText_L);
         end else begin
 
             // Es sind mehrere Kreditoren dieser GLN zugeordnet
-            // ErrorText_L wird in GLN Findungsfunktion befüllt !! Siehe IF Bedingung
+            // ErrorText_L wird in GLN Findungsfunktion befüllt !! Siehe if Bedingung
             if ErrorText_L <> '' then
                 exit(ErrorText_L);
 
@@ -807,7 +807,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             if StrLen(INPRICATLine_PT.Colour) > MaxStrLen(VendorColour_LT."Colour Code") then
                 Error(FieldLengthTooShortErr);
 
-        // !! if not Colour_LT.Get(INPRICATLine_PT.Colour) THEN
+        // !! if not Colour_LT.Get(INPRICATLine_PT.Colour) then
         // !!  Error(Text008_L);
 
         //end;
@@ -1245,7 +1245,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
         //Neue Funktion zur Verarbeitung der EDI Journal Line
 
-        //FashionSetup_LT.GET;
+        //FashionSetup_LT.Get();
         //FashionSetup_LT.TestField("EDI EAN Items allowed");
 
         if INPRICATLine_PT."EAN existing" then
@@ -1494,6 +1494,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                       '',
                                                       INPRICATLine_PT."Item No. (internal)",
                                                       ItemVariant_LT,
+                                                    '',
                                                       '',
                                                       '',
                                                       FashionSetup_LT."Retail Price Group",

@@ -191,10 +191,10 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
     //     Text002_L: Label 'Exporting to file';
     begin
         /*!!
-        IF TempOUTRECADVHeader_GTT.IsEmpty() THEN
+        if TempOUTRECADVHeader_GTT.IsEmpty() then
           exit;
         
-        EDISetup_LT.GET;
+        EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
         
@@ -202,36 +202,36 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         
         TempOUTRECADVHeader_GTT.Reset();
         TempOUTRECADVHeader_GTT.SetCurrentKey("ID Receiver");
-        IF TempOUTRECADVHeader_GTT.FindSet(true,false) then begin
-          REPEAT
+        if TempOUTRECADVHeader_GTT.FindSet(true,false) then begin
+          repeat
             if not EDIParticipantTemp_LTT.Get(TempOUTRECADVHeader_GTT."ID Receiver") then begin
-              IF FileCreated_L then begin
+              if FileCreated_L then begin
                 File_L.Close();
                 EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_L,false,'');
                 Commit();
               end;
         
-              IF EDIParticipant_LT.Get(TempOUTRECADVHeader_GTT."ID Receiver") THEN
+              if EDIParticipant_LT.Get(TempOUTRECADVHeader_GTT."ID Receiver") then
                 VendorNo_L := EDIParticipant_LT."Participant No. internal"
-              ELSE
+              else
                 VendorNo_L := '';
         
-              IF VendorNo_L <> '' THEN
+              if VendorNo_L <> '' then
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTRECADVHeader_GTT."Message Name" + '_' + VendorNo_L + '_')
-              ELSE
+              else
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTRECADVHeader_GTT."Message Name");
         
               LoopStartTime_L := TIME;
-              WHILE EXISTS(FileName_L) AND (TIME - LoopStartTime_L < 10000) do begin
-                IF VendorNo_L <> '' THEN
+              WHILE EXISTS(FileName_L) and (TIME - LoopStartTime_L < 10000) do begin
+                if VendorNo_L <> '' then
                   FileName_L := EDIMgt_LC.GetFileName(TempOUTRECADVHeader_GTT."Message Name" + '_' + VendorNo_L + '_')
-                ELSE
+                else
                   FileName_L := EDIMgt_LC.GetFileName(TempOUTRECADVHeader_GTT."Message Name");
               end;
         
-              EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT,FALSE);
-              IF EXISTS(FileName_L) then begin
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_L,TRUE,Text001_L);
+              EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT,false);
+              if EXISTS(FileName_L) then begin
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_L,true,Text001_L);
                 exit;
               end;
         
@@ -248,7 +248,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
               EDIParticipantTemp_LTT.ILN := TempOUTRECADVHeader_GTT."ID Receiver";
               EDIParticipantTemp_LTT.Insert();
         
-              FileCreated_L := TRUE;
+              FileCreated_L := true;
               FileDate_L := TODAY;
               FileTime_L := TIME;
             end;
@@ -257,12 +257,12 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
             RecRef_LTR.GetTable(TempOUTRECADVHeader_GTT);
             FieldRef_LFR := RecRef_LTR.FIELDINDEX(RecRef_LTR.FIELDCOUNT);
             LastFieldNo_L := FieldRef_LFR.NUMBER;
-            FOR ColIndex_L := TempOUTRECADVHeader_GTT.FieldNo("Record Key 2") TO LastFieldNo_L do begin
-              IF RecRef_LTR.FIELDEXIST(ColIndex_L) then begin
+            for ColIndex_L := TempOUTRECADVHeader_GTT.FieldNo("Record Key 2") to LastFieldNo_L do begin
+              if RecRef_LTR.FIELDEXIST(ColIndex_L) then begin
                 FieldRef_LFR := RecRef_LTR.Field(ColIndex_L);
-                IF ColIndex_L < LastFieldNo_L THEN
+                if ColIndex_L < LastFieldNo_L then
                   Line_L := Line_L + Format(FieldRef_LFR.Value()) + ConstSeparator_L
-                ELSE
+                else
                   Line_L := Line_L + Format(FieldRef_LFR.Value());
               end;
             end;
@@ -274,18 +274,18 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         
             OUTRECADVLine_LT.Reset();
             OUTRECADVLine_LT.SetRange("Document No.",TempOUTRECADVHeader_GTT."No.");
-            IF OUTRECADVLine_LT.Find('-') then begin
+            if OUTRECADVLine_LT.Find('-') then begin
               Count_L := OUTRECADVLine_LT.COUNT;
               Index_L := 0;
-              REPEAT
+              repeat
                 Line_L := '';
                 RecRef_LTR.GetTable(OUTRECADVLine_LT);
-                FOR ColIndex_L := OUTRECADVLine_LT.FieldNo("Record Key") TO LastFieldNo_L do begin
-                  IF RecRef_LTR.FIELDEXIST(ColIndex_L) then begin
+                for ColIndex_L := OUTRECADVLine_LT.FieldNo("Record Key") to LastFieldNo_L do begin
+                  if RecRef_LTR.FIELDEXIST(ColIndex_L) then begin
                     FieldRef_LFR := RecRef_LTR.Field(ColIndex_L);
-                    IF ColIndex_L < LastFieldNo_L THEN
+                    if ColIndex_L < LastFieldNo_L then
                       Line_L := Line_L + Format(FieldRef_LFR.Value()) + ConstSeparator_L
-                    ELSE
+                    else
                       Line_L := Line_L + Format(FieldRef_LFR.Value());
                   end;
                 end;
@@ -300,7 +300,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
             end;
         
             OUTRECADVHeader_LT.Get(TempOUTRECADVHeader_GTT."No.");
-            OUTRECADVHeader_LT."File created" := TRUE;
+            OUTRECADVHeader_LT."File created" := true;
             OUTRECADVHeader_LT."File Creation Date" := FileDate_L;
             OUTRECADVHeader_LT."File Creation Time" := FileTime_L;
             OUTRECADVHeader_LT."File Name" := FileName_L;
@@ -341,14 +341,14 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         /*!!
         PostedWhseReceiptHeader_LT.Get(SourceNo_P);
         
-        INDESADVHeaderArchive_LT.SetRange("ILN Vendor (internal)",EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',FALSE));
+        INDESADVHeaderArchive_LT.SetRange("ILN Vendor (internal)",EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',false));
         INDESADVHeaderArchive_LT.SetRange("Delivery Receipt No. (int.)",PostedWhseReceiptHeader_LT."Vendor Shipment No.");
-        if not INDESADVHeaderArchive_LT.FindFirst() THEN
+        if not INDESADVHeaderArchive_LT.FindFirst() then
           Clear(INDESADVHeaderArchive_LT);
         
         PurchRcptHeader_LT.SetRange("Buy-from Vendor No.",PostedWhseReceiptHeader_LT."Vendor No.");
         PurchRcptHeader_LT.SetRange("Vendor Shipment No.",PostedWhseReceiptHeader_LT."Vendor Shipment No.");
-        if not PurchRcptHeader_LT.FindFirst() THEN
+        if not PurchRcptHeader_LT.FindFirst() then
           Clear(PurchRcptHeader_LT);
         
         OUTRECADVHeader_PT."Receipt Advice No." := TempOUTRECADVHeader_GTT."No.";
@@ -358,9 +358,9 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         OUTRECADVHeader_PT."Despatch Advice Date" := EDIMgt_LC.ConvertInternalDate(INDESADVHeaderArchive_LT."Document Creation Date");
         OUTRECADVHeader_PT."Order No." := PurchRcptHeader_LT."Order No.";
         OUTRECADVHeader_PT."Order Date" := EDIMgt_LC.ConvertInternalDate(PurchRcptHeader_LT."Order Date");
-        OUTRECADVHeader_PT."ILN Vendor" := EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',FALSE);
-        OUTRECADVHeader_PT."ILN Customer" := EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',TRUE);
-        OUTRECADVHeader_PT."ILN Invoice Recipient" := EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',TRUE);
+        OUTRECADVHeader_PT."ILN Vendor" := EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',false);
+        OUTRECADVHeader_PT."ILN Customer" := EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',true);
+        OUTRECADVHeader_PT."ILN Invoice Recipient" := EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',true);
         OUTRECADVHeader_PT."Purchasing Dept. Code" := '';
         OUTRECADVHeader_PT."Contact Customer" := '';
         OUTRECADVHeader_PT."Receipt Advice No." := OUTRECADVHeader_PT."No.";
@@ -368,8 +368,8 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         
         PostedWhseReceiptLine_LT.Reset();
         PostedWhseReceiptLine_LT.SetRange("No.",PostedWhseReceiptHeader_LT."No.");
-        IF PostedWhseReceiptLine_LT.FindFirst() THEN
-          OUTRECADVHeader_PT."ILN Consignee" := EDIMgt_LC.GetILN(2,PostedWhseReceiptLine_LT."Location Code",'',FALSE);
+        if PostedWhseReceiptLine_LT.FindFirst() then
+          OUTRECADVHeader_PT."ILN Consignee" := EDIMgt_LC.GetILN(2,PostedWhseReceiptLine_LT."Location Code",'',false);
         */
 
     end;

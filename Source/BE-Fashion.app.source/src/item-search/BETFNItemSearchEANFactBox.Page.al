@@ -201,7 +201,7 @@ page 5407521 "BET FN Item Search EAN FactBox"
         FashionSetup_LT.Get();
 
         /*
-        IF ItemVariant_LT.Get(EAN_PT."Item No.",EAN_PT."Variant Code") then begin
+        if ItemVariant_LT.Get(EAN_PT."Item No.",EAN_PT."Variant Code") then begin
           AvailCalcMgt_LC.SetIsLot(ItemVariant_LT."Lot Is Variant",ItemVariant_LT.Colour);
             Availability_G :=
               AvailCalcMgt_LC.GetVariantAvailability(ItemVariant_LT,WORKDATE,FashionSetup_LT."Central Warehouse Whole Sale");

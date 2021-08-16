@@ -622,7 +622,7 @@ page 5079369 "BET FN Create Variants View"
                         Index_L := 1;
                         //FN ROP 11.06.18...
                         for FieldNo_L := Rec.FieldNo("Size 1") to Rec.FieldNo("Size 40") do begin
-                            //statt:FOR FieldNo_L := FIELDNO("Size 1") TO FIELDNO("Size 20") do begin
+                            //statt:for FieldNo_L := FieldNo("Size 1") to FieldNo("Size 20") do begin
                             // ...FN ROP 11.06.18
                             FieldRef_L := RecRef_LTR.Field(FieldNo_L);
                             FieldRef_L.Value(SizeArray_L[Index_L]);
@@ -672,7 +672,7 @@ page 5079369 "BET FN Create Variants View"
                 RecRef_LTR.GetTable(CreateVariants_LT);
                 //FN ROP 11.06.18...
                 for FieldNo_L := Rec.FieldNo("Create Variant Size 1") to Rec.FieldNo("Create Variant Size 40") do begin
-                    //statt:FOR FieldNo_L := FIELDNO("Create Variant Size 1") TO FIELDNO("Create Variant Size 20") do begin
+                    //statt:for FieldNo_L := FieldNo("Create Variant Size 1") to FieldNo("Create Variant Size 20") do begin
                     // ...FN ROP 11.06.18
                     Evaluate(CreateVariantForSize_L, Format(RecRef_LTR.Field(FieldNo_L)));
                     SizeCode_L := Format(RecRef_LTR.Field(FieldNo_L - (Rec.FieldNo("Create Variant Size 1") - Rec.FieldNo("Size 1"))));
@@ -728,7 +728,7 @@ page 5079369 "BET FN Create Variants View"
                 RecRefCurrentColour_LTR.GetTable(Rec);
                 //FN ROP 11.06.18...
                 for FieldNo_L := Rec.FieldNo("Create Variant Size 1") to Rec.FieldNo("Create Variant Size 40") do begin
-                    //statt:FOR FieldNo_L := FIELDNO("Create Variant Size 1") TO FIELDNO("Create Variant Size 20") do begin
+                    //statt:for FieldNo_L := FieldNo("Create Variant Size 1") to FieldNo("Create Variant Size 20") do begin
                     // ...FN ROP 11.06.18
                     FieldRef_L := RecRef_LTR.Field(FieldNo_L);
                     Evaluate(CreateVariantForSize_L, Format(RecRefCurrentColour_LTR.Field(FieldNo_L)));

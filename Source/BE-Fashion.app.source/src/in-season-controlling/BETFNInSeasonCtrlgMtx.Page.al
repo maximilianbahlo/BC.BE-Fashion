@@ -326,7 +326,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     Caption = 'Open Reduction Amount';
                     Editable = false;
                     Style = AttentionAccent;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
             }
             group(Settings)
@@ -666,7 +666,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     Tooltip = 'Specifies the New Gross Sales Price.';
                     Editable = Rec."Is Current Line";
                     Style = Attention;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnValidate()
                     var
@@ -708,7 +708,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     BlankZero = true;
                     Editable = false;
                     Style = AttentionAccent;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field(Restacked; Rec.Restacked)
                 {
@@ -893,7 +893,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 //         // beterna FD 04.09.18
                 //         /*ToDo
                 //         Clear(ControllingMatrixMgt_GC);
-                //         IF ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
+                //         if ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
                 //                            "Gr. Sales Price Red Doc. No.","Gr. Sales Price Red Line No.",ProposeGrossSalesPrice_L)
                 //         then begin
                 //           Message(Text001_L,"Item No.");
@@ -903,18 +903,18 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 //         Clear(ControllingMatrixMgt_GC);
                 //         ControllingMatrixFilter_LTT.Reset();
                 //         ControllingMatrixFilter_LTT.COPYFILTERS(Rec);
-                //         ControllingMatrix_LTT.COPY(Rec,TRUE);
+                //         ControllingMatrix_LTT.COPY(Rec,true);
                 //         ControllingMatrix_LTT.Get("Entry No.");
                 //         ControllingMatrixMgt_GC.CallCreateRestacking(Rec,InSeasonControllingMatrix_GT."Compression Type");
 
-                //         IF Confirm(Text002_L,TRUE) then begin
+                //         if Confirm(Text002_L,true) then begin
                 //           ItemRestackSelLine_LT.Reset();
                 //           ItemRestackSelLine_LT.SetRange("Item No.","Item No.");
                 //           ItemRestackSelLine_LT.SetRange("Colour Code","Colour Code");
-                //           IF ItemRestackSelLine_LT.FindLast() then begin
+                //           if ItemRestackSelLine_LT.FindLast() then begin
                 //             ItemRestackSelection_LT.Reset();
                 //             ItemRestackSelection_LT.SetRange("No.",ItemRestackSelLine_LT."Item Transfer Sel. No.");
-                //             IF ItemRestackSelection_LT.FindLast() THEN
+                //             if ItemRestackSelection_LT.FindLast() then
                 //               Page.Run(Page::"Item Restack Selection",ItemRestackSelection_LT);
                 //           end;
                 //         end;

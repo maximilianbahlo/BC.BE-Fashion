@@ -63,7 +63,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
                 "Date Filter" := Date_LT.GetFilter("Period Start");
             end;
         }
-        field(5; "No. Series"; Code[10])
+        field(5; "No. Series"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'No. Series';

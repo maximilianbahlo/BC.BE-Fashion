@@ -414,7 +414,7 @@ table 5138642 "BET FN Planning Document"
                 if ("Planning Document Created" = 0DT) and
                    ("Planning Season" <> '') then
                     if Season_LT.Get("Planning Season") then begin
-                        //IF ("Start Date" = 0D) AND ("End Date" = 0D) then begin  //### wenn Start-/Endedatum leer, dann von Saison übernehmen
+                        //if ("Start Date" = 0D) and ("End Date" = 0D) then begin  //### wenn Start-/Endedatum leer, dann von Saison übernehmen
                         Validate("Start Date", Season_LT."Starting Date");
                         Validate("End Date", Season_LT."End Date");
                         //end;

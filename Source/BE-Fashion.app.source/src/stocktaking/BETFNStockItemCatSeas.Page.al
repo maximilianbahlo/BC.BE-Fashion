@@ -63,7 +63,7 @@ page 5079358 "BET FN Stock Item Cat Seas"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Depreciation %.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnValidate()
                     begin

@@ -123,7 +123,7 @@ page 5407529 "BET FN Customer Structure List"
                     Editable = false;
                     Enabled = false;
                     Style = StandardAccent;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
             }
             repeater(Group)

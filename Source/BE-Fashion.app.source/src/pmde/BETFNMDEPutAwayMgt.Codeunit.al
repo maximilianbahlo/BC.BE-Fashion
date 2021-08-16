@@ -1,25 +1,109 @@
 /// <summary>
-/// [pmde]
-/// Modules:
+/// Provides functionality for MDE Put Away processes.
+/// 
+/// Modules: [pmde]
 /// </summary>
 codeunit 5407668 "BET FN MDE Put Away Mgt"
 {
-
     trigger OnRun()
     begin
     end;
 
-    local procedure "###Init Scans###"()
-    begin
-    end;
+    var
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
 
+    #region Init Scans
 
-    procedure InitMDEProcessForPutAwayFromReceipt(var MDEProcess_PT: Record "BET FN MDE Process")
+    /// <summary>
+    /// Initialize MDE Buffer Table for Put Away From Receipt.
+    /// </summary>
+    /// <param name="BETFNMDEProcess">MDE Buffer Table</param>
+
+    procedure InitMDEProcessForPutAwayFromReceipt(var BETFNMDEProcess: Record "BET FN MDE Process")
     begin
         //Steuerung TEMP extern
-        MDEProcess_PT.Type := MDEProcess_PT.Type::"Put-away from Receipt";
+        BETFNMDEProcess.Type := BETFNMDEProcess.Type::"Put-away from Receipt";
     end;
 
+    /// <summary>
+    /// Handle Scan Input MDE Scan Page Put Away From Receipt.
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess">MDE Buffer Table</param>
+    /// <param name="Value">Scanned Value</param>
+    /// <param name="ErrorText">Error Text</param>
+    /// <returns>true if scan sucessful processed, false if scan not successful processed.</returns>
+
+    procedure HandleScanFieldValidate(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    var
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+    begin
+        if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
+            exit(false);
+
+        BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(Value);
+        if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::EAN,
+            BETFNMDEScannedValue::Location, BETFNMDEScannedValue::Quantity]) then begin
+
+            ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
+            exit(False);
+        end;
+
+        case BETFNMDEScannedValue of
+            BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::EAN:
+                exit(ScanEANAndBin(TempBETFNMDEProcess, Value, ErrorText));
+            BETFNMDEScannedValue::Location:
+                exit(ScanLocation(TempBETFNMDEProcess, Value, ErrorText));
+            BETFNMDEScannedValue::Quantity:
+                Evaluate(TempBETFNMDEProcess.Quantity, Value);
+
+        end;
+
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Process Location Scan MDE 
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess"></param>
+    /// <param name="Value"></param>
+    /// <param name="ErrorText"></param>
+    /// <returns>true, if location selected, false if no location selected</returns>
+    local procedure ScanLocation(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    var
+        WarehouseEmployee: Record "Warehouse Employee";
+        NoLocationSelected: Label 'No location selected';
+    begin
+        if not BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, Value) then begin
+            ErrorText := NoLocationSelected;
+            exit(false);
+        end;
+
+        TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
+        InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
+        exit(true);
+
+    end;
+
+    local procedure ScanEANAndBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    var
+        BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
+        SelectALocationErr: Label 'Scan or select a location first';
+    begin
+        if TempBETFNMDEProcess."Location Code" = '' then begin
+            ErrorText := SelectALocationErr;
+            exit(false);
+        end;
+        TempBETFNMDEProcess."Scan Input" := Value;
+        if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
+            ErrorText := GetLastErrorText();
+            exit(false);
+        end;
+        exit(true);
+    end;
+
+    #endregion
+
+    #region Get Captions
 
     procedure GetPutAwayCaption(): Text
     var
@@ -27,5 +111,20 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     begin
         exit(PutAwayTxt);
     end;
+
+    /// <summary>
+    /// returns MDE Put Box Caption depending on Scan State
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess"></param>
+    /// <returns>PutBox Label</returns>
+    procedure GetPutBoxCaption(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
+    begin
+        if TempBETFNMDEProcess.Barcode = '' then
+            exit(BETFNMDEGeneralMgt.GetScanEANLabel())
+        else
+            exit(BETFNMDEGeneralMgt.GetScanBinLabel());
+    end;
+
+    #endregion
 }
 

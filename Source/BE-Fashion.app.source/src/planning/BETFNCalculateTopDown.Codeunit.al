@@ -1228,7 +1228,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### Ist-Zeilen bei Einkaufsplanungen nicht neu berechnen:
         if PlanDoc_LT.Get(PlanCube_RT."Planning Document No.") and
            (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document") and
-           //PlanView_P.CheckActualLine(PlanDoc_LT) THEN
+           //PlanView_P.CheckActualLine(PlanDoc_LT) then
            PlanFunctions_LC.CheckActualLine(PlanDoc_LT, PlanView_PT.Date) then
             exit;
 

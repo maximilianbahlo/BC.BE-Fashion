@@ -281,7 +281,8 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Text(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Caption(ActivateCancelLbl);
+        CurrPage.BETADDToggleSwitch.Create();
     end;
 
     local procedure ValidateToggleSwitch(Value: Boolean)
@@ -416,7 +417,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
         end;
         if not MDEProcess_PTT."Is Cancel" then begin
-            CurrPage.BETADDToggleSwitch.Text('Storno');
+            CurrPage.BETADDToggleSwitch.Caption('Storno');
             CurrPage.BETADDToggleSwitch.Enable();
             CurrPage.BETADDToggleSwitch.State(false);
         end;

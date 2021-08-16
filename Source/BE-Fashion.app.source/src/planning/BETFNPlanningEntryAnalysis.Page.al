@@ -393,7 +393,7 @@ page 5138666 "BET FN Planning Entry Analysis"
     trigger OnAfterGetRecord()
     begin
         /*
-        CASE "Line Type" OF
+        case "Line Type" of
           "Line Type"::Total : Style_G := 'StrongAccent';    //### Gesamt
           "Line Type"::L1 : Style_G := 'Favorable';           //### Ebene 1
           "Line Type"::L2 : Style_G := 'Strong';              //### Ebene 2

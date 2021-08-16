@@ -100,7 +100,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
                 Caption = 'physically Inventory';
                 DecimalPlaces = 0 : 2;
                 Style = Strong;
-                StyleExpr = TRUE;
+                StyleExpr = true;
             }
         }
         addafter("Fixed")

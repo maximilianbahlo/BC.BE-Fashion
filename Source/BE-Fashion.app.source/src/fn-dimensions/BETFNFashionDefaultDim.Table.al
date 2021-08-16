@@ -21,39 +21,39 @@ table 5079368 "BET FN Fashion Default Dim"
         {
             DataClassification = CustomerContent;
             Caption = 'No.';
-            TableRelation = IF ("Table ID" = CONST(13)) "Salesperson/Purchaser"
-            ELSE
-            IF ("Table ID" = CONST(15)) "G/L Account"
-            ELSE
-            IF ("Table ID" = CONST(18)) Customer
-            ELSE
-            IF ("Table ID" = CONST(23)) Vendor
-            ELSE
-            IF ("Table ID" = CONST(27)) Item
-            ELSE
-            IF ("Table ID" = CONST(152)) "Resource Group"
-            ELSE
-            IF ("Table ID" = CONST(156)) Resource
-            ELSE
-            IF ("Table ID" = CONST(167)) Job
-            ELSE
-            IF ("Table ID" = CONST(270)) "Bank Account"
-            ELSE
-            IF ("Table ID" = CONST(406)) "IC Partner"
-            ELSE
-            IF ("Table ID" = CONST(5071)) Campaign
-            ELSE
-            IF ("Table ID" = CONST(5200)) Employee
-            ELSE
-            IF ("Table ID" = CONST(5600)) "Fixed Asset"
-            ELSE
-            IF ("Table ID" = CONST(5628)) Insurance
-            ELSE
-            IF ("Table ID" = CONST(5903)) "Service Order Type"
-            ELSE
-            IF ("Table ID" = CONST(5904)) "Service Item Group"
-            ELSE
-            IF ("Table ID" = CONST(5940)) "Service Item";
+            TableRelation = if ("Table ID" = CONST(13)) "Salesperson/Purchaser"
+            else
+            if ("Table ID" = CONST(15)) "G/L Account"
+            else
+            if ("Table ID" = CONST(18)) Customer
+            else
+            if ("Table ID" = CONST(23)) Vendor
+            else
+            if ("Table ID" = CONST(27)) Item
+            else
+            if ("Table ID" = CONST(152)) "Resource Group"
+            else
+            if ("Table ID" = CONST(156)) Resource
+            else
+            if ("Table ID" = CONST(167)) Job
+            else
+            if ("Table ID" = CONST(270)) "Bank Account"
+            else
+            if ("Table ID" = CONST(406)) "IC Partner"
+            else
+            if ("Table ID" = CONST(5071)) Campaign
+            else
+            if ("Table ID" = CONST(5200)) Employee
+            else
+            if ("Table ID" = CONST(5600)) "Fixed Asset"
+            else
+            if ("Table ID" = CONST(5628)) Insurance
+            else
+            if ("Table ID" = CONST(5903)) "Service Order Type"
+            else
+            if ("Table ID" = CONST(5904)) "Service Item Group"
+            else
+            if ("Table ID" = CONST(5940)) "Service Item";
         }
         field(3; "Dimension Code"; Code[20])
         {

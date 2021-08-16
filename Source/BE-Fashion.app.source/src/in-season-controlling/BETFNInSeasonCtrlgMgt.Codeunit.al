@@ -635,9 +635,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         LastRestackDate_LT.Reset();
         LastRestackDate_LT.SetCurrentKey("Item No.","Colour Code","Last Restacking Date");
         LastRestackDate_LT.SetRange("Item No.",ItemNo_P);
-        IF ColourCode_P <> '' THEN
+        if ColourCode_P <> '' then
           LastRestackDate_LT.SetRange("Colour Code",ColourCode_P);
-        IF LastRestackDate_LT.FindLast() then begin
+        if LastRestackDate_LT.FindLast() then begin
           LastRestackAt_P := LastRestackDate_LT."Last Restacking Date";
         end;
         */
@@ -705,8 +705,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         //
         // PostedWhseReceiptLine_LT.Reset();
         // PostedWhseReceiptLine_LT.SetRange("Item Category Code",ItemCat_P);
-        // PostedWhseReceiptLine_LT.SetRange("Swimming Goods Whse.",FALSE);
-        // IF PostedWhseReceiptLine_LT.FindFirst() THEN
+        // PostedWhseReceiptLine_LT.SetRange("Swimming Goods Whse.",false);
+        // if PostedWhseReceiptLine_LT.FindFirst() then
         //  exit(PostedWhseReceiptLine_LT."Posting Date");
     end;
 
@@ -905,9 +905,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         RestackSelLine_LT.Reset();
         RestackSelLine_LT.SetCurrentKey("Item No.",Processed);
         RestackSelLine_LT.SetRange("Item No.",ControllingMatrix_PT."Item No.");
-        IF PerColour_P AND (ControllingMatrix_PT."Colour Code" <> '') THEN
+        if PerColour_P and (ControllingMatrix_PT."Colour Code" <> '') then
           RestackSelLine_LT.SetRange("Colour Code",ControllingMatrix_PT."Colour Code");
-        RestackSelLine_LT.SetRange(Processed,FALSE);
+        RestackSelLine_LT.SetRange(Processed,false);
         RestackSelLine_LT.SetRange(Status,RestackSelLine_LT.Status::Open);
         if not RestackSelLine_LT.IsEmpty() then begin
           Message(Text002_L,ControllingMatrix_PT."Item No.");
@@ -916,12 +916,12 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         
         RestackSelection_LT.Reset();
         RestackSelection_LT.SetCurrentKey("In-Season Purchasing Area","From In-Season Controlling","Restacking Level");
-        RestackSelection_LT.SetRange("From In-Season Controlling",TRUE);
+        RestackSelection_LT.SetRange("From In-Season Controlling",true);
         RestackSelection_LT.SetRange("In-Season Purchasing Area",ControllingMatrix_PT."Purchase Area");
         RestackSelection_LT.SetRange("Creation Date",WORKDATE);
-        if not PerColour_P THEN
+        if not PerColour_P then
           RestackSelection_LT.SetRange("Restacking Level",RestackSelection_LT."Restacking Level"::Item)
-        ELSE
+        else
           RestackSelection_LT.SetRange("Restacking Level",RestackSelection_LT."Restacking Level"::"Item Colour");
         RestackSelection_LT.SetRange(Status,RestackSelection_LT.Status::Open);
         if not RestackSelection_LT.FindFirst() then begin
@@ -929,10 +929,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
           RestackSelection_LT.Init();
           RestackSelection_LT."No." := '';
           RestackSelection_LT."In-Season Purchasing Area" := ControllingMatrix_PT."Purchase Area";
-          RestackSelection_LT."From In-Season Controlling" := TRUE;
-          if not PerColour_P THEN
+          RestackSelection_LT."From In-Season Controlling" := true;
+          if not PerColour_P then
             RestackSelection_LT."Restacking Level" := RestackSelection_LT."Restacking Level"::Item
-          ELSE
+          else
             RestackSelection_LT."Restacking Level" := RestackSelection_LT."Restacking Level"::"Item Colour";
           RestackSelection_LT.Description := Text001_L;
           RestackSelection_LT.Insert(true);
@@ -943,9 +943,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         
         ControllingMatrix_PT.Reset();
         ControllingMatrix_PT.SetRange("Item No.",Item_LT."No.");
-        IF PerColour_P THEN
+        if PerColour_P then
           ControllingMatrix_PT.SetRange("Colour Code",ControllingMatrix_PT."Colour Code");
-        ControllingMatrix_PT.ModifyAll("In Inventory Restacking",TRUE);
+        ControllingMatrix_PT.ModifyAll("In Inventory Restacking",true);
         */
 
     end;
@@ -970,8 +970,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         /*statt:
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Item No.",ItemNo_P);
-        ColoursAssigned_LT.SetRange("Released on Commission",TRUE);
-        exit(NOT ColoursAssigned_LT.ISEMPTY);
+        ColoursAssigned_LT.SetRange("Released on Commission",true);
+        exit(NOT ColoursAssigned_LT.IsEmpty());
         */
 
     end;
@@ -1072,8 +1072,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         // ItemRestackSelLine_LT.Reset();
         // ItemRestackSelLine_LT.SetRange("Item No.",ItemNo_P);
         // ItemRestackSelLine_LT.SetFilter("Colour Code",'%1',ColourCode_P);
-        // ItemRestackSelLine_LT.SetRange(Processed,FALSE);
-        // if not ItemRestackSelLine_LT.IsEmpty() THEN
+        // ItemRestackSelLine_LT.SetRange(Processed,false);
+        // if not ItemRestackSelLine_LT.IsEmpty() then
         //  exit(true);
         // exit(false);
     end;
@@ -1100,7 +1100,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         else
                             Confirmed_L := true;
                         if Confirmed_L then begin
-                            //statt: IF Confirm(StrSubstNo(Text001_L,GrossSalesPriceRedLine_PT.Value,ControllingMatrix_PTT."New Gr. Sales Price"),TRUE) then begin
+                            //statt: if Confirm(StrSubstNo(Text001_L,GrossSalesPriceRedLine_PT.Value,ControllingMatrix_PTT."New Gr. Sales Price"),true) then begin
                             //...ML AxS 25.01.13
                             GrossSalesPriceRedLine_PT.Validate(Value, ControllingMatrix_PTT."New Gr. Sales Price");
                             GrossSalesPriceRedLine_PT.Modify();
@@ -2225,18 +2225,18 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         RegInvRestackingLine_LT.Reset();
         RegInvRestackingLine_LT.SetCurrentKey("Item No.",Colour,"Registration Date");
         RegInvRestackingLine_LT.SetRange("Item No.",ItemNo_P);
-        IF ColourCode_P <> '' then begin
+        if ColourCode_P <> '' then begin
           RegInvRestackingLine_LT.SetFilter(Colour,'%1|%2',ColourCode_P,'');
         end;
         RegInvRestackingLine_LT.SetRange("Registration Date",FromDate_P,ToDate_P);
         
-        IF RegInvRestackingLine_LT.IsEmpty() THEN
+        if RegInvRestackingLine_LT.IsEmpty() then
           exit(false)
-        ELSE BEGIN
+        else begin
           RegInvRestackingLine_LT.FindSet();
-          REPEAT
-            IF InvMatrixRestackHeader_LT.Get(RegInvRestackingLine_LT."Inv. Restack. No.") AND
-               InvMatrixRestackHeader_LT."Store Last Restacking Date" THEN
+          repeat
+            if InvMatrixRestackHeader_LT.Get(RegInvRestackingLine_LT."Inv. Restack. No.") AND
+               InvMatrixRestackHeader_LT."Store Last Restacking Date" then
               exit(true);
           until RegInvRestackingLine_LT.Next() = 0;
           exit(false);
@@ -2247,10 +2247,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         RegInvRestackingLine_LT.Reset();
         RegInvRestackingLine_LT.SetCurrentKey("Item No.",Colour,"Registration Date");
         RegInvRestackingLine_LT.SetRange("Item No.",Item_PT."No.");
-        IF ColourCode_P <> '' THEN
+        if ColourCode_P <> '' then
           RegInvRestackingLine_LT.SetRange(Colour,ColourCode_P);
         RegInvRestackingLine_LT.SetRange("Registration Date",FromDate_P,ToDate_P);
-        exit(NOT RegInvRestackingLine_LT.ISEMPTY);
+        exit(NOT RegInvRestackingLine_LT.IsEmpty());
         }
         */
 
@@ -2311,7 +2311,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 ItemVariant_LT.SetRange("Item No.", ItemNo_P);
                 ItemVariant_LT.SetRange("BET FN Colour", ColoursAssigned_LT."Colour Code");
                 if ItemVariant_LT.FindFirst() then begin
-                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LT, '', ItemNo_P, ItemVariant_LT, '', '', PriceGroup_G, WorkDate());
+                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LT, '', ItemNo_P, ItemVariant_LT, '', '', '', PriceGroup_G, WorkDate());
                     AverageGrSalesPrice_L := AverageGrSalesPrice_L + SalesLine_LT."Unit Price";
                 end;
             until ColoursAssigned_LT.Next() = 0;
@@ -2333,10 +2333,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ItemSalesView_LT.SetRange("Company Name",InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
         ItemSalesView_LT.SetRange("Item No.",InSeasonControllingMatrix_PT."Item No.");
         ItemSalesView_LT.SetFilter("Colour Code",InSeasonControllingMatrix_PT."Colour Code");
-        ItemSalesView_LT.CALCSUMS("Cost Amount","Realized Gross Sales Amount");
-        IF ItemSalesView_LT."Realized Gross Sales Amount" = 0 THEN
+        ItemSalesView_LT.CalcSums("Cost Amount","Realized Gross Sales Amount");
+        if ItemSalesView_LT."Realized Gross Sales Amount" = 0 then
           GrossSalesProfit_R := 0
-        ELSE
+        else
           GrossSalesProfit_R := Round((1 - ItemSalesView_LT."Cost Amount" / ItemSalesView_LT."Realized Gross Sales Amount") * 100,0.1);
         */
         // end;
@@ -2366,6 +2366,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                                                   '',
                                                   Item_PT."No.",
                                                   ItemVariant_LT,
+                                                   '',
                                                   '',
                                                   '',
                                                   PriceGroup_G,
@@ -2400,12 +2401,12 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         // RestackSelLine_LT.Reset();
         // RestackSelLine_LT.SetCurrentKey("Item No.",Processed);
         // RestackSelLine_LT.SetRange("Item No.",ControllingMatrix_PT."Item No.");
-        // RestackSelLine_LT.SetRange(Processed,FALSE);
-        // IF ColourCode_P <> '' THEN
+        // RestackSelLine_LT.SetRange(Processed,false);
+        // if ColourCode_P <> '' then
         //  RestackSelLine_LT.SetRange("Colour Code",ColourCode_P);
         //
         // if not RestackSelLine_LT.IsEmpty() then begin
-        //  ControllingMatrix_PT."In Inventory Restacking" := TRUE;
+        //  ControllingMatrix_PT."In Inventory Restacking" := true;
         // end;
 
         PriceManagementLine_LT.Reset();

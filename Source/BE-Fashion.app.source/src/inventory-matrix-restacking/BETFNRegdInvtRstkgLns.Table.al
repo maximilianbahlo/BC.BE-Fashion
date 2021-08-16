@@ -283,10 +283,10 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
     trigger OnInsert()
     begin
         /*
-        IF "Entry No." = 0 then begin
+        if "Entry No." = 0 then begin
           RestackingLine_LT.Reset();
           RestackingLine_LT.SetCurrentKey("Entry No.");
-          IF RestackingLine_LT.FindLast() then begin
+          if RestackingLine_LT.FindLast() then begin
             "Entry No." := RestackingLine_LT."Entry No." + 1;
           end;
         end;

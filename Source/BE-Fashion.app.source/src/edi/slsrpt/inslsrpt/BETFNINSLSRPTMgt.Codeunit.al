@@ -10,7 +10,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     //                   UTF-8 Files ergänzt
     //                   ArchiveFile
     //                   Commit nach Dateitransaktion
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
+    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
     // BEDAV BL 23.12.2016 : Fkt. CheckINSLSRPTLine angepasst, Get() auf Customer ergänzt (#759)
     // BEDAV BL 24.01.2017 : SalesHeader.Find() vor SalesPost.Run()
     // BEDAV BL 27.02.2017 : Reklamationsgrund bei Reklamation in Zeilen füllen, Lagerort muss leer oder gleich Umlagerungslagerort sein
@@ -641,7 +641,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDIPartner_LT.FieldCaption("SLSRPT Invoice Posting Date"));
                 /* statt:
-                INSLSRPTHeader_PT."Has Error" := TRUE;
+                INSLSRPTHeader_PT."Has Error" := true;
                 INSLSRPTHeader_PT."Error Text" := StrSubstNo(Text006_L,EDIPartner_LT.FIELDCAPTION("SLSRPT Invoice Posting Date"));
                 exit(false);
                 */
@@ -837,6 +837,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                                           INSLSRPTLine_PT."Bill-to Customer No.",
                                                           INSLSRPTLine_PT."Item No. (internal)",
                                                           ItemVariant_LT,
+                                                          '',
                                                           Currency_LT.Code,
                                                           '',
                                                           Customer_PT."Customer Price Group",
@@ -862,6 +863,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                                       INSLSRPTLine_PT."Bill-to Customer No.",
                                                       INSLSRPTLine_PT."Item No. (internal)",
                                                       ItemVariant_LT,
+                                                       '',
                                                       Currency_LT.Code,
                                                       '',
                                                       Customer_PT."Customer Price Group",
@@ -986,11 +988,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     ProcessSLSRPTwithItemJournal(INSLSRPTHeader_PT);
                 end;
             else begin
-                if GuiAllowed() then
-                    INSLSRPTHeader_PT.FieldError("SLSRPT Proccesing Type")
-                else
-                    exit;
-            end;
+                    if GuiAllowed() then
+                        INSLSRPTHeader_PT.FieldError("SLSRPT Proccesing Type")
+                    else
+                        exit;
+                end;
         end;
 
         exit(true);

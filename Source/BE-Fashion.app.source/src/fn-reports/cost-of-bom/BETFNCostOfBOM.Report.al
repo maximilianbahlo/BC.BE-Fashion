@@ -347,7 +347,7 @@ report 5138644 "BET FN Cost Of BOM"
                 // Test für Ergebnisse
                 CostOfBOMTmp_GT.Reset();
                 CostOfBOMTmp_GT.Find('-');
-                REPEAT
+                repeat
                   CostOfBOM_LT.Init();
                   CostOfBOM_LT.TRANSFERFIELDS(CostOfBOMTmp_GT);
                   CostOfBOM_LT.Insert();

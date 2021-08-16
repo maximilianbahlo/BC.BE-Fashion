@@ -213,7 +213,7 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferHeader_LT.SetRange("BET FN Source Type", Database::"BET FN Component Providing Hdr");
         TransferHeader_LT.SetRange("BET FN Source No", ComponentProvidingHeader_PT."No.");
         if TransferHeader_LT.FindSet(true, false) then
-            REPEAT // beterna CLI 21.02.19
+            repeat // beterna CLI 21.02.19
                 if TransferHeader_LT.Status <> TransferHeader_LT.Status::Open then begin
                     Clear(ReleaseTransferDocument_LC);
                     ReleaseTransferDocument_LC.Reopen(TransferHeader_LT);

@@ -321,7 +321,7 @@ table 5232728 "BET FN Shpg Agt Lbl Buf Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Own Auth. Code';
-            TableRelation = IF ("Own Auth. Type" = CONST(Location)) Location.Code;
+            TableRelation = if ("Own Auth. Type" = CONST(Location)) Location.Code;
         }
         #region DHL
         field(5079300; "DHL ProductCode"; Code[10])

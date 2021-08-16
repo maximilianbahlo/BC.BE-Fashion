@@ -208,13 +208,13 @@ table 5407595 "BET FN Quality Check Line Crit"
         {
             DataClassification = CustomerContent;
             Caption = 'Assigned Doc. No.';
-            TableRelation = IF ("Assigned Document Type" = CONST(Item)) Item
-            ELSE
-            IF ("Assigned Document Type" = CONST("Purch. Order")) "Purchase Header"."No." WHERE("Document Type" = CONST(Order))
-            ELSE
-            IF ("Assigned Document Type" = CONST("Whs. Receipt")) "Warehouse Receipt Line"."No."
-            ELSE
-            IF ("Assigned Document Type" = CONST(Job)) Job;
+            TableRelation = if ("Assigned Document Type" = CONST(Item)) Item
+            else
+            if ("Assigned Document Type" = CONST("Purch. Order")) "Purchase Header"."No." WHERE("Document Type" = CONST(Order))
+            else
+            if ("Assigned Document Type" = CONST("Whs. Receipt")) "Warehouse Receipt Line"."No."
+            else
+            if ("Assigned Document Type" = CONST(Job)) Job;
         }
         field(112; Comment; Text[250])
         {

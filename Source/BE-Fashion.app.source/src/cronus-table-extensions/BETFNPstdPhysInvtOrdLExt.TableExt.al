@@ -59,9 +59,9 @@ tableextension 5079296 "BET FN Pstd Phys Invt OrdL Ext" extends "Pstd. Phys. Inv
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = IF ("Item No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."))
-            ELSE
-            IF ("Item No." = FILTER(= '')) "BET FN EAN".Code;
+            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."))
+            else
+            if ("Item No." = FILTER(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
         }
         field(5079230; "BET FN Season"; Code[10])

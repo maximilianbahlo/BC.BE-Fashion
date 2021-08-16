@@ -31,14 +31,14 @@ page 5079298 "BET FN Distrn Attd Ord Lns"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sell-to Customer No.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field(Type; Rec.Type)
                 {

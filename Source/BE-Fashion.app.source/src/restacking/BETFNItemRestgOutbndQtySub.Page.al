@@ -88,7 +88,7 @@ page 5581075 "BET FN Item Restg OutbndQtySub"
                 {
                     Editable = false;
                     Style = Attention;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Quantity to Give Away (calculated) field.';
                 }

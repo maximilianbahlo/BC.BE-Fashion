@@ -70,6 +70,14 @@ page 5407710 "BET FN Receipt Difference"
                         SetFlowFilters(Rec.FieldNo("Item No. Filter"), RcptDiffBufferFilter_GT."Item No. Filter");
                     end;
                 }
+                field(PostingDate; PostingDateInput)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Credit Memo Posting Date.';
+                    Caption = 'Posting Date';
+
+
+                }
                 field(DateFilter; RcptDiffBufferFilter_GT."Date Filter")
                 {
                     ApplicationArea = All;
@@ -174,7 +182,7 @@ page 5407710 "BET FN Receipt Difference"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
-                    Editable = FALSE;
+                    Editable = false;
                 }
                 field("Qty. Overshipment"; Rec."Qty. Overshipment")
                 {
@@ -363,7 +371,7 @@ page 5407710 "BET FN Receipt Difference"
                     if not Confirm(FinishMarkedLinesQst, false) then
                         exit;
 
-                    Rec.CreateCreditMemoFromRcptDiff(Rec);
+                    Rec.CreateCreditMemoFromRcptDiff(Rec, PostingDateInput);
                     Rec.Reset();
                     CallTempTableCreation();
                 end;
@@ -391,11 +399,18 @@ page 5407710 "BET FN Receipt Difference"
             }
         }
     }
+    var
+        PostingDateInput: Date;
 
     trigger OnAfterGetRecord()
     begin
         ControlOnFormat();
         if Item_GT.Get(Rec."Item No.") then;
+    end;
+
+    trigger OnOpenPage()
+    begin
+        PostingDateInput := WorkDate();
     end;
 
     var
@@ -438,5 +453,8 @@ page 5407710 "BET FN Receipt Difference"
         FieldRef_LFR.SetFilter(FilterText_P);
         RecRef_LRR.SetTable(Rec);
     end;
+
+
+
 }
 

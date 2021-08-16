@@ -263,7 +263,7 @@ page 5079398 "BET FN Price Lt Whl Sale Subp"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Man. Calc. Reseller Unit Price.';
                     Style = Attention;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Retail rounded Price (smaller)"; Rec."Retail rounded Price (smaller)")
                 {
@@ -275,14 +275,14 @@ page 5079398 "BET FN Price Lt Whl Sale Subp"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Retail rounded Price.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Recalc. Gross Sales Price"; Rec."Recalc. Gross Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Recalc. Gross Sales Price.';
                     Style = Attention;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Retail rounded Price (bigger)"; Rec."Retail rounded Price (bigger)")
                 {
@@ -299,7 +299,7 @@ page 5079398 "BET FN Price Lt Whl Sale Subp"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Man. DIS FOB.';
                     Style = Attention;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("DIS Non EU"; Rec."DIS Non EU")
                 {
@@ -311,7 +311,7 @@ page 5079398 "BET FN Price Lt Whl Sale Subp"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Man. DIS Non EU.';
                     Style = Attention;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("DIS EU"; Rec."DIS EU")
                 {
@@ -323,7 +323,7 @@ page 5079398 "BET FN Price Lt Whl Sale Subp"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Man. DIS EU.';
                     Style = Attention;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Order Proposal"; Rec."Order Proposal")
                 {

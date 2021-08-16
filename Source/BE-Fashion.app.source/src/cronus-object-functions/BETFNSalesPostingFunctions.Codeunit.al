@@ -306,7 +306,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             exit;
 
         // beterna CLI 07.05.2020 #1355...
-        IF ReturnRecHeader_PT."BET FN Source Type" IN [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] THEN
+        if ReturnRecHeader_PT."BET FN Source Type" IN [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
             exit;
         // ...beterna CLI 07.05.2020
 
@@ -481,13 +481,13 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         //
         //  // BEDAV USC 29.12.16 (#801)...
         //  // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...
-        //  IF ("Shipment No." = '') AND
+        //  if ("Shipment No." = '') AND
         //      ("Shipment Line No." = 0) AND
         //      (SalesLine_PT."Return Receipt No." = '') AND
-        //      (SalesLine_PT.Type = SalesLine_PT.Type::Item) AND  // [intercompany] (wg. Sachkontenrechnung)
+        //      (SalesLine_PT.Type = SalesLine_PT.Type::Item) and  // [intercompany] (wg. Sachkontenrechnung)
         //      (SalesLine_PT."Qty. to Invoice" <> 0)  // BEDAV USC 22.07.15
         //  then begin
-        //    IF SalesShptLine_LT.Get("Shipment No.","Shipment Line No.") then begin
+        //    if SalesShptLine_LT.Get("Shipment No.","Shipment Line No.") then begin
         //      "Shipment No." := SalesShptLine_LT."Document No.";
         //      "Shipment Line No." := SalesShptLine_LT."Line No.";
         //    end;

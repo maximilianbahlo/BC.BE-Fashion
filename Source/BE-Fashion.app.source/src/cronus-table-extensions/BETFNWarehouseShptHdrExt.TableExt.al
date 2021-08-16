@@ -88,11 +88,11 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
             Editable = false;
-            TableRelation = IF ("BET FN Destination Type" = CONST(Customer)) Customer."No."
-            ELSE
-            IF ("BET FN Destination Type" = CONST(Vendor)) Vendor."No."
-            ELSE
-            IF ("BET FN Destination Type" = CONST(Location)) Location.Code;
+            TableRelation = if ("BET FN Destination Type" = CONST(Customer)) Customer."No."
+            else
+            if ("BET FN Destination Type" = CONST(Vendor)) Vendor."No."
+            else
+            if ("BET FN Destination Type" = CONST(Location)) Location.Code;
         }
         field(5079218; "BET FN Customer Name"; Text[100])
         {

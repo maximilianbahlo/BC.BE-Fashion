@@ -77,7 +77,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
 
                 trigger OnPreDataItem()
                 begin
-                    //ERROR('Anzahl WAs: '+FORMAT("Warehouse Shipment Header".COUNT));
+                    //Error('Anzahl WAs: '+FORMAT("Warehouse Shipment Header".COUNT));
                     CreatePick.SetValues(
                       AssignedID, 1, SortActivity, 1, 0, 0, false, DoNotFillQtytoHandle, BreakbulkFilter, false);
 

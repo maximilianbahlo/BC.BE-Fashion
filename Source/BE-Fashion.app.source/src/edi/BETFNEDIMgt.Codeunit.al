@@ -1143,7 +1143,7 @@ codeunit 5079459 "BET FN EDI Mgt"
             if not GLNParticipants_LT.IsEmpty() then begin
                 InternalParticipantNo_P := '';
                 ErrorText_P := StrSubstNo(CouldNotFindInternalParticipantNoErr, GLN_P, SourceType_P);
-                exit(false); //BEDAV BL 03.05.2016 TRUE -> FALSE
+                exit(false); //BEDAV BL 03.05.2016 true -> FALSE
             end else
                 if (SourceType_P = SourceType_P::"Own ILN") then begin
                     ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
@@ -1770,7 +1770,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                             FieldRef1_LFR := RecRefToMove_PTR.Field(ININVRPTHeader_LT.FieldNo("No."));
                             ININVRPTHeader_LT.Get(FieldRef1_LFR.Value());
-                            //ININVRPTHeader_LT.SETRECFILTER;
+                            //ININVRPTHeader_LT.SetRecFilter();
                             ININVRPTHeader_LT.LockTable();
                             ININVRPTHeader_LT.TestField("Document created", false);
 
@@ -2013,7 +2013,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
         //Importiert EDI Nachrichten auf Basis des EDI File Browsers...
-        // !! IF FilterText_P = '' THEN
+        // !! if FilterText_P = '' then
         // !!   exit;
 
         Clear(EDIMgt_LC);

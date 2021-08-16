@@ -25,7 +25,7 @@ page 5407832 "BET FN Get Purchase Comp Lns"
                     Tooltip = 'Specifies the Document No.';
                     HideValue = DocumentNoHideValue_G;
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
                 }
                 field("Document Line No."; Rec."Document Line No.")
                 {

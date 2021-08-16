@@ -1795,8 +1795,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
         TempMatrixBufferForProcesses_GTT.Copy(MatrixBuffer_PT, true);
         //Todo: Prüfen Funktionalität über CU311 - nur dort wird diese Funktion verwendet
         // MatrixBuffer_PT.Reset();
-        // IF MatrixBuffer_PT.Find('-') then begin
-        //  REPEAT
+        // if MatrixBuffer_PT.Find('-') then begin
+        //  repeat
         //    MatrixBufferTemp_GTT.Init();
         //    MatrixBufferTemp_GTT.TRANSFERFIELDS(MatrixBuffer_PT);
         //    MatrixBufferTemp_GTT.Insert();

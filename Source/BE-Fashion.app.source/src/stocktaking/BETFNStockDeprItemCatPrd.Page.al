@@ -51,7 +51,7 @@ page 5079351 "BET FN Stock Depr Item Cat Prd"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Depreciation %.';
                     Style = Strong;
-                    StyleExpr = TRUE;
+                    StyleExpr = true;
 
                     trigger OnValidate()
                     begin

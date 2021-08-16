@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// This codeunit handles the Drag and Drop file transfer between Business Central and the control add-in.
 /// </summary>
@@ -71,4 +70,3 @@ codeunit 5079266 "BET FN DragDrop Management"
         exit(DataString.ToText());
     end;
 }
-#endif

@@ -698,7 +698,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                     repeat
                         TempPostedWhseRcptLine2 := TempPostedWhseRcptLine;
                         TempPostedWhseRcptLine2."Line No." := PostedWhseRcptLine."Line No.";
-                        WhseSourceCreateDocument.SetQuantity(TempPostedWhseRcptLine2, DATABASE::"Posted Whse. Receipt Line", RemQtyToHandleBase);
+                        WhseSourceCreateDocument.SetQuantity(TempPostedWhseRcptLine2, Database::"Posted Whse. Receipt Line", RemQtyToHandleBase);
                         OnCreatePutAwayDocOnBeforeCreatePutAwayRun(TempPostedWhseRcptLine2, CreatePutAway);
                         CreatePutAway.Run(TempPostedWhseRcptLine2);
                     until TempPostedWhseRcptLine.Next = 0;
