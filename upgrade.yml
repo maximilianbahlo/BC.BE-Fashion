@@ -48,15 +48,15 @@ stages:
         Contents: '*'
         RemoveSourceFolder: true
     - task: DeleteFiles@1
-      displayName: 'Delete existing .bak'
+      displayName: 'Delete existing source database .bak'
       inputs:
-        SourceFolder: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
-        Contents: 'upgr_source.bak'
+        SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
+        Contents: 'upgr_source_withapps.bak'
     - task: PowerShell@2
       displayName: 'Backup source database to .bak'
       inputs:
         filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
-        arguments: '-IsPipeline -BackupFileName upgr_source.bak'
+        arguments: '-IsPipeline -BackupFileName upgr_source_withapps.bak'
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
     - task: PowerShell@2
