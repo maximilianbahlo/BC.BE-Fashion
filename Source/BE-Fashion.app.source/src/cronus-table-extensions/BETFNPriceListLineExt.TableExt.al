@@ -42,13 +42,13 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
         }
         #endregion shared
         #region sales
-        field(5079351; "BET FN Price List Code"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Price List Code';
-            Description = 'FN Whole Sale Price List Code';
-            TableRelation = "BET FN Price List Whole Sale";
-        }
+        // field(5079351; "BET FN Price List Code"; Code[10])
+        // {
+        //     DataClassification = CustomerContent;
+        //     Caption = 'Price List Code';
+        //     Description = 'FN Whole Sale Price List Code';
+        //     TableRelation = "BET FN Price List Whole Sale";
+        // }
         field(5079352; "BET FN Suggested Retail Price"; Decimal)
         {
             DataClassification = CustomerContent;
