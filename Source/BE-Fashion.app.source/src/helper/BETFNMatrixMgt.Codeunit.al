@@ -662,6 +662,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         ItemVariant_LT: Record "Item Variant";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         PurchaseLine_LT: Record "Purchase Line";
+        PurchaseHeader_LT: Record "Purchase Header";
         Vendor_LT: Record Vendor;
         Item_LT: Record Item;
         RecRef_LTR: RecordRef;
@@ -684,13 +685,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         // ...BEDAV THK 29.12.15
 
         if MatrixBuffer_PT."Source Type" = Database::"Purchase Line" then begin
-            PurchaseLine_LT.Reset();
-            PurchaseLine_LT.SetCurrentKey("Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %", "BET FN Lot Code");
-            PurchaseLine_LT.SetRange("Document Type", MatrixBuffer_PT."Source Subtype");
-            PurchaseLine_LT.SetRange("Document No.", MatrixBuffer_PT."Source No.");
-            PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);  // BEDAV USC 27.02.2017 #878
-            PurchaseLine_LT.FindFirst();
-            Vendor_LT.Get(PurchaseLine_LT."Buy-from Vendor No.");
+            PurchaseHeader_LT.get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+            Vendor_LT.Get(PurchaseHeader_LT."Buy-from Vendor No.");
             FashionSetup_LT.Get();
             if not Vendor_LT."BET FN Purch Only Allowd Vrnts" then
                 exit(true);

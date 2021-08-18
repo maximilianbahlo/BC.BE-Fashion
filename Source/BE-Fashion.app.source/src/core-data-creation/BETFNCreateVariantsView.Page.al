@@ -370,7 +370,6 @@ page 5079369 "BET FN Create Variants View"
             }
         }
     }
-
     actions
     {
         area(processing)
@@ -402,12 +401,17 @@ page 5079369 "BET FN Create Variants View"
 
                     trigger OnAction()
                     begin
-                        UpdateItemVariants();
+                        if UpdateItemVariants() then begin
+                            PreventOnCloseTrigger := true;
+                            CurrPage.Close();
+                        end;
                     end;
                 }
             }
         }
     }
+    var
+        PreventOnCloseTrigger: Boolean;
 
     trigger OnAfterGetCurrRecord()
     begin
@@ -421,14 +425,17 @@ page 5079369 "BET FN Create Variants View"
 
     trigger OnClosePage()
     begin
-        UpdateItemVariants(); //BEDAV SF 18.03.16
-        DeleteTable();
+        if not PreventOnCloseTrigger then begin
+            UpdateItemVariants(); //BEDAV SF 18.03.16
+            DeleteTable();
+        end;
     end;
 
     trigger OnOpenPage()
     begin
         CreateTable();
         SetFieldsVisible();//FN DP 22.12.15
+        PreventOnCloseTrigger := false;
     end;
 
     var
@@ -646,7 +653,7 @@ page 5079369 "BET FN Create Variants View"
         Rec.DeleteAll();
     end;
 
-    procedure UpdateItemVariants()
+    procedure UpdateItemVariants(): Boolean
     var
         CreateVariants_LT: Record "BET FN Create Variants";
         ItemVariant_LT: Record "Item Variant";
@@ -663,7 +670,7 @@ page 5079369 "BET FN Create Variants View"
         UpdateItemVariantsQst: Label 'Update item variants?';
     begin
         if not Confirm(UpdateItemVariantsQst, false) then
-            exit;
+            exit(false);
 
         CreateVariants_LT.Reset();
         CreateVariants_LT.SetRange("Item No.", Rec."Item No.");
@@ -708,6 +715,7 @@ page 5079369 "BET FN Create Variants View"
 
         Commit();
         Message(VariantsCreatedDeletedMsg, CreatedVariants_L, DeletedVariants_L);
+        exit(true);
     end;
 
     procedure SetSelectionsAsCurrentColour()

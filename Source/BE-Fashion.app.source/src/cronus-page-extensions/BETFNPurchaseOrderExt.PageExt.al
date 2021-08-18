@@ -19,6 +19,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             Visible = false;
         }
 
+
         addafter("Buy-from")
         {
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
@@ -37,6 +38,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
         }
 
+
         addlast(General)
         {
             group("BET FN BeFashion")
@@ -47,6 +49,15 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "Shipment Date Ex Work".';
                 }
+
+                field("BET FN Expected Receipt Date"; Rec."Expected Receipt Date")
+                {
+                    ApplicationArea = all;
+                    Caption = 'Expected Receipt Date';
+                    ToolTip = 'Specifies the Expected Receipt Date.';
+                }
+
+
                 field("BET FN Component Providing D"; Rec."BET FN Component Providing D")
                 {
                     ApplicationArea = All;

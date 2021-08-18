@@ -1159,9 +1159,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 end;
                 if "Vendor Item No." <> "BET FN Vendor Item No." then
                     validate("Vendor Item No.", "BET FN Vendor Item No.");
-
-                if ("Vendor Item No." <> '') and ("No." <> '') then
-                    PurchaseLineFunctions_LC.InitRecord_FN(Rec, PurchHeader_LT);
                 // ...Fashion
 
             end;
