@@ -106,6 +106,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     begin
         // [cronus-object-functions] Do not replace unit cost wenn unit cost is defined by return reason code.
         PurchaseLineFunctions_LC.AfterUpdateDirectUnitCost_FN(PurchLine, xPurchLine, CalledByFieldNo, CurrFieldNo);
+        PurchaseLineFunctions_LC.GetDescriptionFromItem(PurchLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeValidateEvent', 'Type', false, false)]
@@ -414,5 +415,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     begin
         PurchaseLineFunctions_LC.SetIsHandledOnOnValidateLineDiscountPercentOnAfterTestStatusOpen(PurchaseLine, IsHandled);
     end;
+
+
 }
 
