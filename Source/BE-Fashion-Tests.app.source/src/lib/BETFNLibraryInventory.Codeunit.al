@@ -386,7 +386,6 @@ codeunit 92001 "BET FN Library - Inventory"
 
         // FN fields
         SalesPrice."BET FN Origin Price Incl VAT" := UnitPrice;
-        SalesPrice."BET FN Price List Code" := '';
         SalesPrice."BET FN Suggested Retail Price" := UnitPrice;
         SalesPrice.MODIFY(TRUE);
     end;
