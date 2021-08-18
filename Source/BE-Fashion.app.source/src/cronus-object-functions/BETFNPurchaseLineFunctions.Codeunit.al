@@ -1284,5 +1284,20 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             IsHandled := false;
 
     end;
+
+    procedure GetDescriptionFromItem(var PurchaseLine: record "Purchase Line")
+    var
+        Item_LT: Record Item;
+
+    begin
+        if (PurchaseLine.Description = '') and
+        (PurchaseLine."Variant Code" <> '') and
+        (PurchaseLine."No." <> '') and
+        (PurchaseLine.Type = PurchaseLine.type::Item) and
+        (PurchaseLine.Description = '') then begin
+            Item_LT.Get(PurchaseLine."No.");
+            PurchaseLine.Description := Item_LT.Description;
+        end;
+    end;
 }
 
