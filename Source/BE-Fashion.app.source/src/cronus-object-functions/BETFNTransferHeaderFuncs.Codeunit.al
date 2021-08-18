@@ -61,6 +61,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Location_LT: Record Location;
+        InventorySetup_LT: Record "Inventory Setup";
     begin
         // "Direkte Umlagerung" automatisch setzen, wenn kein Transitlagerort angegeben ist
         if (TransferHeader_PT."Transfer-from Code" = '') or (TransferHeader_PT."Transfer-to Code" = '') then
@@ -69,13 +70,22 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         if TransferHeader_PT."In-Transit Code" <> '' then
             exit;
 
-        //Prüfe Bedingungen für Direct Transfer
+        // Prüfe Bedingungen für Direct Transfer
         Location_LT.Get(TransferHeader_PT."Transfer-from Code");
-        if Location_LT."Require Pick" or Location_LT."Require Shipment" then
-            exit;
+        if Location_LT."Require Pick" or Location_LT."Require Shipment" then begin
+            // Analog zur Prüfung im "OnValidate" des Felds "Direct Shipment"
+            InventorySetup_LT.Get();
+            if InventorySetup_LT."Direct Transfer Posting" <> InventorySetup_LT."Direct Transfer Posting"::"Direct Transfer" then
+                exit;
+        end;
+
         Location_LT.Get(TransferHeader_PT."Transfer-to Code");
-        if Location_LT."Require Put-away" or Location_LT."Require Receive" then
-            exit;
+        if Location_LT."Require Put-away" or Location_LT."Require Receive" then begin
+            // Analog zur Prüfung im "OnValidate" des Felds "Direct Shipment"
+            InventorySetup_LT.Get();
+            if InventorySetup_LT."Direct Transfer Posting" <> InventorySetup_LT."Direct Transfer Posting"::"Direct Transfer" then
+                exit;
+        end;
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Post direct Transfer with FN" then
