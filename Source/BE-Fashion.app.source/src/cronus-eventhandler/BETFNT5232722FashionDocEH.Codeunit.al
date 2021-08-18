@@ -10,7 +10,7 @@ codeunit 5407829 "BET FN T5232722FashionDocEH"
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
     begin
         // [be-commerce]
-        if RunTrigger then
+        if RunTrigger and not Rec.IsTemporary() then
             WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec, Rec, '');
     end;
 
@@ -20,7 +20,7 @@ codeunit 5407829 "BET FN T5232722FashionDocEH"
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
     begin
         // [be-commerce]
-        if RunTrigger then
+        if RunTrigger and not Rec.IsTemporary() then
             WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec, xRec, '');
     end;
 
