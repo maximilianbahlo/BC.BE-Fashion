@@ -24,13 +24,13 @@ tableextension 5232701 "BET FN Sales Price Ext" extends "Sales Price"
             Caption = 'Origin Price incl. VAT';
             Editable = false;
         }
-        field(5079351; "BET FN Price List Code"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Price List Code';
-            Description = 'FN Whole Sale Price List Code';
-            TableRelation = "BET FN Price List Whole Sale";
-        }
+        // field(5079351; "BET FN Price List Code"; Code[10])
+        // {
+        //     DataClassification = CustomerContent;
+        //     Caption = 'Price List Code';
+        //     Description = 'FN Whole Sale Price List Code';
+        //     TableRelation = "BET FN Price List Whole Sale";
+        // }
         field(5079352; "BET FN Suggested Retail Price"; Decimal)
         {
             DataClassification = CustomerContent;

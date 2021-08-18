@@ -49,14 +49,14 @@ pageextension 5079202 "BET FN Sales Prices Ext" extends "Sales Prices"
             }
         }
 
-        addafter("Ending Date")
-        {
-            field("BET FN Price List Code"; Rec."BET FN Price List Code")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Price List Code.';
-                Editable = false;
-            }
-        }
+        // addafter("Ending Date")
+        // {
+        //     field("BET FN Price List Code"; Rec."BET FN Price List Code")
+        //     {
+        //         ApplicationArea = All;
+        //         Tooltip = 'Specifies the Price List Code.';
+        //         Editable = false;
+        //     }
+        // }
     }
 }

@@ -56,13 +56,13 @@ page 5232545 "BET FN Item Availability Mtx"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        ItemSelectionList_LP: Page "BET FN Item Selection List";
+                        ItemLookup: Page "Item Lookup";
                     begin
-                        ItemSelectionList_LP.LookupMode(true);
-                        if not (ItemSelectionList_LP.RunModal() = Action::LookupOK) then
+                        ItemLookup.LookupMode(true);
+                        if not (ItemLookup.RunModal() = Action::LookupOK) then
                             exit(false)
                         else
-                            Text := ItemSelectionList_LP.GetSelectionFilterItemNo2_FN();
+                            Text := ItemLookup.BETFN_GetSelectionFilterItemNo2();
                         exit(true);
                     end;
 

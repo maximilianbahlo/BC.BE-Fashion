@@ -72,11 +72,11 @@ page 5079307 "BET FN Whole Sale Availability"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        ItemSelectionList_LP: Page "BET FN Item Selection List";
+                        ItemLookup: Page "Item Lookup";
                     begin
-                        ItemSelectionList_LP.LookupMode(true);
-                        if ItemSelectionList_LP.RunModal() = Action::LookupOK then
-                            Text := ItemSelectionList_LP.GetSelectionFilterItemNo2_FN()
+                        ItemLookup.LookupMode(true);
+                        if ItemLookup.RunModal() = Action::LookupOK then
+                            Text := ItemLookup.BETFN_GetSelectionFilterItemNo2()
                         else
                             exit(false);
 

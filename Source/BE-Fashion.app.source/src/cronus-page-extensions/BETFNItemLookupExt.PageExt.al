@@ -1,0 +1,26 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5079267 "BET FN Item Lookup Ext" extends "Item Lookup"
+{
+
+    procedure BETFN_GetSelectionFilterItemNo2(): Text
+    var
+        Item: Record Item;
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(Item);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForItemNo2_FN(Item));
+    end;
+
+    procedure BETFN_GetSelectionFilterVendorItemNo(): Text
+    var
+        Item: Record Item;
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(Item);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForVendorItemNo_FN(Item));
+    end;
+
+}
