@@ -71,11 +71,6 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             DataClassification = CustomerContent;
             Caption = 'Completed';
         }
-        field(5232656; "BET FN No FN Whse Post Code 80"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'DontPostFashWhsePostingInC80';
-        }
         field(5232657; "BET FN Shipping No"; Code[20])
         {
             DataClassification = CustomerContent;

@@ -580,11 +580,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Transfer Order No.';
             TableRelation = "Transfer Header";
         }
-        field(5232650; "BET FN No FN Whse Post Code 80"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'DontPostFashWhsePostingInC80';
-        }
         field(5232711; "BET FN Order Proposal No"; Code[20])
         {
             DataClassification = CustomerContent;

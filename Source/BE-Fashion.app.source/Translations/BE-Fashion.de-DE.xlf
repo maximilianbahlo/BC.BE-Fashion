@@ -308171,12 +308171,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Invoice Amount Diff - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1793133634 - Field 2822479354 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
-          <source>DontPostFashWhsePostingInC80</source>
-          <target state="translated">DontPostFashWhsePostingInC80</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN No FN Whse Post Code 80 - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1793133634 - Field 3772491847 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>No. of Order</source>
           <target state="translated">Lfd Nr. der Bestellung</target>
@@ -314554,12 +314548,6 @@
           <target state="translated">Restauftragswert (netto)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Net Outstanding Ord Amt - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 111366647 - Field 2822479354 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
-          <source>DontPostFashWhsePostingInC80</source>
-          <target state="translated">DontPostFashWhsePostingInC80</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN No FN Whse Post Code 80 - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 111366647 - Field 1727507019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Only One Shipment allowed</source>

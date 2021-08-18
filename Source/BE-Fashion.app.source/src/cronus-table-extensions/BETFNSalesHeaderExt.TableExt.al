@@ -685,12 +685,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Transfer Order No.';
             TableRelation = "Transfer Header";
         }
-        field(5232650; "BET FN No FN Whse Post Code 80"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'DontPostFashWhsePostingInC80';
-            Description = 'FN WHS, NUR INTERN temp. füllen, analog Ship, Invoice Felder';
-        }
         #region [shipping-agent-label]
         field(5232720; "BET FN Last Tracking ID"; Code[20])
         {

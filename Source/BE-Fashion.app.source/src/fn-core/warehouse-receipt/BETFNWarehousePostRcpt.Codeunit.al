@@ -559,9 +559,6 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                 end;
             Database::"Transfer Line":
                 begin
-                    // BE-Fashion ...
-                    TransHeader."BET FN No FN Whse Post Code 80" := true;
-                    // ... BE-Fashion
                     if HideValidationDialog then
                         TransferPostReceipt.SetHideValidationDialog(HideValidationDialog);
                     TransferPostReceipt.SetWhseRcptHeader(WhseRcptHeader);
