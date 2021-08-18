@@ -132,29 +132,13 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            ItemSelectionList_LP: Page "BET FN Item Selection List";
+                            ItemLookup: Page "Item Lookup";
                         begin
-                            //BEDAV CLI 17.12.15 ...
-                            /*
-                            Item_LT.Reset();
-                            if Page.RunModal(0,Item_LT) = Action::LookupOK then begin
-                              if (StrPos(ItemSearch_GT."Vendor Item No. Filter",'..') <> 0) OR
-                                 (StrPos(ItemSearch_GT."Vendor Item No. Filter",'|') <> 0) OR
-                                 (StrPos(ItemSearch_GT."Vendor Item No. Filter",'&') <> 0)
-                              then
-                                ItemSearch_GT."Vendor Item No. Filter" := ItemSearch_GT."Vendor Item No. Filter" + Item_LT."Vendor Item No."
-                              else
-                                ItemSearch_GT."Vendor Item No. Filter" := Item_LT."Vendor Item No.";
-                            end;
-                            */
-
-                            ItemSelectionList_LP.LookupMode(true);
-                            if ItemSelectionList_LP.RunModal() = Action::LookupOK then begin
-                                Text := ItemSelectionList_LP.GetSelectionFilterVendorItemNo_FN();
+                            ItemLookup.LookupMode(true);
+                            if ItemLookup.RunModal() = Action::LookupOK then begin
+                                Text := ItemLookup.BETFN_GetSelectionFilterVendorItemNo();
                                 exit(true);
                             end;
-                            //... BEDAV CLI 17.12.15
-
                         end;
                     }
                     field("Customer No. Filter"; ItemSearch_GT."Customer No. Filter")
