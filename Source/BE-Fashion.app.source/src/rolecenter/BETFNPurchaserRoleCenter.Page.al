@@ -277,6 +277,13 @@ page 5232602 "BET FN Purchaser Role Center"
                 RunObject = Page "Warehouse Receipts";
                 ToolTip = 'Warehouse Receipts';
             }
+            action("Receipt Difference")
+            {
+                ApplicationArea = All;
+                Caption = 'Receipt Differences';
+                Tooltip = 'Management of Receipt Differences.';
+                RunObject = Page "BET FN Receipt Difference";
+            }
             action("Quality Checks")
             {
                 ApplicationArea = All;
