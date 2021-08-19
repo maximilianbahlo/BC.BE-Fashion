@@ -523,16 +523,17 @@ codeunit 5407545 "BET FN WS Release Mgt"
     procedure CheckSalesPrices(WebshopItemSelectionItem_PT: Record "BET FN WS Item Selection"; var WebshopItemSelectionVariant_PT: Record "BET FN WS Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         ItemEventJournal_LT: Record "BET FN Item Event Journal";
-        TempSalesLine_LTT: Record "Sales Line" temporary;
-        ItemVariant_LT: Record "Item Variant";
-        CustomerPriceGroup_LT: Record "Customer Price Group";
         WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
+        CustomerPriceGroup_LT: Record "Customer Price Group";
         Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         SalesPriceCalcMgt_LC: Codeunit "Sales Price Calc. Mgt.";
-        ErrorText_L: Text[100];
         PriceGroupLbl: Label ' Price Group %1', Comment = '%1';
+        ErrorText_L: Text[100];
     begin
         Item_LT.Get(WebshopItemSelectionItem_PT."Item No.");
 
@@ -562,14 +563,27 @@ codeunit 5407545 "BET FN WS Release Mgt"
 
                     if TempSalesLine_LTT."Unit Price" <= 0 then begin
                         ErrorText_L := StrSubstNo(IsEmptyLbl, TempSalesLine_LTT.FieldCaption("Unit Price")) + StrSubstNo(PriceGroupLbl, CustomerPriceGroup_LT.Code);
-                        WebshopMgt_LC.CreateItemEventJournalEntry(ItemEventJournal_LT,
-                                                                  Item_LT."No.",
-                                                                  2,                    // Source Type 2 = Variante
-                                                                  ItemVariant_LT.Code,  // Source No.
-                                                                  ErrorText_L,
-                                                                  Database::"Sales Price",
-                                                                  WebshopItemSelectionItem_PT."Webshop Channel Code",
-                                                                  '');   // Sprache
+
+                        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
+                            WebshopMgt_LC.CreateItemEventJournalEntry(ItemEventJournal_LT,
+                                                                      Item_LT."No.",
+                                                                      2,                    // Source Type 2 = Variante
+                                                                      ItemVariant_LT.Code,  // Source No.
+                                                                      ErrorText_L,
+                                                                      Database::"Price List Line",
+                                                                      WebshopItemSelectionItem_PT."Webshop Channel Code",
+                                                                      '');   // Sprache
+                        end else begin
+                            WebshopMgt_LC.CreateItemEventJournalEntry(ItemEventJournal_LT,
+                                                                      Item_LT."No.",
+                                                                      2,                    // Source Type 2 = Variante
+                                                                      ItemVariant_LT.Code,  // Source No.
+                                                                      ErrorText_L,
+                                                                      Database::"Sales Price",
+                                                                      WebshopItemSelectionItem_PT."Webshop Channel Code",
+                                                                      '');   // Sprache
+                        end;
+
                         ErrorExist_P := true;
 
                         if not ItemVariantError_PTT.Get(WebshopItemSelectionVariant_PT."Item No.", WebshopItemSelectionVariant_PT."Variant Code") then begin
