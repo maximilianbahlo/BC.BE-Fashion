@@ -958,6 +958,14 @@ page 5232620 "BET FN Fashion Role Center"
                     Tooltip = 'Component Providings';
                     RunObject = Page "BET FN Component Providing Lt";
                 }
+                action("Receipt Difference")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Receipt Differences';
+                    Tooltip = 'Management of Receipt Differences.';
+                    RunObject = Page "BET FN Receipt Difference";
+                }
+
             }
             group("Purchase Setup")
             {
