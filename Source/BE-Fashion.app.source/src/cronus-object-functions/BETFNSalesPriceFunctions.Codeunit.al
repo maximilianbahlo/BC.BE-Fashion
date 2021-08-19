@@ -6,6 +6,9 @@ codeunit 5232571 "BET FN Sales Price Functions"
 {
     // beterna KWE 30.08.2019 - angelegt
 
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '19.08.2021 BE-Fashion 18.3';
 
     trigger OnRun()
     begin

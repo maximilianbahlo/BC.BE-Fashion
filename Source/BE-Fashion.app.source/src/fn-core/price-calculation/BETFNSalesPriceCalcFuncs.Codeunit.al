@@ -21,6 +21,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     #region v15
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure GetSalesPriceV15(var SalesLine_PT: Record "Sales Line"; CustomerCode_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_PT: Record "Item Variant"; CurrencyCode_P: Code[10]; Season_P: Code[10]; PriceGroup_P: Code[10]; Date_P: Date)
     var
         ColAss_LT: Record "BET FN Colours Assigned";
@@ -258,7 +259,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     #region salespricecalc_eh
 
-    [Obsolete]
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure SetSuggestedRetailPriceV15(var SalesLine: Record "Sales Line"; var SalesPrice: Record "Sales Price"; CalledByFieldNo: Integer)
     begin
         // beterna SKe 05.08.2019
@@ -271,6 +272,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                 SalesLine."BET FN Suggested Retail Price" := SalesPrice."BET FN Suggested Retail Price";
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure FindSalesLineDiscWithShipmentDate(var SalesLine_PT: Record "Sales Line"; var SalesHeader_PT: Record "Sales Header"; var TempSalesLineDisc_PT: Record "Sales Line Discount" temporary; StartingDate_P: Date; Qty_P: Decimal; QtyPerUOM_P: Decimal; ShowAll_P: Boolean; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -291,6 +293,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         end;
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure CheckIfDiscountIsValidForShipmentDate(var SalesLine_PT: Record "Sales Line"; var SalesLineDiscount_PT: Record "Sales Line Discount")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -308,6 +311,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                   SalesLineDiscount_PT.TableCaption());
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure CheckIfPriceIsValidForShipmentDate(var SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; var TempSalesPrice_PT: Record "Sales Price" temporary)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

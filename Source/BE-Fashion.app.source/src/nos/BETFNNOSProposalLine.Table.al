@@ -1638,6 +1638,7 @@ table 5079375 "BET FN NOS Proposal Line"
             GetSalesPricev15(LotLine)
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure GetSalesPricev15(var LotLine_PT: Record "BET FN NOS Proposal Line")
     var
         SalesPrice_LT: Record "Sales Price";

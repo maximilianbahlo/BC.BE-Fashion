@@ -296,6 +296,7 @@ table 5079257 "BET FN Retail Action Assigned"
         RetailActionMgt_LC.CalcExpectedReceiptDate(RetailActionAssigned_PT);
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure CreateSalesPriceLinesV15(Campaign_PT: Record Campaign)
     var
         RetailAction_LT: Record "BET FN Retail Action Assigned";

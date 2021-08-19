@@ -784,6 +784,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 RunObject = Page "Sales Prices";
                 RunPageLink = "Item No." = FIELD("No.");
                 RunPageView = SORTING("Item No.");
+                Visible = not ExtendedPriceEnabled;
             }
             action("BET FN Line Discounts")
             {
@@ -795,6 +796,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 RunPageLink = Type = CONST(Item),
                                   Code = FIELD("No.");
                 RunPageView = SORTING(Type, Code);
+                Visible = not ExtendedPriceEnabled;
             }
             action("BET FN Sales Bonus")
             {
@@ -871,6 +873,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Image = LineDiscount;
                 RunObject = Page "Purchase Line Discounts";
                 RunPageLink = "Item No." = FIELD("No.");
+                Visible = not ExtendedPriceEnabled;
             }
             action("BET FN Prepa&yment Percentages")
             {
@@ -970,6 +973,13 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         }
     }
 
+    trigger OnOpenPage()
+    var
+    begin
+        // [price-calculation]
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+    end;
+
     trigger OnAfterGetRecord()
     begin
         //EnablePlanningControls;
@@ -978,6 +988,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
     end;
 
     var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         FDim1Editable_G: Boolean;
         FDim2Editable_G: Boolean;
         FDim3Editable_G: Boolean;

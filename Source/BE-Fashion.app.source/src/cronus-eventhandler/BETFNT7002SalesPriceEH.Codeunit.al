@@ -3,6 +3,11 @@
 /// </summary>
 codeunit 5232639 "BET FN T7002SalesPriceEH"
 {
+
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '19.08.2021 BE-Fashion 18.3';
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Price", 'OnBeforeValidateEvent', 'Currency Code', false, false)]
     local procedure OnBeforeValidateCurrencyCode(var Rec: Record "Sales Price"; var xRec: Record "Sales Price"; CurrFieldNo: Integer)
     var

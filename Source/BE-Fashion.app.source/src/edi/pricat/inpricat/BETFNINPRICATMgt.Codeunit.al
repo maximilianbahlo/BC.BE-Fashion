@@ -1589,6 +1589,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure CreateMasterDataV15(INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
         PurchasePrice_LT: Record "Purchase Price";
@@ -1647,6 +1648,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure CreateDirectUnitCostForNewVariantV15(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; CurrencyCode_P: Code[10]; VendorNo_P: Code[10]; StartingDate_P: Date; PurchPrice_P: Decimal)
     var
         PurchasePrice_LT: Record "Purchase Price";
@@ -1810,10 +1812,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PriceListHeader.Modify();
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure CreateSalesPriceForNewVariantV15(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; CurrencyCode_P: Code[10]; SalesType_P: Enum "Sales Price Type"; SalesCode_P: Code[10];
-                                                                                                                                                        StartingDate_P: Date;
-                                                                                                                                                        GrSalesPrice_P: Decimal;
-                                                                                                                                                        SuggestedRetailPrice_P: Decimal)
+                                                                                                                                                            StartingDate_P: Date;
+                                                                                                                                                            GrSalesPrice_P: Decimal;
+                                                                                                                                                            SuggestedRetailPrice_P: Decimal)
     var
         SalesPrice_LT: Record "Sales Price";
     begin

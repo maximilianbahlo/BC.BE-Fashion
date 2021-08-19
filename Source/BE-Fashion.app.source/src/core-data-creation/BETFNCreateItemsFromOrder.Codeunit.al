@@ -653,22 +653,6 @@ codeunit 5079300 "BET FN Create Items From Order"
             exit;
 
         NextLineNo := 0;
-        // PriceListLine.Reset();
-        // PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
-        // PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
-        // PriceListLine.SetRange("Source No.", PurchaseLine."Buy-from Vendor No.");
-        // PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
-        // PriceListLine.SetRange("Asset No.", PurchaseLine."No.");
-        // PriceListLine.SetRange("Starting Date", PurchaseLine."Order Date");
-        // PriceListLine.SetRange("Ending Date", 0D);
-        // PriceListLine.SetRange("Unit Cost", PurchaseLine."Direct Unit Cost");
-        // PriceListLine.SetRange("Line Discount %", 0);
-        // PriceListLine.SetRange("Currency Code", PurchaseLine."Currency Code");
-        // PriceListLine.SetRange("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
-        // PriceListLine.SetRange("Minimum Quantity", 0);
-        // PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
-        // OnAfterSetPriceListLineFilter2(PriceListLine, PriceListHeader, PurchaseLine);
-        // if PriceListLine.IsEmpty() then begin
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
                                     NextLineNo, // LineNo = 0
                                     PriceListHeader.Code, // PriceListCode
@@ -693,9 +677,9 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     PriceListBETFNSourceLineNo, // BET FN Source Line No
                                     PriceListBETFNSourceId // BET FN Source ID
                                     );
-        // end;
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure CreatePricesV15(RecPurchLine_PT: Record "Purchase Line")
     var
         PurchPrice_LT: Record "Purchase Price";
@@ -802,11 +786,13 @@ codeunit 5079300 "BET FN Create Items From Order"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure OnBeforeInsertPurchPrice(var PurchasePrice: Record "Purchase Price"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure OnBeforeInsertSalesPrice(var SalesPrice: Record "Sales Price"; PurchaseLine: Record "Purchase Line")
     begin
     end;

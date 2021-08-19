@@ -886,6 +886,7 @@ codeunit 5079252 "BET FN Price Mgt"
             until PriceListLine.Next() = 0;
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure UpdatePriceTableV15(var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     var
         PriceMgtLine_LT: Record "BET FN Price Mgt Line";
@@ -963,6 +964,7 @@ codeunit 5079252 "BET FN Price Mgt"
         exit(0);
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure InsertPriceLineV15(var SalesPrice_PT: Record "Sales Price"; Item_PT: Record Item; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
@@ -1009,6 +1011,7 @@ codeunit 5079252 "BET FN Price Mgt"
             exit(CheckVariantPricesV15(PriceManagementLine))
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure CheckVariantPricesV15(var PriceManagementLine_PT: Record "BET FN Price Mgt Line"): Boolean
     var
         SalesPrice_LT: Record "Sales Price";
@@ -1651,16 +1654,19 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure OnBeforeInsertPriceLine(var SalesPrice: Record "Sales Price"; Item: Record Item; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure OnBeforeSalesPriceInsert(var SalesPrice: Record "Sales Price"; Item: Record Item; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     local procedure OnAfterSalesPriceInsert(var SalesPrice: Record "Sales Price"; Item: Record Item; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;

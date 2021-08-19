@@ -177,6 +177,7 @@ codeunit 5407548 "BET FN WS Daily Sales Pr Mgt"
         exit(UpdatePrize_L);
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure WebshopCalculateSingleItem(var Rec: Record "Sales Price")
     var
         Item_LT: Record Item;

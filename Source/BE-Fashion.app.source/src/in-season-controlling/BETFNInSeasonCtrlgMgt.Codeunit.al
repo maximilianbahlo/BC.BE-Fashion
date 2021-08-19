@@ -657,6 +657,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             GetFirstSalesPriceLineV15(Item, ColourCode);
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure GetFirstSalesPriceLineV15(Item_PT: Record Item; ColourCode_P: Code[35]): Decimal
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -2419,6 +2420,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             ControllingMatrix_PT."In Gross Sales Price Reduction" := true;
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure CheckIsPriceLinePrice(Item_PT: Record Item; ColourCode_P: Code[35]; UnitPrice_P: Decimal): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

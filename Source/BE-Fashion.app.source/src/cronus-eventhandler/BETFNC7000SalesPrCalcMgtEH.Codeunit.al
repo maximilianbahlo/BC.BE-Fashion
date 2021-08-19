@@ -2,8 +2,14 @@
 /// Codeunit contains event subscribers for codeunit 7000 "Sales Price Calc. Mgt.".
 /// Modules: [cronus-object-functions]
 /// </summary>
+
 codeunit 5407639 "BET FN C7000SalesPrCalcMgtEH"
 {
+
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '19.08.2021 BE-Fashion 18.3';
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnAfterFindSalesLinePrice', '', false, false)]
     local procedure OnAfterFindSalesLinePrice_FN(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var SalesPrice: Record "Sales Price"; var ResourcePrice: Record "Resource Price"; CalledByFieldNo: Integer)
     var

@@ -240,10 +240,10 @@ codeunit 5079232 "BET FN Item Search Mgt."
             if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then begin
                 if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
                     // V16 Price Calculation
-                    Copy_L := FilterSalesPrice2(SearchTable_PT, Item_PT, UnitPrice_L, '', WorkDate());
+                    Copy_L := FilterSalesPriceV16(SearchTable_PT, Item_PT, UnitPrice_L, '', WorkDate());
                 end else begin
                     // V15 Price Calculation (obsolete)
-                    Copy_L := FilterSalesPrice(SearchTable_PT, Item_PT, UnitPrice_L, '', '', WorkDate())
+                    Copy_L := FilterSalesPriceV15(SearchTable_PT, Item_PT, UnitPrice_L, '', '', WorkDate())
                 end;
             end;
 
@@ -369,7 +369,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
     end;
 
     [Obsolete('Replaced by the new implementation (V16) of price calculation.', '17.5')]
-    local procedure FilterSalesPrice(var SearchTable_PT: Record "BET FN Item Search"; var Item_PT: Record Item; var UnitPrice_P: Decimal; VariantCode_P: Code[10]; CurrencyCode_P: Code[10]; StartingDate_P: Date): Boolean
+    local procedure FilterSalesPriceV15(var SearchTable_PT: Record "BET FN Item Search"; var Item_PT: Record Item; var UnitPrice_P: Decimal; VariantCode_P: Code[10]; CurrencyCode_P: Code[10]; StartingDate_P: Date): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         SalesPrice_LT: Record "Sales Price";
@@ -409,7 +409,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
     /// <param name="CurrencyCode">Specifies the currency code (optional)</param>
     /// <param name="StartingDate">Specifies the starting date of the unit price</param>
     /// <returns>true, if a sales price has been found</returns>
-    local procedure FilterSalesPrice2(var SearchTable: Record "BET FN Item Search"; var Item: Record Item; var UnitPrice: Decimal; CurrencyCode: Code[10]; StartingDate: Date): Boolean
+    local procedure FilterSalesPriceV16(var SearchTable: Record "BET FN Item Search"; var Item: Record Item; var UnitPrice: Decimal; CurrencyCode: Code[10]; StartingDate: Date): Boolean
     var
         FashionSetup: Record "BET FN Fashion Setup";
         PriceListLine: Record "Price List Line";
