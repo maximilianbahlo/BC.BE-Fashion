@@ -3124,7 +3124,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3575835963 - Field 61633210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Farbe Beschreibung</source>
+          <source>Colour Description</source>
           <target state="translated">Farbe Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Colour Description - Property Caption</note>
@@ -3173,13 +3173,13 @@
         </trans-unit>
         <trans-unit id="Table 3575835963 - Field 1190311691 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Est. Time of Departure ETD</source>
-          <target state="translated">voraussichtliche Abfahrtsdatum (ETD)</target>
+          <target state="translated">voraussichtliches Abfahrtsdatum (ETD)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Est. Time of Departure ETD - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3575835963 - Field 3451802383 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Estimated Time of Arrival ETA</source>
-          <target state="translated">voraussichtliche Ankunftsdatum (ETA)</target>
+          <target state="translated">voraussichtliches Ankunftsdatum (ETA)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Estimated Time of Arrival ETA - Property Caption</note>
         </trans-unit>
@@ -3208,7 +3208,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Item Category Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3575835963 - Field 2842094365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Artikel Beschreibung</source>
+          <source>Item Description</source>
           <target state="translated">Artikel Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Item Description - Property Caption</note>
@@ -3304,8 +3304,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Shipping Agent Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3575835963 - Field 3217367063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shipping Agent Code</source>
-          <target state="translated">Zustellercode</target>
+          <source>Shipping Agent Description</source>
+          <target state="translated">Zusteller Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Field Shipping Agent Description - Property Caption</note>
         </trans-unit>
@@ -3485,13 +3485,13 @@
         </trans-unit>
         <trans-unit id="Table 592439772 - Field 1190311691 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Est. Time of Departure ETD</source>
-          <target state="translated">voraussichtliche Abfahrtsdatum (ETD)</target>
+          <target state="translated">voraussichtliches Abfahrtsdatum (ETD)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Header - Field Est. Time of Departure ETD - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 592439772 - Field 3451802383 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Estimated Time of Arrival ETA</source>
-          <target state="translated">voraussichtliche Ankunftsdatum (ETA)</target>
+          <target state="translated">voraussichtliches Ankunftsdatum (ETA)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Header - Field Estimated Time of Arrival ETA - Property Caption</note>
         </trans-unit>
@@ -64739,13 +64739,13 @@
         </trans-unit>
         <trans-unit id="Table 3144148139 - Field 1190311691 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Est. Time of Departure ETD</source>
-          <target state="translated">voraussichtliche Abfahrtsdatum (ETD)</target>
+          <target state="translated">voraussichtliches Abfahrtsdatum (ETD)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Header - Field Est. Time of Departure ETD - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3144148139 - Field 3451802383 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Estimated Time of Arrival ETA</source>
-          <target state="translated">voraussichtliche Ankunftsdatum (ETA)</target>
+          <target state="translated">voraussichtliches Ankunftsdatum (ETA)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Header - Field Estimated Time of Arrival ETA - Property Caption</note>
         </trans-unit>
@@ -111605,25 +111605,25 @@
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3824744856 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Bill of Lading No. field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Frachtbriefnr.' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Bill of Lading No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 2931503505 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Buy-from Country/Region Code field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Eink. von Länder-/Regionscode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Buy-from Country/Region Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3230600482 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Buy-from Vendor Name field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Eink. von Name' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Buy-from Vendor Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3792369418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Buy-from Vendor No. field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Einkauf von Kred.-Nr.' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Buy-from Vendor No. - Property ToolTip</note>
         </trans-unit>
@@ -111634,80 +111634,80 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Colour - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 61633210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Farbe Beschreibung field.</source>
-          <target state="needs-translation"/>
+          <source>Specifies the value of the Colour Description field.</source>
+          <target state="translated">Gibt 'Farbe Beschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Colour Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3100996228 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Information Container No. field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Containernr.' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Container No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3135517553 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Container Type field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Containertyp' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Container Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1952265882 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Customs Registration No. field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Zollregistrierungsnr.' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Customs Registration No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 745402003 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Divison Code field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Abteilungscode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Division - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 835091681 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Division Description field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Abteilung Beschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Division Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1190311691 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Est. Time of Departure ETD field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'voraussichtliches Abfahrtsdatum (ETD)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Est. Time of Departure ETD - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3451802383 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Estimated Time of Arrival ETA field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'voraussichtliches Ankunftsdatum (ETA)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Estimated Time of Arrival ETA - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3469770434 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Expected Receipt Date field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Erwartetes Wareneingangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Expected Receipt Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 584980105 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Identation field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Identation' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Identation - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Item Category Code field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Artikelkategoriencode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 870702173 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Item Category Description field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Artikelkategorie Beschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Item Category Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 2842094365 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Artikel Beschreibung field.</source>
-          <target state="needs-translation"/>
+          <source>Specifies the value of the Item Description field.</source>
+          <target state="translated">Gibt 'Artikel Beschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Item Description - Property ToolTip</note>
         </trans-unit>
@@ -111719,7 +111719,7 @@
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1805115540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Item No. 2 field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Artikelnr. 2' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Item No. 2 - Property ToolTip</note>
         </trans-unit>
@@ -111737,55 +111737,55 @@
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 2537229391 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Main Waregroup Code field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Hauptwarengruppencode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Main Waregroup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 918391013 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Main Waregroup Description field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Hauptwarengruppe Beschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Main Waregroup Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1357163167 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the No. of Boxes field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Kartonanzahl' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control No. of Boxes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 971526934 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Order No. (First) field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Bestellnr. (erste)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Order No. (First) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1640365651 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Order Type (variable) field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Auftragsart (variabel)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Order Type (variable) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3142347093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Port of Arrival field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Löschhafen' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Port of Arrival - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1069444728 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Port of Departure field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Ladehafen' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Port of Departure - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 801304080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Purchaser Code field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Einkäufercode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Purchaser Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1798178442 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Purchaser Name field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Einkäufername' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Purchaser Name - Property ToolTip</note>
         </trans-unit>
@@ -111797,13 +111797,13 @@
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 4045368290 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Shipping Agent Code field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Zustellercode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Shipping Agent Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3217367063 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Shipping Agent Code field.</source>
-          <target state="needs-translation"/>
+          <source>Specifies the value of the Shipping Agent Description field.</source>
+          <target state="translated">Gibt 'Zusteller Beschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Shipping Agent Description - Property ToolTip</note>
         </trans-unit>
@@ -111821,67 +111821,67 @@
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 2183287541 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Source Type Description field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Beschreibung Intern' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Source Type Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1103008090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Source Type Description field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Beschreibung Intern' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Source Type Description Int. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 4022411347 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Receiving Location Code field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Ziel Lagerortcode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Target Location Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 2031101341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Target Location Name field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Ziel Lagerortname' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Target Location Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3193866272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Transport Method field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Transportart' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Transport Method - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 1267160325 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Transport Method Description field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Transportart Beschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Transport Method Desc. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 3962171268 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Transport Reference field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Transportreferenz' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Transport Reference - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 741982115 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Type of shipment field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Art der Sendung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Type of shipment - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 4034345114 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Unit Volume (m³) field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Volumen (m³)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Unit Volume - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Control 2854289444 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Weight (kg) field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Gewicht (kg)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Weight - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Action 2153707693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Open Document action.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Beleg öffnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action Open Document - Property ToolTip</note>
         </trans-unit>
@@ -305330,13 +305330,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 4222150174 - Field 1488553669 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2338847983">
           <source>Estimated Time of Arrival ETA</source>
-          <target state="translated">voraussichtliche Ankunftsdatum (ETA)</target>
+          <target state="translated">voraussichtliches Ankunftsdatum (ETA)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Rec Hd Ext - Field BET FN Estimated Time Of Arriv - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4222150174 - Field 4113667712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2338847983">
           <source>Est. Time of Departure ETD</source>
-          <target state="translated">voraussichtliche Abfahrtsdatum (ETD)</target>
+          <target state="translated">voraussichtliches Abfahrtsdatum (ETD)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Rec Hd Ext - Field BET FN Estimated Time Of Dep - Property Caption</note>
         </trans-unit>
@@ -319988,13 +319988,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 642393120 - Field 1488553669 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1003430490">
           <source>Estimated Time of Arrival ETA</source>
-          <target state="translated">voraussichtliche Ankunftsdatum (ETA)</target>
+          <target state="translated">voraussichtliches Ankunftsdatum (ETA)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Hdr Ext - Field BET FN Estimated Time Of Arriv - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 642393120 - Field 4113667712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1003430490">
           <source>Est. Time of Departure ETD</source>
-          <target state="translated">voraussichtliche Abfahrtsdatum (ETD)</target>
+          <target state="translated">voraussichtliches Abfahrtsdatum (ETD)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Hdr Ext - Field BET FN Estimated Time Of Dep - Property Caption</note>
         </trans-unit>
