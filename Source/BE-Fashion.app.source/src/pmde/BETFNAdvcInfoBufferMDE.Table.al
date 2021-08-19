@@ -144,7 +144,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         field(59; "Shipping Agent Description"; Text[50])
         {
             CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
-            Caption = 'Shipping Agent Code';
+            Caption = 'Shipping Agent Description';
             Description = 'Order / AVIS';
             Editable = false;
             FieldClass = FlowField;
@@ -160,7 +160,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         field(101; "Item Description"; Text[100])
         {
             CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
-            Caption = 'Artikel Beschreibung';
+            Caption = 'Item Description';
             Description = 'Order / AVIS';
             Editable = false;
             FieldClass = FlowField;
@@ -185,7 +185,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
-            Caption = 'Farbe Beschreibung';
+            Caption = 'Colour Description';
             Description = 'Order / AVIS';
             Editable = false;
             FieldClass = FlowField;
