@@ -178,7 +178,7 @@ codeunit 5407548 "BET FN WS Daily Sales Pr Mgt"
     end;
 
     [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure WebshopCalculateSingleItem(var Rec: Record "Sales Price")
+    procedure WebshopCalculateSingleItemV15(var Rec: Record "Sales Price")
     var
         Item_LT: Record Item;
         WebshopDailySalesPriceMgt_LC: Codeunit "BET FN WS Daily Sales Pr Mgt";
@@ -191,6 +191,29 @@ codeunit 5407548 "BET FN WS Daily Sales Pr Mgt"
 
         if Item_LT.Get(Rec."Item No.") then
             WebshopDailySalesPriceMgt_LC.CalculateSingleItem(Item_LT);
+    end;
+
+    /// <summary>
+    /// SKe 19.08.2021
+    /// Trigger webshop ping when active sales price is modified.
+    /// </summary>
+    /// <param name="PriceListLine"></param>
+    procedure WebshopCalculateSingleItemV16(PriceListLine: Record "Price List Line"; xPriceListLine: Record "Price List Line")
+    var
+        Item: Record Item;
+        BETFNWSDailySalesPrMgt: Codeunit "BET FN WS Daily Sales Pr Mgt";
+    begin
+        if (PriceListLine."Asset Type" <> PriceListLine."Asset Type"::Item) or
+            (PriceListLine."Asset No." = '') or
+            (PriceListLine."Price Type" <> PriceListLine."Price Type"::Sale) or
+            (PriceListLine.Status <> PriceListLine.Status::Active) then
+            exit;
+
+        Item.Get(PriceListLine."Asset No.");
+        if not Item."BET FN WS Item" then
+            exit;
+
+        BETFNWSDailySalesPrMgt.CalculateSingleItem(Item);
     end;
 }
 

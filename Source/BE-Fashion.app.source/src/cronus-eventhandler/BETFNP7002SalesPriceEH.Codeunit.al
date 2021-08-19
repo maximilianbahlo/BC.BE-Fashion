@@ -16,7 +16,7 @@ codeunit 5407825 "BET FN P7002SalesPriceEH"
     begin
         // [be-commerce] Ping webshop price.
         if not Rec.IsTemporary() then
-            WebshopDailySalesPriceMgt_LC.WebshopCalculateSingleItem(Rec);
+            WebshopDailySalesPriceMgt_LC.WebshopCalculateSingleItemV15(Rec);
     end;
 
 }
