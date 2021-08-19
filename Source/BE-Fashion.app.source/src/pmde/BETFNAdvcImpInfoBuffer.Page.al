@@ -134,7 +134,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Artikel Beschreibung field.';
+                    ToolTip = 'Specifies the value of the Item Description field.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -178,7 +178,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Farbe Beschreibung field.';
+                    ToolTip = 'Specifies the value of the Colour Description field.';
                 }
                 field("Transport Method"; Rec."Transport Method")
                 {
@@ -198,7 +198,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 field("Shipping Agent Description"; Rec."Shipping Agent Description")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Shipping Agent Code field.';
+                    ToolTip = 'Specifies the value of the Shipping Agent Description field.';
                 }
                 field("Buy-from Country/Region Code"; Rec."Buy-from Country/Region Code")
                 {
