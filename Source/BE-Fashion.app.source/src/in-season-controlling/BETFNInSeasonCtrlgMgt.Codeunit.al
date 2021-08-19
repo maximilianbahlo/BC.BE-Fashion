@@ -2420,8 +2420,19 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             ControllingMatrix_PT."In Gross Sales Price Reduction" := true;
     end;
 
+    procedure CheckIsPriceLinePrice(Item: Record Item; ColourCode: Code[35]; UnitPrice: Decimal): Boolean
+    var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+    begin
+        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
+            CheckIsPriceLinePriceV16(Item, ColourCode, UnitPrice);
+        end else begin
+            CheckIsPriceLinePriceV15(Item, ColourCode, UnitPrice);
+        end;
+    end;
+
     [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure CheckIsPriceLinePrice(Item_PT: Record Item; ColourCode_P: Code[35]; UnitPrice_P: Decimal): Boolean
+    procedure CheckIsPriceLinePriceV15(Item_PT: Record Item; ColourCode_P: Code[35]; UnitPrice_P: Decimal): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         SalesPrice_LT: Record "Sales Price";
@@ -2436,6 +2447,19 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         SalesPrice_LT.SetRange(SalesPrice_LT."Unit Price", UnitPrice_P);
         exit(not SalesPrice_LT.IsEmpty());
 
+    end;
+
+    procedure CheckIsPriceLinePriceV16(Item: Record Item; ColourCode: Code[35]; UnitPrice: Decimal): Boolean
+    var
+        PriceListLine: Record "Price List Line";
+    begin
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.Setrange("Asset No.", Item."No.");
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", PriceGroup_G);
+        PriceListLine.SetRange("Unit Price", UnitPrice);
+        exit(not PriceListLine.IsEmpty());
     end;
 
     procedure SetSwimmingLocation(CalcWithSwimmingLoc_P: Boolean)
