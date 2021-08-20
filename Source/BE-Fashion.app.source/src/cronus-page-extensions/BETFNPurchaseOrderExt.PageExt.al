@@ -16,11 +16,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         modify("Vendor Invoice No.")
         {
-            Visible = false;
+            Importance = Additional;
         }
 
-
-        addafter("Buy-from")
+        addafter("Buy-from vendor name")
         {
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
