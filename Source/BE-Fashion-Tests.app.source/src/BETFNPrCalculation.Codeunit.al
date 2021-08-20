@@ -1,4 +1,5 @@
 // [FEATURE] [fn core] [price-calculation]
+// SKe 20.08.2021 - added GetPurchasePrice(), GetPurchasePriceForItemVariant().
 codeunit 92058 "BET FN Pr Calculation"
 {
 
@@ -90,7 +91,7 @@ codeunit 92058 "BET FN Pr Calculation"
         FoundSalesPrice: Decimal;
     begin
         // [FEATURE] [price-calculation]
-        // [SCENARIO] Check if GetSalesPrice_FN() finds the curent sales price of an item.
+        // [SCENARIO] Check if GetSalesPrice_FN() finds the current sales price of an item.
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
@@ -127,7 +128,7 @@ codeunit 92058 "BET FN Pr Calculation"
         FoundSalesPrice: Decimal;
     begin
         // [FEATURE] [price-calculation]
-        // [SCENARIO] Check if GetSalesPrice_FN() finds the curent sales price of an item variant.
+        // [SCENARIO] Check if GetSalesPrice_FN() finds the current sales price of an item variant.
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
@@ -166,12 +167,11 @@ codeunit 92058 "BET FN Pr Calculation"
         CustomerPriceGroup: Record "Customer Price Group";
         PriceListHeader: Record "Price List Header";
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
-        LibraryWarehouse: Codeunit "Library - Warehouse";
         CurrentSalesPrice: Decimal;
         FoundSalesPrice: Decimal;
     begin
         // [FEATURE] [price-calculation]
-        // [SCENARIO] Check if GetGrossSalesPriceForLocation_FN() finds the curent sales price of an item.
+        // [SCENARIO] Check if GetGrossSalesPriceForLocation_FN() finds the current sales price of an item.
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
@@ -203,6 +203,78 @@ codeunit 92058 "BET FN Pr Calculation"
     end;
 
     #endregion sales price calculation
+
+    #region purchase price calculation
+
+    [Test]
+    procedure GetPurchasePrice()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PurchaseLine: Record "Purchase Line";
+        BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
+    begin
+        // SKe 20.08.2021
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] Check if GetPurchasePriceV16() finds the current purchase price of an item.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+
+        // [GIVEN] Create Item.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [WHEN] Execute GetPurchasePrice_FN()
+        BETFNPurchasePrCalcFuncs.GetPurchPrice_FN(PurchaseLine, Item."Vendor No.", Item."No.", ItemVariant, '', WorkDate(), Item."Base Unit of Measure", '');
+
+        // [THEN] Sales price exists and has the same value
+        Assert.AreEqual(Item."Unit Cost", PurchaseLine."Direct Unit Cost", 'prices not equal');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
+    procedure GetPurchasePriceForItemVariant()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        PriceListLine2: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
+        FoundPurchasePrice: Decimal;
+    begin
+        // SKe 20.08.2021
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] Check if GetPurchasePriceV16() finds the current purchase price of an item variant.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor));
+
+        // [GIVEN] Create Item.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [GIVEN] Add variant price 1.99
+        CreatePriceListLine(PriceListLine2, PriceListHeader.Code, PriceListHeader."Price Type", PriceListLine."Source Type"::"All Vendors", '', '', PriceListLine."Asset Type"::Item, Item."No.", ItemVariant.Code, 1.99, PriceListLine.Status::Active);
+
+        // [WHEN] Execute GetPurchasePrice_FN()
+        // use fn wrapper function GetPurchasePrice_FN() to find purchase price
+        FoundPurchasePrice := BETFNPurchasePrCalcFuncs.GetPurchasePriceV16(Item."Vendor No.", Item."No.", ItemVariant.Code, '', WorkDate(), Item."Base Unit of Measure", '');
+
+        // [THEN] Sales price exists and has the same value (10)
+        Assert.AreEqual(1.99, FoundPurchasePrice, 'prices not equal');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    #endregion purchase price calculation
 
     #region helper
 
@@ -755,7 +827,7 @@ codeunit 92058 "BET FN Pr Calculation"
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
-    #endregion
+    #endregion 
 
     #region helper
 
@@ -830,7 +902,7 @@ codeunit 92058 "BET FN Pr Calculation"
             PriceType::Sale:
                 PriceListLine.Validate("Unit Price", UnitPrice);
             PriceType::Purchase:
-                PriceListLine.Validate("Unit Cost", UnitPrice);
+                PriceListLine.Validate("Direct Unit Cost", UnitPrice);
         end;
         PriceListLine.Status := Status;
         PriceListLine.Insert(true);

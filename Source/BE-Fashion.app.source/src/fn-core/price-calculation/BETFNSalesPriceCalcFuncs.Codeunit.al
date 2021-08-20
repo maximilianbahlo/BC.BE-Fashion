@@ -186,7 +186,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <summary>
     /// Trigger price calculation on sales line.
     /// </summary>
-    /// <param name="SalesLine">trarget sales line</param>
+    /// <param name="SalesLine">target sales line</param>
     local procedure UpdateUnitPrice(var SalesLine: Record "Sales Line")
     var
         PriceCalculation: Interface "Price Calculation";
