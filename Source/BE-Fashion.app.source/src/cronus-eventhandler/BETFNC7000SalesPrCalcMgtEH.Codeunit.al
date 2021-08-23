@@ -16,6 +16,7 @@ codeunit 5407639 "BET FN C7000SalesPrCalcMgtEH"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [cronus-object-functions] "Suggested Retail Price" auf Sales Line füllen.
+        // Ersetzt durch SetSuggestedRetailPriceV16().
         SalesPriceCalcFunctions_LC.SetSuggestedRetailPriceV15(SalesLine, SalesPrice, CalledByFieldNo);
     end;
 
@@ -25,6 +26,7 @@ codeunit 5407639 "BET FN C7000SalesPrCalcMgtEH"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [cronus-object-functions] Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums.
+        // Ersetzt durch FindSalesPriceWithShipmentDateV16()
         SalesPriceCalcFunctions_LC.FindSalesPriceWithShipmentDateV15(SalesLine, SalesHeader, TempSalesPrice, Currency, CurrencyFactor, StartingDate, Qty, QtyPerUOM, ShowAll, InHandled);
     end;
 
@@ -34,6 +36,7 @@ codeunit 5407639 "BET FN C7000SalesPrCalcMgtEH"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [cronus-object-functions] Zeilenrabattfindung im Verkaufsauftrag anhand des Warenausgangsdatums.
+        // Ersetzt durch FindSalesPriceWithShipmentDateV16(). Überschreiben des document dates im buffer gilt auch für discounts.
         SalesPriceCalcFunctions_LC.FindSalesLineDiscWithShipmentDate(SalesLine, SalesHeader, TempSalesLineDisc, StartingDate, Qty, QtyPerUOM, ShowAll, IsHandled);
     end;
 
@@ -43,6 +46,7 @@ codeunit 5407639 "BET FN C7000SalesPrCalcMgtEH"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [cronus-object-functions] Preisauswahl im Verkaufsauftrag anhand des Warenausgangsdatums.
+        // Für V16 nicht notwendig. Ist im Cronus-Standard gelöst. #13635
         SalesPriceCalcFunctions_LC.CheckIfPriceIsValidForShipmentDate(SalesHeader, SalesLine, TempSalesPrice);
     end;
 
@@ -52,6 +56,7 @@ codeunit 5407639 "BET FN C7000SalesPrCalcMgtEH"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [cronus-object-functions] Rabattauswahl im Verkaufsauftrag anhand des Warenausgangsdatums.
+        // Für V16 nicht notwendig. Ist im Cronus-Standard gelöst. #13635
         SalesPriceCalcFunctions_LC.CheckIfDiscountIsValidForShipmentDate(SalesLine, SalesLineDiscount);
     end;
 
@@ -61,6 +66,7 @@ codeunit 5407639 "BET FN C7000SalesPrCalcMgtEH"
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [cronus-object-functions] Set "whole discount" from header as line discount.
+        // Ersetzt durch SetWholeDiscountOnSalesLineV16()
         BETFNSalesPriceCalcFuncs.SetWholeDiscountOnSalesLineV15(SalesLine, SalesHeader, IsHandled);
     end;
 
@@ -70,6 +76,7 @@ codeunit 5407639 "BET FN C7000SalesPrCalcMgtEH"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [cronus-object-functions] 
+        // Ersetzt durch FillGrossSalesPriceWithRetailCustPriceGroup(), FillGrossSalesPriceWithRetailCustPriceGroup() #13192.
         SalesPriceCalcFunctions_LC.FindItemJnlLinePrice_FN(ItemJournalLine, CalledByFieldNo, IsHandled);
     end;
 

@@ -264,6 +264,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
         // beterna SKe 05.08.2019
         // "Suggested Retail Price" auf Sales Line füllen
+        // Ersetzt durch SetSuggestedRetailPriceV16().
         if SalesLine.Type = SalesLine.Type::Item then
             if (SalesLine."BET FN Suggested Retail Price" <> 0) or
             not ((CalledByFieldNo = SalesLine.FieldNo(SalesLine.Quantity)) or
@@ -281,6 +282,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
         // beterna SKe 07.08.2019
         // Zeilenrabattfindung im Verkaufsauftrag anhand des Warenausgangsdatums
+        // Ersetzt durch FindSalesPriceWithShipmentDateV16().
         FashionSetup_LT.Get();
         if FashionSetup_LT."Sales Price per Shipment Date" then begin
             Item_LT.Get(SalesLine_PT."No.");
@@ -293,6 +295,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         end;
     end;
 
+    // Für V16 nicht notwendig. Ist im Cronus-Standard gelöst.
     [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
     procedure CheckIfDiscountIsValidForShipmentDate(var SalesLine_PT: Record "Sales Line"; var SalesLineDiscount_PT: Record "Sales Line Discount")
     var
@@ -301,6 +304,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
         // beterna SKe 07.08.2019
         // Rabattauswahl im Verkaufsauftrag anhand des Warenausgangsdatums
+        // Für V16 nicht notwendig. Ist im Cronus-Standard gelöst. #13635
         FashionSetup_LT.Get();
         if FashionSetup_LT."Sales Price per Shipment Date" then
             if SalesLineDiscount_PT."Starting Date" > SalesLine_PT."Shipment Date" then
@@ -319,6 +323,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
         // beterna SKe 07.08.2019
         // Preisauswahl im Verkaufsauftrag anhand des Warenausgangsdatums
+        // Für V16 nicht notwendig. Ist im Cronus-Standard gelöst. #13635
         FashionSetup_LT.Get();
         if FashionSetup_LT."Sales Price per Shipment Date" then
             if TempSalesPrice_PT."Starting Date" > SalesLine_PT."Shipment Date" then
@@ -329,6 +334,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                   TempSalesPrice_PT.TableCaption());
     end;
 
+    // Ersetzt durch FillGrossSalesPriceWithRetailCustPriceGroup(), FillGrossSalesPriceWithRetailCustPriceGroup() #13192.
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '23.08.2021 BE-Fashion 18.3')]
     procedure FindItemJnlLinePrice_FN(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -375,6 +382,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
         // beterna SKe 19.09.2019
         // Set "whole discount" and skip discount finding
+        // Ersetzt durch SetWholeDiscountOnSalesLineV16()
         IsHandled_P := false;
         if (SalesHeader_PT."BET FN Whole Discount Pctg" <> 0) and (SalesLine_PT."BET FN Price From Sales Inv No" = '') then begin
             SalesLine_PT."Line Discount %" := SalesHeader_PT."BET FN Whole Discount Pctg";
@@ -482,6 +490,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // beterna SKe 16.07.2021
+        // Wenn der VK-Preis per WA-Datum gefunden werden soll, wird im Price Calculation Buffer das Document Date überschrieben
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if (BETFNFashionSetup."Sales Price per Shipment Date") and (SalesLine."Shipment Date" <> 0D) then
             DocumentDate := SalesLine."Shipment Date";
@@ -503,6 +512,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
         // beterna SKe 07.08.2019
         // Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
+        // Ersetzt durch FindSalesPriceWithShipmentDateV16()
         FashionSetup_LT.Get();
         if FashionSetup_LT."Sales Price per Shipment Date" then begin
             SalesPriceCalcMgt_LC.FindSalesPrice(

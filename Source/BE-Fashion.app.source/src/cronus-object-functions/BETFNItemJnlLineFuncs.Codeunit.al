@@ -688,7 +688,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::"Positive Adjmt." then begin
             IsHandled := true;
 
-            // temp bis event da ist ..
+            // #todo temp bis event da ist ..
             Item.Get(ItemJournalLine."Item No.");
             GLSetup.Get();
             // .. temp
