@@ -6,6 +6,8 @@ page 5138673 "BET FN Calculation"
 {
     // BEDAV THK 09.05.16 - Global Var. VendorName_G: Length 30 -> leer
     // BEDAV SF 18.07.16 #852 VK PReis angelegen
+    // SKe 24.08.2021 - #15228 added PageAction SalesPriceLists.
+    // SKe 24.08.2021 - removed fields "Create from User", "Create Date". Replaced with system fields.
 
     Caption = 'Calculation';
     PageType = Document;
@@ -24,8 +26,7 @@ page 5138673 "BET FN Calculation"
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
-                    Caption = 'No.';
+                    Tooltip = 'Specifies the Document No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -33,11 +34,15 @@ page 5138673 "BET FN Calculation"
                             CurrPage.Update();
                     end;
                 }
+                field(Description; Rec.Description)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
+                }
                 field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
-                    Caption = 'Season';
 
                     trigger OnValidate()
                     begin
@@ -53,7 +58,6 @@ page 5138673 "BET FN Calculation"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
-                    Caption = 'Item no.';
 
                     trigger OnValidate()
                     begin
@@ -64,32 +68,41 @@ page 5138673 "BET FN Calculation"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Description.';
-                    Caption = 'Item description';
-                }
-                field(Description; Rec.Description)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
-                    Caption = 'Description';
                 }
                 field("Start Date for Sales Price"; Rec."Start Date for Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Start Date for Sales Price.';
                 }
-                field("Create from User"; Rec."Create from User")
+                field(LastModifiedAt; Rec.SystemModifiedAt)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the creating user.';
-                    Caption = 'Created by user';
-                    Editable = false;
+                    Importance = Additional;
+                    Caption = 'Last modified at';
+                    Tooltip = 'Specifies the last date and time that the document was updated.';
                 }
-                field("Create Date"; Rec."Create Date")
+                field(LastModifiedBy; SystemModifiedByDisplayName)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
-                    Caption = 'Created on';
+                    Importance = Additional;
                     Editable = false;
+                    Caption = 'Last modified by';
+                    Tooltip = 'Specifies the last user who changed the document.';
+                }
+                field(CreatedAt; Rec.SystemCreatedAt)
+                {
+                    ApplicationArea = All;
+                    Importance = Additional;
+                    Caption = 'Created at';
+                    Tooltip = 'Specifies the date and time that the document was created.';
+                }
+                field(CreatedBy; SystemCreatedByDisplayName)
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                    Importance = Additional;
+                    Caption = 'Created by';
+                    Tooltip = 'Specifies the user who created the document.';
                 }
                 field(Status; Rec.Status)
                 {
@@ -101,18 +114,16 @@ page 5138673 "BET FN Calculation"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Nr. of calc. item season.';
-                    Caption = 'Nr. of calc. item season';
                 }
                 field("Calculation from Template"; Rec."Calculation from Template")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies Calculation from template.';
-                    Caption = 'Calculation from template';
+                    Tooltip = 'Specifies the calculation template.';
                 }
                 field("Calculation Templ. Descr."; Rec."Calculation Templ. Descr.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation Templ. Descr.';
+                    Tooltip = 'Specifies the description of the calculation template';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
@@ -120,7 +131,7 @@ page 5138673 "BET FN Calculation"
                 field("Item Size Run"; Rec."Item Size Run")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Size Run.';
+                    Tooltip = 'Specifies the size run of the item.';
                     Visible = false;
                 }
             }
@@ -146,7 +157,6 @@ page 5138673 "BET FN Calculation"
                     group(Alternative)
                     {
                         Caption = 'Alternative';
-                        Editable = false;
                         field("Compare Code 1"; Rec."Compare Code 1")
                         {
                             ApplicationArea = All;
@@ -209,7 +219,6 @@ page 5138673 "BET FN Calculation"
                     group(Control1907745001)
                     {
                         Caption = 'Description';
-                        Editable = false;
                         field("Description Calculation 1"; Rec."Description Calculation 1")
                         {
                             ApplicationArea = All;
@@ -467,11 +476,11 @@ page 5138673 "BET FN Calculation"
                 separator(Action1117300023)
                 {
                 }
-                action("Actualize Calculation")
+                action("Update Calculation")
                 {
                     ApplicationArea = All;
-                    Caption = 'Actualize Calculation';
-                    Tooltip = 'Actualize Calculation';
+                    Caption = 'Update Calculation';
+                    Tooltip = 'Update Calculation';
                     Image = Refresh;
                     Promoted = true;
                     PromotedOnly = true;
@@ -511,6 +520,25 @@ page 5138673 "BET FN Calculation"
                         //...BEDAV SF 18.07.16
                     end;
                 }
+                action(SalesPriceLists)
+                {
+                    AccessByPermission = TableData "Sales Price Access" = R;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Show Sales Prices';
+                    Image = Price;
+                    ToolTip = 'Show Sales Prices.';
+
+                    trigger OnAction()
+                    var
+                        Item: Record Item;
+                        AmountType: Enum "Price Amount Type";
+                        PriceType: Enum "Price Type";
+                    begin
+                        rec.TestField("Item No.");
+                        if Item.get(Rec."Item No.") then
+                            Item.ShowPriceListLines(PriceType::Sale, AmountType::Price);
+                    end;
+                }
             }
         }
     }
@@ -519,6 +547,13 @@ page 5138673 "BET FN Calculation"
     begin
         SetFieldsEditable();
         DoSetTextValues();
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    var
+        DimensionCorrectionMgt: Codeunit "Dimension Correction Mgt";
+    begin
+        UpdateUserDisplayName();
     end;
 
     trigger OnInit()
@@ -566,6 +601,8 @@ page 5138673 "BET FN Calculation"
         DescriptionCalculation5Editabl: Boolean;
         [InDataSet]
         "Base Amount SourceEditable": Boolean;
+        SystemModifiedByDisplayName: Text;
+        SystemCreatedByDisplayName: Text;
 
     procedure SetTextValues()
     var
@@ -630,6 +667,24 @@ page 5138673 "BET FN Calculation"
     local procedure CompareTypeOnAfterValidate()
     begin
         CurrPage.Update();
+    end;
+
+    local procedure UpdateUserDisplayName()
+    var
+        User: Record "User";
+    begin
+        // SKe 24.08.2021
+        Clear(SystemCreatedByDisplayName);
+        Clear(SystemModifiedByDisplayName);
+
+        if not User.ReadPermission() then
+            exit;
+
+        if User.Get(Rec.SystemCreatedBy) then
+            SystemCreatedByDisplayName := User."User Name";
+
+        if User.Get(Rec.SystemModifiedBy) then
+            SystemModifiedByDisplayName := User."User Name";
     end;
 }
 

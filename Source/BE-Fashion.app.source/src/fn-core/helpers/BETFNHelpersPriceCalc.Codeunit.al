@@ -5,6 +5,8 @@
 codeunit 5079262 "BET FN Helpers - Price Calc"
 {
 
+    // SKe 23.08.2021 - #15228 added SalesTypeToPriceSourceType().
+
     /// <summary>
     /// Creates a new price list header for the given params or uses the default price list header.
     /// </summary>
@@ -265,6 +267,29 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     end;
 
     /// <summary>
+    /// Convert Sales Price Type (Sales Type) to Price Source Type.
+    /// </summary>
+    /// <param name="SalesPriceType">Source Sales Type</param>
+    /// <returns>Corresponding Price Source Type</returns>
+    procedure SalesTypeToPriceSourceType(SalesPriceType: Enum "Sales Price Type"): Enum "Price Source Type"
+    var
+        PriceListMissingErr: Label 'No corresponding Price Source Type found for Sales Price Type %1', Comment = '%1 Sales Price Type.';
+    begin
+        case SalesPriceType of
+            SalesPriceType::"Customer":
+                exit(Enum::"Price Source Type"::Customer);
+            SalesPriceType::"Customer Price Group":
+                exit(Enum::"Price Source Type"::"Customer Price Group");
+            SalesPriceType::"All Customers":
+                exit(Enum::"Price Source Type"::"All Customers");
+            SalesPriceType::"Campaign":
+                exit(Enum::"Price Source Type"::"Campaign");
+            else
+                Error(PriceListMissingErr);
+        end;
+    end;
+
+    /// <summary>
     /// Generates the description for the price list header, e.g. 'Customer 10000, 01.01.2021 - 31.01.2021'
     /// </summary>
     /// <param name="PriceListHeader">the generated header</param>
@@ -291,7 +316,13 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInsertHeader(var PriceListHeader: Record "Price List Header"; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status")
+    local procedure OnAfterInsertHeader(var PriceListHeader: Record "Price List Header"; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type";
+                                                                                                          SourceNo: Code[20];
+                                                                                                          PriceType: Enum "Price Type";
+                                                                                                          CurrencyCode: Code[10];
+                                                                                                          StartingDate: Date;
+                                                                                                          EndingDate: Date;
+                                                                                                          PriceStatus: Enum "Price Status")
     begin
     end;
 

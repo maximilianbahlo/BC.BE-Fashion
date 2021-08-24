@@ -4,9 +4,8 @@
 /// </summary>
 codeunit 5138651 "BET FN Calculation Mgt"
 {
-    // BEDAV SF 18.07.16 #682 Feler zuweisen von Template
-    //                        new fkt. CreateSalesPrice, CreatePurchasePrice
-
+    // BEDAV SF 18.07.16 - #682 Fehler zuweisen von Template. new fkt. CreateSalesPrice, CreatePurchasePrice.
+    // SKe 23.08.2021 - #15228 V16 Price Calculation.
 
     trigger OnRun()
     begin
@@ -439,11 +438,9 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
     procedure TransferMatCostToLine(CalculationHeader_PT: Record "BET FN Calculation Header")
     var
-        TempPurchPrice_LT: Record "Purchase Price" temporary;
         CalculationLine_LT: Record "BET FN Calculation Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Vend_LT: Record Vendor;
-        PurchPriceFind_CT: Codeunit "Purch. Price Calc. Mgt.";
         VendNo_L: Code[20];
         Price_L: Decimal;
         i: Integer;
@@ -498,18 +495,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
                             end;
                     end;
                     Price_L := 0;
-                    PurchPriceFind_CT.FindPurchPrice(TempPurchPrice_LT,
-                      VendNo_L,                         // VendorNo
-                      CalculationHeader_PT."Item No.",  // ItemNo
-                      '',                               // VariantCode
-                      '',                               // UOM
-                      Vend_LT."Currency Code",          // CurrencyCode
-                      WorkDate(),                         // StartingDate
-                      true);                            // ShowAll
-                    if TempPurchPrice_LT.FindFirst() then begin
-                        Price_L := TempPurchPrice_LT."Direct Unit Cost";
-                        TempPurchPrice_LT.DeleteAll();
-                    end;
+                    Price_L := FindPurchasePrice(VendNo_L, CalculationHeader_PT."Item No.", Vend_LT."Currency Code");
 
                     case i of
                         1:
@@ -692,11 +678,11 @@ codeunit 5138651 "BET FN Calculation Mgt"
         Item_LT: Record Item;
         CalculationLine_LT: Record "BET FN Calculation Line";
         CustomerPriceGroup_LT: Record "Customer Price Group";
-        CreateSalesPriceQst: Label 'Would you like to create the sales prices? Existins sales prices are delete before.';
-        SalesPriceForTypeCreatedMsg: Label 'Sales Prices for Typ %1 created.', Comment = '%1';
-        NoCalculationLinesFoundErr: Label 'Found no calculation lines with customer price group.';
-        PriceFromCalcTypeNotActivatedErr: Label 'Take Price from Calculation Typ are not activated.';
-        NoSalesPriceFoundErr: Label 'Not Sales Prices for Typ %1 founded.', Comment = '%1';
+        CreateSalesPriceQst: Label 'Would you like to create the sales prices? Existing sales prices for the item will be set to inactive.';
+        SalesPriceForTypeCreatedMsg: Label 'Sales Prices for type %1 have been created.', Comment = '%1';
+        NoCalculationLinesFoundErr: Label 'No calculation lines with a customer price group were found.';
+        PriceFromCalcTypeNotActivatedErr: Label 'The transfer of sales prices for costing types has not been activated.';
+        NoSalesPriceFoundErr: Label 'No sales prices found for type %1.', Comment = '%1';
     begin
         //BEDAV SF 18.07.16
         if AskConfirm_P then
@@ -731,12 +717,17 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                      CalculationLine_LT."Sales Code",
                                      CalculationHeader_PT."Start Date for Sales Price",
                                      CustomerPriceGroup_LT."BET FN Currency Code",
-                                     CalculationLine_LT."Calculation 1"
+                                     CalculationLine_LT."Calculation 1",
+                                     CalculationLine_LT."No.",
+                                     CalculationLine_LT."Line No.",
+                                     CalculationLine_LT.SystemId
                                       );
                 until CalculationLine_LT.Next() = 0;
-                Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 1");
+                //Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 1");
+                ShowNotification(StrSubstNo(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 1"));
             end else
-                Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 1");
+                // Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 1");
+                ShowNotification(StrSubstNo(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 1"));
         end;
 
         //Calculation 2
@@ -750,12 +741,17 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                      CalculationLine_LT."Sales Code",
                                      CalculationHeader_PT."Start Date for Sales Price",
                                      CustomerPriceGroup_LT."BET FN Currency Code",
-                                     CalculationLine_LT."Calculation 2"
+                                     CalculationLine_LT."Calculation 2",
+                                     CalculationLine_LT."No.",
+                                     CalculationLine_LT."Line No.",
+                                     CalculationLine_LT.SystemId
                                       );
                 until CalculationLine_LT.Next() = 0;
-                Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 2");
+                // Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 2");
+                ShowNotification(StrSubstNo(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 2"));
             end else
-                Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 2");
+                // Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 2");
+                ShowNotification(StrSubstNo(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 2"));
         end;
 
         //Calculation 3
@@ -769,12 +765,17 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                      CalculationLine_LT."Sales Code",
                                      CalculationHeader_PT."Start Date for Sales Price",
                                      CustomerPriceGroup_LT."BET FN Currency Code",
-                                     CalculationLine_LT."Calculation 3"
+                                     CalculationLine_LT."Calculation 3",
+                                     CalculationLine_LT."No.",
+                                     CalculationLine_LT."Line No.",
+                                     CalculationLine_LT.SystemId
                                       );
                 until CalculationLine_LT.Next() = 0;
-                Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 3");
+                // Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 3");
+                ShowNotification(StrSubstNo(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 3"));
             end else
-                Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 3");
+                // Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 3");
+                ShowNotification(StrSubstNo(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 3"));
         end;
 
         //Calculation 4
@@ -788,12 +789,17 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                      CalculationLine_LT."Sales Code",
                                      CalculationHeader_PT."Start Date for Sales Price",
                                      CustomerPriceGroup_LT."BET FN Currency Code",
-                                     CalculationLine_LT."Calculation 4"
+                                     CalculationLine_LT."Calculation 4",
+                                     CalculationLine_LT."No.",
+                                     CalculationLine_LT."Line No.",
+                                     CalculationLine_LT.SystemId
                                       );
                 until CalculationLine_LT.Next() = 0;
-                Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 4");
+                // Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 4");
+                ShowNotification(StrSubstNo(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 4"));
             end else
-                Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 4");
+                // Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 4");
+                ShowNotification(StrSubstNo(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 4"));
         end;
 
         //Calculation 5
@@ -807,16 +813,133 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                      CalculationLine_LT."Sales Code",
                                      CalculationHeader_PT."Start Date for Sales Price",
                                      CustomerPriceGroup_LT."BET FN Currency Code",
-                                     CalculationLine_LT."Calculation 5"
+                                     CalculationLine_LT."Calculation 5",
+                                     CalculationLine_LT."No.",
+                                     CalculationLine_LT."Line No.",
+                                     CalculationLine_LT.SystemId
                                       );
                 until CalculationLine_LT.Next() = 0;
-                Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 5");
+                // Message(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 5");
+                ShowNotification(StrSubstNo(SalesPriceForTypeCreatedMsg, CalculationHeader_PT."Description Calculation 5"));
             end else
-                Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 5");
+                // Message(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 5");
+                ShowNotification(StrSubstNo(NoSalesPriceFoundErr, CalculationHeader_PT."Description Calculation 5"));
         end;
     end;
 
-    local procedure InsertSalesPrice(ItemNo_P: Code[20]; SalesType_P: Enum "Sales Price Type"; SalesCode_P: Code[20]; Start_P: Date; Currency_P: Code[10]; UnitPrice_P: Decimal)
+    local procedure InsertSalesPrice(ItemNo: Code[20]; SalesPriceType: Enum "Sales Price Type"; SalesCode: Code[20]; StartDate: Date; Currency: Code[10]; UnitPrice: Decimal; SourceDocumentNo: Code[20]; SourceLineNo: Integer; SourceGuid: Guid)
+    var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+    begin
+        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
+            InsertSalesPriceV16(ItemNo, SalesPriceType, SalesCode, StartDate, Currency, UnitPrice, SourceDocumentNo, SourceLineNo, SourceGuid);
+        end else begin
+            InsertSalesPriceV15(ItemNo, SalesPriceType, SalesCode, StartDate, Currency, UnitPrice);
+        end;
+    end;
+
+    local procedure InsertSalesPriceV16(ItemNo: Code[20]; SalesPriceType: Enum "Sales Price Type"; SalesCode: Code[20];
+                                                                              StartDate: Date;
+                                                                              Currency: Code[10];
+                                                                              UnitPrice: Decimal; SourceDocumentNo: Code[20]; SourceLineNo: Integer; SourceGuid: Guid)
+    var
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        NullGuid: Guid;
+        NextLineNo: Integer;
+        Description: Text[250];
+        PriceSourceType: Enum "Price Source Type";
+    begin
+        PriceSourceType := BETFNHelpersPriceCalc.SalesTypeToPriceSourceType(SalesPriceType);
+
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source Type", PriceSourceType);
+        PriceListLine.SetRange("Source No.", SalesCode);
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", ItemNo);
+        PriceListLine.SetRange("Starting Date", StartDate);
+        PriceListLine.SetRange("Currency Code", Currency);
+        PriceListLine.SetRange(Status, PriceListLine.Status::Active);
+        PriceListLine.LockTable();
+        if PriceListLine.FindFirst() then begin
+            PriceListLine.Delete(true);
+        end;
+
+        CreateSalesPriceListHeader(PriceListHeader);
+        CreateSalesPriceListLine(PriceListHeader, ItemNo, '', '', Currency, PriceSourceType, SalesCode, StartDate, UnitPrice, UnitPrice, Enum::"BET FN Price List Source Type"::Calculation, SourceDocumentNo, SourceLineNo, SourceGuid);
+
+    end;
+
+    local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header")
+    var
+        PriceListManagement: Codeunit "Price List Management";
+        IsHandled: Boolean;
+        DefaultPriceListCode: Code[20];
+        PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
+    begin
+        IsHandled := false;
+        OnBeforeCreateSalesPriceListHeader(PriceListHeader, IsHandled);
+        if IsHandled then
+            exit;
+
+        // Get default price header
+        DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceListHeader."Price Type"::Sale, PriceListHeader."Source Group"::Customer, true);
+        if not PriceListHeader.Get(DefaultPriceListCode) then
+            Error(PriceListMissingErr);
+    end;
+
+    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                   StartingDate: Date;
+                                                                                                                                                                                                   GrSalesPrice: Decimal;
+                                                                                                                                                                                                   SuggestedRetailPrice: Decimal;
+                                                                                                                                                                                                   BETFNSourceType: Enum "BET FN Price List Source Type";
+                                                                                                                                                                                                   BETFNSourceNo: Code[20];
+                                                                                                                                                                                                   BETFNSourceLineNo: Integer;
+                                                                                                                                                                                                   BETFNSourceId: Guid)
+    var
+        PriceListLine: Record "Price List Line";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        NextLineNo: Integer;
+        IsHandled: Boolean;
+        Description: Text[250];
+    begin
+        IsHandled := false;
+        OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice);
+        if IsHandled then
+            exit;
+
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
+                                    NextLineNo, // LineNo = 0
+                                    PriceListHeader.Code, // PriceListCode
+                                    PriceListHeader."Price Type", // PriceType
+                                    PriceSourceType, // SourceType
+                                    '', // ParentSourceNo
+                                    SourceNo, // SourceNo
+                                    PriceListLine."Amount Type"::Price, // AmountType
+                                    PriceListLine."Asset Type"::Item, // AssetType
+                                    ItemNo, // AssetNo
+                                    VariantCode, // VariantCode
+                                    StartingDate, // StartingDate
+                                    0D, // EndingDate
+                                    GrSalesPrice, // PriceValue
+                                    0, // DiscountValue
+                                    PriceListHeader.Status,
+                                    CurrencyCode, // CurrencyCode
+                                    UOMCode, // Unit of Measure Code
+                                    SuggestedRetailPrice, // Suggested Retail Price
+                                    BETFNSourceType, // BET FN Source Type
+                                    BETFNSourceNo, // BET FN Source No
+                                    BETFNSourceLineNo, // BET FN Source Line No
+                                    BETFNSourceId // BET FN Source ID
+                                    );
+    end;
+
+    local procedure InsertSalesPriceV15(ItemNo_P: Code[20]; SalesType_P: Enum "Sales Price Type"; SalesCode_P: Code[20];
+                                                                             Start_P: Date;
+                                                                             Currency_P: Code[10];
+                                                                             UnitPrice_P: Decimal)
     var
         SalesPrice_LT: Record "Sales Price";
     begin
@@ -843,6 +966,65 @@ codeunit 5138651 "BET FN Calculation Mgt"
         SalesPrice_LT."Minimum Quantity" := 0;
         SalesPrice_LT."Unit Price" := UnitPrice_P;
         SalesPrice_LT.Insert(true);
+    end;
+
+    local procedure FindPurchasePrice(VendorNo: Code[20]; ItemNo: Code[20]; CurrencyCode: Code[10]): Decimal
+    var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+    begin
+        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
+            exit(FindPurchasePriceV16(VendorNo, ItemNo, CurrencyCode));
+        end else begin
+            exit(FindPurchasePriceV15(VendorNo, ItemNo, CurrencyCode));
+        end;
+    end;
+
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '24.08.2021 BE-Fashion 18.3')]
+    local procedure FindPurchasePriceV15(VendorNo: Code[20]; ItemNo: Code[20]; CurrencyCode: Code[10]): Decimal
+    var
+        PurchPriceFind_CT: Codeunit "Purch. Price Calc. Mgt.";
+        TempPurchPrice_LT: Record "Purchase Price" temporary;
+    begin
+        PurchPriceFind_CT.FindPurchPrice(TempPurchPrice_LT,
+          VendorNo,                         // VendorNo
+         ItemNo,  // ItemNo
+          '',                               // VariantCode
+          '',                               // UOM
+          CurrencyCode,          // CurrencyCode
+          WorkDate(),                         // StartingDate
+          true);                            // ShowAll
+        if TempPurchPrice_LT.FindFirst() then begin
+            exit(TempPurchPrice_LT."Direct Unit Cost");
+        end;
+    end;
+
+    local procedure FindPurchasePriceV16(VendorNo: Code[20]; ItemNo: Code[20]; CurrencyCode: Code[10]): Decimal
+    var
+        BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
+    begin
+        exit(BETFNPurchasePrCalcFuncs.GetPurchasePriceV16(VendorNo, ItemNo, '', CurrencyCode, WorkDate(), '', ''));
+    end;
+
+    local procedure ShowNotification(Message: Text)
+    var
+        MyNotification: Notification;
+    begin
+        MyNotification.Message := Message;
+        MyNotification.Scope := NotificationScope::LocalScope;
+        MyNotification.Send();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                           StartingDate: Date;
+                                                                                                                                                                                                           GrSalesPrice: Decimal;
+                                                                                                                                                                                                           SuggestedRetailPrice: Decimal);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var IsHandled: Boolean);
+    begin
     end;
 }
 

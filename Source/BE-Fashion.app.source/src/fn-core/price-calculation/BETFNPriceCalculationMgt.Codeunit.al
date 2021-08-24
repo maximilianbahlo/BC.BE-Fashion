@@ -1,9 +1,11 @@
 /// <summary>
-/// This Codeunit contains various helper functions for price lists.
+/// This Codeunit contains various extension functions for price lists.
 /// [fn-core] [price-calculation]
 /// </summary>
 codeunit 5079244 "BET FN Price Calculation Mgt"
 {
+
+    // SKe 24.08.2021 - #15228 added calculation.
 
     #region called from eh
 
@@ -54,40 +56,57 @@ codeunit 5079244 "BET FN Price Calculation Mgt"
 
     #endregion called from eh
 
+    /// <summary>
+    /// Shows the source document of a price list line.
+    /// </summary>
+    /// <param name="SourceType">Source Type</param>
+    /// <param name="SourceID">Source SystemId</param>
     procedure LookupBETFNPriceListSourceType(SourceType: Enum "BET FN Price List Source Type"; SourceID: Guid)
     var
-        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        BETFNCalculationHeader: Record "BET FN Calculation Header";
+        BETFNCalculationLine: Record "BET FN Calculation Line";
         BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
         BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
-        PurchaseLine: Record "Purchase Line";
-        PurchaseHeader: Record "Purchase Header";
         BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
     begin
         case SourceType of
             SourceType::" ":
                 exit;
+            // [edi]
             SourceType::"IN PRICAT":
                 if BETFNINPRICATLine.GetBySystemId(SourceID) then begin
                     BETFNINPRICATHeader.Get(BETFNINPRICATLine."Document No.");
                     Page.Run(0, BETFNINPRICATHeader);
                     exit;
                 end;
+            // [price-management]
             SourceType::"Price Management":
                 if BETFNPriceMgtDetailLine.GetBySystemId(SourceID) then begin
                     BETFNPriceMgtHeader.Get(BETFNPriceMgtDetailLine."Document No.");
                     Page.Run(0, BETFNPriceMgtHeader);
                     exit;
                 end;
+            // [core-data-creation]
             SourceType::"Purchase Order":
                 if PurchaseLine.GetBySystemId(SourceID) then begin
                     PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
                     Page.Run(0, PurchaseHeader);
                     exit;
                 end;
+            // [retail-action]
             SourceType::"Retail Action":
                 if BETFNRetailActionAssigned.GetBySystemId(SourceID) then begin
                     exit;
+                end;
+            // [calculation]
+            SourceType::Calculation:
+                if BETFNCalculationLine.GetBySystemId(SourceID) then begin
+                    BETFNCalculationHeader.Get(BETFNCalculationLine."No.");
+                    Page.Run(0, BETFNCalculationHeader);
                 end;
             else
                 OnLookupBETFNPriceListSourceType(SourceType, SourceID);

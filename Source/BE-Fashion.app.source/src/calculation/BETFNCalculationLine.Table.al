@@ -5,6 +5,7 @@
 table 5138667 "BET FN Calculation Line"
 {
     // BEDAV SF 18.07.16 new fields 300..305 #682
+    // SKe 24.08.2021 - #15228 rename Sales Type/Sales Code to Applies-to.
 
     Caption = 'Calculation Line';
 
@@ -13,7 +14,7 @@ table 5138667 "BET FN Calculation Line"
         field(1; "No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'No.';
+            Caption = 'Document No.';
             Editable = false;
         }
         field(2; "Line No."; Integer)
@@ -31,7 +32,7 @@ table 5138667 "BET FN Calculation Line"
             trigger OnValidate()
             var
                 CalcLine_LT: Record "BET FN Calculation Line";
-                RowNrAlreadyExistsErr: Label 'The rownr. exists already at line %1.', Comment = '%1';
+                RowNrAlreadyExistsErr: Label 'The row no. is already exising in line %1.', Comment = '%1';
             begin
                 if xRec."Row No." <> "Row No." then begin
                     CalcLine_LT.Reset();
@@ -64,7 +65,7 @@ table 5138667 "BET FN Calculation Line"
         field(8; Currency; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Currency';
+            Caption = 'Currency Code';
             Editable = false;
             TableRelation = Currency;
 
@@ -108,7 +109,7 @@ table 5138667 "BET FN Calculation Line"
         field(20; "Line Type"; Option)
         {
             DataClassification = CustomerContent;
-            Caption = 'Line Typ';
+            Caption = 'Line Type';
             Editable = false;
             OptionCaption = 'Text ,Ausgangswert,Manueller Betrag,Manuelle %,Zuschlag Betrag,Zuschlag %,Ergebnis Betrag,Ergebnis %';
             OptionMembers = Text,Ausgangswert,"Manueller Betrag","Manuelle %","Zuschlag Betrag","Zuschlag %","Ergebnis Betrag","Ergebnis %";
@@ -186,7 +187,7 @@ table 5138667 "BET FN Calculation Line"
         field(300; "Sales Type"; Enum "Sales Price Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Sales Type';
+            Caption = 'Applies-to Type';
             Description = 'BEDAV SF 18.07.16';
 
             trigger OnValidate()
@@ -199,7 +200,7 @@ table 5138667 "BET FN Calculation Line"
         field(301; "Sales Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Sales Code';
+            Caption = 'Applies-to No.';
             Description = 'BEDAV SF 18.07.16';
             TableRelation = if ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
             else

@@ -23,7 +23,6 @@ page 5138674 "BET FN Calculation Lines Subp"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Row No.';
-                    Caption = 'Line no.';
                     Style = Strong;
                     StyleExpr = "Row No.Emphasize";
                 }
@@ -31,7 +30,6 @@ page 5138674 "BET FN Calculation Lines Subp"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Row Description.';
-                    Caption = 'Line Description';
                     Style = Strong;
                     StyleExpr = "Row DescriptionEmphasize";
                 }

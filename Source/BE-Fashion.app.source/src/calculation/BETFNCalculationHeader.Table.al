@@ -7,6 +7,7 @@ table 5138666 "BET FN Calculation Header"
     // BEDAV USC 22.07.15 Item Description: Text30 => Text50
     // BEDAV SF 18.07.16 new field 600..601 #682
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 6 No. Series
+    // SKe 24.08.2021 - removed fields "Create from User", "Create Date". Replaced with system fields.
 
     Caption = 'Calculation Header';
     DrillDownPageID = "BET FN Calculation List";
@@ -17,7 +18,7 @@ table 5138666 "BET FN Calculation Header"
         field(1; "No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'No.';
+            Caption = 'Document No.';
 
             trigger OnValidate()
             begin
@@ -48,12 +49,6 @@ table 5138666 "BET FN Calculation Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5; "Create from User"; Code[50])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Create from User';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
-        }
         field(6; "No. Series"; Code[20])
         {
             DataClassification = CustomerContent;
@@ -64,7 +59,7 @@ table 5138666 "BET FN Calculation Header"
         field(7; Season; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(8; "Season Description"; Text[30])
@@ -98,15 +93,10 @@ table 5138666 "BET FN Calculation Header"
                 end;
             end;
         }
-        field(10; "Create Date"; Date)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Create Date';
-        }
         field(11; "Final Caculation"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Final Caculation';
+            Caption = 'Final Calculation';
         }
         field(15; "Compare Type"; Option)
         {
@@ -540,7 +530,7 @@ table 5138666 "BET FN Calculation Header"
         field(504; "Calculation from Template"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Calculation from Template';
+            Caption = 'Calculation Template';
             Editable = false;
             TableRelation = "BET FN Calculation Tmplt Hdr";
         }
@@ -555,43 +545,43 @@ table 5138666 "BET FN Calculation Header"
         field(506; "Calculation Templ. Descr."; Text[250])
         {
             DataClassification = CustomerContent;
-            Caption = 'Calculation Templ. Descr.';
+            Caption = 'Calculation Template Description';
             Editable = false;
         }
         field(600; "Start Date for Sales Price"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Start Date for Sales Price';
+            Caption = 'Sales Price Starting Date';
             Description = 'BEDAV SF 18.07.16';
         }
         field(601; "Create Sales Price Calc 1"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Erstelle VK Preis 1';
+            Caption = 'Create Sales Price 1';
             Description = 'BEDAV SF 18.07.16';
         }
         field(602; "Create Sales Price Calc 2"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Create Sales Price Calc 2';
+            Caption = 'Create Sales Price 2';
             Description = 'BEDAV SF 18.07.16';
         }
         field(603; "Create Sales Price Calc 3"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Create Sales Price Calc 3';
+            Caption = 'Create Sales Price 3';
             Description = 'BEDAV SF 18.07.16';
         }
         field(604; "Create Sales Price Calc 4"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Create Sales Price Calc 4';
+            Caption = 'Create Sales Price 4';
             Description = 'BEDAV SF 18.07.16';
         }
         field(605; "Create Sales Price Calc 5"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Create Sales Price Calc 5';
+            Caption = 'Create Sales Price 5';
             Description = 'BEDAV SF 18.07.16';
         }
         field(700; "Purchase Price"; Decimal)
@@ -677,9 +667,6 @@ table 5138666 "BET FN Calculation Header"
             PDM_Prod_Setup_GT.TestField(Calculations);
             NoSeriesMgt_GC.InitSeries(PDM_Prod_Setup_GT.Calculations, xRec."No. Series", Today(), "No.", "No. Series");
         end;
-
-        "Create from User" := UserId();
-        "Create Date" := WorkDate();
     end;
 
     trigger OnModify()

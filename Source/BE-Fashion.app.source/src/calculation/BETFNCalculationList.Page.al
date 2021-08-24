@@ -58,12 +58,12 @@ page 5138675 "BET FN Calculation List"
                 field("Calculation from Template"; Rec."Calculation from Template")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation from Template.';
+                    Tooltip = 'Specifies the calculation template.';
                 }
                 field("Calculation Templ. Descr."; Rec."Calculation Templ. Descr.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation Templ. Descr.';
+                    Tooltip = 'Specifies the description of the calculation template.';
                 }
                 field("Purchase Price"; Rec."Purchase Price")
                 {

@@ -4,7 +4,8 @@
 /// </summary>
 table 5138669 "BET FN Calculation Template Ln"
 {
-    // BEDAV SF 18.07.16 new fields 300..305 #682
+    // BEDAV SF 18.07.16 - new fields 300..305 #682
+    // SKe 24.08.2021 - #15228 rename Sales Type/Sales Code to Applies-to
 
     Caption = 'Calculation Template Line';
 
@@ -141,7 +142,7 @@ table 5138669 "BET FN Calculation Template Ln"
         field(300; "Sales Type"; Enum "Sales Price Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Sales Type';
+            Caption = 'Applies-to Type';
             Description = 'BEDAV SF 18.07.16';
 
             trigger OnValidate()
@@ -154,7 +155,7 @@ table 5138669 "BET FN Calculation Template Ln"
         field(301; "Sales Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Sales Code';
+            Caption = 'Applies-to No.';
             Description = 'BEDAV SF 18.07.16';
             TableRelation = if ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
             else

@@ -4,10 +4,11 @@
 /// </summary>
 page 5138722 "BET FN Calculation Template"
 {
-    ApplicationArea = All;
-    UsageCategory = Lists;
+
+    // SKe 24.087.2021 - #15228 changed page type to card.
+
     Caption = 'Calculation Template';
-    PageType = ListPlus;
+    PageType = Card;
     SourceTable = "BET FN Calculation Tmplt Hdr";
 
     layout
