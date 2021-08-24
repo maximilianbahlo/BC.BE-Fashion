@@ -1608,14 +1608,6 @@ page 5138671 "BET FN Model Card"
                         UpdateSpecialPriceListsTxt(PriceType::Sale);
                     end;
                 }
-                action("Export Sales Price List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Export Sales Price List';
-                    Tooltip = 'Export Sales Price List';
-                    Image = Export;
-                    RunObject = Report "BET FN Sales Price List Export";
-                }
                 action("Line Discounts")
                 {
                     ApplicationArea = All;
