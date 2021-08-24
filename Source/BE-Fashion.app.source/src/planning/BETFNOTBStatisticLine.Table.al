@@ -31,7 +31,7 @@ table 5138635 "BET FN OTB Statistic Line"
         field(6; Season; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(8; "Order Date"; Date)

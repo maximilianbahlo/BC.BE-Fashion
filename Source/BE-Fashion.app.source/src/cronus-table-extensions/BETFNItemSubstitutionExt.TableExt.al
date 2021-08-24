@@ -22,7 +22,7 @@ tableextension 5407864 "BET FN Item Substitution Ext" extends "Item Substitution
 
             CalcFormula = Lookup("Item Variant"."BET FN Size" WHERE("Item No." = FIELD("No."),
                                                             Code = FIELD("Variant Code")));
-            Caption = 'Size';
+            Caption = 'Size Code';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -49,7 +49,7 @@ tableextension 5407864 "BET FN Item Substitution Ext" extends "Item Substitution
 
             CalcFormula = Lookup("Item Variant"."BET FN Size" WHERE("Item No." = FIELD("Substitute No."),
                                                             Code = FIELD("Substitute Variant Code")));
-            Caption = 'Size';
+            Caption = 'Size Code';
             Editable = false;
             FieldClass = FlowField;
         }

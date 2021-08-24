@@ -372,7 +372,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
                     label(Control1117300025)
                     {
                         ApplicationArea = All;
-                        Caption = 'Season';
+                        Caption = 'Season Code';
                     }
                     label(Control1117300022)
                     {
@@ -387,7 +387,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
                     label(Control1117300014)
                     {
                         ApplicationArea = All;
-                        Caption = 'Location';
+                        Caption = 'Location Code';
                     }
                     label(Control1117300004)
                     {

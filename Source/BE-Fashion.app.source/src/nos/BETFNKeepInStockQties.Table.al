@@ -77,7 +77,7 @@ table 5079395 "BET FN Keep In Stock Qties"
         field(11; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(12; Colour; Code[35])

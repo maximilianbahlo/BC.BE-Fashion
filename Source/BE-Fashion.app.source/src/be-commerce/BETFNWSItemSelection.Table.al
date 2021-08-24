@@ -66,7 +66,7 @@ table 5407555 "BET FN WS Item Selection"
         field(13; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(14; Colour; Code[35])

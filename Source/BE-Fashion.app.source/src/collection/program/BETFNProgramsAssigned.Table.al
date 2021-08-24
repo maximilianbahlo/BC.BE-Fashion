@@ -20,7 +20,7 @@ table 5079229 "BET FN Programs Assigned"
         field(2; Brand; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
         }

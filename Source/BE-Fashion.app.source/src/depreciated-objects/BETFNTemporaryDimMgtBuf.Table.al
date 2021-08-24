@@ -73,7 +73,7 @@ table 5079402 "BET FN Temporary Dim Mgt Buf"
         field(13; Season_P; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
         }
         field(14; LocationCode_P; Code[10])
         {
@@ -83,7 +83,7 @@ table 5079402 "BET FN Temporary Dim Mgt Buf"
         field(15; Brand_P; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
         }
         field(16; PostenArt_P; Integer)
         {
@@ -133,7 +133,7 @@ table 5079402 "BET FN Temporary Dim Mgt Buf"
         field(25; SizeRun_P; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
         }
         field(26; Finish_P; Code[10])
         {
@@ -143,7 +143,7 @@ table 5079402 "BET FN Temporary Dim Mgt Buf"
         field(27; Colour_P; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
         }
     }

@@ -273,7 +273,7 @@ table 5079328 "BET FN Commission Calcu Ln"
         field(41; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(42; Colour; Code[35])

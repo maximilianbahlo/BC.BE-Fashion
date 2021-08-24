@@ -198,7 +198,7 @@ page 5232545 "BET FN Item Availability Mtx"
                 field(Colour; Rec.Colour)
                 {
                     ApplicationArea = All;
-                    Caption = 'Colour';
+                    Caption = 'Colour Code';
                     ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
@@ -210,7 +210,7 @@ page 5232545 "BET FN Item Availability Mtx"
                 field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
-                    Caption = 'Size Run';
+                    Caption = 'Size Run Code';
                     ToolTip = 'Specifies the Size Run.';
                 }
                 field(DateCol; Rec.Date)

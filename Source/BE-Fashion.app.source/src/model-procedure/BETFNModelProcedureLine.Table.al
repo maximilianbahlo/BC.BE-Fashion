@@ -394,7 +394,7 @@ table 5138678 "BET FN Model Procedure Line"
         field(106; Colour; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
@@ -406,7 +406,7 @@ table 5138678 "BET FN Model Procedure Line"
         field(107; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -417,7 +417,7 @@ table 5138678 "BET FN Model Procedure Line"
         field(108; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
             trigger OnValidate()

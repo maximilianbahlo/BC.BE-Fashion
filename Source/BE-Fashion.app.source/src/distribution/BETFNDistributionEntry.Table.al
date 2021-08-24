@@ -82,7 +82,7 @@ table 5079293 "BET FN Distribution Entry"
         field(12; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(13; Quantity; Decimal)

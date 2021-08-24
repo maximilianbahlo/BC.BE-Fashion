@@ -75,7 +75,7 @@ table 5407558 "BET FN WS Daily Sales Price"
         field(7; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(8; Colour; Code[35])

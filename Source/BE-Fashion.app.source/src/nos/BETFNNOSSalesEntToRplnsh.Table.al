@@ -55,7 +55,7 @@ table 5079398 "BET FN NOS Sales Ent To Rplnsh"
         field(8; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(9; Colour; Code[35])

@@ -88,7 +88,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079265; "BET FN Brand"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
 
             trigger OnValidate()

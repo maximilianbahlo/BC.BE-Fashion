@@ -30,7 +30,7 @@ table 5079490 "BET FN IN DESADV Cor Prot"
         field(5; EAN; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN';
+            Caption = 'EAN-Code';
             TableRelation = "BET FN EAN";
         }
         field(6; "Quantity (IN DESADV)"; Decimal)

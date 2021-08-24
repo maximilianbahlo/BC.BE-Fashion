@@ -152,7 +152,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnLookup()
@@ -528,7 +528,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         field(5079265; "BET FN Brand"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             TableRelation = "BET FN Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
         }
         field(5079267; "BET FN Vendor Order No"; Code[35])

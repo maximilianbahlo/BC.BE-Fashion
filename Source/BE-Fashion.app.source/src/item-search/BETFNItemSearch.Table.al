@@ -30,7 +30,7 @@ table 5407520 "BET FN Item Search"
         field(5; Brand; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(6; "Item Category Code"; Code[20])

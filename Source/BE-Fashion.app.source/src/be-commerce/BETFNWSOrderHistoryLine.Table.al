@@ -96,7 +96,7 @@ table 5407567 "BET FN WS Order History Line"
         field(20; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(21; Colour; Code[35])

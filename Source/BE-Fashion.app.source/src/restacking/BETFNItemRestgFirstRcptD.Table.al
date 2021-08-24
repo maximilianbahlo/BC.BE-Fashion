@@ -49,7 +49,7 @@ table 5581079 "BET FN Item Restg First Rcpt D"
         }
         field(5; "Size Run"; Code[10])
         {
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
             DataClassification = CustomerContent;
 
@@ -60,7 +60,7 @@ table 5581079 "BET FN Item Restg First Rcpt D"
         }
         field(6; Size; Code[10])
         {
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
             DataClassification = CustomerContent;
 

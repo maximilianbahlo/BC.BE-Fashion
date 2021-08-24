@@ -64,7 +64,7 @@ table 5079254 "BET FN Order Correction Buffer"
         field(9; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(10; "Substitute Item No."; Code[20])

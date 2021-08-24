@@ -494,7 +494,7 @@ page 5079404 "BET FN Item Journal Sale"
                     action(Location)
                     {
                         ApplicationArea = All;
-                        Caption = 'Location';
+                        Caption = 'Location Code';
                         Tooltip = 'Location';
                         Image = Warehouse;
 

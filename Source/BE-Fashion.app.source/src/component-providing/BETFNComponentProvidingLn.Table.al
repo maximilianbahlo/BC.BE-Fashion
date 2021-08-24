@@ -156,7 +156,7 @@ table 5407833 "BET FN Component Providing Ln"
         field(22; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = if ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
             else
             if ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;

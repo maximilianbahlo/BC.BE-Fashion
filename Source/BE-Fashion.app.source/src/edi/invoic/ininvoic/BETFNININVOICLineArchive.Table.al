@@ -131,7 +131,7 @@ table 5079478 "BET FN IN INVOIC Line Archive"
         field(1004; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN';
+            Caption = 'EAN-Code';
         }
         field(1005; "Vendor Item No."; Text[35])
         {

@@ -139,7 +139,7 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         field(25; EAN; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN';
+            Caption = 'EAN-Code';
             TableRelation = "BET FN EAN".Code;
         }
         field(26; "Item Layout"; Code[10])

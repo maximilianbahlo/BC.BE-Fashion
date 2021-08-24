@@ -193,7 +193,7 @@ table 5079324 "BET FN Commission Entry"
         field(33; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(34; Colour; Code[35])

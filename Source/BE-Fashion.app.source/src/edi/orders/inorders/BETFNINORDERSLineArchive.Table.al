@@ -125,7 +125,7 @@ table 5407723 "BET FN IN ORDERS Line Archive"
         field(1004; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN';
+            Caption = 'EAN-Code';
         }
         field(1005; "Vendor Item No."; Text[35])
         {

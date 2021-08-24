@@ -21,7 +21,7 @@ table 5138705 "BET FN Material Producer"
         field(3; "Buy-From Vendor No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Buy-From Vendor No.';
+            Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
             //This property is currently not supported
             //TestTableRelation = false;

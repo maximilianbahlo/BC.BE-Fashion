@@ -28,7 +28,7 @@ table 5079203 "BET FN Create Variants"
         field(3; Colour; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Numeric = true;
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));

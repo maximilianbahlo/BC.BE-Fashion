@@ -33,7 +33,7 @@ table 5407657 "BET FN Results Order Analysis"
         field(5; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
         }
         field(6; "Vendor No."; Code[20])
         {

@@ -44,7 +44,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()

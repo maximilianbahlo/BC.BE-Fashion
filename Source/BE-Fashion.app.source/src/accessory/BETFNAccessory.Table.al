@@ -67,7 +67,7 @@ table 5138701 "BET FN Accessory"
         field(9; Season; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(13; "Nos. Description Lines"; Integer)

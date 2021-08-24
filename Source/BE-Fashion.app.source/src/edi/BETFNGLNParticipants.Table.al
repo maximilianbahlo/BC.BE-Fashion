@@ -127,13 +127,13 @@ table 5407702 "BET FN GLN Participants"
         field(102; "Parameter 1"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(103; "Parameter 2"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Marke Beschreibung';
+            Caption = 'Brand Description';
         }
     }
 

@@ -69,7 +69,7 @@ table 5581071 "BET FN Item Restg Item Colour"
         field(14; Brand; Code[10])
         {
             CalcFormula = Lookup(Item."BET FN Brand" WHERE("No." = FIELD("Item No.")));
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             Editable = false;
             FieldClass = FlowField;
         }

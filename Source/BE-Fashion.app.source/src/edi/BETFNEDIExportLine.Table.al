@@ -48,7 +48,7 @@ table 5407712 "BET FN EDI Export Line"
         field(24; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(26; Colour; Code[35])
@@ -83,7 +83,7 @@ table 5407712 "BET FN EDI Export Line"
         field(30; EAN; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN';
+            Caption = 'EAN-Code';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
                                             "Variant Code" = FIELD("Variant Code"));
         }
@@ -91,7 +91,7 @@ table 5407712 "BET FN EDI Export Line"
         {
 
             CalcFormula = Lookup(Item."BET FN Brand" WHERE("No." = FIELD("Item No.")));
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             Editable = false;
             FieldClass = FlowField;
         }

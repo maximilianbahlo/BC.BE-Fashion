@@ -166,7 +166,7 @@ page 5138687 "BET FN Model Procedure Card"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size.';
-                    Caption = 'Size';
+                    Caption = 'Size Code';
                     Editable = Var4Editable;
                 }
             }

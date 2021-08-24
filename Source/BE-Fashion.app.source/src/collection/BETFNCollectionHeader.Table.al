@@ -35,7 +35,7 @@ table 5138708 "BET FN Collection Header"
         field(3; Season; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(4; Status; Option)

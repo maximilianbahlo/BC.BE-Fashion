@@ -42,7 +42,7 @@ table 5232663 "BET FN OUT RECADV Line"
         field(1003; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN';
+            Caption = 'EAN-Code';
         }
         field(1004; "Vendor Item No."; Text[35])
         {

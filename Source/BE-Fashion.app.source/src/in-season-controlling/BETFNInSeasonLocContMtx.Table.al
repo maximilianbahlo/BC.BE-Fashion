@@ -37,7 +37,7 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
         field(9; Brand; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
         }
         field(10; Description; Text[100])
         {
@@ -99,7 +99,7 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
         field(6; "Location Code"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Location';
+            Caption = 'Location Code';
             TableRelation = Location;
 
             trigger OnValidate()

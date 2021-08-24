@@ -140,7 +140,7 @@ table 5232715 "BET FN Picking Proposal Line"
         field(19; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run Code"));
         }
         field(20; "Source Type"; Integer)

@@ -6,7 +6,7 @@ table 5079226 "BET FN Brand"
 {
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
-    Caption = 'Brand';
+    Caption = 'Brand Code';
     DrillDownPageID = "BET FN Brands List";
     LookupPageID = "BET FN Brands List";
 

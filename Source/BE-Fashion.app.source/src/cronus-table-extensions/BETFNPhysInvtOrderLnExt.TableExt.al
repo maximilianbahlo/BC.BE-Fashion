@@ -84,7 +84,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
@@ -136,7 +136,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN Code';
+            Caption = 'EAN-Code';
             TableRelation = if ("Item No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."))
             else
             if ("Item No." = FILTER(= '')) "BET FN EAN".Code;
@@ -159,7 +159,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         field(5079265; "BET FN Brand"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
         }
         field(5079280; "BET FN Division"; Code[10])
         {

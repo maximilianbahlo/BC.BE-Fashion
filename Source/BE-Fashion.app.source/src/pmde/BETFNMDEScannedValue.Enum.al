@@ -28,7 +28,7 @@ enum 5079216 "BET FN MDE Scanned Value"
     /// </summary>
     value(2; Bin)
     {
-        Caption = 'Bin';
+        Caption = 'Bin Code';
     }
 
     /// <summary>
@@ -36,7 +36,7 @@ enum 5079216 "BET FN MDE Scanned Value"
     /// </summary>
     value(3; EAN)
     {
-        Caption = 'EAN';
+        Caption = 'EAN-Code';
     }
 
     /// <summary>
@@ -44,7 +44,7 @@ enum 5079216 "BET FN MDE Scanned Value"
     /// </summary>
     value(4; Location)
     {
-        Caption = 'Location';
+        Caption = 'Location Code';
     }
 
     /// <summary>
@@ -60,7 +60,7 @@ enum 5079216 "BET FN MDE Scanned Value"
     /// </summary>
     value(6; Package)
     {
-        Caption = 'Package';
+        Caption = 'Package No.';
     }
 
     /// <summary>
@@ -68,7 +68,7 @@ enum 5079216 "BET FN MDE Scanned Value"
     /// </summary>
     value(7; "Whse. Receipt")
     {
-        Caption = 'Warehouse Receipt';
+        Caption = 'Warehouse Receipt No.';
     }
 
     /// <summary>
@@ -76,7 +76,7 @@ enum 5079216 "BET FN MDE Scanned Value"
     /// </summary>
     value(8; "Picking Trolley")
     {
-        Caption = 'Picking Trolley';
+        Caption = 'Picking Trolley No.';
     }
 
     /// <summary>
@@ -84,6 +84,6 @@ enum 5079216 "BET FN MDE Scanned Value"
     /// </summary>
     value(9; Container)
     {
-        Caption = 'Container';
+        Caption = 'Container No.';
     }
 }

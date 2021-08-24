@@ -64,7 +64,7 @@ table 5407554 "BET FN Cross Selling Item"
         field(13; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -75,7 +75,7 @@ table 5407554 "BET FN Cross Selling Item"
         field(14; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
             trigger OnValidate()

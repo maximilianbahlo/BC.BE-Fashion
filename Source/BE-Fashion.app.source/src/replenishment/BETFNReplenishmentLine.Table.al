@@ -32,19 +32,19 @@ table 5079397 "BET FN Replenishment Line"
         field(11; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(12; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(13; Colour; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }

@@ -76,7 +76,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         field(5232652; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -91,7 +91,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         field(5232653; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()

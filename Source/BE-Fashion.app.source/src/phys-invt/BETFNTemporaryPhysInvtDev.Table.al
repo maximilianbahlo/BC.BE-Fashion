@@ -98,7 +98,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(11; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
         }
         field(12; "Item Description"; Text[100])
         {
@@ -159,7 +159,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(20; Colour; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = Field("Item No."));
@@ -216,7 +216,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(101; Brand; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
         }
         field(102; "Sales Amount Past"; Decimal)
         {

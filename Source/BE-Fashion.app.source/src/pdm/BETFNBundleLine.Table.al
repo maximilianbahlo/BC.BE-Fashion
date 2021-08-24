@@ -39,7 +39,7 @@ table 5138700 "BET FN Bundle Line"
         field(6; Colour; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
@@ -108,7 +108,7 @@ table 5138700 "BET FN Bundle Line"
         field(9; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -283,7 +283,7 @@ table 5138700 "BET FN Bundle Line"
                     "Line Type"::Size:
                         begin
                             if "Field 5" <> xRec."Field 5" then begin
-                            LotLineSizeRun.Modify();
+                                LotLineSizeRun.Modify();
                             end;
                         end;
                     else

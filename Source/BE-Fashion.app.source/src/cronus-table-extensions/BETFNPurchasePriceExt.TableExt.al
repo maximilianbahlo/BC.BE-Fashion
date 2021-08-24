@@ -30,7 +30,7 @@ tableextension 5232688 "BET FN Purchase Price Ext" extends "Purchase Price"
         {
             CalcFormula = Lookup("Item Variant"."BET FN Size Run" WHERE("Item No." = FIELD("Item No."),
                                                                   Code = FIELD("Variant Code")));
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -38,7 +38,7 @@ tableextension 5232688 "BET FN Purchase Price Ext" extends "Purchase Price"
         {
             CalcFormula = Lookup("Item Variant"."BET FN Size" WHERE("Item No." = FIELD("Item No."),
                                                             Code = FIELD("Variant Code")));
-            Caption = 'Size';
+            Caption = 'Size Code';
             Editable = false;
             FieldClass = FlowField;
         }

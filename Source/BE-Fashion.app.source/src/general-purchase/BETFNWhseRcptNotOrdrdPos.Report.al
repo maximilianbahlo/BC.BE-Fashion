@@ -77,7 +77,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                     field(Colour; Colour_G)
                     {
                         ApplicationArea = All;
-                        Caption = 'Colour';
+                        Caption = 'Colour Code';
                         ToolTip = 'Specifies the Colour.';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -93,7 +93,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                     field("Size Run"; SizeRun_G)
                     {
                         ApplicationArea = All;
-                        Caption = 'Size Run';
+                        Caption = 'Size Run Code';
                         ToolTip = 'Specifies the Size Run.';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -109,7 +109,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                     field(Size; Size_G)
                     {
                         ApplicationArea = All;
-                        Caption = 'Size';
+                        Caption = 'Size Code';
                         ToolTip = 'Specifies the Size.';
 
                         trigger OnLookup(var Text: Text): Boolean

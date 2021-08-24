@@ -133,7 +133,6 @@ page 5232537 "BET FN Availability List"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
-                    Caption = 'Colour Description';
                     Style = Attention;
                     StyleExpr = "Description 2Attention";
                 }
@@ -141,7 +140,6 @@ page 5232537 "BET FN Availability List"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
-                    Caption = 'Size Run';
                     Style = Attention;
                     StyleExpr = "Size RunAttention";
                 }
@@ -157,7 +155,6 @@ page 5232537 "BET FN Availability List"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Suggested retail price.';
-                    Caption = 'Sugg. retail price';
                     Style = Attention;
                     StyleExpr = SuggestedretailpriceAttention;
                     Visible = false;
@@ -209,7 +206,6 @@ page 5232537 "BET FN Availability List"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Total Quantity.';
                     BlankZero = true;
-                    Caption = 'Total Quantity';
                     Style = Attention;
                     StyleExpr = "Total QuantityAttention";
                 }

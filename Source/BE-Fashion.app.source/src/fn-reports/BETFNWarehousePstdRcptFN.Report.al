@@ -605,7 +605,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
         SizeRunCaption = 'SR';
         EANCaption = 'EAN';
         UOMCaption = 'UOM';
-        SizeCaption = 'Size';
+        SizeCaption = 'Size Code';
         QuantityCaption = 'Quantity';
         TotalCaption = 'Total';
         ColourCaption = 'Colour';

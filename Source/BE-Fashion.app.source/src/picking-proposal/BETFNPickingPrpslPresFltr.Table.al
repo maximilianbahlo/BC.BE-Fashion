@@ -62,7 +62,7 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
         field(106; Size; Code[10])
         {
 
-            Caption = 'Size';
+            Caption = 'Size Code';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Sizes Total";
         }

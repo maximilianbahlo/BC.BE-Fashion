@@ -28,7 +28,7 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
         {
             CalcFormula = Lookup("Item Variant"."BET FN Size Run" WHERE("Item No." = FIELD("Asset No."),
                                                                   Code = FIELD("Variant Code")));
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -36,7 +36,7 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
         {
             CalcFormula = Lookup("Item Variant"."BET FN Size" WHERE("Item No." = FIELD("Asset No."),
                                                             Code = FIELD("Variant Code")));
-            Caption = 'Size';
+            Caption = 'Size Code';
             Editable = false;
             FieldClass = FlowField;
         }

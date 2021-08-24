@@ -63,7 +63,7 @@ table 5407644 "BET FN BI Test Tool Results"
         field(10; Brand; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
         }
         field(11; "Item Category Code"; Code[20])
         {
@@ -78,7 +78,7 @@ table 5407644 "BET FN BI Test Tool Results"
         field(13; Season; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
         }
         field(14; Division; Code[10])
         {

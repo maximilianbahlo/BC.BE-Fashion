@@ -32,7 +32,7 @@ page 5079271 "BET FN MDE Bin Ctnt Info Card"
                 field("BET FN Colour"; Rec."BET FN Colour")
                 {
                     ApplicationArea = All;
-                    Caption = 'Colour';
+                    Caption = 'Colour Code';
                     ToolTip = 'Specifies the current colour.';
                 }
                 field("BET FN Colour Description"; Rec."BET FN Colour Description")
@@ -44,13 +44,13 @@ page 5079271 "BET FN MDE Bin Ctnt Info Card"
                 field("BET FN Size Run"; Rec."BET FN Size Run")
                 {
                     ApplicationArea = All;
-                    Caption = 'Size Run';
+                    Caption = 'Size Run Code';
                     ToolTip = 'Specifies the current size run.';
                 }
                 field("BET FN Size"; Rec."BET FN Size")
                 {
                     ApplicationArea = All;
-                    Caption = 'Size';
+                    Caption = 'Size Code';
                     ToolTip = 'Specifies the current size.';
                 }
                 field(Quantity; Rec.Quantity)

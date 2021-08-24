@@ -44,7 +44,7 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(7; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Total";
         }
         field(8; "Main Waregroup"; Code[10])
@@ -74,7 +74,7 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(12; Brand; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(13; "Location Group"; Code[10])
@@ -98,7 +98,7 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(16; Season; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(18; Agent; Code[20])
@@ -110,7 +110,7 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(19; "Item Category"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Item Category';
+            Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }

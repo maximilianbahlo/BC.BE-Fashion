@@ -63,7 +63,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
@@ -238,7 +238,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         field(5079265; "BET FN Brand"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
         }
         field(5079270; "BET FN Source Purchaser Code"; Code[20])
         {

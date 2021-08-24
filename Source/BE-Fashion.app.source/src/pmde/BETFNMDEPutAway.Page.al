@@ -65,9 +65,9 @@ page 5407676 "BET FN MDE Put Away"
             field(Location; WarehouseEmployee_GT."Location Code")
             {
                 ApplicationArea = All;
-                Caption = 'Location';
+                Caption = 'Location Code';
                 Editable = false;
-                ToolTip = 'Specifies the scanfield for the MDE. ';
+                ToolTip = 'Specifies the scanfield for the MDE.';
             }
             field("MDEProcess_GTT.Barcode"; TempMDEProcess_GTT.Barcode)
             {

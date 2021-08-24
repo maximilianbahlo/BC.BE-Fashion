@@ -123,7 +123,7 @@ table 5079457 "BET FN IN Orders Line"
         field(1004; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN';
+            Caption = 'EAN-Code';
         }
         field(1005; "Vendor Item No."; Text[35])
         {

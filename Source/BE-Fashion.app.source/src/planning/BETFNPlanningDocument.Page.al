@@ -110,7 +110,7 @@ page 5138640 "BET FN Planning Document"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Planning Season.';
-                        Caption = 'Season';
+                        Caption = 'Season Code';
                         Editable = DocNotCreated_G;
                     }
                 }

@@ -144,7 +144,7 @@ table 5232589 "BET FN Stock Value Entry"
         field(31; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             Description = 'BEDAV SF 23.04.15';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }

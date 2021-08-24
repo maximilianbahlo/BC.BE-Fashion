@@ -37,12 +37,12 @@ table 5079282 "BET FN Advanced Inventory Info"
         field(6; Colour; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
         }
         field(7; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
         }
         field(8; "Item Layout"; Code[10])
         {

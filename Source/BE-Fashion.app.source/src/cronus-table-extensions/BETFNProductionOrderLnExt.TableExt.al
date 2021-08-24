@@ -37,7 +37,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         field(5079205; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -59,7 +59,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             Editable = false;
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
@@ -74,7 +74,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
@@ -89,7 +89,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN Code';
+            Caption = 'EAN-Code';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
             ValidateTableRelation = false;
 

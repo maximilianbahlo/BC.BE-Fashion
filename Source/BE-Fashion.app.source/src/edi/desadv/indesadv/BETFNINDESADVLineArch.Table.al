@@ -123,7 +123,7 @@ table 5079484 "BET FN IN DESADV Line Arch"
         field(1013; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN';
+            Caption = 'EAN-Code';
         }
         field(1014; "Vendor Item No."; Text[35])
         {

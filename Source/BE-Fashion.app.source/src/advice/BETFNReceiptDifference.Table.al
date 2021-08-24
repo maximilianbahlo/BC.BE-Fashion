@@ -70,13 +70,13 @@ table 5407690 "BET FN Receipt Difference"
         field(10; "Buy-From Vendor No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Buy-From Vendor No.';
+            Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(11; "Pay-To Vendor No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Pay-To Vendor No.';
+            Caption = 'Pay-to Vendor No.';
             TableRelation = Vendor;
         }
         field(12; "Entry Type"; Enum "Item Ledger Entry Type")

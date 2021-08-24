@@ -69,7 +69,7 @@ table 5407711 "BET FN EDI Export Header"
         field(10; Brand; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             TableRelation = if ("Document Type" = FILTER("OUT INVRPT" | "OUT SLSRPT")) "BET FN Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Vendor No."));
         }
         field(100; "EDI Export Entry Created"; Boolean)

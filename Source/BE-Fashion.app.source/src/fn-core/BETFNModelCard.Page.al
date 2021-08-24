@@ -211,7 +211,7 @@ page 5138671 "BET FN Model Card"
                 }
                 group(Brand)
                 {
-                    Caption = 'Brand';
+                    Caption = 'Brand Code';
                     field(Control5079214; Rec."BET FN Brand")
                     {
                         ApplicationArea = All;

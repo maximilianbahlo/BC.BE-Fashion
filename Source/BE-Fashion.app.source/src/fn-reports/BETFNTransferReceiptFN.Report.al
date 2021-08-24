@@ -822,7 +822,7 @@ report 5079399 "BET FN Transfer Receipt FN"
         EANCaption = 'EAN';
         SizeRunShortCaption = 'SR';
         QuantityCaption = 'Quantity';
-        SizeCaption = 'Size';
+        SizeCaption = 'Size Code';
         TotalCaption = 'Total';
         TransferReceiptDateCaption = 'Transfer Receipt Date';
         ColourCaption = 'Colour';

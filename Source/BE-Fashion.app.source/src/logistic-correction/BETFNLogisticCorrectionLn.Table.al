@@ -118,7 +118,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         field(10; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
             trigger OnValidate()

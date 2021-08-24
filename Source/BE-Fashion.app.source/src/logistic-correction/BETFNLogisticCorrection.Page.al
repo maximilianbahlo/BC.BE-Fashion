@@ -172,7 +172,7 @@ page 5407658 "BET FN Logistic Correction"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size.';
-                        Caption = 'Size';
+                        Caption = 'Size Code';
                         Editable = false;
                     }
                     field("Last EAN"; LastEAN_G)

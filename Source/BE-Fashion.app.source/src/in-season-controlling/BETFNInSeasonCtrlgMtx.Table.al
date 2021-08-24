@@ -116,7 +116,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(9; Brand; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             Editable = false;
         }
         field(10; Description; Text[100])

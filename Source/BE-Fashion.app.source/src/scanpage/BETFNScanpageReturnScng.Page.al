@@ -212,7 +212,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Size.';
-                        Caption = 'Size';
+                        Caption = 'Size Code';
                         Editable = false;
                     }
                     field(Total; GetTextEanQtyRemOfTotal())

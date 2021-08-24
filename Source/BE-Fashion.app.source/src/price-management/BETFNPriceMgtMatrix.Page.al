@@ -47,7 +47,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description 2.';
-                    Caption = 'Size Run';
+                    Caption = 'Size Run Code';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = true;

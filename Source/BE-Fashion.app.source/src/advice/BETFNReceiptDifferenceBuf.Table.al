@@ -25,13 +25,13 @@ table 5407691 "BET FN Receipt Difference Buf"
         field(3; "Buy-From Vendor No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Buy-From Vendor No.';
+            Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(4; "Pay-To Vendor No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Pay-To Vendor No.';
+            Caption = 'Pay-to Vendor No.';
             TableRelation = Vendor;
         }
         field(5; "Order No."; Code[20])
@@ -63,7 +63,7 @@ table 5407691 "BET FN Receipt Difference Buf"
         field(9; Colour; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Description = 'BEDAV USC 19.04.16 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
@@ -80,13 +80,13 @@ table 5407691 "BET FN Receipt Difference Buf"
         field(11; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(12; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(13; "Qty. Overshipment"; Decimal)

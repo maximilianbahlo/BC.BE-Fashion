@@ -23,7 +23,7 @@ tableextension 5232674 "BET FN Stockkeeping Unit Ext" extends "Stockkeeping Unit
 
             CalcFormula = Lookup("Item Variant"."BET FN Size" WHERE(Code = FIELD("Variant Code"),
                                                             "Item No." = FIELD("Item No.")));
-            Caption = 'Size';
+            Caption = 'Size Code';
             Editable = false;
             FieldClass = FlowField;
         }

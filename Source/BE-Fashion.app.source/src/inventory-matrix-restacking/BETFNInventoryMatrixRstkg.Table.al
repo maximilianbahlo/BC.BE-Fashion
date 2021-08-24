@@ -26,7 +26,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         field(4; Colour; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(5; "Line No."; Integer)
@@ -44,7 +44,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         field(7; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(8; "Location Code"; Code[10])

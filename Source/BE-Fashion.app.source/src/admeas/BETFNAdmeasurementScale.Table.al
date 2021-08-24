@@ -34,7 +34,7 @@ table 5138689 "BET FN Admeasurement Scale"
         field(2; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(3; Description; Text[100])

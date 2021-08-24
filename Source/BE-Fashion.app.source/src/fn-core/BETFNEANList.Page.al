@@ -89,7 +89,7 @@ page 5079221 "BET FN EAN List"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
-                    Caption = 'Season';
+                    Caption = 'Season Code';
                     Editable = false;
                 }
                 field("Vendor No."; Rec."Vendor No.")

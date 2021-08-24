@@ -48,7 +48,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
         field(5138663; "BET FN Season"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(5138664; "BET FN Nos Of Prod BOM"; Integer)

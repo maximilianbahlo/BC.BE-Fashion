@@ -20,7 +20,7 @@ table 5138704 "BET FN Material Season Colours"
         field(2; Season; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(3; "Colour Description"; Text[29])

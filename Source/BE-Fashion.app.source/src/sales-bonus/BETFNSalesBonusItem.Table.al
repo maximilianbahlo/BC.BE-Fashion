@@ -86,7 +86,7 @@ table 5079348 "BET FN Sales Bonus Item"
         field(6; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
             trigger OnValidate()

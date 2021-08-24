@@ -26,7 +26,7 @@ table 5079223 "BET FN Item Oversizes"
         field(3; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(4; "Oversize Charge %"; Decimal)

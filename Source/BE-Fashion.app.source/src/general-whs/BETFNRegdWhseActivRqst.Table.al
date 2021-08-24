@@ -272,19 +272,19 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
         field(5232651; Colour; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'colore';
+            Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(5232652; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(5232653; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(5232654; "Colour Description"; Text[50])

@@ -173,7 +173,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         }
         field(103; Colour; Code[10])
         {
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Description = 'Order / AVIS';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
             //This property is currently not supported

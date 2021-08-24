@@ -157,7 +157,7 @@ table 5407720 "BET FN IN INVRPT Line Archive"
         field(1002; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN';
+            Caption = 'EAN-Code';
         }
         field(1003; "Vendor Item No."; Text[35])
         {

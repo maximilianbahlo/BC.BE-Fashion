@@ -18,7 +18,7 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
         field(5079200; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
 
             trigger OnValidate()
@@ -40,7 +40,7 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
         field(5079202; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
 
             trigger OnValidate()
@@ -53,7 +53,7 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
         field(5079203; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()

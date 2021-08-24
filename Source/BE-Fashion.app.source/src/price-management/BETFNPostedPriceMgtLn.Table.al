@@ -202,7 +202,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(64; Brand; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(65; "Perform Reduction"; Boolean)

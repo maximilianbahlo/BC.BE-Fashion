@@ -14,7 +14,7 @@ tableextension 5407873 "BET FN Posted Assembly Hdr Ext" extends "Posted Assembly
         field(5079200; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(5079201; "BET FN Colour Description"; Text[50])
@@ -29,13 +29,13 @@ tableextension 5407873 "BET FN Posted Assembly Hdr Ext" extends "Posted Assembly
         field(5079202; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(5079203; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
         }
         field(5079204; "BET FN EAN Code"; Code[20])

@@ -40,27 +40,27 @@ page 5407762 "BET FN EDI Item Information"
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item Category Code.';
-                Caption = 'Item Category';
+                Caption = 'Item Category Code';
                 TableRelation = "Item Category".Code;
             }
             field("Item_GT.Brand"; Item_GT."BET FN Brand")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Brand.';
-                Caption = 'Brand';
+                Caption = 'Brand Code';
                 TableRelation = "BET FN Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Vendor No."));
             }
             field("Size Run"; ItemVariant_GT."BET FN Size Run")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size Run.';
-                Caption = 'Size Run';
+                Caption = 'Size Run Code';
             }
             field("ItemVariant_GT.Size"; ItemVariant_GT."BET FN Size")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
-                Caption = 'Size';
+                Caption = 'Size Code';
             }
             field("ItemVariant_GT.Colour"; ItemVariant_GT."BET FN Colour")
             {

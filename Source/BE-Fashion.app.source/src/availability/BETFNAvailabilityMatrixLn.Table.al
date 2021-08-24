@@ -62,7 +62,7 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(8; Location; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Location';
+            Caption = 'Location Code';
             TableRelation = Location;
         }
         field(9; "Item Description"; Text[100])

@@ -24,7 +24,7 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
 
             CalcFormula = Lookup("BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
                                                  "Variant Code" = FIELD("Variant Code")));
-            Caption = 'EAN Code';
+            Caption = 'EAN-Code';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -94,19 +94,19 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
         field(5232670; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(5232671; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
         }
         field(5232672; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
     }

@@ -259,7 +259,7 @@ table 5407679 "BET FN Scan Check Line"
         }
         field(5079207; Size; Code[10])
         {
-            Caption = 'Size';
+            Caption = 'Size Code';
             Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
             DataClassification = CustomerContent;

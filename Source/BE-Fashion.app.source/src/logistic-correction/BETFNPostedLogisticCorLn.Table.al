@@ -67,7 +67,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(10; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(11; Colour; Code[35])

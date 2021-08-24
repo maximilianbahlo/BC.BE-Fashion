@@ -58,7 +58,7 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     field("Size Run"; Rec."Size Run")
                     {
                         ApplicationArea = All;
-                        Caption = 'Size Run';
+                        Caption = 'Size Run Code';
                         Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                     }

@@ -97,7 +97,7 @@ table 5232711 "BET FN Order Proposal Line"
         field(16; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             Editable = false;
             TableRelation = if ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
             else

@@ -62,7 +62,7 @@ table 5079263 "BET FN Posting Order Cor Ent"
         field(14; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(15; "Variant Code"; Code[10])

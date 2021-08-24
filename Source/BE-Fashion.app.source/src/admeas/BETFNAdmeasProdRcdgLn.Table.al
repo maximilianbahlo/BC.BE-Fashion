@@ -34,7 +34,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(5; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(6; Description; Text[100])

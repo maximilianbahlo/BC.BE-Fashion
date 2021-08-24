@@ -81,7 +81,7 @@ table 5407532 "BET FN Physical Invt D Arch"
         field(14; Brand; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
         }
         field(15; "Document No."; Code[20])
         {

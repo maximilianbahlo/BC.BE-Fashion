@@ -130,14 +130,14 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run Code.';
-                    Caption = 'Size Run';
+                    Caption = 'Size Run Code';
                     Editable = false;
                 }
                 field("Size Code"; SizeCode_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Code.';
-                    Caption = 'Size';
+                    Caption = 'Size Code';
                     Editable = false;
                 }
                 field("Current Quantity"; CurrentQuantity_G)

@@ -71,13 +71,13 @@ table 5079403 "BET FN Print Matrix Container"
         field(7; Colour; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour';
+            Caption = 'Colour Code';
             Description = 'BEDAV USC 16.10.15 Code10 => Code35';
         }
         field(8; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
         }
         field(9; "Date 1"; Date)
         {

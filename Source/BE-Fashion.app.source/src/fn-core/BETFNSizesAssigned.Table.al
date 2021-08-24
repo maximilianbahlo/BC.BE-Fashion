@@ -24,7 +24,7 @@ table 5079208 "BET FN Sizes Assigned"
         field(2; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             NotBlank = true;
             TableRelation = "BET FN Sizes Total";
 

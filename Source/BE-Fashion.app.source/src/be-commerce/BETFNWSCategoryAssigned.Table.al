@@ -126,7 +126,7 @@ table 5407547 "BET FN WS Category Assigned"
         field(21; "Item Category"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Item Category';
+            Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }

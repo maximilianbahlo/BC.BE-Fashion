@@ -96,7 +96,7 @@ table 5079420 "BET FN Posted Advice Line"
         field(19; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(20; "Source No."; Code[20])

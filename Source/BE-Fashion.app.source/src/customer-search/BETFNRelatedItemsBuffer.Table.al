@@ -58,7 +58,7 @@ table 5407527 "BET FN Related Items Buffer"
         field(6; Brand; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(7; "Item Category Code"; Code[20])

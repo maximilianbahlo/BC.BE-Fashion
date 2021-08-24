@@ -34,7 +34,7 @@ table 5079388 "BET FN Sales Zone"
         field(5; Brand; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
         }

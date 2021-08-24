@@ -47,7 +47,7 @@ page 5407720 "BET FN MDE SKU Information"
             field(ScannedValue_G; ScannedValue_G)
             {
                 ApplicationArea = All;
-                Caption = 'EAN';
+                Caption = 'EAN-Code';
                 Importance = Promoted;
                 Style = Strong;
                 StyleExpr = true;
@@ -68,7 +68,7 @@ page 5407720 "BET FN MDE SKU Information"
             field("ItemVariant_GT.Colour"; ItemVariant_GT."BET FN Colour")
             {
                 ApplicationArea = All;
-                Caption = 'Colour';
+                Caption = 'Colour Code';
                 ToolTip = 'Specifies the Item Colour Code.';
             }
             field(SizeRun; ItemVariant_GT."BET FN Size Run")
@@ -80,7 +80,7 @@ page 5407720 "BET FN MDE SKU Information"
             field("ItemVariant_GT.Size"; ItemVariant_GT."BET FN Size")
             {
                 ApplicationArea = All;
-                Caption = 'Size';
+                Caption = 'Size Code';
                 ToolTip = 'Specifies the Size from Item.';
             }
             field(LocationCode_G; LocationCode_G)

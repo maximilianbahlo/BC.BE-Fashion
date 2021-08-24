@@ -124,7 +124,7 @@ page 5407578 "BET FN WS Colours Assigned"
                 action(Season)
                 {
                     ApplicationArea = All;
-                    Caption = 'Season';
+                    Caption = 'Season Code';
                     Tooltip = 'Season';
                     Image = Category;
                     RunObject = Page "BET FN Season Colours";

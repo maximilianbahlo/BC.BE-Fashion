@@ -17,7 +17,7 @@ table 5079220 "BET FN EAN"
     // beterna CLI 09.12.2018 - Feld 11 Product Group Code im Zuge Upgrade auf BC130 gelöscht
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5 No. Series
 
-    Caption = 'EAN';
+    Caption = 'EAN-Code';
     DataCaptionFields = "Code", "Item No.";
     DrillDownPageID = "BET FN EAN List";
     LookupPageID = "BET FN EAN List";
@@ -159,7 +159,7 @@ table 5079220 "BET FN EAN"
         field(13; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = if ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
             else
             if ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
@@ -329,7 +329,7 @@ table 5079220 "BET FN EAN"
         field(60; Brand; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
         }

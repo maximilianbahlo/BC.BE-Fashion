@@ -61,7 +61,7 @@ table 5079201 "BET FN Identification Card"
         field(8; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(9; Colour; Code[35])
@@ -326,7 +326,7 @@ table 5079201 "BET FN Identification Card"
         field(60; Brand; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             Editable = false;
             TableRelation = "BET FN Brand";

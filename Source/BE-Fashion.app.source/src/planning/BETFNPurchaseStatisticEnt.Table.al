@@ -28,7 +28,7 @@ table 5138633 "BET FN Purchase Statistic Ent"
         field(3; Season; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Season';
+            Caption = 'Season Code';
         }
         field(4; "Item Category Code"; Code[20])
         {
@@ -51,13 +51,13 @@ table 5138633 "BET FN Purchase Statistic Ent"
         field(7; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size Run';
+            Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Total";
         }
         field(8; Size; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Size';
+            Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(9; "Season Type"; Option)
@@ -105,7 +105,7 @@ table 5138633 "BET FN Purchase Statistic Ent"
         field(103; Brand; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Brand';
+            Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(110; Customer; Code[20])
