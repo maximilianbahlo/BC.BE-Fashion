@@ -4,11 +4,11 @@
 /// </summary>
 codeunit 5079231 "BET FN Calc Phys Invt Devs"
 {
-    // HM CZ 28.08.13 aus ML übernommen
-    // BEDAV OL BSF 18.11.2014 - Berechnung der Differenzen (teilweise) auf Query umgebaut
-    // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-
+    // CZ  28.08.2013 - aus ML übernommen.
+    // BSF 18.11.2014 - Berechnung der Differenzen (teilweise) auf Query umgebaut.
+    // USC 03.11.2015 - Anpassung an neues Farbdatenmodell.
+    // CLI 24.05.2019 - Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt.
+    // FD  16.07.2021 - #14998 Nutzung von Item No. statt No. 2 in CreateLineFast().
 
     trigger OnRun()
     begin
@@ -1119,7 +1119,7 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                 begin
                     TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::Item;
                     TempPhysInventoryDeviances_PTT.Description :=
-                      PhysInvDevianceLoop_PQ.No2 + ' ' +
+                      PhysInvDevianceLoop_PQ.ItemNo + ' ' +
                       PhysInvDevianceLoop_PQ.Description;
                     TempPhysInventoryDeviances_PTT.SetRange("Item No. Filter", PhysInvDevianceLoop_PQ.ItemNo);
                 end;
@@ -1127,19 +1127,18 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                 begin
                     TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Colour";
                     TempPhysInventoryDeviances_PTT.Description :=
-                      PhysInvDevianceLoop_PQ.No2 + ' ' +
+                      PhysInvDevianceLoop_PQ.ItemNo + ' ' +
                       PhysInvDevianceLoop_PQ.Colour + ' - ' +
-                      PhysInvDevianceLoop_PQ.Description;
+                      PhysInvDevianceLoop_PQ.ColourDescription;
                     TempPhysInventoryDeviances_PTT.SetRange("Colour Filter", PhysInvDevianceLoop_PQ.Colour);
                 end;
             else begin
                     TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Variant";
                     TempPhysInventoryDeviances_PTT.Description :=
-                      PhysInvDevianceLoop_PQ.No2 + ' ' +
+                      PhysInvDevianceLoop_PQ.ItemNo + ' ' +
                       PhysInvDevianceLoop_PQ.Colour + ' - ' +
                       PhysInvDevianceLoop_PQ.SizeRun + ' ' +
-                      PhysInvDevianceLoop_PQ.Size + ' - ' +
-                      PhysInvDevianceLoop_PQ.Description;
+                      PhysInvDevianceLoop_PQ.Size;
 
                     CalcDevianceFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);
                     CalcDevianceAmountsFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);

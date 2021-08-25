@@ -68,6 +68,9 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
     begin
+        // Bei Ergänzungen in diesem Subscriber muss geprüft werden, ob diese in codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH" 
+        // OnBeforeItemJnlPostLine_FN() nachgezogen werden müssen.
+
         // [cronus-object-functions] Create FN dimensions for item no.
         ItemJournalLineFunctions_LC.CreateFNDimForItemNo(Rec);
 
@@ -119,6 +122,9 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
+        // Bei Ergänzungen in diesem Subscriber muss geprüft werden, ob diese in codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH" 
+        // OnBeforeItemJnlPostLine_FN() nachgezogen werden müssen.
+
         // [cronus-object-functions] Get Gross Sales Price.
         ItemJournalLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
 

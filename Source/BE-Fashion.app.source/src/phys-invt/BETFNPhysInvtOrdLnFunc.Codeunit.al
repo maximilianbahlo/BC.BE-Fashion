@@ -4,19 +4,20 @@
 /// </summary>
 codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 {
-    // beterna CLI 01.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5876 "Phys. Invt. Order Line" ausgelagert:
-    //                                                             - GetVariant_FN
-    //                                                             - CheckChangeOK_FN
-    //                                                             - GetEANValues_FN
-    //                                                             - CalcCostAmount_FN
-    //                                                             - GetEAN_FN
-    //                                                        - Kommentare aus TAB5876 "Phys. Invt. Order Line" übernommen:
-    //                                                             - BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // beterna CLI 19.08.19 Code-Isolierung: FN-Code aus Triggern ausgelagert
-    // beterna CLI 21.08.19 Code-Isolierung: FN-Code aus Triggern ausgelagert
-    // beterna KWE 05.09.2019 - "OnCreateDim_FN" aus TAB5876 ausgelagert
-    // beterna KWE 06.09.2019 - "OnAfterValidateLocationCode_FN" erweitert
-    // beterna KWE 06.01.2020 - Event aus bc15cu2 angepasst
+    // CLI 01.08.2019 - Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5876 "Phys. Invt. Order Line" ausgelagert:
+    //                                                    - GetVariant_FN
+    //                                                    - CheckChangeOK_FN
+    //                                                    - GetEANValues_FN
+    //                                                    - CalcCostAmount_FN
+    //                                                    - GetEAN_FN
+    //                                                    - Kommentare aus TAB5876 "Phys. Invt. Order Line" übernommen:
+    //                                                    - BEDAV SF 22.02.16 Zentrale EAN FKT.
+    // CLI 19.08.2019 - Code-Isolierung: FN-Code aus Triggern ausgelagert.
+    // CLI 21.08.2019 - Code-Isolierung: FN-Code aus Triggern ausgelagert.
+    // KWE 05.09.2019 - "OnCreateDim_FN" aus TAB5876 ausgelagert.
+    // KWE 06.09.2019 - "OnAfterValidateLocationCode_FN" erweitert.
+    // KWE 06.01.2020 - Event aus bc15cu2 angepasst.
+    // FD  16.07.2021 - #14998 Setzen der Description nach Variantenvalidierung in OnAfterValidateVariantCode().
 
 
     trigger OnRun()
@@ -146,6 +147,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
         ItemVariant_LT: Record "Item Variant";
+        Item_LT: Record "Item";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Variant Code - OnValidate
@@ -159,6 +161,12 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         //--> für Standardartikel
         GetEAN_FN(PhysInvtOrderLine_PT);
 
+        //Beschreibung aufgrund Variantenvalidierung leer
+        IF PhysInvtOrderLine_PT.Description = '' then begin
+            Item_LT.Get(PhysInvtOrderLine_PT."Item No.");
+            PhysInvtOrderLine_PT.Description := Item_LT.Description;
+            PhysInvtOrderLine_PT."Description 2" := Item_LT."Description 2";
+        end;
     end;
 
     procedure OnAfterValidateLocationCode(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")

@@ -27,23 +27,24 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
         if (PhysInvRecLine_PT."BET FN Identification Nos Type" <> PhysInvRecLine_PT."BET FN Identification Nos Type"::Default) then
             if (PhysInvRecLine_PT."Item No." <> '') then
-                if (PhysInvRecLine_PT."BET FN Colour" = '') or (PhysInvRecLine_PT."BET FN Size Run" = '') or (PhysInvRecLine_PT."BET FN Size" = '') then
+                if (PhysInvRecLine_PT."BET FN Colour" = '') or (PhysInvRecLine_PT."BET FN Size Run" = '') or (PhysInvRecLine_PT."BET FN Size" = '') then BEGIN // beterna FD 16.07.21 BEGIN
                     if PhysInvRecLine_PT."Variant Code" <> '' then
                         PhysInvRecLine_PT."Variant Code" := ''
-                    else
-                        if PhysInvRecLine_PT."Variant Code" <> '' then begin
-                            ItemVariant_LT.Get(PhysInvRecLine_PT."Item No.", PhysInvRecLine_PT."Variant Code");
-                            PhysInvRecLine_PT.TestField("BET FN Colour", ItemVariant_LT."BET FN Colour");
-                            PhysInvRecLine_PT.TestField("BET FN Size Run", ItemVariant_LT."BET FN Size Run");
-                            PhysInvRecLine_PT.TestField("BET FN Size", ItemVariant_LT."BET FN Size");
-                        end else begin
-                            ItemVariant_LT.SetRange("Item No.", PhysInvRecLine_PT."Item No.");
-                            ItemVariant_LT.SetRange("BET FN Colour", PhysInvRecLine_PT."BET FN Colour");
-                            ItemVariant_LT.SetRange("BET FN Size Run", PhysInvRecLine_PT."BET FN Size Run");
-                            ItemVariant_LT.SetRange("BET FN Size", PhysInvRecLine_PT."BET FN Size");
-                            ItemVariant_LT.FindFirst();
-                            PhysInvRecLine_PT."Variant Code" := ItemVariant_LT.Code;
-                        end;
+                END else begin // beterna FD 16.07.21 END else BEGIN
+                    if PhysInvRecLine_PT."Variant Code" <> '' then begin
+                        ItemVariant_LT.Get(PhysInvRecLine_PT."Item No.", PhysInvRecLine_PT."Variant Code");
+                        PhysInvRecLine_PT.TestField("BET FN Colour", ItemVariant_LT."BET FN Colour");
+                        PhysInvRecLine_PT.TestField("BET FN Size Run", ItemVariant_LT."BET FN Size Run");
+                        PhysInvRecLine_PT.TestField("BET FN Size", ItemVariant_LT."BET FN Size");
+                    end else begin
+                        ItemVariant_LT.SetRange("Item No.", PhysInvRecLine_PT."Item No.");
+                        ItemVariant_LT.SetRange("BET FN Colour", PhysInvRecLine_PT."BET FN Colour");
+                        ItemVariant_LT.SetRange("BET FN Size Run", PhysInvRecLine_PT."BET FN Size Run");
+                        ItemVariant_LT.SetRange("BET FN Size", PhysInvRecLine_PT."BET FN Size");
+                        ItemVariant_LT.FindFirst();
+                        PhysInvRecLine_PT."Variant Code" := ItemVariant_LT.Code;
+                    end;
+                END; // beterna FD 16.07.21 END;
         GetEAN_FN(PhysInvRecLine_PT);
         ;
     end;

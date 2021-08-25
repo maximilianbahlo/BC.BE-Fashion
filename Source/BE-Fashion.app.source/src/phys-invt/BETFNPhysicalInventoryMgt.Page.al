@@ -75,8 +75,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Phys. Inventory Date Precision.';
-                    Editable = false;
-                    Visible = false;
+                    Editable = true;
+                    Visible = true;
                 }
                 field("Phys. Inventory Type"; Rec."Phys. Inventory Type")
                 {
@@ -137,11 +137,13 @@ page 5407531 "BET FN Physical Inventory Mgt"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Phys. Inventory is checked.';
                     Editable = false;
+                    Visible = false;
                 }
                 field("Phys. Inventory Posted"; Rec."Phys. Inventory Posted")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Phys. Inventory is Posted.';
+                    Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {

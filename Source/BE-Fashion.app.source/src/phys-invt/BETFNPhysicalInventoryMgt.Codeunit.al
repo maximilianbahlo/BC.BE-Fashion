@@ -729,11 +729,12 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         else
             CreationDate_L := PhysInventoryManagement_PT."Phys. Inventory Date";
 
-        if WorkDate() <= CreationDate_L then begin
-            if GuiAllowed() and (HideDialog_G = false) then
-                Message(StrSubstNo(PhysInvtHasToBeCreatedForLocationMsg, PhysInventoryManagement_PT."Location Code", CreationDate_L + 1));
-            exit;
-        end;
+        // beterna FD 15.07.21 deaktiviert, weil unklar
+        // if WorkDate() <= CreationDate_L then begin
+        //     if GuiAllowed() and (HideDialog_G = false) then
+        //         Message(StrSubstNo(PhysInvtHasToBeCreatedForLocationMsg, PhysInventoryManagement_PT."Location Code", CreationDate_L + 1));
+        //     exit;
+        // end;
 
         PhysInventoryManagement_PT.TestField("Phys. Inventory Date");
         PhysInventoryManagement_PT.TestField("Phys. Inventory Date Confirmed", true);
@@ -908,9 +909,40 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     var
         TempBlob_LC: Codeunit "Temp Blob";
         FileManagement_LC: Codeunit "File Management";
+        FileName_L: Text;
     begin
-        FileManagement_LC.BLOBImportWithFilter(TempBlob_LC, '', '', FileName_P, '');
-        ReadPhysInventoryFile(FileName_P, CreateNewRecording_P, PhysInvtOrderHeader_PT, PhysInvtRecordingHeader_PT, TempBlob_LC);
+        //FileManagement_LC.BLOBImportWithFilter(TempBlob_LC, '', '', FileName_P, '');
+        FileName_L := BLOBImportWithFilter_FN(TempBlob_LC, '', '', FileName_P, 'csv,txt'); // beterna FD 16.07.2021
+        ReadPhysInventoryFile(FileName_L, CreateNewRecording_P, PhysInvtOrderHeader_PT, PhysInvtRecordingHeader_PT, TempBlob_LC); // beterna FD 16.07.2021 FileName_P
+    end;
+
+    procedure BLOBImportWithFilter_FN(var TempBlob: Codeunit "Temp Blob"; DialogCaption: Text; Name: Text; FileFilter: Text; ExtFilter: Text): Text
+    var
+        NVInStream: InStream;
+        NVOutStream: OutStream;
+        UploadResult: Boolean;
+        ErrorMessage: Text;
+        FileManagement_LC: Codeunit "File Management";
+    begin
+        // beterna FD 16.07.2021 übernommen aus FileManagement
+        // ExtFilter examples: 'csv,txt' if you only accept *.csv and *.txt or '*.*' if you accept any extensions
+        ClearLastError;
+
+        // There is no way to check if NVInStream is null before using it after calling the
+        // UPLOADINTOSTREAM therefore if result is false this is the only way we can throw the error.
+        UploadResult := UploadIntoStream(DialogCaption, '', FileFilter, Name, NVInStream);
+        if UploadResult then
+            FileManagement_LC.ValidateFileExtension(Name, ExtFilter);
+        if UploadResult then begin
+            TempBlob.CreateOutStream(NVOutStream);
+            CopyStream(NVOutStream, NVInStream);
+            exit(Name);
+        end;
+        ErrorMessage := GetLastErrorText;
+        if ErrorMessage <> '' then
+            Error(ErrorMessage);
+
+        exit('');
     end;
 
     procedure ReadPhysInventoryFile(FileName_P: Text; CreateNewRecording_P: Boolean; PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; TempBlob_PC: Codeunit "Temp Blob")

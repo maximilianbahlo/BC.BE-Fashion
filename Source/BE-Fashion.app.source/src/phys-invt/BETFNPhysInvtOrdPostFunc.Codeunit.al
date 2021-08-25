@@ -4,8 +4,8 @@
 /// </summary>
 codeunit 5138699 "BET FN Phys Invt Ord Post Func"
 {
-    // beterna SKe 19.07.2019 - erstellt.
-
+    // SKe 19.07.2019 - erstellt.
+    // FD  16.07.2021 - #14998 Anpassung FillFNFieldsOnItemJnlPostLine() Mengenvalidierung.
 
     trigger OnRun()
     begin
@@ -47,11 +47,10 @@ codeunit 5138699 "BET FN Phys Invt Ord Post Func"
     end;
 
     procedure FillFNFieldsOnItemJnlPostLine(var ItemJournalLine: Record "Item Journal Line"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    var
     begin
         // beterna SKe 29.01.2020
         // Fill additional FN fields
-        ItemJournalLine.Validate(ItemJournalLine."Item No.");
-        ItemJournalLine.Validate(ItemJournalLine."Variant Code");
         ItemJournalLine."BET FN Gross Sales Price LCY" := PhysInvtOrderLine."BET FN Gross Sales Price LCY";
         ItemJournalLine."BET FN Valuation Price" := ItemJournalLine."BET FN Gross Sales Price LCY";
         ItemJournalLine."BET FN Retail Consignment Type" := PhysInvtOrderLine."BET FN Retail Consignment Type";  // Fashion BEDAV CZ 12.02.16			

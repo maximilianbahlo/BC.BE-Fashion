@@ -395,16 +395,19 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
                 Item_LT.SetFilter("Location Filter", ItemJournalBatch_LT."BET FN Location Code");
                 Item_LT.SetFilter("Date Filter", '..%1', ItemJournalBatch_LT."BET FN Inventory To Date");
                 Item_LT.SetFilter("No.", TempItem_LTT."No.");
+                // beterna FD 16.07.2021...
                 // beterna SKe 11.02.2020 .. not supported in AL #todo
                 // CalcQtyOnHand.SetPostingDateDocumentNo_FN(ItemJournalBatch_LT."Posting Date", ItemJournalBatch_LT."Document No.");
                 // CalcQtyOnHand.SetZeroQty_FN(false);
                 // CalcQtyOnHand.SetDontCreateLinesWithNoInv_FN(false);
-                Error('Not supported in BC/AL');
-            // .. beterna SKe 11.02.2020
-            // CalcQtyOnHand.SetTableView(Item_LT);
-            // CalcQtyOnHand.UseRequestPage(true);
-            // CalcQtyOnHand.RunModal();
-            // Clear(CalcQtyOnHand);
+                //Error('Not supported in BC/AL');
+                // .. beterna SKe 11.02.2020
+                CalcQtyOnHand.SetTableView(Item_LT);
+                CalcQtyOnHand.InitializeRequest(ItemJournalBatch_LT."BET FN Posting Date", ItemJournalBatch_LT."BET FN Document No", true, false); // beterna FD 16.07.2021
+                CalcQtyOnHand.UseRequestPage(FALSE); // beterna FD 16.07.2021 TRUE
+                CalcQtyOnHand.RunModal();
+                Clear(CalcQtyOnHand);
+            // ...beterna FD 16.07.2021
             until TempItem_LTT.Next() = 0;
         Window_L.Close();
     end;
