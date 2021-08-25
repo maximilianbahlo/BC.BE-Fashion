@@ -672,6 +672,165 @@ codeunit 92011 "BET FN Transfer Documents"
         until TransferReceiptLine.Next() = 0;
     end;
 
+    [Test]
+    [HandlerFunctions('PostedMessageHandler')]
+    procedure PostTransferOrderWithoutTransferWithIncomingBinsAndPartlyQty()
+    var
+        TransferHeader: Record "Transfer Header";
+        TransferLine: Record "Transfer Line";
+        InTransitLocation: Record Location;
+        FromLocation: Record Location;
+        ToLocation: Record Location;
+        ItemJournalLine: Record "Item Journal Line";
+        TransferReceiptHeader: Record "Transfer Receipt Header";
+        TransferReceiptLine: Record "Transfer Receipt Line";
+        TransferShipmentHeader: Record "Transfer Shipment Header";
+        TransferShipmentLine: Record "Transfer Shipment Line";
+        Bin: Record Bin;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        WarehouseEntry: Record "Warehouse Entry";
+        ILECountBeforePosting: Integer;
+        WhseEntryCountBeforePosting: Integer;
+        ILECountAfterPosting: Integer;
+        WhseEntryCountAfterPosting: Integer;
+    begin
+        // beterna SKe 04.06.2020
+        // [FEATURE] [Transfer]
+        // [SCENARIO] Post transfer order without transit location. Use bins in transfer-to location. Ship only the first line.
+        // [SCENARIO] Bug #15253
+
+        Initialize_FN();
+        LibrarySales.SetStockoutWarning(false);
+
+        // [GIVEN] Create from-location
+        LibraryWarehouse.CreateLocationWMS(FromLocation, false, false, false, false, false);
+
+        // [GIVEN] Create to-location with bins mandatory
+        LibraryWarehouse.CreateLocationWMS(ToLocation, true, false, false, false, false);
+
+        // [GIVEN] Create transfer order
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
+
+        // [GIVEN] Add inventory to from location
+        TransferLine.Reset();
+        TransferLine.SetRange("Document No.", TransferHeader."No.");
+        TransferLine.FindSet();
+        repeat
+            // create bin for to-location
+            LibraryWarehouse.CreateBin(Bin, ToLocation.Code, LibraryUtility.GenerateGUID(), '', '');
+
+            // add stock
+            Clear(ItemJournalLine);
+            LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, TransferLine."Item No.", FromLocation.Code, '', TransferLine.Quantity);
+            ItemJournalLine.Validate("Variant Code", TransferLine."Variant Code");
+            ItemJournalLine.Modify();
+            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+
+            // add bin to line
+            TransferLine.Validate("Transfer-To Bin Code", Bin.Code);
+            TransferLine.Modify();
+        until TransferLine.Next() = 0;
+
+        // save no. of entries before posting
+        ItemLedgerEntry.Reset();
+        ILECountBeforePosting := ItemLedgerEntry.Count();
+        WarehouseEntry.Reset();
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
+
+        // [GIVEN] Set Qty. to ship = 1 only in the first line
+        TransferLine.Reset();
+        TransferLine.SetRange("Document No.", TransferHeader."No.");
+        TransferLine.FindSet();
+        TransferLine.Validate("Qty. to Ship", 1);
+        TransferLine.Modify();
+        TransferLine.Next();
+        repeat
+            TransferLine.Validate("Qty. to Ship", 0);
+            TransferLine.Modify();
+        until TransferLine.Next() = 0;
+
+        // [WHEN] post transfer order without transfer
+        TransferHeader.SetHideValidationDialog(true);
+        LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+        PostTransferOrderWithoutTransfer(TransferHeader);
+
+        // [THEN] Transfer shipment/receipt with ILE must exist and ILE. WE must only exist for the receipt.
+        TransferShipmentHeader.Reset();
+        TransferShipmentHeader.SetRange("Transfer Order No.", TransferHeader."No.");
+        Assert.RecordIsNotEmpty(TransferShipmentHeader);
+
+        TransferShipmentLine.Reset();
+        TransferShipmentLine.SetRange("Transfer Order No.", TransferHeader."No.");
+        TransferShipmentLine.SetFilter(Quantity, '>%1', 0);
+        TransferShipmentLine.FindSet();
+        repeat
+            // Check ILEs
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
+            ItemLedgerEntry.SetRange("Item No.", TransferShipmentLine."Item No.");
+            ItemLedgerEntry.SetRange("Variant Code", TransferShipmentLine."Variant Code");
+            ItemLedgerEntry.SetRange("Location Code", TransferShipmentLine."Transfer-from Code");
+            ItemLedgerEntry.SetRange(Quantity, TransferShipmentLine.Quantity * (-1));
+            Assert.RecordIsNotEmpty(ItemLedgerEntry);
+
+            // Check WE
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Bin Code", TransferShipmentLine."Transfer-from Bin Code");
+            WarehouseEntry.SetRange("Source No.", TransferShipmentLine."Transfer Order No.");
+            WarehouseEntry.SetRange("Source Line No.", TransferShipmentLine."Line No.");
+            WarehouseEntry.SetRange("Item No.", TransferShipmentLine."Item No.");
+            WarehouseEntry.SetRange("Variant Code", TransferShipmentLine."Variant Code");
+            WarehouseEntry.SetRange("Location Code", TransferShipmentLine."Transfer-from Code");
+            WarehouseEntry.SetRange(Quantity, TransferShipmentLine.Quantity * (-1));
+            Assert.RecordIsEmpty(WarehouseEntry);
+        until TransferShipmentLine.Next() = 0;
+
+        TransferReceiptHeader.Reset();
+        TransferReceiptHeader.SetRange("Transfer Order No.", TransferHeader."No.");
+        Assert.RecordIsNotEmpty(TransferReceiptHeader);
+
+        TransferReceiptLine.Reset();
+        TransferReceiptLine.SetRange("Transfer Order No.", TransferHeader."No.");
+        TransferReceiptLine.SetFilter(Quantity, '>%1', 0);
+        TransferReceiptLine.FindSet();
+        repeat
+            // Check ILEs
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
+            ItemLedgerEntry.SetRange("Item No.", TransferReceiptLine."Item No.");
+            ItemLedgerEntry.SetRange("Variant Code", TransferReceiptLine."Variant Code");
+            ItemLedgerEntry.SetRange("Location Code", TransferReceiptLine."Transfer-to Code");
+            ItemLedgerEntry.SetRange(Quantity, TransferReceiptLine.Quantity);
+            Assert.RecordIsNotEmpty(ItemLedgerEntry);
+
+            // Check WE
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Bin Code", TransferReceiptLine."Transfer-To Bin Code");
+            WarehouseEntry.SetRange("Source No.", TransferReceiptLine."Transfer Order No.");
+            WarehouseEntry.SetRange("Source Line No.", TransferReceiptLine."Line No.");
+            WarehouseEntry.SetRange("Item No.", TransferReceiptLine."Item No.");
+            WarehouseEntry.SetRange("Variant Code", TransferReceiptLine."Variant Code");
+            WarehouseEntry.SetRange("Location Code", TransferReceiptLine."Transfer-to Code");
+            WarehouseEntry.SetRange(Quantity, TransferReceiptLine.Quantity);
+            Assert.RecordIsNotEmpty(WarehouseEntry);
+        until TransferReceiptLine.Next() = 0;
+
+        // save no. of entries after posting
+        ItemLedgerEntry.Reset();
+        ILECountAfterPosting := ItemLedgerEntry.Count();
+        WarehouseEntry.Reset();
+        WhseEntryCountAfterPosting := WarehouseEntry.Count();
+
+        // [THEN] Es dürfen nur Posten für die 1. Transfer Line gebucht sein
+        ItemLedgerEntry.Reset();
+        IF NOT Assert.Compare(ILECountBeforePosting + 2, ILECountAfterPosting) THEN // 1 transfer line -> 2 Posten (Ausgang/Eingang)
+            ERROR('Anzahl Posten abweichend');
+
+        WarehouseEntry.Reset();
+        IF NOT Assert.Compare(WhseEntryCountBeforePosting + 1, WhseEntryCountAfterPosting) THEN // 1 transfer line -> 1 Posten (nur Eingang)
+            ERROR('Anzahl Posten abweichend');
+    end;
+
     #region helpers
 
     procedure PostTransferOrderWithoutTransfer(var TransferHeader: Record "Transfer Header")

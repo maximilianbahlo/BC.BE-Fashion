@@ -20,7 +20,7 @@ codeunit 92010 "BET FN Library - Transfer"
         Counter: Integer;
     begin
         LibraryWarehouse.CreateTransferHeader(TransferHeader, FromLocation, ToLocation_P, InTransitLocation_P);
-        FOR Counter := 1 TO 1 + LibraryRandom.RandInt(8) DO BEGIN
+        FOR Counter := 1 TO 2 + LibraryRandom.RandInt(8) DO BEGIN
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
             IF PostTransfer_P THEN

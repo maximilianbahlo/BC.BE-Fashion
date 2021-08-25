@@ -4,22 +4,21 @@
 /// </summary>
 codeunit 5079345 "BET FN TransfOrd Without Trans"
 {
-    // Fashion NOS: alte Funktion (UpdateReplacement) gelöscht
-    // Fashion WHS PSB - Warehouse Entries im Stapel buchen
-    // 
-    // BEDAV MTH 26.04.13 Keine akt. Artikelposten, wenn Umlagerung aus Sollbestandsnachsortierung
-    // BEDAV USC 11.10.13 in Funktion PostItemJnlLine auch Feld "Dimension Set ID" füllen
-    // Fashion DIM FL 29.09.14 DIM vom Lagerort
-    // Fashion FL 29.09.14 Brutto VK-Preis
-    // BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe mit durchbuchen
-    // BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen
-    // BEDAV TK 08.07.2015 Ticket 459 Sourcefelder durchbuchen
-    // BEDAV SF 30.05.16 Source Felder auf Köpfe
-    // Fashion BEDAV TJ 08.02.17 Innercompany Umlagerungen, die über VK- und EK-Rechnung gehen müssen
-    // beterna DAN 08.11.17 Artikelpostenverbindung für Umlagerungseingang schreiben und Reservierungsposten löschen nach Buchung
-    // beterna USC 21.03.18 notwendige Anpassungen nach Upgrade auf NAV 2018
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-    // beterna CLI 04.07.2019 Code-Isolierung: FN-Code auskommentiert
+
+    // MTH 26.04.2013 - Keine akt. Artikelposten, wenn Umlagerung aus Sollbestandsnachsortierung.
+    // USC 11.10.2013 - in Funktion PostItemJnlLine auch Feld "Dimension Set ID" füllen.
+    // FL  29.09.2014 - DIM vom Lagerort.
+    // FL  29.09.2014 - Brutto VK-Preis.
+    // CZ  22.04.2015 Geschäftsbuchungsgruppe mit durchbuchen.
+    // TK  30.06.2015 - Ticket 459 Sourcefelder durchbuchen.
+    // TK  08.07.2015 - Ticket 459 Sourcefelder durchbuchen.
+    // SF  30.05.2016 - Source Felder auf Köpfe.
+    // TJ  08.02.2017 - Innercompany Umlagerungen, die über VK- und EK-Rechnung gehen müssen.
+    // DAN 08.11.2017 - Artikelpostenverbindung für Umlagerungseingang schreiben und Reservierungsposten löschen nach Buchung.
+    // USC 21.03.2018 - notwendige Anpassungen nach Upgrade auf NAV 2018.
+    // CLI 09.12.2018 - Code im Zuge Upgrade BC 130 CU1 auskommentiert.
+    // CLI 04.07.2019 - Code-Isolierung: FN-Code auskommentiert.
+    // SKe 25.08.2021 - Bug #15253 Do not post whse entries for transfer lines with qty. to ship = 0.
 
     Permissions = TableData "Item Entry Relation" = i;
     TableNo = "Transfer Header";
@@ -322,6 +321,9 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
                 if TransferLine_PT."Qty. to Receive" > 0 then begin
                     OriginalQuantity_G := TransferLine_PT."Qty. to Receive";
                     OriginalQuantityBase_G := TransferLine_PT."Qty. to Receive (Base)";
+                end else begin
+                    Clear(OriginalQuantity_G);
+                    Clear(OriginalQuantityBase_G);
                 end;
 
                 if TransferLine_PT."Item No." <> '' then begin
