@@ -273,7 +273,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <returns>Corresponding Price Source Type</returns>
     procedure SalesTypeToPriceSourceType(SalesPriceType: Enum "Sales Price Type"): Enum "Price Source Type"
     var
-        PriceListMissingErr: Label 'No corresponding Price Source Type found for Sales Price Type %1', Comment = '%1 Sales Price Type.';
+        PriceListMissingErr: Label 'No corresponding Price Source Type found for Sales Price Type %1.', Comment = '%1 Sales Price Type.';
     begin
         case SalesPriceType of
             SalesPriceType::"Customer":

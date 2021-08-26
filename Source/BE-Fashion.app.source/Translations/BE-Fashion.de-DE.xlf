@@ -78778,8 +78778,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Results Pr Lvl Analy  - Field Inventory Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 53588178 - Field 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Results Pr Lvl Analy  - Field Item Category - Property Caption</note>
         </trans-unit>
@@ -79600,8 +79601,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Rslts Chief Exectv Info - Field Gross Sales Amount Old - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 173334313 - Field 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Rslts Chief Exectv Info - Field Item Category - Property Caption</note>
         </trans-unit>
@@ -80134,8 +80136,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Rslts Sales Ord Analy  - Field Document No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2142272861 - Field 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Rslts Sales Ord Analy  - Field Item Category - Property Caption</note>
         </trans-unit>
@@ -98315,7 +98318,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 472568925 - Method 3534827957 - NamedType 2294161522" size-unit="char" translate="yes" xml:space="preserve">
           <source>No corresponding Price Source Type found for Sales Price Type %1</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kein entsprechender Preisherkunftsyp gefunden für Verkaufspreistyp % 1.</target>
           <note from="Developer" annotates="general" priority="2">%1 Sales Price Type.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Helpers - Price Calc - Method SalesTypeToPriceSourceType - NamedType PriceListMissingErr</note>
         </trans-unit>
@@ -101219,7 +101222,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3853409242 - Method 2194820950 - NamedType 3109817439" size-unit="char" translate="yes" xml:space="preserve">
           <source>No location selected</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kein Lagerort ausgewählt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Put Away Mgt - Method ScanLocation - NamedType NoLocationSelected</note>
         </trans-unit>
@@ -113333,7 +113336,7 @@
         </trans-unit>
         <trans-unit id="Page 4259176588 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability List - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -114929,7 +114932,7 @@
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -115745,7 +115748,7 @@
         </trans-unit>
         <trans-unit id="Page 3289859373 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -116686,14 +116689,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300110 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 715929918 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300111 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 715929918 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300111 - Property Caption</note>
         </trans-unit>
@@ -116914,14 +116919,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 3435539207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Orders - Property Caption</note>
         </trans-unit>
@@ -117371,7 +117378,7 @@
         </trans-unit>
         <trans-unit id="Page 1823209591 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -118000,14 +118007,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300013 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 2323373818 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300014 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 2323373818 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300014 - Property Caption</note>
         </trans-unit>
@@ -118228,14 +118237,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 3435539207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Orders - Property Caption</note>
         </trans-unit>
@@ -121205,7 +121216,7 @@
         </trans-unit>
         <trans-unit id="Page 3087284770 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Ln Item Subp - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -128320,14 +128331,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action List all Distributions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2599503177 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2599503177 - Action 3435539207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action Orders - Property Caption</note>
         </trans-unit>
@@ -132317,7 +132330,7 @@
         </trans-unit>
         <trans-unit id="Page 2230711678 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Item Category Conv - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -132365,7 +132378,7 @@
         </trans-unit>
         <trans-unit id="Page 2829508358 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Item Information - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -137681,7 +137694,7 @@
         </trans-unit>
         <trans-unit id="Page 4219630602 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Items By Vendor - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -142409,7 +142422,7 @@
         </trans-unit>
         <trans-unit id="Page 3721632649 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Statistic Entrs - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -147815,7 +147828,7 @@
         </trans-unit>
         <trans-unit id="Page 70778287 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Identification Card - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -148210,14 +148223,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV - Control Document Creation Time - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3854949863 - Control 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Document No.</source>
-          <target state="translated">Gibt 'Belegnummer' an.</target>
+          <source>Specifies the number of the last created warehouse receipt.</source>
+          <target state="translated">Gibt die Nummer des zuletzt erstellten Wareneingangs an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV - Control Document No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3854949863 - Control 2960574539 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Posted Document No.</source>
-          <target state="translated">Gibt 'Gebuchte Belegnr.' an.</target>
+          <source>Specifies the number of the last posted warehouse receipt.</source>
+          <target state="translated">Gibt die Nummer des zuletzt erstellten Gebuchten Wareneingangs an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV - Control Posted Document No. - Property ToolTip</note>
         </trans-unit>
@@ -149260,8 +149275,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV List - Control Document created - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 942532913 - Control 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Document No.</source>
-          <target state="translated">Gibt 'Belegnummer' an.</target>
+          <source>Specifies the number of the last created warehouse receipt.</source>
+          <target state="translated">Gibt die Nummer des zuletzt erstellten Wareneingangs an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV List - Control Document No. - Property ToolTip</note>
         </trans-unit>
@@ -149350,8 +149366,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV List - Control No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 942532913 - Control 2960574539 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Posted Document No.</source>
-          <target state="translated">Gibt 'Gebuchte Belegnr.' an.</target>
+          <source>Specifies the number of the last posted warehouse receipt.</source>
+          <target state="translated">Gibt die Nummer des zuletzt erstellten Gebuchten Wareneingangs an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV List - Control Posted Document No. - Property ToolTip</note>
         </trans-unit>
@@ -163907,7 +163924,7 @@
         </trans-unit>
         <trans-unit id="Page 3713000362 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Season Ctrlg Mtx - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -166583,7 +166600,7 @@
         </trans-unit>
         <trans-unit id="Page 2095332238 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -166967,7 +166984,7 @@
         </trans-unit>
         <trans-unit id="Page 2095332238 - Control 466889537 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Control &lt;Item Category Code_2&gt; - Property ToolTip</note>
         </trans-unit>
@@ -167614,14 +167631,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Line Discounts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 3435539207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Orders - Property Caption</note>
         </trans-unit>
@@ -167837,7 +167856,7 @@
         </trans-unit>
         <trans-unit id="Page 3089639528 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -168514,14 +168533,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Line Discounts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 3435539207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Orders - Property Caption</note>
         </trans-unit>
@@ -169385,7 +169406,7 @@
         </trans-unit>
         <trans-unit id="Page 1752495813 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix Rstkg - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -170033,7 +170054,7 @@
         </trans-unit>
         <trans-unit id="Page 2782122011 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Rstkg Lns - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -172229,7 +172250,7 @@
         </trans-unit>
         <trans-unit id="Page 3968919443 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Category Size Runs - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -172439,7 +172460,7 @@
         </trans-unit>
         <trans-unit id="Page 1439072982 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Category Vendor - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -175901,7 +175922,7 @@
         </trans-unit>
         <trans-unit id="Page 3284511844 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -176975,7 +176996,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -186299,7 +186320,7 @@
         </trans-unit>
         <trans-unit id="Page 2782619524 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -187264,14 +187285,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300081 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1172341651 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300082 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1172341651 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300082 - Property Caption</note>
         </trans-unit>
@@ -187528,14 +187551,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3435539207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Orders - Property Caption</note>
         </trans-unit>
@@ -187859,7 +187884,7 @@
         </trans-unit>
         <trans-unit id="Page 1903335170 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -187996,14 +188021,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Action1117300091 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 359540836 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Action1117300092 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 359540836 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Action1117300092 - Property Caption</note>
         </trans-unit>
@@ -189004,14 +189031,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 3435539207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Orders - Property Caption</note>
         </trans-unit>
@@ -190967,7 +190996,7 @@
         </trans-unit>
         <trans-unit id="Page 3420766374 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN NOS Correction Factor - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -191279,7 +191308,7 @@
         </trans-unit>
         <trans-unit id="Page 3814430411 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN NOS Proposal Line List - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -193505,7 +193534,7 @@
         </trans-unit>
         <trans-unit id="Page 3233625584 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Proposal Lines - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -193817,7 +193846,7 @@
         </trans-unit>
         <trans-unit id="Page 2578699802 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Proposal Subpage - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -197081,7 +197110,7 @@
         </trans-unit>
         <trans-unit id="Page 593975868 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT INVRPT Entries - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -200435,7 +200464,7 @@
         </trans-unit>
         <trans-unit id="Page 3037148895 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT SLSRPT Entries - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -200645,7 +200674,7 @@
         </trans-unit>
         <trans-unit id="Page 3522566307 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT SLSRPT Entry List - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -206501,7 +206530,7 @@
         </trans-unit>
         <trans-unit id="Page 3440872005 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal Lines - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -217631,7 +217660,7 @@
         </trans-unit>
         <trans-unit id="Page 4093867805 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Pr Mgt Dtl Lns - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -217949,7 +217978,7 @@
         </trans-unit>
         <trans-unit id="Page 1420528751 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Price Mgt Subp - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -218729,7 +218758,7 @@
         </trans-unit>
         <trans-unit id="Page 3281429607 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Dtl Lns - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -219485,7 +219514,7 @@
         </trans-unit>
         <trans-unit id="Page 2069114049 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Subpage - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -222185,7 +222214,7 @@
         </trans-unit>
         <trans-unit id="Page 984671895 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Product Planning - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -222263,7 +222292,7 @@
         </trans-unit>
         <trans-unit id="Page 269559905 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Product Planning List - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -224537,7 +224566,7 @@
         </trans-unit>
         <trans-unit id="Page 1431675354 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Lines Selctn - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -226289,7 +226318,7 @@
         </trans-unit>
         <trans-unit id="Page 3486935997 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Order Lines - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -226997,7 +227026,7 @@
         </trans-unit>
         <trans-unit id="Page 2895037145 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Stats Entrs - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -229817,7 +229846,7 @@
         </trans-unit>
         <trans-unit id="Page 1210548806 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Regd Invt Rstkg Lns - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -230705,7 +230734,7 @@
         </trans-unit>
         <trans-unit id="Page 807840089 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Related Items FactBox - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -237310,8 +237339,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Selctn Lt - Action Sales Reservation Avail. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2378900221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order Statistic</source>
+          <source>Sales Order Statistic</source>
           <target state="translated">Verkaufsauftragsstatistik</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Statistic - Property Caption</note>
         </trans-unit>
@@ -237395,7 +237425,7 @@
         </trans-unit>
         <trans-unit id="Page 2378900221 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Statistic - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -245110,8 +245140,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Whse Shpt StatsDtl - Control Colour - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3051227914 - Control 3611330188 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Code</source>
-          <target state="translated">Farbcode</target>
+          <source>Colour</source>
+          <target state="translated">Farbe</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Whse Shpt StatsDtl - Control Colour - Property Caption</note>
         </trans-unit>
@@ -245279,7 +245310,7 @@
         </trans-unit>
         <trans-unit id="Page 2329529606 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sets - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -245855,7 +245886,7 @@
         </trans-unit>
         <trans-unit id="Page 148284005 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assgd - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -248345,7 +248376,7 @@
         </trans-unit>
         <trans-unit id="Page 79313133 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Stock Depr Item Cat - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -248405,7 +248436,7 @@
         </trans-unit>
         <trans-unit id="Page 1448263909 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Stock Depr Item Cat Lt - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -248447,7 +248478,7 @@
         </trans-unit>
         <trans-unit id="Page 948302631 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Stock Depr Item Cat Prd - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -248519,7 +248550,7 @@
         </trans-unit>
         <trans-unit id="Page 565139568 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Stock Item Cat Seas - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -249245,7 +249276,7 @@
         </trans-unit>
         <trans-unit id="Page 4074343741 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Stocktaking Depr Invt - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -260009,7 +260040,7 @@
         </trans-unit>
         <trans-unit id="Page 1781601314 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -260176,14 +260207,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Action5079265 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 2101692329 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Action5079266 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 2101692329 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Action5079266 - Property Caption</note>
         </trans-unit>
@@ -260992,14 +261025,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 3435539207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Orders - Property Caption</note>
         </trans-unit>
@@ -261623,7 +261658,7 @@
         </trans-unit>
         <trans-unit id="Page 2200712659 - Control 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Control Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -261694,14 +261729,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action &amp;Purchases - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2200712659 - Action 3117349294 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action Action5079250 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2200712659 - Action 3117349294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Purchase Orders</source>
+          <target state="translated">Einkaufsbestellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action Action5079250 - Property Caption</note>
         </trans-unit>
@@ -262450,14 +262487,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action Line Discounts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2200712659 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2200712659 - Action 3435539207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Orders</source>
-          <target state="translated">Aufträge</target>
+          <source>Sales Orders</source>
+          <target state="translated">Verkaufsaufträge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action Orders - Property Caption</note>
         </trans-unit>
@@ -263961,6 +264000,42 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Zone Group - Action AllocatedZones - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1435255274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>test</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1435255274 - Control 2910931933 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Agent No. field</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page test - Control BET FN Agent No - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1435255274 - Control 825295928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Amount to invoice inc VAT(LCY) field</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page test - Control BET FN Amt To Inv Incl VAT LCY - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1435255274 - Control 2249136024 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Customer Block Reason Code field</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page test - Control BET FN Customer Block Rsn Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1435255274 - Control 3262305906 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Discount Type field</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page test - Control BET FN Discount Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1435255274 - Control 674455676 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the From Return Order field</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page test - Control BET FN From Return Order No - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Report 1085272991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ReportName</source>
           <target state="translated">ReportName</target>
@@ -264562,8 +264637,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Brief Info By Mth - Control Item Category - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 517987015 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Brief Info By Mth - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -265396,8 +265472,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Chief Executive Info - Control Item - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2549241264 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Chief Executive Info - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -266578,8 +266655,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Daily Sales Comparison - Control Item - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3930020469 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Daily Sales Comparison - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -268342,8 +268420,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Net Sales Daily Analy  - Control Item Category - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 2569347810 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Net Sales Daily Analy  - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -268888,8 +268967,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Order Analysis - Control Item - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2454573633 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Order Analysis - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -271114,8 +271194,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Price Level Analysis - Control Item - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3380557798 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Price Level Analysis - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -272506,8 +272587,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Purchase Invt Per Vend - Control Only Sum - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1352342878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order</source>
-          <target state="translated">Reihenfolge </target>
+          <source>Purchase Order</source>
+          <target state="translated">Einkaufsbestellung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Purchase Order Fashion - Property Caption</note>
         </trans-unit>
@@ -274942,8 +275024,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Analysis Item - Control Item Category - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 3067294240 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Analysis Item - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -275284,8 +275367,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Analysis Item Pic - Control Item - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3261106082 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Analysis Item Pic - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -276868,8 +276952,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Analysis - Control Item - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3424475929 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Analysis - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -278608,8 +278693,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Short Term Profit - Control Item - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2589354395 - Control 1487222247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Category Code</source>
-          <target state="translated">Artikelkategoriencode</target>
+          <source>Item Category</source>
+          <target state="translated">Artikelkategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Short Term Profit - Control Item Category - Property Caption</note>
         </trans-unit>
@@ -281561,7 +281647,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 1457513754 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1692605088">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Bin Content Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -281645,7 +281731,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2078811776 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1971558487">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Bin Content List Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -281717,7 +281803,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 4260158895 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4254209057">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Bin Contents Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -282839,7 +282925,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 4141020805 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4260588318">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Bin Content Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -284453,7 +284539,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3272639460 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Ledger Entries Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -287801,7 +287887,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 336693892 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2070474202">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Production BOM Lns Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -289985,7 +290071,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -294005,7 +294091,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3423201261 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2513602899">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Value Entries Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -294797,7 +294883,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2270131370 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 520771611">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-l10n">Gibt den Artikelkategoriencode an.</target>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Jnl Lns Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -309562,7 +309648,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cue Ext - Field BET FN Sales Orders All - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4205580619 - Field 3720158142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 388441093">
-          <source>Orders - Open</source>
+          <source>Sales Orders - Open</source>
           <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cue Ext - Field BET FN Sales Orders Open - Property Caption</note>
@@ -316841,7 +316927,7 @@
         </trans-unit>
         <trans-unit id="Enum 3684843598 - EnumValue 3396949185 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Multi Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Multi-Order</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Picking Type - EnumValue Multi Order - Property Caption</note>
         </trans-unit>
@@ -316853,7 +316939,7 @@
         </trans-unit>
         <trans-unit id="Enum 3684843598 - EnumValue 1249798208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Single Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einzelauftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Picking Type - EnumValue Single Order - Property Caption</note>
         </trans-unit>
