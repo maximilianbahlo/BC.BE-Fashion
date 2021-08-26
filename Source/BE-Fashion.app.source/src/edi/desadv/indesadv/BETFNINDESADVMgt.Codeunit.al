@@ -5,10 +5,11 @@
 /// </summary>
 codeunit 5079467 "BET FN IN DESADV Mgt"
 {
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
-    // beterna BL 10.05.2017 : Fkt. UpdateEAN,SetIgnoreLine (#820)
-    // beterna BL 30.07.2018 :Ignore Line beachten
-    // beterna CLI 09.08.19 Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. CreateWhseReceiptLines)
+    // YB  30.11.2016 - Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758).
+    // BL  10.05.2017 - Fkt. UpdateEAN,SetIgnoreLine (#820).
+    // BL  30.07.2018 - Ignore Line beachten.
+    // CLI 09.08.2019 - Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. CreateWhseReceiptLines).
+    // SKe 26.08.2021 - FN Ticket 1581 #15200.
 
 
     trigger OnRun()
@@ -668,7 +669,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_LT.Reset();
         INDESADVLine_LT.SetCurrentKey("Delivery Receipt No. (int.)", "Vendor Order No.", "Customer Order No.", "GLN Consignee", "Purchase Order No. (int.)", "Purchase Order Line No. (int.)", "EAN (internal)");
         INDESADVLine_LT.SetRange("Document No.", INDESADVHeader_PT."No.");
-        INDESADVLine_LT.SetRange("Ignore Line", true); // beterna BL 30.07.2018
+        INDESADVLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
         if INDESADVLine_LT.FindSet() then begin
             repeat
 
@@ -1099,38 +1100,40 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
 
                     //Erstellung des WE-Kopfes mit Funktion aus Report 5753 + Holen des WE-Kopfes....
-                    // beterna SKe 11.02.2020 ... #todo not supported in BC/AL
-                    // GetSourceDocuments_LR.SetWhseRequest_FN(WhseRqst_LT);
-                    // GetSourceDocuments_LR.CreateReceiptHeader;
+                    Clear(GetSourceDocuments_LR);
+                    GetSourceDocuments_LR.UseRequestPage(false);
+                    GetSourceDocuments_LR.SetTableView(WhseRqst_LT);
+                    GetSourceDocuments_LR.SetHideDialog(true);
+                    GetSourceDocuments_LR.SetSuppressCommit(true);
+                    GetSourceDocuments_LR.RunModal(); // Damit Warehouse Request gesetzt ist
+                    GetSourceDocuments_LR.CreateReceiptHeader();
+                    GetSourceDocuments_LR.GetLastReceiptHeader(WarehouseReceiptHeader_LT);
 
-                    // beterna KWE 10.03.20 ... Dummy
-                    WhseRqst_LT."Completely Handled" := WhseRqst_LT."Completely Handled";
-                    Error('not supported in BC/AL');
-                    // ... beterna SKe 11.02.2020 ...
-                    // GetSourceDocuments_LR.GetLastReceiptHeader(WarehouseReceiptHeader_LT);
 
+                    WarehouseReceiptHeader_LT."BET FN Expected Receipt Date" := INDESADVHeader_PT."Delivery Receipt Date (int.)";
+                    WarehouseReceiptHeader_LT."Posting Date" := INDESADVHeader_PT."Delivery Receipt Date (int.)";
 
-                    // WarehouseReceiptHeader_LT."Expected Receipt Date" := INDESADVHeader_PT."Delivery Receipt Date (int.)";
-                    // WarehouseReceiptHeader_LT."Posting Date" := INDESADVHeader_PT."Delivery Receipt Date (int.)";
+                    WarehouseReceiptHeader_LT."Vendor Shipment No." := INDESADVLine_PT."Delivery Receipt No. (int.)";
 
-                    // WarehouseReceiptHeader_LT."Vendor Shipment No." := INDESADVLine_PT."Delivery Receipt No. (int.)";
+                    WarehouseReceiptHeader_LT."BET FN Source Type" := Database::"BET FN IN DESADV Header";
+                    WarehouseReceiptHeader_LT."BET FN Source No" := INDESADVHeader_PT."No.";
+                    WarehouseReceiptHeader_LT."BET FN Source Subtype" := 0;
 
-                    // WarehouseReceiptHeader_LT."Source Type" := Database::"IN DESADV Header";
-                    // WarehouseReceiptHeader_LT."Source No." := INDESADVHeader_PT."No.";
-                    // WarehouseReceiptHeader_LT."Source Subtype" := 0;
+                    WarehouseReceiptHeader_LT.Modify();
 
-                    // WarehouseReceiptHeader_LT.Modify();
-
-                    // Clear(TempINDESADVLine_LTT);
-                    // TempINDESADVLine_LTT.Init();
-                    // TempINDESADVLine_LTT.TransferFields(INDESADVLine_PT);
-                    // TempINDESADVLine_LTT.Insert();
+                    Clear(TempINDESADVLine_LTT);
+                    TempINDESADVLine_LTT.Init();
+                    TempINDESADVLine_LTT.TransferFields(INDESADVLine_PT);
+                    TempINDESADVLine_LTT.Insert();
                 end;
 
                 //Erstellung der WE-Zeilen
                 CreateWhseReceiptLines(INDESADVHeader_PT, INDESADVLine_PT, WarehouseReceiptHeader_LT);
 
             until INDESADVLine_PT.Next() = 0;
+
+            // Letzte WE-Nummer auf dem IN DESADV Kopf hinterlegen
+            INDESADVHeader_PT."Document No." := WarehouseReceiptHeader_LT."No.";
         end;
     end;
 

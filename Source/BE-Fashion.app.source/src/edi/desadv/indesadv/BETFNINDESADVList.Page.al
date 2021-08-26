@@ -50,12 +50,12 @@ page 5079495 "BET FN IN DESADV List"
                 field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    Tooltip = 'Specifies the number of the last created warehouse receipt.';
                 }
                 field("Posted Document No."; Rec."Posted Document No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Posted Document No.';
+                    Tooltip = 'Specifies the number of the last posted warehouse receipt.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
