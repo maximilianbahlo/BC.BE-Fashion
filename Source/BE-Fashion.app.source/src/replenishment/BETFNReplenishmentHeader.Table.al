@@ -94,7 +94,7 @@ table 5079396 "BET FN Replenishment Header"
         field(7; "Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Purchase Order Date';
         }
         field(8; "Purchaser Code"; Code[20])
         {

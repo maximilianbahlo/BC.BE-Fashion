@@ -244,7 +244,7 @@ table 5232715 "BET FN Picking Proposal Line"
         field(35; "Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Sales Order Date';
         }
         field(36; "Order Type (variable)"; Code[10])
         {

@@ -286,7 +286,7 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
         field(5079376; "BET FN Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Sales Order Date';
         }
         field(5079377; "BET FN Canceled"; Boolean)
         {

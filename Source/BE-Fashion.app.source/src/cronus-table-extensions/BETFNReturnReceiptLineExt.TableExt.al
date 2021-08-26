@@ -260,7 +260,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         field(5079376; "BET FN Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Sales Order Date';
         }
         field(5079377; "BET FN Canceled"; Boolean)
         {

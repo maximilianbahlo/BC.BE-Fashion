@@ -436,7 +436,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         field(5079376; "BET FN Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Sales Order Date';
         }
         field(5079377; "BET FN Canceled"; Boolean)
         {

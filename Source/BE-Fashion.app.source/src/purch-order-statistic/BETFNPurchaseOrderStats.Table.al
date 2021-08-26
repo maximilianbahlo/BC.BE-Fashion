@@ -126,7 +126,7 @@ table 5079410 "BET FN Purchase Order Stats"
         field(74; "Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Purchase Order Date';
         }
         field(80; Status; Enum "Purchase Document Status")
         {

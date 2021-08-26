@@ -171,7 +171,7 @@ table 5232717 "BET FN Picking Prpsl Ln Arch"
         field(35; "Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Sales Order Date';
         }
         field(36; "Order Type (variable)"; Code[10])
         {

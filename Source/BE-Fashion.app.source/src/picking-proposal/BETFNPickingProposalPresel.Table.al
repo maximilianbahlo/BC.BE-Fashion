@@ -73,7 +73,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(14; "Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Sales Order Date';
         }
         field(15; "Shipment Date"; Date)
         {

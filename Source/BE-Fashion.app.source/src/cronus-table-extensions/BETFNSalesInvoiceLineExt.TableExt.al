@@ -269,7 +269,7 @@ tableextension 5232706 "BET FN Sales Invoice Line Ext" extends "Sales Invoice Li
         field(5079376; "BET FN Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Sales Order Date';
         }
         field(5079377; "BET FN Canceled"; Boolean)
         {

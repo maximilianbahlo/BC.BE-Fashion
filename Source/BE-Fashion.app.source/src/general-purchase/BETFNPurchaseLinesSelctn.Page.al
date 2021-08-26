@@ -88,8 +88,8 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 field("Order Date Filter"; OrderDateFilter_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Date Filter.';
-                    Caption = 'Order Date Filter';
+                    Tooltip = 'Specifies the Purchase Order Date Filter.';
+                    Caption = 'Purchase Order Date Filter';
 
                     trigger OnValidate()
                     begin

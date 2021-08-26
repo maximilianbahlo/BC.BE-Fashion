@@ -188,7 +188,7 @@ table 5079411 "BET FN Sales Order Statistic"
         field(75; "Order Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Date';
+            Caption = 'Sales Order Date';
         }
         field(100; Quantity; Decimal)
         {
