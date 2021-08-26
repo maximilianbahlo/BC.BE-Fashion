@@ -22,7 +22,7 @@ report 5079320 "BET FN Purchase Order Fashion"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseOrderFN.rdlc';
 
-    Caption = 'Order';
+    Caption = 'Purchase Order';
     PreviewMode = PrintLayout;
 
     dataset

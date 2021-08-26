@@ -1224,8 +1224,8 @@ page 5079217 "BET FN Bundle Card"
                     action(Orders)
                     {
                         ApplicationArea = All;
-                        Caption = 'Orders';
-                        Tooltip = 'Orders';
+                        Caption = 'Sales Orders';
+                        Tooltip = 'Sales Orders';
                         Image = "Order";
                         RunObject = Page "Sales Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1417,8 +1417,8 @@ page 5079217 "BET FN Bundle Card"
                     action(Action1117300111)
                     {
                         ApplicationArea = All;
-                        Caption = 'Orders';
-                        Tooltip = 'Orders';
+                        Caption = 'Purchase Orders';
+                        Tooltip = 'Purchase Orders';
                         Image = Document;
                         RunObject = Page "Purchase Orders";
                         RunPageLink = Type = CONST(Item),

@@ -1139,8 +1139,8 @@ page 5138672 "BET FN Ingredient Card"
                 action(Orders)
                 {
                     ApplicationArea = All;
-                    Caption = 'Orders';
-                    Tooltip = 'Orders';
+                    Caption = 'Purchase Orders';
+                    Tooltip = 'Purchase Orders';
                     Image = Document;
                     RunObject = Page "Purchase Orders";
                     RunPageLink = Type = CONST(Item),

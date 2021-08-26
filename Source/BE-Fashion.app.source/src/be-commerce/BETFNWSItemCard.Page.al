@@ -1131,8 +1131,8 @@ page 5407558 "BET FN WS Item Card"
                     action(Orders)
                     {
                         ApplicationArea = All;
-                        Caption = 'Orders';
-                        Tooltip = 'Orders';
+                        Caption = 'Sales Orders';
+                        Tooltip = 'Sales Orders';
                         Image = "Order";
                         RunObject = Page "Sales Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1335,8 +1335,8 @@ page 5407558 "BET FN WS Item Card"
                     action(Action5079266)
                     {
                         ApplicationArea = All;
-                        Caption = 'Orders';
-                        Tooltip = 'Orders';
+                        Caption = 'Purchase Orders';
+                        Tooltip = 'Purchase Orders';
                         Image = Document;
                         RunObject = Page "Purchase Orders";
                         RunPageLink = Type = CONST(Item),

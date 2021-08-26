@@ -828,8 +828,8 @@ page 5232585 "BET FN Ingredient List"
                 action(Orders)
                 {
                     ApplicationArea = All;
-                    Caption = 'Orders';
-                    Tooltip = 'Orders';
+                    Caption = 'Purchase Orders';
+                    Tooltip = 'Purchase Orders';
                     Image = Document;
                     RunObject = Page "Purchase Orders";
                     RunPageLink = Type = CONST(Item),

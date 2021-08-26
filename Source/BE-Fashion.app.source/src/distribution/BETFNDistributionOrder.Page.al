@@ -122,8 +122,8 @@ page 5079293 "BET FN Distribution Order"
                 action(Orders)
                 {
                     ApplicationArea = All;
-                    Caption = 'Orders';
-                    Tooltip = 'Orders';
+                    Caption = 'Sales Orders';
+                    Tooltip = 'Sales Orders';
                     Image = Document;
                     Promoted = true;
                     PromotedCategory = Process;

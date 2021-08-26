@@ -6,7 +6,7 @@ page 5232541 "BET FN Sales Order Statistic"
 {
     ApplicationArea = All;
     UsageCategory = Lists;
-    Caption = 'Order Statistic';
+    Caption = 'Sales Order Statistic';
     Editable = false;
     PageType = Worksheet;
     SourceTable = "BET FN Sales Order Statistic";

@@ -173,7 +173,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
 
             CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER(Order),
                                                       Status = const(Open)));
-            Caption = 'Orders - Open';
+            Caption = 'Sales Orders - Open';
             Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
