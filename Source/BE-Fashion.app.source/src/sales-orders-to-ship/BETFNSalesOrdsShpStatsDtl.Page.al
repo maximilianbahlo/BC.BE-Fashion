@@ -25,8 +25,8 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                 field("Order No."; OrderNo_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Order No.';
-                    Caption = 'Order No.';
+                    Tooltip = 'Specifies the Sales Order No.';
+                    Caption = 'Sales Order No.';
                     Editable = false;
                 }
                 field("Sell To"; SellTo_G)

@@ -16,7 +16,7 @@ table 5407690 "BET FN Receipt Difference"
         field(2; "Order No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Order No.';
+            Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
             trigger OnValidate()

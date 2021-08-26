@@ -58,8 +58,8 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                     field("Order No."; OrderNo_G)
                     {
                         ApplicationArea = All;
-                        Caption = 'Order No.';
-                        ToolTip = 'Specifies the Order No.';
+                        Caption = 'Purchase Order No.';
+                        ToolTip = 'Specifies the Purchase Order No.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var

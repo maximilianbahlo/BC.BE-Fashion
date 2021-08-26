@@ -34,8 +34,8 @@ page 5079457 "BET FN Availability Editing"
                     field("Order No."; SalesHeader_GT."No.")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Order No.';
-                        Caption = 'Order No.';
+                        Tooltip = 'Specifies the Sales Order No.';
+                        Caption = 'Sales Order No.';
                     }
                     field("Order Type Text"; OrderTypeText_G)
                     {

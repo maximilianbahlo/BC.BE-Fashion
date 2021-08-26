@@ -37,7 +37,7 @@ table 5407691 "BET FN Receipt Difference Buf"
         field(5; "Order No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Order No.';
+            Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No.";
         }
         field(6; "Item No."; Code[20])

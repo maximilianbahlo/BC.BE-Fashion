@@ -74320,7 +74320,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Header - Field No. Series - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 941218345 - Field 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
+          <source>Purchase Order No.</source>
           <target state="translated">Bestellnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Header - Field Order No. - Property Caption</note>
@@ -74614,7 +74614,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Line - Field No. of Lines to Check - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3370920354 - Field 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
+          <source>Purchase Order No.</source>
           <target state="translated">Bestellnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Line - Field Order No. - Property Caption</note>
@@ -75394,7 +75394,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Difference - Field Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1759809900 - Field 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
+          <source>Purchase Order No.</source>
           <target state="translated">Bestellnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Difference - Field Order No. - Property Caption</note>
@@ -75616,7 +75616,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Difference Buf - Field Item No. Filter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4013875563 - Field 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
+          <source>Purchase Order No.</source>
           <target state="translated">Bestellnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Difference Buf - Field Order No. - Property Caption</note>
@@ -79396,7 +79396,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Retail Action Assigned - Field Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2984714958 - Field 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
+          <source>Purchase Order No.</source>
           <target state="translated">Bestellnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Retail Action Assigned - Field Order No. - Property Caption</note>
@@ -81898,7 +81898,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sanction Header - Field No. Series - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2818923505 - Field 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
+          <source>Purchase Order No.</source>
           <target state="translated">Bestellnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sanction Header - Field Order No. - Property Caption</note>
@@ -94348,8 +94348,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN WS Order History Header - Field Posted Document No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 719411968 - Field 1475490283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
-          <target state="translated">Bestellnr.</target>
+          <source>Sales Order No.</source>
+          <target state="translated">Auftragsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN WS Order History Header - Field Sales Order No. - Property Caption</note>
         </trans-unit>
@@ -112498,14 +112498,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability Editing - Control General - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3108892498 - Control 2202932243 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Order No.</source>
+          <source>Specifies the Sales Order No.</source>
           <target state="translated">Gibt 'Auftragsnummer' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability Editing - Control Order No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3108892498 - Control 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
-          <target state="translated">Bestellnr.</target>
+          <source>Sales Order No.</source>
+          <target state="translated">Auftragsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability Editing - Control Order No. - Property Caption</note>
         </trans-unit>
@@ -238504,14 +238504,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Ords Shp StatsDtl - Control Size Run - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 137228473 - Control 2202932243 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Order No.</source>
+          <source>Specifies the Sales Order No.</source>
           <target state="translated">Gibt 'Auftragsnummer' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Ords Shp StatsDtl - Control Order No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 137228473 - Control 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
-          <target state="translated">Bestellnr.</target>
+          <source>Sales Order No.</source>
+          <target state="translated">Auftragsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Ords Shp StatsDtl - Control Order No. - Property Caption</note>
         </trans-unit>
@@ -280420,14 +280420,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Whse Rcpt Not Ordrd Pos - Control Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2960424003 - Control 2202932243 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Order No.</source>
-          <target state="translated">Gibt 'Auftragsnummer' an.</target>
+          <source>Specifies the Purchase Order No.</source>
+          <target state="translated">Gibt 'Bestellnummer' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Whse Rcpt Not Ordrd Pos - Control Order No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 2960424003 - Control 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
-          <target state="translated">Auftragsnummer</target>
+          <source>Purchase Order No.</source>
+          <target state="translated">Bestellnummer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Whse Rcpt Not Ordrd Pos - Control Order No. - Property Caption</note>
         </trans-unit>
@@ -302038,7 +302038,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Rcpt Ln Ext - Field BET FN Order Line No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 17567089 - Field 1471159192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3493931752">
-          <source>Order No.</source>
+          <source>Purchase Order No.</source>
           <target state="translated">Bestellnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Rcpt Ln Ext - Field BET FN Order No - Property Caption</note>
@@ -315802,7 +315802,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Ln Ext - Field BET FN Order Line No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 665617500 - Field 1471159192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3159546305">
-          <source>Order No.</source>
+          <source>Purchase Order No.</source>
           <target state="translated">Bestellnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Ln Ext - Field BET FN Order No - Property Caption</note>

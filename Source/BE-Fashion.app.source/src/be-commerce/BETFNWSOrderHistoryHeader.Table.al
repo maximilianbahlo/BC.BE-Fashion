@@ -33,7 +33,7 @@ table 5407566 "BET FN WS Order History Header"
         field(10; "Sales Order No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Order No.';
+            Caption = 'Sales Order No.';
             TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(11; "Created at"; DateTime)

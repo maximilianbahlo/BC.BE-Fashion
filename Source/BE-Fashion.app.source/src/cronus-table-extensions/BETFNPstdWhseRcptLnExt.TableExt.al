@@ -161,7 +161,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
         field(5079307; "BET FN Order No"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Order No.';
+            Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(5079308; "BET FN Order Line No"; Integer)

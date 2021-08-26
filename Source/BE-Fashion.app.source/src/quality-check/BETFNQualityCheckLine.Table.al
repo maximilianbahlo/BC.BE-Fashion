@@ -94,7 +94,7 @@ table 5407591 "BET FN Quality Check Line"
         field(12; "Order No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Order No.';
+            Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(13; "QM Location Code"; Code[10])

@@ -223,7 +223,7 @@ table 5079257 "BET FN Retail Action Assigned"
         field(39; "Order No."; Code[20])
         {
 
-            Caption = 'Order No.';
+            Caption = 'Purchase Order No.';
             DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));

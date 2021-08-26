@@ -29,7 +29,7 @@ table 5407665 "BET FN Sanction Header"
         field(2; "Order No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Order No.';
+            Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
             trigger OnValidate()
