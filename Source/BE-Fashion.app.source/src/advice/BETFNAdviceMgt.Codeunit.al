@@ -6,23 +6,23 @@ codeunit 5079203 "BET FN Advice Mgt"
 {
     // Fashion LDIFF
     // 
-    // BEDAV USC 01.07.15 in Fkt. CreateAdvDocFromPostedWhseRcpt nicht notwendiger Code entfernt, da je Wareneingang je ein Avis erstellt werden muss.
-    // BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // BEDAV SF 09.03.16 Umbau Avise
-    // BEDAV FD 15.03.16 - Ergänzung Avisinformationen WE
-    //                   - Umlagerung 2. Wahl zentral in "Whse.-Post Receipt" ausgelagert
-    //                   - GetUnitCostLCY über Variante statt FN-Attribute
-    // BEDAV FD 21.03.16 - Prüfung, ob Avis noch vorhanden (Teilbuchung)
-    // BEDAV TK 07.04.16 sonst rekursive Fehlermeldung
-    // BEDAV SF 18.05.16 geb. Herkunfsnr. füllen
-    // BEDAV DAN 22.11.16 Löschen Avis in Finish Funktion verschoben, Erstellung gebuchter Beleg - Sicherstellung Schreiben der Liefermengen bei gleichzeitigem Abschluss des Avis
-    // BEDAV FD 01.02.17 Korrektur Basismengen aus CM
-    // beterna USC 06.04.2017 in Fkt. UpdateOrderTypeAdvHeader Verhinderung eines Typüberlaufs (#895)
-    // beterna MTH 31.05.18 Anp. Fehlertext in GetUnitCostLCY
-    // beterna CLI 25.10.2018 - #1191 - Anpassung Menge Basis in Fkt. CreatePostedDocument
-    // beterna CLI 25.07.19 Code-Isolierung: Code aus COD5751 in COD5138703 ausgelagert, Funktionsaufruf angepasst
-    // beterna KWE 09.12.2019 - Fashion Publisher angelegt
-
+    // USC 01.07.2015 - in Fkt. CreateAdvDocFromPostedWhseRcpt nicht notwendiger Code entfernt, da je Wareneingang je ein Avis erstellt werden muss.
+    // SF  22.02.2016 - Zentrale EAN FKT.
+    // SF  09.03.2016 - Umbau Avise.
+    // FD  15.03.2016 - Ergänzung Avisinformationen WE.
+    //                - Umlagerung 2. Wahl zentral in "Whse.-Post Receipt" ausgelagert.
+    //                - GetUnitCostLCY über Variante statt FN-Attribute.
+    // FD  21.03.2016 - Prüfung, ob Avis noch vorhanden (Teilbuchung).
+    // TK  07.04.2016 - sonst rekursive Fehlermeldung.
+    // SF  18.05.2016 - geb. Herkunfsnr. füllen.
+    // DAN 22.11.2016 - Löschen Avis in Finish Funktion verschoben, Erstellung gebuchter Beleg - Sicherstellung Schreiben der Liefermengen bei gleichzeitigem Abschluss des Avis.
+    // FD  01.02.2017 - Korrektur Basismengen aus CM.
+    // USC 06.04.2017 - in Fkt. UpdateOrderTypeAdvHeader Verhinderung eines Typüberlaufs (#895).
+    // MTH 31.05.2018 - Anp. Fehlertext in GetUnitCostLCY.
+    // CLI 25.10.2018 - #1191 - Anpassung Menge Basis in Fkt. CreatePostedDocument.
+    // CLI 25.07.2019 - Code-Isolierung: Code aus COD5751 in COD5138703 ausgelagert, Funktionsaufruf angepasst.
+    // KWE 09.12.2019 - Fashion Publisher angelegt.
+    // SKe 27.08.2021 - #15221 Bugfix abweichende Unit of Measure in Einkaufsbestellung.
 
     trigger OnRun()
     begin
@@ -196,6 +196,10 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         AdviceLine_PT."Variant Code" := PostedWhseReceiptLine_PT."Variant Code";
         AdviceLine_PT.Description := PostedWhseReceiptLine_PT.Description;
+
+        AdviceLine_PT."Unit of Measure Code" := PostedWhseReceiptLine_PT."Unit of Measure Code";
+        AdviceLine_PT."Qty. per Unit of Measure" := PostedWhseReceiptLine_PT."Qty. per Unit of Measure";
+
         AdviceLine_PT.Validate(Quantity, PostedWhseReceiptLine_PT.Quantity); //BEDAV SF 09.06.16
         AdviceLine_PT."EAN-Code" := PostedWhseReceiptLine_PT."BET FN EAN Code";
         AdviceLine_PT."Posted Whse. Receipt No." := PostedWhseReceiptLine_PT."No.";
@@ -501,6 +505,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         ItemJnlIne_PT.Validate("Document No.", DocumentNo_P);
         ItemJnlIne_PT.Validate("Item No.", AdviceLine_PT."Item No.");
+        ItemJnlIne_PT.Validate("Unit of Measure Code", AdviceLine_PT."Unit of Measure Code");
 
         ItemJnlIne_PT.Validate("Location Code", AdviceLine_PT."Location Code");
         ItemJnlIne_PT.Validate("New Location Code", AdviceHeader_PT."Target Location Code");
@@ -674,6 +679,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         ItemJnlIne_PT.Validate("Document No.", DocumentNo_P);
         ItemJnlIne_PT.Validate("Item No.", AdviceLine_PT."Item No.");
+        ItemJnlIne_PT.Validate("Unit of Measure Code", AdviceLine_PT."Unit of Measure Code");
 
         if GenBusPostingGroup_P <> '' then
             ItemJnlIne_PT.Validate("Gen. Bus. Posting Group", GenBusPostingGroup_P);
@@ -744,6 +750,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         ItemJnlIne_PT.Validate("Document No.", DocumentNo_P);
         ItemJnlIne_PT.Validate("Item No.", AdviceLine_PT."Item No.");
+        ItemJnlIne_PT.Validate("Unit of Measure Code", AdviceLine_PT."Unit of Measure Code");
 
         if GenBusPostingGroup_P <> '' then
             ItemJnlIne_PT.Validate("Gen. Bus. Posting Group", GenBusPostingGroup_P);

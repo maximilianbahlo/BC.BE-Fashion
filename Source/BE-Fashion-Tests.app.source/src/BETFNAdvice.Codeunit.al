@@ -1,6 +1,8 @@
 // [FEATURE] [Purchase] [Advice]
 codeunit 92014 "BET FN Advice"
 {
+    // SKe 27.08.2021 - #15221 Bugfix abweichende Unit of Measure in Einkaufsbestellung.
+
     Subtype = Test;
 
     trigger OnRun()
@@ -15,6 +17,7 @@ codeunit 92014 "BET FN Advice"
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibraryAdvice: Codeunit "BET FN Library - Advice";
         LibraryUtility: Codeunit "Library - Utility";
+        LibraryInventory: Codeunit "Library - Inventory";
         Assert: Codeunit Assert;
         isInitialized: Boolean;
 
@@ -100,7 +103,7 @@ codeunit 92014 "BET FN Advice"
     begin
         // beterna SKe 24.07.2019
         // [FEATURE] [Purchase] [ADVICE]
-        // [SCENARIO] Einkaufsbestellung für Avis-Lagerort anlegen, WE erstellen, erstelles Avis buchen.
+        // [SCENARIO] Einkaufsbestellung für Avis-Lagerort anlegen, WE erstellen, erstelltes Avis buchen.
 
         // [GIVEN] FN Test Setup.
         Initialize();
@@ -214,7 +217,6 @@ codeunit 92014 "BET FN Advice"
             ItemLedgerEntry.SetRange(Quantity, PurchaseLine.Quantity);
             Assert.RecordIsNotEmpty(ItemLedgerEntry);
         until PurchaseLine.Next() = 0;
-
     end;
 
     [Test]
@@ -645,6 +647,145 @@ codeunit 92014 "BET FN Advice"
 
         WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
         WarehouseReceiptHeader.TestField("BET FN Create Advice", true);
+    end;
+
+    [Test]
+    procedure CheckUnitOfMeasureInPostedAdvice()
+    var
+        BETFNAdviceLine: Record "BET FN Advice Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        Vendor: Record Vendor;
+        Item: Record Item;
+        WarehouseEmployee: Record "Warehouse Employee";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        WarehouseRequest: Record "Warehouse Request";
+        BETFNGetSourceAdvices: Report "BET FN Get Source Advices";
+        BETFNWarehousePostRcpt: Codeunit "BET FN Warehouse Post Rcpt";
+    begin
+        // beterna SKe 24.07.2019
+        // [FEATURE] [Purchase] [ADVICE]
+        // [SCENARIO] Einkaufsbestellung mit abweichender Unit of Measure anlegen, WE erstellen, erstelltes Avis buchen.
+        // [SCENARIO] Testet Bugfix #15221.
+
+        // [GIVEN] FN Test Setup.
+        Initialize();
+
+        // [GIVEN] EK-Bestellung für Avislagerort anlegen und freigeben
+        BETFNLibraryAdvice.CreateVendorWithAdviceLocation(Vendor);
+        Location.Get(Vendor."Location Code");
+
+        // EK-Bestellung anlegen
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
+
+        // Abändern der Unit of Measure für die erste Bestellzeile
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindFirst();
+        Item.Get(PurchaseLine."No.");
+        LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasure, Item."No.", 5);
+        PurchaseLine.Validate("Unit of Measure Code", ItemUnitOfMeasure.Code);
+        PurchaseLine.Validate(Quantity);
+        PurchaseLine.Modify();
+
+        // Lagermitarbeiter anlegen
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
+
+        // EK- Bestellung freigeben
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+
+        // [GIVEN] Wareneingang erstellen
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("Source No.", PurchaseHeader."No.");
+        WarehouseReceiptLine.FindSet();
+
+        WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
+        WarehouseReceiptHeader."BET FN Create Advice" := TRUE;
+        WarehouseReceiptHeader."BET FN Expected Receipt Date" := WorkDate();
+        WarehouseReceiptHeader.Modify();
+        REPEAT
+            WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
+            WarehouseReceiptLine.Modify();
+        UNTIL WarehouseReceiptLine.Next() = 0;
+
+        // [WHEN] Wareneingang buchen
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
+
+        // [THEN] Erstellte Aviszeile muss Unit of Measure der Bestellung haben
+        BETFNAdviceLine.Reset();
+        BETFNAdviceLine.SetRange("Source No.", PurchaseLine."Document No.");
+        BETFNAdviceLine.SetRange("Source Line No.", PurchaseLine."Line No.");
+        BETFNAdviceLine.FindFirst();
+        BETFNAdviceLine.TestField("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
+        BETFNAdviceLine.TestField("Qty. per Unit of Measure", PurchaseLine."Qty. per Unit of Measure");
+
+        // 2. Wareneingang erstellen (Avis Vorgabe Ziellagerort), Avis als Herkunftsbeleg eintragen und WE buchen
+        Location.Get(PurchaseHeader."Location Code");
+
+        CLEAR(WarehouseReceiptHeader);
+        LibraryWarehouse.CreateWarehouseReceiptHeader(WarehouseReceiptHeader);
+        WarehouseReceiptHeader.Validate("BET FN Destination Type", WarehouseReceiptHeader."BET FN Destination Type"::Vendor);
+        WarehouseReceiptHeader.Validate("BET FN Destination No", PurchaseHeader."Buy-from Vendor No.");
+        WarehouseReceiptHeader.Validate("Location Code", Location."BET FN Advice Def Target Loc");
+        WarehouseReceiptHeader.Modify();
+
+        WarehouseRequest.SetRange(Type, WarehouseRequest.Type::Inbound);
+        WarehouseRequest.SetRange("Source No.", BETFNAdviceLine."Document No.");
+        WarehouseRequest.SetRange("Document Status", WarehouseRequest."Document Status"::Released);
+        WarehouseRequest.SetRange("Destination Type", WarehouseRequest."Destination Type"::Vendor);
+        WarehouseRequest.SetRange("Destination No.", WarehouseReceiptHeader."BET FN Vendor No");
+        WarehouseRequest.SetRange("Location Code", WarehouseReceiptHeader."Location Code");
+        WarehouseRequest.SetRange("BET FN Currency Code", WarehouseReceiptHeader."BET FN Currency Code");
+        WarehouseRequest.SetRange("Completely Handled", FALSE);
+        WarehouseRequest.FindFirst();
+
+        // Simulate Button on Whse Receipt Card
+        BETFNGetSourceAdvices.SetOneCreatedReceiptHeader(WarehouseReceiptHeader);
+        BETFNGetSourceAdvices.UseRequestPage(FALSE);
+        BETFNGetSourceAdvices.SetTableView(WarehouseRequest);
+        BETFNGetSourceAdvices.RunModal();
+
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptLine.FindSet();
+        REPEAT
+            WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
+            WarehouseReceiptLine.Modify();
+        UNTIL WarehouseReceiptLine.Next() = 0;
+
+        // Post 2nd Whse Receipt 
+        BETFNWarehousePostRcpt.RUN(WarehouseReceiptLine);
+
+        // [THEN] Die Artikel müssen vom Avislagerort an Ziellagerort umgelagert sein. Die Base Unit Of Measure der Purchase Line muss verwendet werden.
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.FindSet();
+        repeat
+            // no stock on advice location (negative ile)
+            ItemLedgerEntry.SetRange("Item No.", PurchaseLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", PurchaseLine."Variant Code");
+            ItemLedgerEntry.SetRange("Location Code", PurchaseLine."Location Code");
+            ItemLedgerEntry.SetRange(Quantity, -PurchaseLine."Quantity (Base)");
+            ItemLedgerEntry.SetRange("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
+            ItemLedgerEntry.SetRange("Qty. per Unit of Measure", PurchaseLine."Qty. per Unit of Measure");
+            Assert.RecordIsNotEmpty(ItemLedgerEntry);
+
+            // all stock on main location ("BET FN Advice Def Target Loc") (positive ile)
+            ItemLedgerEntry.SetRange("Item No.", PurchaseLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", PurchaseLine."Variant Code");
+            ItemLedgerEntry.SetRange("Location Code", Location."BET FN Advice Def Target Loc");
+            ItemLedgerEntry.SetRange(Quantity, PurchaseLine."Quantity (Base)");
+            ItemLedgerEntry.SetRange("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
+            ItemLedgerEntry.SetRange("Qty. per Unit of Measure", PurchaseLine."Qty. per Unit of Measure");
+            Assert.RecordIsNotEmpty(ItemLedgerEntry);
+        until PurchaseLine.Next() = 0;
     end;
 
 
