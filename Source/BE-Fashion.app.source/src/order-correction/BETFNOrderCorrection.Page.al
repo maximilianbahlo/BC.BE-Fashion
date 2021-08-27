@@ -4,8 +4,9 @@
 /// </summary>
 page 5079261 "BET FN Order Correction"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-    // beterna CLI 08.11.2018 #1234 dynamisches Ein-/ausblenden von Feldern: "Cancel Reason Code", "Cancel Reason Description", "New Shipment Date", Fkt. InitRecord
+    // USC 20.05.2014 - Modul aus Projekt-DB Eisbaer übernommen.
+    // CLI 08.11.2018 - #1234 dynamisches Ein-/ausblenden von Feldern: "Cancel Reason Code", "Cancel Reason Description", "New Shipment Date", Fkt. InitRecord.
+    // SKe 27.08.2021 - FN Ticket 1578 #15276 InitRecord() entfernt.
 
     Caption = 'Correction Document';
     PageType = Document;
@@ -350,7 +351,6 @@ page 5079261 "BET FN Order Correction"
                 end;
         end;
 
-        InitLine(Rec);  // beterna CLI 08.11.2018 #1234
         CurrPage.DocLines.Page.EnableFields(Rec);
     end;
 
@@ -360,20 +360,5 @@ page 5079261 "BET FN Order Correction"
         CurrPage.Update();
     end;
 
-    local procedure InitLine(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header")
-    var
-        OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
-    begin
-        // beterna CLI 08.11.2018 #1234
-        OrderCorrectionLine_LT.Reset();
-        OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
-        if OrderCorrectionLine_LT.IsEmpty() then begin
-            OrderCorrectionLine_LT.Init();
-            OrderCorrectionLine_LT."Document No." := OrderCorrectionHeader_PT."No.";
-            OrderCorrectionLine_LT."Line No." := 10000;
-            OrderCorrectionLine_LT.Type := OrderCorrectionHeader_PT.Type;
-            OrderCorrectionLine_LT.Insert();
-        end;
-    end;
 }
 
