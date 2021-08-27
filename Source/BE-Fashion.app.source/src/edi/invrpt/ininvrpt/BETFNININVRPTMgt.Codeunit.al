@@ -14,6 +14,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     // BL  17.01.2017 - Fkt. ProcessININVRPT & CheckININVRPTLine bearbeitet (#815).
     //                - Fehlermeldung ergänzt (sonst "Standardfehlercode" als Fehlermeldung) (#819).
     // SKe 26.08.2021 - FN Ticket 1587 #15263 Batch Processing.
+    // SKe 27.08.2021 - FN Ticket 1577 #15269 Inventory Movement Quantity can be empty.
 
 
     trigger OnRun()
@@ -472,14 +473,16 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
 
-            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(ININVRPTLine_PT."Inventory Movement Quantity")) and
-              (DecimalBuffer_L > 0) then  // negative Mengen können nicht gebucht werden ??QuellZiellagerort tauschen
-                ININVRPTLine_PT."Transfer Qty. (internal)" := DecimalBuffer_L
-            else begin
-                ININVRPTLine_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(IncorrectErr, ININVRPTLine_PT.TableCaption(), ININVRPTLine_PT.FieldCaption("Inventory Movement Quantity"));
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Line", ININVRPTLine_PT."Document No.", ININVRPTLine_PT."Line No.",
-                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            if ININVRPTLine_PT."Inventory Movement Quantity" <> '' then begin
+                if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(ININVRPTLine_PT."Inventory Movement Quantity")) and
+                  (DecimalBuffer_L > 0) then  // negative Mengen können nicht gebucht werden ??QuellZiellagerort tauschen
+                    ININVRPTLine_PT."Transfer Qty. (internal)" := DecimalBuffer_L
+                else begin
+                    ININVRPTLine_PT."Has Error" := true;
+                    ErrorText_L := StrSubstNo(IncorrectErr, ININVRPTLine_PT.TableCaption(), ININVRPTLine_PT.FieldCaption("Inventory Movement Quantity"));
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Line", ININVRPTLine_PT."Document No.", ININVRPTLine_PT."Line No.",
+                                                      EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                end;
             end;
         end;
 
