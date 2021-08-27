@@ -5,14 +5,15 @@
 /// </summary>
 codeunit 5079463 "BET FN IN INVRPT Mgt"
 {
-    // BEDAV CZ 14.03.16 RemoveBom
-    //                   FinishEventJournalEntry um Parameter erweitert
-    //                   UTF-8 Files ergänzt
-    //                   ArchiveFile
-    //                   Commit nach Dateitransaktion
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
-    // BEDAV BL 17.01.2017 : Fkt. ProcessININVRPT & CheckININVRPTLine bearbeitet (#815)
-    //                       Fehlermeldung ergänzt (sonst "Standardfehlercode" als Fehlermeldung) (#819)
+    // CZ  14.03.2016 - RemoveBom.
+    //                - FinishEventJournalEntry um Parameter erweitert.
+    //                - UTF-8 Files ergänzt.
+    //                -  ArchiveFile.
+    //                - Commit nach Dateitransaktion.
+    // YB  30.11.2016 - Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758).
+    // BL  17.01.2017 - Fkt. ProcessININVRPT & CheckININVRPTLine bearbeitet (#815).
+    //                - Fehlermeldung ergänzt (sonst "Standardfehlercode" als Fehlermeldung) (#819).
+    // SKe 26.08.2021 - FN Ticket 1587 #15263 Batch Processing.
 
 
     trigger OnRun()
@@ -193,13 +194,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         Commit();
 
-        TempININVRPTHeader_LTT.Reset();
-        if TempININVRPTHeader_LTT.Find('-') then begin
-            repeat
-                ININVRPTHeader_LT.Get(TempININVRPTHeader_LTT."No.");
-                CheckININVRPT(ININVRPTHeader_LT);
-            until TempININVRPTHeader_LTT.Next() = 0;
-        end;
+        BatchProcessInInvrpt(TempININVRPTHeader_LTT, TRUE);
     end;
 
     procedure BatchCheckInInvrpt(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header")

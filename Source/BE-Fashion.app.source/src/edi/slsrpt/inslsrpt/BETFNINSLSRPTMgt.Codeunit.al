@@ -5,18 +5,19 @@
 /// </summary>
 codeunit 5079462 "BET FN IN SLSRPT Mgt"
 {
-    // BEDAV CZ 14.03.16 RemoveBom
-    //                   FinishEventJournalEntry um Parameter erweitert
-    //                   UTF-8 Files ergänzt
-    //                   ArchiveFile
-    //                   Commit nach Dateitransaktion
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
-    // BEDAV BL 23.12.2016 : Fkt. CheckINSLSRPTLine angepasst, Get() auf Customer ergänzt (#759)
-    // BEDAV BL 24.01.2017 : SalesHeader.Find() vor SalesPost.Run()
-    // BEDAV BL 27.02.2017 : Reklamationsgrund bei Reklamation in Zeilen füllen, Lagerort muss leer oder gleich Umlagerungslagerort sein
-    // beterna BL 30.07.2018 : CreateItemJournalLine - Real. Brutto VK mitschreiben (#1031)
-    //                         #1056 - Fehlermeldungen angepasst
-    //                         Anp. CreateItemJournalLine - Geschäftsbuchungsgrp. vom Debitoren verwenden
+    // CZ  14.03.2016 - RemoveBom.
+    //                - FinishEventJournalEntry um Parameter erweitert.
+    //                - UTF-8 Files ergänzt.
+    //                - ArchiveFile.
+    //                - Commit nach Dateitransaktion.
+    // YB  30.11.2016 - Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758).
+    // BL  23.12.2016 - Fkt. CheckINSLSRPTLine angepasst, Get() auf Customer ergänzt (#759).
+    // BL  24.01.2017 - SalesHeader.Find() vor SalesPost.Run().
+    // BL  27.02.2017 - Reklamationsgrund bei Reklamation in Zeilen füllen, Lagerort muss leer oder gleich Umlagerungslagerort sein.
+    // BL  30.07.2018 - CreateItemJournalLine - Real. Brutto VK mitschreiben (#1031).
+    //                - #1056 - Fehlermeldungen angepasst.
+    //                - Anp. CreateItemJournalLine - Geschäftsbuchungsgrp. vom Debitoren verwenden.
+    // SKe 26.08.2021 - FN Ticket 1587 #15263 Batch Processing.
 
 
     trigger OnRun()
@@ -190,6 +191,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         EDIMgt_LC.ArchiveFile(FileName_P);     // BEDAV CZ 14.03.16
 
         Commit();
+
+        BatchProcessInSLSRPT(TempINSLSRPTHeader_LTT, true);
     end;
 
     procedure BatchCheckINSLSRPT(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header")
