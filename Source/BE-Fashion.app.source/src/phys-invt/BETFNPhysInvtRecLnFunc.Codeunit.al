@@ -4,16 +4,17 @@
 /// </summary>
 codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
 {
-    // beterna CLI 31.07.19 Objekt angelegt, COde-Isolierung: - FN-Funktionen aus TAB5878 "Phys. Invt. Record Line" ausgelagert, Funktionsaufrufe angepasst:
-    //                                                             - GetVariant_FN
-    //                                                             - CheckChangeOK_FN
-    //                                                             - GetEANValues_FN
-    //                                                             - GetEAN_FN
-    //                                                        - Kommentare aus TAB5878 "Phys. Invt. Record Line" übernommen:
-    //                                                             - BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    //                                                             - BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // beterna CLI 23.08.19 Code-Isolierung: - FN-Code aus TAB5878 "Phys. Invt. Record Line" ausgelagert
-    // beterna KWE 06.01.2020 - Event aus bc15cu2 übernommen
+    // CLI 31.07.2019 - Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5878 "Phys. Invt. Record Line" ausgelagert, Funktionsaufrufe angepasst:
+    //                                                    - GetVariant_FN
+    //                                                    - CheckChangeOK_FN
+    //                                                    - GetEANValues_FN
+    //                                                    - GetEAN_FN
+    //                                                     - Kommentare aus TAB5878 "Phys. Invt. Record Line" übernommen:
+    // USC 15.10.2015 - Anpassungen an neues Farbdatenmodell
+    // SF  22.02.2016 - Zentrale EAN FKT.
+    // CLI 23.08.2019 - Code-Isolierung: - FN-Code aus TAB5878 "Phys. Invt. Record Line" ausgelagert.
+    // KWE 06.01.2020 - Event aus bc15cu2 übernommen.
+    // FD  16.07.2021 - Anp. GetVariant_FN() begin/end fix FN Ticket 1583 #14998..
 
 
     trigger OnRun()
@@ -27,10 +28,10 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
         if (PhysInvRecLine_PT."BET FN Identification Nos Type" <> PhysInvRecLine_PT."BET FN Identification Nos Type"::Default) then
             if (PhysInvRecLine_PT."Item No." <> '') then
-                if (PhysInvRecLine_PT."BET FN Colour" = '') or (PhysInvRecLine_PT."BET FN Size Run" = '') or (PhysInvRecLine_PT."BET FN Size" = '') then BEGIN // beterna FD 16.07.21 BEGIN
+                if (PhysInvRecLine_PT."BET FN Colour" = '') or (PhysInvRecLine_PT."BET FN Size Run" = '') or (PhysInvRecLine_PT."BET FN Size" = '') then begin
                     if PhysInvRecLine_PT."Variant Code" <> '' then
                         PhysInvRecLine_PT."Variant Code" := ''
-                END else begin // beterna FD 16.07.21 END else BEGIN
+                end else begin
                     if PhysInvRecLine_PT."Variant Code" <> '' then begin
                         ItemVariant_LT.Get(PhysInvRecLine_PT."Item No.", PhysInvRecLine_PT."Variant Code");
                         PhysInvRecLine_PT.TestField("BET FN Colour", ItemVariant_LT."BET FN Colour");
@@ -44,7 +45,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
                         ItemVariant_LT.FindFirst();
                         PhysInvRecLine_PT."Variant Code" := ItemVariant_LT.Code;
                     end;
-                END; // beterna FD 16.07.21 END;
+                end;
         GetEAN_FN(PhysInvRecLine_PT);
         ;
     end;
