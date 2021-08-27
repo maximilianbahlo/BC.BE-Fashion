@@ -18,6 +18,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     //                - #1056 - Fehlermeldungen angepasst.
     //                - Anp. CreateItemJournalLine - Geschäftsbuchungsgrp. vom Debitoren verwenden.
     // SKe 26.08.2021 - FN Ticket 1587 #15263 Batch Processing.
+    // SKe 27.08.2021 - FN Ticket 1579 #15270 Anp. CreateSalesInvoiceHeader().
 
 
     trigger OnRun()
@@ -1256,7 +1257,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
         if INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." then
             INSLSRPTLine_LT.SetRange("Sell-to Customer No.", SalesInvoiceBuffer_PT."Sell-to Customer No.");
-        if INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" = INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)" then
+        if (INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" = INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)")
+            and (INSLSRPTHeader_PT."New Posting Date" = 0D)
+        then
             INSLSRPTLine_LT.SetRange("Sales Period End (internal)", SalesInvoiceBuffer_PT."Posting Date");
 
         INSLSRPTLine_LT.CalcSums("Line Amount");
