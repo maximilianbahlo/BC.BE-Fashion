@@ -5,9 +5,10 @@
 codeunit 5407530 "BET FN Physical Inventory Mgt"
 {
     // aus blutsgeschwister
-    // beterna KWE 09.05.19 - Code-Isolierung: File-Import auf TempBlob umgestellt
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna KWE 06.09.2019 - CreateDim() Funktionsaufruf angepasst
+    // KWE 09.05.2019 - Code-Isolierung: File-Import auf TempBlob umgestellt.
+    // CLI 23.05.2019 - Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt.
+    // KWE 06.09.2019 - CreateDim() Funktionsaufruf angepasst.
+    // SKe 30.08.2019 - #13509 CheckIfPhysInvtLineCalcIsAllowed(). 
 
 
     trigger OnRun()
@@ -1425,6 +1426,24 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         FashionSetup_LT.Get();
         if FashionSetup_LT."Gen. Bus. Posting Gr. P. Inv." <> '' then
             PhysInvtOrderHeader."Gen. Bus. Posting Group" := FashionSetup_LT."Gen. Bus. Posting Gr. P. Inv.";
+    end;
+
+    procedure CheckIfPhysInvtLineCalcIsAllowed(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    var
+        BETFNPhysicalInventoryMgt: Record "BET FN Physical Inventory Mgt";
+        CreatedFromPhysInvMgtErr: Label 'The phys. inv. order was created from phys. inventory management as a inventory comparison. No lines are calculated';
+    begin
+        // SKe 30.08.2021
+        // Aus report 5880.
+        if PhysInvtOrderHeader."BET FN Crtd By Phys Invt Mgt" then begin
+            BETFNPhysicalInventoryMgt.Reset();
+            BETFNPhysicalInventoryMgt.SetRange("Document No.", PhysInvtOrderHeader."No.");
+            if not BETFNPhysicalInventoryMgt.FindFirst() and
+               (BETFNPhysicalInventoryMgt."Phys. Inventory Type" <> BETFNPhysicalInventoryMgt."Phys. Inventory Type"::"Phys. Inventory")
+            then begin
+                Error(CreatedFromPhysInvMgtErr);
+            end;
+        end;
     end;
 }
 

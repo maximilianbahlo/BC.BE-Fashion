@@ -7,6 +7,8 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
     // FN Codeunit analog zu codeunit 5750 "Whse.-Create Source Document"
     // Codeunit enthält Avis-Funktionalität, die für die Cronus-Herkunftstabellen für Wareneingänge oder Warenausgänge in der genannten
     // Codeunit analog implementiert ist.
+    
+    // SKe 27.08.2021 - #15221 Bugfix abweichende Unit of Measure in Einkaufsbestellung.
 
     trigger OnRun()
     begin
@@ -54,7 +56,7 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
         WhseReceiptLine."Starting Date" := AdviceLine."Expected Receipt Date";
         WhseReceiptLine."Bin Code" := PostedWhseReceiptLine_LT."Bin Code";
 
-        SetQtysOnRcptLine(WhseReceiptLine, Abs(AdviceLine.Quantity), Abs(AdviceLine.Quantity));
+        SetQtysOnRcptLine(WhseReceiptLine, Abs(AdviceLine.Quantity), Abs(AdviceLine."Quantity (Base)"));
         // BEDAV TK 30.06.2015 Ticket 458 Avis nicht mehrfach in WE holen
         PurchLineBuffer_LT."Direct Unit Cost" := PostedWhseReceiptLine_LT."BET FN Direct Unit Cost";
         PurchLineBuffer_LT."Line Discount %" := PostedWhseReceiptLine_LT."BET FN Line Discount Pctg";

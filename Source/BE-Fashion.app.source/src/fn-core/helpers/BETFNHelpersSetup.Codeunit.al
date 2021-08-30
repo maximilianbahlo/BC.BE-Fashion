@@ -1,6 +1,6 @@
 /// <summary>
-/// This codeunit contains generic helper functions related to setups.
-/// [fn-core] [helpers] [edi]
+/// This codeunit contains generic helper functions related to setups and wizards.
+/// [fn-core] [helpers] [edi] [intercompany]
 /// </summary>
 codeunit 5079260 "BET FN Helpers - Setup"
 {
@@ -406,24 +406,6 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
-    procedure DeleteWhseDocs()
-    var
-        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        WarehouseReceiptLine: Record "Warehouse Receipt Line";
-    begin
-        // beterna SKe 04.06.2019
-        // Lagerbelege löschen
-        // WA
-        WarehouseShipmentHeader.DeleteAll();
-        WarehouseShipmentLine.DeleteAll();
-
-        // WE
-        WarehouseReceiptHeader.DeleteAll();
-        WarehouseReceiptLine.DeleteAll();
-    end;
-
     procedure SetDefBinLengthToMax()
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
@@ -787,17 +769,28 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// Returns the current BE-Fashion Setup.
     /// </summary>
-    /// <param name="FashionSetup_PT">current BE-Fashion Setup</param>
-    procedure GetFashionSetup(var FashionSetup_PT: Record "BET FN Fashion Setup")
+    /// <param name="BETFNFashionSetup">current BE-Fashion Setup</param>
+    procedure GetFashionSetup(var BETFNFashionSetup: Record "BET FN Fashion Setup")
     var
         NoSetupFoundErr: Label 'No setup found for BE-Fashion. Please open Page "Fashion Setup" to configure BE-Fashion.';
     begin
         // beterna SKe 26.07.2019
-        // Fashion Setup laden
-        if not FashionSetup_PT.Get() then
+        if not BETFNFashionSetup.Get() then
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// Returns the current user setup.
+    /// </summary>
+    /// <param name="UserSetup">Current user setup</param>
+    /// <param name="UserId">Source user id.</param>
+    procedure GetUserSetup(var UserSetup: Record "User Setup"; UserId: Code[50])
+    var
+        UserIdNotInSetupErr: Label 'You must set up user ID %1 in the User Setup window.', Comment = 'You must set up user ID %1 in the User Setup window.';
+    begin
+        if not UserSetup.Get(UserId) then
+            Error(UserIdNotInSetupErr, UserId);
+    end;
 
 }
 

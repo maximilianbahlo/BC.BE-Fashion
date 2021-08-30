@@ -1,12 +1,11 @@
 /// <summary>
-/// 
-/// 
 /// Modules: [availability]
 /// </summary>
 page 5079457 "BET FN Availability Editing"
 {
-    // beterna DAN 11.05.17 #811 Umstellung auf echte temporäre Page + Optimierung
-    // beterna TK 11.06.19 Size Caption auf 40 gestellt
+    // DAN 11.05.2017 - FN Ticket 811 Umstellung auf echte temporäre Page + Optimierung.
+    // TK  11.06.2019 - Size Caption auf 40 gestellt.
+    // SKe 30.08.2021 - #14907 unused user setup.
 
     ApplicationArea = All;
     UsageCategory = Administration;
@@ -760,16 +759,14 @@ page 5079457 "BET FN Availability Editing"
     trigger OnOpenPage()
     var
         OrderType_LT: Record "BET FN Order Type";
-        UserSetup_LT: Record "User Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         TempAvailMatrixLineShow_GTT.Copy(Rec, true);  //beterna DAN 11.05.17
 
         UpdateAvailability();
         DisplaySizes();
 
-        UserSetup_LT.Get(UserId());
-        FashionSetup_GT.Get();
-
+        BETFNHelpersSetup.GetFashionSetup(FashionSetup_GT);
         TempMatrixBuffer_GTT.TestField("Source Type", Database::"Sales Line");
 
         SalesHeader_GT.Get(SalesLine_GT."Document Type", SalesLine_GT."Document No.");

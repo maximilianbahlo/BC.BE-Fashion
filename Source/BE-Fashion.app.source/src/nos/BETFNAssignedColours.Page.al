@@ -4,10 +4,10 @@
 /// </summary>
 page 5079216 "BET FN Assigned Colours"
 {
-    // Fashion NOS (NOS Felder)
-    // BEDAV USC 14.10.15 Feld "House Colour" entfernt
-    //                    Feld "Statistic Colour Code" eingebaut
-    // beterna DAN 16.04.18 Funktion für externe Dokumente
+    // USC 14.10.2015 - Feld "House Colour" entfernt.
+    //                - Feld "Statistic Colour Code" eingebaut.
+    // DAN 16.04.2018 - Funktion für externe Dokumente.
+    // SKe 30.08.2021 - #15219 set default factboxes to visible.
 
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -89,12 +89,10 @@ page 5079216 "BET FN Assigned Colours"
             systempart(Control5079201; Links)
             {
                 ApplicationArea = All;
-                Visible = false;
             }
             systempart(Control5079200; Notes)
             {
                 ApplicationArea = All;
-                Visible = true;
             }
             part(ColoursAssignedPicturePart; "BET FN Colours Assgd Pic Part")
             {

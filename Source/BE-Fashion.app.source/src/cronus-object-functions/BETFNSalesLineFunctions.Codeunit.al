@@ -4,24 +4,26 @@
 /// </summary>
 codeunit 5079401 "BET FN Sales Line Functions"
 {
-    // beterna USC 01.02.2018 - Objekt angelegt
-    // beterna USC 01.02.2018 - Quellcode aus T37 in Fkt. AfterAssignHeaderValues_FN
-    // beterna USC 01.02.2018 - Quellcode aus T111 in Fkt. BeforeInsertInvLineFromShptLine_FN
-    // beterna USC 01.02.2018 - Quellcode aus C80 in Fkt. BeforeInsertInvLineFromSalesLine_FN
-    //   BEDAV USC 22.07.15 keine Lieferungsnr. und Lieferungszeilennr. eintragen, wenn nichts fakturiert wird (ID 484)
-    //   BEDAV USC 29.12.16 Liefernr. in Rechnung (#801)
-    // beterna USC 01.02.2018 - Quellcode aus C80 in Fkt. BeforeInsertCrMemoLineFromSalesLine_FN
-    //   BEDAV USC 29.12.16 Retourenbelegnr. in VK-Gutschrift (#797)
-    // beterna USC 02.02.2018 - Quellcode aus C442 in Fkt. BeforeInsertSalesInvLineFromPrepayment_FN
-    //   BEDAV SF 15.03.16 Vorauszahlung
-    // Fashion beterna SFI 09.07.18 Saisonfarben prüfen, new fkt.CheckSeasonInSalesLine
-    // beterna KWE 22.07.2019 - Fkt. "GetItem" angelegt
-    // beterna KWE 24.07.2019 - Fkt. "CalcSumQtiesCanceled_FN" angelegt
-    // beterna KWE 05.08.2019 - Fkt. "ExplodeLot_FN", "RemoveLotCode_FN", "UpdateLotQuantity_FN" aus TAB37 ausgelagert
-    // beterna KWE 06.08.2019 - Fkt. "GetItemVariant_FN", "GetEAN_FN", "QtyChangeCheckWhse_FN", "FindLastInvoicePrice_FN",
+    // USC 01.02.2018 - Objekt angelegt.
+    // USC 01.02.2018 - Quellcode aus T37 in Fkt. AfterAssignHeaderValues_FN.
+    // USC 01.02.2018 - Quellcode aus T111 in Fkt. BeforeInsertInvLineFromShptLine_FN.
+    // USC 01.02.2018 - Quellcode aus C80 in Fkt. BeforeInsertInvLineFromSalesLine_FN.
+    // USC 22.07.2015 - keine Lieferungsnr. und Lieferungszeilennr. eintragen, wenn nichts fakturiert wird (ID 484).
+    // USC 29.12.2016 - Liefernr. in Rechnung (#801).
+    // USC 01.02.2018 - Quellcode aus C80 in Fkt. BeforeInsertCrMemoLineFromSalesLine_FN.
+    // USC 29.12.2016 - Retourenbelegnr. in VK-Gutschrift (#797).
+    // USC 02.02.2018 - Quellcode aus C442 in Fkt. BeforeInsertSalesInvLineFromPrepayment_FN.
+    // SF  15.03.2016 - Vorauszahlung.
+    // SFI 09.07.2018 - Saisonfarben prüfen, new fkt.CheckSeasonInSalesLine.
+    // KWE 22.07.2019 - Fkt. "GetItem" angelegt.
+    // KWE 24.07.2019 - Fkt. "CalcSumQtiesCanceled_FN" angelegt.
+    // KWE 05.08.2019 - Fkt. "ExplodeLot_FN", "RemoveLotCode_FN", "UpdateLotQuantity_FN" aus TAB37 ausgelagert.
+    // KWE 06.08.2019 - Fkt. "GetItemVariant_FN", "GetEAN_FN", "QtyChangeCheckWhse_FN", "FindLastInvoicePrice_FN",
     //                          "GetSingleFashionAttributes_FN", "ReservationIsDisabled_FN", "GetUnitCost_FN",
     //                          "MatrixOpenPrefacing_FN", "CheckAvailabilityInSalesOrderLine_FN", "ProvManualChange_FN",
-    //                          "ChangeWhseShipmentDateOnSalesLines_FN", "ChangeReturnReason_FN", "GetWeights_FN" aus TAB37 ausgelagert
+    //                          "ChangeWhseShipmentDateOnSalesLines_FN", "ChangeReturnReason_FN", "GetWeights_FN" aus TAB37 ausgelagert.
+    // SKe 30.08.2021 - #14759 Disable cronus availability notification.
+
 
     Permissions = TableData "Sales Shipment Line" = rm,
                   TableData "Return Receipt Line" = rm;
@@ -938,6 +940,22 @@ codeunit 5079401 "BET FN Sales Line Functions"
         // Für DIM vom Lagerort
         TableID[4] := Database::Location;
         No[4] := SalesLine."Location Code";
+    end;
+
+    /// <summary>
+    /// Skip cronus availability check for sales order lines.
+    /// </summary>
+    /// <param name="SalesLine"></param>
+    /// <param name="IsHandled"></param>
+    procedure HideCronusAvailabilityNotification(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    var
+        BETFNOrderType: Record "BET FN Order Type";
+    begin
+        if not BETFNOrderType.Get(BETFNOrderType.Type::Sale, SalesLine."BET FN Order Type Variable") then
+            exit;
+
+        if not BETFNOrderType."Check Availability" then
+            IsHandled := true;
     end;
 }
 
