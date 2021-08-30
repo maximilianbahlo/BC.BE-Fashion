@@ -7,7 +7,7 @@ page 5079312 "BET FN Item Distribution List"
     // BEDAV DAN #786 23.12.16 Aufruf Verteilerposten
 
     ApplicationArea = All;
-    Caption = 'Item Distribution List';
+    Caption = 'Item Distributions';
     CardPageID = "BET FN Item Distribution";
     DataCaptionFields = "Allocation Type", "No.";
     Editable = false;

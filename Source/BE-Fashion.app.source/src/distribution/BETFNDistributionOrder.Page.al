@@ -111,8 +111,8 @@ page 5079293 "BET FN Distribution Order"
                 action("List all Distributions")
                 {
                     ApplicationArea = All;
-                    Caption = 'List all Distributions';
-                    Tooltip = 'List all Distributions';
+                    Caption = 'Overview of all distributions';
+                    Tooltip = 'Overview of all distributions';
                     Image = List;
                     RunObject = Page "BET FN Distribution Shipment D";
                     RunPageLink = "Allocation Type" = CONST(Receivable);
@@ -154,8 +154,8 @@ page 5079293 "BET FN Distribution Order"
                 action("&Order")
                 {
                     ApplicationArea = All;
-                    Caption = '&Order';
-                    Tooltip = '&Order';
+                    Caption = 'Sales Order';
+                    Tooltip = 'Sales Order';
                     Image = View;
                     Promoted = true;
                     PromotedOnly = true;
@@ -166,7 +166,7 @@ page 5079293 "BET FN Distribution Order"
                         DistributionLineBranch_LT: Record "BET FN Distribution Line Sale";
                         Salesheader_LT: Record "Sales Header";
                         SalesOrder_LP: Page "Sales Order";
-                        NoOrderExistErr: Label 'No Order exists to this Distribution Line.';
+                        NoOrderExistErr: Label 'There is no sales order for this distribution line.';
                     begin
                         CurrPage.DistributionLineSub.Page.GetRecord(DistributionLineBranch_LT);
                         if DistributionLineBranch_LT."Order No." <> '' then begin
@@ -215,15 +215,15 @@ page 5079293 "BET FN Distribution Order"
                 action("Create Orders")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create Orders';
-                    Tooltip = 'Create Orders';
+                    Caption = 'Create Sales Orders';
+                    Tooltip = 'Create Sales Orders';
                     Image = CreateDocuments;
                     Promoted = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
                     var
-                        CreateOrdersQst: Label 'Create Orders fom Distribution?';
+                        CreateOrdersQst: Label 'Create Sales Orders from Distribution Order?';
                     begin
                         if not Confirm(CreateOrdersQst, false) then
                             exit;
